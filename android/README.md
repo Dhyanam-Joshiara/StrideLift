@@ -23,6 +23,7 @@ The Kotlin package keeps its old name, `com.gymmane.app`. Phones only see `com.s
 | `HeartBridge`, `StrapBridge`, `LibrePodsBridge` | Heart rate from the watch, a strap or earbuds |
 | `VoiceBridge`, `SoundBridge` | Speech and notification sounds |
 | `BackupBridge` | Reads and writes the backup folder the user chose |
+| `UpdateBridge` | Opens the installer for a downloaded update |
 | `VideoBridge`, `StoryBridge` | Share videos and Instagram stories |
 | `ShakeBridge` | Movement for the drink animations |
 | `NfcBridge`, `QuickTiles` | NFC tags and Quick Settings tiles |
@@ -39,7 +40,8 @@ GPS and Google sign-in come from Flutter packages, so there is no Kotlin for the
 |---|---|
 | Location | Recording runs. Asked when you start one |
 | Foreground service | Recording and timers with the screen off |
-| Internet | Google Drive backup, only if connected |
+| Internet | Google Drive backup, only if connected, and checking for updates |
+| Install apps | Installing an update the user asked for |
 | Notifications, exact alarms | Rest timer and reminders |
 | Health Connect | Steps, sleep, heart rate and more, each one optional |
 | Bluetooth | Heart rate strap and watch |

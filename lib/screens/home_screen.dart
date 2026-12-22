@@ -27,6 +27,7 @@ import '../widgets/svg_icon.dart';
 import '../widgets/today_cards.dart';
 import '../widgets/track_lanes.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/update_sheet.dart';
 import '../widgets/snow.dart';
 import '../widgets/year_card.dart';
 import 'progress_screen.dart';
@@ -56,6 +57,7 @@ class HomeScreen extends StatelessWidget {
         children: riseAll([
             _topBar(gc),
             const SizedBox(height: 20),
+            const UpdateCard(),
             if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
               ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9)),
               const SizedBox(height: 14),

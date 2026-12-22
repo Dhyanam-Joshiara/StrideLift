@@ -18,6 +18,10 @@ A free Android app that keeps lifting, running, food, sleep and mood in one plac
 - **112 Indian foods** with katori and per-piece portions, from roti and dal to dosa and jalebi, with Hindi names
 - **Google Drive backup** to your own account, in a folder only this app can open
 
+## Install
+
+Download `StrideLift-arm64-v8a.apk` from the [newest release](https://github.com/Dhyanam-Joshiara/StrideLift/releases/latest) and open it on your phone. After that, the app offers updates itself.
+
 ## What comes from GymMane
 
 - 500+ exercises with animations, a body map, routines, weekly plans, progression and personal records
@@ -27,7 +31,7 @@ A free Android app that keeps lifting, running, food, sleep and mood in one plac
 
 ## Your data
 
-Everything is stored on the phone. There is no StrideLift account and no StrideLift server. If you turn on Google Drive backup, a copy goes to your own Drive and nowhere else.
+Everything is stored on the phone. There is no StrideLift account and no StrideLift server. If you turn on Google Drive backup, a copy goes to your own Drive and nowhere else. Once a day the app asks GitHub whether a newer version exists. That sends nothing about you, and you can turn it off under About.
 
 ## Find your way around
 

@@ -237,6 +237,7 @@ class MainActivity : FlutterActivity() {
         QuickTiles.attach(this, MethodChannel(messenger, QuickTiles.CHANNEL))
         VideoBridge.attach(this, MethodChannel(messenger, VideoBridge.CHANNEL))
         StoryBridge.attach(this, MethodChannel(messenger, StoryBridge.CHANNEL))
+        UpdateBridge.attach(this, MethodChannel(messenger, UpdateBridge.CHANNEL))
         ShakeBridge.attach(this, MethodChannel(messenger, ShakeBridge.CHANNEL))
         HeartBridge.attach(this, MethodChannel(messenger, HeartBridge.CHANNEL))
         StrapBridge.attach(this, MethodChannel(messenger, StrapBridge.CHANNEL))

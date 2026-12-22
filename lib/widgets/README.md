@@ -102,6 +102,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 
 | File | What it does |
 |---|---|
+| `update_sheet.dart` | The update card on Home, its sheet, and the update settings on About. |
 | `drive_backup_sheet.dart` | Google Drive backup. |
 | `auto_backup_sheet.dart` | Backup to a folder. |
 | `import_card.dart`, `hevy_paste_sheet.dart` | Importing from other apps. |

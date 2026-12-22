@@ -12,6 +12,7 @@ import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
 import '../widgets/track_lanes.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/update_sheet.dart';
 
 const _kLicenceUrl = 'https://www.gnu.org/licenses/gpl-3.0.html';
 
@@ -55,6 +56,7 @@ class AboutScreen extends StatelessWidget {
   List<Widget> _content(GymColors gc) => [
         _hero(gc),
         const SizedBox(height: 12),
+        const UpdateSettings(),
         for (final (icon, title, why) in [
           (PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
           kIsWeb

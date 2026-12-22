@@ -87,6 +87,7 @@ Everything that touches the phone, files or the network. Screens never call the 
 
 | File | What it does |
 |---|---|
+| `app_updater.dart` | Finds a newer version on GitHub, downloads and checks it, and opens the installer. |
 | `host.dart` | Whether we are on Android, iOS or neither. |
 | `device_kind.dart` | Whether the phone is slow, to use lighter effects. |
 | `graphics_mode.dart` | Falls back to a safer renderer after graphics crashes. |
@@ -102,7 +103,7 @@ Most services use a `MethodChannel` such as `gymmane/voice`. The other side is a
 
 ## The network
 
-Only `drive_client.dart` uses the internet, and only after the user connects Google Drive. The web version also talks to its own server through `server/`. Keep it that way.
+Two services use the internet: `drive_client.dart`, only after the user connects Google Drive, and `app_updater.dart`, which asks GitHub for the newest version once a day and can be switched off. The web version also talks to its own server through `server/`. Keep it that way.
 
 ## Testing
 

@@ -1180,7 +1180,7 @@ class SettingsScreen extends StatelessWidget {
         (t.requestFeature, PhosphorIconsRegular.lightbulb),
         (t.starOnGithub, PhosphorIconsRegular.githubLogo),
       ]),
-      _Category('about', PhosphorIconsRegular.info, t.aboutGymmane, [(t.aboutGymmane, r)]),
+      _Category('about', PhosphorIconsRegular.info, t.aboutGymmane, [(t.aboutGymmane, r), (t.updateCheck, PhosphorIconsRegular.downloadSimple)]),
     ];
   }
 

@@ -45,6 +45,7 @@ import '../screens/train_screen.dart';
 import '../screens/wellness_screen.dart';
 import '../screens/workout_view_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
+import '../services/app_updater.dart';
 import '../services/auto_backup.dart';
 import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
@@ -444,6 +445,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     }
     if (state == AppLifecycleState.resumed) {
       AutoBackup.instance.onBack();
+      unawaited(AppUpdater.instance.onBack());
       fit.rollNutritionDay();
       NutritionWidgets.takePending();
       SupplementReminder.instance.takePending();

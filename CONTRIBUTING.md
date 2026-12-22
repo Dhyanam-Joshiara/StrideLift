@@ -9,7 +9,7 @@ StrideLift is based on GymMane by InlitX.
 ## Rules
 
 1. **No ads, no analytics, no StrideLift account.**
-2. **The network is only for backup the user turned on.** Logging, coaching and GPS tracking must keep working in flight mode.
+2. **The network is only for backup the user turned on, and for checking for updates.** Logging, coaching and GPS tracking must keep working in flight mode.
 
 ## Getting set up
 
