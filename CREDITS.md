@@ -53,6 +53,38 @@ by Alex Mollard, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa
 by moving the arms and the machine parts of that same drawing; the body and the line weight
 are unchanged.
 
+## Indian foods
+
+The method of working out dishes from recipes, and the starting point for about 25 of the
+recipes in `tools/indian_foods`, come from [health-app](https://github.com/shivamjaiswal011/health-app):
+
+```
+MIT License
+
+Copyright (c) 2026 Shivam Jaiswal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Extra ingredient values are from USDA FoodData Central, which is in the public domain. The
+drawings of these foods were made for StrideLift.
+
 ## Fonts
 
 Stride Sans and Stride Display are fixed-weight cuts of Archivo, by the Archivo Project

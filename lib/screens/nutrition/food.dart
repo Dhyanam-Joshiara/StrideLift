@@ -19,6 +19,7 @@ String catName(FoodCat c) => switch (c) {
       FoodCat.drink => t.catDrink,
       FoodCat.sauce => t.catSauce,
       FoodCat.spice => t.catSpice,
+      FoodCat.indian => t.catIndian,
     };
 
 const _catSlug = {
@@ -37,6 +38,7 @@ const _catSlug = {
   FoodCat.drink: 'orange-juice',
   FoodCat.sauce: 'ketchup',
   FoodCat.spice: 'cinnamon',
+  FoodCat.indian: 'dal-tadka',
 };
 
 String catPhoto(FoodCat c) => 'asset:assets/food/${_catSlug[c]}.webp';
@@ -190,7 +192,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
               }),
             ),
             const SizedBox(width: 6),
-            for (final c in FoodCat.values) ...[
+            for (final c in foodCatOrder) ...[
               Pressable(
                 onTap: () {
                   HapticFeedback.selectionClick();
@@ -1022,7 +1024,7 @@ List<double> _gramSteps(FoodItem f) => switch (f.cat) {
       FoodCat.oil || FoodCat.sauce => [5, 10, 15],
       FoodCat.nut => [15, 30, 50],
       FoodCat.grain || FoodCat.legume => [40, 60, 80],
-      FoodCat.meat || FoodCat.fish => [100, 150, 200],
+      FoodCat.meat || FoodCat.fish || FoodCat.indian => [100, 150, 200],
       _ when f.liquid => [200, 330, 500],
       _ => [50, 100, 200],
     };
@@ -2176,7 +2178,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           scrollDirection: Axis.horizontal,
           clipBehavior: Clip.none,
           children: [
-            for (final c in FoodCat.values) ...[
+            for (final c in foodCatOrder) ...[
               Pill(
                 label: catName(c),
                 bg: _cat == c ? gc.accentSoft : gc.bgRaised2,

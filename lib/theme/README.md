@@ -1,0 +1,29 @@
+# lib/theme: colours and type
+
+The design tokens. Screens ask for a role, such as "main button", never for a colour code.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `app_colors.dart` | `GymColors` for dark, black and light. Also the brand colours `kTrack` (blue), `kBib` (yellow), `kInk` and `kLaneLine`. |
+| `app_theme.dart` | Text styles: `AppTheme.f(size)` for most text, `d` for display, `s` for body text. |
+
+## Using it
+
+```dart
+final gc = context.gc;
+Text('Hello', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text));
+```
+
+| Token | Use |
+|---|---|
+| `bg`, `bgRaised`, `bgRaised2` | Page, card, control on a card |
+| `text`, `textSecondary`, `textTertiary` | Main, supporting, hint |
+| `ember`, `onEmber` | Main button and selected state, and the text on it |
+| `accent` | Icons, links, first chart line |
+| `sage`, `warn`, `danger`, `info` | Good, careful, destructive, neutral information |
+
+Text of 24 px and more switches to the wide display font on its own. Scripts the main font lacks fall back to Nunito.
+
+`test/training_form_test.dart` fails if a colour drops below readable contrast. The reasons behind the design are in [`docs/DESIGN.md`](../../docs/DESIGN.md).

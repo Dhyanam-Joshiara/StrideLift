@@ -32,6 +32,7 @@ import '../screens/routines_screen.dart';
 import '../screens/form_screen.dart';
 import '../screens/run_screen.dart';
 import '../screens/session_screen.dart';
+import '../screens/split_screen.dart';
 import '../screens/start_sheet.dart';
 import '../screens/awards_screen.dart';
 import '../screens/moments_screen.dart';
@@ -780,6 +781,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const RoutesScreen();
       case 'run':
         return const RunScreen();
+      case 'split':
+        return const SplitScreen();
       case 'form':
         return const FormScreen();
       case 'wellness':
@@ -971,6 +974,11 @@ class _ParkedPill extends StatelessWidget {
 void playWorkout(BuildContext context) {
   if (fit.sessionParked) {
     fit.stepBackIntoSession();
+    return;
+  }
+  final pick = fit.dayPick;
+  if (pick != null) {
+    startSplitDay(context, pick);
     return;
   }
   final planned = fit.todayRoutine;

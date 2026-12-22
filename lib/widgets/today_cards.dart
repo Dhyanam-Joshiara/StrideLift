@@ -3,6 +3,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../screens/run_screen.dart';
+import '../screens/split_screen.dart' show splitDayTitle;
 import '../screens/wellness_screen.dart';
 import '../services/run_tracker.dart';
 import '../state/fit_state.dart';
@@ -33,13 +34,16 @@ class CoachCard extends StatelessWidget {
     final coach = fit.coach;
     if (coach == null) return const SizedBox.shrink();
     final routine = fit.todayRoutine;
-    final focus = routine != null && routine.exerciseIds.isNotEmpty
+    final split = fit.dayPick ?? (routine == null ? fit.todaySplit : null);
+    final focus = split != null
+        ? splitDayTitle(split)
+        : routine != null && routine.exerciseIds.isNotEmpty
         ? fit.routineTitle(routine)
         : fit.suggestedFocus.muscles.map(t.muscle).join(', ');
     final (title, body, icon, tint) = switch (coach.load) {
       CoachLoad.rest => (t.coachRest, t.coachRestBody, PhosphorIconsFill.bed, gc.info),
       CoachLoad.light => (t.coachLight, t.coachLightBody, PhosphorIconsFill.feather, gc.warn),
-      CoachLoad.ready => (t.coachReady, t.coachReadyBody(focus), PhosphorIconsFill.lightning, gc.sage),
+      CoachLoad.ready => (t.coachReady, split?.isRest ?? false ? t.coachReadyRest : t.coachReadyBody(focus), PhosphorIconsFill.lightning, gc.sage),
     };
     return SoftCard(
       borderColor: Colors.transparent,

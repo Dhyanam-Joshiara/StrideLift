@@ -14,6 +14,8 @@ A free Android app that keeps lifting, running, food, sleep and mood in one plac
 - **Other sports**, logged with time and distance, with calories estimated from your weight
 - **Sleep and mood** logs with trends
 - **Today's coach**: suggests train, go easy or rest from your sleep, mood, recent training and running load, and says why
+- **Your own split**: two muscles a day, push pull legs, upper lower, full body or your own mix with runs and badminton. Any day can be changed on the day
+- **112 Indian foods** with katori and per-piece portions, from roti and dal to dosa and jalebi, with Hindi names
 - **Google Drive backup** to your own account, in a folder only this app can open
 
 ## What comes from GymMane
@@ -26,6 +28,22 @@ A free Android app that keeps lifting, running, food, sleep and mood in one plac
 ## Your data
 
 Everything is stored on the phone. There is no StrideLift account and no StrideLift server. If you turn on Google Drive backup, a copy goes to your own Drive and nowhere else.
+
+## Find your way around
+
+Every folder has its own README.
+
+| Folder | What is inside |
+|---|---|
+| [`lib/`](lib/README.md) | The app: screens, state, services. **Start here** |
+| [`assets/`](assets/README.md) | Pictures, sounds, fonts, the food list |
+| [`test/`](test/README.md) | Automated checks |
+| [`tools/`](tools/README.md) | Scripts that prepare foods and drawings |
+| [`android/`](android/README.md) | Android project, permissions, signing |
+| [`docs/`](docs/README.md) | Design, Google Drive setup, research |
+| [`packages/sync/`](packages/sync/README.md) | Merging data from two devices |
+| [`wear/`](wear/README.md), [`ios/`](ios/README.md) | Watch and iPhone, not tested yet |
+| [`web/`](web/README.md), [`server/`](server/README.md), [`selfhost/`](selfhost/README.md), [`mcp/`](mcp/README.md) | Optional extras from GymMane, not tested yet |
 
 ## Build it
 

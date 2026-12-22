@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState {
+mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState, TimelineState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
     final pool = kExercises.where((e) => e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e));
@@ -2250,6 +2250,14 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   bool get trainedToday => _sessionsOnDay(todayDate()).isNotEmpty;
 
   ({String title, String subtitle, List<String> muscles}) get suggestedFocus {
+    final split = todaySplit;
+    if (split != null && split.muscles.isNotEmpty) {
+      return (
+        title: split.muscles.take(2).map(t.muscle).join(' + '),
+        subtitle: split.muscles.map(t.muscle).join(' · '),
+        muscles: split.muscles,
+      );
+    }
     final table = {
       'push': (title: t.pushDay, subtitle: t.pushFocus, muscles: ['chest', 'shoulders', 'triceps']),
       'pull': (title: t.pullDay, subtitle: t.pullFocus, muscles: ['back', 'biceps', 'trapezius']),

@@ -26,3 +26,17 @@ pizza	Margherita pizza	Pizza margarita	pizza-dough:120 tomato-sauce:50 mozzarell
 chicken-wrap	Chicken wrap	Wrap de pollo	tortilla:60 chicken-breast:100 lettuce:30 tomato:40 cheddar-cheese:20
 ham-sandwich	Serrano ham baguette	Bocadillo de jamón	baguette:100 serrano-ham:40 tomato:30 olive-oil:5
 ham-cheese-toastie	Ham and cheese toastie	Sándwich mixto	white-bread:60 sandwich-meat:30 thin-sliced-cheese:20 butter:5
+dal-chawal	Dal chawal	Dal con arroz	steamed-rice:200 dal-tadka:200
+rajma-chawal	Rajma chawal	Rajma con arroz	steamed-rice:200 rajma:200
+chole-bhature	Chole bhature	Chole con bhatura	bhatura:180 chole:200
+roti-sabzi	Roti and sabzi	Roti con verduras	roti:80 aloo-gobi:150
+roti-dal	Roti and dal	Roti con dal	roti:80 dal-tadka:150
+roti-paneer	Roti with paneer butter masala	Roti con paneer butter masala	roti:80 paneer-butter-masala:150
+roti-chicken	Roti with chicken curry	Roti con curry de pollo	roti:80 chicken-curry:200
+veg-thali	Veg thali	Thali vegetariano	roti:80 steamed-rice:150 dal-tadka:150 mixed-veg:120 dahi:100
+chicken-thali	Chicken thali	Thali de pollo	roti:80 steamed-rice:150 dal-tadka:100 chicken-curry:150 raita:100
+idli-sambar	Idli sambar	Idli con sambar	idli:120 sambar:150 coconut-chutney:20
+dosa-sambar	Masala dosa and sambar	Masala dosa con sambar	masala-dosa:180 sambar:150 coconut-chutney:20
+paratha-dahi	Aloo paratha with dahi	Aloo paratha con yogur	aloo-paratha:240 dahi:100
+biryani-raita	Chicken biryani and raita	Biryani de pollo con raita	chicken-biryani:300 raita:100
+poha-chai	Poha and chai	Poha con chai	poha:150 masala-chai:150

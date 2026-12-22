@@ -24,7 +24,7 @@ final List<String> kLoggableSports = [
   ...kSportIcons.keys,
 ];
 
-IconData _iconOf(String id) => switch (id) {
+IconData loggableSportIcon(String id) => switch (id) {
       'outdoor-run' => PhosphorIconsRegular.personSimpleRun,
       'outdoor-walk' => PhosphorIconsRegular.personSimpleWalk,
       'outdoor-hike' => PhosphorIconsRegular.personSimpleHike,
@@ -35,15 +35,17 @@ IconData _iconOf(String id) => switch (id) {
 
 const _withDistance = {'outdoor-run', 'outdoor-walk', 'outdoor-hike', 'outdoor-cycling', 'swim', 'skiing'};
 
-void showLogSportSheet(BuildContext context) => showAppSheet<void>(
+void showLogSportSheet(BuildContext context, {String? sport}) => showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => const LogSportSheet(),
+      builder: (_) => LogSportSheet(sport: sport),
     );
 
 class LogSportSheet extends StatefulWidget {
-  const LogSportSheet({super.key});
+  const LogSportSheet({super.key, this.sport});
+
+  final String? sport;
 
   @override
   State<LogSportSheet> createState() => _LogSportSheetState();
@@ -51,7 +53,7 @@ class LogSportSheet extends StatefulWidget {
 
 class _LogSportSheetState extends State<LogSportSheet> {
   final _distance = TextEditingController();
-  String _id = 'football';
+  late String _id = widget.sport ?? 'football';
   int _minutes = 60;
   DateTime _end = DateTime.now();
 
@@ -112,7 +114,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
                 decoration: BoxDecoration(
                     color: id == _id ? gc.ember : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(_iconOf(id), size: 17, color: id == _id ? gc.onEmber : gc.text),
+                  Icon(loggableSportIcon(id), size: 17, color: id == _id ? gc.onEmber : gc.text),
                   const SizedBox(width: 8),
                   Text(t.catalogName(id, fit.exerciseById(id)?.name ?? id),
                       style: AppTheme.f(13.5, weight: FontWeight.w700, color: id == _id ? gc.onEmber : gc.text)),

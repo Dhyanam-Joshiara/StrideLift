@@ -1,0 +1,95 @@
+# lib/screens: full pages and their sheets
+
+One file per page. A page reads from `fit`, shows it, and calls a method when something is tapped. Sums belong in `lib/state`, not here.
+
+## Home and starting a workout
+
+| File | What it does |
+|---|---|
+| `home_screen.dart` | Today: the main card, coach, week, sleep, runs, food and routines. |
+| `split_screen.dart` | The "What are you training today?" sheet and the weekly split editor. |
+| `start_sheet.dart` | The sheet behind the start button. |
+| `train_screen.dart` | Choosing muscles on the body map, then exercises. |
+| `onboarding_screen.dart` | First run. |
+
+## During and after a workout
+
+| File | What it does |
+|---|---|
+| `session_screen.dart` | The live workout: sets, rest timer, finish page. |
+| `session_photos.dart` | Photos taken during a workout. |
+| `workout_view_screen.dart` | One finished workout. |
+| `history_screen.dart` | All finished workouts. |
+| `circuit_screen.dart` | Timed circuits. |
+
+## Running and sports
+
+| File | What it does |
+|---|---|
+| `run_screen.dart` | GPS tracking: choose, record, pause, finish. |
+| `interval_sheet.dart` | Choosing guided intervals, and the banner during a run. |
+| `form_screen.dart` | Training load: fitness, fatigue and weekly distance. |
+| `log_sport_sheet.dart` | Logging badminton, football and other sports by hand. |
+| `routes_screen.dart` | Saved routes and fastest times. |
+
+## Exercises and routines
+
+| File | What it does |
+|---|---|
+| `exercises_screen.dart` | The library with search and filters. |
+| `exercise_detail_screen.dart` | One exercise: animation, steps, history, records. |
+| `routines_screen.dart` | Routines, folders, weekly plan, templates. |
+| `routine_edit_screen.dart` | Editing a routine. |
+| `ladder_sheet.dart` | Exercises ordered from easy to hard. |
+| `places_screen.dart` | Gyms and equipment. |
+| `ai_plan_screen.dart` | Asking any chatbot for a plan by copy and paste. |
+| `plan_import_sheet.dart` | Importing a shared plan. |
+
+## Food, sleep and recovery
+
+| File | What it does |
+|---|---|
+| `nutrition_screen.dart` | The food page. Its parts are in [`nutrition/`](nutrition/README.md). |
+| `wellness_screen.dart` | Sleep and mood. |
+| `recovery_screen.dart`, `recovery_player.dart` | Recovery sessions and their guided timer. |
+| `pressure_screen.dart` | Blood pressure from Health Connect. |
+
+## Progress
+
+| File | What it does |
+|---|---|
+| `progress_screen.dart` | Charts, records, muscle map, bodyweight. |
+| `trend_screen.dart` | One value over time, in detail. |
+| `compare_screen.dart` | Two progress photos side by side. |
+| `timeline_screen.dart` | Progress photos. |
+| `measures_screen.dart` | Body measurements. |
+| `awards_screen.dart` | Medals. |
+| `recap_screen.dart` | The month or year as a story. |
+
+## Sharing
+
+| File | What it does |
+|---|---|
+| `share_sheet.dart` | Share cards. |
+| `sticker_screen.dart` | Workout stickers to put on a photo. |
+| `strava_sheet.dart` | Exporting a workout for Strava. |
+
+## Profile, tools and settings
+
+| File | What it does |
+|---|---|
+| `profile_screen.dart` | Profile page. |
+| `settings_screen.dart` | All settings and their search. |
+| `about_screen.dart` | Version, licence and the credit to GymMane. The credit is required by the licence. |
+| `help_topics.dart` | Answers shown in settings search. |
+| `tools_screen.dart`, `tool_detail_screen.dart` | Calculators: one-rep max, plates, calories and more. |
+| `notes_screen.dart`, `note_edit_screen.dart` | Journal. |
+| `moments_screen.dart` | Photo moments. |
+| `gym_pass_screen.dart` | Membership codes. |
+
+## Conventions
+
+- Text comes from `t.someKey`, never typed in a widget. A test checks this.
+- Buttons are at least 44 px high, and icon-only buttons have a `Semantics` label.
+- A choice opens a bottom sheet with `showAppSheet`. A place you stay in is a page.
+- Check a new page at 320 px wide and with large text. `test/split_test.dart` shows how.

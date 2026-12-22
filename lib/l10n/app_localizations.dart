@@ -19741,6 +19741,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Routes and fastest times'**
   String get formBests;
+
+  /// No description provided for @catIndian.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian'**
+  String get catIndian;
+
+  /// No description provided for @portionBowl.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 katori} other{{count} katoris}}'**
+  String portionBowl(int count);
+
+  /// No description provided for @setPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push'**
+  String get setPush;
+
+  /// No description provided for @setPull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull'**
+  String get setPull;
+
+  /// No description provided for @setLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'Legs'**
+  String get setLegs;
+
+  /// No description provided for @setUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper body'**
+  String get setUpper;
+
+  /// No description provided for @setLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower body'**
+  String get setLower;
+
+  /// No description provided for @setFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full body'**
+  String get setFull;
+
+  /// No description provided for @setArms.
+  ///
+  /// In en, this message translates to:
+  /// **'Arms'**
+  String get setArms;
+
+  /// No description provided for @setCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Core'**
+  String get setCore;
+
+  /// No description provided for @splitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My weekly split'**
+  String get splitTitle;
+
+  /// No description provided for @splitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a split to start from, then change any day. You can always train something else on the day.'**
+  String get splitHint;
+
+  /// No description provided for @splitAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest for me'**
+  String get splitAuto;
+
+  /// No description provided for @splitAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen each day from what you trained and what has recovered'**
+  String get splitAutoHint;
+
+  /// No description provided for @splitTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Two muscles a day'**
+  String get splitTwo;
+
+  /// No description provided for @splitPpl6.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, pull, legs twice'**
+  String get splitPpl6;
+
+  /// No description provided for @splitPpl3.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, pull, legs once'**
+  String get splitPpl3;
+
+  /// No description provided for @splitUl.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper and lower'**
+  String get splitUl;
+
+  /// No description provided for @splitOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One body part a day'**
+  String get splitOne;
+
+  /// No description provided for @splitFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full body'**
+  String get splitFull;
+
+  /// No description provided for @splitMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifting, runs and badminton'**
+  String get splitMix;
+
+  /// No description provided for @splitCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'My own mix'**
+  String get splitCustom;
+
+  /// No description provided for @splitMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} +{count}'**
+  String splitMore(String names, int count);
+
+  /// No description provided for @splitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week'**
+  String get splitDays;
+
+  /// No description provided for @splitDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to change its muscles, cardio or sports.'**
+  String get splitDaysHint;
+
+  /// No description provided for @splitAutoDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested on the day'**
+  String get splitAutoDay;
+
+  /// No description provided for @splitRoutineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If a day has a routine in your weekly plan, the routine is shown first.'**
+  String get splitRoutineNote;
+
+  /// No description provided for @splitRestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned. Recovery counts too.'**
+  String get splitRestHint;
+
+  /// No description provided for @splitSportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No lifting planned today.'**
+  String get splitSportHint;
+
+  /// No description provided for @splitStartSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {sport}'**
+  String splitStartSport(String sport);
+
+  /// No description provided for @splitReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your own mix?'**
+  String get splitReplaceTitle;
+
+  /// No description provided for @splitReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The week you put together will be replaced by this split.'**
+  String get splitReplaceBody;
+
+  /// No description provided for @splitReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get splitReplace;
+
+  /// No description provided for @pickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you training today?'**
+  String get pickTitle;
+
+  /// No description provided for @pickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose as many as you like and mix freely.'**
+  String get pickHint;
+
+  /// No description provided for @pickQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick picks'**
+  String get pickQuick;
+
+  /// No description provided for @pickMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles'**
+  String get pickMuscles;
+
+  /// No description provided for @pickSports.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio and sports'**
+  String get pickSports;
+
+  /// No description provided for @pickMoreSports.
+  ///
+  /// In en, this message translates to:
+  /// **'More sports'**
+  String get pickMoreSports;
+
+  /// No description provided for @pickOwnExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick exercises myself'**
+  String get pickOwnExercises;
+
+  /// No description provided for @pickOwnExercisesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Build today\'s workout from the full list'**
+  String get pickOwnExercisesHint;
+
+  /// No description provided for @pickBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to my plan'**
+  String get pickBack;
+
+  /// No description provided for @pickUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for today'**
+  String get pickUse;
+
+  /// No description provided for @pickRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it a rest day'**
+  String get pickRest;
+
+  /// No description provided for @pickSaveDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Save day'**
+  String get pickSaveDay;
+
+  /// No description provided for @pickChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get pickChange;
+
+  /// No description provided for @pickedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pick'**
+  String get pickedToday;
+
+  /// No description provided for @coachReadyRest.
+  ///
+  /// In en, this message translates to:
+  /// **'You are recovered. Enjoy the rest day, or tap Change if you feel like training.'**
+  String get coachReadyRest;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

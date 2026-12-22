@@ -1,0 +1,54 @@
+# android: the Android side
+
+The project that becomes the APK, and the Kotlin code for things Flutter cannot do alone.
+
+| Path | What it is |
+|---|---|
+| `app/build.gradle.kts` | Package id `com.stridelift.app`, Android 7.0 or newer, signing |
+| `app/src/main/AndroidManifest.xml` | Permissions, widgets, services, icon variants |
+| `app/src/main/kotlin/com/gymmane/app/` | Kotlin code, listed below |
+| `app/src/main/res/` | Icons, widget layouts, native texts |
+| `key.properties`, `app/*.jks` | Signing key. **Never commit these.** Git ignores them |
+
+The Kotlin package keeps its old name, `com.gymmane.app`. Phones only see `com.stridelift.app`.
+
+## Kotlin files
+
+| File | What it does |
+|---|---|
+| `MainActivity` | Starts the app and connects the channels |
+| `GymManeApplication`, `GraphicsMode` | Start-up, and a safer renderer after graphics crashes |
+| `LiveNotifier`, `LiveService` | Live workout notification with buttons |
+| `HealthBridge` | Health Connect |
+| `HeartBridge`, `StrapBridge`, `LibrePodsBridge` | Heart rate from the watch, a strap or earbuds |
+| `VoiceBridge`, `SoundBridge` | Speech and notification sounds |
+| `BackupBridge` | Reads and writes the backup folder the user chose |
+| `VideoBridge`, `StoryBridge` | Share videos and Instagram stories |
+| `ShakeBridge` | Movement for the drink animations |
+| `NfcBridge`, `QuickTiles` | NFC tags and Quick Settings tiles |
+| `AppIconBridge` | Switches the launcher icon |
+| `ThemedWidget` | Shared base of the widgets |
+| `TodayWidgetProvider`, `WeekWidgetProvider`, `StatsWidgetProvider`, `HeatmapWidgetProvider`, `BodyWidgetProvider`, `MusclesWidgetProvider`, `NutritionWidgets` | Home screen widgets |
+| `GymTileService`, `GymComplicationService`, `WearSurfaces`, `WearOngoing`, `WatchLinkBridge` | Wear OS tile, watch face, ongoing workout and the link to the phone |
+
+GPS and Google sign-in come from Flutter packages, so there is no Kotlin for them here.
+
+## Why the app asks for each permission
+
+| Permission | Used for |
+|---|---|
+| Location | Recording runs. Asked when you start one |
+| Foreground service | Recording and timers with the screen off |
+| Internet | Google Drive backup, only if connected |
+| Notifications, exact alarms | Rest timer and reminders |
+| Health Connect | Steps, sleep, heart rate and more, each one optional |
+| Bluetooth | Heart rate strap and watch |
+| NFC | Opening today's workout from a tag |
+
+## Building
+
+```
+flutter build apk --release --target-platform android-arm64
+```
+
+To sign with the real key, put `key.properties` here and `stridelift-release.jks` in `app/`. Every update must use the same key, or phones refuse to install it. **If the key is lost, people cannot update.**

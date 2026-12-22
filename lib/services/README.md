@@ -1,0 +1,109 @@
+# lib/services: talking to the outside
+
+Everything that touches the phone, files or the network. Screens never call the phone directly; they go through a service, so tests can replace it.
+
+## Runs with GPS
+
+| File | What it does |
+|---|---|
+| `run_source.dart` | Asks for location permission and streams positions. The only file that uses the GPS package. |
+| `run_tracker.dart` | Turns positions into distance, pace and splits. Filters bad positions, follows the interval plan. |
+| `run_journal.dart` | Writes each position to a file during a run, so a crash loses nothing. |
+| `route_import.dart` | Adds GPX files as routes. |
+| `gpx_file.dart` | Reads GPX. |
+
+## Saving and backup
+
+| File | What it does |
+|---|---|
+| `local_store.dart` | Reads and writes the app's data on the phone. |
+| `media_store.dart` | Photos and videos. |
+| `backup_zip.dart` | Builds, checks, restores and merges backup files. |
+| `auto_backup.dart` | Automatic copies to a folder, and syncing through it. |
+| `drive_client.dart` | The few Google Drive calls we need, with clear errors. |
+| `drive_backup.dart` | Connecting, daily copies, pruning and restoring from Google Drive. |
+| `merged_ids.dart` | Moves old exercise ids to new ones when loading. |
+
+## Importing and exporting
+
+| File | What it does |
+|---|---|
+| `workout_import.dart` | Reads CSV and JSON from Strong, Hevy, Liftosaur, JEFIT and others. |
+| `exercise_match.dart` | Matches a foreign exercise name to ours. |
+| `fitnotes_backup.dart`, `flex_backup.dart`, `gymkeeper_backup.dart` | Read the backups of those apps. |
+| `sqlite_reader.dart`, `realm_reader.dart` | Read database files without native code. |
+| `fit_file.dart`, `fit_export.dart` | Read and write Garmin `.fit` files. |
+| `plan_share.dart` | Share a routine as a small file, and read one back. |
+| `plan_pdf.dart`, `report_pdf.dart`, `report_content.dart` | Draw plans and reports as PDF. |
+| `file_share.dart`, `gallery.dart` | Send a file to another app, or save it to the gallery. |
+| `incoming_share.dart` | Receives text shared into the app. |
+
+## Food
+
+| File | What it does |
+|---|---|
+| `food_library.dart` | Loads `assets/data/foods.tsv` and `dishes.tsv`, and searches them in any language. |
+| `meal_ai.dart` | Builds a request for any chatbot and reads the pasted answer. It never contacts one itself. |
+
+## Timers, sound and reminders
+
+| File | What it does |
+|---|---|
+| `rest_alarm.dart` | Rest timer alarm. |
+| `beeper.dart` | Beeps during timed sets. |
+| `alarm_store.dart` | The user's own alarm sounds. |
+| `notif_sound.dart` | Notification sounds. |
+| `voice_coach.dart` | Speaks with the phone's voice. Used for rests, kilometres and intervals. |
+| `train_reminder.dart`, `supplement_reminder.dart`, `progress_reminder.dart` | Scheduled reminders. |
+
+## Heart rate, health and watch
+
+| File | What it does |
+|---|---|
+| `health_steps.dart`, `health_metrics.dart` | Health Connect on Android, Apple Health on iOS. |
+| `heart_rate.dart` | Bluetooth heart rate straps and the watch sensor. |
+| `librepods_hrm.dart` | Heart rate from earbuds through LibrePods. |
+| `watch_link.dart`, `watch_phone.dart` | Bluetooth link between phone and watch. |
+
+## Widgets, notifications and tiles
+
+| File | What it does |
+|---|---|
+| `home_widget_bridge.dart`, `nutrition_widgets.dart` | Home screen widgets. |
+| `live_channel.dart`, `live_workout.dart`, `live_recovery.dart` | The live notification during a workout or recovery session. |
+| `quick_tiles.dart` | Quick Settings tiles. |
+| `nfc_tags.dart` | Opens today's workout from an NFC tag. |
+
+## Pictures
+
+| File | What it does |
+|---|---|
+| `sticker_cutout.dart` | Cuts a person out of a photo, on the phone. |
+| `video_export.dart` | Writes a share card as a video. |
+| `instagram_story.dart` | Sends a card to Instagram stories. |
+| `pass_scan.dart` | Reads a QR code from a picture. |
+
+## Phone details
+
+| File | What it does |
+|---|---|
+| `host.dart` | Whether we are on Android, iOS or neither. |
+| `device_kind.dart` | Whether the phone is slow, to use lighter effects. |
+| `graphics_mode.dart` | Falls back to a safer renderer after graphics crashes. |
+| `screen_awake.dart` | Keeps the screen on. |
+| `headphones.dart` | Whether headphones are connected. |
+| `app_icon.dart` | Changes the launcher icon. |
+| `community_apps.dart` | Opens the community barcode scanner. Switched off in StrideLift. |
+| `trend_math.dart` | Straight-line fit for trend charts. |
+
+## Talking to Android
+
+Most services use a `MethodChannel` such as `gymmane/voice`. The other side is a Kotlin file in `android/app/src/main/kotlin`. Both sides must use the same channel name.
+
+## The network
+
+Only `drive_client.dart` uses the internet, and only after the user connects Google Drive. The web version also talks to its own server through `server/`. Keep it that way.
+
+## Testing
+
+Services that touch the phone can be replaced in tests: `RunSource`, `RunJournal` and `DriveKeys` are interfaces, and `DriveClient` accepts a fake web client. See `test/run_tracker_test.dart` and `test/drive_backup_test.dart`.

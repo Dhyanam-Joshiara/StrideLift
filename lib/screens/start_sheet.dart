@@ -74,6 +74,10 @@ class StartSheet extends StatelessWidget {
                   const SizedBox(height: 8),
                   _option(context, gc, PhosphorIconsRegular.person, t.chooseFocusOption,
                       () => fit.startWorkout(null, day)),
+                  if (day == null) ...[
+                    const SizedBox(height: 8),
+                    _option(context, gc, PhosphorIconsRegular.calendarDots, t.splitTitle, fit.goSplit),
+                  ],
                 ],
               ),
             ),

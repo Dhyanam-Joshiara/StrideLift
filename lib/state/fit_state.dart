@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:app_settings/app_settings.dart';
-import 'package:flutter/foundation.dart' show listEquals, setEquals;
+import 'package:flutter/foundation.dart' show listEquals, setEquals, mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sync/detailed_muscles.dart';
@@ -29,6 +29,7 @@ import '../models/progress_shot.dart';
 import '../models/interval_plan.dart';
 import '../models/recovery.dart';
 import '../models/route_track.dart';
+import '../models/split.dart';
 import '../models/wellness.dart';
 import '../models/workout.dart';
 import '../services/alarm_store.dart';
@@ -70,6 +71,7 @@ part 'recovery_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
 part 'settings_state.dart';
+part 'split_state.dart';
 part 'stats_state.dart';
 part 'steps_state.dart';
 part 'timeline_state.dart';
@@ -78,7 +80,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
   FitState() {
     setLoad = loadOf;
   }
@@ -221,6 +223,7 @@ class FitState extends FitCore
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
       runPlan = IntervalPlan.fromJson(data['runPlan']);
+      loadSplit(data['split']);
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       _restoreLiveSession(data);
@@ -795,6 +798,7 @@ class FitState extends FitCore
         'steps': stepsJson(),
         'recovery': recoveryJson(),
         'wellness': wellnessJson(),
+        'split': ?splitJson(),
         if (runPlan != null) 'runPlan': runPlan!.toJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
         'health': healthJson(),
@@ -878,6 +882,7 @@ class FitState extends FitCore
     loadRecovery(null);
     loadWellness(null);
     runPlan = null;
+    loadSplit(null);
     recoveryLive = null;
     syncRecoveryNotice();
     loadHealth(null);
@@ -1117,6 +1122,7 @@ class FitState extends FitCore
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
     runPlan = IntervalPlan.fromJson(map['runPlan']);
+    loadSplit(map['split']);
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     _seedCalculatorsFromProfile();

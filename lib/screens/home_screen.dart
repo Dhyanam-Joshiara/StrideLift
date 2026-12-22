@@ -31,6 +31,8 @@ import '../widgets/snow.dart';
 import '../widgets/year_card.dart';
 import 'progress_screen.dart';
 import 'routines_screen.dart';
+import 'log_sport_sheet.dart' show loggableSportIcon;
+import 'split_screen.dart';
 import 'start_sheet.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -461,18 +463,33 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _hero(BuildContext context, GymColors gc) {
-    final resting = fit.restingToday;
+    final split = fit.dayPick ?? (fit.todayRoutine == null && !fit.rotating ? fit.todaySplit : null);
+    final resting = split == null && fit.restingToday;
     final next = resting && !fit.rotating ? fit.nextPlannedAfter(todayDate()) : null;
     final rest = !resting ? null : next?.routine ?? fit.rotationUpcoming;
-    final routine = fit.rotating ? rest ?? fit.todayRoutine : fit.todayRoutine;
+    final routine = split != null
+        ? null
+        : fit.rotating
+            ? rest ?? fit.todayRoutine
+            : fit.todayRoutine;
     final focus = fit.suggestedFocus;
     final isRoutine = routine != null && routine.exerciseIds.isNotEmpty;
-    final label = rest != null
+    final off = split?.isRest ?? false;
+    final sportOnly = split != null && split.muscles.isEmpty && !off;
+    final label = split != null
+        ? (fit.dayPick != null ? t.pickedToday : splitName(fit.splitId))
+        : rest != null
         ? (fit.rotating ? t.rotationTitle : t.weeklyPlan)
         : isRoutine
             ? t.todaysRoutine
             : t.todaysFocus;
-    final title = rest != null
+    final title = split != null
+        ? (off
+            ? t.restDayShort
+            : split.muscles.isEmpty
+                ? split.sports.map(sportName).join(' + ')
+                : musclesTitle(split.muscles))
+        : rest != null
         ? t.restDayShort
         : isRoutine
             ? fit.routineTitle(routine)
@@ -481,7 +498,13 @@ class HomeScreen extends StatelessWidget {
     final done = rest == null && isRoutine && fit.pendingRoutinesOn(todayDate()).isEmpty;
     final logged = done ? fit.sessionsOn(todayDate()) : const <LoggedSession>[];
     final doneSession = logged.where((s) => s.routineId == routine!.id).firstOrNull ?? logged.firstOrNull;
-    final subtitle = rest != null
+    final subtitle = off
+        ? t.splitRestHint
+        : sportOnly
+        ? t.splitSportHint
+        : split != null
+        ? '${split.muscles.map(t.muscle).join(' · ')} · ${t.exerciseCount(fit.getFilteredExercises(split.muscles).length)}'
+        : rest != null
         ? [
             t.rotationRestUpNext(fit.routineTitle(rest)),
             if (next != null)
@@ -514,7 +537,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             Positioned.fill(child: TrackLanes(progress: fit.goalPct / 100)),
             Padding(
-              padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+              padding: const EdgeInsets.fromLTRB(22, 12, 14, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -528,15 +551,21 @@ class HomeScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 7),
                     ],
-                    if (rest != null) ...[
+                    if (rest != null || off) ...[
                       Icon(PhosphorIconsFill.bed, size: 14, color: kBib),
                       const SizedBox(width: 7),
                     ],
-                    Text(label.toUpperCase(),
-                        style: AppTheme.f(10.5,
-                            weight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.85), letterSpacing: 1.4)),
+                    Expanded(
+                      child: Text(label.toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.f(10.5,
+                              weight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.85), letterSpacing: 1.4)),
+                    ),
+                    const SizedBox(width: 8),
+                    _heroChip(PhosphorIconsBold.swap, t.pickChange, () => showDayPickSheet(context)),
                   ]),
-                  const SizedBox(height: 9),
+                  const SizedBox(height: 4),
                   Padding(
                     padding: const EdgeInsets.only(right: 72),
                     child: Text(title,
@@ -563,19 +592,25 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ]),
                   const SizedBox(height: 18),
-                  Row(children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Row(children: [
                     Expanded(
                       child: PrimaryButton(
-                        label: rest != null
+                        label: sportOnly
+                            ? t.splitStartSport(sportName(split.sports.first))
+                            : rest != null || off
                             ? t.trainAnyway
                             : done
                                 ? t.trainAgain
                                 : t.startWorkout,
                         icon: Ic.play,
                         height: 52,
-                        bg: done || rest != null ? Colors.white.withValues(alpha: 0.18) : kBib,
-                        fg: done || rest != null ? Colors.white : kInk,
-                        onTap: next != null
+                        bg: done || rest != null || off ? Colors.white.withValues(alpha: 0.18) : kBib,
+                        fg: done || rest != null || off ? Colors.white : kInk,
+                        onTap: sportOnly
+                            ? () => startSport(context, split.sports.first)
+                            : off || next != null
                             ? () => showStartSheet(context)
                             : isRoutine
                                 ? () => fit.startRoutine(routine)
@@ -592,7 +627,19 @@ class HomeScreen extends StatelessWidget {
                         child: Icon(PhosphorIconsBold.dotsThree, size: 22, color: Colors.white),
                       ),
                     ],
-                  ]),
+                  ])),
+                  if (split != null && split.sports.length + (sportOnly ? 0 : 1) > 1) ...[
+                    const SizedBox(height: 10),
+                    Wrap(spacing: 8, runSpacing: 8, children: [
+                      for (final id in split.sports.skip(sportOnly ? 1 : 0))
+                        _heroChip(
+                            fit.sessionsOn(todayDate()).any((s) => s.exercises.any((e) => e.id == id))
+                                ? PhosphorIconsBold.check
+                                : loggableSportIcon(id),
+                            sportName(id),
+                            () => startSport(context, id)),
+                    ]),
+                  ],
                 ],
               ),
             ),
@@ -603,6 +650,27 @@ class HomeScreen extends StatelessWidget {
     if (doneSession == null) return card;
     return Pressable(scale: 0.98, onTap: () => fit.openWorkout(doneSession), child: card);
   }
+
+  Widget _heroChip(IconData icon, String label, VoidCallback onTap) => Semantics(
+        button: true,
+        child: Pressable(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Container(
+              height: 36,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration:
+                  BoxDecoration(color: Colors.white.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(10)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(icon, size: 15, color: Colors.white),
+                const SizedBox(width: 7),
+                Text(label, style: AppTheme.f(13, weight: FontWeight.w700, color: Colors.white)),
+              ]),
+            ),
+          ),
+        ),
+      );
 
   Widget _weekCard(BuildContext context, GymColors gc) {
     final card = SoftCard(

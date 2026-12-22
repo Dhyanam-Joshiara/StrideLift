@@ -2582,5 +2582,7 @@
   "dayTapHint": "ठीक करने के लिए किसी एक्सरसाइज़ या समय पर टैप करें।",
   "forgotEndTitle": "ख़त्म करना भूल गए?",
   "forgotEndBody": "आपका आख़िरी सेट {time} पर था। अगर आप वहीं रुके थे, तो वर्कआउट उसी समय ख़त्म करें ताकि अवधि सही रहे।",
-  "forgotEndAction": "{time} पर ख़त्म करें"
+  "forgotEndAction": "{time} पर ख़त्म करें",
+  "catIndian": "भारतीय",
+  "portionBowl": "{count, plural, one{1 कटोरी} other{{count} कटोरी}}"
 }

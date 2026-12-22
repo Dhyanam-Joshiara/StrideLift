@@ -217,7 +217,7 @@ double _num(Object? v) {
   return n.isFinite && n > 0 ? n : 0;
 }
 
-enum PortionKind { unit, slice, scoop, tbsp, tsp, cup, glass }
+enum PortionKind { unit, slice, scoop, tbsp, tsp, cup, glass, bowl }
 
 const kLibraryPrefix = 'a:';
 const kDishPrefix = 'd:';
@@ -226,7 +226,26 @@ bool isAssetPhoto(String photo) => photo.startsWith('asset:');
 
 String assetOfPhoto(String photo) => photo.substring(6);
 
-enum FoodCat { fruit, veg, meat, fish, egg, dairy, grain, bakery, legume, nut, oil, pantry, drink, sauce, spice }
+enum FoodCat { fruit, veg, meat, fish, egg, dairy, grain, bakery, legume, nut, oil, pantry, drink, sauce, spice, indian }
+
+const foodCatOrder = [
+  FoodCat.indian,
+  FoodCat.fruit,
+  FoodCat.veg,
+  FoodCat.meat,
+  FoodCat.fish,
+  FoodCat.egg,
+  FoodCat.dairy,
+  FoodCat.grain,
+  FoodCat.bakery,
+  FoodCat.legume,
+  FoodCat.nut,
+  FoodCat.oil,
+  FoodCat.pantry,
+  FoodCat.drink,
+  FoodCat.sauce,
+  FoodCat.spice,
+];
 
 class FoodGroup {
   FoodGroup(this.id, this.name);

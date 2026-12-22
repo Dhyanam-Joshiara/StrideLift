@@ -1,0 +1,78 @@
+# lib/state: what the app knows
+
+One object, `fit`, holds everything the app knows. Screens read from it and call its methods. It saves itself and tells the screens to redraw.
+
+## Core
+
+| File | What it does |
+|---|---|
+| `fit_state.dart` | Joins all the parts into `FitState`. Loading, saving, backup restore, reset and the route stack. |
+| `fit_core.dart` | Shared base: units, number formatting, the session list and `_remember()`, a cache for slow sums. |
+| `settings_state.dart` | Settings, theme, language and the order of the home cards. |
+
+## Training
+
+| File | What it does |
+|---|---|
+| `workout_state.dart` | The live workout: sets, rest, supersets, warm-ups, filing the session. |
+| `routines_state.dart` | Routines, weekly plan and rotations. |
+| `split_state.dart` | The weekly split and the pick for today. |
+| `library_state.dart` | Search, favourites, custom exercises, archived exercises. |
+| `circuit_state.dart` | Saved circuits. |
+| `places_state.dart` | Gyms and their equipment. |
+| `detailed_muscle_state.dart` | Finer muscle targets. |
+
+## Running and wellness
+
+| File | What it does |
+|---|---|
+| `activity_state.dart` | Filing GPS runs and other sports, weekly distance, training load. |
+| `wellness_state.dart` | Sleep, mood and `coach`, the train, light or rest suggestion. |
+| `steps_state.dart` | Daily steps. |
+| `health_state.dart` | Values read from Health Connect. |
+| `recovery_state.dart` | Recovery sessions and goals. |
+
+## Progress
+
+| File | What it does |
+|---|---|
+| `stats_state.dart` | Records, volume, calories, muscle recovery, streaks and `suggestedFocus`. |
+| `awards_state.dart` | Achievements and levels. |
+| `measures_state.dart` | Body measurements. |
+| `timeline_state.dart` | Progress photos and muscle history. |
+| `report_state.dart` | Numbers for the PDF and CSV reports. |
+| `tools_state.dart` | Calculators. |
+
+## Food and the rest
+
+| File | What it does |
+|---|---|
+| `nutrition_state.dart` | Food log, water, supplements, goals, meal plans, fasting. |
+| `notes_state.dart` | Journal. |
+| `moments_state.dart` | Photos of gym moments. |
+| `gym_pass_state.dart` | Membership passes. |
+
+## How it fits together
+
+`FitState` is a `ChangeNotifier` made of mixins. Every file here is a `part of 'fit_state.dart'`, so they share private members. A later mixin can use an earlier one, so the order in the `with` list matters.
+
+A change always follows the same steps:
+
+```dart
+void pickToday(SplitDay? day) {
+  _picked = day;          // 1. change the value
+  _persist();             // 2. save soon
+  notifyListeners();      // 3. redraw
+}
+```
+
+## How today's workout is chosen
+
+1. What the user picked for today (`dayPick`).
+2. A routine planned for today.
+3. The weekly split (`splitWeek`).
+4. The app's own suggestion, from the last session, habits and muscle recovery.
+
+## Where the data is
+
+One JSON text in the phone's preferences, written by `Store` in `lib/services/local_store.dart`. Photos are separate files. Slow sums use `_remember()`, which runs again only when sessions change.

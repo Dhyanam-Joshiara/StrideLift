@@ -11186,4 +11186,162 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get formBests => 'Routes and fastest times';
+
+  @override
+  String get catIndian => 'Indian';
+
+  @override
+  String portionBowl(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count katoris',
+      one: '1 katori',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setPush => 'Push';
+
+  @override
+  String get setPull => 'Pull';
+
+  @override
+  String get setLegs => 'Legs';
+
+  @override
+  String get setUpper => 'Upper body';
+
+  @override
+  String get setLower => 'Lower body';
+
+  @override
+  String get setFull => 'Full body';
+
+  @override
+  String get setArms => 'Arms';
+
+  @override
+  String get setCore => 'Core';
+
+  @override
+  String get splitTitle => 'My weekly split';
+
+  @override
+  String get splitHint =>
+      'Pick a split to start from, then change any day. You can always train something else on the day.';
+
+  @override
+  String get splitAuto => 'Suggest for me';
+
+  @override
+  String get splitAutoHint => 'Chosen each day from what you trained and what has recovered';
+
+  @override
+  String get splitTwo => 'Two muscles a day';
+
+  @override
+  String get splitPpl6 => 'Push, pull, legs twice';
+
+  @override
+  String get splitPpl3 => 'Push, pull, legs once';
+
+  @override
+  String get splitUl => 'Upper and lower';
+
+  @override
+  String get splitOne => 'One body part a day';
+
+  @override
+  String get splitFull => 'Full body';
+
+  @override
+  String get splitMix => 'Lifting, runs and badminton';
+
+  @override
+  String get splitCustom => 'My own mix';
+
+  @override
+  String splitMore(String names, int count) {
+    return '$names +$count';
+  }
+
+  @override
+  String get splitDays => 'Your week';
+
+  @override
+  String get splitDaysHint => 'Tap a day to change its muscles, cardio or sports.';
+
+  @override
+  String get splitAutoDay => 'Suggested on the day';
+
+  @override
+  String get splitRoutineNote => 'If a day has a routine in your weekly plan, the routine is shown first.';
+
+  @override
+  String get splitRestHint => 'Nothing planned. Recovery counts too.';
+
+  @override
+  String get splitSportHint => 'No lifting planned today.';
+
+  @override
+  String splitStartSport(String sport) {
+    return 'Start $sport';
+  }
+
+  @override
+  String get splitReplaceTitle => 'Replace your own mix?';
+
+  @override
+  String get splitReplaceBody => 'The week you put together will be replaced by this split.';
+
+  @override
+  String get splitReplace => 'Replace';
+
+  @override
+  String get pickTitle => 'What are you training today?';
+
+  @override
+  String get pickHint => 'Choose as many as you like and mix freely.';
+
+  @override
+  String get pickQuick => 'Quick picks';
+
+  @override
+  String get pickMuscles => 'Muscles';
+
+  @override
+  String get pickSports => 'Cardio and sports';
+
+  @override
+  String get pickMoreSports => 'More sports';
+
+  @override
+  String get pickOwnExercises => 'Pick exercises myself';
+
+  @override
+  String get pickOwnExercisesHint => 'Build today\'s workout from the full list';
+
+  @override
+  String get pickBack => 'Go back to my plan';
+
+  @override
+  String get pickUse => 'Use for today';
+
+  @override
+  String get pickRest => 'Make it a rest day';
+
+  @override
+  String get pickSaveDay => 'Save day';
+
+  @override
+  String get pickChange => 'Change';
+
+  @override
+  String get pickedToday => 'Your pick';
+
+  @override
+  String get coachReadyRest =>
+      'You are recovered. Enjoy the rest day, or tap Change if you feel like training.';
 }

@@ -1,0 +1,37 @@
+# Other projects we looked at
+
+Checked in December 2026. A licence decides what we may do: StrideLift is GPL-3.0, so MIT, Apache-2.0, Unlicense and GPL-3.0 code can be added, with credit. A project with **no licence** may not be copied at all, even when it is public.
+
+## Used in StrideLift
+
+| Project | Licence | What we took |
+|---|---|---|
+| [GymMane](https://github.com/InlitX/GymMane) | GPL-3.0 with an attribution term | The base of the app |
+| [health-app](https://github.com/shivamjaiswal011/health-app) | MIT | The method for working out Indian dishes from recipes, and about 25 starting recipes |
+
+## Ideas only, no code
+
+| Project | Licence | Idea |
+|---|---|---|
+| [openathlete](https://github.com/openathleteorg/openathlete) | AGPL-3.0 | Training load |
+| [Leafit](https://github.com/So1uv/Leafit) | GPL-3.0 | Guided intervals |
+| [openGym](https://github.com/DuarteSantos8/openGym) | AGPL-3.0 | Choosing between splits. Its exercise animations have a separate licence and must not be used |
+| [Plate](https://github.com/acara-app/plate) | O'Saasy, not open source in the usual sense | Food, sleep and mood in one place |
+
+## Good candidates for later
+
+| Project | Licence | What it could bring |
+|---|---|---|
+| [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker) | GPL-3.0, also Flutter | Barcode scanning with Open Food Facts. The best fit of all, but it needs the internet for each new product |
+| [free-exercise-db](https://github.com/yuhonas/free-exercise-db) | Unlicense | 800+ exercises with photos. We have 515, so mostly for filling gaps |
+| [Loop Habit Tracker](https://github.com/iSoron/uhabits) | GPL-3.0 | Ideas for habits and streaks |
+
+## Looked at and left out
+
+| Project | Why |
+|---|---|
+| [ifct2017](https://github.com/nodef/ifct2017) | India's official food tables, but AGPL-3.0, and raw ingredients rather than dishes |
+| [open-nutrition-engine](https://github.com/suryachalla/open-nutrition-engine) | 5,000 Indian foods, but no licence |
+| [x-diet-z](https://github.com/mohitkrnwd02-png/x-diet-z) | Built on the same official tables, and its AI needs a paid key |
+| Split planners found by search | No licence. Ours was written from scratch |
+| [TrackNetV3](https://github.com/qaz812345/TrackNetV3) and similar badminton projects | They analyse match videos on a powerful computer, not on a phone |

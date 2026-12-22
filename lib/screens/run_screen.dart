@@ -58,6 +58,8 @@ String runPaceText(double? secPerKm, RunActivity a) {
 class RunScreen extends StatefulWidget {
   const RunScreen({super.key});
 
+  static RunActivity? next;
+
   @override
   State<RunScreen> createState() => _RunScreenState();
 }
@@ -65,13 +67,14 @@ class RunScreen extends StatefulWidget {
 class _RunScreenState extends State<RunScreen> {
   RunTracker get run => RunTracker.instance;
 
-  RunActivity _picked = RunActivity.run;
+  RunActivity _picked = RunScreen.next ?? RunActivity.run;
   RunPermission? _problem;
   bool _busy = false;
 
   @override
   void initState() {
     super.initState();
+    RunScreen.next = null;
     run.onKm = (km, sec) {
       HapticFeedback.mediumImpact();
       if (fit.voiceCoach) unawaited(VoiceCoach.say(t.runKmSpoken(km, routeClock(sec)), fit.voiceLang ?? fit.language));

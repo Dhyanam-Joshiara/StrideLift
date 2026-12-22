@@ -88,6 +88,7 @@ String portionName(PortionKind k, [int n = 1]) => switch (k) {
       PortionKind.tsp => t.portionTsp(n),
       PortionKind.cup => t.portionCup(n),
       PortionKind.glass => t.portionGlass(n),
+      PortionKind.bowl => t.portionBowl(n),
     };
 
 String _servingLine(FoodEntry e, FoodItem? food) => fit.servingLabel(e);
@@ -155,7 +156,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
     if (!mounted) return;
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final photos = <(String, double)>[
-      for (final c in FoodCat.values) (catPhoto(c), 46),
+      for (final c in foodCatOrder) (catPhoto(c), 46),
       for (final f in fit.foodsByUse.take(8)) (f.photo, 62),
       for (final f in fit.recentLibraryFoods.take(8)) (f.photo, 62),
     ];
