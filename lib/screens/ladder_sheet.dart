@@ -136,7 +136,7 @@ class _LadderSheetState extends State<_LadderSheet> {
         padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
         decoration: BoxDecoration(
           color: here ? gc.sageSoft : gc.bgRaised2,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(children: [
           Container(
@@ -243,7 +243,7 @@ Future<Exercise?> _pickStep(BuildContext context, Exercise base, List<String> ta
                         onTap: () => Navigator.of(sheet).pop(e),
                         child: Container(
                           padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+                          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                           child: Row(children: [
                             SizedBox(width: 40, child: ExerciseMedia(ex: e, height: 40, radius: 9)),
                             const SizedBox(width: 12),

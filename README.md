@@ -1,5 +1,7 @@
 # StrideLift
 
+<img src="docs/icon.png" width="96" alt="StrideLift logo" />
+
 A free Android app that keeps lifting, running, food, sleep and mood in one place, and tells you what to train today.
 
 **Based on GymMane by InlitX.** StrideLift is a modified version of [GymMane](https://github.com/InlitX/GymMane), changed from December 2026 onwards. Most of the gym and food tracking is their work.
@@ -7,6 +9,8 @@ A free Android app that keeps lifting, running, food, sleep and mood in one plac
 ## What StrideLift adds
 
 - **GPS tracking** for runs, walks, hikes and rides: live distance, pace, kilometre splits, route and a crash-safe recording that survives the app being closed
+- **Guided intervals**: four run plans you can adjust, with spoken cues that work with the screen off
+- **Training load**: fitness against fatigue, so you can see when you are building up too fast
 - **Other sports**, logged with time and distance, with calories estimated from your weight
 - **Sleep and mood** logs with trends
 - **Today's coach**: suggests train, go easy or rest from your sleep, mood, recent training and running load, and says why

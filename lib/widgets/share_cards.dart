@@ -38,7 +38,7 @@ class ShareCard extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: [gc.bgRaised, Color.lerp(gc.bgRaised, gc.bg, 0.7)!],
         ),
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -259,7 +259,7 @@ class ShareCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: gc.bgRaised2,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
       ),
       clipBehavior: Clip.antiAlias,
       child: path == null

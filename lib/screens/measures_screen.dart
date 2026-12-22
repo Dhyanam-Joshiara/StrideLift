@@ -178,7 +178,7 @@ class _MeasureTile extends StatelessWidget {
     return Pressable(
       onTap: () => fit.isPressure(measureKey) ? openPressureScreen(context) : showMeasureSheet(context, measureKey),
       child: SoftCard(
-        radius: 16,
+        radius: 12,
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -457,7 +457,7 @@ class _MeasureSheetState extends State<_MeasureSheet> {
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
           decoration: BoxDecoration(
             color: on ? gc.bgRaised2 : Colors.transparent,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: on ? gc.accent.withValues(alpha: 0.5) : gc.border.withValues(alpha: 0.6)),
           ),
           child: Column(children: [
@@ -485,7 +485,7 @@ class _MeasureSheetState extends State<_MeasureSheet> {
 
   Widget _noteField(GymColors gc) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: TextField(
           controller: _note,
           maxLength: 200,
@@ -695,7 +695,7 @@ class _NewMeasureSheetState extends State<_NewMeasureSheet> {
   Widget _field(GymColors gc, TextEditingController c, String hint, {bool autofocus = false, int max = 40}) =>
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: TextField(
           controller: c,
           autofocus: autofocus,
@@ -732,7 +732,7 @@ class _NewMeasureSheetState extends State<_NewMeasureSheet> {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             decoration: BoxDecoration(
               color: on ? gc.accent.withValues(alpha: 0.12) : gc.bgRaised2,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: on ? gc.accent : Colors.transparent, width: 1.5),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

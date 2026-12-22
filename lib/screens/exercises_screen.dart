@@ -477,7 +477,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                     child: c >= row.length
                         ? const SizedBox.shrink()
                         : fit.festive && c == 0 && (k == 1 || k == 5)
-                            ? SnowCap(seed: 20 + k, radius: 24, depth: 0.8, child: _row(gc, row[c], first: true, last: true))
+                            ? SnowCap(seed: 20 + k, radius: 16, depth: 0.8, child: _row(gc, row[c], first: true, last: true))
                             : _row(gc, row[c], first: true, last: true)),
               ],
             ]),
@@ -508,7 +508,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 children: [
                   SizedBox(
                     width: 52,
-                    child: ExerciseMedia(ex: ex, height: 52, radius: 15, bordered: false),
+                    child: ExerciseMedia(ex: ex, height: 52, radius: 12, bordered: false),
                   ),
                   const SizedBox(width: 13),
                   Expanded(
@@ -706,8 +706,8 @@ void showCreateExerciseSheet(BuildContext context,
                         filled: true,
                         fillColor: nameMissing ? gc.danger.withValues(alpha: 0.08) : gc.bgRaised2,
                         contentPadding: const EdgeInsets.all(14),
-                        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: nameLine),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: nameFocusLine),
+                        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: nameLine),
+                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: nameFocusLine),
                       ),
                     ),
                   ),
@@ -751,7 +751,7 @@ void showCreateExerciseSheet(BuildContext context,
                             padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
                             decoration: BoxDecoration(
                               color: mode == id ? gc.text : gc.bgRaised2,
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(14),
                             ),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Icon(icon, size: 22, color: mode == id ? gc.bg : gc.textSecondary),
@@ -799,7 +799,7 @@ void showCreateExerciseSheet(BuildContext context,
                         ? Container(
                             margin: const EdgeInsets.only(top: 10),
                             padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                             child: Wrap(spacing: 8, runSpacing: 8, children: [
                               for (final id in kBodyZones[openZone]!)
                                 Pill(
@@ -880,7 +880,7 @@ void showCreateExerciseSheet(BuildContext context,
                     child: Container(
                       height: 52,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                       child: Row(children: [
                         Icon(PhosphorIconsRegular.slidersHorizontal, size: 18, color: gc.textSecondary),
                         const SizedBox(width: 12),
@@ -1001,9 +1001,9 @@ void showCreateExerciseSheet(BuildContext context,
                                 fillColor: gc.bgRaised2,
                                 contentPadding: const EdgeInsets.all(14),
                                 enabledBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: gc.border)),
+                                    borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: gc.border)),
                                 focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: gc.accent)),
+                                    borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: gc.accent)),
                               ),
                             ),
                             const SizedBox(height: 18),
@@ -1021,9 +1021,9 @@ void showCreateExerciseSheet(BuildContext context,
                                 fillColor: gc.bgRaised2,
                                 contentPadding: const EdgeInsets.all(14),
                                 enabledBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: gc.border)),
+                                    borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: gc.border)),
                                 focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: gc.accent)),
+                                    borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: gc.accent)),
                               ),
                             ),
                             if (editing == null) ...[
@@ -1038,7 +1038,7 @@ void showCreateExerciseSheet(BuildContext context,
                                     height: 120,
                                     decoration: BoxDecoration(
                                       color: gc.bgRaised2,
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: BorderRadius.circular(12),
                                       border: Border.all(color: gc.border),
                                     ),
                                     child: Column(
@@ -1060,7 +1060,7 @@ void showCreateExerciseSheet(BuildContext context,
                                       height: 160,
                                       decoration: BoxDecoration(
                                         color: gc.bgRaised2,
-                                        borderRadius: BorderRadius.circular(16),
+                                        borderRadius: BorderRadius.circular(12),
                                         border: Border.all(color: gc.border),
                                       ),
                                       clipBehavior: Clip.antiAlias,
@@ -1489,7 +1489,7 @@ class _ZoneCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
           decoration: BoxDecoration(
             color: gc.bgRaised2,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(color: selected ? gc.text : Colors.transparent, width: 1.5),
           ),
           child: Column(

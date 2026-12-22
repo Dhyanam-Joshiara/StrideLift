@@ -169,7 +169,7 @@ class _StravaSheetState extends State<_StravaSheet> {
                 : has
                     ? gc.accentSoft
                     : Colors.transparent,
-            borderRadius: BorderRadius.circular(13),
+            borderRadius: BorderRadius.circular(11),
             border: Border.all(color: day == today && !on ? gc.border : Colors.transparent),
           ),
           child: Text('${day.day}',
@@ -191,7 +191,7 @@ class _StravaSheetState extends State<_StravaSheet> {
       onTap: () => shareWorkoutFit(s),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

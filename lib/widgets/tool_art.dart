@@ -225,7 +225,7 @@ class _ToolArtPainter extends CustomPainter {
         }
       case 'rpe':
         final c = Offset(w / 2, h - 10);
-        final arc = Rect.fromCircle(center: c, radius: 22);
+        final arc = Rect.fromCircle(center: c, radius: 16);
         final track = Path()..addArc(arc, math.pi, math.pi);
         _shadow(canvas, track, blur: 3);
         canvas.drawArc(arc, math.pi, math.pi, false,

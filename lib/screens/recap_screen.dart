@@ -739,7 +739,7 @@ class _RecapScreenState extends State<RecapScreen> {
                 child: SizedBox(
                   width: tile,
                   child: Column(children: [
-                    ExerciseMedia(ex: ex, height: tile, radius: 18, bordered: false),
+                    ExerciseMedia(ex: ex, height: tile, radius: 14, bordered: false),
                     const SizedBox(height: 6),
                     Text(exerciseName(ex),
                         maxLines: 2,
@@ -781,7 +781,7 @@ class _RecapScreenState extends State<RecapScreen> {
                 borderRadius: BorderRadius.circular(29),
                 border: Border.all(color: gc.border, width: 1.5),
               ),
-              child: SizedBox(width: 170, child: ExerciseMedia(ex: ex, height: 170, radius: 26, live: true)),
+              child: SizedBox(width: 170, child: ExerciseMedia(ex: ex, height: 170, radius: 16, live: true)),
             ),
           ),
         ),
@@ -899,7 +899,7 @@ class _RecapScreenState extends State<RecapScreen> {
               child: Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
               child: Row(children: [
                 Icon(PhosphorIconsRegular.trophy, size: 18, color: gc.textSecondary),
                 const SizedBox(width: 12),
@@ -1193,7 +1193,7 @@ class _RecapScreenState extends State<RecapScreen> {
                 child: DecoratedBox(
                   position: DecorationPosition.foreground,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: gc.text.withValues(alpha: 0.14)),
                   ),
                   child: FittedBox(
@@ -1538,7 +1538,7 @@ class _ExerciseWallState extends State<_ExerciseWall> with SingleTickerProviderS
                                           child: ExerciseMedia(
                                             ex: _exs[(i * 3 + c) % _exs.length],
                                             height: tile,
-                                            radius: 18,
+                                            radius: 14,
                                             bordered: false,
                                           ),
                                         ),
@@ -1948,7 +1948,7 @@ class RecapCard extends StatelessWidget {
       width: 360,
       height: 640,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(18),
         child: ColoredBox(
           color: gc.bg,
           child: Stack(children: [
@@ -2020,7 +2020,7 @@ class RecapCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: SizedBox(
                           width: 96,
-                          child: ExerciseMedia(ex: exs[(r * 3 + c) % exs.length], height: 96, radius: 16, bordered: false),
+                          child: ExerciseMedia(ex: exs[(r * 3 + c) % exs.length], height: 96, radius: 12, bordered: false),
                         ),
                       ),
                   ]),
@@ -2226,7 +2226,7 @@ class RecapCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(27), border: Border.all(color: gc.border, width: 1.5)),
-          child: SizedBox(width: 196, child: ExerciseMedia(ex: ex, height: 196, radius: 24)),
+          child: SizedBox(width: 196, child: ExerciseMedia(ex: ex, height: 196, radius: 16)),
         ),
       ),
       const Spacer(flex: 3),

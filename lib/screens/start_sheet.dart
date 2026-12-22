@@ -103,7 +103,7 @@ class StartSheet extends StatelessWidget {
         decoration: BoxDecoration(
           color: gc.emberSoft,
           border: Border.all(color: gc.ember.withValues(alpha: 0.4)),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Row(children: [
           Expanded(
@@ -142,7 +142,7 @@ class StartSheet extends StatelessWidget {
       scale: 0.98,
       onTap: () => _go(context, () => fit.startRoutine(r, on: day)),
       child: SoftCard(
-        radius: 16,
+        radius: 12,
         color: gc.bgRaised2,
         borderColor: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
@@ -176,7 +176,7 @@ class StartSheet extends StatelessWidget {
       scale: 0.98,
       onTap: () => _go(context, action),
       child: SoftCard(
-        radius: 16,
+        radius: 12,
         color: gc.bgRaised2,
         borderColor: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),

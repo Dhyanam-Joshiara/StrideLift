@@ -46,7 +46,7 @@ class CheckInCard extends StatelessWidget {
       ),
     ]);
     if (flat) return body;
-    return SoftCard(radius: 22, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);
+    return SoftCard(radius: 16, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);
   }
 }
 
@@ -216,6 +216,6 @@ class SessionFeelCard extends StatelessWidget {
       ),
     ]);
     if (flat) return body;
-    return SoftCard(radius: 22, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);
+    return SoftCard(radius: 16, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);
   }
 }

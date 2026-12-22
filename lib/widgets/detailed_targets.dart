@@ -96,7 +96,7 @@ class DetailedTargetField extends StatelessWidget {
               child: Container(
                 constraints: const BoxConstraints(minHeight: 48),
                 padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 child: Row(children: [
                   Expanded(child: value),
                   const SizedBox(width: 8),
@@ -416,7 +416,7 @@ class _DetailedTargetPickerState extends State<_DetailedTargetPicker> {
     final picked = targets.where((x) => _selected.contains(x.id)).length;
     return Container(
       key: PageStorageKey(region),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Semantics(
           button: true,

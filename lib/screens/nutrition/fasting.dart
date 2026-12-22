@@ -82,7 +82,7 @@ class _FastingCardState extends State<_FastingCard> {
     }
 
     return SoftCard(
-      radius: 26,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
@@ -239,7 +239,7 @@ extension on _FastingCardState {
     }
     final tally = [t.ramadanFasted(count.fasted), if (count.owed > 0) t.ramadanOwed(count.owed)].join(' · ');
     return SoftCard(
-      radius: 26,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
@@ -329,7 +329,7 @@ Widget _ramadanSection(BuildContext context) {
           },
           child: Container(
             padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             child: Row(children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -470,7 +470,7 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
                     },
                     child: Container(
                     padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
-                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                     child: Row(children: [
                       Icon(r.reached ? PhosphorIconsBold.check : PhosphorIconsRegular.hourglassMedium,
                           size: 14, color: r.reached ? gc.sage : gc.textTertiary),
@@ -519,7 +519,7 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
 
 Widget _fastStat(GymColors gc, String label, String value) => Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         FitText(label, style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textSecondary)),
         const SizedBox(height: 2),

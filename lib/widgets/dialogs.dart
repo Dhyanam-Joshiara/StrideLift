@@ -22,7 +22,7 @@ AlertDialog appDialog(
       titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 10),
       contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
       actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: title,
       content: content,
       actions: actions,
@@ -168,7 +168,7 @@ Future<({double? value, bool switched})> askNumberOr(
           filled: true,
           fillColor: gc.bgRaised2,
           contentPadding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
         ),
       ),
       actions: [

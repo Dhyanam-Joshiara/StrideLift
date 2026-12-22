@@ -260,7 +260,7 @@ InputDecoration _field(GymColors gc, String hint) => InputDecoration(
       fillColor: gc.bgRaised2,
       counterText: '',
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
     );
 
 class _MoodNote extends StatefulWidget {
@@ -429,7 +429,7 @@ class _SleepSheetState extends State<SleepSheet> {
             onTap: onTap,
             child: Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Icon(icon, size: 19, color: gc.accent),
                 const SizedBox(height: 10),

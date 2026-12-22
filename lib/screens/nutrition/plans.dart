@@ -57,7 +57,7 @@ class _PlansSection extends StatelessWidget {
           onTap: () => showNewPlanSheet(context),
           scale: 0.97,
           child: SoftCard(
-            radius: 22,
+            radius: 16,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             child: Row(children: [
               Container(
@@ -154,7 +154,7 @@ class _PlanWeek extends StatelessWidget {
     final days = fit.nutritionWeek;
     final today = todayDate();
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
       child: Column(children: [
         Row(children: [
@@ -440,7 +440,7 @@ class _PlanEditorState extends State<_PlanEditor> {
           onTap: () => _edit(e),
           child: Container(
             padding: const EdgeInsets.fromLTRB(6, 6, 4, 6),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             child: Row(children: [
               FoodSticker(photo: fit.photoForEntry(e), name: e.name, size: 36, tilt: false, shadow: false),
               const SizedBox(width: 10),
@@ -596,7 +596,7 @@ class _PlanEditorState extends State<_PlanEditor> {
         child: Container(
           height: 44,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: gc.border),
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -712,7 +712,7 @@ class _TodayPlanCard extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
         decoration: BoxDecoration(
           color: gc.accent.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: gc.accent.withValues(alpha: 0.28)),
         ),
         child: Row(children: [
@@ -788,7 +788,7 @@ class _PlannedMeal extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
       decoration: BoxDecoration(
         color: gc.accent.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: gc.accent.withValues(alpha: 0.25)),
       ),
       child: Row(children: [

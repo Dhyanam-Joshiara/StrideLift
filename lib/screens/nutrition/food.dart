@@ -210,7 +210,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
                       height: 62,
                       decoration: BoxDecoration(
                         color: _cat == c ? gc.accentSoft : gc.bgRaised2,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: _cat == c ? gc.accent.withValues(alpha: 0.75) : Colors.transparent, width: 1.5),
                       ),
                       alignment: Alignment.center,
@@ -310,7 +310,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
               height: 62,
               decoration: BoxDecoration(
                 color: selected ? gc.accentSoft : gc.bgRaised2,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: selected ? gc.accent.withValues(alpha: 0.75) : Colors.transparent, width: 1.5),
               ),
               alignment: Alignment.center,
@@ -536,7 +536,7 @@ class _FoodTile extends StatelessWidget {
         AspectRatio(
           aspectRatio: 1,
           child: Container(
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(24)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
             padding: const EdgeInsets.all(9),
             child: LayoutBuilder(
               builder: (context, c) => FoodSticker(photo: f.photo, name: f.name, size: c.maxWidth, tilt: false, shadow: false),
@@ -579,7 +579,7 @@ class _FoodRow extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.fromLTRB(10, 9, 12, 9),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           SizedBox(width: 38, height: 38, child: Center(child: leading)),
           const SizedBox(width: 10),
@@ -652,7 +652,7 @@ class _FoodInfoSheet extends StatelessWidget {
     Widget fact(IconData icon, String label, String value) => Container(
           margin: const EdgeInsets.only(top: 8),
           padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Row(children: [
             Icon(icon, size: 16, color: gc.textSecondary),
             const SizedBox(width: 10),
@@ -676,7 +676,7 @@ class _FoodInfoSheet extends StatelessWidget {
       const SizedBox(height: 16),
       Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _kicker(gc, t.energySplit.toUpperCase()),
           const SizedBox(height: 12),
@@ -913,7 +913,7 @@ class _ValueRows extends StatelessWidget {
         );
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(child: _kicker(gc, title.toUpperCase())),
@@ -1287,7 +1287,7 @@ class _EntrySheetState extends State<_EntrySheet> {
           child: Container(
             width: 76,
             height: 76,
-            decoration: BoxDecoration(color: gc.warn.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(26)),
+            decoration: BoxDecoration(color: gc.warn.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(16)),
             child: Icon(PhosphorIconsFill.lightning, size: 30, color: gc.warn),
           ),
         ),
@@ -1489,7 +1489,7 @@ class _NumberField extends StatelessWidget {
     final gc = context.gc;
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         FitText(label, style: AppTheme.f(9.5, weight: FontWeight.w700, color: color, letterSpacing: 0.9)),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -1642,7 +1642,7 @@ Future<void> showScannerInfo(BuildContext context) => _sheet<void>(context, (she
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Column(children: [
             for (final (i, (icon, text)) in [
               (PhosphorIconsRegular.barcode, t.scannerBody),
@@ -1795,7 +1795,7 @@ class _TextInput extends StatelessWidget {
     final gc = context.gc;
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (label != null)
           Text(label!, style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.9)),
@@ -1860,7 +1860,7 @@ class _PhotoChoice extends StatelessWidget {
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
               color: gc.bgRaised2,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: selected ? gc.accent : gc.border, width: selected ? 2 : 1),
             ),
             child: ready
@@ -2373,7 +2373,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
                     ? Container(
                         decoration: BoxDecoration(
                           color: gc.bgRaised2,
-                          borderRadius: BorderRadius.circular(34),
+                          borderRadius: BorderRadius.circular(18),
                           border: Border.all(color: gc.border),
                         ),
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -2540,7 +2540,7 @@ class _WaterToggle extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
         decoration: BoxDecoration(
           color: on ? gc.water.withValues(alpha: 0.1) : gc.bgRaised2,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(color: on ? gc.water.withValues(alpha: 0.45) : gc.border),
         ),
         child: Column(children: [
@@ -2623,7 +2623,7 @@ class _ShakeToggle extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
           decoration: BoxDecoration(
             color: on ? gc.protein.withValues(alpha: 0.1) : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(color: on ? gc.protein.withValues(alpha: 0.45) : gc.border),
           ),
           child: Row(children: [

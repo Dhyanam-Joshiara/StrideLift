@@ -89,9 +89,9 @@ class NoteFolderCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: tab,
                 borderRadius: const BorderRadius.only(
-                  topRight: Radius.circular(16),
-                  bottomLeft: Radius.circular(22),
-                  bottomRight: Radius.circular(22),
+                  topRight: Radius.circular(12),
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
                 ),
               ),
             ),
@@ -146,7 +146,7 @@ class NoteFolderCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(14),
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -240,7 +240,7 @@ class NewNoteFolderCard extends StatelessWidget {
         child: Container(
           margin: const EdgeInsets.only(top: 14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: gc.border, width: 1.5),
           ),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -321,7 +321,7 @@ class _FolderEditorState extends State<_FolderEditor> {
           const SizedBox(height: 18),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             child: TextField(
               controller: _name,
               autofocus: widget.folder == null,

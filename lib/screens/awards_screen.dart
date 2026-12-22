@@ -76,7 +76,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
   Widget _summary(GymColors gc, int won, int total) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 18, 18),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(
           children: [
@@ -192,7 +192,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: pickable && shown ? gc.text.withValues(alpha: 0.6) : Colors.transparent, width: 1.5),
           ),
           child: Stack(

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="live_accent">#9E4E27</color>
+    <color name="live_accent">#1B49D8</color>
     <color name="live_on_accent">#FFFFFFFF</color>
-    <color name="live_done">#3D7A52</color>
-    <color name="live_pause">#9A6A12</color>
-    <color name="live_ink">#FF1A1713</color>
-    <color name="live_idle">#FFECE8E3</color>
+    <color name="live_done">#14734A</color>
+    <color name="live_pause">#A8500A</color>
+    <color name="live_ink">#FF0B1220</color>
+    <color name="live_idle">#FFE1E8F4</color>
     <color name="live_on_pause">#FFFFFFFF</color>
     <color name="live_on_done">#FFFFFFFF</color>
 </resources>

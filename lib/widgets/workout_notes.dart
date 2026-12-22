@@ -153,7 +153,7 @@ Future<void> showWorkoutNotesSheet(BuildContext context, String exerciseId, {Str
             for (final n in notes) ...[
               Container(
                 padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -274,7 +274,7 @@ class _WorkoutNoteEditorState extends State<_WorkoutNoteEditor> {
             padding: const EdgeInsets.fromLTRB(12, 11, 12, 12),
             decoration: BoxDecoration(
               color: on ? gc.accentSoft : gc.bgRaised2,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: on ? gc.accent : gc.border, width: on ? 1.4 : 1),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -305,7 +305,7 @@ class _WorkoutNoteEditorState extends State<_WorkoutNoteEditor> {
       const SizedBox(height: 16),
       Container(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: TextField(
           controller: _text,
           autofocus: widget.note == null,
@@ -410,7 +410,7 @@ class _SetNoteFieldState extends State<SetNoteField> {
       const SizedBox(height: 8),
       Container(
         padding: const EdgeInsets.fromLTRB(14, 2, 14, 2),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: TextField(
           controller: _text,
           minLines: 1,

@@ -35,7 +35,7 @@ class _Collage extends StatelessWidget {
           return SizedBox(
             height: height,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(18),
               child: ColoredBox(
                 color: gc.bgRaised,
                 child: OverflowBox(
@@ -191,7 +191,7 @@ class _Tile extends StatelessWidget {
         width: w,
         height: h,
         padding: EdgeInsets.all(pad),
-        decoration: BoxDecoration(color: context.gc.bgRaised2, borderRadius: BorderRadius.circular(24)),
+        decoration: BoxDecoration(color: context.gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
         child: MediaQuery.withNoTextScaling(child: child),
       ));
 }
@@ -274,7 +274,7 @@ Widget _spark(GymColors gc, List<double> values, Color tone, String value, Strin
       h: 124,
       pad: 0,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         child: Stack(children: [
           Positioned.fill(
             top: 40,
@@ -383,7 +383,7 @@ class AlertsShowcase extends StatelessWidget {
       _lift(Container(
         width: 330,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(24)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Container(
@@ -670,13 +670,13 @@ class HomeExtrasShowcase extends StatelessWidget {
     );
     final medal = _Tile(w: 150, h: 150, child: Center(child: Medal(id: AwardId.values[1], size: 96)));
     final medalLocked = _Tile(w: 150, h: 150, child: Center(child: Medal(id: AwardId.values[6], size: 96, locked: true)));
-    final passCard = SizedBox(width: 330, child: _lift(const GymPassCard(pass: pass, hero: false), radius: 22));
+    final passCard = SizedBox(width: 330, child: _lift(const GymPassCard(pass: pass, hero: false), radius: 16));
     final heart = _Tile(
       w: 330,
       h: 130,
       pad: 0,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         child: Stack(children: [
           Positioned.fill(
             top: 34,
@@ -920,7 +920,7 @@ class LookShowcase extends StatelessWidget {
     final heat = _lift(Container(
       width: 330,
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
       child: Heatmap(levels: _levels, firstDay: first, labels: true),
     ));
     final languages = _Tile(
@@ -956,7 +956,7 @@ class LookShowcase extends StatelessWidget {
       h: 150,
       pad: 0,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         child: CustomPaint(painter: _Dots(gc.text.withValues(alpha: 0.18)), child: const SizedBox.expand()),
       ),
     );
@@ -965,7 +965,7 @@ class LookShowcase extends StatelessWidget {
       h: 130,
       pad: 0,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         child: Stack(children: [
           Positioned(left: -8, top: -10, child: _blob(gc.accent, 70)),
           Positioned(right: -12, bottom: -18, child: _blob(gc.info, 60)),
@@ -1051,7 +1051,7 @@ class LookShowcase extends StatelessWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Expanded(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                   child: ColoredBox(
                     color: gc.bg,
                     child: CustomPaint(painter: _Dots(gc.text.withValues(alpha: 0.25)), child: const SizedBox.expand()),
@@ -1060,13 +1060,13 @@ class LookShowcase extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Container(decoration: BoxDecoration(color: gc.bg, borderRadius: BorderRadius.circular(16))),
+                child: Container(decoration: BoxDecoration(color: gc.bg, borderRadius: BorderRadius.circular(12))),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,

@@ -61,7 +61,7 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
     ].take(3).toList();
 
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       child: Column(

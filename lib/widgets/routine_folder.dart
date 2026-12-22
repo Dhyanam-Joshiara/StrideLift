@@ -62,7 +62,7 @@ class RoutineFolder extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: gc.bgRaised,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
                 ),
               ),
             ),
@@ -72,9 +72,9 @@ class RoutineFolder extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: gc.bgRaised,
                   borderRadius: const BorderRadius.only(
-                    topRight: Radius.circular(20),
-                    bottomLeft: Radius.circular(22),
-                    bottomRight: Radius.circular(22),
+                    topRight: Radius.circular(14),
+                    bottomLeft: Radius.circular(16),
+                    bottomRight: Radius.circular(16),
                   ),
                 ),
               ),
@@ -118,7 +118,7 @@ class RoutineFolder extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(14, 12, 8, 10),
                 decoration: BoxDecoration(
                   color: front,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(14),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: dark ? 0.35 : 0.1),

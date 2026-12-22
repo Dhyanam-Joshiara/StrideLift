@@ -73,7 +73,7 @@ class _WatchSheetState extends State<_WatchSheet> {
       const SizedBox(height: 18),
       Container(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Column(children: [
           Semantics(
             button: true,
@@ -102,7 +102,7 @@ class _WatchSheetState extends State<_WatchSheet> {
           child: Container(
             constraints: const BoxConstraints(minHeight: 58),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
             child: Row(children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

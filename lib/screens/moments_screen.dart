@@ -160,7 +160,7 @@ class _MomentsScreenState extends State<MomentsScreen> {
         );
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Row(children: [
         cell('${shots.length}', t.photosCard),
         cell('$month', t.momentsThisMonth),
@@ -229,7 +229,7 @@ class _MomentsScreenState extends State<MomentsScreen> {
         gc,
         moment,
         ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
           child: Hero(
             tag: moment.file,
             flightShuttleBuilder: _photoFlight(path),
@@ -270,7 +270,7 @@ class _MomentsScreenState extends State<MomentsScreen> {
       onTap: () => _press(moment),
       onLongPress: () => _hold(moment),
       child: _picked(gc, moment, ClipRRect(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -382,7 +382,7 @@ class _PhotoView extends StatelessWidget {
                       tag: moment.file,
                       flightShuttleBuilder: _photoFlight(path),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius: BorderRadius.circular(16),
                         child: Image(image: localImage(path), fit: BoxFit.contain),
                       ),
                     ),

@@ -19489,6 +19489,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'StrideLift is free, with no ads and nothing locked. Bug reports and ideas are welcome on GitHub.'**
   String get supportNote;
+
+  /// No description provided for @appIconBib.
+  ///
+  /// In en, this message translates to:
+  /// **'Bib yellow'**
+  String get appIconBib;
+
+  /// No description provided for @coachHardWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard week so far'**
+  String get coachHardWeek;
+
+  /// No description provided for @intTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided intervals'**
+  String get intTitle;
+
+  /// No description provided for @intHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A voice tells you when to push and when to ease off, even with the screen off.'**
+  String get intHint;
+
+  /// No description provided for @intFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free run, no intervals'**
+  String get intFree;
+
+  /// No description provided for @intWalkRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run and walk'**
+  String get intWalkRun;
+
+  /// No description provided for @intSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Short repeats'**
+  String get intSpeed;
+
+  /// No description provided for @intLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long repeats'**
+  String get intLong;
+
+  /// No description provided for @intTempo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tempo blocks'**
+  String get intTempo;
+
+  /// No description provided for @intSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} x {work}, {rest} easy'**
+  String intSummary(int reps, String work, String rest);
+
+  /// No description provided for @intReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get intReps;
+
+  /// No description provided for @intWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Push'**
+  String get intWork;
+
+  /// No description provided for @intEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get intEasy;
+
+  /// No description provided for @intWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up'**
+  String get intWarm;
+
+  /// No description provided for @intCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool-down'**
+  String get intCool;
+
+  /// No description provided for @intRep.
+  ///
+  /// In en, this message translates to:
+  /// **'Push {rep} of {reps}'**
+  String intRep(int rep, int reps);
+
+  /// No description provided for @intNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {step}'**
+  String intNext(String step);
+
+  /// No description provided for @intSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this step'**
+  String get intSkip;
+
+  /// No description provided for @intDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Intervals done'**
+  String get intDone;
+
+  /// No description provided for @intDoneSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Intervals done. Well done.'**
+  String get intDoneSpoken;
+
+  /// No description provided for @intWorkSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Push {rep} of {reps}. {size}.'**
+  String intWorkSpoken(int rep, int reps, String size);
+
+  /// No description provided for @intSecSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} seconds'**
+  String intSecSpoken(int n);
+
+  /// No description provided for @intMinSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes'**
+  String intMinSpoken(int n);
+
+  /// No description provided for @intMetersSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} metres'**
+  String intMetersSpoken(int n);
+
+  /// No description provided for @intKmSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 kilometre} other{{n} kilometres}}'**
+  String intKmSpoken(int n);
+
+  /// No description provided for @formTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training load'**
+  String get formTitle;
+
+  /// No description provided for @formLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting to know you'**
+  String get formLearning;
+
+  /// No description provided for @formLearningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log about three weeks of training and this will show whether you are building up or overdoing it.'**
+  String get formLearningBody;
+
+  /// No description provided for @formEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rested'**
+  String get formEasy;
+
+  /// No description provided for @formEasyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have done less than usual lately. A good time for a hard session or a race.'**
+  String get formEasyBody;
+
+  /// No description provided for @formSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Building steadily'**
+  String get formSteady;
+
+  /// No description provided for @formSteadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent training matches what your body is used to. Keep going.'**
+  String get formSteadyBody;
+
+  /// No description provided for @formHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushing hard'**
+  String get formHard;
+
+  /// No description provided for @formHardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are doing clearly more than usual. Fine for a short while, then plan easier days.'**
+  String get formHardBody;
+
+  /// No description provided for @formTooHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Too much, too soon'**
+  String get formTooHard;
+
+  /// No description provided for @formTooHardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This week is far above what you are used to. Take easy days before the next hard one.'**
+  String get formTooHardBody;
+
+  /// No description provided for @formFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness'**
+  String get formFitness;
+
+  /// No description provided for @formFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatigue'**
+  String get formFatigue;
+
+  /// No description provided for @formWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Running by week'**
+  String get formWeeks;
+
+  /// No description provided for @formThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} this week'**
+  String formThisWeek(String km);
+
+  /// No description provided for @formHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Each workout gets a load from its length and effort. An hour of lifting counts about 50, an hour of steady running about 100. Fitness is your average over about six weeks, fatigue over about one week. These are estimates, not medical advice.'**
+  String get formHow;
+
+  /// No description provided for @formBests.
+  ///
+  /// In en, this message translates to:
+  /// **'Routes and fastest times'**
+  String get formBests;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

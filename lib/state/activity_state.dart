@@ -30,8 +30,100 @@ double rideMet(double? kmh) => switch (kmh) {
       _ => 12,
     };
 
+enum FormZone { learning, easy, steady, hard, tooHard }
+
+class FormDay {
+  const FormDay(this.day, this.load, this.fitness, this.fatigue);
+
+  final DateTime day;
+  final double load;
+  final double fitness;
+  final double fatigue;
+}
+
+class TrainingForm {
+  const TrainingForm(this.days, this.history);
+
+  final List<FormDay> days;
+  final int history;
+
+  static const learnDays = 21;
+
+  FormZone get zone {
+    final last = days.last;
+    if (history < learnDays || last.fitness < 3) return FormZone.learning;
+    final ratio = last.fatigue / last.fitness;
+    return ratio < 0.8
+        ? FormZone.easy
+        : ratio <= 1.3
+            ? FormZone.steady
+            : ratio <= 1.6
+                ? FormZone.hard
+                : FormZone.tooHard;
+  }
+}
+
 mixin ActivityState on FitCore, StatsState {
   void goRun() => pushRoute('run');
+  void goForm() => pushRoute('form');
+
+  IntervalPlan? runPlan;
+
+  void setRunPlan(IntervalPlan? plan) {
+    runPlan = plan;
+    _persist();
+    notifyListeners();
+  }
+
+  double trainingLoad(LoggedSession s) {
+    final kg = _weightOn(s.day);
+    var load = 0.0;
+    var cardio = 0;
+    for (final e in s.exercises) {
+      final burned = cardioKcal(s, e);
+      if (burned == null || burned.sec <= 0) continue;
+      cardio += burned.sec;
+      load += burned.total / kg * 10;
+    }
+    final lifting = (s.durationSec - cardio).clamp(0, 3 * 3600);
+    if (s.exercises.any((e) => cardioKcal(s, e) == null)) load += lifting / 3600 * 50;
+    return load;
+  }
+
+  TrainingForm? get trainingForm => _remember('trainingForm', () {
+        if (sessions.isEmpty) return null;
+        final today = todayDate();
+        final first = sessions.first.dayKey;
+        final span = today.difference(first).inDays;
+        if (span < 0) return null;
+        final from = shiftDays(today, -math.min(span, 400));
+        final loads = <DateTime, double>{};
+        for (final s in sessions.reversed) {
+          if (s.dayKey.isBefore(from)) break;
+          loads[s.dayKey] = (loads[s.dayKey] ?? 0) + trainingLoad(s);
+        }
+        final days = <FormDay>[];
+        var fitness = 0.0, fatigue = 0.0;
+        var slow = 1.0, fast = 1.0;
+        for (var d = from; !d.isAfter(today); d = shiftDays(d, 1)) {
+          final load = loads[d] ?? 0;
+          fitness += (load - fitness) / 42;
+          fatigue += (load - fatigue) / 7;
+          slow *= 1 - 1 / 42;
+          fast *= 1 - 1 / 7;
+          days.add(FormDay(d, load, fitness / (1 - slow), fatigue / (1 - fast)));
+        }
+        return TrainingForm(days, span + 1);
+      }, todayDate());
+
+  List<({DateTime start, double km})> runWeeks([int count = 12]) {
+    final today = todayDate();
+    final monday = shiftDays(today, -((today.weekday - weekStartDay + 7) % 7));
+    return [
+      for (var i = count - 1; i >= 0; i--)
+        (start: shiftDays(monday, -7 * i), km: kmBetween(shiftDays(monday, -7 * i), shiftDays(monday, 7 - 7 * i))),
+    ];
+  }
 
   LoggedSession saveRun(RunResult r) {
     final build = r.build;

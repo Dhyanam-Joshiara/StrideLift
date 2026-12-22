@@ -21,6 +21,7 @@ String coachReasonText(CoachReason r) => switch (r) {
       CoachReason.bigLegs => t.coachBigLegs,
       CoachReason.runBuild => t.coachRunBuild,
       CoachReason.runLimit => t.coachRunLimit,
+      CoachReason.hardWeek => t.coachHardWeek,
     };
 
 class CoachCard extends StatelessWidget {

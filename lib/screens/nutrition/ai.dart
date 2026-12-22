@@ -281,7 +281,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
       const SizedBox(height: 14),
       Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (steppers) ...[
             _stepper(
@@ -349,7 +349,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
           filled: true,
           fillColor: gc.bgRaised2,
           contentPadding: const EdgeInsets.all(16),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
         ),
       ),
       const SizedBox(height: 16),
@@ -385,7 +385,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
         child: _showText
             ? Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 child: Ltr(
                   child: SelectableText(_prompt,
                       style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: gc.textSecondary, height: 1.4)),
@@ -428,7 +428,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
           filled: true,
           fillColor: gc.bgRaised2,
           contentPadding: const EdgeInsets.all(16),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
         ),
       ),
       const SizedBox(height: 10),
@@ -454,7 +454,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: gc.bgRaised2,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: gc.warn.withValues(alpha: 0.55)),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -486,7 +486,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
       ],
       Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Ltr(
             child: Row(children: [
@@ -580,7 +580,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
       opacity: active ? 1 : 0.5,
       child: Container(
         margin: const EdgeInsets.only(bottom: 6),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           Expanded(
             child: Pressable(
@@ -816,7 +816,7 @@ class _FoodAiSheetState extends State<_FoodAiSheet> {
         child: _showText
             ? Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 child: Ltr(
                   child: SelectableText(_prompt,
                       style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: gc.textSecondary, height: 1.4)),
@@ -844,7 +844,7 @@ class _FoodAiSheetState extends State<_FoodAiSheet> {
           filled: true,
           fillColor: gc.bgRaised2,
           contentPadding: const EdgeInsets.all(16),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
         ),
       ),
       const SizedBox(height: 10),
@@ -872,7 +872,7 @@ class _FoodAiSheetState extends State<_FoodAiSheet> {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: gc.bgRaised2,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: gc.warn.withValues(alpha: 0.55)),
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -116,7 +116,7 @@ class RoutinesScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       SoftCard(
-                        radius: 22,
+                        radius: 16,
                         borderColor: Colors.transparent,
                         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                         child: Column(children: [for (int i = 0; i < 7; i++) _dayRow(context, gc, i)]),
@@ -314,7 +314,7 @@ class RoutinesScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
             decoration: BoxDecoration(
               color: active ? gc.ember : gc.bgRaised,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: active ? gc.ember : gc.border),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -424,7 +424,7 @@ class RoutinesScreen extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           Container(
             width: 38,
@@ -499,7 +499,7 @@ class RoutinesScreen extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: gc.bgRaised2,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
@@ -538,7 +538,7 @@ class RoutinesScreen extends StatelessWidget {
     final step = fit.rotationStep;
     final routines = fit.rotationRoutines;
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(6, 14, 6, 8),
       child: Column(
@@ -649,7 +649,7 @@ class RoutinesScreen extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 2),
       decoration: BoxDecoration(
         color: isNext ? gc.sageSoft : gc.bgRaised,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(children: [
         Expanded(
@@ -781,7 +781,7 @@ class RoutinesScreen extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 2),
       decoration: BoxDecoration(
         color: isNext ? gc.emberSoft : gc.bgRaised,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(children: [
         Expanded(
@@ -1028,7 +1028,7 @@ class RoutinesScreen extends StatelessWidget {
     final open = !fit.collapsedGroups.contains(name);
     return SoftCard(
       color: Colors.transparent,
-      radius: 26,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1449,7 +1449,7 @@ void showRoutineOrderSheet(BuildContext context, String group) {
                   margin: const EdgeInsets.only(bottom: 8),
                   constraints: const BoxConstraints(minHeight: 52),
                   padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 4, 8),
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                   child: Row(children: [
                     Expanded(
                       child: Text(fit.routineTitle(r),

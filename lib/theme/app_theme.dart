@@ -5,16 +5,18 @@ import 'app_colors.dart';
 class AppTheme {
   AppTheme._();
 
-  static const String disp = 'Nunito';
-  static const String sans = 'Nunito';
-  static const String round = 'Nunito';
+  static const String disp = 'StrideDisplay';
+  static const String sans = 'StrideSans';
+  static const String round = 'StrideSans';
+  static const fallback = ['Nunito'];
+  static const displayFrom = 24.0;
 
   static ThemeData get dark => _build(Brightness.dark, GymColors.dark);
   static ThemeData get amoled => _build(Brightness.dark, GymColors.amoled);
   static ThemeData get light => _build(Brightness.light, GymColors.light);
 
   static ThemeData _build(Brightness brightness, GymColors gc) {
-    final base = ThemeData(brightness: brightness, useMaterial3: true, fontFamily: sans);
+    final base = ThemeData(brightness: brightness, useMaterial3: true, fontFamily: sans, fontFamilyFallback: fallback);
     return base.copyWith(
       scaffoldBackgroundColor: gc.bg,
       colorScheme: base.colorScheme.copyWith(
@@ -22,7 +24,7 @@ class AppTheme {
         primary: gc.accent,
         onPrimary: gc.onEmber,
         onSurface: gc.text,
-        error: const Color(0xFFE5563B),
+        error: gc.danger,
       ),
       textTheme: base.textTheme.apply(
         fontFamily: sans,
@@ -34,8 +36,8 @@ class AppTheme {
       dividerColor: gc.border,
       timePickerTheme: TimePickerThemeData(
         backgroundColor: gc.bgRaised,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        hourMinuteShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        hourMinuteShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         hourMinuteColor: WidgetStateColor.resolveWith(
             (s) => s.contains(WidgetState.selected) ? gc.accentSoft : gc.bgRaised2),
         hourMinuteTextColor: WidgetStateColor.resolveWith(
@@ -64,6 +66,7 @@ class AppTheme {
   }) =>
       TextStyle(
         fontFamily: disp,
+        fontFamilyFallback: fallback,
         fontSize: size,
         fontWeight: weight,
         color: color,
@@ -79,7 +82,8 @@ class AppTheme {
     double height = 1.15,
   }) =>
       TextStyle(
-        fontFamily: round,
+        fontFamily: size >= displayFrom ? disp : round,
+        fontFamilyFallback: fallback,
         fontSize: size,
         fontWeight: weight,
         color: color,
@@ -96,6 +100,7 @@ class AppTheme {
   }) =>
       TextStyle(
         fontFamily: sans,
+        fontFamilyFallback: fallback,
         fontSize: size,
         fontWeight: weight,
         color: color,

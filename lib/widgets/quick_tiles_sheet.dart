@@ -103,7 +103,7 @@ class _Tile extends StatelessWidget {
     final gc = context.gc;
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
       child: Row(children: [
         Container(
           width: 44,

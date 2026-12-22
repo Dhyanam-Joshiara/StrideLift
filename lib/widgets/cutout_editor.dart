@@ -269,7 +269,7 @@ class _CutoutEditorState extends State<_CutoutEditor> {
         const SizedBox(height: 14),
         Expanded(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(16),
             child: ColoredBox(
               color: gc.bg,
               child: LayoutBuilder(builder: (context, box) {

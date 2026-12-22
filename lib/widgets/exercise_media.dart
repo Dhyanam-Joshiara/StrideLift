@@ -21,7 +21,7 @@ class ExerciseMedia extends StatelessWidget {
     super.key,
     required this.ex,
     this.height = 210,
-    this.radius = 20,
+    this.radius = 14,
     this.live = false,
     this.bordered = true,
     this.loops,

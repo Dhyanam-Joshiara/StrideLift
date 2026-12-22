@@ -49,7 +49,7 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
             ScreenHeader(title: t.aiRoutine, onBack: fit.backFromAiPlan, titleSize: 22),
             const SizedBox(height: 20),
             SoftCard(
-              radius: 22,
+              radius: 16,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -91,7 +91,7 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
                 filled: true,
                 fillColor: gc.bgRaised,
                 contentPadding: const EdgeInsets.all(16),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide.none),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
               ),
             ),
             const SizedBox(height: 10),
@@ -116,7 +116,7 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
                 child: SelectableText(FitState.planTemplate,
                     style: TextStyle(fontFamily: 'monospace', fontSize: 11.5, color: gc.textSecondary, height: 1.4)),
               ),
@@ -179,7 +179,7 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
       decoration: BoxDecoration(
         color: gc.bgRaised,
         border: Border.all(color: good ? gc.sage : gc.border),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

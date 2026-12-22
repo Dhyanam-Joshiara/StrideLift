@@ -25,6 +25,7 @@ import '../widgets/scroll_away.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/today_cards.dart';
+import '../widgets/track_lanes.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/snow.dart';
 import '../widgets/year_card.dart';
@@ -54,7 +55,7 @@ class HomeScreen extends StatelessWidget {
             _topBar(gc),
             const SizedBox(height: 20),
             if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
-              ScrollAway(radius: 26, child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9)),
+              ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9)),
               const SizedBox(height: 14),
             ],
             if (fit.photoDue) ...[
@@ -86,7 +87,7 @@ class HomeScreen extends StatelessWidget {
       tiles.add(w);
       wraps.add(wrap);
     }
-    if (hero) add(_cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
+    if (hero) add(_cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
         ? [
@@ -245,7 +246,7 @@ class HomeScreen extends StatelessWidget {
       ],
       'activity': [
             _section(gc, t.activityLabel, fit.goProgress, SoftCard(
-              radius: 22,
+              radius: 16,
               borderColor: Colors.transparent,
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
               child: fit.heatmapYear
@@ -347,7 +348,7 @@ class HomeScreen extends StatelessWidget {
     };
   }
 
-  Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 22, dim: dim, child: child);
+  Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 16, dim: dim, child: child);
 
   Widget _section(GymColors gc, String title, VoidCallback? onMore, Widget child) => _away(
         Column(
@@ -449,7 +450,7 @@ class HomeScreen extends StatelessWidget {
                   height: 28,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
                   child: Text(t.healthSeeAll, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
                 ),
             ],
@@ -503,41 +504,15 @@ class HomeScreen extends StatelessWidget {
             : t.firstSessionHint);
 
     final card = ClipRRect(
-      borderRadius: BorderRadius.circular(26),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(26),
+          color: kTrack,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Stack(
           children: [
-            Positioned(
-              left: -52,
-              top: 34,
-              child: Container(
-                width: 176,
-                height: 176,
-                decoration: BoxDecoration(color: gc.accentSoft, shape: BoxShape.circle),
-              ),
-            ),
-            Positioned(
-              left: 150,
-              top: -44,
-              child: Container(
-                width: 92,
-                height: 92,
-                decoration: BoxDecoration(color: gc.emberSoft, shape: BoxShape.circle),
-              ),
-            ),
-            Positioned(
-              right: 4,
-              top: 12,
-              bottom: 76,
-              child: Opacity(
-                opacity: 0.6,
-                child: Image.asset('assets/img/runner.png', fit: BoxFit.fitHeight),
-              ),
-            ),
+            Positioned.fill(child: TrackLanes(progress: fit.goalPct / 100)),
             Padding(
               padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
               child: Column(
@@ -548,27 +523,27 @@ class HomeScreen extends StatelessWidget {
                       Container(
                         width: 16,
                         height: 16,
-                        decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
-                        child: Center(child: SvgPathIcon(Ic.checkBold, size: 8, color: gc.onEmber)),
+                        decoration: BoxDecoration(color: kBib, shape: BoxShape.circle),
+                        child: Center(child: SvgPathIcon(Ic.checkBold, size: 8, color: kInk)),
                       ),
                       const SizedBox(width: 7),
                     ],
                     if (rest != null) ...[
-                      Icon(PhosphorIconsFill.bed, size: 14, color: gc.sage),
+                      Icon(PhosphorIconsFill.bed, size: 14, color: kBib),
                       const SizedBox(width: 7),
                     ],
                     Text(label.toUpperCase(),
                         style: AppTheme.f(10.5,
-                            weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                            weight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.85), letterSpacing: 1.4)),
                   ]),
                   const SizedBox(height: 9),
                   Padding(
-                    padding: const EdgeInsets.only(right: 96),
+                    padding: const EdgeInsets.only(right: 72),
                     child: Text(title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(30,
-                            weight: FontWeight.w800, color: gc.text, height: 1.1)),
+                            weight: FontWeight.w800, color: Colors.white, height: 1.1)),
                   ),
                   const SizedBox(height: 7),
                   Row(children: [
@@ -580,11 +555,11 @@ class HomeScreen extends StatelessWidget {
                       child: Text(subtitle,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                          style: AppTheme.f(13, weight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.85))),
                     ),
                     if (doneSession != null) ...[
                       const SizedBox(width: 4),
-                      Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
+                      Icon(PhosphorIconsBold.caretRight, size: 12, color: Colors.white),
                     ],
                   ]),
                   const SizedBox(height: 18),
@@ -598,8 +573,8 @@ class HomeScreen extends StatelessWidget {
                                 : t.startWorkout,
                         icon: Ic.play,
                         height: 52,
-                        bg: done || rest != null ? gc.bgRaised2 : null,
-                        fg: done || rest != null ? gc.text : null,
+                        bg: done || rest != null ? Colors.white.withValues(alpha: 0.18) : kBib,
+                        fg: done || rest != null ? Colors.white : kInk,
                         onTap: next != null
                             ? () => showStartSheet(context)
                             : isRoutine
@@ -612,8 +587,9 @@ class HomeScreen extends StatelessWidget {
                       RoundAction(
                         label: t.moreOptions,
                         size: 52,
+                        bg: Colors.white.withValues(alpha: 0.18),
                         onTap: () => showTodayPlanMenu(context, routine),
-                        child: Icon(PhosphorIconsBold.dotsThree, size: 22, color: gc.textSecondary),
+                        child: Icon(PhosphorIconsBold.dotsThree, size: 22, color: Colors.white),
                       ),
                     ],
                   ]),
@@ -630,7 +606,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _weekCard(BuildContext context, GymColors gc) {
     final card = SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(14, 16, 14, 16),
       child: Row(
@@ -641,7 +617,7 @@ class HomeScreen extends StatelessWidget {
     return _cap(card, 3);
   }
 
-  Widget _cap(Widget child, int seed, {double radius = 22, double from = 0, double to = 1, double depth = 1}) =>
+  Widget _cap(Widget child, int seed, {double radius = 16, double from = 0, double to = 1, double depth = 1}) =>
       fit.festive ? SnowCap(seed: seed, radius: radius, from: from, to: to, depth: depth, child: child) : child;
 
   Widget _weekDay(BuildContext context, GymColors gc, int i) {
@@ -702,7 +678,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _weekStatsCard(BuildContext context, GymColors gc) {
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       child: Row(
@@ -775,7 +751,7 @@ class HomeScreen extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: fit.goMoments,
       child: SoftCard(
-        radius: 22,
+        radius: 16,
         borderColor: Colors.transparent,
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         child: Row(
@@ -809,7 +785,7 @@ class HomeScreen extends StatelessWidget {
         padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

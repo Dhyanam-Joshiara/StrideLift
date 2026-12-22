@@ -83,7 +83,7 @@ class _WeightStackSheetState extends State<_WeightStackSheet> {
   Widget _field(GymColors gc, String label, TextEditingController c) => Expanded(
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(label.toUpperCase(),
                 style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.1)),

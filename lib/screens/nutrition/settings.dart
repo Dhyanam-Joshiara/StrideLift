@@ -156,7 +156,7 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
       final kcalGoal = fit.energyOf(fit.kcalBudgetOn(fit.nutritionDay)).toDouble();
       final proteinGoal = fit.goalsFor(fit.nutritionDay).protein.toDouble();
       Widget chartBox(String title, Color color, Widget chart) => SoftCard(
-            radius: 22,
+            radius: 16,
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [

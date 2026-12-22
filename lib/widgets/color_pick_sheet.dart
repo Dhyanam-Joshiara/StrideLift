@@ -75,7 +75,7 @@ class _ColorPickSheetState extends State<_ColorPickSheet> {
             builder: (context, box) => Stack(clipBehavior: Clip.none, children: [
               Positioned.fill(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                   child: DecoratedBox(
                     decoration: BoxDecoration(gradient: LinearGradient(colors: [Colors.white, pure])),
                     child: const DecoratedBox(

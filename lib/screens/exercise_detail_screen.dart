@@ -139,7 +139,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             child: SizedBox(
               width: double.infinity,
               child: ExerciseMedia(
-                  ex: ex, height: 220, radius: 22, live: true, bordered: false),
+                  ex: ex, height: 220, radius: 16, live: true, bordered: false),
             ),
           ),
           Positioned(
@@ -226,7 +226,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -543,7 +543,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -689,7 +689,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 height: 30,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(15)),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
                 child: Text(t.healthSeeAll, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
               ),
             ),
@@ -705,7 +705,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       decoration: BoxDecoration(
         color: gc.bgRaised,
         border: Border.all(color: gc.warn.withValues(alpha: 0.5)),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -836,7 +836,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
             children: [
@@ -876,7 +876,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
             children: [
@@ -922,7 +922,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
             children: [
@@ -1021,13 +1021,13 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         padding: const EdgeInsets.fromLTRB(12, 9, 14, 9),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
           children: [
             SizedBox(
               width: 48,
-              child: ExerciseMedia(ex: s, height: 48, radius: 14, bordered: false),
+              child: ExerciseMedia(ex: s, height: 48, radius: 12, bordered: false),
             ),
             const SizedBox(width: 13),
             Expanded(
@@ -1196,7 +1196,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   Widget _archivedBanner(GymColors gc, Exercise ex) => Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
-        decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           Icon(PhosphorIconsFill.archive, size: 17, color: gc.accent),
           const SizedBox(width: 12),
@@ -1248,7 +1248,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
@@ -1525,7 +1525,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
             border: Border.all(color: gc.border),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Row(children: [
             Icon(PhosphorIconsRegular.target, size: 18, color: gc.textSecondary),
@@ -1554,7 +1554,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         decoration: BoxDecoration(
           color: gc.bgRaised,
           border: Border.all(color: done ? gc.ember : Colors.transparent),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1714,7 +1714,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       decoration: BoxDecoration(
         color: gc.bgRaised,
         border: Border.all(color: up ? gc.ember : gc.border),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [

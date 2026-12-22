@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/interval_plan.dart';
 import '../models/route_track.dart';
 import '../services/run_source.dart';
 import '../services/run_tracker.dart';
@@ -19,6 +20,8 @@ import '../widgets/dialogs.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart' show routeClock, routeLineColor;
 import '../widgets/ui_kit.dart';
+import 'form_screen.dart' show formZoneText;
+import 'interval_sheet.dart';
 import 'log_sport_sheet.dart';
 
 String runActivityName(RunActivity a) => switch (a) {
@@ -73,6 +76,10 @@ class _RunScreenState extends State<RunScreen> {
       HapticFeedback.mediumImpact();
       if (fit.voiceCoach) unawaited(VoiceCoach.say(t.runKmSpoken(km, routeClock(sec)), fit.voiceLang ?? fit.language));
     };
+    run.onStep = (guide) {
+      HapticFeedback.vibrate();
+      unawaited(VoiceCoach.say(runStepSpoken(guide), fit.voiceLang ?? fit.language));
+    };
   }
 
   Future<void> _go(Future<RunPermission> Function() action) async {
@@ -92,7 +99,15 @@ class _RunScreenState extends State<RunScreen> {
     });
   }
 
-  void _start() => _go(() => run.start(_picked, title: runActivityName(_picked), text: t.runNotifText));
+  IntervalPlan? get _plan => _picked == RunActivity.run ? fit.runPlan : null;
+
+  void _start() => _go(() async {
+        final result =
+            await run.start(_picked, title: runActivityName(_picked), text: t.runNotifText, plan: _plan);
+        final guide = run.guide;
+        if (guide != null && result == RunPermission.granted) run.onStep?.call(guide);
+        return result;
+      });
 
   void _resume() => _go(() => run.resume(title: runActivityName(run.activity), text: t.runNotifText));
 
@@ -160,23 +175,20 @@ class _RunScreenState extends State<RunScreen> {
                 const SizedBox(height: 16),
                 Text(t.runIntro, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
                 const SizedBox(height: 18),
-                Pressable(
-                  scale: 0.98,
-                  onTap: () => showLogSportSheet(context),
-                  child: SoftCard(
-                    padding: const EdgeInsets.all(16),
-                    borderColor: Colors.transparent,
-                    child: Row(children: [
-                      Icon(PhosphorIconsRegular.soccerBall, size: 22, color: gc.accent),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(t.runLogSport, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-                          const SizedBox(height: 2),
-                          Text(t.runLogHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
-                        ]),
-                      ),
-                      Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
+                SoftCard(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  borderColor: Colors.transparent,
+                  child: ListenableBuilder(
+                    listenable: fit,
+                    builder: (context, _) => Column(children: [
+                      if (_picked == RunActivity.run)
+                        _link(gc, PhosphorIconsRegular.timer, t.intTitle,
+                            _plan == null ? t.intFree : '${intervalName(_plan!)}, ${intervalSummary(_plan!)}',
+                            () => showIntervalSheet(context)),
+                      _link(gc, PhosphorIconsRegular.chartLineUp, t.formTitle, formZoneText(fit.trainingForm?.zone ?? FormZone.learning).$1,
+                          fit.goForm),
+                      _link(gc, PhosphorIconsRegular.soccerBall, t.runLogSport, t.runLogHint,
+                          () => showLogSportSheet(context)),
                     ]),
                   ),
                 ),
@@ -188,6 +200,29 @@ class _RunScreenState extends State<RunScreen> {
                   _round(gc, label: t.runStart, icon: PhosphorIconsFill.play, size: 104, onTap: _start),
                 ]),
               ),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _link(GymColors gc, IconData icon, String title, String detail, VoidCallback onTap) => Semantics(
+        button: true,
+        child: Pressable(
+          scale: 0.98,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 11),
+            child: Row(children: [
+              Icon(icon, size: 22, color: gc.accent),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                  const SizedBox(height: 2),
+                  Text(detail, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                ]),
+              ),
+              Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
             ]),
           ),
         ),
@@ -207,7 +242,7 @@ class _RunScreenState extends State<RunScreen> {
           duration: const Duration(milliseconds: 180),
           height: 84,
           padding: const EdgeInsets.symmetric(horizontal: 6),
-          decoration: BoxDecoration(color: on ? gc.ember : gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(color: on ? gc.ember : gc.bgRaised, borderRadius: BorderRadius.circular(14)),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Icon(runActivityIcon(a), size: 26, color: on ? gc.onEmber : gc.text),
             const SizedBox(height: 7),
@@ -290,12 +325,13 @@ class _RunScreenState extends State<RunScreen> {
         const SizedBox(width: 10),
         _stat(gc, ride ? t.runSpeedAvg : t.runPaceAvg, runPaceText(run.secPerKm, run.activity)),
       ]),
-      const SizedBox(height: 16),
+      const SizedBox(height: 14),
+      if (run.guide != null) ...[IntervalBanner(run: run), const SizedBox(height: 14)],
       Expanded(
         child: RepaintBoundary(
           child: Container(
             clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
             child: CustomPaint(
               painter: LiveRoutePainter(run.samples, count: run.samples.length, color: routeLineColor(gc), head: gc.text),
               child: const SizedBox.expand(),

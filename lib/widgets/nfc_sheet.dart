@@ -86,9 +86,9 @@ class _Sticker extends StatelessWidget {
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFFF0C4A6), Color(0xFFD9A184), Color(0xFFB07A5C)],
+                colors: [Color(0xFF4B74F0), Color(0xFF1B49D8), Color(0xFF12349F)],
               ),
-              border: Border.all(color: const Color(0xFFFFE6D4).withValues(alpha: 0.7), width: 1.2),
+              border: Border.all(color: const Color(0xFFFFFFFF).withValues(alpha: 0.7), width: 1.2),
               boxShadow: [
                 BoxShadow(color: Colors.black.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 10)),
               ],
@@ -102,8 +102,8 @@ class _Sticker extends StatelessWidget {
               Center(
                 child: Padding(
                   padding: EdgeInsets.all(size * 0.17),
-                  child: Image.asset('assets/img/runner.png',
-                      color: const Color(0xFF1C1411), colorBlendMode: BlendMode.srcIn, fit: BoxFit.contain),
+                  child: Image.asset('assets/img/mark.png',
+                      color: const Color(0xFFFFFFFF), colorBlendMode: BlendMode.srcIn, fit: BoxFit.contain),
                 ),
               ),
             ]),
@@ -367,14 +367,14 @@ class _PhoneBack extends StatelessWidget {
                   child: Container(
                     width: module * 0.05,
                     height: module * 0.05,
-                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF0C0B0A)),
+                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF0B1220)),
                   ),
                 ),
               ]),
             ),
           ),
           Center(
-            child: Image.asset('assets/img/runner.png',
+            child: Image.asset('assets/img/mark.png',
                 height: w * 0.3, color: Colors.white.withValues(alpha: 0.2), colorBlendMode: BlendMode.srcIn),
           ),
         ]),
@@ -432,7 +432,7 @@ class _ScreenPreview extends StatelessWidget {
         SizedBox(height: 13 * s),
         Container(
           padding: EdgeInsets.all(10 * s),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14 * s)),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12 * s)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               if (resting) ...[
@@ -498,7 +498,7 @@ class _Hero extends StatelessWidget {
     final gc = context.gc;
     return Container(
       height: 214,
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
       clipBehavior: Clip.antiAlias,
       child: LayoutBuilder(builder: (context, box) {
         const phone = 132.0;
@@ -676,7 +676,7 @@ class _NfcSheetState extends State<_NfcSheet> with WidgetsBindingObserver {
       const SizedBox(height: 12),
       Container(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Column(children: [
           _Point(icon: PhosphorIconsRegular.calendarCheck, title: t.nfcPoint1, body: t.nfcPoint1Body),
           _Point(icon: PhosphorIconsRegular.bed, title: t.nfcPoint2, body: t.nfcPoint2Body),
@@ -696,7 +696,7 @@ class _NfcSheetState extends State<_NfcSheet> with WidgetsBindingObserver {
             child: Container(
               constraints: const BoxConstraints(minHeight: 58),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1011,7 +1011,7 @@ class _TodaySheetState extends State<_TodaySheet> {
             Flexible(
               child: SheetScroll(
                 child: Container(
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                   clipBehavior: Clip.antiAlias,
                   child: Column(children: [
                     for (var i = 0; i < exercises.length; i++) ...[

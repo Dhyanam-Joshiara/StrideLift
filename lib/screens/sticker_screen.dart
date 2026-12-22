@@ -473,7 +473,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                   child: AspectRatio(
                     aspectRatio: 9 / 16,
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(16),
                       child: Stack(fit: StackFit.expand, children: [
                         LayoutBuilder(builder: (context, c) => _stage(gc, c.biggest, color)),
                         if (_progress != null) _making(gc),
@@ -601,13 +601,13 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                                   duration: const Duration(milliseconds: 220),
                                   child: DecoratedBox(
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(14),
+                                      borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
                                           color: Colors.black.withValues(alpha: 0.28), width: 3 / (l.scale * unit)),
                                     ),
                                     child: DecoratedBox(
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14),
+                                        borderRadius: BorderRadius.circular(12),
                                         border: Border.all(color: Colors.white, width: 1.3 / (l.scale * unit)),
                                       ),
                                     ),
@@ -853,7 +853,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
               color: on ? gc.emberSoft : gc.bgRaised2,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               Icon(icon, size: 16, color: on ? gc.text : gc.textSecondary),
@@ -1053,7 +1053,7 @@ class _Sticker extends StatelessWidget {
         final brand = _brand(context.gc);
         return Row(mainAxisSize: MainAxisSize.min, children: [
           Image.asset(
-            'assets/img/runner.png',
+            'assets/img/mark.png',
             height: size + 5,
             color: brand,
             colorBlendMode: BlendMode.srcIn,
@@ -1095,7 +1095,7 @@ class _Sticker extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         decoration: BoxDecoration(
           color: (_light ? Colors.black : Colors.white).withValues(alpha: 0.34),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: color.withValues(alpha: 0.18)),
         ),
         child: child,

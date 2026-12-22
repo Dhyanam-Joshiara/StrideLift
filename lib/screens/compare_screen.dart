@@ -153,7 +153,7 @@ class _CompareScreenState extends State<CompareScreen> {
             width: double.infinity,
             decoration: BoxDecoration(
               color: gc.bgRaised2,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: gc.border),
             ),
             clipBehavior: Clip.antiAlias,

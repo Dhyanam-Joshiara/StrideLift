@@ -29,6 +29,7 @@ import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
+import '../widgets/track_lanes.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/workout_notes.dart';
 import 'exercises_screen.dart';
@@ -76,7 +77,7 @@ class SessionScreen extends StatelessWidget {
     final auto = fit.session?.lightened ?? false;
     return Container(
         padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           Icon(PhosphorIconsRegular.feather, size: 17, color: gc.sage),
           const SizedBox(width: 10),
@@ -141,7 +142,7 @@ class SessionScreen extends StatelessWidget {
                         GestureDetector(
                           onTap: () => showExercisePreview(context, def, details: true),
                           child: ExerciseMedia(
-                              ex: def, height: 104, radius: 18, live: true, loops: loops),
+                              ex: def, height: 104, radius: 14, live: true, loops: loops),
                         ),
                       ),
                     ),
@@ -179,7 +180,7 @@ class SessionScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(_cardPad, 16, _cardPad, 16),
             decoration: BoxDecoration(
               color: gc.bgRaised,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(14),
             ),
             child: Column(
               children: [
@@ -236,7 +237,7 @@ class SessionScreen extends StatelessWidget {
                   height: 46,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(PhosphorIconsRegular.notePencil, size: 17, color: gc.ember),
                 ),
@@ -362,7 +363,7 @@ class SessionScreen extends StatelessWidget {
     final style = AppTheme.f(17, weight: FontWeight.w800, color: gc.text);
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
       child: Row(children: [
         stat(t.duration, _ticking(() => RollingText(fit.elapsedLabel, style: style))),
         stat(t.volume, FitText('${fit.weightValue(fit.sessionVolumeKg)} ${fit.units}', style: style)),
@@ -385,7 +386,7 @@ class SessionScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(6, 12, 6, 8),
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         border: linked ? Border(left: BorderSide(color: gc.brass, width: 3)) : null,
       ),
       child: Column(
@@ -756,7 +757,7 @@ class SessionScreen extends StatelessWidget {
         height: 72,
         decoration: BoxDecoration(
           color: gc.bgRaised2,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: gc.border),
           boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.28), blurRadius: 24, offset: const Offset(0, 8))],
         ),
@@ -792,7 +793,7 @@ class SessionScreen extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: strong ? gc.ember : gc.bgRaised,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: icon != null
                 ? Icon(icon, size: 16, color: strong ? gc.onEmber : gc.text)
@@ -1146,7 +1147,7 @@ class SessionScreen extends StatelessWidget {
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: gc.sage.withValues(alpha: 0.16),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(PhosphorIconsRegular.copy, size: 18, color: gc.sage),
       ),
@@ -1156,7 +1157,7 @@ class SessionScreen extends StatelessWidget {
         alignment: Alignment.centerRight,
         decoration: BoxDecoration(
           color: gc.danger.withValues(alpha: 0.16),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(PhosphorIconsRegular.trash, size: 18, color: gc.danger),
       ),
@@ -1705,7 +1706,7 @@ class SessionScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: list ? 8 : _rowPad, vertical: list ? 4 : 10),
       decoration: BoxDecoration(
         color: st.done ? gc.sageSoft : Colors.transparent,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(children: [
         SizedBox(
@@ -1955,7 +1956,7 @@ class SessionScreen extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Row(children: [
         Icon(PhosphorIconsRegular.timer, size: 17, color: own == null ? gc.textSecondary : gc.accent),
         const SizedBox(width: 10),
@@ -2482,7 +2483,7 @@ class SessionScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: gc.accent.withValues(alpha: 0.35), width: 1.2),
       ),
       child: Column(
@@ -2662,33 +2663,16 @@ class SessionScreen extends StatelessWidget {
       {required int prs, required int streak, required bool goalHit}) {
     final filed = fit.sessionRoutine == null ? fit.filedSession : null;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: gc.bgRaised,
+          color: kTrack,
 
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Stack(
           children: [
-            Positioned(
-              left: -45,
-              bottom: -45,
-              child: Container(
-                width: 150,
-                height: 150,
-                decoration: BoxDecoration(color: gc.accentSoft, shape: BoxShape.circle),
-              ),
-            ),
-            Positioned(
-              right: -14,
-              top: -6,
-              bottom: -6,
-              child: Opacity(
-                opacity: 0.45,
-                child: Image.asset('assets/img/runner.png', fit: BoxFit.fitHeight),
-              ),
-            ),
+            Positioned.fill(child: TrackLanes(progress: fit.goalPct / 100)),
             Padding(
               padding: const EdgeInsets.all(22),
               child: Column(
@@ -2696,15 +2680,15 @@ class SessionScreen extends StatelessWidget {
                 children: [
                   Row(children: [
                     Text(t.sessionComplete.toUpperCase(),
-                        style: AppTheme.f(11, weight: FontWeight.w600, color: gc.brass, letterSpacing: 1.4)),
+                        style: AppTheme.f(11, weight: FontWeight.w600, color: kBib, letterSpacing: 1.4)),
                     if (prs > 0) ...[
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration:
-                            BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(100)),
+                            BoxDecoration(color: kBib, borderRadius: BorderRadius.circular(100)),
                         child: Text(t.prCount(prs),
-                            style: AppTheme.f(10, weight: FontWeight.w700, color: gc.accent)),
+                            style: AppTheme.f(10, weight: FontWeight.w700, color: kInk)),
                       ),
                     ],
                   ]),
@@ -2712,13 +2696,13 @@ class SessionScreen extends StatelessWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 210),
                     child: Text(t.finishHeadline(prs: prs, streak: streak, goalHit: goalHit),
-                        style: AppTheme.f(28, weight: FontWeight.w700, color: gc.text, height: 1.05)),
+                        style: AppTheme.f(28, weight: FontWeight.w800, color: Colors.white, height: 1.05)),
                   ),
                   const SizedBox(height: 8),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 230),
                     child: Text(t.finishBody(prs: prs, streak: streak, goalHit: goalHit),
-                        style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                        style: AppTheme.f(13, weight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.85), height: 1.35)),
                   ),
                   if (filed != null) ...[
                     const SizedBox(height: 14),
@@ -2771,7 +2755,7 @@ class SessionScreen extends StatelessWidget {
   Widget _vsLastCard(GymColors gc, int pct) {
     final up = pct >= 0;
     return SoftCard(
-      radius: 16,
+      radius: 12,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(children: [
         SvgPathIcon(Ic.trendUp, size: 16, color: up ? gc.sage : gc.textTertiary),
@@ -2789,7 +2773,7 @@ class SessionScreen extends StatelessWidget {
   Widget _forgotCard(GymColors gc, DateTime at) {
     final time = t.clockTime(at);
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -2831,7 +2815,7 @@ class SessionScreen extends StatelessWidget {
           ),
         );
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2842,7 +2826,7 @@ class SessionScreen extends StatelessWidget {
               label: t.levelUpSee,
               child: GestureDetector(
                 onTap: () => showExercisePreview(context, level.to),
-                child: SizedBox(width: 64, child: ExerciseMedia(ex: level.to, height: 64, radius: 14)),
+                child: SizedBox(width: 64, child: ExerciseMedia(ex: level.to, height: 64, radius: 12)),
               ),
             ),
             const SizedBox(width: 14),
@@ -2940,7 +2924,7 @@ class SessionScreen extends StatelessWidget {
     }
 
     return SoftCard(
-      radius: 16,
+      radius: 12,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
@@ -2962,7 +2946,7 @@ class SessionScreen extends StatelessWidget {
 
   Widget _firstTimeCard(GymColors gc) {
     return SoftCard(
-      radius: 16,
+      radius: 12,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(children: [
         SvgPathIcon(Ic.flame, size: 16, color: gc.accent),
@@ -2974,7 +2958,7 @@ class SessionScreen extends StatelessWidget {
 
   Widget _sumCard(GymColors gc, String label, String value) {
     return SoftCard(
-      radius: 16,
+      radius: 12,
       padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -3171,7 +3155,7 @@ Widget _swapRow(BuildContext sheetCtx, GymColors gc, Exercise ex, VoidCallback o
         opacity: away ? 0.55 : 1,
         child: Container(
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: Row(children: [
             GestureDetector(
               onTap: () => showExercisePreview(sheetCtx, ex),
@@ -3225,7 +3209,7 @@ Widget _addRow(BuildContext sheetCtx, GymColors gc, Exercise ex) {
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: gc.bgRaised2,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Row(children: [
             GestureDetector(
@@ -3432,7 +3416,7 @@ Widget _overviewRow(BuildContext sheet, GymColors gc, WorkoutSession s, int i) {
     margin: const EdgeInsets.only(bottom: 8),
     decoration: BoxDecoration(
       color: current ? gc.bgRaised2 : Colors.transparent,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(12),
       border: Border.all(
           color: current ? gc.ember.withValues(alpha: 0.6) : gc.border.withValues(alpha: 0.6)),
     ),
@@ -3736,7 +3720,7 @@ class _TuneCard extends StatelessWidget {
     final routine = fit.sessionRoutine;
     if (routine == null) return const SizedBox.shrink();
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(t.tuneTitle.toUpperCase(),
@@ -3835,7 +3819,7 @@ class _ExtrasCardState extends State<_ExtrasCard> {
     final routine = fit.sessionRoutine;
     if (_extras.isEmpty || routine == null) return const SizedBox.shrink();
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(t.newInWorkout.toUpperCase(),

@@ -28,12 +28,12 @@ const _bottom = _pageH - 58;
 const _scale = 2.5;
 const _contentW = _pageW - 2 * _margin;
 
-const _ink = Color(0xFF1A1713);
-const _sub = Color(0xFF5F574F);
-const _faint = Color(0xFF8A8179);
-const _line = Color(0xFFE9E4DE);
-const _soft = Color(0xFFF6F3EF);
-const _accent = Color(0xFF9E4E27);
+const _ink = Color(0xFF0B1220);
+const _sub = Color(0xFF475570);
+const _faint = Color(0xFF66748D);
+const _line = Color(0xFFDCE4F0);
+const _soft = Color(0xFFF2F5FB);
+const _accent = Color(0xFF1B49D8);
 const _paper = Color(0xFFFFFFFF);
 const _zebra = Color(0x80F6F3EF);
 
@@ -53,7 +53,7 @@ String _slug(String s) =>
     s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
 
 Future<Uint8List> buildPlanPdf(List<Routine> routines, {bool week = false, DateTime? now}) async {
-  final runner = await _loadImage('assets/img/runner.png');
+  final runner = await _loadImage('assets/img/mark.png');
   final arts = <String, ExerciseArtData>{};
   for (final r in routines) {
     for (final id in r.exerciseIds) {
@@ -127,7 +127,8 @@ class _PlanDoc {
 
   TextStyle _st(double size, {FontWeight weight = FontWeight.w600, Color color = _ink, double spacing = 0, double? height}) =>
       TextStyle(
-        fontFamily: 'Nunito',
+        fontFamily: 'StrideSans',
+        fontFamilyFallback: const ['Nunito'],
         fontSize: size,
         fontWeight: weight,
         color: color,
@@ -313,7 +314,7 @@ class _PlanDoc {
         x = 0;
         _y += h + 8;
       }
-      _rect(_margin + x, _y, w, h, _soft, radius: 13);
+      _rect(_margin + x, _y, w, h, _soft, radius: 11);
       _rect(_margin + x + 9, _y + 9, 8, 8, routine == null ? _faint : folderHue(routine), radius: 4);
       final fitted = _measure(label, _st(10, weight: FontWeight.w800), w - 24);
       final at = Offset(_x(_margin + x + 20, w - 24), _y + (h - fitted.height) / 2);
@@ -540,7 +541,7 @@ class _PlanDoc {
   }
 
   void _logo(Canvas c, Rect r) {
-    c.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(r.width * 0.24)), Paint()..color = const Color(0xFF0B0B0B));
+    c.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(r.width * 0.24)), Paint()..color = const Color(0xFF1B49D8));
     final src = Rect.fromLTWH(0, 0, runner.width.toDouble(), runner.height.toDouble());
     final h = r.height * 0.72;
     final w = h * src.width / src.height;
@@ -554,7 +555,7 @@ class _PlanDoc {
           ..shader = const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFEBC1A3), Color(0xFFB98A6E)],
+            colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
           ).createShader(dst));
     c.restore();
   }

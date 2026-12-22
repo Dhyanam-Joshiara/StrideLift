@@ -83,7 +83,7 @@ class WhenRow extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: 56),
       padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
       child: Row(
         children: [
           Expanded(

@@ -743,7 +743,7 @@ class _SnowPainter extends CustomPainter {
 }
 
 class SnowCap extends StatefulWidget {
-  const SnowCap({super.key, required this.child, this.radius = 22, this.seed = 1, this.from = 0, this.to = 1, this.depth = 1});
+  const SnowCap({super.key, required this.child, this.radius = 16, this.seed = 1, this.from = 0, this.to = 1, this.depth = 1});
 
   final Widget child;
   final double radius;

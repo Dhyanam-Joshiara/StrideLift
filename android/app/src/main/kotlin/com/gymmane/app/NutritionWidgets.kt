@@ -326,7 +326,7 @@ abstract class VesselWidgetProvider(private val prefix: String, private val prev
         private fun font(context: Context): Typeface {
             typeface?.let { return it }
             val loaded = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                runCatching { context.resources.getFont(R.font.nunito_extrabold) }.getOrNull()
+                runCatching { context.resources.getFont(R.font.stride_extrabold) }.getOrNull()
             } else {
                 null
             }

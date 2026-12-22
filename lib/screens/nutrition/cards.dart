@@ -59,7 +59,7 @@ class _HeroCard extends StatelessWidget {
       if (fit.trackerOn(Tracker.fat)) macro(PhosphorIconsFill.drop, t.macroFat, total.fat, goals.fat, gc.fat),
     ];
     return SoftCard(
-      radius: 26,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(10, 16, 10, 18),
       child: Column(children: [
         if (fit.restGoals != null) ...[
@@ -133,7 +133,7 @@ class _RingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       child: Row(children: [
         CalorieRing(
@@ -321,7 +321,7 @@ class _QualityCard extends StatelessWidget {
           Text('${_g(grams)} g', style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
         ]);
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -367,7 +367,7 @@ class _QualityCard extends StatelessWidget {
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(14)),
                 child: Text(verdict, style: AppTheme.f(12, weight: FontWeight.w800, color: color)),
               ),
               const SizedBox(height: 8),
@@ -561,7 +561,7 @@ class _FatTypesCard extends StatelessWidget {
           ]),
         );
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -616,7 +616,7 @@ class _Tile extends StatelessWidget {
     final glow = this.glow;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: gc.border),
         color: gc.bgRaised,
         gradient: glow == null
@@ -755,7 +755,7 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
               ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 220),
                 child: SoftCard(
-                  radius: 22,
+                  radius: 16,
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: ScrollFade(child: ListView(shrinkWrap: true, padding: EdgeInsets.zero, children: [
                     for (final e in drinks)
@@ -892,7 +892,7 @@ Future<void> showShakePicker(BuildContext context) => _sheet<void>(context, (con
         else
           Container(
             padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
             child: Row(children: [
               Image.asset('assets/img/peek-shake.webp', width: 34, height: 40, fit: BoxFit.contain),
               const SizedBox(width: 12),
@@ -1012,7 +1012,7 @@ class _SupplementsCardState extends State<_SupplementsCard> {
     final later = [for (final s in list) if (!s.dueOn(day)) s];
     final done = due.where((s) => taken.contains(s.id)).length;
     return KeyedSubtree(key: _key, child: SoftCard(
-      radius: 26,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -1156,7 +1156,7 @@ Future<void> showSuppOrder(BuildContext context) => _sheet<void>(context, (conte
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 60),
                     padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 4, 6),
-                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                     child: Row(children: [
                       SizedBox(
                         width: 46,
@@ -1286,7 +1286,7 @@ class _SupplementRow extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
           decoration: BoxDecoration(
             color: taken ? gc.sage.withValues(alpha: 0.14) : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
                 color: fit.suppFocus.contains(supp.id) && !taken
                     ? gc.accent
@@ -1419,7 +1419,7 @@ Future<void> showSupplementInfo(BuildContext context, Supplement supp) => _sheet
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Column(children: [
             line(PhosphorIconsRegular.calendarBlank, t.suppWhen, _suppDays(s)),
             line(PhosphorIconsRegular.bellSimpleRinging, t.suppRemind, at == null ? t.suppNoReminder : _clock(sheet, at)),
@@ -1710,7 +1710,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             color: gc.bgRaised2,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(color: selected ? gc.accent : gc.border, width: selected ? 2 : 1),
           ),
           child: FoodSticker(photo: photo, name: '', size: 50, tilt: false, shadow: false),
@@ -1759,7 +1759,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
               width: 64,
               height: 64,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: gc.border),
               ),
               child: _working
@@ -1858,7 +1858,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: on ? gc.accent : gc.bgRaised2,
-                              borderRadius: BorderRadius.circular(13),
+                              borderRadius: BorderRadius.circular(11),
                             ),
                             child: Text(t.weekdayInitial(d),
                                 style: AppTheme.f(13.5, weight: FontWeight.w800, color: on ? gc.onEmber : gc.textSecondary)),
@@ -1952,7 +1952,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       const SizedBox(height: 18),
       Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        decoration: BoxDecoration(color: gc.accent.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.accent.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           Icon(at == null ? PhosphorIconsFill.calendarCheck : PhosphorIconsFill.bellSimpleRinging,
               size: 15, color: gc.accent),
@@ -2007,7 +2007,7 @@ class _ChartCard extends StatelessWidget {
       onLongPress: onLongPress,
       scale: 0.98,
       child: SoftCard(
-        radius: 22,
+        radius: 16,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [

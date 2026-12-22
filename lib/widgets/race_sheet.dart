@@ -99,7 +99,7 @@ class _RaceSheet extends StatelessWidget {
               const SizedBox(height: 18),
               Container(
                 padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -124,7 +124,7 @@ class _RaceSheet extends StatelessWidget {
               Flexible(
                 child: SheetScroll(
                   child: Container(
-                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                     clipBehavior: Clip.antiAlias,
                     child: Column(children: [
                       for (var i = 0; i < rows.length; i++) ...[

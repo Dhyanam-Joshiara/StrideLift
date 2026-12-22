@@ -10,6 +10,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
+import '../widgets/track_lanes.dart';
 import '../widgets/ui_kit.dart';
 
 const _kLicenceUrl = 'https://www.gnu.org/licenses/gpl-3.0.html';
@@ -104,73 +105,27 @@ class AboutScreen extends StatelessWidget {
         child: Icon(icon, size: size * 0.48, color: tint ?? gc.text),
       );
 
-  Widget _hero(GymColors gc) {
-    return Container(
-      height: 178,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            left: -46,
-            bottom: -56,
-            child: Container(
-              width: 162,
-              height: 162,
-              decoration: BoxDecoration(color: gc.accentSoft, shape: BoxShape.circle),
-            ),
-          ),
-          Positioned(
-            left: 128,
-            top: -42,
-            child: Container(
-              width: 88,
-              height: 88,
-              decoration: BoxDecoration(color: gc.emberSoft, shape: BoxShape.circle),
-            ),
-          ),
-          Positioned(
-            right: 6,
-            top: 14,
-            bottom: 14,
-            child: Opacity(
-              opacity: 0.6,
-              child: Image.asset('assets/img/runner.png', fit: BoxFit.fitHeight),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('StrideLift',
-                    style: AppTheme.f(33, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.5)),
-                const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: gc.bgRaised2,
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                  child: Text(t.version(kAppVersion),
-                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _hero(GymColors gc) => TrackCard(
+        height: 168,
+        progress: 1,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset('assets/img/mark.png', height: 38, color: Colors.white, colorBlendMode: BlendMode.srcIn),
+            const SizedBox(height: 12),
+            Text(kAppName, style: AppTheme.f(31, weight: FontWeight.w800, color: Colors.white)),
+            const SizedBox(height: 4),
+            Text(t.version(kAppVersion),
+                style: AppTheme.f(12.5, weight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.85))),
+          ],
+        ),
+      );
 
   Widget _promise(GymColors gc, IconData icon, String title, String why) {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 14, 16, 14),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Row(
         children: [
           _circle(gc, icon),
@@ -193,7 +148,7 @@ class AboutScreen extends StatelessWidget {
   Widget _inside(GymColors gc, IconData icon, String title, String why) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -219,7 +174,7 @@ class AboutScreen extends StatelessWidget {
           padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 16, 0),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
             children: [

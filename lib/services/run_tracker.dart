@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import '../models/interval_plan.dart';
 import '../models/route_track.dart';
 import 'run_journal.dart';
 import 'run_source.dart';
@@ -60,6 +61,8 @@ class RunTracker extends ChangeNotifier {
   bool recovered = false;
   bool _starting = false;
   void Function(int km, int seconds)? onKm;
+  void Function(IntervalGuide guide)? onStep;
+  IntervalGuide? guide;
 
   int _seg = 0;
   int _activeMs = 0;
@@ -96,7 +99,8 @@ class RunTracker extends ChangeNotifier {
     return sec / (dist / 1000);
   }
 
-  Future<RunPermission> start(RunActivity kind, {required String title, required String text}) async {
+  Future<RunPermission> start(RunActivity kind,
+      {required String title, required String text, IntervalPlan? plan}) async {
     if (active || _starting) return RunPermission.granted;
     _starting = true;
     try {
@@ -104,6 +108,7 @@ class RunTracker extends ChangeNotifier {
       if (permission != RunPermission.granted) return permission;
       _clear();
       activity = kind;
+      guide = plan == null ? null : IntervalGuide(plan);
       startedAt = _now();
       _since = startedAt;
       phase = RunPhase.running;
@@ -126,6 +131,7 @@ class RunTracker extends ChangeNotifier {
     _tick = Timer.periodic(const Duration(seconds: 1), (_) {
       final last = samples.lastOrNull?.time ?? startedAt;
       signalLost = phase == RunPhase.running && last != null && _now().difference(last).inSeconds > 20;
+      _guide();
       notifyListeners();
     });
   }
@@ -144,11 +150,26 @@ class RunTracker extends ChangeNotifier {
       if (d < math.max(minStep, fix.accuracy * 0.3) || d / sec > activity.maxSpeed) return;
       meters += d;
       _markSplits();
+      _guide();
     }
     final sample = RouteSample(fix.lat, fix.lon, time: fix.time, ele: fix.altitude, seg: _seg);
     samples.add(sample);
     signalLost = false;
     unawaited(_journal.sample(sample));
+    notifyListeners();
+  }
+
+  void _guide() {
+    final g = guide;
+    if (g == null || phase != RunPhase.running) return;
+    if (g.advance(_elapsedMs / 1000, meters)) onStep?.call(g);
+  }
+
+  void skipStep() {
+    final g = guide;
+    if (g == null || g.finished || !active) return;
+    g.skip(_elapsedMs / 1000, meters);
+    onStep?.call(g);
     notifyListeners();
   }
 
@@ -240,6 +261,7 @@ class RunTracker extends ChangeNotifier {
   }
 
   void _clear() {
+    guide = null;
     samples.clear();
     kmSplits.clear();
     meters = 0;

@@ -389,7 +389,7 @@ class _Heading extends StatelessWidget {
               child: Container(
                 height: 30,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(15)),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(PhosphorIconsBold.plus, size: 12, color: gc.text),
                   const SizedBox(width: 5),
@@ -675,7 +675,7 @@ Widget _macroSummary(BuildContext context, Macros m) {
       );
   return Container(
     padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
-    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
     child: Column(children: [
       Row(children: [
         cell(fit.energyUnit.toUpperCase(), '${fit.energyOf(m.kcal)}', gc.text),

@@ -151,7 +151,7 @@ class NoteCalendar extends StatelessWidget {
           margin: const EdgeInsets.all(1.5),
           decoration: BoxDecoration(
             color: on ? gc.emberSoft : Colors.transparent,
-            borderRadius: BorderRadius.circular(13),
+            borderRadius: BorderRadius.circular(11),
             border: Border.all(color: on ? gc.ember : Colors.transparent),
           ),
           child: Column(
@@ -280,7 +280,7 @@ class NoteKindPicker extends StatelessWidget {
                     color: selected == kind
                         ? noteKindColor(gc, kind).withValues(alpha: 0.16)
                         : gc.bgRaised,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: Column(
                     children: [
@@ -419,7 +419,7 @@ class NoteCard extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: Color.lerp(gc.bgRaised, Colors.black, dark ? 0.3 : 0.08),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(14),
               ),
             ),
           ),
@@ -428,7 +428,7 @@ class NoteCard extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: dark ? 0.28 : 0.06),
@@ -654,7 +654,7 @@ class NotePhotos extends StatelessWidget {
           width: w,
           height: h,
           clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: Stack(fit: StackFit.expand, children: [
             inner,
             if (badge != null)
@@ -750,7 +750,7 @@ class _NoteSheetView extends StatelessWidget {
               onTap: () => showExercisePreview(context, exercise),
               child: Container(
                 padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 child: Row(children: [
                   SizedBox(width: 48, child: ExerciseMedia(ex: exercise, height: 48, radius: 12, bordered: false)),
                   const SizedBox(width: 12),
@@ -832,7 +832,7 @@ class NoteLinkTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           Icon(PhosphorIconsRegular.link, size: 18, color: gc.accent),
           const SizedBox(width: 12),
@@ -899,7 +899,7 @@ class _AllPhotos extends StatelessWidget {
           width: w,
           height: h,
           clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: inner,
         ),
       );
@@ -1011,11 +1011,11 @@ class NoteThumb extends StatelessWidget {
     if (photo && tag != null) inner = Hero(tag: noteHeroTag(tag, name), child: inner);
 
     final tile = natural && photo
-        ? ClipRRect(borderRadius: BorderRadius.circular(16), child: inner)
+        ? ClipRRect(borderRadius: BorderRadius.circular(12), child: inner)
         : Container(
             width: size,
             height: size,
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             clipBehavior: Clip.antiAlias,
             child: Center(child: inner),
           );
@@ -1031,7 +1031,7 @@ class NoteThumb extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: const Color(0xA6000000),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 alignment: Alignment.center,
                 child: Text(badge!,
@@ -1212,7 +1212,7 @@ class _FullVideoState extends State<_FullVideo> {
     }
     if (c == null) {
       return const Center(
-        child: CupertinoActivityIndicator(radius: 13, color: Colors.white70),
+        child: CupertinoActivityIndicator(radius: 11, color: Colors.white70),
       );
     }
     return GestureDetector(

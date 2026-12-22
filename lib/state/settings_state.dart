@@ -347,7 +347,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
-  String heatTone = 'ember';
+  String heatTone = 'blue';
 
   void setHeatTone(String tone) {
     heatTone = tone;

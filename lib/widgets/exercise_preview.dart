@@ -96,7 +96,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
         color: gc.bgRaised,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(18),
           side: BorderSide(color: gc.border),
         ),
         child: AnimatedBuilder(
@@ -113,7 +113,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
                     children: [
                       Stack(children: [
                         video == null
-                            ? ExerciseMedia(ex: ex, height: 250, radius: 20, live: true, bordered: false)
+                            ? ExerciseMedia(ex: ex, height: 250, radius: 14, live: true, bordered: false)
                             : _VideoStage(controller: video),
                         Positioned(
                           top: 14,
@@ -339,13 +339,13 @@ class _VideoStage extends StatelessWidget {
     final gc = context.gc;
     final maxHeight = MediaQuery.sizeOf(context).height * 0.5;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(14),
       child: ColoredBox(
         color: gc.bgRaised2,
         child: ValueListenableBuilder<VideoPlayerValue>(
           valueListenable: controller,
           builder: (context, v, _) {
-            if (!v.isInitialized) return SizedBox(height: 250, child: Shimmer(radius: 20));
+            if (!v.isInitialized) return SizedBox(height: 250, child: Shimmer(radius: 14));
             final playing = v.isPlaying;
             return Column(children: [
               GestureDetector(

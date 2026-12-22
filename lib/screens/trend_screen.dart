@@ -469,7 +469,7 @@ class _TrendScreenState extends State<TrendScreen> {
 
   Widget _card(GymColors gc, List<Widget> rows) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Column(children: [
           for (final (i, r) in rows.indexed) ...[
             if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
@@ -508,7 +508,7 @@ class _TrendScreenState extends State<TrendScreen> {
     required VoidCallback onTap,
   }) {
     final s = _series;
-    const r = Radius.circular(22);
+    const r = Radius.circular(16);
     return Pressable(
       scale: 0.99,
       onTap: onTap,

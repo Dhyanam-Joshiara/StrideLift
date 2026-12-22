@@ -26,6 +26,7 @@ import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
+import '../models/interval_plan.dart';
 import '../models/recovery.dart';
 import '../models/route_track.dart';
 import '../models/wellness.dart';
@@ -158,7 +159,7 @@ class FitState extends FitCore
         alarmSoundName = null;
       }
       bgPattern = data['bg'] as String? ?? 'dots';
-      heatTone = data['heatTone'] as String? ?? 'ember';
+      heatTone = data['heatTone'] as String? ?? 'blue';
       exPins = [...((data['exPins'] as List?) ?? const []).whereType<String>()];
       _loadToggles(data);
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
@@ -219,6 +220,7 @@ class FitState extends FitCore
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
+      runPlan = IntervalPlan.fromJson(data['runPlan']);
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       _restoreLiveSession(data);
@@ -793,6 +795,7 @@ class FitState extends FitCore
         'steps': stepsJson(),
         'recovery': recoveryJson(),
         'wellness': wellnessJson(),
+        if (runPlan != null) 'runPlan': runPlan!.toJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
         'health': healthJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
@@ -874,6 +877,7 @@ class FitState extends FitCore
     loadSteps(null);
     loadRecovery(null);
     loadWellness(null);
+    runPlan = null;
     recoveryLive = null;
     syncRecoveryNotice();
     loadHealth(null);
@@ -1112,6 +1116,7 @@ class FitState extends FitCore
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
+    runPlan = IntervalPlan.fromJson(map['runPlan']);
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     _seedCalculatorsFromProfile();

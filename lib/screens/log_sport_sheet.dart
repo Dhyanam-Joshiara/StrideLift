@@ -146,7 +146,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
             suffixText: fit.distanceUnit,
             filled: true,
             fillColor: gc.bgRaised2,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
           ),
         ),
       ],

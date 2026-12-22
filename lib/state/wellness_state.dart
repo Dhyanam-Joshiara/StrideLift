@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 enum CoachLoad { rest, light, ready }
 
-enum CoachReason { shortSleep, goodSleep, lowMood, tiredMuscles, freshMuscles, longStreak, bigLegs, runBuild, runLimit }
+enum CoachReason { shortSleep, goodSleep, lowMood, tiredMuscles, freshMuscles, longStreak, bigLegs, runBuild, runLimit, hardWeek }
 
 mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   final List<SleepEntry> sleepLog = [];
@@ -129,10 +129,12 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     final row = trainingDaysInARow;
     final short = sleep != null && sleep < 6;
     final low = mood != null && mood <= 2;
+    final hard = trainingForm?.zone == FormZone.tooHard;
     final reasons = <CoachReason>[
       if (short) CoachReason.shortSleep,
       if (low) CoachReason.lowMood,
       if (row >= 6) CoachReason.longStreak,
+      if (hard) CoachReason.hardWeek,
       if (recovery < 60) CoachReason.tiredMuscles,
       if (enduranceLegLoad() >= 0.4) CoachReason.bigLegs,
       if (run != null && run.usual > 0 && run.done > run.cap) CoachReason.runLimit,
@@ -142,7 +144,7 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     ];
     final load = row >= 6 || recovery < 40 || (short && low) || (sleep != null && sleep < 4)
         ? CoachLoad.rest
-        : short || low || recovery < 60
+        : short || low || hard || recovery < 60
             ? CoachLoad.light
             : CoachLoad.ready;
     return (load: load, reasons: reasons.take(3).toList());

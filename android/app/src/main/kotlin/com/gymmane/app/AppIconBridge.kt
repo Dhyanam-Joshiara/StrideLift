@@ -10,7 +10,6 @@ object AppIconBridge {
     private const val DEFAULT = "default"
     private val NAMES = listOf(
         DEFAULT, "light", "sand", "graphite", "sage", "night",
-        "material", "medal", "glass", "stopwatch", "marble",
     )
 
     fun attach(context: Context, channel: MethodChannel) {

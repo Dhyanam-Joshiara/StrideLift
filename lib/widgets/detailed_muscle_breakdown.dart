@@ -102,7 +102,7 @@ class _BreakdownSheetState extends State<_BreakdownSheet> {
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             child: Column(children: [
               for (final r in rows)
                 Padding(

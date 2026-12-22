@@ -11023,4 +11023,154 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get supportNote =>
       'StrideLift is free, with no ads and nothing locked. Bug reports and ideas are welcome on GitHub.';
+
+  @override
+  String get appIconBib => 'Bib yellow';
+
+  @override
+  String get coachHardWeek => 'Hard week so far';
+
+  @override
+  String get intTitle => 'Guided intervals';
+
+  @override
+  String get intHint => 'A voice tells you when to push and when to ease off, even with the screen off.';
+
+  @override
+  String get intFree => 'Free run, no intervals';
+
+  @override
+  String get intWalkRun => 'Run and walk';
+
+  @override
+  String get intSpeed => 'Short repeats';
+
+  @override
+  String get intLong => 'Long repeats';
+
+  @override
+  String get intTempo => 'Tempo blocks';
+
+  @override
+  String intSummary(int reps, String work, String rest) {
+    return '$reps x $work, $rest easy';
+  }
+
+  @override
+  String get intReps => 'Repeats';
+
+  @override
+  String get intWork => 'Push';
+
+  @override
+  String get intEasy => 'Easy';
+
+  @override
+  String get intWarm => 'Warm-up';
+
+  @override
+  String get intCool => 'Cool-down';
+
+  @override
+  String intRep(int rep, int reps) {
+    return 'Push $rep of $reps';
+  }
+
+  @override
+  String intNext(String step) {
+    return 'Next: $step';
+  }
+
+  @override
+  String get intSkip => 'Skip this step';
+
+  @override
+  String get intDone => 'Intervals done';
+
+  @override
+  String get intDoneSpoken => 'Intervals done. Well done.';
+
+  @override
+  String intWorkSpoken(int rep, int reps, String size) {
+    return 'Push $rep of $reps. $size.';
+  }
+
+  @override
+  String intSecSpoken(int n) {
+    return '$n seconds';
+  }
+
+  @override
+  String intMinSpoken(int n) {
+    return '$n minutes';
+  }
+
+  @override
+  String intMetersSpoken(int n) {
+    return '$n metres';
+  }
+
+  @override
+  String intKmSpoken(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n kilometres', one: '1 kilometre');
+    return '$_temp0';
+  }
+
+  @override
+  String get formTitle => 'Training load';
+
+  @override
+  String get formLearning => 'Getting to know you';
+
+  @override
+  String get formLearningBody =>
+      'Log about three weeks of training and this will show whether you are building up or overdoing it.';
+
+  @override
+  String get formEasy => 'Rested';
+
+  @override
+  String get formEasyBody =>
+      'You have done less than usual lately. A good time for a hard session or a race.';
+
+  @override
+  String get formSteady => 'Building steadily';
+
+  @override
+  String get formSteadyBody => 'Your recent training matches what your body is used to. Keep going.';
+
+  @override
+  String get formHard => 'Pushing hard';
+
+  @override
+  String get formHardBody =>
+      'You are doing clearly more than usual. Fine for a short while, then plan easier days.';
+
+  @override
+  String get formTooHard => 'Too much, too soon';
+
+  @override
+  String get formTooHardBody =>
+      'This week is far above what you are used to. Take easy days before the next hard one.';
+
+  @override
+  String get formFitness => 'Fitness';
+
+  @override
+  String get formFatigue => 'Fatigue';
+
+  @override
+  String get formWeeks => 'Running by week';
+
+  @override
+  String formThisWeek(String km) {
+    return '$km this week';
+  }
+
+  @override
+  String get formHow =>
+      'Each workout gets a load from its length and effort. An hour of lifting counts about 50, an hour of steady running about 100. Fitness is your average over about six weeks, fatigue over about one week. These are estimates, not medical advice.';
+
+  @override
+  String get formBests => 'Routes and fastest times';
 }

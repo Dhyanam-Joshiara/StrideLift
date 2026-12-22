@@ -53,12 +53,12 @@ class CircuitSection extends StatelessWidget {
           onTap: () => showCircuitEditor(context),
           child: Container(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
             child: Row(children: [
               Container(
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(13)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(11)),
                 child: Icon(PhosphorIconsRegular.timer, size: 19, color: gc.accent),
               ),
               const SizedBox(width: 14),
@@ -100,7 +100,7 @@ class _CircuitCard extends StatelessWidget {
       onTap: () => showCircuitEditor(context, circuit: c),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -247,7 +247,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
       key: ValueKey(_keys[i]),
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
       child: Row(children: [
         ReorderableDragStartListener(
           index: i,
@@ -317,7 +317,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
 
   Widget _setting(GymColors gc, String label, Widget control) => Container(
         padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Row(children: [
           Expanded(child: Text(label, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text))),
           control,
@@ -345,7 +345,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
                 const SizedBox(height: 16),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                   child: TextField(
                     controller: _name,
                     maxLength: 60,
@@ -508,7 +508,7 @@ class _ExercisePickState extends State<_ExercisePick> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 5),
                     child: Row(children: [
-                      SizedBox(width: 46, height: 46, child: ExerciseMedia(ex: ex, height: 46, radius: 13, bordered: false)),
+                      SizedBox(width: 46, height: 46, child: ExerciseMedia(ex: ex, height: 46, radius: 11, bordered: false)),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(exerciseName(ex),
@@ -859,13 +859,13 @@ class _CircuitPlayerState extends State<_CircuitPlayer> {
             key: ValueKey('${phase.kind}-${phase.step}'),
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               if (ex != null)
                 SizedBox(
                   height: art,
                   width: double.infinity,
-                  child: ExerciseMedia(ex: ex, height: art, radius: 20, live: working, bordered: false),
+                  child: ExerciseMedia(ex: ex, height: art, radius: 14, live: working, bordered: false),
                 ),
               const SizedBox(height: 14),
               if (!working)

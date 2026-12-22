@@ -91,7 +91,7 @@ class RoutesScreen extends StatelessWidget {
                 Rise(
                   index: 5,
                   child: SoftCard(
-                    radius: 22,
+                    radius: 16,
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                     child: Column(children: [for (final s in all.take(60)) _RouteRow(s)]),
                   ),
@@ -112,7 +112,7 @@ class _Empty extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(t.routesEmpty, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
@@ -156,7 +156,7 @@ class _Month extends StatelessWidget {
           ]),
         );
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(sentenceCase(t.monthName(ref.month)) + (ref.year == now.year ? '' : ' ${ref.year}'),
@@ -197,7 +197,7 @@ class _Bests extends StatelessWidget {
     final gc = context.gc;
     const tabular = [ui.FontFeature.tabularFigures()];
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
       child: Column(children: [
         for (final (km, sec, s) in rows(all))
@@ -249,7 +249,7 @@ class _RouteRow extends StatelessWidget {
             width: 52,
             height: 52,
             padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             child: CustomPaint(
               painter: ShareRoutePainter(shape: RouteShape.of(session.route!), color: routeLineColor(gc), progress: 1, width: 1.6),
             ),

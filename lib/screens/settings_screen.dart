@@ -871,7 +871,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             Container(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
-              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 for (final (icon, title, body) in [
                   (PhosphorIconsRegular.barbell, t.nutritionAboutWhatTitle, t.nutritionAboutWhat),
@@ -935,7 +935,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               for (final (icon, title, body) in [
                 (PhosphorIconsRegular.flask, t.betaAboutWhyTitle, t.betaAboutWhy),
@@ -1035,16 +1035,6 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.githubLogo, t.starOnGithub, () => _open(context, kRepoUrl)),
           ], hints: [t.supportHintBug, t.supportHintFeature, t.supportHintStar]),
           const SizedBox(height: 28),
-          Center(
-            child: ExcludeSemantics(
-              child: Image.asset(
-                'assets/img/support-cat.png',
-                width: 300,
-                filterQuality: FilterQuality.medium,
-              ),
-            ),
-          ),
-          const SizedBox(height: 22),
           Text(t.supportThanksTitle,
               textAlign: TextAlign.center,
               style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, height: 1.2)),
@@ -1068,7 +1058,7 @@ class SettingsScreen extends StatelessWidget {
 
   Widget _card(GymColors gc, List<Widget> rows) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Column(children: rows),
       );
 
@@ -1424,7 +1414,7 @@ class SettingsScreen extends StatelessWidget {
             _subhead(gc, t.perfTweak, top: 22),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
               child: Column(children: [
                 toggle(PhosphorIconsRegular.drop, t.blurSetting, t.blurSettingHint, fit.blurOn,
                     () => fit.setBlur(!fit.blurOn)),
@@ -1505,7 +1495,7 @@ class SettingsScreen extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(16),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -1643,7 +1633,7 @@ class SettingsScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
         decoration: BoxDecoration(
           color: gc.accentSoft,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: gc.accent.withValues(alpha: .3)),
         ),
         child: Row(children: [
@@ -1690,7 +1680,7 @@ class SettingsScreen extends StatelessWidget {
                   style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
               const SizedBox(height: 10),
               ClipRRect(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(14),
                 child: ColoredBox(
                   color: gc.bgRaised2,
                   child: Column(children: [
@@ -2344,7 +2334,7 @@ class _NotifSoundSheet extends StatelessWidget {
     final name = fit.notifSoundNames[g] ?? '';
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Icon(icon, size: 19, color: gc.textSecondary),
@@ -2375,7 +2365,7 @@ class _NotifSoundSheet extends StatelessWidget {
                     child: Container(
                       constraints: const BoxConstraints(minHeight: 44),
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+                      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
                       child: Row(children: [
                         Icon(PhosphorIconsRegular.musicNote, size: 16, color: gc.accent),
                         const SizedBox(width: 10),
@@ -2721,7 +2711,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
               child: Container(
                 decoration: BoxDecoration(
                   color: gc.bgRaised2,
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(16),
                   image: DecorationImage(
                     image: banner == null ? kDefaultBanner : MemoryImage(banner),
                     fit: BoxFit.cover,
@@ -2769,7 +2759,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Column(children: [
         for (var i = 0; i < rows.length; i++) ...[
           if (i > 0) Container(height: 1, color: gc.text.withValues(alpha: 0.06)),
@@ -2966,7 +2956,7 @@ class _FlashState extends State<_Flash> with SingleTickerProviderStateMixin {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: gc.text.withValues(alpha: 0.05 * v),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: gc.text.withValues(alpha: 0.7 * v), width: 1.5),
                 ),
               ),
@@ -3288,7 +3278,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
       child: Container(
         height: 64,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Row(
           children: [
             _circle(gc, PhosphorIconsRegular.snowflake),
@@ -3336,7 +3326,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: on ? gc.text.withValues(alpha: 0.55) : Colors.transparent, width: 1.4),
         ),
         child: Row(
@@ -3375,7 +3365,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
       );
 
   Widget _helpGroup(GymColors gc, List<_Category> cats, List<HelpTopic> list) => Container(
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -3498,7 +3488,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
             scale: 0.975,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
               child: Row(
                 children: [
                   _circle(gc, hits[i].$3, size: 38),

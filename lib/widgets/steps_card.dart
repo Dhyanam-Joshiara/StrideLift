@@ -23,7 +23,7 @@ class StepsCard extends StatelessWidget {
     return Pressable(
       onTap: granted ? () => showStepsSheet(context) : fit.askStepsAccess,
       child: SoftCard(
-        radius: 22,
+        radius: 16,
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         child: granted ? _counts(gc) : _locked(gc),
       ),

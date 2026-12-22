@@ -97,7 +97,7 @@ class ExerciseArt extends StatefulWidget {
     super.key,
     required this.slug,
     this.height = 210,
-    this.radius = 20,
+    this.radius = 14,
     this.live = false,
     this.bordered = true,
     this.loops,

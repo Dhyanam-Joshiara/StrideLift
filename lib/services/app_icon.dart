@@ -4,10 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 class AppIconStyle {
-  const AppIconStyle(this.id, this.design);
+  const AppIconStyle(this.id);
 
   final String id;
-  final bool design;
 
   String get asset => 'assets/icon/variants/$id.webp';
 }
@@ -18,17 +17,12 @@ class AppIcon {
   static const _channel = MethodChannel('gymmane/app_icon');
 
   static const styles = [
-    AppIconStyle('default', false),
-    AppIconStyle('light', false),
-    AppIconStyle('sand', false),
-    AppIconStyle('graphite', false),
-    AppIconStyle('sage', false),
-    AppIconStyle('night', false),
-    AppIconStyle('material', true),
-    AppIconStyle('medal', true),
-    AppIconStyle('glass', true),
-    AppIconStyle('stopwatch', true),
-    AppIconStyle('marble', true),
+    AppIconStyle('default'),
+    AppIconStyle('light'),
+    AppIconStyle('sand'),
+    AppIconStyle('graphite'),
+    AppIconStyle('sage'),
+    AppIconStyle('night'),
   ];
 
   static final current = ValueNotifier<String>('default');

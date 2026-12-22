@@ -170,7 +170,7 @@ class NotesScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
       children: [
         SoftCard(
-          radius: 22,
+          radius: 16,
           padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
           child: NoteCalendar(
             month: fit.noteMonth,
@@ -219,7 +219,7 @@ class NotesScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 26, horizontal: 20),
             decoration: BoxDecoration(
               color: gc.bgRaised.withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(14),
             ),
             child: Row(
               children: [
@@ -249,7 +249,7 @@ class NotesScreen extends StatelessWidget {
             height: 46,
             padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: gc.border, width: 1.2),
             ),
             child: Row(children: [

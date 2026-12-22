@@ -84,7 +84,7 @@ class HistoryScreen extends StatelessWidget {
 
   Widget _empty(GymColors gc) => Container(
         padding: const EdgeInsets.symmetric(vertical: 34, horizontal: 24),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Column(children: [
           Icon(PhosphorIconsRegular.calendarBlank, size: 30, color: gc.textTertiary),
           const SizedBox(height: 12),
@@ -113,7 +113,7 @@ class _MonthCard extends StatelessWidget {
     final minutes = (now.seconds % 3600) ~/ 60;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Column(children: [
         Row(children: [
           _arrow(gc, PhosphorIconsBold.caretLeft, t.notePrevMonth, () => fit.shiftHistoryMonth(-1)),
@@ -271,7 +271,7 @@ class WorkoutHistoryCard extends StatelessWidget {
       onTap: () => fit.openWorkout(s),
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(

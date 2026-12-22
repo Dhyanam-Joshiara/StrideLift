@@ -572,7 +572,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               const SizedBox(height: 18),
               Container(
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 child: Row(children: [
                   Icon(PhosphorIconsFill.listChecks, size: 20, color: gc.ember),
                   const SizedBox(width: 12),
@@ -626,7 +626,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           margin: EdgeInsets.only(bottom: linksNext ? 4 : 0),
           alignment: Alignment.centerRight,
           padding: const EdgeInsetsDirectional.only(end: 22),
-          decoration: BoxDecoration(color: gc.warn.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: gc.warn.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(14)),
           child: Icon(PhosphorIconsFill.trash, size: 20, color: gc.warn),
         ),
         child: IntrinsicHeight(
@@ -657,7 +657,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Row(children: [
         ReorderableDragStartListener(
@@ -827,7 +827,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         decoration: BoxDecoration(
           color: gc.bgRaised,
           border: Border.all(color: inRoutine ? gc.ember.withValues(alpha: 0.75) : Colors.transparent),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Row(children: [
           GestureDetector(
@@ -1037,7 +1037,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       onTap: () => fit.toggleRoutineSides(routine.id, slot),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Row(children: [
           Icon(PhosphorIconsRegular.arrowsLeftRight, size: 19, color: on ? gc.text : gc.textSecondary),
           const SizedBox(width: 12),
@@ -1065,7 +1065,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       onTap: () => showProgressionSheet(sheet, ex.id),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Row(children: [
           SvgPathIcon(Ic.trendUp, size: 19, color: on ? gc.text : gc.textSecondary),
           const SizedBox(width: 12),
@@ -1098,7 +1098,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         },
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Row(children: [
             Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textSecondary),
             const SizedBox(width: 12),
@@ -1125,7 +1125,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       onTap: () => _pickAlts(sheet, routine.id, slot, ex),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Row(children: [
           Icon(PhosphorIconsRegular.arrowsLeftRight, size: 19, color: alts.isNotEmpty ? gc.text : gc.textSecondary),
           const SizedBox(width: 12),
@@ -1204,7 +1204,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       onTap: () => showLadderSheet(sheet, routine.id, ex),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Row(children: [
           Icon(PhosphorIconsRegular.stairs, size: 19, color: own != null ? gc.sage : gc.textSecondary),
           const SizedBox(width: 12),
@@ -1237,7 +1237,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     String label(int s) => s == 0 ? t.restOff : clockLabel(s);
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
       child: Row(children: [
         Icon(PhosphorIconsRegular.timer, size: 19, color: own != null ? gc.text : gc.textSecondary),
         const SizedBox(width: 12),
@@ -1552,7 +1552,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             fillColor: gc.bgRaised2,
             contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
             border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
+                borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
           ),
           onSubmitted: (v) => Navigator.of(dctx).pop(v),
         ),
@@ -1631,7 +1631,7 @@ class _BodyMapState extends State<_BodyMap> {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
             decoration: BoxDecoration(
               color: gc.bgRaised,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(14),
             ),
             child: Row(
               children: [
@@ -1712,7 +1712,7 @@ class _GroupCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
@@ -1802,7 +1802,7 @@ class _ShareArt extends StatelessWidget {
             height: 80,
             decoration: BoxDecoration(
               color: gc.emberSoft,
-              borderRadius: BorderRadius.circular(26),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: gc.bgRaised, width: 3),
             ),
             child: Icon(PhosphorIconsFill.paperPlaneTilt, size: 34, color: gc.ember),

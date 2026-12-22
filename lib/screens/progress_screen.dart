@@ -194,7 +194,7 @@ class ProgressScreen extends StatelessWidget {
       onTap: onTap,
       child: Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -304,7 +304,7 @@ class ProgressScreen extends StatelessWidget {
   Widget _consistency(BuildContext context, GymColors gc) {
     final card = Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -423,7 +423,7 @@ class ProgressScreen extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -553,7 +553,7 @@ class ProgressScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: gc.border),
       ),
       child: Column(
@@ -626,7 +626,7 @@ class ProgressScreen extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: fit.goTimeline,
       child: SoftCard(
-        radius: 22,
+        radius: 16,
         borderColor: Colors.transparent,
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
         child: Column(
@@ -867,7 +867,7 @@ class ProgressScreen extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: fit.goMeasures,
       child: SoftCard(
-        radius: 22,
+        radius: 16,
         borderColor: Colors.transparent,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1021,7 +1021,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
       scale: 0.98,
       onTap: _pickAim,
       child: SoftCard(
-        radius: 22,
+        radius: 16,
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -1281,7 +1281,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                 if (recentGroups.length >= 2) ...[
                   _kicker(gc, _groupTitle(by)),
                   SoftCard(
-                    radius: 22,
+                    radius: 16,
                     padding: const EdgeInsets.fromLTRB(12, 16, 12, 10),
                     child: ValueLineChart(
                       values: [for (final w in recentGroups) fit.toDisplayWeight(w.$2)],
@@ -1299,7 +1299,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                   ),
                   const SizedBox(height: 10),
                   SoftCard(
-                    radius: 22,
+                    radius: 16,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                     child: Column(children: [
                       for (var i = rows.length - 1; i >= 0; i--)
@@ -1333,7 +1333,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                 if (all.isNotEmpty) ...[
                   _kicker(gc, t.bodyweightHistory),
                   SoftCard(
-                    radius: 22,
+                    radius: 16,
                     padding: const EdgeInsets.only(left: 16),
                     child: Column(children: [
                       for (final e in all.reversed.take(_recentWeights)) BodyweightRow(entry: e, fat: fat),
@@ -1469,7 +1469,7 @@ Future<void> showAllBodyweights(BuildContext context) => showAppSheet<void>(
                       ]),
                     ),
                     SoftCard(
-                      radius: 22,
+                      radius: 16,
                       padding: const EdgeInsets.only(left: 16),
                       child: Column(children: [
                         for (final e in m.value) BodyweightRow(entry: e, fat: fat),
@@ -1513,7 +1513,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     final behind = week ? fit.neglectedThisWeek : fit.neglectedMuscles(_days);
 
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1684,7 +1684,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
               child: Container(
                 height: 30,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(15)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(_days == 0 ? PhosphorIconsRegular.slidersHorizontal : PhosphorIconsRegular.target,
                       size: 14, color: gc.text),
@@ -1722,7 +1722,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     final empty = fit.sessions.isEmpty;
     final waiting = fit.untrainedLongest();
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1793,7 +1793,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     final tired = fit.stillRecovering();
     final focus = _focus;
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1999,7 +1999,7 @@ class _StrengthCard extends StatelessWidget {
     final id = fit.activeStrengthId;
 
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       child: Column(
@@ -2269,7 +2269,7 @@ class _PrCardState extends State<_PrCard> {
     final rows = _all ? found : prs.take(_shown).toList();
     final hidden = prs.length - (_all ? prs.length : rows.length);
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
       child: Column(
@@ -2800,7 +2800,7 @@ class _DaySheet extends StatelessWidget {
     Widget fit1(Widget child) =>
         FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: child);
     final card = SoftCard(
-      radius: 16,
+      radius: 12,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2887,7 +2887,7 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             child: Row(children: [
               Icon(PhosphorIconsRegular.notePencil, size: 16, color: gc.textTertiary),
               const SizedBox(width: 10),
@@ -3030,7 +3030,7 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
       );
   return Container(
     padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
-    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -3136,7 +3136,7 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
       minWidth: 40);
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
     child: Row(
       children: [
         Builder(
@@ -3260,7 +3260,7 @@ class _HeatToneSheetState extends State<_HeatToneSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 decoration: BoxDecoration(
                   color: gc.bgRaised2,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                       color: fit.heatTone == tone ? gc.text : Colors.transparent, width: 1.4),
                 ),
@@ -3368,7 +3368,7 @@ class _ReadinessCard extends StatelessWidget {
     Widget avg(IconData icon, String label, double? v, Color color) => Expanded(
           child: Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             child: Row(children: [
               Icon(icon, size: 15, color: v == null ? gc.textTertiary : color),
               const SizedBox(width: 8),
@@ -3384,7 +3384,7 @@ class _ReadinessCard extends StatelessWidget {
           ),
         );
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -3423,7 +3423,7 @@ class _BalanceCardState extends State<_BalanceCard> {
     if (data == null) return const SizedBox.shrink();
     final behind = data.behind;
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

@@ -284,7 +284,7 @@ void showProgressionSheet(BuildContext context, String id) {
                             margin: const EdgeInsets.only(top: 12),
                             decoration: BoxDecoration(
                               border: Border.all(color: gc.border),
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(14),
                             ),
                             child: Column(children: [
                               for (var i = 0; i < params.length; i++) ...[

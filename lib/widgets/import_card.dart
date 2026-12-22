@@ -24,7 +24,7 @@ class ImportCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
           padding: const EdgeInsets.symmetric(vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,7 +111,7 @@ class _AppMarqueeState extends State<AppMarquee> with SingleTickerProviderStateM
                 width: _tile,
                 height: 46,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(15)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,

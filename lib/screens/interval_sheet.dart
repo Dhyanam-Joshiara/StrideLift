@@ -1,0 +1,189 @@
+import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+import '../l10n/l10n.dart';
+import '../models/interval_plan.dart';
+import '../services/run_tracker.dart';
+import '../state/fit_state.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+import '../widgets/glass.dart';
+import '../widgets/route_view.dart' show routeClock;
+import '../widgets/ui_kit.dart';
+
+String intervalName(IntervalPlan p) => switch (p.id) {
+      'walkrun' => t.intWalkRun,
+      'speed' => t.intSpeed,
+      'long' => t.intLong,
+      _ => t.intTempo,
+    };
+
+String intervalMeters(int m) => ltr(m >= 1000
+    ? '${decimalText((m / 1000).toStringAsFixed(m % 1000 == 0 ? 0 : 1))} km'
+    : '$m m');
+
+String intervalWork(IntervalPlan p) => p.byDistance ? intervalMeters(p.workMeters) : routeClock(p.workSec);
+
+String intervalSummary(IntervalPlan p) => t.intSummary(p.reps, intervalWork(p), routeClock(p.restSec));
+
+String runStepName(RunStepKind k) => switch (k) {
+      RunStepKind.warmup => t.intWarm,
+      RunStepKind.work => t.intWork,
+      RunStepKind.rest => t.intEasy,
+      RunStepKind.cooldown => t.intCool,
+    };
+
+String runStepSpoken(IntervalGuide g) {
+  final s = g.step;
+  if (s == null) return t.intDoneSpoken;
+  final size = s.meters > 0
+      ? (s.meters >= 1000 && s.meters % 1000 == 0 ? t.intKmSpoken(s.meters ~/ 1000) : t.intMetersSpoken(s.meters))
+      : s.sec < 120
+          ? t.intSecSpoken(s.sec)
+          : t.intMinSpoken((s.sec / 60).round());
+  return s.kind == RunStepKind.work
+      ? t.intWorkSpoken(s.rep, g.reps, size)
+      : '${runStepName(s.kind)}. $size.';
+}
+
+class IntervalBanner extends StatelessWidget {
+  const IntervalBanner({super.key, required this.run});
+
+  final RunTracker run;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final g = run.guide!;
+    final s = g.step;
+    final next = g.next;
+    final sec = run.activeSec.toDouble();
+    final hard = s?.kind == RunStepKind.work;
+    final fg = hard ? kInk : Colors.white;
+    final left = s == null
+        ? ''
+        : s.meters > 0
+            ? intervalMeters((g.leftMeters(run.meters) / 10).ceil() * 10)
+            : routeClock(g.leftSec(sec).ceil());
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: ColoredBox(
+        color: hard ? kBib : kTrack,
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 9, 6, 8),
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                  Text(
+                      s == null
+                          ? t.intDone
+                          : hard
+                              ? t.intRep(s.rep, g.reps)
+                              : runStepName(s.kind),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(15, weight: FontWeight.w800, color: fg)),
+                  if (next != null)
+                    Text(t.intNext(runStepName(next.kind)),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(12, weight: FontWeight.w600, color: fg.withValues(alpha: 0.85))),
+                ]),
+              ),
+              if (s != null) ...[
+                const SizedBox(width: 10),
+                Text(left,
+                    style: AppTheme.d(23, weight: FontWeight.w800, color: fg)
+                        .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                Semantics(
+                  button: true,
+                  label: t.intSkip,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: run.skipStep,
+                    child: SizedBox(
+                        width: 44, height: 40, child: Icon(PhosphorIconsFill.skipForward, size: 18, color: fg)),
+                  ),
+                ),
+              ],
+            ]),
+          ),
+          SizedBox(
+            height: 4,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FractionallySizedBox(
+                widthFactor: g.progress(sec, run.meters),
+                heightFactor: 1,
+                child: ColoredBox(color: hard ? gc.danger : kBib),
+              ),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+void showIntervalSheet(BuildContext context) => showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) => ListenableBuilder(
+        listenable: fit,
+        builder: (sheet, _) {
+          final gc = sheet.gc;
+          final plan = fit.runPlan;
+          Widget row(String label, String value, void Function(int dir) bump) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 7),
+                child: Row(children: [
+                  Expanded(child: Text(label, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text))),
+                  StepperControl(value: value, onDec: () => bump(-1), onInc: () => bump(1)),
+                ]),
+              );
+          return Container(
+            padding: sheetPad(sheet),
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.9),
+            decoration: sheetDecoration(gc),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              const SheetHandle(),
+              const SizedBox(height: 20),
+              SheetTitle(t.intTitle, subtitle: t.intHint),
+              const SizedBox(height: 18),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    OptionGroup([
+                      OptionItem(t.intFree, selected: plan == null, onTap: () => fit.setRunPlan(null)),
+                      for (final p in IntervalPlan.presets)
+                        OptionItem(intervalName(p),
+                            detail: intervalSummary(plan?.id == p.id ? plan! : p),
+                            selected: plan?.id == p.id,
+                            onTap: () => plan?.id == p.id ? null : fit.setRunPlan(p)),
+                    ]),
+                    if (plan != null) ...[
+                      const SizedBox(height: 12),
+                      row(t.intReps, '${plan.reps}', (d) => fit.setRunPlan(plan.copyWith(reps: plan.reps + d))),
+                      row(
+                          t.intWork,
+                          intervalWork(plan),
+                          (d) => fit.setRunPlan(plan.copyWith(
+                              work: plan.byDistance ? plan.workMeters + 100 * d : plan.workSec + (plan.workSec >= 300 ? 60 : 15) * d))),
+                      row(t.intEasy, routeClock(plan.restSec),
+                          (d) => fit.setRunPlan(plan.copyWith(restSec: plan.restSec + 15 * d))),
+                      row(t.intWarm, routeClock(plan.warmSec),
+                          (d) => fit.setRunPlan(plan.copyWith(warmSec: plan.warmSec + 60 * d))),
+                      row(t.intCool, routeClock(plan.coolSec),
+                          (d) => fit.setRunPlan(plan.copyWith(coolSec: plan.coolSec + 60 * d))),
+                    ],
+                  ]),
+                ),
+              ),
+              const SizedBox(height: 16),
+              PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
+            ]),
+          );
+        },
+      ),
+    );

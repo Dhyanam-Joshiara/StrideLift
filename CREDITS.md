@@ -4,7 +4,16 @@
 
 StrideLift is based on GymMane by InlitX, https://github.com/InlitX/GymMane, under
 GPL-3.0-only with the attribution term in [ADDITIONAL_TERMS.md](ADDITIONAL_TERMS.md).
-The app icon, exercise and food libraries, body map and most screens come from it.
+The exercise and food libraries, body map, gym logging and most screens' behaviour come
+from it. The StrideLift name, logo, colours, typography, track-lane artwork, GPS tracking,
+guided intervals, training load, sleep and mood logs, daily coach and Drive backup do not.
+
+## Ideas
+
+Training load was inspired by [OpenAthlete](https://github.com/openathleteorg/openathlete),
+guided intervals by [Leafit](https://github.com/So1uv/Leafit), and the overall scope by
+[openGym](https://github.com/DuarteSantos8/openGym) and [Plate](https://github.com/acara-app/plate).
+No code or artwork was copied from these four.
 
 ## Exercise illustrations
 
@@ -46,5 +55,8 @@ are unchanged.
 
 ## Fonts
 
-Nunito, by the Nunito Project Authors, under the SIL Open Font License
+Stride Sans and Stride Display are fixed-weight cuts of Archivo, by the Archivo Project
+Authors, under the SIL Open Font License (`assets/fonts/Archivo-OFL.txt`).
+
+Nunito, used for scripts Archivo does not cover, by the Nunito Project Authors, under the SIL Open Font License
 (`assets/fonts/Nunito-OFL.txt`).

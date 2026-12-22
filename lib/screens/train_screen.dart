@@ -107,7 +107,7 @@ class _TrainScreenState extends State<TrainScreen> {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: BodyMap(
             selected: fit.selectedMuscles.toSet(),
@@ -159,7 +159,7 @@ class _TrainScreenState extends State<TrainScreen> {
         onTap: () => fit.startKindWorkout(kind),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               width: 36,
@@ -366,7 +366,7 @@ class _TrainScreenState extends State<TrainScreen> {
             height: 48,
             decoration: BoxDecoration(
               color: fit.sessionPicks.isNotEmpty ? gc.emberSoft : gc.bgRaised,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: fit.sessionPicks.isNotEmpty ? gc.ember.withValues(alpha: 0.3) : gc.border,
               ),
@@ -389,7 +389,7 @@ class _TrainScreenState extends State<TrainScreen> {
             height: 48,
             decoration: BoxDecoration(
               color: gc.emberSoft,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(PhosphorIconsRegular.plus, size: 20, color: gc.ember),
           ),
@@ -449,7 +449,7 @@ class _TrainScreenState extends State<TrainScreen> {
         decoration: BoxDecoration(
           color: gc.bgRaised,
           border: Border.all(color: picked ? gc.ember : gc.border),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(children: [
           GestureDetector(

@@ -65,7 +65,7 @@ class SetKindOptions extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(15, 13, 15, 13),
               decoration: BoxDecoration(
                 color: kind == current ? gc.bgRaised2 : Colors.transparent,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: kind == current ? setKindColor(gc, kind) : gc.border),
               ),
               child: Row(children: [

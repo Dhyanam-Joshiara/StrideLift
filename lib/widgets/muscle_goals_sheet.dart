@@ -81,7 +81,7 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
                       const SizedBox(height: 18),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 14),
-                        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                         child: Column(children: [
                           for (final (i, m) in kMuscles.indexed) ...[
                             if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
@@ -102,7 +102,7 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
 
   Widget _allCard(GymColors gc) => Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             Expanded(

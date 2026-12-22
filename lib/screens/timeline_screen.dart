@@ -201,7 +201,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
         decoration: BoxDecoration(
           color: gc.bgRaised,
           border: Border.all(color: gc.border),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           children: [
@@ -259,7 +259,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                     ),
                     const SizedBox(height: 10),
                     SoftCard(
-                      radius: 16,
+                      radius: 12,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Center(
                         child: BodyHeatArt(
@@ -323,7 +323,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
         decoration: BoxDecoration(
           color: gc.bgRaised,
           border: Border.all(color: gc.border),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           children: [
@@ -370,7 +370,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
         decoration: BoxDecoration(
           color: gc.bgRaised,
           border: Border.all(color: gc.border),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
           children: [
@@ -400,7 +400,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
         decoration: BoxDecoration(
           color: gc.bgRaised,
           border: Border.all(color: gc.border),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           children: [
@@ -624,7 +624,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
         child: Container(
           decoration: BoxDecoration(
             color: gc.bgRaised2,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: gc.border),
           ),
           clipBehavior: Clip.antiAlias,
@@ -670,7 +670,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
       height: h,
       decoration: BoxDecoration(
         color: gc.bgRaised2,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: gc.border),
       ),
       clipBehavior: Clip.antiAlias,
@@ -701,7 +701,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 behavior: HitTestBehavior.opaque,
                 onTap: () => Navigator.of(sheet).pop(p),
                 child: SoftCard(
-                  radius: 16,
+                  radius: 12,
                   padding: const EdgeInsets.all(16),
                   child: Row(children: [
                     Icon(PhosphorIconsRegular.person, size: 20, color: gc.textSecondary),

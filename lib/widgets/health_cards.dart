@@ -122,7 +122,7 @@ class HealthCard extends StatelessWidget {
       scale: 0.98,
       child: Container(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -336,7 +336,7 @@ void showHealthPins(BuildContext context) {
                     padding: const EdgeInsets.only(bottom: 84),
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14),
-                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                       child: Column(children: [
                         for (final (i, m) in fit.healthMetrics.indexed) ...[
                           if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
@@ -399,7 +399,7 @@ class HealthTile extends StatelessWidget {
           : (granted ? () => showHealthDetail(context, metric) : () => _allow(metric)),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 15, 16, 15),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -467,7 +467,7 @@ class _StepsTile extends StatelessWidget {
       onTap: () => showStepsSheet(context),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 15, 16, 15),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -594,7 +594,7 @@ void showHealthPicker(BuildContext context) {
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 14),
-                          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+                          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                           child: Column(children: [
                             if (g == HealthGroup.activity && fit.stepsAvailable) ...[
                               _stepsPickRow(gc),
@@ -769,7 +769,7 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
             ]),
           ),
           SoftCard(
-            radius: 22,
+            radius: 16,
             padding: const EdgeInsets.fromLTRB(12, 16, 12, 10),
             child: ValueLineChart(
               values: [
@@ -799,7 +799,7 @@ void showHealthDetail(BuildContext context, HealthMetric metric) {
               Expanded(
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     FitText(label.toUpperCase(),
                         style: AppTheme.f(9, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 0.8)),
@@ -879,7 +879,7 @@ class _HealthLinksState extends State<_HealthLinks> {
         child: SectionLabel(t.healthLinksTitle),
       ),
       Container(
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Column(children: [
           row(PhosphorIconsRegular.heartbeat, t.healthLinkHeart, t.healthLinkHeartHint, fit.hcHeart, fit.setHcHeart),
           Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6), indent: 14, endIndent: 14),

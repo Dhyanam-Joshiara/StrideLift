@@ -78,10 +78,10 @@ Future<T?> showAppSheet<T>({
       desk ? builder(c) : _KeyboardLift(capRatio: cap, child: Builder(builder: builder));
   final WidgetBuilder inner = enableDrag && isDismissible ? (c) => _PullToClose(child: lifted(c)) : lifted;
   return nav.push(_GlassSheetRoute<T>(
-    builder: desk ? (c) => ClipRRect(borderRadius: BorderRadius.circular(28), child: inner(c)) : inner,
+    builder: desk ? (c) => ClipRRect(borderRadius: BorderRadius.circular(18), child: inner(c)) : inner,
     isScrollControlled: desk ? isScrollControlled : true,
     backgroundColor: backgroundColor,
-    shape: desk ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)) : shape,
+    shape: desk ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)) : shape,
     floating: desk,
     isDismissible: isDismissible,
     enableDrag: enableDrag,
@@ -396,7 +396,7 @@ class GlassSurface extends StatelessWidget {
   const GlassSurface({
     super.key,
     required this.child,
-    this.radius = 28,
+    this.radius = 18,
     this.blur = 22,
     this.tint,
     this.padding,

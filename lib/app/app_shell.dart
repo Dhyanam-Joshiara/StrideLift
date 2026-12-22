@@ -29,6 +29,7 @@ import '../screens/recovery_screen.dart';
 import '../screens/routes_screen.dart';
 import '../screens/routine_edit_screen.dart';
 import '../screens/routines_screen.dart';
+import '../screens/form_screen.dart';
 import '../screens/run_screen.dart';
 import '../screens/session_screen.dart';
 import '../screens/start_sheet.dart';
@@ -485,7 +486,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: fit.dark ? _overlayDark : _overlayLight,
             child: ColoredBox(
-              color: fit.dark ? const Color(0xFF16161A) : const Color(0xFF3A3A3E),
+              color: fit.dark ? const Color(0xFF1B273C) : const Color(0xFF0B1220),
               child: ValueListenableBuilder<double>(
               valueListenable: sheetRecede,
               child: RepaintBoundary(
@@ -602,7 +603,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                 Transform.scale(
                 scale: 1 - 0.08 * p,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(32 * p),
+                  borderRadius: BorderRadius.circular(18 * p),
                   clipBehavior: p > 0.001 ? Clip.antiAlias : Clip.none,
                   child: Stack(children: [
                     app!,
@@ -615,7 +616,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                         child: IgnorePointer(
                           child: DecoratedBox(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(32 * p),
+                              borderRadius: BorderRadius.circular(18 * p),
                               border: Border.all(color: Colors.white.withValues(alpha: 0.10 * p), width: 1.2),
                             ),
                           ),
@@ -629,8 +630,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     child: CustomPaint(
                       painter: _Corners(
                         scale: 1 - 0.08 * p,
-                        radius: 32 * p,
-                        color: fit.dark ? const Color(0xFF16161A) : const Color(0xFF3A3A3E),
+                        radius: 18 * p,
+                        color: fit.dark ? const Color(0xFF1B273C) : const Color(0xFF0B1220),
                       ),
                     ),
                   ),
@@ -779,6 +780,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const RoutesScreen();
       case 'run':
         return const RunScreen();
+      case 'form':
+        return const FormScreen();
       case 'wellness':
         return const WellnessScreen();
       case 'health':
@@ -905,11 +908,11 @@ class _ParkedPill extends StatelessWidget {
         label: t.resumeWorkout,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(16),
             boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 24, offset: Offset(0, 10))],
           ),
           child: GlassSurface(
-            radius: 22,
+            radius: 16,
             blur: 16,
             padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
             child: Material(
@@ -1058,15 +1061,15 @@ class _NavBarState extends State<_NavBar> {
               Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(h / 2),
+                    borderRadius: BorderRadius.circular(18),
                     boxShadow: [
                       BoxShadow(color: const Color(0x66000000), blurRadius: 28, offset: const Offset(0, 10)),
                     ],
                   ),
                   child: GlassSurface(
-                    radius: h / 2,
+                    radius: 18,
                     blur: 30,
-                    tint: fit.dark ? const Color(0xFF131313).withValues(alpha: 0.72) : null,
+                    tint: fit.dark ? const Color(0xFF111A2B).withValues(alpha: 0.86) : null,
                     child: const SizedBox.expand(),
                   ),
                 ),
@@ -1187,17 +1190,10 @@ class _NavBarState extends State<_NavBar> {
         width: _fabW,
         height: _fabW,
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [gc.accent, gc.brass],
-          ),
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(color: gc.accent.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
-          ],
+          color: gc.ember,
+          borderRadius: BorderRadius.circular(14),
         ),
-        child: Icon(PhosphorIconsFill.play, size: 21, color: gc.bg),
+        child: Icon(PhosphorIconsFill.play, size: 21, color: gc.onEmber),
       ),
     );
   }
@@ -1286,7 +1282,7 @@ class _LiquidPillState extends State<_LiquidPill> with TickerProviderStateMixin 
               bottom: inset,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: Colors.white.withValues(alpha: 0.16 * lift), width: 1),
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
@@ -1438,7 +1434,7 @@ class _Sidebar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 20, 14, 16),
       decoration: BoxDecoration(
         color: gc.bgRaised.withValues(alpha: 0.72),
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
@@ -1583,7 +1579,7 @@ class _SideItemState extends State<_SideItem> {
             padding: const EdgeInsetsDirectional.only(start: 14, end: 10),
             decoration: BoxDecoration(
               color: on ? gc.bgRaised2 : (_hover ? gc.bgRaised2.withValues(alpha: 0.5) : Colors.transparent),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Row(children: [
               Icon(on ? widget.iconFill : widget.icon,

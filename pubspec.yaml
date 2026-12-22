@@ -1,7 +1,7 @@
 name: gymmane
 description: "GymMane — an offline, ad-free gym log for Android and iOS."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.11.5
@@ -73,6 +73,26 @@ flutter:
     - assets/shaders/edge_fade.frag
 
   fonts:
+    - family: StrideSans
+      fonts:
+        - asset: assets/fonts/StrideSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/StrideSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/StrideSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/StrideSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/StrideSans-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/StrideSans-Black.ttf
+          weight: 900
+    - family: StrideDisplay
+      fonts:
+        - asset: assets/fonts/StrideDisplay-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/StrideDisplay-ExtraBold.ttf
+          weight: 800
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito-Regular.ttf

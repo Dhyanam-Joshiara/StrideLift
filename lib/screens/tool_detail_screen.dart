@@ -36,7 +36,7 @@ class ToolDetailScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Column(children: [
             Text(t.result.toUpperCase(),
@@ -313,7 +313,7 @@ class ToolDetailScreen extends StatelessWidget {
     }
 
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Column(
@@ -336,7 +336,7 @@ class ToolDetailScreen extends StatelessWidget {
   Widget _macros(GymColors gc) {
     Widget card(String label, String value) => Expanded(
           child: SoftCard(
-            radius: 22,
+            radius: 16,
             borderColor: Colors.transparent,
             padding: const EdgeInsets.all(12),
             child: Column(children: [
@@ -381,7 +381,7 @@ class ToolDetailScreen extends StatelessWidget {
     }
 
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Column(
@@ -433,7 +433,7 @@ class ToolDetailScreen extends StatelessWidget {
     final target = fit.toDisplayWeight(fit.plateTarget);
     final loadable = fit.loadableTotal(target, fit.plateBarDisplay);
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Column(
@@ -475,7 +475,7 @@ class ToolDetailScreen extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: weight > bar ? () => showPlateSheet(context, weight) : null,
       child: SoftCard(
-        radius: 22,
+        radius: 16,
         borderColor: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
@@ -505,7 +505,7 @@ class ToolDetailScreen extends StatelessWidget {
   Widget _warmupCard(BuildContext context, GymColors gc) {
     final sets = fit.warmupSets;
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
       child: Column(

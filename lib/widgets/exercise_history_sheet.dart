@@ -171,7 +171,7 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
     final work = kind == PrKind.weight || kind == PrKind.reps ? fit.bestWorkout(_id, kind) : null;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (_ladder.isNotEmpty) ...[
           SectionLabel('${t.repRecordsTitle} · ${fit.unitsFor(_id)}'),

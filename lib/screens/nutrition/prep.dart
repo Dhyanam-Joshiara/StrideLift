@@ -15,7 +15,7 @@ class _PrepShelf extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: gc.border),
           ),
           child: Row(children: [
@@ -63,7 +63,7 @@ class _BatchCard extends StatelessWidget {
       child: Container(
         width: width,
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             FoodPlate(items: _plateOf(b.items), size: 46),
@@ -176,7 +176,7 @@ class _BatchEditorState extends State<_BatchEditor> {
         Container(
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: Row(children: [
             FoodSticker(photo: fit.photoForEntry(_items[i]), name: _items[i].name, size: 40, tilt: false, shadow: false),
             const SizedBox(width: 10),
@@ -270,7 +270,7 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
           padding: const EdgeInsets.symmetric(vertical: 11),
           decoration: BoxDecoration(
             color: on ? gc.accentSoft : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: on ? gc.accent.withValues(alpha: 0.6) : Colors.transparent),
           ),
           child: Column(children: [
@@ -419,7 +419,7 @@ class _DayStrip extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
                 color: d == value ? gc.accentSoft : gc.bgRaised2,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: d == value ? gc.accent.withValues(alpha: 0.6) : Colors.transparent),
               ),
               child: Column(children: [

@@ -71,7 +71,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
       const SizedBox(height: 18),
       Container(
         padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
         child: Column(children: [
           Row(children: [
             _arrow(gc, PhosphorIconsBold.caretLeft, () => _shift(-1)),
@@ -117,7 +117,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
 
   Widget _stat(GymColors gc, String label, String value) => Container(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           FitText(label.toUpperCase(),
               style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.9)),
@@ -220,7 +220,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
     ];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
       child: Column(children: [
         for (final (i, r) in rows.indexed) ...[
           if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
@@ -246,7 +246,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
         onTap: () => _pick(s.id),
         child: Container(
           padding: const EdgeInsets.fromLTRB(8, 8, 14, 10),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Row(children: [
             FoodSticker(photo: _suppPhoto(s), name: s.name, size: 40, tilt: false, shadow: false),
             const SizedBox(width: 10),

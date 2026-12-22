@@ -28,9 +28,9 @@ void main() {
 
     double warmth(Color c) => (c.r - c.b) * 255;
 
-    test('light neutrals are warm, not cold grey', () {
+    test('light neutrals carry the cool track tint, not plain grey', () {
       for (final c in [GymColors.light.bg, GymColors.light.bgRaised2, GymColors.light.border]) {
-        expect(warmth(c), greaterThan(6), reason: 'neutro frío: $c');
+        expect(warmth(c), lessThan(-6), reason: 'plain grey: $c');
       }
     });
 

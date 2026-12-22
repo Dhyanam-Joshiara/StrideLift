@@ -125,7 +125,7 @@ class _HevyPasteSheetState extends State<_HevyPasteSheet> {
                 filled: true,
                 fillColor: gc.bgRaised2,
                 contentPadding: const EdgeInsets.all(14),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
               ),
             ),
             const SizedBox(height: 10),
@@ -148,7 +148,7 @@ class _HevyPasteSheetState extends State<_HevyPasteSheet> {
               const SizedBox(height: 18),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 child: Row(children: [
                   Container(
                     width: 38,

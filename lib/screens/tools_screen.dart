@@ -92,7 +92,7 @@ class ToolsScreen extends StatelessWidget {
         width: 400,
         margin: const EdgeInsets.only(top: 26),
         padding: const EdgeInsets.fromLTRB(18, 20, 18, 22),
-        decoration: BoxDecoration(color: gc.bgRaised.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(26)),
+        decoration: BoxDecoration(color: gc.bgRaised.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(16)),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           layoutBuilder: (current, previous) => Stack(
@@ -115,7 +115,7 @@ class ToolsScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(color: on ? gc.text.withValues(alpha: 0.55) : Colors.transparent, width: 1.4),
         ),
         child: Row(children: [
@@ -148,7 +148,7 @@ class ToolsScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -239,7 +239,7 @@ class SoftCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(20),
-    this.radius = 22,
+    this.radius = 16,
     this.borderColor,
     this.color,
     this.clip = false,
@@ -464,7 +464,7 @@ class GhostButton extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: highlight ? gc.accentSoft : gc.bgRaised2,
-          borderRadius: BorderRadius.circular(100),
+          borderRadius: BorderRadius.circular(12),
           border: highlight ? Border.all(color: gc.accent.withValues(alpha: 0.55), width: 1.2) : null,
         ),
         child: Row(
@@ -612,7 +612,7 @@ class OptionGroup extends StatelessWidget {
             ],
           );
     return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(14),
       child: ColoredBox(color: gc.bgRaised2, child: body),
     );
   }
@@ -705,6 +705,7 @@ class RoundAction extends StatelessWidget {
     this.label,
     this.size = 36,
     this.filled = false,
+    this.bg,
   });
 
   final Widget child;
@@ -712,6 +713,7 @@ class RoundAction extends StatelessWidget {
   final String? label;
   final double size;
   final bool filled;
+  final Color? bg;
 
   @override
   Widget build(BuildContext context) {
@@ -723,9 +725,9 @@ class RoundAction extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: filled ? gc.ember : gc.bgRaised,
+          color: bg ?? (filled ? gc.ember : gc.bgRaised),
           shape: BoxShape.circle,
-          border: Border.all(color: filled ? gc.ember : gc.border),
+          border: Border.all(color: bg ?? (filled ? gc.ember : gc.border)),
         ),
         child: Center(child: child),
       ),
@@ -1078,7 +1080,7 @@ class ToolRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SoftCard(
-      radius: 22,
+      radius: 16,
       borderColor: Colors.transparent,
       padding: EdgeInsets.zero,
       child: _line(context),
@@ -1119,7 +1121,7 @@ class ToolGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(14),
       child: ColoredBox(
         color: gc.bgRaised,
         child: Column(children: [
@@ -1324,7 +1326,7 @@ class PrimaryButton extends StatelessWidget {
       child: Container(
         width: double.infinity,
         height: height,
-        decoration: BoxDecoration(color: bg ?? gc.ember, borderRadius: BorderRadius.circular(100)),
+        decoration: BoxDecoration(color: bg ?? gc.ember, borderRadius: BorderRadius.circular(12)),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

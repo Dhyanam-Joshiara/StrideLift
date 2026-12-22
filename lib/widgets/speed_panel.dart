@@ -20,7 +20,7 @@ class SpeedPanel extends StatelessWidget {
     final motion = rows.length > 1 && rows[1].$3;
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(
           flex: 11,
@@ -35,7 +35,7 @@ class SpeedPanel extends StatelessWidget {
                 },
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(14, 12, 12, 14),
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       Expanded(
@@ -188,7 +188,7 @@ class _SpeedSketchState extends State<_SpeedSketch> with SingleTickerProviderSta
     final blur = widget.blur;
     return ExcludeSemantics(
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         child: ColoredBox(
           color: Colors.black,
           child: AnimatedBuilder(
@@ -199,7 +199,7 @@ class _SpeedSketchState extends State<_SpeedSketch> with SingleTickerProviderSta
                 final sheetH = box.maxHeight * 0.48;
                 final page = Transform.scale(
                   scale: 1 - (blur ? 0.06 : 0.03) * v,
-                  child: ClipRRect(borderRadius: BorderRadius.circular(16 * v), child: _home(gc)),
+                  child: ClipRRect(borderRadius: BorderRadius.circular(12 * v), child: _home(gc)),
                 );
                 return Stack(children: [
                   Positioned.fill(
@@ -213,7 +213,7 @@ class _SpeedSketchState extends State<_SpeedSketch> with SingleTickerProviderSta
                     bottom: -sheetH * (1 - v),
                     height: sheetH,
                     child: ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
                       child: blur
                           ? BackdropFilter(
                               filter: ui.ImageFilter.blur(sigmaX: 9, sigmaY: 9),

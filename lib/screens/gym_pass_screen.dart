@@ -73,7 +73,7 @@ class GymPassScreen extends StatelessWidget {
                     height: 30,
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(15)),
+                    decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
                     child: Icon(PhosphorIconsBold.dotsThree, size: 16, color: gc.text),
                   ),
                 ),
@@ -265,7 +265,7 @@ class _PassView extends StatelessWidget {
                 padding: EdgeInsets.all(pass.photo ? 14 : pass.square ? 22 : 20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(28),
+                  borderRadius: BorderRadius.circular(18),
                   boxShadow: [
                     BoxShadow(color: passHue(pass.hue).withValues(alpha: 0.25), blurRadius: 60, spreadRadius: 4),
                   ],
@@ -302,7 +302,7 @@ Future<void> addGymPass(BuildContext context) async {
             child: Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
               child: Row(children: [
                 Container(
                   width: 40,
@@ -524,7 +524,7 @@ class _PassEditorState extends State<_PassEditor> {
 
   Widget _field(GymColors gc, TextEditingController c, String hint, {bool numeric = false}) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: TextField(
           controller: c,
           onChanged: (_) => setState(() {}),
@@ -575,7 +575,7 @@ class _PassEditorState extends State<_PassEditor> {
                         child: Container(
                           decoration: BoxDecoration(
                             color: gc.bgRaised2,
-                            borderRadius: BorderRadius.circular(22),
+                            borderRadius: BorderRadius.circular(16),
                           ),
                           alignment: Alignment.center,
                           padding: const EdgeInsets.all(24),
@@ -659,7 +659,7 @@ class _PassEditorState extends State<_PassEditor> {
                       child: Container(
                         constraints: const BoxConstraints(minHeight: 58),
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(20)),
+                        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                         child: Row(children: [
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -753,7 +753,7 @@ class _GymPassCarouselState extends State<GymPassCarousel> {
         SizedBox(
           height: height,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(14),
             child: PageView.builder(
               controller: _pages,
               itemCount: passes.length,

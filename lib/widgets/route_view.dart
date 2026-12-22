@@ -15,7 +15,7 @@ import 'exercise_history_sheet.dart';
 import 'ui_kit.dart';
 
 const kRouteColors = [
-  0xFFD9A184,
+  0xFF86ABFF,
   0xFFFF6A3D,
   0xFFE5484D,
   0xFFF5C451,
@@ -742,7 +742,7 @@ class RouteHeroCard extends StatelessWidget {
     ];
     return SoftCard(
       padding: EdgeInsets.zero,
-      radius: 26,
+      radius: 16,
       clip: true,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Stack(children: [
@@ -836,7 +836,7 @@ class RouteAddCard extends StatelessWidget {
       onTap: onTap,
       child: SoftCard(
         padding: EdgeInsets.zero,
-        radius: 22,
+        radius: 16,
         clip: true,
         child: SizedBox(
           height: 96,
@@ -885,7 +885,7 @@ class RouteThumb extends StatelessWidget {
     final stats = RouteStats.of(session);
     final shape = RouteShape.of(session.route!);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(12),
       child: SizedBox(
         height: height,
         child: Stack(fit: StackFit.expand, children: [
@@ -967,9 +967,9 @@ Future<void> showRouteLookSheet(BuildContext context, RouteTrack track) {
                         duration: const Duration(milliseconds: 160),
                         height: 118,
                         clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+                        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
                         foregroundDecoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: fit.routeStyle == i ? gc.text : gc.border, width: fit.routeStyle == i ? 2 : 1),
                         ),
                         child: IgnorePointer(

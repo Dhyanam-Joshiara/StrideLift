@@ -92,7 +92,7 @@ class WidgetShowcase extends StatelessWidget {
           top: VesselWidgetGeometry.valueBaseline - VesselWidgetGeometry.valueSize - 2,
           child: Text(value,
               style: TextStyle(
-                  fontFamily: 'Nunito',
+                  fontFamily: 'StrideSans',
                   fontSize: VesselWidgetGeometry.valueSize,
                   height: 1.1,
                   fontWeight: FontWeight.w800,
@@ -116,7 +116,7 @@ class WidgetShowcase extends StatelessWidget {
     final gc = context.gc;
     Widget lift(Widget child) => DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(16),
             boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 10, offset: const Offset(0, 6))],
           ),
           child: child,
@@ -206,7 +206,7 @@ class WidgetShowcase extends StatelessWidget {
         child: SizedBox(
           height: height,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(18),
             child: ColoredBox(
               color: gc.bgRaised,
               child: OverflowBox(

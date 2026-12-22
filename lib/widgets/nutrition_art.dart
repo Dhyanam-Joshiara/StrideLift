@@ -1153,7 +1153,7 @@ class _ValueLinePainter extends CustomPainter {
         canvas.drawRRect(
           RRect.fromRectAndRadius(
             Rect.fromCenter(center: at, width: tag.width + 12, height: tag.height + 5),
-            const Radius.circular(20),
+            const Radius.circular(14),
           ),
           Paint()..color = c.withValues(alpha: 0.2),
         );

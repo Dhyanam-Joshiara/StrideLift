@@ -164,7 +164,7 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
                   filled: true,
                   fillColor: gc.bgRaised2,
                   contentPadding: const EdgeInsets.all(14),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                 ),
               ),
               const SizedBox(height: 10),
@@ -289,7 +289,7 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Row(children: [
         Container(
           width: 38,

@@ -156,7 +156,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
                   Container(
                     decoration: BoxDecoration(
                       color: gc.bgRaised,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
                     child: TextField(
@@ -179,7 +179,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
                   ),
                   const SizedBox(height: 14),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(14),
                     child: ColoredBox(
                       color: gc.bgRaised,
                       child: Column(children: [
@@ -361,7 +361,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
               height: 74,
               decoration: BoxDecoration(
                 color: gc.bgRaised,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,

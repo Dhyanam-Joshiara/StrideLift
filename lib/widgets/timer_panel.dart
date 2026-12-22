@@ -74,7 +74,7 @@ class TimerPanel extends StatelessWidget {
                       alignment: Alignment.topCenter,
                       decoration: BoxDecoration(
                         color: gc.bgRaised2,
-                        borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                        borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
                       ),
                       child: Text(label.toUpperCase(),
                           style: AppTheme.f(11, weight: FontWeight.w800, color: gc.text, letterSpacing: 2)),
@@ -88,7 +88,7 @@ class TimerPanel extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
               decoration: BoxDecoration(
                 color: gc.bgRaised,
-                borderRadius: BorderRadius.circular(26),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: gc.border.withValues(alpha: 0.5)),
               ),
               child: Column(

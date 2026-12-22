@@ -104,7 +104,7 @@ class RecoveryScreen extends StatelessWidget {
                 Rise(
                   index: 5,
                   child: SoftCard(
-                    radius: 22,
+                    radius: 16,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                     child: Column(children: [for (final e in recent.take(30)) _RecentRow(e)]),
                   ),
@@ -193,7 +193,7 @@ class _WeekCard extends StatelessWidget {
     }
 
     return SoftCard(
-      radius: 22,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -260,7 +260,7 @@ class _KindCard extends StatelessWidget {
         scale: 0.96,
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(height: 58, child: RecoveryArt(kind)),
             const SizedBox(height: 14),
@@ -301,7 +301,7 @@ class _MobilityRow extends StatelessWidget {
         scale: 0.97,
         child: Container(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 14, 14),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
           child: Row(children: [
             Container(
               width: 40,
@@ -589,7 +589,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
           decoration: BoxDecoration(
             color: on ? gc.bgRaised2 : Colors.transparent,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: on ? gc.accent.withValues(alpha: 0.5) : gc.border.withValues(alpha: 0.6)),
           ),
           child: Column(children: [
@@ -672,7 +672,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
       const SizedBox(height: 14),
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: TextField(
           controller: _note,
           maxLength: 200,

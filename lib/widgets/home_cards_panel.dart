@@ -27,7 +27,7 @@ class HomeCardsPanel extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
         padding: const EdgeInsets.fromLTRB(18, 18, 14, 14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 2),
@@ -50,7 +50,7 @@ class HomeCardsPanel extends StatelessWidget {
                       child: Container(
                         constraints: const BoxConstraints(minHeight: 46),
                         padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
-                        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                         child: Row(children: [
                           Expanded(
                             child: Text(label,
@@ -79,7 +79,7 @@ class HomeCardsPanel extends StatelessWidget {
             child: Container(
               constraints: const BoxConstraints(minHeight: 46),
               padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 12, 8),
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
               child: Row(children: [
                 Expanded(
                   child: Text(t.homeOrderRow,
@@ -151,7 +151,7 @@ void _showOrderSheet(BuildContext context) {
                 margin: const EdgeInsets.only(bottom: 8),
                 constraints: const BoxConstraints(minHeight: 52),
                 padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 4, 8),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                 child: Row(children: [
                   Expanded(
                     child: Text(_blockLabel(id),
@@ -387,7 +387,7 @@ class _HomeSketch extends StatelessWidget {
     ];
     return ExcludeSemantics(
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         child: Container(
           color: gc.bg,
           padding: const EdgeInsets.fromLTRB(9, 12, 9, 0),

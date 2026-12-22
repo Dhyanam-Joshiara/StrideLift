@@ -44,7 +44,7 @@ class _SessionPhotosState extends State<SessionPhotos> {
         final body = photos.isEmpty ? _empty(gc) : _strip(gc, photos);
         if (!widget.framed) return body;
         return SoftCard(
-          radius: 22,
+          radius: 16,
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
@@ -83,7 +83,7 @@ class _SessionPhotosState extends State<SessionPhotos> {
         child: Container(
           width: 72,
           height: 72,
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: Center(child: _plus(gc, size: 30)),
         ),
       );
@@ -154,7 +154,7 @@ class _SessionPhotosState extends State<SessionPhotos> {
               child: Hero(
                 tag: m.file,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(14),
                   child: SizedBox(
                     width: 72,
                     height: 72,

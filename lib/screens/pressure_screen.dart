@@ -348,7 +348,7 @@ class _PressureScreenState extends State<PressureScreen> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Column(children: [
           for (final (i, row) in [
             _line(gc, '${t.recapAvgLabel} · ${_rangeLabel(range).toLowerCase()}', '${_pair(avgSys, avgDia)} mmHg',
@@ -390,7 +390,7 @@ class _PressureScreenState extends State<PressureScreen> {
 
   Widget _row(GymColors gc, BpReading r,
       {required bool first, required bool last, required bool on, required VoidCallback onTap}) {
-    const radius = Radius.circular(22);
+    const radius = Radius.circular(16);
     final sub = [
       if (r.pulse != null) '${r.pulse} ${t.healthBpm}',
       if (r.synced) health('Health Connect'),

@@ -17,6 +17,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/drive_backup_sheet.dart';
+import '../widgets/track_lanes.dart';
 import '../widgets/app_background.dart';
 import '../widgets/body_rulers.dart';
 import '../widgets/body_map.dart';
@@ -244,7 +245,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         clipBehavior: Clip.antiAlias,
                         decoration: BoxDecoration(
                           color: gc.bg.withValues(alpha: 0.72),
-                          borderRadius: BorderRadius.circular(28),
+                          borderRadius: BorderRadius.circular(18),
                         ),
                         child: content,
                       ),
@@ -437,7 +438,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Container(
                   decoration: BoxDecoration(
                     color: gc.bgRaised.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(28),
@@ -473,7 +474,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -504,7 +505,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _in(0, Image.asset('assets/img/runner.png', height: 170, opacity: const AlwaysStoppedAnimation(0.9))),
+                  _in(0, const TrackCard(height: 170, progress: 0.72, child: SizedBox.expand(child: _WelcomeMark()))),
                   const SizedBox(height: 22),
                   _in(1, _label(gc, t.welcomeKicker)),
                   const SizedBox(height: 8),
@@ -523,7 +524,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.all(28),
               decoration: BoxDecoration(
                 color: gc.bgRaised.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -556,10 +557,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             children: [
               _in(
                 0,
-                Center(
-                  child: Image.asset('assets/img/runner.png',
-                      height: 140, opacity: const AlwaysStoppedAnimation(0.9)),
-                ),
+                const TrackCard(height: 150, progress: 0.72, child: SizedBox.expand(child: _WelcomeMark())),
               ),
               const SizedBox(height: 26),
               _in(
@@ -947,7 +945,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(color: on ? gc.ember : Colors.transparent, width: 1.6),
           ),
           child: Column(
@@ -1189,5 +1187,15 @@ class _Glow extends StatelessWidget {
             child: const SizedBox.expand(),
           ),
         ),
+      );
+}
+
+class _WelcomeMark extends StatelessWidget {
+  const _WelcomeMark();
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Image.asset('assets/img/mark.png', height: 84, color: Colors.white, colorBlendMode: BlendMode.srcIn),
       );
 }

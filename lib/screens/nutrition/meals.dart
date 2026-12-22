@@ -62,7 +62,7 @@ class _FoodShelf extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: gc.border),
           ),
           child: Row(children: [
@@ -254,7 +254,7 @@ class _ShelfItem extends StatelessWidget {
           Container(
             width: 80,
             height: 80,
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
             alignment: Alignment.center,
             child: FoodSticker(photo: food.photo, name: food.name, size: 62),
           ),
@@ -377,7 +377,7 @@ class _MealCard extends StatelessWidget {
     final total = shown.fold(Macros.zero, (s, e) => s + e.total);
     final plate = compact ? 76.0 : 112.0;
     return SoftCard(
-      radius: 26,
+      radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 16, 12, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (compact)
@@ -736,7 +736,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
           child: Container(
             margin: const EdgeInsets.only(bottom: 6),
             padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
             child: Row(children: [
               FoodSticker(photo: fit.photoForEntry(items[i]), name: items[i].name, size: 36, tilt: false, shadow: false),
               const SizedBox(width: 10),
@@ -880,7 +880,7 @@ class _EntryRow extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsetsDirectional.only(end: 22),
-        decoration: BoxDecoration(color: gc.danger.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(color: gc.danger.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(14)),
         child: Icon(PhosphorIconsBold.trash, size: 18, color: gc.danger),
       ),
       onDismissed: (_) {
@@ -903,7 +903,7 @@ class _EntryRow extends StatelessWidget {
         child: Container(
           height: _EntryList.rowHeight,
           padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Row(children: [
             SizedBox(
               width: 50,
@@ -1006,7 +1006,7 @@ class _MealPicker extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
           color: m == value ? gc.accentSoft : gc.bgRaised2,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: m == value ? gc.accent.withValues(alpha: 0.6) : Colors.transparent),
         ),
         child: Column(children: [
@@ -1246,7 +1246,7 @@ class _DishEditorState extends State<_DishEditor> {
                     child: Container(
                       margin: const EdgeInsets.only(bottom: 6),
                       padding: const EdgeInsets.fromLTRB(8, 6, 4, 6),
-                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                       child: Row(children: [
                         FoodSticker(
                             photo: fit.photoForEntry(_items[i]), name: _items[i].name, size: 36, tilt: false, shadow: false),
@@ -1281,7 +1281,7 @@ class _DishEditorState extends State<_DishEditor> {
                   child: Container(
                     height: 46,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: gc.border),
                     ),
                     child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
