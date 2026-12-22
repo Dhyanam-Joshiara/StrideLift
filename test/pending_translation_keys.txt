@@ -673,3 +673,6 @@ pickSaveDay
 pickChange
 pickedToday
 coachReadyRest
+targetGroup
+targetMain
+targetHelpers

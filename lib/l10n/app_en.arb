@@ -3941,5 +3941,8 @@
   "pickSaveDay": "Save day",
   "pickChange": "Change",
   "pickedToday": "Your pick",
-  "coachReadyRest": "You are recovered. Enjoy the rest day, or tap Change if you feel like training."
+  "coachReadyRest": "You are recovered. Enjoy the rest day, or tap Change if you feel like training.",
+  "targetGroup": "Targets",
+  "targetMain": "Main muscle",
+  "targetHelpers": "Also working"
 }

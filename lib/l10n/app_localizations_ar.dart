@@ -11398,4 +11398,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get coachReadyRest =>
       'You are recovered. Enjoy the rest day, or tap Change if you feel like training.';
+
+  @override
+  String get targetGroup => 'Targets';
+
+  @override
+  String get targetMain => 'Main muscle';
+
+  @override
+  String get targetHelpers => 'Also working';
 }

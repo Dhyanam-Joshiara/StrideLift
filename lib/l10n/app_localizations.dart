@@ -20029,6 +20029,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are recovered. Enjoy the rest day, or tap Change if you feel like training.'**
   String get coachReadyRest;
+
+  /// No description provided for @targetGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets'**
+  String get targetGroup;
+
+  /// No description provided for @targetMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Main muscle'**
+  String get targetMain;
+
+  /// No description provided for @targetHelpers.
+  ///
+  /// In en, this message translates to:
+  /// **'Also working'**
+  String get targetHelpers;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

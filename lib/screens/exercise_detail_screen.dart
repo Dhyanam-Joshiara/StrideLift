@@ -28,6 +28,7 @@ import '../widgets/progression_sheet.dart';
 import '../widgets/stopwatch_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
+import '../widgets/muscle_target_card.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/weight_stack_sheet.dart';
 import 'exercises_screen.dart' show showCreateExerciseSheet;
@@ -60,8 +61,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final gc = context.gc;
     final ex = fit.activeExercise;
     final fav = fit.favorites[ex.id] ?? false;
-    final secondary =
-        ex.secondary.map(muscleLabel).join(', ').isEmpty ? t.none : ex.secondary.map(muscleLabel).join(', ');
     final steps = fit.activeExerciseSteps(ex);
     final pr = fit.exerciseRecord(ex.id);
     final oneRm = fit.oneRmSeries(ex.id);
@@ -180,14 +179,13 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         Text(t.alsoCalled(ex.aliases.join(', ')),
             style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
       ],
-      const SizedBox(height: 18),
+      const SizedBox(height: 16),
+      MuscleTargetCard(
+          primary: ex.primary, secondary: ex.secondary, onEdit: () => _editSecondary(context, ex.id)),
+      const SizedBox(height: 16),
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _meta(gc, t.primaryLabel, muscleLabel(ex.primary)),
-          const SizedBox(width: 20),
-          _meta(gc, t.secondaryLabel, secondary, onTap: () => _editSecondary(context, ex.id)),
-          const SizedBox(width: 20),
           _meta(gc, t.equipmentLabel, t.equipment(ex.equipment)),
         ],
       ),

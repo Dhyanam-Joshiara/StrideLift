@@ -11272,4 +11272,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get coachReadyRest =>
       'You are recovered. Enjoy the rest day, or tap Change if you feel like training.';
+
+  @override
+  String get targetGroup => 'किस पर असर';
+
+  @override
+  String get targetMain => 'मुख्य मांसपेशी';
+
+  @override
+  String get targetHelpers => 'साथ में काम करती हैं';
 }

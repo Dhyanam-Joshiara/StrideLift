@@ -36,6 +36,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `exercise_art.dart` | Draws and animates an exercise from `assets/art`. |
 | `exercise_media.dart`, `exercise_preview.dart`, `exercise_history_sheet.dart` | Own photos and videos, quick preview, past sets. |
 | `detailed_targets.dart`, `detailed_muscle_breakdown.dart` | Finer muscle regions. |
+| `muscle_target_card.dart` | Which muscles an exercise works, on a body drawing. |
 | `muscle_radar.dart`, `muscle_goals_sheet.dart` | Balance between muscles, weekly set goals. |
 | `routine_folder.dart` | Routine folders. |
 | `progression_sheet.dart` | Choosing how an exercise progresses. |

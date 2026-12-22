@@ -2584,5 +2584,8 @@
   "forgotEndBody": "आपका आख़िरी सेट {time} पर था। अगर आप वहीं रुके थे, तो वर्कआउट उसी समय ख़त्म करें ताकि अवधि सही रहे।",
   "forgotEndAction": "{time} पर ख़त्म करें",
   "catIndian": "भारतीय",
-  "portionBowl": "{count, plural, one{1 कटोरी} other{{count} कटोरी}}"
+  "portionBowl": "{count, plural, one{1 कटोरी} other{{count} कटोरी}}",
+  "targetGroup": "किस पर असर",
+  "targetMain": "मुख्य मांसपेशी",
+  "targetHelpers": "साथ में काम करती हैं"
 }
