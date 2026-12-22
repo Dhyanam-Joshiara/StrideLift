@@ -156,11 +156,11 @@ class _AwardsScreenState extends State<AwardsScreen> {
   Widget _grid(BuildContext context, List<AwardId> ids, int rise) {
     return SliverGrid.builder(
       itemCount: ids.length,
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 200,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
-        childAspectRatio: 1.02,
+        mainAxisExtent: 124 + 44 * MediaQuery.textScalerOf(context).scale(10) / 10,
       ),
       itemBuilder: (_, i) => Rise(index: rise, child: _card(context, ids[i])),
     );

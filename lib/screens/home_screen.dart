@@ -26,6 +26,7 @@ import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/today_cards.dart';
 import '../widgets/track_lanes.dart';
+import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/update_sheet.dart';
 import '../widgets/snow.dart';
@@ -465,7 +466,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _hero(BuildContext context, GymColors gc) {
-    final split = fit.dayPick ?? (fit.todayRoutine == null && !fit.rotating ? fit.todaySplit : null);
+    final split = fit.activeSplit;
     final resting = split == null && fit.restingToday;
     final next = resting && !fit.rotating ? fit.nextPlannedAfter(todayDate()) : null;
     final rest = !resting ? null : next?.routine ?? fit.rotationUpcoming;

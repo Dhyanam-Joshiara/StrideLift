@@ -38,7 +38,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
   final _searchFocus = FocusNode();
 
   static const _span = 110.0;
-  static const _btn = 40.0;
+  static const _btn = 42.0;
 
   @override
   void initState() {
@@ -301,7 +301,11 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                             onTap: _openSearch,
                             child: Opacity(
                               opacity: ((p - 0.45) / 0.55).clamp(0.0, 1.0),
-                              child: Center(child: SvgPathIcon(Ic.search, size: 16, color: gc.text)),
+                              child: Semantics(
+                                button: true,
+                                label: t.searchExercises,
+                                child: Center(child: SvgPathIcon(Ic.search, size: 16, color: gc.text)),
+                              ),
                             ),
                           ),
                         ),
@@ -531,9 +535,13 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => fit.toggleFavorite(ex.id),
-                    child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: _star(gc, fav),
+                    child: Semantics(
+                      button: true,
+                      label: fav ? t.favouriteRemove : t.favouriteAdd,
+                      child: Padding(
+                        padding: const EdgeInsets.all(13),
+                        child: _star(gc, fav),
+                      ),
                     ),
                   ),
                 ],
@@ -581,7 +589,8 @@ class _ActiveFilter extends StatelessWidget {
       },
       scale: 0.94,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 7, 10, 7),
+        constraints: const BoxConstraints(minHeight: 40),
+        padding: const EdgeInsets.fromLTRB(14, 7, 12, 7),
         decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(100)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text(titleCase(label), style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.onEmber)),
@@ -1300,9 +1309,12 @@ class _FilterSheet extends StatelessWidget {
 
     return ListenableBuilder(
       listenable: fit,
-      builder: (sheet, _) => AppSheet(children: [
+      builder: (sheet, _) => AppSheet(scroll: false, children: [
         SheetTitle(titleCase(t.filters), subtitle: t.filterPinHint),
-        const SizedBox(height: 22),
+        const SizedBox(height: 16),
+        Flexible(
+          child: SheetScroll(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         group(t.kindLabel, [
           for (final k in kExerciseKinds)
             _FilterChipData(t.exerciseKind(k), fit.exKindFilter == k, () => fit.setKindFilter(k), pin: 'kind:$k'),
@@ -1339,6 +1351,10 @@ class _FilterSheet extends StatelessWidget {
             fit.goPlaces();
           }),
         ]),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 8),
         PrimaryButton(label: t.libraryCount(fit.exercisesFiltered.length), onTap: () => Navigator.pop(sheet)),
         AnimatedSize(
           duration: const Duration(milliseconds: 220),

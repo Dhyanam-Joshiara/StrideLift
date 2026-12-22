@@ -63,7 +63,7 @@ class TrainingForm {
   }
 }
 
-mixin ActivityState on FitCore, StatsState {
+mixin ActivityState on SplitState, FitCore, StatsState {
   void goRun() => pushRoute('run');
   void goForm() => pushRoute('form');
 
@@ -127,14 +127,16 @@ mixin ActivityState on FitCore, StatsState {
 
   LoggedSession saveRun(RunResult r) {
     final build = r.build;
-    final sec = build != null && build.movingSec > 0 ? build.movingSec : r.activeSec;
     return _fileActivity(
       r.activity.exerciseId,
       end: r.end,
       elapsedSec: r.end.difference(r.start).inSeconds,
-      sec: sec,
+      sec: r.activeSec,
       km: build == null ? null : _round3(build.meters / 1000),
-      route: build?.track,
+      route: build == null
+          ? null
+          : RouteTrack(build.track.points,
+              climb: build.track.climb, kmSplits: r.kmSplits, miSplits: r.miSplits),
     );
   }
 
@@ -157,7 +159,7 @@ mixin ActivityState on FitCore, StatsState {
       ..sort((a, b) => a.date.compareTo(b.date));
     healthSave(entry);
     persistNow();
-    _refreshWidgets();
+    _planChanged();
     refreshAwards();
     notifyListeners();
     return entry;

@@ -58,7 +58,9 @@ void main() {
 
   test('a steady run measures distance, pace and kilometre splits', () async {
     final spoken = <(int, int)>[];
-    run.onKm = (km, sec) => spoken.add((km, sec));
+    run.onSplit = (n, sec, miles) {
+      if (!miles) spoken.add((n, sec));
+    };
     await start();
     move(0, 2500, 750);
     expect(run.meters, closeTo(2500, 15));

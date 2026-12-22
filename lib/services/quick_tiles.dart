@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
+import '../widgets/split_names.dart';
 
 class QuickTiles {
   QuickTiles._();
@@ -32,10 +33,13 @@ class QuickTiles {
       for (final r in fit.routinesOn(now))
         if (r.exerciseIds.isNotEmpty) r.name,
     ];
+    final split = fit.activeSplit;
     final pass = fit.quickPass;
     return {
       'todayLabel': t.qsToday,
-      'today': names.isNotEmpty ? names.join(' · ') : (fit.restingToday ? t.qsRest : ''),
+      'today': split != null
+          ? (split.isRest ? t.qsRest : splitDayTitle(split))
+          : names.isNotEmpty ? names.join(' · ') : (fit.restingToday ? t.qsRest : ''),
       'passLabel': pass?.name ?? t.qsPass,
       'pass': pass == null ? '' : t.qsPass,
     };

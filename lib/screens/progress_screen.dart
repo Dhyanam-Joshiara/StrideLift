@@ -146,14 +146,15 @@ class ProgressScreen extends StatelessWidget {
           child: Pressable(
             scale: 0.92,
             onTap: onTap,
-            child: Padding(
+            child: Container(
+              height: 44,
               padding: pad,
               child: Row(mainAxisSize: MainAxisSize.min, children: children),
             ),
           ),
         );
     return Container(
-      height: 40,
+      height: 46,
       decoration: BoxDecoration(
         color: gc.bgRaised,
         borderRadius: BorderRadius.circular(100),
@@ -163,11 +164,11 @@ class ProgressScreen extends StatelessWidget {
         if (fit.sessions.isNotEmpty) ...[
           half(sentenceCase(t.historyTitle), fit.goHistory, [
             Icon(PhosphorIconsBold.clockCounterClockwise, size: 16, color: gc.textSecondary),
-          ], const EdgeInsets.fromLTRB(14, 0, 12, 0)),
+          ], const EdgeInsets.fromLTRB(16, 0, 14, 0)),
           Container(width: 1, height: 18, color: gc.border),
           half(t.reportTitle, () => showReportSheet(context), [
             Icon(PhosphorIconsBold.fileText, size: 16, color: gc.textSecondary),
-          ], const EdgeInsets.fromLTRB(12, 0, 12, 0)),
+          ], const EdgeInsets.fromLTRB(14, 0, 14, 0)),
           Container(width: 1, height: 18, color: gc.border),
         ],
         half(t.share, () => showShareSheet(context), [
@@ -319,7 +320,7 @@ class ProgressScreen extends StatelessWidget {
                 child: Semantics(
                   button: true,
                   label: t.heatToneTitle,
-                  child: Row(children: [
+                  child: SizedBox(height: 36, child: Row(children: [
                     for (final c in heatRamp(gc, fit.heatTone).skip(1))
                       Container(
                         width: 9,
@@ -330,7 +331,7 @@ class ProgressScreen extends StatelessWidget {
                       ),
                     const SizedBox(width: 7),
                     Icon(PhosphorIconsRegular.caretDown, size: 11, color: gc.textTertiary),
-                  ]),
+                  ])),
                 ),
               ),
             ],
@@ -1520,10 +1521,13 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         children: [
           _header(gc),
           const SizedBox(height: 16),
-          BodyHeatMap(
-            intensity: heat,
-            focus: focus,
-            onTap: (id) => setState(() => _focus = focus == id ? null : id),
+          Semantics(
+            label: t.trainBody,
+            child: BodyHeatMap(
+              intensity: heat,
+              focus: focus,
+              onTap: (id) => setState(() => _focus = focus == id ? null : id),
+            ),
           ),
           const SizedBox(height: 16),
           Row(children: [

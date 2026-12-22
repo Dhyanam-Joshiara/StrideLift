@@ -683,7 +683,10 @@ class _WaterTile extends StatelessWidget {
       glow: gc.water,
       action: _roundIcon(PhosphorIconsBold.dotsThree, gc.textSecondary, () => showWaterSheet(context),
           label: t.waterOptions),
-      vessel: Pressable(
+      vessel: Semantics(
+        button: true,
+        label: t.waterAddLabel,
+        child: Pressable(
         onTap: () {
           HapticFeedback.lightImpact();
           fit.addWater();
@@ -700,7 +703,7 @@ class _WaterTile extends StatelessWidget {
           curve: 0.08,
           liquid: const Color(0xFF4FB4F2),
         ),
-      ),
+      )),
       value: decimalText(fit.waterValue(ml)),
       unit: '/ ${fit.waterLabel(goals.waterMl)}',
       hint: done ? t.waterDone : t.waterTapHint(fit.waterLabel(goals.glassMl)),
@@ -821,7 +824,10 @@ class _ShakeTile extends StatelessWidget {
       glow: gc.protein,
       action: _roundIcon(PhosphorIconsBold.dotsThree, gc.textSecondary, () => showShakePicker(context),
           label: t.shakePick),
-      vessel: Pressable(
+      vessel: Semantics(
+        button: true,
+        label: t.shakeAddLabel,
+        child: Pressable(
         onTap: () {
           if (shake == null) {
             showShakePicker(context);
@@ -843,7 +849,7 @@ class _ShakeTile extends StatelessWidget {
           liquid: shakeColor(shake),
           texture: 'assets/img/shake-texture.webp',
         ),
-      ),
+      )),
       value: '${protein.round()}',
       unit: '/ $goal g',
       hint: shake == null ? t.shakeEmpty : t.shakeTapHint(shake.name),

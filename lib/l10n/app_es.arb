@@ -3286,5 +3286,17 @@
   "detailCreateNamed": "Añadir «{name}»",
   "@detailCreateNamed": {"placeholders": {"name": {"type": "String"}}},
   "detailUnclassifiedSets": "{count, plural, =1{1 serie aún sin detalle.} other{{count} series aún sin detalle.}}",
-  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}}
+  "@detailUnclassifiedSets": {"placeholders": {"count": {"type": "int"}}},
+  "runKmSpoken": "{km, plural, =1{1 kilómetro} other{{km} kilómetros}}. El último en {time}.",
+  "runMileSpoken": "{n, plural, =1{1 milla} other{{n} millas}}. La última en {time}.",
+  "intWarm": "Calentamiento",
+  "intWork": "Fuerte",
+  "intEasy": "Suave",
+  "intCool": "Vuelta a la calma",
+  "intDoneSpoken": "Intervalos terminados. Muy bien.",
+  "intWorkSpoken": "Fuerte, {rep} de {reps}. {size}.",
+  "intSecSpoken": "{n} segundos",
+  "intMinSpoken": "{n} minutos",
+  "intMetersSpoken": "{n} metros",
+  "intKmSpoken": "{n, plural, =1{1 kilómetro} other{{n} kilómetros}}"
 }

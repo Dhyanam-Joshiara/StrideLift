@@ -502,8 +502,8 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
         onTap: onTap,
         scale: 0.94,
         child: Container(
-          height: 28,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          height: 40,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           alignment: Alignment.center,
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: Text(t.healthSeeAll, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
@@ -796,7 +796,10 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
                 ),
               );
             },
-            child: GestureDetector(
+            child: Semantics(
+              button: true,
+              label: t.changeCover,
+              child: GestureDetector(
               onTap: onBanner,
               child: Stack(
                 fit: StackFit.expand,
@@ -829,7 +832,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
                   ),
                 ],
               ),
-            ),
+            )),
           ),
         ),
         if (bar > 0)
@@ -905,16 +908,19 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
   }
 
   Widget _round(IconData icon, VoidCallback onTap) {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      label: t.settings,
+      child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        width: 38,
-        height: 38,
+        width: 44,
+        height: 44,
         decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.38), shape: BoxShape.circle),
-        child: Icon(icon, size: 18, color: Colors.white),
+        child: Icon(icon, size: 20, color: Colors.white),
       ),
-    );
+    ));
   }
 
   Widget _editPill() {
@@ -922,17 +928,17 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
       onTap: onEdit,
       scale: 0.94,
       child: Container(
-        height: 26,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        height: 38,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: gc.text.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(11),
           border: Border.all(color: gc.text.withValues(alpha: 0.12)),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(PhosphorIconsRegular.pencilSimple, size: 11.5, color: gc.textSecondary),
-          const SizedBox(width: 5),
-          Text(t.editProfile, style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textSecondary)),
+          Icon(PhosphorIconsRegular.pencilSimple, size: 14, color: gc.textSecondary),
+          const SizedBox(width: 6),
+          Text(t.editProfile, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
         ]),
       ),
     );

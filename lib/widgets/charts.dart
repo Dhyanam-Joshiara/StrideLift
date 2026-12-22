@@ -487,11 +487,15 @@ class Heatmap extends StatelessWidget {
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTapDay == null ? null : () => onTapDay!(i),
-          child: Container(
+          child: Semantics(
+            label: start == null || onTapDay == null
+                ? null
+                : '${t.shortDate(shiftDays(start, i))}, ${level > 0 ? t.heatTrained : t.heatNothing}',
+            child: Container(
             width: cell,
             height: cell,
             decoration: BoxDecoration(color: _color(level, gc), borderRadius: BorderRadius.circular(3)),
-          ),
+          )),
         );
       }
 

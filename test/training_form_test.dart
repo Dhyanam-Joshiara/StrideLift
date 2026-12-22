@@ -16,7 +16,9 @@ import 'run_tracker_test.dart' show FakeSource;
 
 class _NoJournal implements RunJournal {
   @override
-  Future<void> begin(String activity, DateTime start) async {}
+  Future<void> begin(String activity, DateTime start, {IntervalPlan? plan}) async {}
+  @override
+  Future<void> step(int index, double fromSec, double fromMeters) async {}
   @override
   Future<void> sample(s) async {}
   @override

@@ -205,6 +205,7 @@ class MainActivity : FlutterActivity() {
                     result.success(am.isLowRamDevice || info.totalMem < 3_500_000_000L)
                 }
                 "headphones" -> result.success(headphonesConnected())
+                "toBackground" -> result.success(moveTaskToBack(true))
                 "openApp" -> {
                     val target = call.argument<String>("package")
                     val launch = target?.let { packageManager.getLaunchIntentForPackage(it) }

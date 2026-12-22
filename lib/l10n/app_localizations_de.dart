@@ -10796,13 +10796,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String runKmSpoken(int km, String time) {
-    String _temp0 = intl.Intl.pluralLogic(
-      km,
-      locale: localeName,
-      other: '$km kilometres',
-      one: '1 kilometre',
-    );
-    return '$_temp0. Last one in $time.';
+    String _temp0 = intl.Intl.pluralLogic(km, locale: localeName, other: '$km Kilometer', one: '1 Kilometer');
+    return '$_temp0. Der letzte in $time.';
   }
 
   @override
@@ -11096,16 +11091,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get intReps => 'Repeats';
 
   @override
-  String get intWork => 'Push';
+  String get intWork => 'Schnell';
 
   @override
-  String get intEasy => 'Easy';
+  String get intEasy => 'Locker';
 
   @override
-  String get intWarm => 'Warm-up';
+  String get intWarm => 'Aufwärmen';
 
   @override
-  String get intCool => 'Cool-down';
+  String get intCool => 'Auslaufen';
 
   @override
   String intRep(int rep, int reps) {
@@ -11124,31 +11119,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get intDone => 'Intervals done';
 
   @override
-  String get intDoneSpoken => 'Intervals done. Well done.';
+  String get intDoneSpoken => 'Intervalle geschafft. Sehr gut.';
 
   @override
   String intWorkSpoken(int rep, int reps, String size) {
-    return 'Push $rep of $reps. $size.';
+    return 'Schnell, $rep von $reps. $size.';
   }
 
   @override
   String intSecSpoken(int n) {
-    return '$n seconds';
+    return '$n Sekunden';
   }
 
   @override
   String intMinSpoken(int n) {
-    return '$n minutes';
+    return '$n Minuten';
   }
 
   @override
   String intMetersSpoken(int n) {
-    return '$n metres';
+    return '$n Meter';
   }
 
   @override
   String intKmSpoken(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n kilometres', one: '1 kilometre');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n Kilometer', one: '1 Kilometer');
     return '$_temp0';
   }
 
@@ -11452,4 +11447,68 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get updateAllow =>
       'Allow StrideLift to install updates in the settings that just opened, then come back.';
+
+  @override
+  String get zoomFront => 'Front';
+
+  @override
+  String get zoomBack => 'Back';
+
+  @override
+  String get zoomHint => 'Pinch to zoom, or double tap.';
+
+  @override
+  String get zoomBody => 'Show the body drawing larger';
+
+  @override
+  String get zoomPicture => 'Show the picture larger';
+
+  @override
+  String get favouriteAdd => 'Add to favourites';
+
+  @override
+  String get favouriteRemove => 'Remove from favourites';
+
+  @override
+  String get heatTrained => 'trained';
+
+  @override
+  String get heatNothing => 'nothing logged';
+
+  @override
+  String get routesRecord => 'Record a run';
+
+  @override
+  String get routesStart =>
+      'Record a run, walk or ride with GPS, or import one from Strava, Garmin or Komoot. It shows up here with its route, splits and fastest times.';
+
+  @override
+  String get wellEmpty => 'Log a night or a mood and your last 14 days show up here.';
+
+  @override
+  String runMileSpoken(int n, String time) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n Meilen', one: '1 Meile');
+    return '$_temp0. Die letzte in $time.';
+  }
+
+  @override
+  String get runApproximate =>
+      'StrideLift only has your approximate location, which is too rough to measure a run. Turn on precise location in the app\'s settings.';
+
+  @override
+  String trainRemove(String muscle) {
+    return 'Remove $muscle';
+  }
+
+  @override
+  String get trainBody => 'Body map. Tap a muscle to choose it.';
+
+  @override
+  String get waterAddLabel => 'Add water';
+
+  @override
+  String get shakeAddLabel => 'Add a protein shake';
+
+  @override
+  String get changeCover => 'Change the cover picture';
 }

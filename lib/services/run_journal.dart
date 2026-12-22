@@ -4,10 +4,17 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../models/interval_plan.dart';
 import '../models/route_track.dart';
 
 class SavedRun {
-  const SavedRun(this.activity, this.start, this.samples, this.activeMs);
+  const SavedRun(this.activity, this.start, this.samples, this.activeMs,
+      {this.plan, this.stepIndex = 0, this.stepSec = 0, this.stepMeters = 0});
+
+  final IntervalPlan? plan;
+  final int stepIndex;
+  final double stepSec;
+  final double stepMeters;
 
   final String activity;
   final DateTime start;
@@ -16,7 +23,8 @@ class SavedRun {
 }
 
 abstract class RunJournal {
-  Future<void> begin(String activity, DateTime start);
+  Future<void> begin(String activity, DateTime start, {IntervalPlan? plan});
+  Future<void> step(int index, double fromSec, double fromMeters);
   Future<void> sample(RouteSample s);
   Future<void> mark({required bool paused, required DateTime at});
   Future<SavedRun?> read();
@@ -44,8 +52,11 @@ class FileRunJournal implements RunJournal {
       _then((f) => f.writeAsString('${jsonEncode(row)}\n', mode: FileMode.append, flush: true));
 
   @override
-  Future<void> begin(String activity, DateTime start) =>
-      _then((f) => f.writeAsString('${jsonEncode(['a', activity, start.millisecondsSinceEpoch])}\n', flush: true));
+  Future<void> begin(String activity, DateTime start, {IntervalPlan? plan}) => _then((f) => f.writeAsString(
+      '${jsonEncode(['a', activity, start.millisecondsSinceEpoch, if (plan != null) plan.toJson()])}\n', flush: true));
+
+  @override
+  Future<void> step(int index, double fromSec, double fromMeters) => _line(['i', index, fromSec, fromMeters]);
 
   @override
   Future<void> sample(RouteSample s) => _line(['s', s.lat, s.lon, s.time!.millisecondsSinceEpoch, s.ele, s.seg]);
@@ -74,6 +85,8 @@ class FileRunJournal implements RunJournal {
     var activeMs = 0;
     int? since;
     int? last;
+    IntervalPlan? plan;
+    var step = (0, 0.0, 0.0);
     for (final line in lines) {
       try {
         final row = jsonDecode(line) as List;
@@ -82,6 +95,9 @@ class FileRunJournal implements RunJournal {
             activity = row[1] as String;
             since = last = (row[2] as num).toInt();
             start = DateTime.fromMillisecondsSinceEpoch(since);
+            if (row.length > 3) plan = IntervalPlan.fromJson(row[3]);
+          case 'i':
+            step = ((row[1] as num).toInt(), (row[2] as num).toDouble(), (row[3] as num).toDouble());
           case 's':
             last = (row[3] as num).toInt();
             samples.add(RouteSample((row[1] as num).toDouble(), (row[2] as num).toDouble(),
@@ -101,6 +117,7 @@ class FileRunJournal implements RunJournal {
     }
     if (activity == null || start == null) return null;
     if (since != null && last != null && last > since) activeMs += last - since;
-    return SavedRun(activity, start, samples, activeMs);
+    return SavedRun(activity, start, samples, activeMs,
+        plan: plan, stepIndex: step.$1, stepSec: step.$2, stepMeters: step.$3);
   }
 }

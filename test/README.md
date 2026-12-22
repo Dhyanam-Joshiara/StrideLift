@@ -16,6 +16,7 @@ flutter test test/split_test.dart # one file
 | Intervals, training load, contrast | `training_form_test` |
 | Sleep, mood and coach | `wellness_test` |
 | Google Drive | `drive_backup_test` |
+| Bugs fixed in 1.4.0 | `fixes_test` |
 | Updating the app | `app_updater_test` |
 | Backup files | `backup_*_test`, `persistence_test` |
 | Food | `nutrition_test`, `nutrition_log_test`, `meal_ai_test` |

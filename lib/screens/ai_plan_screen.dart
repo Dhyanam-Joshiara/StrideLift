@@ -95,16 +95,16 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
               ),
             ),
             const SizedBox(height: 10),
-            Row(children: [
+            Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
               _chip(gc, PhosphorIconsRegular.clipboardText, t.pasteAction, _paste),
-              const SizedBox(width: 8),
               _chip(gc, PhosphorIconsRegular.fileArrowUp, t.chooseFile, _file),
-              Expanded(
+              Semantics(
+                button: true,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _format = !_format),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 13),
                     child: Text(t.showFormat,
                         textAlign: TextAlign.end,
                         style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.accent)),
@@ -144,7 +144,7 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
           decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(icon, size: 15, color: gc.text),

@@ -7,6 +7,7 @@ import 'package:gymmane/models/split.dart';
 import 'package:gymmane/screens/split_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/split_names.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

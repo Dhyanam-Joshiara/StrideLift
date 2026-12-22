@@ -109,10 +109,12 @@ class _TrainScreenState extends State<TrainScreen> {
             color: gc.bgRaised,
             borderRadius: BorderRadius.circular(16),
           ),
-          child: BodyMap(
+          child: Semantics(
+            label: t.trainBody,
+            child: BodyMap(
             selected: fit.selectedMuscles.toSet(),
             onToggle: fit.toggleMuscle,
-          ),
+          )),
         ),
         const SizedBox(height: 6),
         Text(t.tapMuscles,
@@ -176,18 +178,23 @@ class _TrainScreenState extends State<TrainScreen> {
       );
 
   Widget _chip(GymColors gc, String id) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(100)),
+    return Semantics(
+      button: true,
+      label: t.trainRemove(t.muscle(id)),
+      excludeSemantics: true,
+      child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => fit.toggleMuscle(id),
+      child: Container(
+      constraints: const BoxConstraints(minHeight: 44),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(12)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Text(t.muscle(id), style: AppTheme.f(13, weight: FontWeight.w600, color: gc.ember)),
         const SizedBox(width: 6),
-        GestureDetector(
-          onTap: () => fit.toggleMuscle(id),
-          child: SvgPathIcon(Ic.closeThin, size: 12, color: gc.ember),
-        ),
+        SvgPathIcon(Ic.closeThin, size: 13, color: gc.ember),
       ]),
-    );
+    )));
   }
 
   Widget _review(BuildContext context, GymColors gc) {

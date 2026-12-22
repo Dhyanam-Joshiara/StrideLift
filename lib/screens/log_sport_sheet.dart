@@ -6,7 +6,6 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
-import '../models/route_track.dart' show kKmPerMile;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -83,7 +82,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
     final typed = double.tryParse(_distance.text.trim().replaceAll(',', '.'));
     final km = !_withDistance.contains(_id) || typed == null
         ? null
-        : (fit.distanceUnit == 'mi' ? typed * kKmPerMile : typed).clamp(0.0, 2000.0);
+        : fit.fromDisplayKmFor(_id, typed).clamp(0.0, 2000.0);
     fit.logActivity(_id, end: _end, sec: _minutes * 60, km: km);
     HapticFeedback.mediumImpact();
     final gc = context.gc;
@@ -145,7 +144,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
           decoration: InputDecoration(
             labelText: t.runLogDistance,
             labelStyle: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary),
-            suffixText: fit.distanceUnit,
+            suffixText: fit.distanceUnitFor(_id),
             filled: true,
             fillColor: gc.bgRaised2,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),

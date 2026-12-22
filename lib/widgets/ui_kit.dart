@@ -703,7 +703,7 @@ class RoundAction extends StatelessWidget {
     required this.child,
     required this.onTap,
     this.label,
-    this.size = 36,
+    this.size = 42,
     this.filled = false,
     this.bg,
   });
@@ -737,15 +737,20 @@ class RoundAction extends StatelessWidget {
 }
 
 class RoundBtn extends StatelessWidget {
-  const RoundBtn({super.key, required this.icon, required this.onTap, this.iconColor});
+  const RoundBtn({super.key, required this.icon, required this.onTap, this.iconColor, this.label});
   final List<IconPath> icon;
   final VoidCallback onTap;
   final Color? iconColor;
+  final String? label;
 
   @override
   Widget build(BuildContext context) => RoundAction(
         onTap: onTap,
-        child: SvgPathIcon(icon, size: 16, color: iconColor ?? context.gc.text),
+        label: label ??
+            (identical(icon, Ic.chevronLeft)
+                ? MaterialLocalizations.of(context).backButtonTooltip
+                : MaterialLocalizations.of(context).closeButtonLabel),
+        child: SvgPathIcon(icon, size: 17, color: iconColor ?? context.gc.text),
       );
 }
 
@@ -1143,7 +1148,7 @@ class SegOption {
 }
 
 class SegToggle extends StatelessWidget {
-  const SegToggle(this.options, {super.key, this.hPad = 14, this.vPad = 7, this.fontSize = 12});
+  const SegToggle(this.options, {super.key, this.hPad = 14, this.vPad = 11, this.fontSize = 13});
   final List<SegOption> options;
   final double hPad;
   final double vPad;
@@ -1179,7 +1184,10 @@ class SegToggle extends StatelessWidget {
               children: [
                 for (final o in options)
                   Expanded(
-                    child: GestureDetector(
+                    child: Semantics(
+                      button: true,
+                      selected: o.selected,
+                      child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () {
                         if (!o.selected) HapticFeedback.selectionClick();
@@ -1196,7 +1204,7 @@ class SegToggle extends StatelessWidget {
                           child: Text(o.label, maxLines: 1, softWrap: false),
                         ),
                       ),
-                    ),
+                    )),
                   ),
               ],
             ),
@@ -1277,11 +1285,14 @@ class Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Text(titleCase(label), style: AppTheme.f(fontSize, weight: FontWeight.w600, color: fg));
-    return Pressable(
+    return Semantics(
+      button: true,
+      child: Pressable(
       onTap: onTap,
       onLongPress: onLongPress,
       scale: 0.94,
       child: Container(
+        constraints: const BoxConstraints(minHeight: 40),
         padding: EdgeInsetsDirectional.fromSTEB(icon == null ? hPad : hPad - 3, vPad, hPad, vPad),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(100)),
         child: Align(
@@ -1296,7 +1307,7 @@ class Pill extends StatelessWidget {
                 ]),
         ),
       ),
-    );
+    ));
   }
 }
 

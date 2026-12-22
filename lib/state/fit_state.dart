@@ -1185,8 +1185,18 @@ class FitState extends FitCore
       weekdays: reminderWeekdays,
       skipToday: trainedToday,
       againMinutes: trainAgainMin,
-      restOn: (day) => daysOff.containsKey(dayIdOf(day)) || (rotating && rotationRestOn(day)),
+      restOn: (day) => daysOff.containsKey(dayIdOf(day)) || (rotating && rotationRestOn(day)) || ((dayPick?.isRest ?? false) && daysBetween(day, todayDate()) == 0),
     );
+  }
+
+  SplitDay? get activeSplit => dayPick ?? (todayRoutine == null && !rotating ? todaySplit : null);
+
+  bool trainsOn(DateTime day) => routineOn(day) != null || (!rotating && !(splitOn(day)?.isRest ?? true));
+
+  @override
+  void _planChanged() {
+    _refreshWidgets();
+    syncTrainReminder();
   }
 
   int get reminderMinute =>
@@ -1198,7 +1208,7 @@ class FitState extends FitCore
       if (days.isNotEmpty) return days.toSet();
     }
     if (rotating) return const {};
-    return weeklyPlan.keys.toSet();
+    return {...weeklyPlan.keys, ...splitWeek.keys};
   }
 
   Exercise? matchExerciseByName(String name) => matchExercise(name, allExercises);

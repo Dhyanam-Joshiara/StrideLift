@@ -25,13 +25,22 @@ enum RunActivity {
 }
 
 class RunResult {
-  const RunResult({required this.activity, required this.start, required this.end, required this.activeSec, this.build});
+  const RunResult(
+      {required this.activity,
+      required this.start,
+      required this.end,
+      required this.activeSec,
+      this.build,
+      this.kmSplits = const [],
+      this.miSplits = const []});
 
   final RunActivity activity;
   final DateTime start;
   final DateTime end;
   final int activeSec;
   final RouteBuild? build;
+  final List<int> kmSplits;
+  final List<int> miSplits;
 }
 
 class RunTracker extends ChangeNotifier {
@@ -52,6 +61,7 @@ class RunTracker extends ChangeNotifier {
 
   final List<RouteSample> samples = [];
   final List<int> kmSplits = [];
+  final List<int> miSplits = [];
   RunPhase phase = RunPhase.idle;
   RunActivity activity = RunActivity.run;
   DateTime? startedAt;
@@ -60,13 +70,16 @@ class RunTracker extends ChangeNotifier {
   bool signalLost = false;
   bool recovered = false;
   bool _starting = false;
-  void Function(int km, int seconds)? onKm;
+  void Function(int count, int seconds, bool miles)? onSplit;
   void Function(IntervalGuide guide)? onStep;
   IntervalGuide? guide;
 
   int _seg = 0;
   int _activeMs = 0;
   int _splitAtMs = 0;
+  int _mileAtMs = 0;
+  int _sampleAtMs = 0;
+  DateTime? _lastFixAt;
   DateTime? _since;
   StreamSubscription<RunFix>? _sub;
   Timer? _tick;
@@ -112,7 +125,7 @@ class RunTracker extends ChangeNotifier {
       startedAt = _now();
       _since = startedAt;
       phase = RunPhase.running;
-      await _journal.begin(kind.name, startedAt!);
+      await _journal.begin(kind.name, startedAt!, plan: plan);
       _listen(title, text);
       notifyListeners();
       return permission;
@@ -129,7 +142,7 @@ class RunTracker extends ChangeNotifier {
     });
     _tick?.cancel();
     _tick = Timer.periodic(const Duration(seconds: 1), (_) {
-      final last = samples.lastOrNull?.time ?? startedAt;
+      final last = _lastFixAt ?? startedAt;
       signalLost = phase == RunPhase.running && last != null && _now().difference(last).inSeconds > 20;
       _guide();
       notifyListeners();
@@ -142,18 +155,22 @@ class RunTracker extends ChangeNotifier {
     accuracy = fix.accuracy;
     if (!fix.lat.isFinite || !fix.lon.isFinite || fix.accuracy > maxAccuracy) return;
     if (startedAt != null && fix.time.isBefore(startedAt!.subtract(const Duration(seconds: 2)))) return;
+    _lastFixAt = _now();
+    signalLost = false;
     final last = samples.lastOrNull;
     if (last != null && last.seg == _seg) {
       final sec = fix.time.difference(last.time!).inMilliseconds / 1000;
       if (sec <= 0) return;
       final d = geoMeters(last.lat, last.lon, fix.lat, fix.lon);
       if (d < math.max(minStep, fix.accuracy * 0.3) || d / sec > activity.maxSpeed) return;
+      final before = meters;
       meters += d;
-      _markSplits();
+      _markSplits(before);
       _guide();
     }
     final sample = RouteSample(fix.lat, fix.lon, time: fix.time, ele: fix.altitude, seg: _seg);
     samples.add(sample);
+    _sampleAtMs = _elapsedMs;
     signalLost = false;
     unawaited(_journal.sample(sample));
     notifyListeners();
@@ -162,23 +179,37 @@ class RunTracker extends ChangeNotifier {
   void _guide() {
     final g = guide;
     if (g == null || phase != RunPhase.running) return;
-    if (g.advance(_elapsedMs / 1000, meters)) onStep?.call(g);
+    if (g.advance(_elapsedMs / 1000, meters)) _stepped(g);
+  }
+
+  void _stepped(IntervalGuide g) {
+    unawaited(_journal.step(g.index, g.fromSec, g.fromMeters));
+    onStep?.call(g);
   }
 
   void skipStep() {
     final g = guide;
     if (g == null || g.finished || !active) return;
     g.skip(_elapsedMs / 1000, meters);
-    onStep?.call(g);
+    _stepped(g);
     notifyListeners();
   }
 
-  void _markSplits() {
+  void _markSplits(double before) {
+    final now = _elapsedMs;
+    int when(double target) =>
+        (_sampleAtMs + (now - _sampleAtMs) * ((target - before) / (meters - before)).clamp(0.0, 1.0)).round();
     while (km >= kmSplits.length + 1) {
-      final at = _elapsedMs;
+      final at = when((kmSplits.length + 1) * 1000);
       kmSplits.add(((at - _splitAtMs) / 1000).round());
       _splitAtMs = at;
-      onKm?.call(kmSplits.length, kmSplits.last);
+      onSplit?.call(kmSplits.length, kmSplits.last, false);
+    }
+    while (km / kKmPerMile >= miSplits.length + 1) {
+      final at = when((miSplits.length + 1) * 1000 * kKmPerMile);
+      miSplits.add(((at - _mileAtMs) / 1000).round());
+      _mileAtMs = at;
+      onSplit?.call(miSplits.length, miSplits.last, true);
     }
   }
 
@@ -220,7 +251,10 @@ class RunTracker extends ChangeNotifier {
         : [for (final s in samples) RouteSample(s.lat, s.lon, time: s.time, hr: s.hr, seg: s.seg)]);
     if (build == null && activeSec < minActiveSec) return null;
     final end = recovered ? (samples.lastOrNull?.time ?? start.add(Duration(seconds: activeSec))) : _now();
-    return RunResult(activity: activity, start: start, end: end, activeSec: activeSec, build: build);
+    return RunResult(activity: activity, start: start, end: end, activeSec: activeSec,
+        build: build,
+        kmSplits: List.of(kmSplits),
+        miSplits: List.of(miSplits));
   }
 
   Future<void> discard() async {
@@ -245,8 +279,12 @@ class RunTracker extends ChangeNotifier {
       final a = samples[i - 1], b = samples[i];
       if (a.seg == b.seg) meters += geoMeters(a.lat, a.lon, b.lat, b.lon);
     }
-    final splits = RouteTrack.fromSamples(samples)?.track.kmSplits ?? const <int>[];
-    kmSplits.addAll(splits.take(km.floor()));
+    final track = RouteTrack.fromSamples(samples)?.track;
+    kmSplits.addAll((track?.kmSplits ?? const <int>[]).take(km.floor()));
+    miSplits.addAll((track?.miSplits ?? const <int>[]).take((km / kKmPerMile).floor()));
+    _mileAtMs = math.min(_activeMs, miSplits.fold(0, (a, b) => a + b) * 1000);
+    final plan = saved.plan;
+    if (plan != null) guide = IntervalGuide(plan)..restore(saved.stepIndex, saved.stepSec, saved.stepMeters);
     _splitAtMs = math.min(_activeMs, kmSplits.fold(0, (a, b) => a + b) * 1000);
     phase = RunPhase.paused;
     recovered = true;
@@ -264,6 +302,10 @@ class RunTracker extends ChangeNotifier {
     guide = null;
     samples.clear();
     kmSplits.clear();
+    miSplits.clear();
+    _mileAtMs = 0;
+    _sampleAtMs = 0;
+    _lastFixAt = null;
     meters = 0;
     accuracy = null;
     signalLost = false;

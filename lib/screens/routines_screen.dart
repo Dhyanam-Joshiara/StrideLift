@@ -7,6 +7,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
+import '../models/split.dart';
 import '../services/plan_pdf.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -17,6 +18,7 @@ import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/svg_icon.dart';
+import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
 import 'circuit_screen.dart';
 import 'plan_import_sheet.dart';
@@ -83,8 +85,8 @@ class RoutinesScreen extends StatelessWidget {
             SegOption(t.planRotation, fit.rotation, () => fit.setRotation(true)),
           ],
           hPad: 10,
-          vPad: 5,
-          fontSize: 11,
+          vPad: 10,
+          fontSize: 12,
         ),
       ]),
       const SizedBox(height: 10),
@@ -973,11 +975,14 @@ class RoutinesScreen extends StatelessWidget {
               const SizedBox(width: 6),
             ],
             Expanded(
-              child: Text(assigned.isEmpty ? t.restDayShort : assigned.map(fit.routineTitle).join(' + '),
+              child: Text(
+                  assigned.isNotEmpty
+                      ? assigned.map(fit.routineTitle).join(' + ')
+                      : splitDayTitle(fit.splitOn(day) ?? SplitDay.rest),
                   textAlign: TextAlign.right,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(14, weight: FontWeight.w500, color: assigned.isNotEmpty ? gc.text : gc.textTertiary)),
+                  style: AppTheme.f(14, weight: FontWeight.w500, color: assigned.isNotEmpty || !(fit.splitOn(day)?.isRest ?? true) ? gc.text : gc.textTertiary)),
             ),
             const SizedBox(width: 8),
             SvgPathIcon(Ic.chevronRight, size: 14, color: gc.textTertiary),

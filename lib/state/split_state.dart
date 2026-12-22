@@ -12,6 +12,12 @@ mixin SplitState on FitCore {
 
   SplitDay? get todaySplit => dayPick ?? (splitId.isEmpty ? null : splitWeek[todayDate().weekday] ?? SplitDay.rest);
 
+  SplitDay? splitOn(DateTime day) => daysBetween(day, todayDate()) == 0
+      ? todaySplit
+      : splitId.isEmpty
+          ? null
+          : splitWeek[day.weekday] ?? SplitDay.rest;
+
   void pickToday(SplitDay? day) {
     _picked = day;
     _pickedOn = day == null ? null : todayDate();
@@ -36,8 +42,11 @@ mixin SplitState on FitCore {
     _splitChanged();
   }
 
+  void _planChanged();
+
   void _splitChanged() {
     _persist();
+    _planChanged();
     notifyListeners();
   }
 

@@ -331,7 +331,12 @@ class _MealTabsState extends State<_MealTabs> {
                 HapticFeedback.selectionClick();
                 fit.pickMeal(m);
               },
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child: Semantics(
+                button: true,
+                selected: m == meal,
+                child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AnimatedDefaultTextStyle(
                   duration: const Duration(milliseconds: 180),
                   style: m == meal
@@ -348,7 +353,7 @@ class _MealTabsState extends State<_MealTabs> {
                       decoration: BoxDecoration(color: gc.accent, shape: BoxShape.circle),
                     ),
                   ),
-              ]),
+              ]))),
             ),
             const SizedBox(width: 18),
           ],
@@ -389,7 +394,10 @@ class _MealCard extends StatelessWidget {
             ]),
           ),
         Row(children: [
-          Pressable(
+          Semantics(
+            button: true,
+            label: t.addToMeal(mealInSentence(meal)),
+            child: Pressable(
             onTap: () => showAddFoodSheet(context, meal),
             scale: 0.96,
             child: AnimatedSwitcher(
@@ -410,7 +418,7 @@ class _MealCard extends StatelessWidget {
                       size: plate,
                     ),
             ),
-          ),
+          )),
           SizedBox(width: compact ? 12 : 16),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

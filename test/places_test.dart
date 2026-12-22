@@ -221,6 +221,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(fit.activePlace?.name, 'Casa');
 
+    await tester.ensureVisible(find.text(t.placeAll));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(t.placeAll));
     await tester.pumpAndSettle();
     expect(fit.activePlaceId, '');

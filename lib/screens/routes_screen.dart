@@ -115,9 +115,12 @@ class _Empty extends StatelessWidget {
       radius: 16,
       padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.routesEmpty, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+        Text(t.routesStart, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
         const SizedBox(height: 16),
-        PrimaryButton(label: t.importRoute, onTap: () => importRoutes(context)),
+        PrimaryButton(label: t.routesRecord, onTap: fit.goRun),
+        const SizedBox(height: 10),
+        GhostButton(
+            label: t.importRoute, icon: PhosphorIconsRegular.downloadSimple, onTap: () => importRoutes(context)),
       ]),
     );
   }

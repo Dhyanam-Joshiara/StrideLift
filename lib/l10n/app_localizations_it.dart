@@ -11428,4 +11428,68 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get updateAllow =>
       'Allow StrideLift to install updates in the settings that just opened, then come back.';
+
+  @override
+  String get zoomFront => 'Front';
+
+  @override
+  String get zoomBack => 'Back';
+
+  @override
+  String get zoomHint => 'Pinch to zoom, or double tap.';
+
+  @override
+  String get zoomBody => 'Show the body drawing larger';
+
+  @override
+  String get zoomPicture => 'Show the picture larger';
+
+  @override
+  String get favouriteAdd => 'Add to favourites';
+
+  @override
+  String get favouriteRemove => 'Remove from favourites';
+
+  @override
+  String get heatTrained => 'trained';
+
+  @override
+  String get heatNothing => 'nothing logged';
+
+  @override
+  String get routesRecord => 'Record a run';
+
+  @override
+  String get routesStart =>
+      'Record a run, walk or ride with GPS, or import one from Strava, Garmin or Komoot. It shows up here with its route, splits and fastest times.';
+
+  @override
+  String get wellEmpty => 'Log a night or a mood and your last 14 days show up here.';
+
+  @override
+  String runMileSpoken(int n, String time) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n miles', one: '1 mile');
+    return '$_temp0. Last one in $time.';
+  }
+
+  @override
+  String get runApproximate =>
+      'StrideLift only has your approximate location, which is too rough to measure a run. Turn on precise location in the app\'s settings.';
+
+  @override
+  String trainRemove(String muscle) {
+    return 'Remove $muscle';
+  }
+
+  @override
+  String get trainBody => 'Body map. Tap a muscle to choose it.';
+
+  @override
+  String get waterAddLabel => 'Add water';
+
+  @override
+  String get shakeAddLabel => 'Add a protein shake';
+
+  @override
+  String get changeCover => 'Change the cover picture';
 }

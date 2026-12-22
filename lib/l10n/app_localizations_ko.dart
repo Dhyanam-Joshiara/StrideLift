@@ -92,12 +92,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String exerciseCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n개 운동',
-      one: '$n개 운동',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n개 운동', one: '$n개 운동');
     return '$_temp0';
   }
 
@@ -165,12 +160,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String startCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n개 운동',
-      one: '$n개 운동',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n개 운동', one: '$n개 운동');
     return '시작 · $_temp0';
   }
 
@@ -359,12 +349,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String finishBodyPr(int prs) {
-    String _temp0 = intl.Intl.pluralLogic(
-      prs,
-      locale: localeName,
-      other: '$prs개 운동',
-      one: '1개 운동',
-    );
+    String _temp0 = intl.Intl.pluralLogic(prs, locale: localeName, other: '$prs개 운동', one: '1개 운동');
     return '$_temp0에서 역대 최고 중량을 들었습니다. 기록에 저장됐습니다.';
   }
 
@@ -387,12 +372,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String prCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '새 기록 $n개',
-      one: '새 기록 $n개',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '새 기록 $n개', one: '새 기록 $n개');
     return '$_temp0';
   }
 
@@ -468,12 +448,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String sessionsLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '운동 $n회 기록',
-      one: '운동 $n회 기록',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '운동 $n회 기록', one: '운동 $n회 기록');
     return '$_temp0';
   }
 
@@ -1037,12 +1012,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String photoNextIn(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '다음 사진까지 $n일',
-      one: '다음 사진은 내일',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '다음 사진까지 $n일', one: '다음 사진은 내일');
     return '$_temp0';
   }
 
@@ -1070,13 +1040,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String daysApart(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일 간격',
-      one: '1일 간격',
-      zero: '같은 날',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일 간격', one: '1일 간격', zero: '같은 날');
     return '$_temp0';
   }
 
@@ -1211,12 +1175,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String setCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n세트',
-      one: '$n세트',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n세트', one: '$n세트');
     return '$_temp0';
   }
 
@@ -1470,12 +1429,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String importDone(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '운동 $n회 가져옴',
-      one: '운동 $n회 가져옴',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '운동 $n회 가져옴', one: '운동 $n회 가져옴');
     return '$_temp0';
   }
 
@@ -1827,7 +1781,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fullyOffline => 'Private by default';
 
   @override
-  String get fullyOfflineWhy => 'No account and no servers of ours. Your data stays on this phone unless you turn on backup to your own Google Drive.';
+  String get fullyOfflineWhy =>
+      'No account and no servers of ours. Your data stays on this phone unless you turn on backup to your own Google Drive.';
 
   @override
   String get yoursToTake => '데이터는 사용자의 것입니다';
@@ -1850,7 +1805,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get calculatorsInside => '계산기 10개';
 
   @override
-  String get calculatorsInsideWhy => '1RM, 원판, BMI, 칼로리, 체지방, FFMI, 워밍업, RPE 중량, DOTS·Wilks 근력 점수, 모두 공개된 공식에 기반합니다.';
+  String get calculatorsInsideWhy =>
+      '1RM, 원판, BMI, 칼로리, 체지방, FFMI, 워밍업, RPE 중량, DOTS·Wilks 근력 점수, 모두 공개된 공식에 기반합니다.';
 
   @override
   String get mathInside => '투명한 계산';
@@ -1875,12 +1831,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String daysUnit(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '일',
-      one: '일',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '일', one: '일');
     return '$_temp0';
   }
 
@@ -1891,7 +1842,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get welcomeKicker => '환영합니다';
 
   @override
-  String get welcomeBlurb => 'Lifting, running, food, sleep and mood in one place. Your data stays on your phone, and nothing costs money.';
+  String get welcomeBlurb =>
+      'Lifting, running, food, sleep and mood in one place. Your data stays on your phone, and nothing costs money.';
 
   @override
   String get welcomeStart => '시작';
@@ -1917,7 +1869,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onbPhotoTitle => '프로필에 얼굴을 넣어 보세요';
 
   @override
-  String get onbPhotoWhy => 'Optional. It stays on your phone and in your own backups. You can change it any time from your profile.';
+  String get onbPhotoWhy =>
+      'Optional. It stays on your phone and in your own backups. You can change it any time from your profile.';
 
   @override
   String get onbPhotoLater => '나중에';
@@ -1939,12 +1892,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String perWeek(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '주 $n회',
-      one: '주 $n회',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '주 $n회', one: '주 $n회');
     return '$_temp0';
   }
 
@@ -2080,12 +2028,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String platesOwned(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n개 크기',
-      one: '$n개 크기',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n개 크기', one: '$n개 크기');
     return '$_temp0';
   }
 
@@ -2232,12 +2175,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String templateAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '루틴 $n개 추가됨',
-      one: '루틴 $n개 추가됨',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '루틴 $n개 추가됨', one: '루틴 $n개 추가됨');
     return '$_temp0';
   }
 
@@ -2264,12 +2202,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String dayCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일',
-      one: '$n일',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일', one: '$n일');
     return '$_temp0';
   }
 
@@ -2304,7 +2237,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aiRoutine => 'AI 루틴';
 
   @override
-  String get aiIntro => 'StrideLift never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in.';
+  String get aiIntro =>
+      'StrideLift never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in.';
 
   @override
   String aiMissing(int n) {
@@ -2324,7 +2258,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get importOtherCsv => '날짜, 운동, 반복, 중량이 포함된 다른 CSV';
 
   @override
-  String get importAppsHint => 'Your workouts are added to what you already have. Nothing is replaced, and workouts you already imported are skipped.';
+  String get importAppsHint =>
+      'Your workouts are added to what you already have. Nothing is replaced, and workouts you already imported are skipped.';
 
   @override
   String get importAskApp => '다른 앱이 필요한가요? 추가를 요청하세요';
@@ -2734,15 +2669,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String badgeName(String id) {
-    String _temp0 = intl.Intl.selectLogic(
-      id,
-      {
-        'gold': '골드',
-        'blue': '블루',
-        'green': '그린',
-        'other': '배지',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(id, {'gold': '골드', 'blue': '블루', 'green': '그린', 'other': '배지'});
     return '$_temp0';
   }
 
@@ -2774,16 +2701,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String heatToneName(String id) {
-    String _temp0 = intl.Intl.selectLogic(
-      id,
-      {
-        'ember': '불씨',
-        'green': '그린',
-        'blue': '블루',
-        'mono': '회색',
-        'other': '색상',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'ember': '불씨',
+      'green': '그린',
+      'blue': '블루',
+      'mono': '회색',
+      'other': '색상',
+    });
     return '$_temp0';
   }
 
@@ -2932,7 +2856,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get alarmStyleVibrate => '진동만';
 
   @override
-  String get alarmStyleHint => '\'항상 울림\'은 무음 상태에서도 알람 볼륨을 사용합니다. \'무음 모드 따르기\'는 알림 볼륨을 사용하고, 휴대폰이 무음이면 진동만 합니다.';
+  String get alarmStyleHint =>
+      '\'항상 울림\'은 무음 상태에서도 알람 볼륨을 사용합니다. \'무음 모드 따르기\'는 알림 볼륨을 사용하고, 휴대폰이 무음이면 진동만 합니다.';
 
   @override
   String get suggestedPicks => '추천 운동';
@@ -3040,7 +2965,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get setTypeRestPauseInfo => '세트 후 10~20초 쉬고 몇 회를 더 짜냅니다.';
 
   @override
-  String get planFormatNotes => '운동 이름은 목록에 보이는 그대로 쓰세요. \"sets\", \"reps\", \"weight\"(지정한 단위), 초 단위 \"rest\", \"days\"는 선택 사항입니다. \"superset\": true는 다음 운동과 연결합니다. 여러 주는 두 번째 예시처럼 루틴을 \"weeks\" 안에 묶으세요.';
+  String get planFormatNotes =>
+      '운동 이름은 목록에 보이는 그대로 쓰세요. \"sets\", \"reps\", \"weight\"(지정한 단위), 초 단위 \"rest\", \"days\"는 선택 사항입니다. \"superset\": true는 다음 운동과 연결합니다. 여러 주는 두 번째 예시처럼 루틴을 \"weeks\" 안에 묶으세요.';
 
   @override
   String get planSets => '세트 계획';
@@ -3094,11 +3020,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String routineCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '루틴 $n개',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '루틴 $n개');
     return '$_temp0';
   }
 
@@ -3113,11 +3035,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String routinesAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '루틴 $n개를 추가했어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '루틴 $n개를 추가했어요');
     return '$_temp0';
   }
 
@@ -3322,7 +3240,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get effortSetting => '세트별 강도 기록';
 
   @override
-  String get effortHint => 'RPE: 10은 한 번도 더 못 하는 상태, 8은 두 번 더 할 수 있던 상태예요. RIR은 남아 있던 반복 수예요. 기록된 세트는 예상 1RM에 RPE 표를 사용해요.';
+  String get effortHint =>
+      'RPE: 10은 한 번도 더 못 하는 상태, 8은 두 번 더 할 수 있던 상태예요. RIR은 남아 있던 반복 수예요. 기록된 세트는 예상 1RM에 RPE 표를 사용해요.';
 
   @override
   String get rirHint => '0은 한 번도 더 못 하는 상태, 2는 두 번 더 할 수 있던 상태예요.';
@@ -3335,12 +3254,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String repCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n회',
-      one: '$n회',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n회', one: '$n회');
     return '$_temp0';
   }
 
@@ -3443,7 +3357,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get stepsInfoRead => '걸음 수만 읽어요. 다른 건 읽지 않고 Health Connect에 쓰지도 않아요.';
 
   @override
-  String get stepsInfoLocal => 'Your steps stay on your phone, and in your own Google Drive if you turn on backup.';
+  String get stepsInfoLocal =>
+      'Your steps stay on your phone, and in your own Google Drive if you turn on backup.';
 
   @override
   String get stepsInfoOff => '설정이나 Health Connect에서 언제든 끌 수 있어요.';
@@ -3459,13 +3374,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String lastDoneAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일 전',
-      one: '어제 완료',
-      zero: '오늘 완료',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일 전', one: '어제 완료', zero: '오늘 완료');
     return '$_temp0';
   }
 
@@ -3556,7 +3465,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planBestLifts => '최근 최고 세트';
 
   @override
-  String get planAskFirst => '내 목표(근력, 근육, 체지방 감량, 전반적 체력)나 한 번에 운동할 수 있는 시간을 모르면 먼저 짧게 물어봐 주세요. 알게 되면 JSON으로만 답해 주세요.';
+  String get planAskFirst =>
+      '내 목표(근력, 근육, 체지방 감량, 전반적 체력)나 한 번에 운동할 수 있는 시간을 모르면 먼저 짧게 물어봐 주세요. 알게 되면 JSON으로만 답해 주세요.';
 
   @override
   String get backToTop => '맨 위로';
@@ -3570,7 +3480,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get exportForStravaHint => '브라우저에서 strava.com/upload/select 로 올리세요(Strava 앱은 파일을 가져올 수 없어요). 세트와 함께 웨이트 트레이닝으로 표시돼요.';
+  String get exportForStravaHint =>
+      '브라우저에서 strava.com/upload/select 로 올리세요(Strava 앱은 파일을 가져올 수 없어요). 세트와 함께 웨이트 트레이닝으로 표시돼요.';
 
   @override
   String get manualStartTime => '시작 시간';
@@ -3588,7 +3499,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get stravaBeta => '베타';
 
   @override
-  String get stravaIntro => 'Strava로 보낼 운동을 고르세요. .fit 파일이 만들어지면 브라우저에서 strava.com/upload/select 로 올리세요. 세트와 함께 웨이트 트레이닝으로 표시돼요.';
+  String get stravaIntro =>
+      'Strava로 보낼 운동을 고르세요. .fit 파일이 만들어지면 브라우저에서 strava.com/upload/select 로 올리세요. 세트와 함께 웨이트 트레이닝으로 표시돼요.';
 
   @override
   String get stravaEmpty => '아직 내보낼 운동이 없어요.';
@@ -3696,11 +3608,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String goalDaysLeft(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일 남음',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일 남음');
     return '$_temp0';
   }
 
@@ -4115,7 +4023,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get librePodsHrmSetting => 'Control AirPods heart rate with LibrePods';
 
   @override
-  String get librePodsHrmHint => 'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
+  String get librePodsHrmHint =>
+      'Starts heart rate on your AirPods Pro 3 with the workout, shows it live and stops it at the end';
 
   @override
   String get librePodsHrmMissing => 'LibrePods isn\'t installed, so this does nothing yet';
@@ -4385,11 +4294,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String copiedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '음식 $count개 복사됨',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '음식 $count개 복사됨');
     return '$_temp0';
   }
 
@@ -4435,71 +4340,43 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String portionUnit(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count개',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count개');
     return '$_temp0';
   }
 
   @override
   String portionSlice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count조각',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count조각');
     return '$_temp0';
   }
 
   @override
   String portionScoop(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count스쿱',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count스쿱');
     return '$_temp0';
   }
 
   @override
   String portionTbsp(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count큰술',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count큰술');
     return '$_temp0';
   }
 
   @override
   String portionTsp(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count작은술',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count작은술');
     return '$_temp0';
   }
 
   @override
   String portionCup(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count컵',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count컵');
     return '$_temp0';
   }
 
   @override
   String portionGlass(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count잔',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count잔');
     return '$_temp0';
   }
 
@@ -4508,11 +4385,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recipeItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '음식 $count개',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '음식 $count개');
     return '$_temp0';
   }
 
@@ -4590,11 +4463,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String weekLoggedDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count일 기록',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count일 기록');
     return '$_temp0';
   }
 
@@ -4987,11 +4856,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String planLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '음식 $n개 기록됨',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '음식 $n개 기록됨');
     return '$_temp0';
   }
 
@@ -5031,19 +4896,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nutritionAboutWhatTitle => '운동의 일부';
 
   @override
-  String get nutritionAboutWhat => '식사, 물, 단백질, 보충제를 운동 바로 옆에 기록하는 간단한 방법입니다. StrideLift은 무엇보다 헬스 앱입니다. 식단은 모든 것을 한곳에 모으기 위한 것이지, 다이어트 앱을 대신하려는 것이 아닙니다.';
+  String get nutritionAboutWhat =>
+      '식사, 물, 단백질, 보충제를 운동 바로 옆에 기록하는 간단한 방법입니다. StrideLift은 무엇보다 헬스 앱입니다. 식단은 모든 것을 한곳에 모으기 위한 것이지, 다이어트 앱을 대신하려는 것이 아닙니다.';
 
   @override
   String get nutritionAboutScanTitle => '스캐너는 앞으로도 없음';
 
   @override
-  String get nutritionAboutScan => '바코드를 찍으면 모든 정보가 자동으로 채워진다면 편하겠죠. 하지만 그러려면 인터넷과 거대한 온라인 음식 데이터베이스가 필요하고, 당신이 먹는 것이 남의 서버로 넘어갑니다. 그 데이터는 언제, 무엇을 먹는지, 몸을 어떻게 관리하는지 보여 주며, 광고에 쓰이거나 대기업의 손에 들어갈 수 있습니다. 그래서 스캐너는 없고, 앞으로도 없을 겁니다.';
+  String get nutritionAboutScan =>
+      '바코드를 찍으면 모든 정보가 자동으로 채워진다면 편하겠죠. 하지만 그러려면 인터넷과 거대한 온라인 음식 데이터베이스가 필요하고, 당신이 먹는 것이 남의 서버로 넘어갑니다. 그 데이터는 언제, 무엇을 먹는지, 몸을 어떻게 관리하는지 보여 주며, 광고에 쓰이거나 대기업의 손에 들어갈 수 있습니다. 그래서 스캐너는 없고, 앞으로도 없을 겁니다.';
 
   @override
   String get nutritionAboutLocalTitle => '모든 것은 휴대폰 안에';
 
   @override
-  String get nutritionAboutLocal => 'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, and in your own Google Drive if you turn on backup.';
+  String get nutritionAboutLocal =>
+      'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, and in your own Google Drive if you turn on backup.';
 
   @override
   String get nutritionAboutBetaTitle => '아직 베타';
@@ -5052,7 +4920,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nutritionAboutIdeasTitle => 'Ideas and suggestions';
 
   @override
-  String get nutritionAboutBeta => '부족한 것이 있다면 GitHub에 제안해 주세요. 다만 스캐너나 더 큰 음식 데이터베이스는 빼고요. 개인정보 문제 외에도 앱이 훨씬 무거워집니다. 식단이 필요 없나요? 설정에서 끄면 되고, 데이터는 그대로 남습니다.';
+  String get nutritionAboutBeta =>
+      '부족한 것이 있다면 GitHub에 제안해 주세요. 다만 스캐너나 더 큰 음식 데이터베이스는 빼고요. 개인정보 문제 외에도 앱이 훨씬 무거워집니다. 식단이 필요 없나요? 설정에서 끄면 되고, 데이터는 그대로 남습니다.';
 
   @override
   String get nutritionAboutSuggest => '아이디어 제안';
@@ -5064,22 +4933,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String get betaAboutWhyTitle => 'Why they are in beta';
 
   @override
-  String get betaAboutWhy => 'Routes and Recovery already work, but they are young. Some screens and details may still change while they get polished.';
+  String get betaAboutWhy =>
+      'Routes and Recovery already work, but they are young. Some screens and details may still change while they get polished.';
 
   @override
   String get betaAboutDataTitle => 'Your data is safe';
 
   @override
-  String get betaAboutData => 'What you log here is saved like the rest and goes into your backup. Turning a beta off only hides it: your data stays.';
+  String get betaAboutData =>
+      'What you log here is saved like the rest and goes into your backup. Turning a beta off only hides it: your data stays.';
 
   @override
   String get betaAboutNextTitle => 'What comes next';
 
   @override
-  String get betaAboutNext => 'They get better with each version, partly thanks to what you tell me. When they feel finished they leave beta, just like Nutrition did.';
+  String get betaAboutNext =>
+      'They get better with each version, partly thanks to what you tell me. When they feel finished they leave beta, just like Nutrition did.';
 
   @override
-  String get betaAboutIdeas => 'Found something odd or miss a feature? Tell me on GitHub and it goes on the list.';
+  String get betaAboutIdeas =>
+      'Found something odd or miss a feature? Tell me on GitHub and it goes on the list.';
 
   @override
   String get nutritionAboutOk => '알겠어요';
@@ -5092,11 +4965,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String planImported(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '플랜 $n개를 가져왔어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '플랜 $n개를 가져왔어요');
     return '$_temp0';
   }
 
@@ -5143,12 +5012,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String suppEveryN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일마다',
-      one: '매일',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일마다', one: '매일');
     return '$_temp0';
   }
 
@@ -5179,11 +5043,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '일마다',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '일마다');
     return '$_temp0';
   }
 
@@ -5313,11 +5173,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String movedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '음식 $count개를 옮겼어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '음식 $count개를 옮겼어요');
     return '$_temp0';
   }
 
@@ -5343,11 +5199,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '식사 $count개',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '식사 $count개');
     return '$_temp0';
   }
 
@@ -5628,11 +5480,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String historyWorkouts(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '운동 $n회',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '운동 $n회');
     return '$_temp0';
   }
 
@@ -5765,12 +5613,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String progFails(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n회 후',
-      one: '1회 후',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n회 후', one: '1회 후');
     return '$_temp0';
   }
 
@@ -5865,7 +5708,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get autoBackup => '자동 백업';
 
   @override
-  String get autoBackupHint => '모든 데이터를 ZIP으로 선택한 폴더에 저장해요. Nextcloud, Syncthing 같은 동기화 앱으로 그 폴더를 동기화하면 휴대폰 밖에도 사본을 둘 수 있어요.';
+  String get autoBackupHint =>
+      '모든 데이터를 ZIP으로 선택한 폴더에 저장해요. Nextcloud, Syncthing 같은 동기화 앱으로 그 폴더를 동기화하면 휴대폰 밖에도 사본을 둘 수 있어요.';
 
   @override
   String get autoBackupFolder => '폴더 선택';
@@ -5944,7 +5788,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthPickTitle => '건강 데이터';
 
   @override
-  String get healthPickHint => 'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read. It stays on your phone, and in your own Google Drive if you turn on backup.';
+  String get healthPickHint =>
+      'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read. It stays on your phone, and in your own Google Drive if you turn on backup.';
 
   @override
   String get healthGroupHeart => '심장';
@@ -6268,7 +6113,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get balanceHint => '최근 4개월의 예상 1RM을 고전적인 비율과 비교해요: 스쿼트 100%, 데드리프트 120%, 벤치 75%, 로우 52%, 오버헤드 프레스 45%. 다른 운동보다 크게 낮은 운동은 보통 약점이에요.';
+  String get balanceHint =>
+      '최근 4개월의 예상 1RM을 고전적인 비율과 비교해요: 스쿼트 100%, 데드리프트 120%, 벤치 75%, 로우 52%, 오버헤드 프레스 45%. 다른 운동보다 크게 낮은 운동은 보통 약점이에요.';
 
   @override
   String get balanceEven => '균형';
@@ -6398,7 +6244,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthLinkWorkouts => 'Workouts from your watch';
 
   @override
-  String get healthLinkWorkoutsHint => 'Runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.';
+  String get healthLinkWorkoutsHint =>
+      'Runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.';
 
   @override
   String get healthLinkWeight => '다른 앱의 체중';
@@ -6482,13 +6329,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String measureNextIn(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일 후',
-      one: '내일',
-      zero: '오늘',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일 후', one: '내일', zero: '오늘');
     return '$_temp0';
   }
 
@@ -6556,16 +6397,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String circuitSummary(int steps, int rounds, String time) {
-    String _temp0 = intl.Intl.pluralLogic(
-      steps,
-      locale: localeName,
-      other: '운동 $steps개',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      rounds,
-      locale: localeName,
-      other: '$rounds라운드',
-    );
+    String _temp0 = intl.Intl.pluralLogic(steps, locale: localeName, other: '운동 $steps개');
+    String _temp1 = intl.Intl.pluralLogic(rounds, locale: localeName, other: '$rounds라운드');
     return '$_temp0 · $_temp1 · $time';
   }
 
@@ -6636,12 +6469,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String foodGroupCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '음식 $n개',
-      zero: '아직 음식이 없어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '음식 $n개', zero: '아직 음식이 없어요');
     return '$_temp0';
   }
 
@@ -6761,16 +6589,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String clearWorkoutsTitle(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '운동 $n개를 삭제할까요?',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '운동 $n개를 삭제할까요?');
     return '$_temp0';
   }
 
   @override
-  String get clearWorkoutsBody => '기록, 최고 기록, 메달이 사라져요. 루틴, 운동, 사진, 측정, 영양, 설정은 남아요. 되돌리고 싶을 수도 있다면 먼저 백업을 내보내세요.';
+  String get clearWorkoutsBody =>
+      '기록, 최고 기록, 메달이 사라져요. 루틴, 운동, 사진, 측정, 영양, 설정은 남아요. 되돌리고 싶을 수도 있다면 먼저 백업을 내보내세요.';
 
   @override
   String get clearWorkoutsConfirm => '운동 삭제';
@@ -6798,11 +6623,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String reportDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일');
     return '$_temp0';
   }
 
@@ -6844,31 +6665,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String reportFood(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '영양 · $n일 평균',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '영양 · $n일 평균');
     return '$_temp0';
   }
 
   @override
   String reportRecordsLine(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '새 기록 $n개',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '새 기록 $n개');
     return '$_temp0';
   }
 
   @override
   String reportLiftsLine(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '운동 $n개',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '운동 $n개');
     return '$_temp0';
   }
 
@@ -7056,7 +6865,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportThanksTitle => '함께해 줘서 고마워요 🤍';
 
   @override
-  String get supportThanksBody => 'StrideLift은 앞으로도 계속 무료예요. 광고도, 숨겨진 것도 없어요.\n\n운동에 도움이 된다면 커피 한 잔 사 주시면 하루가 즐거워져요 ☕\n어렵다면 괜찮아요. GitHub 별 하나도 충분히 기뻐요 ⭐';
+  String get supportThanksBody =>
+      'StrideLift은 앞으로도 계속 무료예요. 광고도, 숨겨진 것도 없어요.\n\n운동에 도움이 된다면 커피 한 잔 사 주시면 하루가 즐거워져요 ☕\n어렵다면 괜찮아요. GitHub 별 하나도 충분히 기뻐요 ⭐';
 
   @override
   String get perfSetting => '성능';
@@ -7242,22 +7052,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recapWorkouts(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '회',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '회');
     return '$_temp0';
   }
 
   @override
   String recapDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '서로 다른 $n일 동안',
-      one: '하루 동안',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '서로 다른 $n일 동안', one: '하루 동안');
     return '$_temp0';
   }
 
@@ -7364,22 +7165,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recapCardioTime(int minutes, int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n번의 운동으로',
-      one: '한 번의 운동으로',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n번의 운동으로', one: '한 번의 운동으로');
     return '$_temp0 $minutes분';
   }
 
   @override
   String recapCardioCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '유산소 운동 $n회',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '유산소 운동 $n회');
     return '$_temp0';
   }
 
@@ -7436,11 +7228,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recapMedalsMore(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '외 $n개',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '외 $n개');
     return '$_temp0';
   }
 
@@ -7475,11 +7263,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recapFresh(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '새 운동',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '새 운동');
     return '$_temp0';
   }
 
@@ -7506,12 +7290,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recapBestMonth(String month, int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n workouts',
-      one: '1 workout',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '1 workout');
     return 'Best month: $month, with $_temp0';
   }
 
@@ -7522,11 +7301,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recapYearAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n회',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n회');
     return '1년 전: $_temp0';
   }
 
@@ -7542,11 +7317,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recapFoodStarDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일 접시에',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일 접시에');
     return '$_temp0';
   }
 
@@ -7561,11 +7332,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recapFoodTimes(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일');
     return '$_temp0';
   }
 
@@ -7645,7 +7412,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get autoProgressReps => '반복 늘리기';
 
   @override
-  String get autoProgressHint => '운동을 시작하면 StrideLift이 운동마다 다음 단계를 채워 줘요. 반복 늘리기를 쓰면 세트마다 12회까지 한 번씩 늘리고, 그다음 무게를 올려 다시 8회부터 시작해요. 각 운동은 해당 페이지에서 따로 조정할 수 있어요.';
+  String get autoProgressHint =>
+      '운동을 시작하면 StrideLift이 운동마다 다음 단계를 채워 줘요. 반복 늘리기를 쓰면 세트마다 12회까지 한 번씩 늘리고, 그다음 무게를 올려 다시 8회부터 시작해요. 각 운동은 해당 페이지에서 따로 조정할 수 있어요.';
 
   @override
   String get noteFolders => '폴더';
@@ -7776,21 +7544,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String voiceMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count분',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count분');
     return '$_temp0';
   }
 
   @override
   String voiceSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count초',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count초');
     return '$_temp0';
   }
 
@@ -7802,51 +7562,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '캡슐',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '캡슐');
     return '$_temp0';
   }
 
   @override
   String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '정',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '정');
     return '$_temp0';
   }
 
   @override
   String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '스쿱',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '스쿱');
     return '$_temp0';
   }
 
   @override
   String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '방울',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '방울');
     return '$_temp0';
   }
 
   @override
   String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '회분',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '회분');
     return '$_temp0';
   }
 
@@ -7861,21 +7601,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String suppLeftFor(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일분 남음',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일분 남음');
     return '$_temp0';
   }
 
   @override
   String suppForDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n일',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n일');
     return '$_temp0';
   }
 
@@ -8033,11 +7765,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String mealAiAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '음식 $n개를 추가했어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '음식 $n개를 추가했어요');
     return '$_temp0';
   }
 
@@ -8220,7 +7948,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get webPhoneNothing => '휴대폰에서 새로 온 게 없어요';
 
   @override
-  String get webPhoneHow => '휴대폰에서 Syncthing으로 동기화하는 폴더에 자동 백업을 켜세요. 서버와 휴대폰이 서로의 변경 사항을 알아서 가져가고, 합칠 때 아무것도 지우지 않아요.';
+  String get webPhoneHow =>
+      '휴대폰에서 Syncthing으로 동기화하는 폴더에 자동 백업을 켜세요. 서버와 휴대폰이 서로의 변경 사항을 알아서 가져가고, 합칠 때 아무것도 지우지 않아요.';
 
   @override
   String get webPhoneGuide => '설정 방법';
@@ -8241,11 +7970,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String wearSyncWaiting(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '운동 $n개가 휴대폰으로 보내기를 기다리는 중',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '운동 $n개가 휴대폰으로 보내기를 기다리는 중');
     return '$_temp0';
   }
 
@@ -8283,7 +8008,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proteinGoalLabel => '목표';
 
   @override
-  String get proteinExplain => '운동하는 사람에 대해 대부분의 연구가 동의하는 범위를 기준으로 해요. 체중을 줄일 때는 근육을 지키려고 더 많이. 넘겨도 안전하지만 더 얻는 건 적어요.';
+  String get proteinExplain =>
+      '운동하는 사람에 대해 대부분의 연구가 동의하는 범위를 기준으로 해요. 체중을 줄일 때는 근육을 지키려고 더 많이. 넘겨도 안전하지만 더 얻는 건 적어요.';
 
   @override
   String get toolNameWater => '물';
@@ -8310,7 +8036,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get autoBackupMerged => '다른 기기의 변경 사항이 들어왔어요';
 
   @override
-  String get autoBackupShareHint => 'Share this folder with Syncthing and each device brings in what the others leave here.';
+  String get autoBackupShareHint =>
+      'Share this folder with Syncthing and each device brings in what the others leave here.';
 
   @override
   String get autoBackupKeepSync => 'Keep devices in sync';
@@ -8361,7 +8088,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get foodAiTitle => 'Food with AI';
 
   @override
-  String get foodAiHow => 'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+  String get foodAiHow =>
+      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
 
   @override
   String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
@@ -8712,7 +8440,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mineralsHint => 'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+  String get mineralsHint =>
+      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
 
   @override
   String get qsRow => '빠른 설정 타일';
@@ -8889,12 +8618,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String recoveryRoundsCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n라운드',
-      one: '1라운드',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n라운드', one: '1라운드');
     return '$_temp0';
   }
 
@@ -8937,7 +8661,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mealAiNoData => 'The AI answered in words, with no data';
 
   @override
-  String get mealAiNoDataHint => 'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+  String get mealAiNoDataHint =>
+      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
 
   @override
   String get mealAiCutOff => 'The answer got cut off';
@@ -9165,12 +8890,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String reportReadings(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '측정 $n회',
-      one: '측정 1회',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '측정 $n회', one: '측정 1회');
     return '$_temp0';
   }
 
@@ -9216,7 +8936,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ramadanMode => 'Ramadan mode';
 
   @override
-  String get ramadanModeHint => 'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+  String get ramadanModeHint =>
+      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
 
   @override
   String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
@@ -9250,12 +8971,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String ramadanFasted(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n fasts',
-      one: '1 fast',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
     return '$_temp0';
   }
 
@@ -9424,7 +9140,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recoverySpeedSlow => '느림';
 
   @override
-  String get recoveryHowItWorks => '각 세트의 반복 수, 나에게 얼마나 무거웠는지(그 운동의 최고 기록과 비교), 기록한 강도를 함께 계산해요. 실패 지점까지 한 세트는 3회 여유를 둔 세트보다 더 지치게 하고, 긴 세션은 풀리는 데 더 오래 걸려요.';
+  String get recoveryHowItWorks =>
+      '각 세트의 반복 수, 나에게 얼마나 무거웠는지(그 운동의 최고 기록과 비교), 기록한 강도를 함께 계산해요. 실패 지점까지 한 세트는 3회 여유를 둔 세트보다 더 지치게 하고, 긴 세션은 풀리는 데 더 오래 걸려요.';
 
   @override
   String get trendChange => '기간 내 변화';
@@ -9468,12 +9185,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String suppDaysN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n days',
-      one: '1 day',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
     return '$_temp0';
   }
 
@@ -9615,7 +9327,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get momentNoteHint => 'Pump, lighting, time of day…';
 
   @override
-  String get saveChangesPickBody => 'Pick the changes to keep. Next time you start the routine, it will have them.';
+  String get saveChangesPickBody =>
+      'Pick the changes to keep. Next time you start the routine, it will have them.';
 
   @override
   String get stretchStartNow => 'Start now';
@@ -9633,7 +9346,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hevyPasteRow => 'Paste a workout from Hevy';
 
   @override
-  String get hevyPasteHint => 'In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.';
+  String get hevyPasteHint =>
+      'In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.';
 
   @override
   String get hevyPasteNothing => 'No sets in this text yet.';
@@ -9648,16 +9362,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routesBetaHint => 'Runs, rides and hikes from GPX or FIT files';
 
   @override
-  String get routesEmpty => 'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.';
+  String get routesEmpty =>
+      'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.';
 
   @override
   String routesHomeDetail(int n, String distance) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n routes',
-      one: '1 route',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n routes', one: '1 route');
     return '$_temp0 this month · $distance';
   }
 
@@ -9679,7 +9389,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get widgetGlassSetting => 'See-through background';
 
   @override
-  String get widgetGlassHint => 'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.';
+  String get widgetGlassHint =>
+      'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.';
 
   @override
   String get widgetOpacity => 'Opacity';
@@ -9826,7 +9537,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bpGuide => 'Categories follow the AHA guide: normal is under 120/80.';
 
   @override
-  String get bpEmpty => 'Log your blood pressure and you\'ll see it here: the latest reading, how it changes and every entry.';
+  String get bpEmpty =>
+      'Log your blood pressure and you\'ll see it here: the latest reading, how it changes and every entry.';
 
   @override
   String get bpDeleteTitle => 'Delete this reading?';
@@ -9892,7 +9604,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hcFoodWrite => 'Save your meals';
 
   @override
-  String get hcFoodWriteHint => 'Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days.';
+  String get hcFoodWriteHint =>
+      'Each food you log goes to Health Connect with its calories and nutrients, so other apps count it too. Also sends the last 30 days.';
 
   @override
   String get monthlyAvgTitle => 'Monthly average';
@@ -9910,7 +9623,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get filterUnpinned => 'Unpinned from the bar';
 
   @override
-  String get voicePointStart => 'When you start, it tells you the first set. If you don\'t rest, it tells you the next one right away.';
+  String get voicePointStart =>
+      'When you start, it tells you the first set. If you don\'t rest, it tells you the next one right away.';
 
   @override
   String get dayStartSetting => 'Day starts';
@@ -9919,7 +9633,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dayStartMidnight => 'Midnight';
 
   @override
-  String get dayStartHint => 'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.';
+  String get dayStartHint =>
+      'Anything you log before this time (workouts, meals, water) counts for the day before. Handy if you go to bed late.';
 
   @override
   String get voiceLangLabel => 'Voice language';
@@ -9957,7 +9672,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progSchemeTopHint => 'One heavy set, then lighter ones. The heavy one decides when to go up.';
 
   @override
-  String get progSchemePyramidHint => 'Each set lighter with 2 more reps. The first one decides when to go up.';
+  String get progSchemePyramidHint =>
+      'Each set lighter with 2 more reps. The first one decides when to go up.';
 
   @override
   String get progSchemeDrop => 'Lighter sets';
@@ -9972,7 +9688,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progWave => '5/3/1';
 
   @override
-  String get progWaveHint => '4 weeks: 5s, 3s, 5/3/1 and a light one, on a training max. Hit the last set and it goes up.';
+  String get progWaveHint =>
+      '4 weeks: 5s, 3s, 5/3/1 and a light one, on a training max. Hit the last set and it goes up.';
 
   @override
   String get progWaveTm => 'Training max';
@@ -10874,7 +10591,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get coachRest => 'Take a recovery day';
 
   @override
-  String get coachRestBody => 'A walk, some stretching and an early night will help more than another hard session.';
+  String get coachRestBody =>
+      'A walk, some stretching and an early night will help more than another hard session.';
 
   @override
   String get coachLight => 'Train, but keep it light';
@@ -10923,7 +10641,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get driveTitle => 'Google Drive backup';
 
   @override
-  String get driveHint => 'Keeps a copy in your own Google Drive, in a private folder that only this app can open.';
+  String get driveHint =>
+      'Keeps a copy in your own Google Drive, in a private folder that only this app can open.';
 
   @override
   String get driveConnect => 'Connect Google Drive';
@@ -10935,7 +10654,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get driveDaily => 'Back up every day';
 
   @override
-  String get driveDailyHint => 'Runs when you leave the app and something changed. The last 7 copies from this phone are kept.';
+  String get driveDailyHint =>
+      'Runs when you leave the app and something changed. The last 7 copies from this phone are kept.';
 
   @override
   String get driveNow => 'Back up now';
@@ -10993,7 +10713,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get driveFull => 'Your Google Drive is full. Free some space and try again.';
 
   @override
-  String get driveBlocked => 'Google refused access. Drive backup may not be set up for this version of the app.';
+  String get driveBlocked =>
+      'Google refused access. Drive backup may not be set up for this version of the app.';
 
   @override
   String get driveFailed => 'The backup didn\'t finish. Try again.';
@@ -11014,7 +10735,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get licenceLine => 'GNU GPL 3.0, no warranty';
 
   @override
-  String get supportNote => 'StrideLift is free, with no ads and nothing locked. Bug reports and ideas are welcome on GitHub.';
+  String get supportNote =>
+      'StrideLift is free, with no ads and nothing locked. Bug reports and ideas are welcome on GitHub.';
 
   @override
   String get appIconBib => 'Bib yellow';
@@ -11104,12 +10826,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String intKmSpoken(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n kilometres',
-      one: '1 kilometre',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n kilometres', one: '1 kilometre');
     return '$_temp0';
   }
 
@@ -11120,13 +10837,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get formLearning => 'Getting to know you';
 
   @override
-  String get formLearningBody => 'Log about three weeks of training and this will show whether you are building up or overdoing it.';
+  String get formLearningBody =>
+      'Log about three weeks of training and this will show whether you are building up or overdoing it.';
 
   @override
   String get formEasy => 'Rested';
 
   @override
-  String get formEasyBody => 'You have done less than usual lately. A good time for a hard session or a race.';
+  String get formEasyBody =>
+      'You have done less than usual lately. A good time for a hard session or a race.';
 
   @override
   String get formSteady => 'Building steadily';
@@ -11138,13 +10857,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get formHard => 'Pushing hard';
 
   @override
-  String get formHardBody => 'You are doing clearly more than usual. Fine for a short while, then plan easier days.';
+  String get formHardBody =>
+      'You are doing clearly more than usual. Fine for a short while, then plan easier days.';
 
   @override
   String get formTooHard => 'Too much, too soon';
 
   @override
-  String get formTooHardBody => 'This week is far above what you are used to. Take easy days before the next hard one.';
+  String get formTooHardBody =>
+      'This week is far above what you are used to. Take easy days before the next hard one.';
 
   @override
   String get formFitness => 'Fitness';
@@ -11161,7 +10882,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get formHow => 'Each workout gets a load from its length and effort. An hour of lifting counts about 50, an hour of steady running about 100. Fitness is your average over about six weeks, fatigue over about one week. These are estimates, not medical advice.';
+  String get formHow =>
+      'Each workout gets a load from its length and effort. An hour of lifting counts about 50, an hour of steady running about 100. Fitness is your average over about six weeks, fatigue over about one week. These are estimates, not medical advice.';
 
   @override
   String get formBests => 'Routes and fastest times';
@@ -11208,7 +10930,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splitTitle => 'My weekly split';
 
   @override
-  String get splitHint => 'Pick a split to start from, then change any day. You can always train something else on the day.';
+  String get splitHint =>
+      'Pick a split to start from, then change any day. You can always train something else on the day.';
 
   @override
   String get splitAuto => 'Suggest for me';
@@ -11320,7 +11043,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pickedToday => 'Your pick';
 
   @override
-  String get coachReadyRest => 'You are recovered. Enjoy the rest day, or tap Change if you feel like training.';
+  String get coachReadyRest =>
+      'You are recovered. Enjoy the rest day, or tap Change if you feel like training.';
 
   @override
   String get targetGroup => 'Targets';
@@ -11404,5 +11128,70 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateBusy => 'Finish your workout or run first, then tap Install.';
 
   @override
-  String get updateAllow => 'Allow StrideLift to install updates in the settings that just opened, then come back.';
+  String get updateAllow =>
+      'Allow StrideLift to install updates in the settings that just opened, then come back.';
+
+  @override
+  String get zoomFront => 'Front';
+
+  @override
+  String get zoomBack => 'Back';
+
+  @override
+  String get zoomHint => 'Pinch to zoom, or double tap.';
+
+  @override
+  String get zoomBody => 'Show the body drawing larger';
+
+  @override
+  String get zoomPicture => 'Show the picture larger';
+
+  @override
+  String get favouriteAdd => 'Add to favourites';
+
+  @override
+  String get favouriteRemove => 'Remove from favourites';
+
+  @override
+  String get heatTrained => 'trained';
+
+  @override
+  String get heatNothing => 'nothing logged';
+
+  @override
+  String get routesRecord => 'Record a run';
+
+  @override
+  String get routesStart =>
+      'Record a run, walk or ride with GPS, or import one from Strava, Garmin or Komoot. It shows up here with its route, splits and fastest times.';
+
+  @override
+  String get wellEmpty => 'Log a night or a mood and your last 14 days show up here.';
+
+  @override
+  String runMileSpoken(int n, String time) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n miles', one: '1 mile');
+    return '$_temp0. Last one in $time.';
+  }
+
+  @override
+  String get runApproximate =>
+      'StrideLift only has your approximate location, which is too rough to measure a run. Turn on precise location in the app\'s settings.';
+
+  @override
+  String trainRemove(String muscle) {
+    return 'Remove $muscle';
+  }
+
+  @override
+  String get trainBody => 'Body map. Tap a muscle to choose it.';
+
+  @override
+  String get waterAddLabel => 'Add water';
+
+  @override
+  String get shakeAddLabel => 'Add a protein shake';
+
+  @override
+  String get changeCover => 'Change the cover picture';
 }

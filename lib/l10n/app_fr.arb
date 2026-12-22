@@ -2585,5 +2585,17 @@
   "dayTapHint": "Touche un exercice ou la durée pour corriger.",
   "forgotEndTitle": "Oublié de terminer ?",
   "forgotEndBody": "Ta dernière série était à {time}. Si tu t'es arrêté là, termine la séance à cette heure pour que la durée soit juste.",
-  "forgotEndAction": "Terminer à {time}"
+  "forgotEndAction": "Terminer à {time}",
+  "runKmSpoken": "{km, plural, =1{1 kilomètre} other{{km} kilomètres}}. Le dernier en {time}.",
+  "runMileSpoken": "{n, plural, =1{1 mile} other{{n} miles}}. Le dernier en {time}.",
+  "intWarm": "Échauffement",
+  "intWork": "Vite",
+  "intEasy": "Doucement",
+  "intCool": "Retour au calme",
+  "intDoneSpoken": "Intervalles terminés. Bravo.",
+  "intWorkSpoken": "Vite, {rep} sur {reps}. {size}.",
+  "intSecSpoken": "{n} secondes",
+  "intMinSpoken": "{n} minutes",
+  "intMetersSpoken": "{n} mètres",
+  "intKmSpoken": "{n, plural, =1{1 kilomètre} other{{n} kilomètres}}"
 }

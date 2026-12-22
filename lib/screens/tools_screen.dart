@@ -43,7 +43,7 @@ class ToolsScreen extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 1.12 / scale,
+                mainAxisExtent: 128 + 24 * scale,
                 children: [for (final tool in kToolMeta) _card(gc, tool, scale)],
               ),
           ],

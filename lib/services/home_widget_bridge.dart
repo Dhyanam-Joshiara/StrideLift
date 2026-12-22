@@ -8,6 +8,7 @@ import 'package:home_widget/home_widget.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/home_widget_views.dart';
+import '../widgets/split_names.dart';
 import 'nutrition_widgets.dart';
 
 class HomeWidgetBridge {
@@ -106,9 +107,20 @@ class HomeWidgetBridge {
       final levels = fit.heatmapWeeksFor(26);
       final heat = fit.muscleHeatOver(bodyDays);
       final todayPlan = fit.todayRoutine;
-      final plannedToday = todayPlan != null;
+      final split = fit.activeSplit;
+      final plannedToday = split == null ? todayPlan != null : !split.isRest;
+      final todayLabel = split != null
+          ? (split.isRest ? null : splitDayTitle(split))
+          : todayPlan == null
+              ? null
+              : fit.routineTitle(todayPlan);
       final tomorrow = shiftDays(todayDate(), 1);
-      final nextPlan = fit.routineOn(tomorrow);
+      final nextRoutine = fit.routineOn(tomorrow);
+      final nextPlan = !fit.trainsOn(tomorrow)
+          ? null
+          : nextRoutine != null
+              ? fit.routineTitle(nextRoutine)
+              : splitDayTitle(fit.splitOn(tomorrow)!);
 
       final views = <(String, String, Size, Widget Function(GymColors))>[
         (
@@ -161,11 +173,11 @@ class HomeWidgetBridge {
           todaySize,
           (gc) => TodayWidgetView(
                 gc: gc,
-                done: fit.todayPlanDone,
+                done: split == null ? fit.todayPlanDone : fit.trainedToday,
                 planned: plannedToday,
                 rest: !plannedToday,
                 streak: fit.currentStreak,
-                label: todayPlan == null ? null : fit.routineTitle(todayPlan),
+                label: todayLabel,
                 size: todaySize,
                 framed: framed,
               ),
@@ -180,7 +192,7 @@ class HomeWidgetBridge {
                   done: false,
                   planned: true,
                   streak: 0,
-                  label: fit.routineTitle(nextPlan),
+                  label: nextPlan,
                   size: todaySize,
                   framed: framed,
                 ),
@@ -240,7 +252,7 @@ class HomeWidgetBridge {
       await HomeWidget.saveWidgetData<String>('day_cutoff', '$dayCutoffHour');
       await HomeWidget.saveWidgetData<String>('today_stamp', _stamp(now));
       final plan = [
-        for (var d = 1; d <= 7; d++) fit.routineOn(shiftDays(now, d - now.weekday)) != null ? '1' : '0',
+        for (var d = 1; d <= 7; d++) fit.trainsOn(shiftDays(now, d - now.weekday)) ? '1' : '0',
       ];
       await HomeWidget.saveWidgetData<String>('today_week', plan.join());
       await HomeWidget.saveWidgetData<String>('today_next_stamp', nextPlan == null ? null : _stamp(tomorrow));

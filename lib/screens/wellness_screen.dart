@@ -106,7 +106,7 @@ class WellnessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final today = DateTime.now();
+    final today = todayDate();
     final mood = fit.moodOn(today);
     final sleep = fit.sleepOn(today);
     final hours = fit.sleepHoursOn(today);
@@ -169,7 +169,11 @@ class WellnessScreen extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text(t.wellLast14, style: heading),
                 const SizedBox(height: 16),
-                const WellnessChart(),
+                if (fit.sleepLog.isEmpty && fit.moods.isEmpty && fit.sleepHoursOn(todayDate()) == null)
+                  Text(t.wellEmpty,
+                      style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45))
+                else
+                  const WellnessChart(),
                 const SizedBox(height: 16),
                 Row(children: [
                   Expanded(
@@ -307,7 +311,7 @@ class WellnessChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final now = DateTime.now();
+    final now = todayDate();
     final all = [for (var i = days - 1; i >= 0; i--) shiftDays(now, -i)];
     final hours = [for (final d in all) fit.sleepHoursOn(d)];
     final goal = fit.sleepGoalMin / 60;
@@ -386,7 +390,7 @@ class _SleepSheetState extends State<SleepSheet> {
   void initState() {
     super.initState();
     final last = widget.entry ?? fit.sleepLog.lastOrNull;
-    _day = widget.entry?.day ?? DateTime.now();
+    _day = widget.entry?.day ?? todayDate();
     _bed = last == null ? const TimeOfDay(hour: 23, minute: 0) : TimeOfDay.fromDateTime(last.bed);
     _wake = last == null ? const TimeOfDay(hour: 7, minute: 0) : TimeOfDay.fromDateTime(last.wake);
   }

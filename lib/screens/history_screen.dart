@@ -154,10 +154,10 @@ class _MonthCard extends StatelessWidget {
           child: Opacity(
             opacity: onTap == null ? 0.3 : 1,
             child: Container(
-              width: 34,
-              height: 34,
+              width: 42,
+              height: 42,
               decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
-              child: Icon(icon, size: 13, color: gc.text),
+              child: Icon(icon, size: 15, color: gc.text),
             ),
           ),
         ),

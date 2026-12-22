@@ -20,7 +20,6 @@ import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/exercise_media.dart';
-import '../widgets/exercise_preview.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
@@ -30,6 +29,7 @@ import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/muscle_target_card.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/zoom_view.dart';
 import '../widgets/weight_stack_sheet.dart';
 import 'exercises_screen.dart' show showCreateExerciseSheet;
 
@@ -122,6 +122,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             ),
             const SizedBox(width: 10),
             RoundAction(
+              label: fav ? t.favouriteRemove : t.favouriteAdd,
               onTap: () => fit.toggleFavorite(ex.id),
               child: _star(gc, fav),
             ),
@@ -133,14 +134,18 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Stack(
         children: [
-          GestureDetector(
-            onTap: () => showExercisePreview(context, ex),
+          Semantics(
+            button: true,
+            label: t.zoomPicture,
+            child: GestureDetector(
+            onTap: () => openExercisePicture(context, ex),
+            onLongPress: () => openExercisePicture(context, ex),
             child: SizedBox(
               width: double.infinity,
               child: ExerciseMedia(
                   ex: ex, height: 220, radius: 16, live: true, bordered: false),
             ),
-          ),
+          )),
           Positioned(
             bottom: 10,
             right: 10,
@@ -940,8 +945,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               Container(
                 width: 32,
                 height: 32,
-                decoration: BoxDecoration(color: gc.text, shape: BoxShape.circle),
-                child: Icon(PhosphorIconsBold.plus, size: 14, color: gc.bg),
+                decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
+                child: Icon(PhosphorIconsBold.plus, size: 14, color: gc.onEmber),
               ),
             ],
           ),

@@ -38,13 +38,13 @@ IconData runActivityIcon(RunActivity a) => switch (a) {
       RunActivity.ride => PhosphorIconsRegular.bicycle,
     };
 
-String runDistanceText(double km, {int digits = 2}) {
-  final miles = fit.distanceUnit == 'mi';
+String runDistanceText(double km, {int digits = 2, RunActivity activity = RunActivity.run}) {
+  final miles = fit.isMiFor(activity.exerciseId);
   return ltr('${decimalText((miles ? km / kKmPerMile : km).toStringAsFixed(digits))} ${miles ? 'mi' : 'km'}');
 }
 
 String runPaceText(double? secPerKm, RunActivity a) {
-  final miles = fit.distanceUnit == 'mi';
+  final miles = fit.isMiFor(a.exerciseId);
   if (secPerKm == null || secPerKm <= 0 || !secPerKm.isFinite) return '–';
   if (a == RunActivity.ride) {
     final kmh = 3600 / secPerKm;
@@ -54,6 +54,11 @@ String runPaceText(double? secPerKm, RunActivity a) {
   if (per >= 3600) return '–';
   return ltr('${per ~/ 60}:${(per % 60).toString().padLeft(2, '0')} /${miles ? 'mi' : 'km'}');
 }
+
+const _spoken = {'en', 'hi', 'es', 'de', 'fr'};
+
+(AppLocalizations, String) get runVoice =>
+    _spoken.contains(voiceCode) ? (vt, voiceLocale) : (lookupAppLocalizations(const Locale('en')), 'en');
 
 class RunScreen extends StatefulWidget {
   const RunScreen({super.key});
@@ -75,13 +80,19 @@ class _RunScreenState extends State<RunScreen> {
   void initState() {
     super.initState();
     RunScreen.next = null;
-    run.onKm = (km, sec) {
+    run.onSplit = (count, sec, miles) {
+      if (miles != fit.isMiFor(run.activity.exerciseId)) return;
       HapticFeedback.mediumImpact();
-      if (fit.voiceCoach) unawaited(VoiceCoach.say(t.runKmSpoken(km, routeClock(sec)), fit.voiceLang ?? fit.language));
+      final (text, lang) = runVoice;
+      if (fit.voiceCoach) {
+        unawaited(VoiceCoach.say(
+            miles ? text.runMileSpoken(count, routeClock(sec)) : text.runKmSpoken(count, routeClock(sec)), lang));
+      }
     };
     run.onStep = (guide) {
       HapticFeedback.vibrate();
-      unawaited(VoiceCoach.say(runStepSpoken(guide), fit.voiceLang ?? fit.language));
+      final (text, lang) = runVoice;
+      unawaited(VoiceCoach.say(runStepSpoken(guide, text), lang));
     };
   }
 
@@ -271,19 +282,20 @@ class _RunScreenState extends State<RunScreen> {
                 switch (p) {
                   RunPermission.blocked => t.runBlocked,
                   RunPermission.serviceOff => t.runServiceOff,
+                  RunPermission.approximate => t.runApproximate,
                   _ => t.runDenied,
                 },
                 style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.4),
               ),
             ),
           ]),
-          if (p == RunPermission.blocked || p == RunPermission.serviceOff) ...[
+          if (p != RunPermission.denied) ...[
             const SizedBox(height: 12),
             GhostButton(
               label: t.runOpenSettings,
               icon: PhosphorIconsRegular.gear,
               onTap: () => unawaited(
-                  p == RunPermission.blocked ? Geolocator.openAppSettings() : Geolocator.openLocationSettings()),
+                  p == RunPermission.serviceOff ? Geolocator.openLocationSettings() : Geolocator.openAppSettings()),
             ),
           ],
         ]),
@@ -315,7 +327,7 @@ class _RunScreenState extends State<RunScreen> {
       FittedBox(
         fit: BoxFit.scaleDown,
         alignment: AlignmentDirectional.centerStart,
-        child: Text(runDistanceText(run.km),
+        child: Text(runDistanceText(run.km, activity: run.activity),
             maxLines: 1,
             style: AppTheme.f(64, weight: FontWeight.w800, color: gc.text, height: 1.05, letterSpacing: -2)
                 .copyWith(fontFeatures: const [ui.FontFeature.tabularFigures()])),

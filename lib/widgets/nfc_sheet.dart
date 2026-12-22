@@ -8,6 +8,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
+import '../screens/split_screen.dart';
 import '../screens/start_sheet.dart';
 import '../services/nfc_tags.dart';
 import '../state/fit_state.dart';
@@ -44,6 +45,11 @@ void openTodayFromTag(BuildContext context, {bool tag = true}) {
     return;
   }
   HapticFeedback.mediumImpact();
+  final split = fit.activeSplit;
+  if (split != null) {
+    startSplitDay(context, split);
+    return;
+  }
   if (!fit.restingToday && _todayRoutines().isEmpty) {
     showStartSheet(context);
     return;

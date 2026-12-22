@@ -2676,5 +2676,17 @@
   "scannerKicker": "Community-App · nicht Teil von StrideLift",
   "scannerBody": "Scanne einen Barcode, um die Lebensmitteldaten abzurufen und zu überprüfen.",
   "scannerBody2": "Die App sucht online nach Produkten und ist deshalb eine eigenständige App.",
-  "scannerGet": "GymMane Scanner herunterladen"
+  "scannerGet": "GymMane Scanner herunterladen",
+  "runKmSpoken": "{km, plural, =1{1 Kilometer} other{{km} Kilometer}}. Der letzte in {time}.",
+  "runMileSpoken": "{n, plural, =1{1 Meile} other{{n} Meilen}}. Die letzte in {time}.",
+  "intWarm": "Aufwärmen",
+  "intWork": "Schnell",
+  "intEasy": "Locker",
+  "intCool": "Auslaufen",
+  "intDoneSpoken": "Intervalle geschafft. Sehr gut.",
+  "intWorkSpoken": "Schnell, {rep} von {reps}. {size}.",
+  "intSecSpoken": "{n} Sekunden",
+  "intMinSpoken": "{n} Minuten",
+  "intMetersSpoken": "{n} Meter",
+  "intKmSpoken": "{n, plural, =1{1 Kilometer} other{{n} Kilometer}}"
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
-enum RunPermission { granted, denied, blocked, serviceOff }
+enum RunPermission { granted, denied, blocked, serviceOff, approximate }
 
 class RunFix {
   const RunFix(this.lat, this.lon, this.time, {this.accuracy = 0, this.altitude});
@@ -28,10 +28,19 @@ class GpsRunSource implements RunSource {
     var p = await Geolocator.checkPermission();
     if (p == LocationPermission.denied) p = await Geolocator.requestPermission();
     return switch (p) {
-      LocationPermission.always || LocationPermission.whileInUse => RunPermission.granted,
+      LocationPermission.always || LocationPermission.whileInUse =>
+        await _precise() ? RunPermission.granted : RunPermission.approximate,
       LocationPermission.deniedForever => RunPermission.blocked,
       _ => RunPermission.denied,
     };
+  }
+
+  static Future<bool> _precise() async {
+    try {
+      return await Geolocator.getLocationAccuracy() != LocationAccuracyStatus.reduced;
+    } catch (_) {
+      return true;
+    }
   }
 
   static LocationSettings settings({required String title, required String text}) => switch (defaultTargetPlatform) {
@@ -42,7 +51,7 @@ class GpsRunSource implements RunSource {
             foregroundNotificationConfig: ForegroundNotificationConfig(
               notificationTitle: title,
               notificationText: text,
-              notificationIcon: const AndroidResource(name: 'ic_launcher', defType: 'mipmap'),
+              notificationIcon: const AndroidResource(name: 'ic_stat_gymmane'),
               enableWakeLock: true,
               setOngoing: true,
             ),

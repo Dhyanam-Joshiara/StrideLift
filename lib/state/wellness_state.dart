@@ -76,9 +76,9 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
 
   void saveMood(int value, {DateTime? date, List<String>? tags, String? note}) {
     final when = date ?? DateTime.now();
-    final old = moodOn(when);
+    final old = moodOn(dayOf(when));
     moods
-      ..removeWhere((e) => e.day == DateTime(when.year, when.month, when.day))
+      ..removeWhere((e) => e.day == dayOf(when))
       ..add(MoodEntry(
         id: old?.id ?? 'm${DateTime.now().microsecondsSinceEpoch}-${_wellnessSeq++}',
         date: old?.date ?? when,
@@ -96,13 +96,13 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   }
 
   double? averageSleep(int days, {DateTime? until}) {
-    final end = until ?? DateTime.now();
+    final end = until ?? todayDate();
     final all = [for (var i = 0; i < days; i++) ?sleepHoursOn(shiftDays(end, -i))];
     return all.isEmpty ? null : all.reduce((a, b) => a + b) / all.length;
   }
 
   double? averageMood(int days, {DateTime? until}) {
-    final end = until ?? DateTime.now();
+    final end = until ?? todayDate();
     final all = [for (var i = 0; i < days; i++) ?moodOn(shiftDays(end, -i))?.value];
     return all.isEmpty ? null : all.reduce((a, b) => a + b) / all.length;
   }
@@ -120,7 +120,7 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   }
 
   ({CoachLoad load, List<CoachReason> reasons})? get coach {
-    final now = DateTime.now();
+    final now = todayDate();
     final sleep = sleepHoursOn(now);
     final mood = moodOn(now)?.value;
     if (sessions.isEmpty && sleep == null && mood == null) return null;

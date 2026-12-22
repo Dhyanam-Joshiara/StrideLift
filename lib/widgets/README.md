@@ -21,6 +21,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 
 | File | What it does |
 |---|---|
+| `split_names.dart` | Names for splits, muscle groups and days. |
 | `today_cards.dart` | Coach, sleep and mood, and run cards. |
 | `steps_card.dart`, `health_cards.dart` | Steps and Health Connect values. |
 | `home_folder.dart` | Folders for tools, notes, food and routines. |
@@ -36,6 +37,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `exercise_art.dart` | Draws and animates an exercise from `assets/art`. |
 | `exercise_media.dart`, `exercise_preview.dart`, `exercise_history_sheet.dart` | Own photos and videos, quick preview, past sets. |
 | `detailed_targets.dart`, `detailed_muscle_breakdown.dart` | Finer muscle regions. |
+| `zoom_view.dart` | Full-screen pictures with pinch and double-tap zoom. |
 | `muscle_target_card.dart` | Which muscles an exercise works, on a body drawing. |
 | `muscle_radar.dart`, `muscle_goals_sheet.dart` | Balance between muscles, weekly set goals. |
 | `routine_folder.dart` | Routine folders. |

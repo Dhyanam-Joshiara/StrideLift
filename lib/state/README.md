@@ -71,7 +71,9 @@ void pickToday(SplitDay? day) {
 1. What the user picked for today (`dayPick`).
 2. A routine planned for today.
 3. The weekly split (`splitWeek`).
-4. The app's own suggestion, from the last session, habits and muscle recovery.
+4. The app's own suggestion, from the last lifting session, habits and muscle recovery.
+
+Ask `fit.activeSplit` for steps 1 and 3 together, and `fit.trainsOn(day)` for whether a day has training. Every place that shows today's plan uses these, so they always agree.
 
 ## Where the data is
 

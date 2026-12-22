@@ -86,6 +86,15 @@ class IntervalGuide {
   double _fromSec = 0;
   double _fromMeters = 0;
 
+  double get fromSec => _fromSec;
+  double get fromMeters => _fromMeters;
+
+  void restore(int at, double sec, double meters) {
+    index = at.clamp(0, steps.length);
+    _fromSec = sec;
+    _fromMeters = meters;
+  }
+
   bool get finished => index >= steps.length;
   RunStep? get step => finished ? null : steps[index];
   RunStep? get next => index + 1 < steps.length ? steps[index + 1] : null;

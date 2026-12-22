@@ -46,3 +46,9 @@ class DeviceKind {
     }
   }
 }
+
+Future<void> toBackground() async {
+  try {
+    await const MethodChannel('gymmane/device').invokeMethod<bool>('toBackground');
+  } catch (_) {}
+}

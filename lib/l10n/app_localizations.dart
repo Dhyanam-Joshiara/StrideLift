@@ -131,7 +131,7 @@ abstract class AppLocalizations {
     Locale('ur'),
     Locale('vi'),
     Locale('zh'),
-    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
   /// This language, written in itself. Shown in the language picker.
@@ -20185,6 +20185,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow StrideLift to install updates in the settings that just opened, then come back.'**
   String get updateAllow;
+
+  /// No description provided for @zoomFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get zoomFront;
+
+  /// No description provided for @zoomBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get zoomBack;
+
+  /// No description provided for @zoomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch to zoom, or double tap.'**
+  String get zoomHint;
+
+  /// No description provided for @zoomBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the body drawing larger'**
+  String get zoomBody;
+
+  /// No description provided for @zoomPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the picture larger'**
+  String get zoomPicture;
+
+  /// No description provided for @favouriteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get favouriteAdd;
+
+  /// No description provided for @favouriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get favouriteRemove;
+
+  /// No description provided for @heatTrained.
+  ///
+  /// In en, this message translates to:
+  /// **'trained'**
+  String get heatTrained;
+
+  /// No description provided for @heatNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing logged'**
+  String get heatNothing;
+
+  /// No description provided for @routesRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a run'**
+  String get routesRecord;
+
+  /// No description provided for @routesStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a run, walk or ride with GPS, or import one from Strava, Garmin or Komoot. It shows up here with its route, splits and fastest times.'**
+  String get routesStart;
+
+  /// No description provided for @wellEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a night or a mood and your last 14 days show up here.'**
+  String get wellEmpty;
+
+  /// No description provided for @runMileSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 mile} other{{n} miles}}. Last one in {time}.'**
+  String runMileSpoken(int n, String time);
+
+  /// No description provided for @runApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'StrideLift only has your approximate location, which is too rough to measure a run. Turn on precise location in the app\'s settings.'**
+  String get runApproximate;
+
+  /// No description provided for @trainRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {muscle}'**
+  String trainRemove(String muscle);
+
+  /// No description provided for @trainBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Body map. Tap a muscle to choose it.'**
+  String get trainBody;
+
+  /// No description provided for @waterAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add water'**
+  String get waterAddLabel;
+
+  /// No description provided for @shakeAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a protein shake'**
+  String get shakeAddLabel;
+
+  /// No description provided for @changeCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the cover picture'**
+  String get changeCover;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -20196,53 +20310,97 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'bn', 'de', 'en', 'es', 'fa', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'de',
+    'en',
+    'es',
+    'fa',
+    'fr',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'nl',
+    'pl',
+    'pt',
+    'ru',
+    'tr',
+    'uk',
+    'ur',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
   // Lookup logic when language+script codes are specified.
   switch (locale.languageCode) {
-    case 'zh': {
-  switch (locale.scriptCode) {
-    case 'Hant': return AppLocalizationsZhHant();
-   }
-  break;
-   }
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
   }
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'ar': return AppLocalizationsAr();
-    case 'bn': return AppLocalizationsBn();
-    case 'de': return AppLocalizationsDe();
-    case 'en': return AppLocalizationsEn();
-    case 'es': return AppLocalizationsEs();
-    case 'fa': return AppLocalizationsFa();
-    case 'fr': return AppLocalizationsFr();
-    case 'hi': return AppLocalizationsHi();
-    case 'id': return AppLocalizationsId();
-    case 'it': return AppLocalizationsIt();
-    case 'ja': return AppLocalizationsJa();
-    case 'ko': return AppLocalizationsKo();
-    case 'nl': return AppLocalizationsNl();
-    case 'pl': return AppLocalizationsPl();
-    case 'pt': return AppLocalizationsPt();
-    case 'ru': return AppLocalizationsRu();
-    case 'tr': return AppLocalizationsTr();
-    case 'uk': return AppLocalizationsUk();
-    case 'ur': return AppLocalizationsUr();
-    case 'vi': return AppLocalizationsVi();
-    case 'zh': return AppLocalizationsZh();
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fa':
+      return AppLocalizationsFa();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'nl':
+      return AppLocalizationsNl();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

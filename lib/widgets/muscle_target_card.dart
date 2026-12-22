@@ -7,6 +7,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'body_map.dart';
 import 'ui_kit.dart';
+import 'zoom_view.dart';
 
 String muscleGroupLabel(String muscle) => switch (muscleGroup(muscle)) {
       'Back' => t.muscle('back'),
@@ -15,6 +16,59 @@ String muscleGroupLabel(String muscle) => switch (muscleGroup(muscle)) {
       'Core' => t.setCore,
       _ => t.muscle(muscle),
     };
+
+Color helperColor(BuildContext context) {
+  final gc = context.gc;
+  return Theme.of(context).brightness == Brightness.dark ? gc.accent : Color.lerp(idleMuscle(gc), gc.ember, 0.45)!;
+}
+
+Color Function(String) targetColors(BuildContext context, String primary, List<String> helpers) {
+  final gc = context.gc;
+  final idle = idleMuscle(gc);
+  final helper = helperColor(context);
+  return (id) => id == primary
+      ? gc.ember
+      : helpers.contains(id)
+          ? helper
+          : idle;
+}
+
+class TargetLegend extends StatelessWidget {
+  const TargetLegend({super.key, required this.primary, required this.helpers});
+
+  final String primary;
+  final List<String> helpers;
+
+  @override
+  Widget build(BuildContext context) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: _targetRow(context.gc, context.gc.ember, t.targetMain, muscleLabel(primary))),
+        const SizedBox(width: 14),
+        Expanded(
+            flex: 2,
+            child: _targetRow(context.gc, helperColor(context), t.targetHelpers,
+                helpers.isEmpty ? t.none : helpers.map(muscleLabel).join(', '))),
+      ]);
+}
+
+Widget _targetRow(GymColors gc, Color color, String label, String value) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          margin: const EdgeInsets.only(top: 4),
+          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
+        ),
+        const SizedBox(width: 9),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+            const SizedBox(height: 1),
+            Text(value, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text, height: 1.25)),
+          ]),
+        ),
+      ],
+    );
 
 class MuscleTargetCard extends StatelessWidget {
   const MuscleTargetCard({super.key, required this.primary, required this.secondary, this.onEdit});
@@ -27,29 +81,46 @@ class MuscleTargetCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final main = gc.ember;
-    final idle = idleMuscle(gc);
-    final helper = Theme.of(context).brightness == Brightness.dark ? gc.accent : Color.lerp(idle, main, 0.45)!;
+    final helper = helperColor(context);
     final helpers = [for (final m in secondary) if (m != primary) m];
     return SoftCard(
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(14, 16, 8, 16),
       child: LayoutBuilder(
         builder: (context, box) {
-          final width = (box.maxWidth * 0.44).clamp(110.0, 190.0);
+          final width = (box.maxWidth * 0.5).clamp(120.0, 220.0);
           return Row(children: [
-            ExcludeSemantics(
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  size: Size(width, width * kBodyAspect),
-                  painter: BodyPainter(
-                    gc: gc,
-                    token: 'target $primary ${helpers.join(' ')}',
-                    color: (id) => id == primary
-                        ? main
-                        : helpers.contains(id)
-                            ? helper
-                            : idle,
-                  ),
+            Semantics(
+              button: true,
+              label: t.zoomBody,
+              excludeSemantics: true,
+              child: Pressable(
+                scale: 0.97,
+                onTap: () => openTargetBody(context, primary: primary, helpers: helpers),
+                child: GestureDetector(
+                  onLongPress: () => openTargetBody(context, primary: primary, helpers: helpers),
+                  child: Stack(children: [
+                    RepaintBoundary(
+                      child: CustomPaint(
+                        size: Size(width, width * kBodyAspect),
+                        painter: BodyPainter(
+                          gc: gc,
+                          token: 'target $primary ${helpers.join(' ')}',
+                          color: targetColors(context, primary, helpers),
+                        ),
+                      ),
+                    ),
+                    PositionedDirectional(
+                      end: 0,
+                      bottom: 0,
+                      child: Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(8)),
+                        child: Icon(PhosphorIconsBold.arrowsOutSimple, size: 14, color: gc.text),
+                      ),
+                    ),
+                  ]),
                 ),
               ),
             ),
@@ -60,7 +131,7 @@ class MuscleTargetCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(muscleGroupLabel(primary), style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 12),
-                _row(gc, main, t.targetMain, muscleLabel(primary)),
+                _targetRow(gc, main, t.targetMain, muscleLabel(primary)),
                 const SizedBox(height: 2),
                 Semantics(
                   button: onEdit != null,
@@ -71,7 +142,7 @@ class MuscleTargetCard extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: 44),
                       child: Row(children: [
                         Expanded(
-                            child: _row(gc, helper, t.targetHelpers,
+                            child: _targetRow(gc, helper, t.targetHelpers,
                                 helpers.isEmpty ? t.none : helpers.map(muscleLabel).join(', '))),
                         if (onEdit != null)
                           SizedBox(
@@ -88,24 +159,4 @@ class MuscleTargetCard extends StatelessWidget {
       ),
     );
   }
-
-  Widget _row(GymColors gc, Color color, String label, String value) => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 10,
-            height: 10,
-            margin: const EdgeInsets.only(top: 4),
-            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
-          ),
-          const SizedBox(width: 9),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(label, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-              const SizedBox(height: 1),
-              Text(value, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text, height: 1.25)),
-            ]),
-          ),
-        ],
-      );
 }

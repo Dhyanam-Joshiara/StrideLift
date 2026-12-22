@@ -3,13 +3,13 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../screens/run_screen.dart';
-import '../screens/split_screen.dart' show splitDayTitle;
 import '../screens/wellness_screen.dart';
 import '../services/run_tracker.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'route_view.dart' show routeClock;
+import 'split_names.dart';
 import 'ui_kit.dart';
 
 String coachReasonText(CoachReason r) => switch (r) {
@@ -34,7 +34,7 @@ class CoachCard extends StatelessWidget {
     final coach = fit.coach;
     if (coach == null) return const SizedBox.shrink();
     final routine = fit.todayRoutine;
-    final split = fit.dayPick ?? (routine == null ? fit.todaySplit : null);
+    final split = fit.activeSplit;
     final focus = split != null
         ? splitDayTitle(split)
         : routine != null && routine.exerciseIds.isNotEmpty
@@ -43,7 +43,7 @@ class CoachCard extends StatelessWidget {
     final (title, body, icon, tint) = switch (coach.load) {
       CoachLoad.rest => (t.coachRest, t.coachRestBody, PhosphorIconsFill.bed, gc.info),
       CoachLoad.light => (t.coachLight, t.coachLightBody, PhosphorIconsFill.feather, gc.warn),
-      CoachLoad.ready => (t.coachReady, split?.isRest ?? false ? t.coachReadyRest : t.coachReadyBody(focus), PhosphorIconsFill.lightning, gc.sage),
+      CoachLoad.ready => (t.coachReady, (split?.isRest ?? fit.restingToday) ? t.coachReadyRest : t.coachReadyBody(focus), PhosphorIconsFill.lightning, gc.sage),
     };
     return SoftCard(
       borderColor: Colors.transparent,
@@ -78,7 +78,7 @@ class WellnessCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final now = DateTime.now();
+    final now = todayDate();
     final mood = fit.moodOn(now);
     final hours = fit.sleepHoursOn(now);
     return SoftCard(
@@ -123,7 +123,7 @@ class RunCard extends StatelessWidget {
         final live = run.active;
         final title = live ? runActivityName(run.activity) : t.runTitle;
         final detail = live
-            ? '${run.phase == RunPhase.paused ? t.runPaused : t.runRecording} · ${runDistanceText(run.km)} · ${routeClock(run.activeSec)}'
+            ? '${run.phase == RunPhase.paused ? t.runPaused : t.runRecording} · ${runDistanceText(run.km, activity: run.activity)} · ${routeClock(run.activeSec)}'
             : week == null || week.done <= 0
                 ? t.runHomeStart
                 : t.runHomeWeek(runDistanceText(week.done, digits: 1));

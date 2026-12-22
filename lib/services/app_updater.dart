@@ -84,6 +84,7 @@ class AppUpdater extends ChangeNotifier {
   double progress = 0;
   String _abi = '';
   String _skipped = '';
+  String _found = '';
   DateTime? _checkedAt;
   File? _file;
   bool _waitingForPermission = false;
@@ -115,6 +116,7 @@ class AppUpdater extends ChangeNotifier {
       final j = jsonDecode(Store.instance.note(_note) ?? '{}') as Map<String, dynamic>;
       automatic = j['auto'] as bool? ?? true;
       _skipped = j['skip'] as String? ?? '';
+      _found = j['found'] as String? ?? '';
       final at = (j['at'] as num?)?.toInt();
       _checkedAt = at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
     } catch (_) {}
@@ -125,6 +127,7 @@ class AppUpdater extends ChangeNotifier {
       jsonEncode({
         'auto': automatic,
         if (_skipped.isNotEmpty) 'skip': _skipped,
+        if (_found.isNotEmpty) 'found': _found,
         if (_checkedAt != null) 'at': _checkedAt!.millisecondsSinceEpoch,
       }));
 
@@ -143,7 +146,8 @@ class AppUpdater extends ChangeNotifier {
   Future<void> checkIfDue() async {
     final last = _checkedAt;
     if (!supported || !automatic || working || stage == UpdateStage.ready) return;
-    if (last != null && DateTime.now().difference(last).abs() < _every) return;
+    final known = update == null && _found != _skipped && isNewer(_found, installed);
+    if (!known && last != null && DateTime.now().difference(last).abs() < _every) return;
     await check(quiet: true);
   }
 
@@ -157,8 +161,10 @@ class AppUpdater extends ChangeNotifier {
           headers: const {'Accept': 'application/vnd.github+json'}).timeout(const Duration(seconds: 20));
       if (r.statusCode != 200 && r.statusCode != 404) throw HttpException('${r.statusCode}');
       _checkedAt = DateTime.now();
-      final found =
-          r.statusCode == 404 ? null : AppUpdate.parse(jsonDecode(utf8.decode(r.bodyBytes)), abi: _abi, repo: repo);
+      final raw = r.statusCode == 404 ? null : jsonDecode(utf8.decode(r.bodyBytes));
+      final found = AppUpdate.parse(raw, abi: _abi, repo: repo);
+      if (raw is Map && found == null && raw['assets'] is List && (raw['assets'] as List).isEmpty) _checkedAt = null;
+      _found = found != null && isNewer(found.version, installed) ? found.version : '';
       if (found == null || !isNewer(found.version, installed)) {
         update = null;
         await _clean();

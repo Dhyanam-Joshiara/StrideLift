@@ -15,6 +15,7 @@ import 'glass.dart';
 import 'shimmer.dart';
 import 'svg_icon.dart';
 import 'ui_kit.dart';
+import 'zoom_view.dart';
 import 'local_image.dart';
 
 Future<void> showExercisePreview(BuildContext context, Exercise ex,
@@ -113,7 +114,9 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
                     children: [
                       Stack(children: [
                         video == null
-                            ? ExerciseMedia(ex: ex, height: 250, radius: 14, live: true, bordered: false)
+                            ? GestureDetector(
+                                onTap: () => openExercisePicture(context, ex),
+                                child: ExerciseMedia(ex: ex, height: 250, radius: 14, live: true, bordered: false))
                             : _VideoStage(controller: video),
                         Positioned(
                           top: 14,

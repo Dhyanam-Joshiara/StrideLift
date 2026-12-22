@@ -1,3 +1,5 @@
+import 'day_clock.dart';
+
 const kMoodTags = ['energised', 'calm', 'focused', 'stressed', 'tired', 'sore', 'anxious', 'unwell'];
 
 class SleepEntry {
@@ -46,7 +48,7 @@ class MoodEntry {
   final List<String> tags;
   final String note;
 
-  DateTime get day => DateTime(date.year, date.month, date.day);
+  DateTime get day => dayOf(date);
 
   Map<String, dynamic> toJson() => {
         'id': id,

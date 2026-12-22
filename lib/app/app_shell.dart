@@ -47,6 +47,7 @@ import '../screens/workout_view_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
 import '../services/app_updater.dart';
 import '../services/auto_backup.dart';
+import '../services/run_tracker.dart';
 import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
 import '../services/health_steps.dart';
@@ -484,7 +485,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
               fit.saveAndExit();
               return;
             }
-            if (!fit.handleBack()) await SystemNavigator.pop();
+            if (fit.handleBack()) return;
+            RunTracker.instance.active ? await toBackground() : await SystemNavigator.pop();
           },
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: fit.dark ? _overlayDark : _overlayLight,
@@ -988,6 +990,11 @@ void playWorkout(BuildContext context) {
     fit.startRoutine(planned);
     return;
   }
+  final split = fit.activeSplit;
+  if (split != null && !split.isRest) {
+    startSplitDay(context, split);
+    return;
+  }
   showStartSheet(context);
 }
 
@@ -1193,7 +1200,10 @@ class _NavBarState extends State<_NavBar> {
 
   Widget _fab(BuildContext context) {
     final gc = context.gc;
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      label: t.startWorkout,
+      child: GestureDetector(
       onTap: () => _play(context),
       onLongPress: () => showStartSheet(context),
       child: Container(
@@ -1205,7 +1215,7 @@ class _NavBarState extends State<_NavBar> {
         ),
         child: Icon(PhosphorIconsFill.play, size: 21, color: gc.onEmber),
       ),
-    );
+    ));
   }
 }
 

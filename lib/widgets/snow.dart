@@ -545,6 +545,7 @@ class SnowLayerState extends State<SnowLayer> with SingleTickerProviderStateMixi
     controller.still = widget.active && widget.still;
     controller.falling = widget.active && !widget.still;
     controller.setBar(widget.active ? widget.bar : null);
+    if (!widget.active) controller.flakes.clear();
     _listen(controller.falling && WidgetsBinding.instance.lifecycleState != AppLifecycleState.paused);
     final ticker = _ticker!;
     if (controller.still) {

@@ -2233,12 +2233,17 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
 
   bool get hasTrainingHabit => usualWeekdays.isNotEmpty && usualStartMinute != null;
 
+  bool _lifts(LoggedExercise e) =>
+      !walksOrRuns(e) &&
+      !kSportMets.containsKey(e.id) &&
+      !const {'cardio', 'sport', 'stretch'}.contains(exerciseById(e.id)?.kind);
+
   String? familyOnWeekday(int weekday) {
     final onDay = _recentSessions.where((s) => s.dayKey.weekday == weekday).toList();
     if (onDay.length < 2) return null;
     final volume = <String, double>{};
     for (final s in onDay) {
-      for (final e in s.exercises) {
+      for (final e in s.exercises.where(_lifts)) {
         final f = muscleFamily(e.primary);
         volume[f] = (volume[f] ?? 0) + e.volume;
       }
@@ -2265,11 +2270,12 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     };
     var last = '';
     var lastWasRecent = false;
-    if (sessions.isNotEmpty) {
-      final s = sessions.reduce((a, b) => a.date.isAfter(b.date) ? a : b);
+    final lifted = sessions.where((s) => s.exercises.any(_lifts));
+    if (lifted.isNotEmpty) {
+      final s = lifted.reduce((a, b) => a.date.isAfter(b.date) ? a : b);
       lastWasRecent = daysBetween(s.date, DateTime.now()) <= 1;
       final fam = <String, double>{};
-      for (final e in s.exercises) {
+      for (final e in s.exercises.where(_lifts)) {
         final f = muscleFamily(e.primary);
         fam[f] = (fam[f] ?? 0) + e.volume;
       }

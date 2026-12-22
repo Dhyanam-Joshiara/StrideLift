@@ -26,24 +26,24 @@ String intervalWork(IntervalPlan p) => p.byDistance ? intervalMeters(p.workMeter
 
 String intervalSummary(IntervalPlan p) => t.intSummary(p.reps, intervalWork(p), routeClock(p.restSec));
 
-String runStepName(RunStepKind k) => switch (k) {
-      RunStepKind.warmup => t.intWarm,
-      RunStepKind.work => t.intWork,
-      RunStepKind.rest => t.intEasy,
-      RunStepKind.cooldown => t.intCool,
+String runStepName(RunStepKind k, [AppLocalizations? text]) => switch (k) {
+      RunStepKind.warmup => (text ?? t).intWarm,
+      RunStepKind.work => (text ?? t).intWork,
+      RunStepKind.rest => (text ?? t).intEasy,
+      RunStepKind.cooldown => (text ?? t).intCool,
     };
 
-String runStepSpoken(IntervalGuide g) {
+String runStepSpoken(IntervalGuide g, AppLocalizations text) {
   final s = g.step;
-  if (s == null) return t.intDoneSpoken;
+  if (s == null) return text.intDoneSpoken;
   final size = s.meters > 0
-      ? (s.meters >= 1000 && s.meters % 1000 == 0 ? t.intKmSpoken(s.meters ~/ 1000) : t.intMetersSpoken(s.meters))
+      ? (s.meters >= 1000 && s.meters % 1000 == 0 ? text.intKmSpoken(s.meters ~/ 1000) : text.intMetersSpoken(s.meters))
       : s.sec < 120
-          ? t.intSecSpoken(s.sec)
-          : t.intMinSpoken((s.sec / 60).round());
+          ? text.intSecSpoken(s.sec)
+          : text.intMinSpoken((s.sec / 60).round());
   return s.kind == RunStepKind.work
-      ? t.intWorkSpoken(s.rep, g.reps, size)
-      : '${runStepName(s.kind)}. $size.';
+      ? text.intWorkSpoken(s.rep, g.reps, size)
+      : '${runStepName(s.kind, text)}. $size.';
 }
 
 class IntervalBanner extends StatelessWidget {
