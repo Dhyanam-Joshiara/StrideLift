@@ -24,6 +24,7 @@ import '../widgets/routine_folder.dart';
 import '../widgets/scroll_away.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
+import '../widgets/today_cards.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/snow.dart';
 import '../widgets/year_card.dart';
@@ -158,10 +159,10 @@ class HomeScreen extends StatelessWidget {
     for (final id in fit.homeOrderShown) {
       final b = blocks[id];
       if (b == null || b.isEmpty) continue;
-      final card = id == 'weekdays' || id == 'steps';
+      final card = _slimCards.contains(id);
       final gap = last == null
           ? (fit.photoDue ? (card ? 14.0 : 30.0) : (card ? 0.0 : 16.0))
-          : (card && (last == 'weekdays' || last == 'steps'))
+          : (card && _slimCards.contains(last))
               ? 14.0
               : (id == 'nutrition' || id == 'recovery' || id == 'routes') && (last == 'folders' || last == 'nutrition' || last == 'recovery')
                   ? 12.0
@@ -172,6 +173,8 @@ class HomeScreen extends StatelessWidget {
     }
     return out;
   }
+
+  static const _slimCards = {'coach', 'weekdays', 'wellness', 'run', 'steps'};
 
   Widget _pairedFolders() => Row(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -204,7 +207,10 @@ class HomeScreen extends StatelessWidget {
     final order = fit.homeOrderShown;
     final pairFirst = order.indexOf('recovery') <= order.indexOf('routes') ? 'recovery' : 'routes';
     return <String, List<Widget>>{
+      'coach': [if (fit.coach != null) _away(const CoachCard())],
       'weekdays': [_away(_weekCard(context, gc))],
+      'wellness': [_away(const WellnessCard())],
+      'run': [_away(const RunCard())],
       'steps': [
             if (fit.stepsOn && fit.stepsAvailable) _away(StepsCard()),
       ],

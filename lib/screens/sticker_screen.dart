@@ -414,17 +414,17 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
 
   Future<void> _share() => _video
       ? _runVideo((path) => SharePlus.instance.share(
-          ShareParams(files: [XFile(path, mimeType: 'video/mp4')], subject: 'GymMane')))
+          ShareParams(files: [XFile(path, mimeType: 'video/mp4')], subject: 'StrideLift')))
       : _run((png) async {
         final dir = await getTemporaryDirectory();
         final file = File('${dir.path}/gymmane-sticker.png');
         await file.writeAsBytes(png, flush: true);
-        await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'GymMane'));
+        await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'StrideLift'));
       });
 
   Future<void> _save() => _video
       ? _runVideo((path) async {
-          final ok = await saveVideoToGallery(path, 'gymmane-${DateTime.now().millisecondsSinceEpoch}.mp4');
+          final ok = await saveVideoToGallery(path, 'stridelift-${DateTime.now().millisecondsSinceEpoch}.mp4');
           if (!ok) throw StateError('save');
           HapticFeedback.lightImpact();
           if (mounted) {
@@ -432,7 +432,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           }
         })
       : _run((png) async {
-          final ok = await saveImageToGallery(png, 'gymmane-${DateTime.now().millisecondsSinceEpoch}.png');
+          final ok = await saveImageToGallery(png, 'stridelift-${DateTime.now().millisecondsSinceEpoch}.png');
           if (!ok) throw StateError('save');
           HapticFeedback.lightImpact();
           if (mounted) {
@@ -1059,7 +1059,7 @@ class _Sticker extends StatelessWidget {
             colorBlendMode: BlendMode.srcIn,
           ),
           const SizedBox(width: 5),
-          Text('GymMane', style: _s(size, FontWeight.w900, spacing: 0.2).copyWith(color: brand)),
+          Text('StrideLift', style: _s(size, FontWeight.w900, spacing: 0.2).copyWith(color: brand)),
         ]);
       });
 

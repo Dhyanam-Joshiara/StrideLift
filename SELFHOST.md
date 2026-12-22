@@ -5,7 +5,6 @@
 The whole app in any browser at home, laid out for a big screen.<br/>
 Your data stays in one folder on your machine. No account, no cloud.
 
-<img src="docs/screenshots/devices.png" alt="GymMane on a computer, a phone and a watch" width="820">
 
 </div>
 

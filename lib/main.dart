@@ -7,6 +7,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'app/gymmane_app.dart';
 import 'services/alarm_store.dart';
 import 'services/auto_backup.dart';
+import 'services/drive_backup.dart';
 import 'services/device_kind.dart';
 import 'services/home_widget_bridge.dart';
 import 'services/nutrition_widgets.dart';
@@ -20,6 +21,7 @@ import 'services/nfc_tags.dart';
 import 'services/graphics_mode.dart';
 import 'services/heart_rate.dart';
 import 'services/rest_alarm.dart';
+import 'services/run_tracker.dart';
 import 'services/screen_awake.dart';
 import 'state/fit_state.dart';
 import 'services/quick_tiles.dart';
@@ -72,10 +74,12 @@ Future<void> main() async {
   fit.onWidgetsShouldUpdate = HomeWidgetBridge.update;
   NutritionWidgets.watch(HomeWidgetBridge.update);
   AutoBackup.instance.init();
+  DriveBackup.instance.init();
   unawaited(WatchPhone.init());
   unawaited(QuickTiles.init());
   unawaited(HeartStrap.init());
   LibrePodsHrm.init();
+  unawaited(RunTracker.instance.recover());
   runApp(const GymManeApp());
 
   GraphicsMode.watchFirstFrame();
@@ -93,7 +97,7 @@ void _sessionSideEffects() {
   final live = fit.trackingWorkout;
   ScreenAwake.keepOn(fit.screenStaysOn);
   if (_onWatch) {
-    ScreenAwake.ongoing(live ? (fit.session!.name ?? 'GymMane') : null);
+    ScreenAwake.ongoing(live ? (fit.session!.name ?? 'StrideLift') : null);
     _syncHeart();
   } else {
     _syncStrap();

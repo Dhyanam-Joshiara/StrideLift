@@ -1,0 +1,261 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+
+import '../models/route_track.dart';
+import 'run_journal.dart';
+import 'run_source.dart';
+
+enum RunPhase { idle, running, paused }
+
+enum RunActivity {
+  run('outdoor-run', 12),
+  walk('outdoor-walk', 5),
+  hike('outdoor-hike', 5),
+  ride('outdoor-cycling', 30);
+
+  const RunActivity(this.exerciseId, this.maxSpeed);
+
+  final String exerciseId;
+  final double maxSpeed;
+
+  static RunActivity byName(Object? raw) => values.asNameMap()[raw] ?? run;
+}
+
+class RunResult {
+  const RunResult({required this.activity, required this.start, required this.end, required this.activeSec, this.build});
+
+  final RunActivity activity;
+  final DateTime start;
+  final DateTime end;
+  final int activeSec;
+  final RouteBuild? build;
+}
+
+class RunTracker extends ChangeNotifier {
+  RunTracker({RunSource? source, RunJournal? journal, DateTime Function()? now})
+      : _source = source ?? const GpsRunSource(),
+        _journal = journal ?? FileRunJournal(),
+        _now = now ?? DateTime.now;
+
+  static RunTracker instance = RunTracker();
+
+  static const maxAccuracy = 35.0;
+  static const minStep = 3.0;
+  static const minActiveSec = 10;
+
+  final RunSource _source;
+  final RunJournal _journal;
+  final DateTime Function() _now;
+
+  final List<RouteSample> samples = [];
+  final List<int> kmSplits = [];
+  RunPhase phase = RunPhase.idle;
+  RunActivity activity = RunActivity.run;
+  DateTime? startedAt;
+  double meters = 0;
+  double? accuracy;
+  bool signalLost = false;
+  bool recovered = false;
+  bool _starting = false;
+  void Function(int km, int seconds)? onKm;
+
+  int _seg = 0;
+  int _activeMs = 0;
+  int _splitAtMs = 0;
+  DateTime? _since;
+  StreamSubscription<RunFix>? _sub;
+  Timer? _tick;
+
+  bool get active => phase != RunPhase.idle;
+
+  int get _elapsedMs {
+    final since = _since;
+    return _activeMs + (since == null ? 0 : math.max(0, _now().difference(since).inMilliseconds));
+  }
+
+  int get activeSec => _elapsedMs ~/ 1000;
+
+  double get km => meters / 1000;
+
+  double? get secPerKm => meters < 50 || activeSec == 0 ? null : activeSec / km;
+
+  double? get recentSecPerKm {
+    if (phase != RunPhase.running || samples.length < 2) return null;
+    final last = samples.last;
+    if (_now().difference(last.time!).inSeconds > 15) return null;
+    var dist = 0.0;
+    var i = samples.length - 1;
+    while (i > 0 && samples[i - 1].seg == last.seg && last.time!.difference(samples[i - 1].time!).inSeconds <= 30) {
+      dist += geoMeters(samples[i - 1].lat, samples[i - 1].lon, samples[i].lat, samples[i].lon);
+      i--;
+    }
+    final sec = last.time!.difference(samples[i].time!).inMilliseconds / 1000;
+    if (dist < 15 || sec < 5) return null;
+    return sec / (dist / 1000);
+  }
+
+  Future<RunPermission> start(RunActivity kind, {required String title, required String text}) async {
+    if (active || _starting) return RunPermission.granted;
+    _starting = true;
+    try {
+      final permission = await _source.ensurePermission();
+      if (permission != RunPermission.granted) return permission;
+      _clear();
+      activity = kind;
+      startedAt = _now();
+      _since = startedAt;
+      phase = RunPhase.running;
+      await _journal.begin(kind.name, startedAt!);
+      _listen(title, text);
+      notifyListeners();
+      return permission;
+    } finally {
+      _starting = false;
+    }
+  }
+
+  void _listen(String title, String text) {
+    _sub?.cancel();
+    _sub = _source.watch(title: title, text: text).listen(add, onError: (_) {
+      signalLost = true;
+      notifyListeners();
+    });
+    _tick?.cancel();
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      final last = samples.lastOrNull?.time ?? startedAt;
+      signalLost = phase == RunPhase.running && last != null && _now().difference(last).inSeconds > 20;
+      notifyListeners();
+    });
+  }
+
+  @visibleForTesting
+  void add(RunFix fix) {
+    if (phase != RunPhase.running) return;
+    accuracy = fix.accuracy;
+    if (!fix.lat.isFinite || !fix.lon.isFinite || fix.accuracy > maxAccuracy) return;
+    if (startedAt != null && fix.time.isBefore(startedAt!.subtract(const Duration(seconds: 2)))) return;
+    final last = samples.lastOrNull;
+    if (last != null && last.seg == _seg) {
+      final sec = fix.time.difference(last.time!).inMilliseconds / 1000;
+      if (sec <= 0) return;
+      final d = geoMeters(last.lat, last.lon, fix.lat, fix.lon);
+      if (d < math.max(minStep, fix.accuracy * 0.3) || d / sec > activity.maxSpeed) return;
+      meters += d;
+      _markSplits();
+    }
+    final sample = RouteSample(fix.lat, fix.lon, time: fix.time, ele: fix.altitude, seg: _seg);
+    samples.add(sample);
+    signalLost = false;
+    unawaited(_journal.sample(sample));
+    notifyListeners();
+  }
+
+  void _markSplits() {
+    while (km >= kmSplits.length + 1) {
+      final at = _elapsedMs;
+      kmSplits.add(((at - _splitAtMs) / 1000).round());
+      _splitAtMs = at;
+      onKm?.call(kmSplits.length, kmSplits.last);
+    }
+  }
+
+  void pause() {
+    if (phase != RunPhase.running) return;
+    _activeMs = _elapsedMs;
+    _since = null;
+    phase = RunPhase.paused;
+    signalLost = false;
+    _stopListening();
+    unawaited(_journal.mark(paused: true, at: _now()));
+    notifyListeners();
+  }
+
+  Future<RunPermission> resume({required String title, required String text}) async {
+    if (phase != RunPhase.paused || _starting) return RunPermission.granted;
+    _starting = true;
+    try {
+      final permission = await _source.ensurePermission();
+      if (permission != RunPermission.granted || phase != RunPhase.paused) return permission;
+      _seg++;
+      _since = _now();
+      phase = RunPhase.running;
+      recovered = false;
+      unawaited(_journal.mark(paused: false, at: _since!));
+      _listen(title, text);
+      notifyListeners();
+      return permission;
+    } finally {
+      _starting = false;
+    }
+  }
+
+  RunResult? result() {
+    final start = startedAt;
+    if (!active || start == null) return null;
+    final build = RouteTrack.fromSamples(samples.every((s) => s.ele != null)
+        ? samples
+        : [for (final s in samples) RouteSample(s.lat, s.lon, time: s.time, hr: s.hr, seg: s.seg)]);
+    if (build == null && activeSec < minActiveSec) return null;
+    final end = recovered ? (samples.lastOrNull?.time ?? start.add(Duration(seconds: activeSec))) : _now();
+    return RunResult(activity: activity, start: start, end: end, activeSec: activeSec, build: build);
+  }
+
+  Future<void> discard() async {
+    _stopListening();
+    _clear();
+    phase = RunPhase.idle;
+    notifyListeners();
+    await _journal.clear();
+  }
+
+  Future<void> recover() async {
+    if (active) return;
+    final saved = await _journal.read();
+    if (saved == null || active) return;
+    _clear();
+    activity = RunActivity.byName(saved.activity);
+    startedAt = saved.start;
+    samples.addAll(saved.samples);
+    _seg = saved.samples.lastOrNull?.seg ?? 0;
+    _activeMs = saved.activeMs;
+    for (var i = 1; i < samples.length; i++) {
+      final a = samples[i - 1], b = samples[i];
+      if (a.seg == b.seg) meters += geoMeters(a.lat, a.lon, b.lat, b.lon);
+    }
+    final splits = RouteTrack.fromSamples(samples)?.track.kmSplits ?? const <int>[];
+    kmSplits.addAll(splits.take(km.floor()));
+    _splitAtMs = math.min(_activeMs, kmSplits.fold(0, (a, b) => a + b) * 1000);
+    phase = RunPhase.paused;
+    recovered = true;
+    notifyListeners();
+  }
+
+  void _stopListening() {
+    _sub?.cancel();
+    _sub = null;
+    _tick?.cancel();
+    _tick = null;
+  }
+
+  void _clear() {
+    samples.clear();
+    kmSplits.clear();
+    meters = 0;
+    accuracy = null;
+    signalLost = false;
+    recovered = false;
+    startedAt = null;
+    _seg = 0;
+    _activeMs = 0;
+    _splitAtMs = 0;
+    _since = null;
+  }
+
+  @override
+  void dispose() {
+    _stopListening();
+    super.dispose();
+  }
+}

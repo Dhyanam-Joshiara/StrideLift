@@ -617,7 +617,7 @@ abstract class AppLocalizations {
   /// No description provided for @gymPassPrivate.
   ///
   /// In en, this message translates to:
-  /// **'Stays on your phone only. Nothing is uploaded.'**
+  /// **'Stays on your phone, and in your own Google Drive if you turn on backup.'**
   String get gymPassPrivate;
 
   /// No description provided for @gymPassColor.
@@ -2615,7 +2615,7 @@ abstract class AppLocalizations {
   /// No description provided for @importHint.
   ///
   /// In en, this message translates to:
-  /// **'Choose a .zip (or older .json) backup exported from GymMane. This replaces your current data, media included.'**
+  /// **'Choose a .zip (or older .json) backup exported from StrideLift. This replaces your current data, media included.'**
   String get importHint;
 
   /// No description provided for @import.
@@ -2687,7 +2687,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutGymmane.
   ///
   /// In en, this message translates to:
-  /// **'About GymMane'**
+  /// **'About StrideLift'**
   String get aboutGymmane;
 
   /// No description provided for @yourProfile.
@@ -3359,13 +3359,13 @@ abstract class AppLocalizations {
   /// No description provided for @fullyOffline.
   ///
   /// In en, this message translates to:
-  /// **'Fully offline'**
+  /// **'Private by default'**
   String get fullyOffline;
 
   /// No description provided for @fullyOfflineWhy.
   ///
   /// In en, this message translates to:
-  /// **'No account, no servers. Your training never leaves this phone.'**
+  /// **'No account and no servers of ours. Your data stays on this phone unless you turn on backup to your own Google Drive.'**
   String get fullyOfflineWhy;
 
   /// No description provided for @yoursToTake.
@@ -3473,7 +3473,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBlurb.
   ///
   /// In en, this message translates to:
-  /// **'Everything stays on your phone. No account, no internet, nothing to pay.'**
+  /// **'Lifting, running, food, sleep and mood in one place. Your data stays on your phone, and nothing costs money.'**
   String get welcomeBlurb;
 
   /// No description provided for @welcomeStart.
@@ -3521,7 +3521,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbPhotoWhy.
   ///
   /// In en, this message translates to:
-  /// **'Optional. It stays on your phone and you can change it any time from your profile.'**
+  /// **'Optional. It stays on your phone and in your own backups. You can change it any time from your profile.'**
   String get onbPhotoWhy;
 
   /// No description provided for @onbPhotoLater.
@@ -3533,7 +3533,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbNameWhy.
   ///
   /// In en, this message translates to:
-  /// **'Only used to greet you. It never leaves the phone.'**
+  /// **'Only used to greet you. It stays on your phone and in your own backups.'**
   String get onbNameWhy;
 
   /// No description provided for @onbBodyTitle.
@@ -3743,7 +3743,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrStrapForgetBody.
   ///
   /// In en, this message translates to:
-  /// **'GymMane will stop reading its heart rate during workouts.'**
+  /// **'StrideLift will stop reading its heart rate during workouts.'**
   String get hrStrapForgetBody;
 
   /// No description provided for @hrStrapForget.
@@ -4211,7 +4211,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiIntro.
   ///
   /// In en, this message translates to:
-  /// **'GymMane never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in. Nothing leaves the phone on its own.'**
+  /// **'StrideLift never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in.'**
   String get aiIntro;
 
   /// No description provided for @aiMissing.
@@ -4253,7 +4253,7 @@ abstract class AppLocalizations {
   /// No description provided for @awardFirstStepLine.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to GymMane. This one is on the house.'**
+  /// **'Welcome to StrideLift. This one is on the house.'**
   String get awardFirstStepLine;
 
   /// No description provided for @awardFirstWorkoutName.
@@ -5627,7 +5627,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareMessage.
   ///
   /// In en, this message translates to:
-  /// **'{name}: open the file with GymMane to add it.'**
+  /// **'{name}: open the file with StrideLift to add it.'**
   String shareMessage(String name);
 
   /// No description provided for @importRoutines.
@@ -5639,7 +5639,7 @@ abstract class AppLocalizations {
   /// No description provided for @importPasteHint.
   ///
   /// In en, this message translates to:
-  /// **'Paste a routine here: one shared from GymMane, an AI answer, JSON or CSV.'**
+  /// **'Paste a routine here: one shared from StrideLift, an AI answer, JSON or CSV.'**
   String get importPasteHint;
 
   /// No description provided for @pasteAction.
@@ -5681,13 +5681,13 @@ abstract class AppLocalizations {
   /// No description provided for @nothingToImport.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here GymMane can import'**
+  /// **'Nothing here StrideLift can import'**
   String get nothingToImport;
 
   /// No description provided for @aiStepCopy.
   ///
   /// In en, this message translates to:
-  /// **'Copy the request. It carries your exercise list and the format GymMane reads.'**
+  /// **'Copy the request. It carries your exercise list and the format StrideLift reads.'**
   String get aiStepCopy;
 
   /// No description provided for @aiStepAsk.
@@ -5987,7 +5987,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareIntroBody.
   ///
   /// In en, this message translates to:
-  /// **'Send it to your partner, a friend or your family. They get a small file that opens in GymMane and adds it in one tap, with its sets and weights.'**
+  /// **'Send it to your partner, a friend or your family. They get a small file that opens in StrideLift and adds it in one tap, with its sets and weights.'**
   String get shareIntroBody;
 
   /// No description provided for @removedFromRoutine.
@@ -6263,7 +6263,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepsInfoLocal.
   ///
   /// In en, this message translates to:
-  /// **'Your steps stay on your phone. GymMane never connects to the internet.'**
+  /// **'Your steps stay on your phone, and in your own Google Drive if you turn on backup.'**
   String get stepsInfoLocal;
 
   /// No description provided for @stepsInfoOff.
@@ -6857,7 +6857,7 @@ abstract class AppLocalizations {
   /// No description provided for @appIconHint.
   ///
   /// In en, this message translates to:
-  /// **'How GymMane looks on your home screen'**
+  /// **'How StrideLift looks on your home screen'**
   String get appIconHint;
 
   /// No description provided for @appIconColors.
@@ -9005,7 +9005,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutWhat.
   ///
   /// In en, this message translates to:
-  /// **'A simple way to log meals, water, protein and supplements right next to your workouts. GymMane is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
+  /// **'A simple way to log meals, water, protein and supplements right next to your workouts. StrideLift is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
   String get nutritionAboutWhat;
 
   /// No description provided for @nutritionAboutScanTitle.
@@ -9029,7 +9029,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutLocal.
   ///
   /// In en, this message translates to:
-  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, like the rest of GymMane.'**
+  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, and in your own Google Drive if you turn on backup.'**
   String get nutritionAboutLocal;
 
   /// No description provided for @nutritionAboutBetaTitle.
@@ -9191,7 +9191,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifSuppTap.
   ///
   /// In en, this message translates to:
-  /// **'Tick it off in GymMane once you\'ve taken it.'**
+  /// **'Tick it off in StrideLift once you\'ve taken it.'**
   String get notifSuppTap;
 
   /// No description provided for @suppNoneToday.
@@ -9881,7 +9881,7 @@ abstract class AppLocalizations {
   /// No description provided for @pdfFooter.
   ///
   /// In en, this message translates to:
-  /// **'Free, open source and offline'**
+  /// **'Free and open source'**
   String get pdfFooter;
 
   /// No description provided for @shakeTag.
@@ -10619,7 +10619,7 @@ abstract class AppLocalizations {
   /// No description provided for @healthPickHint.
   ///
   /// In en, this message translates to:
-  /// **'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read, and it never leaves your phone.'**
+  /// **'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read. It stays on your phone, and in your own Google Drive if you turn on backup.'**
   String get healthPickHint;
 
   /// No description provided for @healthGroupHeart.
@@ -10823,7 +10823,7 @@ abstract class AppLocalizations {
   /// No description provided for @ladderHint.
   ///
   /// In en, this message translates to:
-  /// **'Order the steps from easiest to hardest. When you do 3 sets of 8 two sessions in a row (5 on slow ones), GymMane offers the next step.'**
+  /// **'Order the steps from easiest to hardest. When you do 3 sets of 8 two sessions in a row (5 on slow ones), StrideLift offers the next step.'**
   String get ladderHint;
 
   /// No description provided for @ladderBuiltIn.
@@ -12563,7 +12563,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportThanksBody.
   ///
   /// In en, this message translates to:
-  /// **'GymMane is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can\'t, no worries: a star on GitHub does too ⭐'**
+  /// **'StrideLift is free and always will be, with no ads and nothing hidden.\n\nIf it helps you train, buying me a coffee makes my day ☕\nAnd if you can\'t, no worries: a star on GitHub does too ⭐'**
   String get supportThanksBody;
 
   /// No description provided for @perfSetting.
@@ -12575,7 +12575,7 @@ abstract class AppLocalizations {
   /// No description provided for @perfSheetHint.
   ///
   /// In en, this message translates to:
-  /// **'How much of your phone GymMane uses. You can change each part below.'**
+  /// **'How much of your phone StrideLift uses. You can change each part below.'**
   String get perfSheetHint;
 
   /// No description provided for @perfLite.
@@ -13463,7 +13463,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoProgressHint.
   ///
   /// In en, this message translates to:
-  /// **'When you start a workout, GymMane fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.'**
+  /// **'When you start a workout, StrideLift fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.'**
   String get autoProgressHint;
 
   /// No description provided for @noteFolders.
@@ -13871,7 +13871,7 @@ abstract class AppLocalizations {
   /// No description provided for @mealAiSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Works with any chatbot. The app stays offline.'**
+  /// **'Works with any chatbot. The app itself never contacts one.'**
   String get mealAiSubtitle;
 
   /// No description provided for @mealAiStepAsk.
@@ -14297,7 +14297,7 @@ abstract class AppLocalizations {
   /// No description provided for @gfxRestartTitle.
   ///
   /// In en, this message translates to:
-  /// **'Restart GymMane?'**
+  /// **'Restart StrideLift?'**
   String get gfxRestartTitle;
 
   /// No description provided for @gfxRestartBody.
@@ -14459,7 +14459,7 @@ abstract class AppLocalizations {
   /// No description provided for @wearSyncHow.
   ///
   /// In en, this message translates to:
-  /// **'On your phone, turn on Settings › Wear OS watch and open GymMane on both.'**
+  /// **'On your phone, turn on Settings › Wear OS watch and open StrideLift on both.'**
   String get wearSyncHow;
 
   /// No description provided for @routinesOrder.
@@ -15125,7 +15125,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchPoint1.
   ///
   /// In en, this message translates to:
-  /// **'Install GymMane on the watch'**
+  /// **'Install StrideLift on the watch'**
   String get watchPoint1;
 
   /// No description provided for @watchPoint1Body.
@@ -15137,7 +15137,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchPoint2.
   ///
   /// In en, this message translates to:
-  /// **'Open GymMane on both'**
+  /// **'Open StrideLift on both'**
   String get watchPoint2;
 
   /// No description provided for @watchPoint2Body.
@@ -15191,7 +15191,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchSearchingHint.
   ///
   /// In en, this message translates to:
-  /// **'Open GymMane on the watch if it isn\'t open yet.'**
+  /// **'Open StrideLift on the watch if it isn\'t open yet.'**
   String get watchSearchingHint;
 
   /// No description provided for @watchBluetoothOff.
@@ -15203,7 +15203,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t find the watch. Open GymMane on it and try again.'**
+  /// **'Couldn\'t find the watch. Open StrideLift on it and try again.'**
   String get watchNotFound;
 
   /// No description provided for @watchNever.
@@ -15335,7 +15335,7 @@ abstract class AppLocalizations {
   /// No description provided for @qsManual.
   ///
   /// In en, this message translates to:
-  /// **'Pull down Quick Settings, tap the pencil and drag the GymMane tile into yours.'**
+  /// **'Pull down Quick Settings, tap the pencil and drag the StrideLift tile into yours.'**
   String get qsManual;
 
   /// No description provided for @qsPassUse.
@@ -16691,7 +16691,7 @@ abstract class AppLocalizations {
   /// No description provided for @scannerKicker.
   ///
   /// In en, this message translates to:
-  /// **'Community app · not part of GymMane'**
+  /// **'Community app · not part of StrideLift'**
   String get scannerKicker;
 
   /// No description provided for @scannerBody.
@@ -16859,7 +16859,7 @@ abstract class AppLocalizations {
   /// No description provided for @importPasteHintNoAi.
   ///
   /// In en, this message translates to:
-  /// **'Paste a routine here: one shared from GymMane, JSON or CSV.'**
+  /// **'Paste a routine here: one shared from StrideLift, JSON or CSV.'**
   String get importPasteHintNoAi;
 
   /// No description provided for @momentAddNote.
@@ -18757,6 +18757,738 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 set has no detail yet.} other{{count} sets have no detail yet.}}'**
   String detailUnclassifiedSets(int count);
+
+  /// No description provided for @runTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run & sports'**
+  String get runTitle;
+
+  /// No description provided for @runHomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Run, walk, hike or ride with GPS'**
+  String get runHomeStart;
+
+  /// No description provided for @runHomeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} in the last 7 days'**
+  String runHomeWeek(String distance);
+
+  /// No description provided for @runStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get runStart;
+
+  /// No description provided for @runPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get runPause;
+
+  /// No description provided for @runResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get runResume;
+
+  /// No description provided for @runFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to finish'**
+  String get runFinish;
+
+  /// No description provided for @runDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get runDiscard;
+
+  /// No description provided for @runDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this activity?'**
+  String get runDiscardTitle;
+
+  /// No description provided for @runDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The route and time recorded so far will be deleted.'**
+  String get runDiscardBody;
+
+  /// No description provided for @runRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get runRun;
+
+  /// No description provided for @runWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get runWalk;
+
+  /// No description provided for @runHike.
+  ///
+  /// In en, this message translates to:
+  /// **'Hike'**
+  String get runHike;
+
+  /// No description provided for @runRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get runRide;
+
+  /// No description provided for @runDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get runDistance;
+
+  /// No description provided for @runTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get runTime;
+
+  /// No description provided for @runPaceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace now'**
+  String get runPaceNow;
+
+  /// No description provided for @runPaceAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Average pace'**
+  String get runPaceAvg;
+
+  /// No description provided for @runSpeedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed now'**
+  String get runSpeedNow;
+
+  /// No description provided for @runSpeedAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Average speed'**
+  String get runSpeedAvg;
+
+  /// No description provided for @runSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Last km'**
+  String get runSplit;
+
+  /// No description provided for @runSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for GPS'**
+  String get runSearching;
+
+  /// No description provided for @runGpsGood.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS ready'**
+  String get runGpsGood;
+
+  /// No description provided for @runGpsWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak GPS signal'**
+  String get runGpsWeak;
+
+  /// No description provided for @runPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get runPaused;
+
+  /// No description provided for @runRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get runRecording;
+
+  /// No description provided for @runRecovered.
+  ///
+  /// In en, this message translates to:
+  /// **'We saved your activity. Resume it or finish it now.'**
+  String get runRecovered;
+
+  /// No description provided for @runDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location access to record your route.'**
+  String get runDenied;
+
+  /// No description provided for @runBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is blocked. Turn it on in the app\'s settings.'**
+  String get runBlocked;
+
+  /// No description provided for @runServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your phone\'s location to start.'**
+  String get runServiceOff;
+
+  /// No description provided for @runOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get runOpenSettings;
+
+  /// No description provided for @runTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Too short to save'**
+  String get runTooShort;
+
+  /// No description provided for @runIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your route is recorded even with the screen off. It is stored on your phone.'**
+  String get runIntro;
+
+  /// No description provided for @runNotifText.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording your route'**
+  String get runNotifText;
+
+  /// No description provided for @runLogSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Log another sport'**
+  String get runLogSport;
+
+  /// No description provided for @runLogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For anything you did without GPS'**
+  String get runLogHint;
+
+  /// No description provided for @runLogDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get runLogDuration;
+
+  /// No description provided for @runLogDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance (optional)'**
+  String get runLogDistance;
+
+  /// No description provided for @runLogWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get runLogWhen;
+
+  /// No description provided for @runLogSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save activity'**
+  String get runLogSave;
+
+  /// No description provided for @runLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity saved'**
+  String get runLogged;
+
+  /// No description provided for @runKmSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{km, plural, =1{1 kilometre} other{{km} kilometres}}. Last one in {time}.'**
+  String runKmSpoken(int km, String time);
+
+  /// No description provided for @wellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep & mood'**
+  String get wellTitle;
+
+  /// No description provided for @wellMoodAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel today?'**
+  String get wellMoodAsk;
+
+  /// No description provided for @wellMood1.
+  ///
+  /// In en, this message translates to:
+  /// **'Awful'**
+  String get wellMood1;
+
+  /// No description provided for @wellMood2.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get wellMood2;
+
+  /// No description provided for @wellMood3.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get wellMood3;
+
+  /// No description provided for @wellMood4.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get wellMood4;
+
+  /// No description provided for @wellMood5.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get wellMood5;
+
+  /// No description provided for @wellSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get wellSleep;
+
+  /// No description provided for @wellMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get wellMood;
+
+  /// No description provided for @wellLogSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Log last night'**
+  String get wellLogSleep;
+
+  /// No description provided for @wellEditSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit sleep'**
+  String get wellEditSleep;
+
+  /// No description provided for @wellBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fell asleep'**
+  String get wellBed;
+
+  /// No description provided for @wellWake.
+  ///
+  /// In en, this message translates to:
+  /// **'Woke up'**
+  String get wellWake;
+
+  /// No description provided for @wellQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'How well did you sleep?'**
+  String get wellQuality;
+
+  /// No description provided for @wellNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get wellNote;
+
+  /// No description provided for @wellNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything worth remembering'**
+  String get wellNoteHint;
+
+  /// No description provided for @wellSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wellSave;
+
+  /// No description provided for @wellDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wellDelete;
+
+  /// No description provided for @wellGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep goal'**
+  String get wellGoal;
+
+  /// No description provided for @wellNoSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep logged yet'**
+  String get wellNoSleep;
+
+  /// No description provided for @wellAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day average'**
+  String get wellAverage;
+
+  /// No description provided for @wellLast14.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days'**
+  String get wellLast14;
+
+  /// No description provided for @wellRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get wellRecent;
+
+  /// No description provided for @wellHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m'**
+  String wellHours(int h, int m);
+
+  /// No description provided for @wellSleepBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up time must be after you fell asleep'**
+  String get wellSleepBad;
+
+  /// No description provided for @moodTagEnergised.
+  ///
+  /// In en, this message translates to:
+  /// **'Energised'**
+  String get moodTagEnergised;
+
+  /// No description provided for @moodTagCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get moodTagCalm;
+
+  /// No description provided for @moodTagFocused.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused'**
+  String get moodTagFocused;
+
+  /// No description provided for @moodTagStressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stressed'**
+  String get moodTagStressed;
+
+  /// No description provided for @moodTagTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired'**
+  String get moodTagTired;
+
+  /// No description provided for @moodTagSore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sore'**
+  String get moodTagSore;
+
+  /// No description provided for @moodTagAnxious.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious'**
+  String get moodTagAnxious;
+
+  /// No description provided for @moodTagUnwell.
+  ///
+  /// In en, this message translates to:
+  /// **'Unwell'**
+  String get moodTagUnwell;
+
+  /// No description provided for @coachTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get coachTitle;
+
+  /// No description provided for @coachRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a recovery day'**
+  String get coachRest;
+
+  /// No description provided for @coachRestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A walk, some stretching and an early night will help more than another hard session.'**
+  String get coachRestBody;
+
+  /// No description provided for @coachLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Train, but keep it light'**
+  String get coachLight;
+
+  /// No description provided for @coachLightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop a set or two and stop well before failure.'**
+  String get coachLightBody;
+
+  /// No description provided for @coachReady.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re good to go'**
+  String get coachReady;
+
+  /// No description provided for @coachReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Best pick today: {focus}.'**
+  String coachReadyBody(String focus);
+
+  /// No description provided for @coachShortSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Short sleep'**
+  String get coachShortSleep;
+
+  /// No description provided for @coachGoodSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept well'**
+  String get coachGoodSleep;
+
+  /// No description provided for @coachLowMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Low mood'**
+  String get coachLowMood;
+
+  /// No description provided for @coachTiredMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles still recovering'**
+  String get coachTiredMuscles;
+
+  /// No description provided for @coachFreshMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles recovered'**
+  String get coachFreshMuscles;
+
+  /// No description provided for @coachLongStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} training days in a row'**
+  String coachLongStreak(int days);
+
+  /// No description provided for @coachBigLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'Legs worked hard recently'**
+  String get coachBigLegs;
+
+  /// No description provided for @coachRunBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Room for a run this week'**
+  String get coachRunBuild;
+
+  /// No description provided for @coachRunLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Running more than usual'**
+  String get coachRunLimit;
+
+  /// No description provided for @driveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive backup'**
+  String get driveTitle;
+
+  /// No description provided for @driveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps a copy in your own Google Drive, in a private folder that only this app can open.'**
+  String get driveHint;
+
+  /// No description provided for @driveConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Google Drive'**
+  String get driveConnect;
+
+  /// No description provided for @driveConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive connected'**
+  String get driveConnected;
+
+  /// No description provided for @driveDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up every day'**
+  String get driveDaily;
+
+  /// No description provided for @driveDailyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs when you leave the app and something changed. The last 7 copies from this phone are kept.'**
+  String get driveDailyHint;
+
+  /// No description provided for @driveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get driveNow;
+
+  /// No description provided for @driveNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get driveNever;
+
+  /// No description provided for @driveLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup {when}'**
+  String driveLast(String when);
+
+  /// No description provided for @driveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up to Google Drive'**
+  String get driveSaved;
+
+  /// No description provided for @driveNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to back up yet'**
+  String get driveNothing;
+
+  /// No description provided for @driveCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved copies'**
+  String get driveCopies;
+
+  /// No description provided for @driveThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone'**
+  String get driveThisPhone;
+
+  /// No description provided for @driveOtherPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Another install'**
+  String get driveOtherPhone;
+
+  /// No description provided for @driveRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get driveRestore;
+
+  /// No description provided for @driveRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get driveRestoreTitle;
+
+  /// No description provided for @driveRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in the app is replaced with the copy from {when}.'**
+  String driveRestoreBody(String when);
+
+  /// No description provided for @driveRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get driveRestored;
+
+  /// No description provided for @driveDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get driveDisconnect;
+
+  /// No description provided for @driveDisconnectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops backing up. Saved copies stay in your Drive.'**
+  String get driveDisconnectHint;
+
+  /// No description provided for @driveSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive is not connected. Try connecting again.'**
+  String get driveSignedOut;
+
+  /// No description provided for @driveOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach Google Drive. Check your internet connection.'**
+  String get driveOffline;
+
+  /// No description provided for @driveFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Google Drive is full. Free some space and try again.'**
+  String get driveFull;
+
+  /// No description provided for @driveBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Google refused access. Drive backup may not be set up for this version of the app.'**
+  String get driveBlocked;
+
+  /// No description provided for @driveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup didn\'t finish. Try again.'**
+  String get driveFailed;
+
+  /// No description provided for @onbRestoreDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from Google Drive'**
+  String get onbRestoreDrive;
+
+  /// No description provided for @basedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on'**
+  String get basedOn;
+
+  /// No description provided for @basedOnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'GymMane by InlitX'**
+  String get basedOnLine;
+
+  /// No description provided for @licenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence'**
+  String get licenceTitle;
+
+  /// No description provided for @licenceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'GNU GPL 3.0, no warranty'**
+  String get licenceLine;
+
+  /// No description provided for @supportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'StrideLift is free, with no ads and nothing locked. Bug reports and ideas are welcome on GitHub.'**
+  String get supportNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

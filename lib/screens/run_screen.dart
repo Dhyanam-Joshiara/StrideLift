@@ -1,0 +1,478 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+import '../l10n/l10n.dart';
+import '../models/route_track.dart';
+import '../services/run_source.dart';
+import '../services/run_tracker.dart';
+import '../services/voice_coach.dart';
+import '../state/fit_state.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+import '../widgets/dialogs.dart';
+import '../widgets/liquid_notch.dart';
+import '../widgets/route_view.dart' show routeClock, routeLineColor;
+import '../widgets/ui_kit.dart';
+import 'log_sport_sheet.dart';
+
+String runActivityName(RunActivity a) => switch (a) {
+      RunActivity.run => t.runRun,
+      RunActivity.walk => t.runWalk,
+      RunActivity.hike => t.runHike,
+      RunActivity.ride => t.runRide,
+    };
+
+IconData runActivityIcon(RunActivity a) => switch (a) {
+      RunActivity.run => PhosphorIconsRegular.personSimpleRun,
+      RunActivity.walk => PhosphorIconsRegular.personSimpleWalk,
+      RunActivity.hike => PhosphorIconsRegular.personSimpleHike,
+      RunActivity.ride => PhosphorIconsRegular.bicycle,
+    };
+
+String runDistanceText(double km, {int digits = 2}) {
+  final miles = fit.distanceUnit == 'mi';
+  return ltr('${decimalText((miles ? km / kKmPerMile : km).toStringAsFixed(digits))} ${miles ? 'mi' : 'km'}');
+}
+
+String runPaceText(double? secPerKm, RunActivity a) {
+  final miles = fit.distanceUnit == 'mi';
+  if (secPerKm == null || secPerKm <= 0 || !secPerKm.isFinite) return '–';
+  if (a == RunActivity.ride) {
+    final kmh = 3600 / secPerKm;
+    return ltr('${decimalText((miles ? kmh / kKmPerMile : kmh).toStringAsFixed(1))} ${miles ? 'mph' : 'km/h'}');
+  }
+  final per = (miles ? secPerKm * kKmPerMile : secPerKm).round();
+  if (per >= 3600) return '–';
+  return ltr('${per ~/ 60}:${(per % 60).toString().padLeft(2, '0')} /${miles ? 'mi' : 'km'}');
+}
+
+class RunScreen extends StatefulWidget {
+  const RunScreen({super.key});
+
+  @override
+  State<RunScreen> createState() => _RunScreenState();
+}
+
+class _RunScreenState extends State<RunScreen> {
+  RunTracker get run => RunTracker.instance;
+
+  RunActivity _picked = RunActivity.run;
+  RunPermission? _problem;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    run.onKm = (km, sec) {
+      HapticFeedback.mediumImpact();
+      if (fit.voiceCoach) unawaited(VoiceCoach.say(t.runKmSpoken(km, routeClock(sec)), fit.voiceLang ?? fit.language));
+    };
+  }
+
+  Future<void> _go(Future<RunPermission> Function() action) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    RunPermission result;
+    try {
+      result = await action();
+    } catch (_) {
+      result = RunPermission.serviceOff;
+    }
+    if (!mounted) return;
+    HapticFeedback.mediumImpact();
+    setState(() {
+      _busy = false;
+      _problem = result == RunPermission.granted ? null : result;
+    });
+  }
+
+  void _start() => _go(() => run.start(_picked, title: runActivityName(_picked), text: t.runNotifText));
+
+  void _resume() => _go(() => run.resume(title: runActivityName(run.activity), text: t.runNotifText));
+
+  Future<void> _finish() async {
+    if (_busy) return;
+    run.pause();
+    final result = run.result();
+    if (result == null) {
+      showNotchToast(context, t.runTooShort, icon: PhosphorIconsRegular.timer, accent: context.gc.textSecondary);
+      return;
+    }
+    setState(() => _busy = true);
+    final saved = fit.saveRun(result);
+    await run.discard();
+    HapticFeedback.heavyImpact();
+    if (mounted) setState(() => _busy = false);
+    fit.popRoute();
+    fit.openWorkout(saved);
+  }
+
+  Future<void> _discard() async {
+    final ok = await askConfirm(context,
+        title: t.runDiscardTitle, body: t.runDiscardBody, confirmLabel: t.runDiscard, danger: true);
+    if (ok) await run.discard();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return SafeArea(
+      child: ListenableBuilder(
+        listenable: run,
+        builder: (context, _) => Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            ScreenHeader(title: run.active ? runActivityName(run.activity) : t.runTitle, onBack: fit.popRoute, titleSize: 22, actions: [
+              if (run.phase == RunPhase.paused)
+                RoundAction(
+                  label: t.runDiscard,
+                  size: 36,
+                  onTap: _discard,
+                  child: Icon(PhosphorIconsRegular.trash, size: 18, color: gc.danger),
+                ),
+            ]),
+            const SizedBox(height: 16),
+            Expanded(child: run.active ? _live(gc) : _ready(gc)),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _ready(GymColors gc) => LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight),
+            child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  for (final (i, a) in RunActivity.values.indexed) ...[
+                    if (i > 0) const SizedBox(width: 10),
+                    Expanded(child: _choice(gc, a)),
+                  ],
+                ]),
+                const SizedBox(height: 16),
+                Text(t.runIntro, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+                const SizedBox(height: 18),
+                Pressable(
+                  scale: 0.98,
+                  onTap: () => showLogSportSheet(context),
+                  child: SoftCard(
+                    padding: const EdgeInsets.all(16),
+                    borderColor: Colors.transparent,
+                    child: Row(children: [
+                      Icon(PhosphorIconsRegular.soccerBall, size: 22, color: gc.accent),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(t.runLogSport, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                          const SizedBox(height: 2),
+                          Text(t.runLogHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                        ]),
+                      ),
+                      Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
+                    ]),
+                  ),
+                ),
+              ]),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 24),
+                child: Column(children: [
+                  if (_problem != null) ...[_problemCard(gc, _problem!), const SizedBox(height: 20)],
+                  _round(gc, label: t.runStart, icon: PhosphorIconsFill.play, size: 104, onTap: _start),
+                ]),
+              ),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _choice(GymColors gc, RunActivity a) {
+    final on = a == _picked;
+    return Semantics(
+      button: true,
+      selected: on,
+      child: Pressable(
+        onTap: () {
+          HapticFeedback.selectionClick();
+          setState(() => _picked = a);
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          height: 84,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          decoration: BoxDecoration(color: on ? gc.ember : gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Icon(runActivityIcon(a), size: 26, color: on ? gc.onEmber : gc.text),
+            const SizedBox(height: 7),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(runActivityName(a),
+                  maxLines: 1, style: AppTheme.f(13, weight: FontWeight.w700, color: on ? gc.onEmber : gc.textSecondary)),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _problemCard(GymColors gc, RunPermission p) => SoftCard(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Icon(PhosphorIconsRegular.mapPin, size: 20, color: gc.warn),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                switch (p) {
+                  RunPermission.blocked => t.runBlocked,
+                  RunPermission.serviceOff => t.runServiceOff,
+                  _ => t.runDenied,
+                },
+                style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.4),
+              ),
+            ),
+          ]),
+          if (p == RunPermission.blocked || p == RunPermission.serviceOff) ...[
+            const SizedBox(height: 12),
+            GhostButton(
+              label: t.runOpenSettings,
+              icon: PhosphorIconsRegular.gear,
+              onTap: () => unawaited(
+                  p == RunPermission.blocked ? Geolocator.openAppSettings() : Geolocator.openLocationSettings()),
+            ),
+          ],
+        ]),
+      );
+
+  Widget _live(GymColors gc) {
+    final ride = run.activity == RunActivity.ride;
+    final paused = run.phase == RunPhase.paused;
+    final waiting = run.samples.isEmpty;
+    final (status, tint) = paused
+        ? (t.runPaused, gc.warn)
+        : waiting
+            ? (t.runSearching, gc.warn)
+            : run.signalLost || (run.accuracy ?? 0) > RunTracker.maxAccuracy
+                ? (t.runGpsWeak, gc.warn)
+                : (t.runRecording, gc.sage);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        Container(width: 9, height: 9, decoration: BoxDecoration(color: tint, shape: BoxShape.circle)),
+        const SizedBox(width: 8),
+        Expanded(child: Text(status, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary))),
+      ]),
+      if (_problem != null) ...[const SizedBox(height: 12), _problemCard(gc, _problem!)],
+      if (run.recovered) ...[
+        const SizedBox(height: 10),
+        Text(t.runRecovered, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.accent, height: 1.4)),
+      ],
+      const SizedBox(height: 10),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(runDistanceText(run.km),
+            maxLines: 1,
+            style: AppTheme.f(64, weight: FontWeight.w800, color: gc.text, height: 1.05, letterSpacing: -2)
+                .copyWith(fontFeatures: const [ui.FontFeature.tabularFigures()])),
+      ),
+      const SizedBox(height: 14),
+      Row(children: [
+        _stat(gc, t.runTime, routeClock(run.activeSec)),
+        const SizedBox(width: 10),
+        _stat(gc, ride ? t.runSpeedNow : t.runPaceNow, runPaceText(run.recentSecPerKm, run.activity)),
+        const SizedBox(width: 10),
+        _stat(gc, ride ? t.runSpeedAvg : t.runPaceAvg, runPaceText(run.secPerKm, run.activity)),
+      ]),
+      const SizedBox(height: 16),
+      Expanded(
+        child: RepaintBoundary(
+          child: Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+            child: CustomPaint(
+              painter: LiveRoutePainter(run.samples, count: run.samples.length, color: routeLineColor(gc), head: gc.text),
+              child: const SizedBox.expand(),
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: 20),
+      Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+        if (paused)
+          _round(gc, label: t.runResume, icon: PhosphorIconsFill.play, size: 84, onTap: _resume)
+        else
+          _round(gc, label: t.runPause, icon: PhosphorIconsFill.pause, size: 84, onTap: () {
+            HapticFeedback.mediumImpact();
+            run.pause();
+          }),
+        HoldButton(label: t.runFinish, onDone: _finish),
+      ]),
+    ]);
+  }
+
+  Widget _stat(GymColors gc, String label, String value) => Expanded(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+          const SizedBox(height: 3),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(value,
+                maxLines: 1,
+                style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text)
+                    .copyWith(fontFeatures: const [ui.FontFeature.tabularFigures()])),
+          ),
+        ]),
+      );
+
+  Widget _round(GymColors gc, {required String label, required IconData icon, required double size, required VoidCallback onTap}) =>
+      Semantics(
+        button: true,
+        label: label,
+        child: Pressable(
+          scale: 0.94,
+          onTap: _busy ? null : onTap,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
+              child: Icon(icon, size: size * 0.36, color: gc.onEmber),
+            ),
+            const SizedBox(height: 8),
+            ExcludeSemantics(child: Text(label, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text))),
+          ]),
+        ),
+      );
+}
+
+class HoldButton extends StatefulWidget {
+  const HoldButton({super.key, required this.label, required this.onDone, this.size = 84});
+
+  final String label;
+  final VoidCallback onDone;
+  final double size;
+
+  @override
+  State<HoldButton> createState() => _HoldButtonState();
+}
+
+class _HoldButtonState extends State<HoldButton> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
+    ..addStatusListener((s) {
+      if (s != AnimationStatus.completed) return;
+      _c.value = 0;
+      widget.onDone();
+    });
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _release() {
+    if (_c.isAnimating) _c.reverse();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Semantics(
+      button: true,
+      label: widget.label,
+      onTap: widget.onDone,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) {
+          HapticFeedback.selectionClick();
+          _c.forward(from: 0);
+        },
+        onTapUp: (_) => _release(),
+        onTapCancel: _release,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          SizedBox.square(
+            dimension: widget.size,
+            child: Stack(fit: StackFit.expand, children: [
+              DecoratedBox(
+                decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
+                child: Icon(PhosphorIconsFill.stop, size: widget.size * 0.34, color: gc.danger),
+              ),
+              AnimatedBuilder(
+                animation: _c,
+                builder: (_, _) => CircularProgressIndicator(
+                    value: _c.value, strokeWidth: 5, color: gc.danger, backgroundColor: Colors.transparent),
+              ),
+            ]),
+          ),
+          const SizedBox(height: 8),
+          ExcludeSemantics(child: Text(widget.label, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text))),
+        ]),
+      ),
+    );
+  }
+}
+
+class LiveRoutePainter extends CustomPainter {
+  LiveRoutePainter(this.samples, {required this.count, required this.color, required this.head});
+
+  final List<RouteSample> samples;
+  final int count;
+  final Color color;
+  final Color head;
+
+  static const _minSpanMeters = 120.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (samples.isEmpty) return;
+    final lat0 = samples.first.lat;
+    final kx = 111320 * math.cos(lat0 * math.pi / 180);
+    const ky = 110540.0;
+    final step = math.max(1, samples.length ~/ 1500);
+    final pts = <(Offset, int)>[
+      for (var i = 0; i < samples.length; i += step)
+        (Offset((samples[i].lon - samples.first.lon) * kx, (lat0 - samples[i].lat) * ky), samples[i].seg),
+      (Offset((samples.last.lon - samples.first.lon) * kx, (lat0 - samples.last.lat) * ky), samples.last.seg),
+    ];
+    var box = Rect.fromCenter(center: pts.first.$1, width: 0, height: 0);
+    for (final (p, _) in pts) {
+      box = Rect.fromLTRB(math.min(box.left, p.dx), math.min(box.top, p.dy), math.max(box.right, p.dx), math.max(box.bottom, p.dy));
+    }
+    const pad = 26.0;
+    final scale = math.min((size.width - 2 * pad) / math.max(box.width, _minSpanMeters),
+        (size.height - 2 * pad) / math.max(box.height, _minSpanMeters));
+    if (scale <= 0) return;
+    Offset at(Offset p) => size.center(Offset.zero) + (p - box.center) * scale;
+    final path = Path();
+    int? seg;
+    for (final (p, s) in pts) {
+      final o = at(p);
+      s == seg ? path.lineTo(o.dx, o.dy) : path.moveTo(o.dx, o.dy);
+      seg = s;
+    }
+    canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 5
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..color = color);
+    canvas.drawCircle(at(pts.first.$1), 5, Paint()..color = color);
+    canvas.drawCircle(at(pts.last.$1), 8, Paint()..color = head);
+  }
+
+  @override
+  bool shouldRepaint(LiveRoutePainter old) => old.count != count || old.color != color || old.head != head;
+}

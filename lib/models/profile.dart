@@ -1,5 +1,5 @@
-const String kDefaultName = 'InlitX';
-const String kDefaultHandle = 'inlitx';
+const String kDefaultName = 'Athlete';
+const String kDefaultHandle = 'athlete';
 
 class Profile {
   Profile({

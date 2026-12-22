@@ -602,7 +602,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   bool loggedDistance(LoggedExercise e) => isCardio(e.id) || e.sets.any((s) => (s.km ?? 0) > 0);
 
   static const double _walkRunMpm = 120;
-  static const _walkRunIds = {'running', 'walking', 'treadmill-incline-walk', 'hiking'};
+  static const _walkRunIds = {'running', 'walking', 'treadmill-incline-walk', 'hiking', 'outdoor-run', 'outdoor-walk', 'outdoor-hike'};
   static final _walkRunName = RegExp(r'\b(walk|run|jog|treadmill|hik|camin|corr|carrer|trot|cinta|sender|marcha)');
 
   bool walksOrRuns(LoggedExercise e) =>
@@ -618,7 +618,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   ({int active, int total, int sec, bool own})? cardioKcal(LoggedSession s, LoggedExercise e) {
-    if (!walksOrRuns(e)) return null;
+    if (!walksOrRuns(e)) return _metKcal(s, e);
     final grade = (e.incline ?? 0) / 100;
     final kg = _weightOn(s.day);
     var active = 0.0, total = 0.0;
@@ -639,6 +639,44 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     if (own != null) return (active: own, total: own + (3.5 * kg * sec / 60 / 200).round(), sec: sec, own: true);
     if (sec == 0) return null;
     return (active: active.round(), total: total.round(), sec: sec, own: false);
+  }
+
+  ({int active, int total, int sec, bool own})? _metKcal(LoggedSession s, LoggedExercise e) {
+    final sec = e.sets.fold(0, (sum, x) => sum + (x.sec ?? 0));
+    final km = e.sets.fold(0.0, (sum, x) => sum + (x.km ?? 0));
+    final met = e.id == 'outdoor-cycling' ? rideMet(sec > 0 && km > 0 ? km / (sec / 3600) : null) : kSportMets[e.id];
+    if (met == null) return null;
+    final kg = _weightOn(s.day);
+    final own = e.kcal;
+    if (own != null) return (active: own, total: own + (kg * sec / 3600).round(), sec: sec, own: true);
+    if (sec == 0) return null;
+    return (active: ((met - 1) * kg * sec / 3600).round(), total: (met * kg * sec / 3600).round(), sec: sec, own: false);
+  }
+
+  static const _legSports = {
+    'outdoor-run', 'running', 'outdoor-hike', 'outdoor-cycling', 'cycling', 'football', 'basketball', 'handball',
+    'rugby', 'tennis', 'squash', 'skiing',
+  };
+
+  double enduranceLegLoad({DateTime? now}) {
+    final at = now ?? DateTime.now();
+    var load = 0.0;
+    for (final s in sessions) {
+      final hours = at.difference(s.date).inMinutes / 60;
+      if (hours < 0 || hours > 96) continue;
+      final sec = s.exercises
+          .where((e) => _legSports.contains(e.id))
+          .fold(0, (sum, e) => sum + e.sets.fold(0, (a, x) => a + (x.sec ?? 0)));
+      load += math.min(0.7, sec / 3600 * 0.5) * math.exp(-hours / 30);
+    }
+    return load.clamp(0.0, 1.0);
+  }
+
+  double familyRecovery(List<String> muscles, {bool legs = false}) {
+    final r = muscleRecovery();
+    final known = [for (final m in muscles) ?r[m]];
+    final base = known.isEmpty ? 1.0 : known.reduce((a, b) => a + b) / known.length;
+    return (base - (legs ? enduranceLegLoad() : 0)).clamp(0.0, 1.0);
   }
 
   double? lastIncline(String id) {
@@ -1308,6 +1346,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   };
 
   static const double _fullFatigue = 8;
+  static const double _readyToTrain = 0.6;
 
   static const recoverySpeeds = [0.75, 1.0, 1.4];
 
@@ -2233,7 +2272,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     const order = ['push', 'pull', 'legs'];
     final today = todayDate().weekday;
     final habit = familyOnWeekday(today);
-    if (habit != null && order.contains(habit) && !(lastWasRecent && habit == last)) {
+    final ready = {for (final f in order) f: familyRecovery(table[f]!.muscles, legs: f == 'legs')};
+    if (habit != null && order.contains(habit) && !(lastWasRecent && habit == last) && ready[habit]! >= _readyToTrain) {
       final picked = table[habit]!;
       return (
         title: picked.title,
@@ -2244,6 +2284,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final idx = order.indexOf(last);
 
     final next = idx >= 0 ? order[(idx + 1) % order.length] : order[today % 3];
-    return table[next]!;
+    if (ready[next]! >= _readyToTrain) return table[next]!;
+    final best = order.reduce((a, b) => ready[b]! > ready[a]! ? b : a);
+    return table[ready[best]! > ready[next]! + 0.1 ? best : next]!;
   }
 }

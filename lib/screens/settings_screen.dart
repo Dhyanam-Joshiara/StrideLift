@@ -13,6 +13,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../brand.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/profile.dart';
@@ -22,6 +23,7 @@ import '../widgets/hevy_paste_sheet.dart';
 import '../services/graphics_mode.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
+import '../services/drive_backup.dart';
 import '../services/backup_zip.dart';
 import '../services/fit_file.dart';
 import '../services/gpx_file.dart';
@@ -48,6 +50,7 @@ import '../widgets/nfc_sheet.dart';
 import '../widgets/quick_tiles_sheet.dart';
 import '../widgets/watch_sheet.dart';
 import '../widgets/auto_backup_sheet.dart';
+import '../widgets/drive_backup_sheet.dart';
 import '../widgets/body_rulers.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
@@ -79,10 +82,8 @@ import '../services/server/server_link.dart';
 import '../widgets/server_card.dart';
 import 'about_screen.dart';
 
-const _kRepoUrl = 'https://github.com/InlitX/GymMane';
-const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
-const _kFeatureUrl = '$_kRepoUrl/issues/new?labels=enhancement';
-const _kKofiUrl = 'https://ko-fi.com/inlitx';
+const _kBugUrl = '$kRepoUrl/issues/new?labels=bug';
+const _kFeatureUrl = '$kRepoUrl/issues/new?labels=enhancement';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, this.section});
@@ -895,10 +896,12 @@ class SettingsScreen extends StatelessWidget {
                   ),
               ]),
             ),
-            const SizedBox(height: 12),
-            _linkGroup(gc, [
-              (PhosphorIconsRegular.githubLogo, t.nutritionAboutSuggest, () => _open(context, '$_kRepoUrl/issues')),
-            ]),
+            if (kRepoUrl.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              _linkGroup(gc, [
+                (PhosphorIconsRegular.githubLogo, t.nutritionAboutSuggest, () => _open(context, '$kRepoUrl/issues')),
+              ]),
+            ],
           ],
           const SizedBox(height: 22),
           const HomeExtrasShowcase(),
@@ -957,10 +960,12 @@ class SettingsScreen extends StatelessWidget {
                 ),
             ]),
           ),
-          const SizedBox(height: 12),
-          _linkGroup(gc, [
-            (PhosphorIconsRegular.githubLogo, t.nutritionAboutSuggest, () => _open(context, '$_kRepoUrl/issues')),
-          ]),
+          if (kRepoUrl.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _linkGroup(gc, [
+              (PhosphorIconsRegular.githubLogo, t.nutritionAboutSuggest, () => _open(context, '$kRepoUrl/issues')),
+            ]),
+          ],
         ];
       case 'widgets':
         return [
@@ -1012,22 +1017,23 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
               (PhosphorIconsRegular.fileZip, t.exportBackup, () => _exportBackup(context)),
               (PhosphorIconsRegular.downloadSimple, t.importBackup, () => _importBackup(context)),
+              if (DriveBackup.instance.supported)
+                (PhosphorIconsRegular.cloudArrowUp, t.driveTitle, () => showDriveBackupSheet(context)),
               if (AutoBackup.instance.supported)
                 (PhosphorIconsRegular.clockCounterClockwise, t.autoBackup, () => showAutoBackupSheet(context)),
               if (WatchLink.instance.available) (PhosphorIconsRegular.watch, t.watchRow, () => showWatchSheet(context)),
               (PhosphorIconsRegular.export, t.stravaRow, () => showStravaSheet(context)),
               (PhosphorIconsRegular.barbell, t.clearWorkouts, () => _clearWorkouts(context)),
               (PhosphorIconsRegular.trash, t.resetData, () => _resetAll(context)),
-          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
+          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (DriveBackup.instance.supported ? 1 : 0) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
         ];
       default:
         return [
           _linkGroup(gc, [
               (PhosphorIconsRegular.bug, t.reportBug, () => _open(context, _kBugUrl)),
               (PhosphorIconsRegular.lightbulb, t.requestFeature, () => _open(context, _kFeatureUrl)),
-              (PhosphorIconsRegular.githubLogo, t.starOnGithub, () => _open(context, _kRepoUrl)),
-              (PhosphorIconsRegular.coffee, t.buyCoffee, () => _open(context, _kKofiUrl)),
-          ], hints: [t.supportHintBug, t.supportHintFeature, t.supportHintStar, t.supportHintCoffee]),
+              (PhosphorIconsRegular.githubLogo, t.starOnGithub, () => _open(context, kRepoUrl)),
+          ], hints: [t.supportHintBug, t.supportHintFeature, t.supportHintStar]),
           const SizedBox(height: 28),
           Center(
             child: ExcludeSemantics(
@@ -1045,7 +1051,7 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(t.supportThanksBody,
+            child: Text(t.supportNote,
                 textAlign: TextAlign.center,
                 style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
           ),
@@ -1169,6 +1175,7 @@ class SettingsScreen extends StatelessWidget {
         (t.reportTitle, PhosphorIconsRegular.fileText),
         (t.exportBackup, PhosphorIconsRegular.fileZip),
         (t.importBackup, PhosphorIconsRegular.downloadSimple),
+        if (DriveBackup.instance.supported) (t.driveTitle, PhosphorIconsRegular.cloudArrowUp),
         (t.autoBackup, PhosphorIconsRegular.clockCounterClockwise),
         if (WatchLink.instance.available) (t.watchRow, PhosphorIconsRegular.watch),
         (t.importFromApp, PhosphorIconsRegular.arrowSquareIn),
@@ -1177,11 +1184,11 @@ class SettingsScreen extends StatelessWidget {
         (t.clearWorkouts, PhosphorIconsRegular.barbell),
         (t.resetData, PhosphorIconsRegular.trash),
       ]),
-      _Category('support', PhosphorIconsRegular.heart, _sectionTitle('support'), [
+      if (kRepoUrl.isNotEmpty)
+        _Category('support', PhosphorIconsRegular.heart, _sectionTitle('support'), [
         (t.reportBug, PhosphorIconsRegular.bug),
         (t.requestFeature, PhosphorIconsRegular.lightbulb),
         (t.starOnGithub, PhosphorIconsRegular.githubLogo),
-        (t.buyCoffee, PhosphorIconsRegular.coffee),
       ]),
       _Category('about', PhosphorIconsRegular.info, t.aboutGymmane, [(t.aboutGymmane, r)]),
     ];
@@ -1549,8 +1556,8 @@ class SettingsScreen extends StatelessWidget {
       return;
     }
     final stamp = DateTime.now().toIso8601String().split('T').first;
-    await shareFile('gymmane-workouts-$stamp.csv', utf8Bytes(fit.exportCsv()),
-        mime: 'text/csv', subject: 'GymMane workouts');
+    await shareFile('stridelift-workouts-$stamp.csv', utf8Bytes(fit.exportCsv()),
+        mime: 'text/csv', subject: 'StrideLift workouts');
   }
 
   Future<void> _clearWorkouts(BuildContext context) async {
@@ -1588,7 +1595,7 @@ class SettingsScreen extends StatelessWidget {
     final stamp = DateTime.now().toIso8601String().split('T').first;
     final zip = await buildBackupZip();
     if (!context.mounted) return;
-    await shareFile('gymmane-backup-$stamp.zip', zip, mime: 'application/zip', subject: 'GymMane backup');
+    await shareFile('stridelift-backup-$stamp.zip', zip, mime: 'application/zip', subject: 'StrideLift backup');
   }
 
   Future<void> _importBackup(BuildContext context) async {
@@ -1730,6 +1737,7 @@ class SettingsScreen extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 6),
+              if (kRepoUrl.isNotEmpty)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () {

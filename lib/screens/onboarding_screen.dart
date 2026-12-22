@@ -11,10 +11,12 @@ import '../catalog/body_art.dart';
 import '../catalog/exercise_catalog.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
+import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/drive_backup_sheet.dart';
 import '../widgets/app_background.dart';
 import '../widgets/body_rulers.dart';
 import '../widgets/body_map.dart';
@@ -506,7 +508,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(height: 22),
                   _in(1, _label(gc, t.welcomeKicker)),
                   const SizedBox(height: 8),
-                  _in(2, Text('GymMane', style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1))),
+                  _in(2, Text('StrideLift', style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1))),
                   const SizedBox(height: 12),
                   _in(3, Text(kIsWeb ? t.webWelcomeBlurb : t.welcomeBlurb,
                       style: AppTheme.f(15, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5))),
@@ -532,7 +534,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       _promise(gc, PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
                       kIsWeb
                           ? _promise(gc, PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
-                          : _promise(gc, PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
+                          : _promise(gc, PhosphorIconsRegular.shieldCheck, t.fullyOffline, t.fullyOfflineWhy),
                       _promise(gc, PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
                     ]),
                   ),
@@ -556,7 +558,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 0,
                 Center(
                   child: Image.asset('assets/img/runner.png',
-                      height: 196, opacity: const AlwaysStoppedAnimation(0.9)),
+                      height: 140, opacity: const AlwaysStoppedAnimation(0.9)),
                 ),
               ),
               const SizedBox(height: 26),
@@ -573,7 +575,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 2,
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text('GymMane',
+                  child: Text('StrideLift',
                       style: AppTheme.f(44, weight: FontWeight.w800, color: gc.text, height: 1)),
                 ),
               ),
@@ -593,10 +595,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   _promise(gc, PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
                   kIsWeb
                       ? _promise(gc, PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
-                      : _promise(gc, PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
+                      : _promise(gc, PhosphorIconsRegular.shieldCheck, t.fullyOffline, t.fullyOfflineWhy),
                   _promise(gc, PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
                 ]),
               ),
+              if (DriveBackup.instance.supported) ...[
+                const SizedBox(height: 12),
+                _in(
+                  5,
+                  GhostButton(
+                    label: t.onbRestoreDrive,
+                    icon: PhosphorIconsRegular.cloudArrowDown,
+                    onTap: () => showDriveBackupSheet(context),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

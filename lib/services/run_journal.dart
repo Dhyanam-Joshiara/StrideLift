@@ -1,0 +1,106 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../models/route_track.dart';
+
+class SavedRun {
+  const SavedRun(this.activity, this.start, this.samples, this.activeMs);
+
+  final String activity;
+  final DateTime start;
+  final List<RouteSample> samples;
+  final int activeMs;
+}
+
+abstract class RunJournal {
+  Future<void> begin(String activity, DateTime start);
+  Future<void> sample(RouteSample s);
+  Future<void> mark({required bool paused, required DateTime at});
+  Future<SavedRun?> read();
+  Future<void> clear();
+}
+
+class FileRunJournal implements RunJournal {
+  FileRunJournal({Future<Directory> Function()? dir}) : _dir = dir ?? getApplicationDocumentsDirectory;
+
+  final Future<Directory> Function() _dir;
+  Future<void> _queue = Future.value();
+
+  Future<File> _file() async => File('${(await _dir()).path}/live_run.jsonl');
+
+  Future<void> _then(Future<void> Function(File f) work) => _queue = _queue.then((_) async {
+        if (kIsWeb) return;
+        try {
+          await work(await _file());
+        } catch (e) {
+          debugPrint('Run journal failed: $e');
+        }
+      });
+
+  Future<void> _line(List<Object?> row) =>
+      _then((f) => f.writeAsString('${jsonEncode(row)}\n', mode: FileMode.append, flush: true));
+
+  @override
+  Future<void> begin(String activity, DateTime start) =>
+      _then((f) => f.writeAsString('${jsonEncode(['a', activity, start.millisecondsSinceEpoch])}\n', flush: true));
+
+  @override
+  Future<void> sample(RouteSample s) => _line(['s', s.lat, s.lon, s.time!.millisecondsSinceEpoch, s.ele, s.seg]);
+
+  @override
+  Future<void> mark({required bool paused, required DateTime at}) => _line([paused ? 'p' : 'r', at.millisecondsSinceEpoch]);
+
+  @override
+  Future<void> clear() => _then((f) async {
+        if (await f.exists()) await f.delete();
+      });
+
+  @override
+  Future<SavedRun?> read() async {
+    SavedRun? out;
+    await _then((f) async {
+      if (await f.exists()) out = parse(await f.readAsLines());
+    });
+    return out;
+  }
+
+  static SavedRun? parse(List<String> lines) {
+    String? activity;
+    DateTime? start;
+    final samples = <RouteSample>[];
+    var activeMs = 0;
+    int? since;
+    int? last;
+    for (final line in lines) {
+      try {
+        final row = jsonDecode(line) as List;
+        switch (row[0]) {
+          case 'a':
+            activity = row[1] as String;
+            since = last = (row[2] as num).toInt();
+            start = DateTime.fromMillisecondsSinceEpoch(since);
+          case 's':
+            last = (row[3] as num).toInt();
+            samples.add(RouteSample((row[1] as num).toDouble(), (row[2] as num).toDouble(),
+                time: DateTime.fromMillisecondsSinceEpoch(last),
+                ele: (row[4] as num?)?.toDouble(),
+                seg: (row[5] as num).toInt()));
+          case 'p':
+            final at = (row[1] as num).toInt();
+            if (since != null && at > since) activeMs += at - since;
+            since = null;
+          case 'r':
+            since = last = (row[1] as num).toInt();
+        }
+      } catch (_) {
+        continue;
+      }
+    }
+    if (activity == null || start == null) return null;
+    if (since != null && last != null && last > since) activeMs += last - since;
+    return SavedRun(activity, start, samples, activeMs);
+  }
+}

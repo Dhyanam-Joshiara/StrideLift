@@ -76,7 +76,7 @@ object VideoBridge {
             val values = ContentValues().apply {
                 put(MediaStore.Video.Media.DISPLAY_NAME, name)
                 put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-                put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/GymMane")
+                put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/StrideLift")
                 put(MediaStore.Video.Media.IS_PENDING, 1)
             }
             val resolver = activity.contentResolver
@@ -87,7 +87,7 @@ object VideoBridge {
             resolver.update(uri, values, null, null)
             return true
         }
-        val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "GymMane")
+        val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "StrideLift")
         if (!dir.exists() && !dir.mkdirs()) return false
         val target = File(dir, name)
         file.copyTo(target, overwrite = true)

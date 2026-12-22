@@ -103,6 +103,9 @@ class HomeCardsPanel extends StatelessWidget {
 }
 
 String _blockLabel(String id) => switch (id) {
+      'coach' => t.coachTitle,
+      'wellness' => t.wellTitle,
+      'run' => t.runTitle,
       'weekdays' => t.homeOrderWeekdays,
       'steps' => t.homeCardSteps,
       'week' => t.homeCardWeek,

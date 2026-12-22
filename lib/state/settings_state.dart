@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes'];
+const List<String> kHomeBlocks = ['coach', 'weekdays', 'wellness', 'run', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes'];
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';

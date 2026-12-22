@@ -29,6 +29,7 @@ import '../screens/recovery_screen.dart';
 import '../screens/routes_screen.dart';
 import '../screens/routine_edit_screen.dart';
 import '../screens/routines_screen.dart';
+import '../screens/run_screen.dart';
 import '../screens/session_screen.dart';
 import '../screens/start_sheet.dart';
 import '../screens/awards_screen.dart';
@@ -39,9 +40,11 @@ import '../screens/timeline_screen.dart';
 import '../screens/tool_detail_screen.dart';
 import '../screens/tools_screen.dart';
 import '../screens/train_screen.dart';
+import '../screens/wellness_screen.dart';
 import '../screens/workout_view_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
 import '../services/auto_backup.dart';
+import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
 import '../services/health_steps.dart';
 import '../services/incoming_share.dart';
@@ -91,6 +94,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     'nutrition',
   };
 
+  static const _noParty = {'session', 'run'};
   static const _pillSpace = 68.0;
   static const _firstAwardWait = Duration(milliseconds: 4000);
   static const _nextAwardWait = Duration(milliseconds: 6000);
@@ -391,10 +395,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   bool _still(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
+  double _navSide(BuildContext context) => MediaQuery.sizeOf(context).width < 360 ? 6 : 24;
+
   Rect _snowBar(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final bottom = size.height - 18 - MediaQuery.viewPaddingOf(context).bottom;
-    return Rect.fromLTRB(24, bottom - _NavBarState.height, size.width - 24, bottom);
+    final side = _navSide(context);
+    return Rect.fromLTRB(side, bottom - _NavBarState.height, size.width - side, bottom);
   }
 
   void _queueCelebration() {
@@ -402,13 +409,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       _celebratedOne = false;
       return;
     }
-    if (_celebrating != null || _awardWait != null || fit.route == 'session') return;
+    if (_celebrating != null || _awardWait != null || _noParty.contains(fit.route)) return;
     final ready = prepareMedalSpin(fit.nextCelebration!);
     _awardWait = Timer(_celebratedOne ? _nextAwardWait : _firstAwardWait, () async {
       await ready.timeout(const Duration(milliseconds: 400), onTimeout: () {});
       final next = fit.nextCelebration;
       _awardWait = null;
-      if (!mounted || next == null || fit.route == 'session') return;
+      if (!mounted || next == null || _noParty.contains(fit.route)) return;
       setState(() => _celebrating = next);
     });
   }
@@ -429,7 +436,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         state == AppLifecycleState.detached) {
       fit.persistNow();
     }
-    if (state == AppLifecycleState.paused) AutoBackup.instance.onLeave();
+    if (state == AppLifecycleState.paused) {
+      AutoBackup.instance.onLeave();
+      DriveBackup.instance.onLeave();
+    }
     if (state == AppLifecycleState.resumed) {
       AutoBackup.instance.onBack();
       fit.rollNutritionDay();
@@ -545,8 +555,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                 if (!wide) Positioned.fill(child: IgnorePointer(child: SnowLayer(active: _snowing(context), still: _still(context), bar: _snowBar(context), front: false))),
                 if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[
                   Positioned(
-                    left: 24,
-                    right: 24,
+                    left: _navSide(context),
+                    right: _navSide(context),
                     bottom: 18 + MediaQuery.viewPaddingOf(context).bottom,
                     child: RepaintBoundary(
                       child: Directionality(textDirection: TextDirection.ltr, child: _NavBar()),
@@ -576,7 +586,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                   Positioned.fill(
                     child: StartCountdown(key: ValueKey(fit.countdownUntil), until: fit.countdownUntil!),
                   ),
-                if (fit.route != 'session' && _celebrating != null)
+                if (!_noParty.contains(fit.route) && _celebrating != null)
                   Positioned.fill(
                     child: AwardCelebration(
                       key: ValueKey(_celebrating),
@@ -767,6 +777,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return RecoveryScreen();
       case 'routes':
         return const RoutesScreen();
+      case 'run':
+        return const RunScreen();
+      case 'wellness':
+        return const WellnessScreen();
       case 'health':
         return const HealthScreen();
       case 'note-edit':
@@ -1436,7 +1450,7 @@ class _Sidebar extends StatelessWidget {
             ),
             const SizedBox(width: 11),
             Expanded(
-              child: Text('GymMane',
+              child: Text('StrideLift',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4)),

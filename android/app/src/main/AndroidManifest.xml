@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
@@ -15,6 +16,9 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.health.READ_STEPS"/>
     <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE"/>
     <uses-permission android:name="android.permission.health.READ_HEART_RATE"/>
@@ -40,13 +44,14 @@
     <uses-feature android:name="android.hardware.type.watch" android:required="false"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <uses-feature android:name="android.hardware.nfc" android:required="false"/>
+    <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
     <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
     <uses-feature android:name="android.software.companion_device_setup" android:required="false"/>
     <uses-feature android:name="android.hardware.sensor.heartrate" android:required="false"/>
 
     <application
-        android:label="GymMane"
+        android:label="StrideLift"
         android:name=".GymManeApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -128,7 +133,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -144,7 +149,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_light"
             android:roundIcon="@mipmap/ic_launcher_light"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -160,7 +165,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_sand"
             android:roundIcon="@mipmap/ic_launcher_sand"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -176,7 +181,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_graphite"
             android:roundIcon="@mipmap/ic_launcher_graphite"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -192,7 +197,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_sage"
             android:roundIcon="@mipmap/ic_launcher_sage"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -208,7 +213,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_night"
             android:roundIcon="@mipmap/ic_launcher_night"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -224,7 +229,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_material"
             android:roundIcon="@mipmap/ic_launcher_material"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -240,7 +245,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_medal"
             android:roundIcon="@mipmap/ic_launcher_medal"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -256,7 +261,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_glass"
             android:roundIcon="@mipmap/ic_launcher_glass"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -272,7 +277,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_stopwatch"
             android:roundIcon="@mipmap/ic_launcher_stopwatch"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -288,7 +293,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_marble"
             android:roundIcon="@mipmap/ic_launcher_marble"
-            android:label="GymMane"
+            android:label="StrideLift"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

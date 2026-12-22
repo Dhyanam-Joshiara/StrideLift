@@ -261,7 +261,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gymPassShow => 'Đưa ra ở cửa';
 
   @override
-  String get gymPassPrivate => 'Chỉ lưu trên điện thoại của bạn. Không tải gì lên.';
+  String get gymPassPrivate => 'Stays on your phone, and in your own Google Drive if you turn on backup.';
 
   @override
   String get gymPassColor => 'Màu';
@@ -1383,7 +1383,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Chọn bản sao lưu .zip (hoặc .json cũ hơn) đã xuất từ GymMane. Thao tác này thay thế dữ liệu hiện tại, kể cả ảnh và video.';
+      'Chọn bản sao lưu .zip (hoặc .json cũ hơn) đã xuất từ StrideLift. Thao tác này thay thế dữ liệu hiện tại, kể cả ảnh và video.';
 
   @override
   String get import => 'Nhập';
@@ -1425,7 +1425,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'Giới thiệu GymMane';
+  String get aboutGymmane => 'Giới thiệu StrideLift';
 
   @override
   String get yourProfile => 'HỒ SƠ CỦA BẠN';
@@ -1770,11 +1770,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get freeForeverWhy => 'Không thuê bao, không quảng cáo, không có gì bị khóa sau tường phí.';
 
   @override
-  String get fullyOffline => 'Hoàn toàn ngoại tuyến';
+  String get fullyOffline => 'Private by default';
 
   @override
   String get fullyOfflineWhy =>
-      'Không tài khoản, không máy chủ. Dữ liệu tập luyện không bao giờ rời khỏi điện thoại này.';
+      'No account and no servers of ours. Your data stays on this phone unless you turn on backup to your own Google Drive.';
 
   @override
   String get yoursToTake => 'Dữ liệu là của bạn';
@@ -1836,7 +1836,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get welcomeBlurb =>
-      'Mọi thứ đều ở trên điện thoại của bạn. Không tài khoản, không cần internet, không phải trả tiền.';
+      'Lifting, running, food, sleep and mood in one place. Your data stays on your phone, and nothing costs money.';
 
   @override
   String get welcomeStart => 'BẮT ĐẦU';
@@ -1863,13 +1863,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onbPhotoWhy =>
-      'Không bắt buộc. Ảnh chỉ nằm trên điện thoại và bạn có thể đổi bất cứ lúc nào trong hồ sơ.';
+      'Optional. It stays on your phone and in your own backups. You can change it any time from your profile.';
 
   @override
   String get onbPhotoLater => 'ĐỂ SAU';
 
   @override
-  String get onbNameWhy => 'Chỉ dùng để chào bạn. Tên không bao giờ rời khỏi điện thoại.';
+  String get onbNameWhy => 'Only used to greet you. It stays on your phone and in your own backups.';
 
   @override
   String get onbBodyTitle => 'Vài con số';
@@ -1982,7 +1982,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hrStrapForgetTitle => 'Forget this monitor?';
 
   @override
-  String get hrStrapForgetBody => 'GymMane will stop reading its heart rate during workouts.';
+  String get hrStrapForgetBody => 'StrideLift will stop reading its heart rate during workouts.';
 
   @override
   String get hrStrapForget => 'Forget';
@@ -2237,7 +2237,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane không bao giờ kết nối với AI. Bạn lấy danh sách bài tập ra, dán vào trợ lý mà bạn vẫn dùng, rồi mang câu trả lời của nó trở lại. Không gì tự rời khỏi điện thoại.';
+      'StrideLift never talks to an AI. You take your exercise list out, you paste it into whatever assistant you already use, and you bring its answer back in.';
 
   @override
   String aiMissing(int n) {
@@ -2266,7 +2266,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get awardFirstStepName => 'Bước đầu tiên';
 
   @override
-  String get awardFirstStepLine => 'Chào mừng đến với GymMane. Huy chương này là quà tặng.';
+  String get awardFirstStepLine => 'Chào mừng đến với StrideLift. Huy chương này là quà tặng.';
 
   @override
   String get awardFirstWorkoutName => 'Buổi tập đầu tiên';
@@ -3012,7 +3012,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: mở tệp bằng GymMane để thêm vào.';
+    return '$name: mở tệp bằng StrideLift để thêm vào.';
   }
 
   @override
@@ -3020,7 +3020,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importPasteHint =>
-      'Dán giáo án tập vào đây: giáo án được chia sẻ từ GymMane, câu trả lời của AI, JSON hoặc CSV.';
+      'Dán giáo án tập vào đây: giáo án được chia sẻ từ StrideLift, câu trả lời của AI, JSON hoặc CSV.';
 
   @override
   String get pasteAction => 'Dán';
@@ -3048,11 +3048,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'Không có gì ở đây mà GymMane có thể nhập';
+  String get nothingToImport => 'Không có gì ở đây mà StrideLift có thể nhập';
 
   @override
   String get aiStepCopy =>
-      'Sao chép yêu cầu. Nó chứa danh sách bài tập của bạn và định dạng mà GymMane đọc được.';
+      'Sao chép yêu cầu. Nó chứa danh sách bài tập của bạn và định dạng mà StrideLift đọc được.';
 
   @override
   String get aiStepAsk =>
@@ -3217,7 +3217,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Gửi cho bạn tập, bạn bè hoặc gia đình. Họ sẽ nhận một tệp nhỏ mở được bằng GymMane và thêm vào chỉ với một lần chạm, kèm các hiệp và mức tạ.';
+      'Gửi cho bạn tập, bạn bè hoặc gia đình. Họ sẽ nhận một tệp nhỏ mở được bằng StrideLift và thêm vào chỉ với một lần chạm, kèm các hiệp và mức tạ.';
 
   @override
   String get removedFromRoutine => 'Đã gỡ khỏi giáo án tập';
@@ -3371,7 +3371,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stepsInfoLocal =>
-      'Số bước chỉ nằm trên điện thoại của bạn. GymMane không bao giờ kết nối internet.';
+      'Your steps stay on your phone, and in your own Google Drive if you turn on backup.';
 
   @override
   String get stepsInfoOff => 'Tắt bất cứ lúc nào trong Cài đặt hoặc trong Health Connect.';
@@ -3729,7 +3729,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appIcon => 'Biểu tượng ứng dụng';
 
   @override
-  String get appIconHint => 'GymMane trông thế nào trên màn hình chính';
+  String get appIconHint => 'StrideLift trông thế nào trên màn hình chính';
 
   @override
   String get appIconColors => 'Màu sắc';
@@ -4929,7 +4929,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Cách đơn giản để ghi bữa ăn, nước, đạm và thực phẩm bổ sung ngay cạnh các buổi tập. GymMane trước hết là ứng dụng tập gym: Dinh dưỡng có mặt để bạn giữ mọi thứ ở một chỗ, không phải để thay thế một ứng dụng ăn kiêng chuyên dụng.';
+      'Cách đơn giản để ghi bữa ăn, nước, đạm và thực phẩm bổ sung ngay cạnh các buổi tập. StrideLift trước hết là ứng dụng tập gym: Dinh dưỡng có mặt để bạn giữ mọi thứ ở một chỗ, không phải để thay thế một ứng dụng ăn kiêng chuyên dụng.';
 
   @override
   String get nutritionAboutScanTitle => 'Không bao giờ quét mã';
@@ -4943,7 +4943,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Hơn 500 thực phẩm có ảnh đi kèm sẵn trong ứng dụng. Bạn có thể tự thêm, đổi ảnh và sửa giá trị của chúng. Tất cả đều nằm trên điện thoại của bạn, như phần còn lại của GymMane.';
+      'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, and in your own Google Drive if you turn on backup.';
 
   @override
   String get nutritionAboutBetaTitle => 'Vẫn đang beta';
@@ -5035,7 +5035,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Đánh dấu trong GymMane sau khi bạn đã dùng.';
+  String get notifSuppTap => 'Đánh dấu trong StrideLift sau khi bạn đã dùng.';
 
   @override
   String get suppNoneToday => 'Hôm nay không cần dùng gì.';
@@ -5421,7 +5421,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pdfExport => 'Xuất dạng PDF';
 
   @override
-  String get pdfFooter => 'Miễn phí, mã nguồn mở và ngoại tuyến';
+  String get pdfFooter => 'Free and open source';
 
   @override
   String get shakeTag => 'Đây là shake';
@@ -5830,7 +5830,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get healthPickHint =>
-      'Chọn những gì cần lấy từ Health Connect. Android sẽ hỏi một lần cho từng mục. Dữ liệu chỉ được đọc và không bao giờ rời khỏi điện thoại của bạn.';
+      'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read. It stays on your phone, and in your own Google Drive if you turn on backup.';
 
   @override
   String get healthGroupHeart => 'Tim';
@@ -5933,7 +5933,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Sắp xếp các bậc từ dễ nhất đến khó nhất. Khi bạn tập 3 hiệp 8 lần lặp hai buổi liên tiếp (5 với các bài chậm), GymMane sẽ đề xuất bậc tiếp theo.';
+      'Sắp xếp các bậc từ dễ nhất đến khó nhất. Khi bạn tập 3 hiệp 8 lần lặp hai buổi liên tiếp (5 với các bài chậm), StrideLift sẽ đề xuất bậc tiếp theo.';
 
   @override
   String get ladderBuiltIn =>
@@ -6931,14 +6931,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane miễn phí và sẽ luôn như vậy, không quảng cáo và không có gì bị giấu.\n\nNếu ứng dụng giúp ích cho việc tập luyện của bạn, mời tôi một ly cà phê sẽ làm tôi vui cả ngày ☕\nCòn nếu không thể, đừng lo: một ngôi sao trên GitHub cũng vậy ⭐';
+      'StrideLift miễn phí và sẽ luôn như vậy, không quảng cáo và không có gì bị giấu.\n\nNếu ứng dụng giúp ích cho việc tập luyện của bạn, mời tôi một ly cà phê sẽ làm tôi vui cả ngày ☕\nCòn nếu không thể, đừng lo: một ngôi sao trên GitHub cũng vậy ⭐';
 
   @override
   String get perfSetting => 'Hiệu năng';
 
   @override
   String get perfSheetHint =>
-      'GymMane dùng bao nhiêu tài nguyên điện thoại. Bạn có thể thay đổi từng phần bên dưới.';
+      'StrideLift dùng bao nhiêu tài nguyên điện thoại. Bạn có thể thay đổi từng phần bên dưới.';
 
   @override
   String get perfLite => 'Tiết kiệm';
@@ -7503,7 +7503,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'Khi bạn bắt đầu buổi tập, GymMane sẽ điền bước tiếp theo cho từng bài tập. Với Thêm lần lặp, bạn thêm một lần lặp mỗi hiệp cho đến 12, sau đó mức tạ tăng lên và bạn bắt đầu lại từ 8. Bạn vẫn có thể điều chỉnh từng bài tập trong trang của nó.';
+      'Khi bạn bắt đầu buổi tập, StrideLift sẽ điền bước tiếp theo cho từng bài tập. Với Thêm lần lặp, bạn thêm một lần lặp mỗi hiệp cho đến 12, sau đó mức tạ tăng lên và bạn bắt đầu lại từ 8. Bạn vẫn có thể điều chỉnh từng bài tập trong trang của nó.';
 
   @override
   String get noteFolders => 'Thư mục';
@@ -7761,7 +7761,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mealAiTitle => 'Bữa ăn với AI';
 
   @override
-  String get mealAiSubtitle => 'Dùng được với mọi chatbot. Ứng dụng vẫn ngoại tuyến.';
+  String get mealAiSubtitle => 'Works with any chatbot. The app itself never contacts one.';
 
   @override
   String get mealAiStepAsk => 'Hỏi';
@@ -7987,7 +7987,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cho những máy hiển thị chữ bị lỗi. Hiệu ứng mờ vẫn giữ, vài hiệu ứng sẽ đơn giản hơn';
 
   @override
-  String get gfxRestartTitle => 'Khởi động lại GymMane?';
+  String get gfxRestartTitle => 'Khởi động lại StrideLift?';
 
   @override
   String get gfxRestartBody =>
@@ -8082,7 +8082,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wearSyncNow => 'Đồng bộ ngay';
 
   @override
-  String get wearSyncHow => 'Trên điện thoại, bật Cài đặt › Đồng hồ Wear OS và mở GymMane trên cả hai.';
+  String get wearSyncHow => 'Trên điện thoại, bật Cài đặt › Đồng hồ Wear OS và mở StrideLift trên cả hai.';
 
   @override
   String get routinesOrder => 'Sắp xếp giáo án';
@@ -8476,13 +8476,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get watchSubtitle => 'Giáo án trên cổ tay, buổi tập quay về điện thoại';
 
   @override
-  String get watchPoint1 => 'Cài GymMane lên đồng hồ';
+  String get watchPoint1 => 'Cài StrideLift lên đồng hồ';
 
   @override
   String get watchPoint1Body => 'Cùng một ứng dụng như trên điện thoại. Chạm để xem hướng dẫn cài.';
 
   @override
-  String get watchPoint2 => 'Mở GymMane trên cả hai';
+  String get watchPoint2 => 'Mở StrideLift trên cả hai';
 
   @override
   String get watchPoint2Body =>
@@ -8510,13 +8510,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get watchSearching => 'Đang tìm đồng hồ…';
 
   @override
-  String get watchSearchingHint => 'Mở GymMane trên đồng hồ nếu chưa mở.';
+  String get watchSearchingHint => 'Mở StrideLift trên đồng hồ nếu chưa mở.';
 
   @override
   String get watchBluetoothOff => 'Bluetooth đang tắt.';
 
   @override
-  String get watchNotFound => 'Không thấy đồng hồ. Mở GymMane trên đồng hồ rồi thử lại.';
+  String get watchNotFound => 'Không thấy đồng hồ. Mở StrideLift trên đồng hồ rồi thử lại.';
 
   @override
   String get watchNever => 'Chưa đồng bộ.';
@@ -8591,7 +8591,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get qsAdded => 'Đã thêm';
 
   @override
-  String get qsManual => 'Kéo Cài đặt nhanh xuống, chạm vào bút chì và kéo ô GymMane vào các ô của bạn.';
+  String get qsManual => 'Kéo Cài đặt nhanh xuống, chạm vào bút chì và kéo ô StrideLift vào các ô của bạn.';
 
   @override
   String get qsPassUse => 'Mở từ Cài đặt nhanh';
@@ -9338,7 +9338,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scannerTitle => 'GymMane Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scannerKicker => 'Community app · not part of StrideLift';
 
   @override
   String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
@@ -9430,7 +9430,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get aiSetting => 'Features with AI';
 
   @override
-  String get importPasteHintNoAi => 'Paste a routine here: one shared from GymMane, JSON or CSV.';
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from StrideLift, JSON or CSV.';
 
   @override
   String get momentAddNote => 'Add a note';
@@ -10461,4 +10461,395 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get runTitle => 'Run & sports';
+
+  @override
+  String get runHomeStart => 'Run, walk, hike or ride with GPS';
+
+  @override
+  String runHomeWeek(String distance) {
+    return '$distance in the last 7 days';
+  }
+
+  @override
+  String get runStart => 'Start';
+
+  @override
+  String get runPause => 'Pause';
+
+  @override
+  String get runResume => 'Resume';
+
+  @override
+  String get runFinish => 'Hold to finish';
+
+  @override
+  String get runDiscard => 'Discard';
+
+  @override
+  String get runDiscardTitle => 'Discard this activity?';
+
+  @override
+  String get runDiscardBody => 'The route and time recorded so far will be deleted.';
+
+  @override
+  String get runRun => 'Run';
+
+  @override
+  String get runWalk => 'Walk';
+
+  @override
+  String get runHike => 'Hike';
+
+  @override
+  String get runRide => 'Ride';
+
+  @override
+  String get runDistance => 'Distance';
+
+  @override
+  String get runTime => 'Time';
+
+  @override
+  String get runPaceNow => 'Pace now';
+
+  @override
+  String get runPaceAvg => 'Average pace';
+
+  @override
+  String get runSpeedNow => 'Speed now';
+
+  @override
+  String get runSpeedAvg => 'Average speed';
+
+  @override
+  String get runSplit => 'Last km';
+
+  @override
+  String get runSearching => 'Looking for GPS';
+
+  @override
+  String get runGpsGood => 'GPS ready';
+
+  @override
+  String get runGpsWeak => 'Weak GPS signal';
+
+  @override
+  String get runPaused => 'Paused';
+
+  @override
+  String get runRecording => 'Recording';
+
+  @override
+  String get runRecovered => 'We saved your activity. Resume it or finish it now.';
+
+  @override
+  String get runDenied => 'Allow location access to record your route.';
+
+  @override
+  String get runBlocked => 'Location is blocked. Turn it on in the app\'s settings.';
+
+  @override
+  String get runServiceOff => 'Turn on your phone\'s location to start.';
+
+  @override
+  String get runOpenSettings => 'Open settings';
+
+  @override
+  String get runTooShort => 'Too short to save';
+
+  @override
+  String get runIntro => 'Your route is recorded even with the screen off. It is stored on your phone.';
+
+  @override
+  String get runNotifText => 'Recording your route';
+
+  @override
+  String get runLogSport => 'Log another sport';
+
+  @override
+  String get runLogHint => 'For anything you did without GPS';
+
+  @override
+  String get runLogDuration => 'Duration';
+
+  @override
+  String get runLogDistance => 'Distance (optional)';
+
+  @override
+  String get runLogWhen => 'Finished';
+
+  @override
+  String get runLogSave => 'Save activity';
+
+  @override
+  String get runLogged => 'Activity saved';
+
+  @override
+  String runKmSpoken(int km, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      km,
+      locale: localeName,
+      other: '$km kilometres',
+      one: '1 kilometre',
+    );
+    return '$_temp0. Last one in $time.';
+  }
+
+  @override
+  String get wellTitle => 'Sleep & mood';
+
+  @override
+  String get wellMoodAsk => 'How do you feel today?';
+
+  @override
+  String get wellMood1 => 'Awful';
+
+  @override
+  String get wellMood2 => 'Low';
+
+  @override
+  String get wellMood3 => 'Okay';
+
+  @override
+  String get wellMood4 => 'Good';
+
+  @override
+  String get wellMood5 => 'Great';
+
+  @override
+  String get wellSleep => 'Sleep';
+
+  @override
+  String get wellMood => 'Mood';
+
+  @override
+  String get wellLogSleep => 'Log last night';
+
+  @override
+  String get wellEditSleep => 'Edit sleep';
+
+  @override
+  String get wellBed => 'Fell asleep';
+
+  @override
+  String get wellWake => 'Woke up';
+
+  @override
+  String get wellQuality => 'How well did you sleep?';
+
+  @override
+  String get wellNote => 'Note';
+
+  @override
+  String get wellNoteHint => 'Anything worth remembering';
+
+  @override
+  String get wellSave => 'Save';
+
+  @override
+  String get wellDelete => 'Delete';
+
+  @override
+  String get wellGoal => 'Sleep goal';
+
+  @override
+  String get wellNoSleep => 'No sleep logged yet';
+
+  @override
+  String get wellAverage => '7-day average';
+
+  @override
+  String get wellLast14 => 'Last 14 days';
+
+  @override
+  String get wellRecent => 'Recent';
+
+  @override
+  String wellHours(int h, int m) {
+    return '${h}h ${m}m';
+  }
+
+  @override
+  String get wellSleepBad => 'Wake-up time must be after you fell asleep';
+
+  @override
+  String get moodTagEnergised => 'Energised';
+
+  @override
+  String get moodTagCalm => 'Calm';
+
+  @override
+  String get moodTagFocused => 'Focused';
+
+  @override
+  String get moodTagStressed => 'Stressed';
+
+  @override
+  String get moodTagTired => 'Tired';
+
+  @override
+  String get moodTagSore => 'Sore';
+
+  @override
+  String get moodTagAnxious => 'Anxious';
+
+  @override
+  String get moodTagUnwell => 'Unwell';
+
+  @override
+  String get coachTitle => 'Coach';
+
+  @override
+  String get coachRest => 'Take a recovery day';
+
+  @override
+  String get coachRestBody =>
+      'A walk, some stretching and an early night will help more than another hard session.';
+
+  @override
+  String get coachLight => 'Train, but keep it light';
+
+  @override
+  String get coachLightBody => 'Drop a set or two and stop well before failure.';
+
+  @override
+  String get coachReady => 'You\'re good to go';
+
+  @override
+  String coachReadyBody(String focus) {
+    return 'Best pick today: $focus.';
+  }
+
+  @override
+  String get coachShortSleep => 'Short sleep';
+
+  @override
+  String get coachGoodSleep => 'Slept well';
+
+  @override
+  String get coachLowMood => 'Low mood';
+
+  @override
+  String get coachTiredMuscles => 'Muscles still recovering';
+
+  @override
+  String get coachFreshMuscles => 'Muscles recovered';
+
+  @override
+  String coachLongStreak(int days) {
+    return '$days training days in a row';
+  }
+
+  @override
+  String get coachBigLegs => 'Legs worked hard recently';
+
+  @override
+  String get coachRunBuild => 'Room for a run this week';
+
+  @override
+  String get coachRunLimit => 'Running more than usual';
+
+  @override
+  String get driveTitle => 'Google Drive backup';
+
+  @override
+  String get driveHint =>
+      'Keeps a copy in your own Google Drive, in a private folder that only this app can open.';
+
+  @override
+  String get driveConnect => 'Connect Google Drive';
+
+  @override
+  String get driveConnected => 'Google Drive connected';
+
+  @override
+  String get driveDaily => 'Back up every day';
+
+  @override
+  String get driveDailyHint =>
+      'Runs when you leave the app and something changed. The last 7 copies from this phone are kept.';
+
+  @override
+  String get driveNow => 'Back up now';
+
+  @override
+  String get driveNever => 'No backup yet';
+
+  @override
+  String driveLast(String when) {
+    return 'Last backup $when';
+  }
+
+  @override
+  String get driveSaved => 'Backed up to Google Drive';
+
+  @override
+  String get driveNothing => 'Nothing to back up yet';
+
+  @override
+  String get driveCopies => 'Saved copies';
+
+  @override
+  String get driveThisPhone => 'This phone';
+
+  @override
+  String get driveOtherPhone => 'Another install';
+
+  @override
+  String get driveRestore => 'Restore';
+
+  @override
+  String get driveRestoreTitle => 'Restore this backup?';
+
+  @override
+  String driveRestoreBody(String when) {
+    return 'Everything in the app is replaced with the copy from $when.';
+  }
+
+  @override
+  String get driveRestored => 'Backup restored';
+
+  @override
+  String get driveDisconnect => 'Disconnect';
+
+  @override
+  String get driveDisconnectHint => 'Stops backing up. Saved copies stay in your Drive.';
+
+  @override
+  String get driveSignedOut => 'Google Drive is not connected. Try connecting again.';
+
+  @override
+  String get driveOffline => 'Couldn\'t reach Google Drive. Check your internet connection.';
+
+  @override
+  String get driveFull => 'Your Google Drive is full. Free some space and try again.';
+
+  @override
+  String get driveBlocked =>
+      'Google refused access. Drive backup may not be set up for this version of the app.';
+
+  @override
+  String get driveFailed => 'The backup didn\'t finish. Try again.';
+
+  @override
+  String get onbRestoreDrive => 'Restore from Google Drive';
+
+  @override
+  String get basedOn => 'Based on';
+
+  @override
+  String get basedOnLine => 'GymMane by InlitX';
+
+  @override
+  String get licenceTitle => 'Licence';
+
+  @override
+  String get licenceLine => 'GNU GPL 3.0, no warranty';
+
+  @override
+  String get supportNote =>
+      'StrideLift is free, with no ads and nothing locked. Bug reports and ideas are welcome on GitHub.';
 }

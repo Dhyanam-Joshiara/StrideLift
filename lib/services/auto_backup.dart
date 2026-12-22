@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:sync/sync.dart';
@@ -299,10 +298,7 @@ class AutoBackup extends ChangeNotifier {
   Future<bool> _write(bool force) async {
     fit.persistNow();
     final state = localSyncState();
-    final crc = getCrc32(utf8.encode(jsonEncode({
-      for (final e in state.entries)
-        if (!syncLocalOnly(e.key)) e.key: e.value,
-    })));
+    final crc = stateCrc(state);
     if (!force && crc == _lastCrc && lastAt != null) {
       lastAt = DateTime.now();
       return true;

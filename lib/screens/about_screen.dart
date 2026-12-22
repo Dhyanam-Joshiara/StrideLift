@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../brand.dart';
 import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
@@ -11,12 +12,7 @@ import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
 import '../widgets/ui_kit.dart';
 
-const kAppVersion = '2.9.0';
-const _kAuthor = 'InlitX';
-const _kAuthorUrl = 'https://github.com/InlitX';
-const _kRepoUrl = 'https://github.com/InlitX/GymMane';
-const _kKofiUrl = 'https://ko-fi.com/inlitx';
-const _kMail = 'inlitxx@gmail.com';
+const _kLicenceUrl = 'https://www.gnu.org/licenses/gpl-3.0.html';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key, this.embedded = false});
@@ -62,7 +58,7 @@ class AboutScreen extends StatelessWidget {
           (PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
           kIsWeb
               ? (PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
-              : (PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
+              : (PhosphorIconsRegular.shieldCheck, t.fullyOffline, t.fullyOfflineWhy),
           (PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
         ]) ...[
           _promise(gc, icon, title, why),
@@ -85,13 +81,13 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 26),
         _sectionLabel(gc, t.aboutContact),
         const SizedBox(height: 10),
-        _link(gc, PhosphorIconsRegular.heart, t.madeWithLoveBy, _kAuthor, _kAuthorUrl),
+        _link(gc, PhosphorIconsRegular.heart, t.basedOn, t.basedOnLine, kUpstreamUrl),
         const SizedBox(height: 10),
-        _link(gc, PhosphorIconsRegular.envelopeSimple, t.writeToMe, _kMail, 'mailto:$_kMail'),
-        const SizedBox(height: 10),
-        _link(gc, PhosphorIconsRegular.githubLogo, t.sourceCode, 'InlitX/GymMane', _kRepoUrl),
-        const SizedBox(height: 10),
-        _link(gc, PhosphorIconsRegular.coffee, t.buyCoffee, 'ko-fi.com/inlitx', _kKofiUrl),
+        if (kRepoUrl.isNotEmpty) ...[
+          _link(gc, PhosphorIconsRegular.githubLogo, t.sourceCode, kAppName, kRepoUrl),
+          const SizedBox(height: 10),
+        ],
+        _link(gc, PhosphorIconsRegular.scroll, t.licenceTitle, t.licenceLine, _kLicenceUrl),
       ];
 
   Widget _sectionLabel(GymColors gc, String label) => Padding(
@@ -151,7 +147,7 @@ class AboutScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('GymMane',
+                Text('StrideLift',
                     style: AppTheme.f(33, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.5)),
                 const SizedBox(height: 10),
                 Container(

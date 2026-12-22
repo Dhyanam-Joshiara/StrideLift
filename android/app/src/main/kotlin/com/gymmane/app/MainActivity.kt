@@ -153,7 +153,7 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "ongoing" -> {
-                    if (on) WearOngoing.start(this, call.argument<String>("title") ?: "GymMane") else WearOngoing.stop(this)
+                    if (on) WearOngoing.start(this, call.argument<String>("title") ?: "StrideLift") else WearOngoing.stop(this)
                     result.success(null)
                 }
                 else -> result.notImplemented()
@@ -478,7 +478,7 @@ class MainActivity : FlutterActivity() {
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, name)
                 put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/GymMane")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/StrideLift")
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
             val resolver = contentResolver
@@ -493,7 +493,7 @@ class MainActivity : FlutterActivity() {
 
         val dir = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
-            "GymMane",
+            "StrideLift",
         )
         if (!dir.exists() && !dir.mkdirs()) return false
         val file = File(dir, name)

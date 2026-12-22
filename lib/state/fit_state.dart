@@ -27,6 +27,8 @@ import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/recovery.dart';
+import '../models/route_track.dart';
+import '../models/wellness.dart';
 import '../models/workout.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
@@ -42,6 +44,7 @@ import '../services/notif_sound.dart';
 import '../services/progress_reminder.dart';
 import '../services/plan_share.dart';
 import '../services/rest_alarm.dart';
+import '../services/run_tracker.dart';
 import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
@@ -49,6 +52,7 @@ import '../services/workout_import.dart';
 
 export '../models/day_clock.dart';
 
+part 'activity_state.dart';
 part 'awards_state.dart';
 part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
@@ -69,10 +73,11 @@ part 'stats_state.dart';
 part 'steps_state.dart';
 part 'timeline_state.dart';
 part 'tools_state.dart';
+part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
   FitState() {
     setLoad = loadOf;
   }
@@ -213,6 +218,7 @@ class FitState extends FitCore
       loadNutrition((data['nutrition'] as Map?)?.cast<String, dynamic>());
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
+      loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       _restoreLiveSession(data);
@@ -786,6 +792,7 @@ class FitState extends FitCore
         'nutrition': nutritionJson(),
         'steps': stepsJson(),
         'recovery': recoveryJson(),
+        'wellness': wellnessJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
         'health': healthJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
@@ -809,6 +816,11 @@ class FitState extends FitCore
         s.deload,
         for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
       ];
+
+  bool get hasRecords => [
+        sessions, routines, customExercises, notes, bodyweight, measures, shots, moments, foodLog, foods, waterLog,
+        supplements, recovery, sleepLog, moods,
+      ].any((list) => list.isNotEmpty);
 
   void clearWorkouts() {
     sessions.clear();
@@ -861,6 +873,7 @@ class FitState extends FitCore
     loadNutrition(null);
     loadSteps(null);
     loadRecovery(null);
+    loadWellness(null);
     recoveryLive = null;
     syncRecoveryNotice();
     loadHealth(null);
@@ -1098,6 +1111,7 @@ class FitState extends FitCore
     loadNutrition((map['nutrition'] as Map?)?.cast<String, dynamic>(), restored: restoredFoods);
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
+    loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     _seedCalculatorsFromProfile();
@@ -1277,7 +1291,7 @@ class FitState extends FitCore
     final recent = sessions.where((s) => s.date.isAfter(month)).length;
     final records = personalRecords.take(5).toList();
     final lines = <String>[
-      'GymMane · ${activePlace?.name ?? t.placeAll}',
+      'StrideLift · ${activePlace?.name ?? t.placeAll}',
       t.planAboutMe,
       '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
       '- ${t.planDays(weeklyTarget)}',

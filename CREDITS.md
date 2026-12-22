@@ -1,5 +1,11 @@
 # Credits
 
+## GymMane
+
+StrideLift is based on GymMane by InlitX, https://github.com/InlitX/GymMane, under
+GPL-3.0-only with the attribution term in [ADDITIONAL_TERMS.md](ADDITIONAL_TERMS.md).
+The app icon, exercise and food libraries, body map and most screens come from it.
+
 ## Exercise illustrations
 
 The exercise art in `assets/art/` comes from

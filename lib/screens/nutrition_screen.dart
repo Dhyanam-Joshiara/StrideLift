@@ -8,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../brand.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/nutrition.dart';

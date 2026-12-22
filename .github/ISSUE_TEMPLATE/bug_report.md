@@ -13,7 +13,7 @@ labels: bug
 **Your phone** (model + Android version):
 
 
-**GymMane version** (Settings › About GymMane):
+**StrideLift version** (Settings › About StrideLift):
 
 
 **Photo or video** (if you can, drag it here):

@@ -45,7 +45,7 @@ Future<void> sharePlanPdf(List<Routine> routines, {bool week = false}) async {
     final bytes = await buildPlanPdf(routines, week: week);
     final name = week ? 'plan' : _slug(fit.routineTitle(routines.first));
     final title = week ? sentenceCase(t.weeklyPlan) : fit.routineTitle(routines.first);
-    await shareFile('gymmane-${name.isEmpty ? 'plan' : name}.pdf', bytes, mime: 'application/pdf', subject: title);
+    await shareFile('stridelift-${name.isEmpty ? 'plan' : name}.pdf', bytes, mime: 'application/pdf', subject: title);
   } catch (_) {}
 }
 
@@ -192,7 +192,7 @@ class _PlanDoc {
   void _header(List<Routine> routines, {required bool week, required DateTime now}) {
     final logo = Rect.fromLTWH(_x(_margin, 26), _y, 26, 26);
     _add((c) => _logo(c, logo));
-    _text('GymMane', _st(14, weight: FontWeight.w900), _margin + 34, _y + 4, 140);
+    _text('StrideLift', _st(14, weight: FontWeight.w900), _margin + 34, _y + 4, 140);
     final who = [if (fit.profile.name.trim().isNotEmpty) fit.profile.name.trim(), t.shortDateYear(now)].join(' · ');
     _text(who, _st(9, color: _faint), _pageW - _margin - 220, _y + 8, 220, align: TextAlign.end);
     _y += 50;
@@ -587,7 +587,7 @@ class _PlanDoc {
     _logo(c, Rect.fromLTWH(_x(_margin, 12), y - 1, 12, 12));
     final brand = TextPainter(
       text: TextSpan(children: [
-        TextSpan(text: 'GymMane', style: _st(8.5, weight: FontWeight.w900)),
+        TextSpan(text: 'StrideLift', style: _st(8.5, weight: FontWeight.w900)),
         TextSpan(text: '  ·  ${t.pdfFooter}', style: _st(8, color: _faint)),
       ]),
       textDirection: _dir,
@@ -612,9 +612,9 @@ class _PlanDoc {
   }
 }
 
-const _author = 'InlitX';
-const _app = 'GymMane';
-const _site = 'https://github.com/InlitX/GymMane';
+const _author = 'StrideLift';
+const _app = 'StrideLift';
+const _site = 'Based on GymMane by InlitX';
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -646,7 +646,7 @@ String _xmp(String title, String subject, String keywords, String lang, DateTime
 <xmp:CreatorTool>$_app</xmp:CreatorTool>
 <xmp:CreateDate>${_isoDate(now)}</xmp:CreateDate>
 <xmp:ModifyDate>${_isoDate(now)}</xmp:ModifyDate>
-<pdf:Producer>$_app by $_author</pdf:Producer>
+<pdf:Producer>$_app</pdf:Producer>
 <pdf:Keywords>${_xml(keywords)}</pdf:Keywords>
 </rdf:Description>
 </rdf:RDF>
@@ -695,7 +695,7 @@ Uint8List _writePdf(List<(int, int, Uint8List)> pages, String title, DateTime no
   obj(2, '<< /Type /Pages /Kids [$kids] /Count $n >>');
   obj(3,
       '<< /Title ${utf16(title)} /Author ${utf16(_author)} /Subject ${utf16(subject)} /Keywords ${utf16(keywords)} '
-      '/Creator ${utf16('$_app · $_site')} /Producer ${utf16('$_app by $_author')} /CreationDate ($date) /ModDate ($date) >>');
+      '/Creator ${utf16('$_app · $_site')} /Producer ${utf16(_app)} /CreationDate ($date) /ModDate ($date) >>');
   obj(4, '<< /Type /Metadata /Subtype /XML /Length ${xmp.length} >>', xmp);
   for (var i = 0; i < n; i++) {
     final (pw, ph, data) = pages[i];

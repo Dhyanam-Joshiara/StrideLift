@@ -382,6 +382,8 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer, S
   return true;
 }
 
+int stateCrc(Map<String, dynamic> state) => getCrc32(utf8.encode(_stateKey(state)));
+
 String _stateKey(Map<String, dynamic> state) => jsonEncode({
       for (final e in state.entries)
         if (!syncLocalOnly(e.key)) e.key: e.value,

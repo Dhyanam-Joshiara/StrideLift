@@ -403,13 +403,14 @@ Future<void> showNutritionAbout(BuildContext context) => _sheet<void>(context, (
         point(PhosphorIconsRegular.lightbulb, gc.warn, t.nutritionAboutIdeasTitle, t.nutritionAboutBeta),
         const SizedBox(height: 24),
         PrimaryButton(label: t.nutritionAboutOk, onTap: () => Navigator.of(sheet).pop()),
-        const SizedBox(height: 10),
-        GhostButton(
+        if (kRepoUrl.isNotEmpty) const SizedBox(height: 10),
+        if (kRepoUrl.isNotEmpty)
+          GhostButton(
           label: t.nutritionAboutSuggest,
           icon: PhosphorIconsBold.githubLogo,
           onTap: () async {
             try {
-              await launchUrl(Uri.parse('https://github.com/InlitX/GymMane/issues'), mode: LaunchMode.externalApplication);
+              await launchUrl(Uri.parse('$kRepoUrl/issues'), mode: LaunchMode.externalApplication);
             } catch (_) {}
           },
         ),
