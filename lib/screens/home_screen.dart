@@ -387,7 +387,7 @@ class HomeScreen extends StatelessWidget {
         ? t.routineDoneToday
         : isRoutine
         ? [
-            t.exerciseCount(routine.exerciseIds.length),
+            fit.routineSize(routine),
             if (fit.rotating)
               t.rotationPlace(fit.rotationStep + 1, fit.rotationSteps.length)
             else if (today.length > 1)

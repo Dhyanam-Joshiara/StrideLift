@@ -517,6 +517,26 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
+                    onTap: fit.toggleSetHints,
+                    child: _prefRow(gc, PhosphorIconsRegular.trophy, t.setHintsSetting,
+                        TinySwitch(on: fit.setHints), hint: t.setHintsHint),
+                  ),
+                  _choiceRow(
+                    context,
+                    gc,
+                    PhosphorIconsRegular.clockCountdown,
+                    t.idleSetting,
+                    [
+                      for (final n in TrainingState.idleChoices)
+                        ('$n', n == 0 ? t.restOff : t.idleAfter(n),
+                            n == 0 ? PhosphorIconsRegular.prohibit : PhosphorIconsRegular.clockCountdown),
+                    ],
+                    () => '${fit.idleMinutes}',
+                    (v) => fit.setIdleMinutes(int.parse(v)),
+                    rowHint: t.idleSettingHint,
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleStartCountdown,
                     child: _prefRow(gc, PhosphorIconsRegular.timer, t.countdownSetting,
                         TinySwitch(on: fit.startCountdown), hint: t.countdownHint),
@@ -1142,6 +1162,8 @@ class SettingsScreen extends StatelessWidget {
         if (QuickTiles.available) (t.qsRow, PhosphorIconsRegular.squaresFour),
         (t.autoAdvance, PhosphorIconsRegular.skipForward),
         (t.autoHold, PhosphorIconsRegular.hourglassMedium),
+        (t.setHintsSetting, PhosphorIconsRegular.trophy),
+        (t.idleSetting, PhosphorIconsRegular.clockCountdown),
         (t.countdownSetting, PhosphorIconsRegular.timer),
         (t.keepScreenOn, PhosphorIconsRegular.sun),
         if (HeartStrap.available) (t.hrStrapSetting, PhosphorIconsRegular.heartbeat),

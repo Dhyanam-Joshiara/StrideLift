@@ -12,6 +12,7 @@ import 'services/auto_backup.dart';
 import 'services/drive_backup.dart';
 import 'services/device_kind.dart';
 import 'services/home_widget_bridge.dart';
+import 'services/idle_check.dart';
 import 'services/nutrition_widgets.dart';
 import 'services/live_recovery.dart';
 import 'services/run_photos.dart';
@@ -68,6 +69,7 @@ Future<void> main() async {
   _sessionSideEffects();
 
   if (watch) {
+    IdleCheck.instance.enabled = false;
     WearSurfaces.watch();
     unawaited(WearSync.instance.init());
     runApp(const WearApp());

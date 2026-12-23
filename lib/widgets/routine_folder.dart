@@ -172,7 +172,7 @@ class RoutineFolder extends StatelessWidget {
                         child: Text(
                           [
                             if (r.group.isNotEmpty && ago == null) r.group,
-                            t.exerciseCount(n),
+                            fit.routineSize(r),
                             if (ago != null) t.lastDoneAgo(ago),
                           ].join(' · '),
                           maxLines: 1,

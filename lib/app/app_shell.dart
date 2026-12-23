@@ -61,6 +61,7 @@ import '../services/run_tracker.dart';
 import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
 import '../services/health_steps.dart';
+import '../services/idle_check.dart';
 import '../services/incoming_share.dart';
 import '../services/meal_ai.dart';
 import '../services/nutrition_widgets.dart';
@@ -152,6 +153,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     SupplementReminder.instance.onOpen = _openSupplements;
     SupplementReminder.instance.listenTaken(fit.takeSupplementsOn);
     Motivation.instance.onOpen = _openFromNudge;
+    IdleCheck.instance.listen(fit.answerIdle);
     if (kIsWeb) {
       ServerLink.instance.onRemote = _remoteChanged;
       ServerLink.instance.start();
@@ -169,6 +171,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       final launched = await SupplementReminder.instance.launchIds();
       if (launched != null) _openSupplements(launched);
       await SupplementReminder.instance.takePending();
+      await fit.checkIdle();
       final nudged = await Motivation.instance.launchPage();
       if (nudged != null) _openFromNudge(nudged);
       if (await HealthSteps.takeUsage()) _showStepsInfo();
@@ -498,6 +501,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       fit.rollNutritionDay();
       NutritionWidgets.takePending();
       SupplementReminder.instance.takePending();
+      fit.checkIdle();
       fit.refreshAlarmPermission();
       fit.syncRest();
       fit.refreshWidgets();

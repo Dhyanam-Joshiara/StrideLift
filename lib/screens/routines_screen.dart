@@ -819,7 +819,7 @@ class RoutinesScreen extends StatelessWidget {
                       Text(
                         [
                           if (isNext) t.rotationNext,
-                          t.exerciseCount(r.exerciseIds.length),
+                          fit.routineSize(r),
                         ].join(' · '),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -867,7 +867,7 @@ class RoutinesScreen extends StatelessWidget {
           children: [
             const SheetHandle(),
             const SizedBox(height: 16),
-            SheetTitle(fit.routineTitle(r), subtitle: t.exerciseCount(r.exerciseIds.length)),
+            SheetTitle(fit.routineTitle(r), subtitle: fit.routineSize(r)),
             const SizedBox(height: 14),
             OptionGroup([
               if (!isNext)
@@ -1269,7 +1269,7 @@ void showTodayPlanMenu(BuildContext context, Routine r) {
         children: [
           const SheetHandle(),
           const SizedBox(height: 16),
-          SheetTitle(fit.routineTitle(r), subtitle: t.exerciseCount(r.exerciseIds.length)),
+          SheetTitle(fit.routineTitle(r), subtitle: fit.routineSize(r)),
           const SizedBox(height: 14),
           OptionGroup([
             if (fit.rotating)
@@ -1363,7 +1363,7 @@ void showRoutineMenu(BuildContext context, Routine r) {
     backgroundColor: Colors.transparent,
     builder: (sheet) => AppSheet(
         children: [
-          SheetTitle(fit.routineTitle(r), subtitle: t.exerciseCount(r.exerciseIds.length)),
+          SheetTitle(fit.routineTitle(r), subtitle: fit.routineSize(r)),
           const SizedBox(height: 14),
           OptionGroup([
             OptionItem(t.editEntry, icon: PhosphorIconsRegular.pencilSimple, onTap: () {

@@ -34,6 +34,7 @@ import '../widgets/nutrition_art.dart' show ValueLineChart;
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
+import '../widgets/strength_level_card.dart';
 import '../widgets/ui_kit.dart';
 import 'session_photos.dart';
 import 'share_sheet.dart';
@@ -2128,7 +2129,7 @@ class _StrengthCard extends StatelessWidget {
 
   Widget _relative(GymColors gc, ({double ratio, int level, double toNext}) rel) {
     return Semantics(
-      label: '${t.timesBodyweight(decimalText(rel.ratio.toStringAsFixed(2)))} · ${t.dotsLevelName(rel.level)}',
+      label: '${t.timesBodyweight(decimalText(rel.ratio.toStringAsFixed(2)))} · ${strengthLevelName(rel.level)}',
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2141,12 +2142,12 @@ class _StrengthCard extends StatelessWidget {
                   style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
             ),
             const SizedBox(width: 8),
-            Text(t.dotsLevelName(rel.level),
+            Text(strengthLevelName(rel.level),
                 style: AppTheme.f(12, weight: FontWeight.w700, color: gc.brass)),
           ]),
           const SizedBox(height: 7),
           Row(children: [
-            for (var i = 0; i < 5; i++) ...[
+            for (var i = 0; i < 4; i++) ...[
               if (i > 0) const SizedBox(width: 3),
               Expanded(
                 child: ClipRRect(
@@ -2734,8 +2735,15 @@ class _DaySheet extends StatelessWidget {
       danger: true,
     );
     if (!ok) return;
-    fit.deleteSession(s);
-    if (context.mounted && fit.sessionsOn(date).isEmpty) Navigator.of(context).pop();
+    final undo = fit.deleteSession(s);
+    if (!context.mounted) return;
+    showNotchToast(context, t.workoutDeleted,
+        icon: PhosphorIconsFill.trash,
+        accent: context.gc.danger,
+        action: t.undo,
+        onTap: undo,
+        duration: const Duration(seconds: 6));
+    if (fit.sessionsOn(date).isEmpty) Navigator.of(context).pop();
   }
 
   Future<void> _confirmResume(BuildContext context, LoggedSession s) async {
@@ -3238,15 +3246,24 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
         Semantics(
           button: true,
           label: t.removeSet,
-          child: GestureDetector(
+          child: Builder(builder: (context) => GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => fit.removeLoggedSet(s, e, i),
+            onTap: () {
+              final undo = fit.removeLoggedSet(s, e, i);
+              if (undo == null) return;
+              showNotchToast(context, t.setDeleted,
+                  icon: PhosphorIconsFill.trash,
+                  accent: context.gc.danger,
+                  action: t.undo,
+                  onTap: undo,
+                  duration: const Duration(seconds: 5));
+            },
             child: SizedBox(
               width: 36,
               height: 40,
               child: Icon(PhosphorIconsRegular.x, size: 14, color: gc.textTertiary),
             ),
-          ),
+          )),
         ),
       ],
     ),

@@ -8576,7 +8576,7 @@ const List<String> kStaples = [
   'wide-grip-lat-pulldown', 'fUBheHs', 'one-arm-dumbbell-row', 'eZyBC3j', 'face-pull', '7I6LNUG',
   'NJzBsGJ', 'dG7tG5y',
   'qXTaZnJ', '7zdxRTl', 'leg-extension', 'yn8yg1r', 'RRWFUcw',
-  'seated-leg-curl', 'C5jncD2', 'hip-thrust', 'dumbbell-hip-thrust', 'glute-bridge',
+  'seated-leg-curl', 'C5jncD2', 'wQ2c4XD', 'hip-thrust', 'dumbbell-hip-thrust', 'glute-bridge',
   'ykUOVze', 'bJYHBIN', 'ktsFQAZ',
   'NbVPDMW', 'slDvUAU', 'G08RZcQ', '25GPyDY',
   'rope-tricep-pushdown', '2IxROQ1', '3ZflifB', 'RrLske5',
