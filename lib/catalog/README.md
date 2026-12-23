@@ -6,7 +6,7 @@ Everything that ships with the app and never changes while it runs: exercises, b
 
 | File | What it does |
 |---|---|
-| `exercise_catalog.dart` | The 515 exercises: id, name, main and secondary muscles, equipment, level, steps and drawing. Also the sports and their icons (`kSportIcons`) |
+| `exercise_catalog.dart` | The 522 exercises: id, name, main and secondary muscles, equipment, level, steps and drawing. Also the sports and their icons (`kSportIcons`) |
 | `exercise_aliases.dart` | Other names people use for an exercise, so search and import find it |
 | `garmin_exercises.dart` | Garmin's numbers for exercises, used to read and write `.fit` files |
 | `opengym_ids.dart` | openGym's exercise ids, used only when importing an openGym export |

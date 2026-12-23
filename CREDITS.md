@@ -13,7 +13,9 @@ guided intervals, training load, sleep and mood logs, daily coach and Drive back
 Training load was inspired by [OpenAthlete](https://github.com/openathleteorg/openathlete),
 guided intervals by [Leafit](https://github.com/So1uv/Leafit), and the overall scope by
 [openGym](https://github.com/DuarteSantos8/openGym) and [Plate](https://github.com/acara-app/plate).
-No code or artwork was copied from these four.
+No code or artwork was copied from these four. [docs/RESEARCH.md](docs/RESEARCH.md) lists which
+ideas came from which project, including "What we noticed" from
+[health-app](https://github.com/shivamjaiswal011/health-app).
 
 ## Exercise illustrations
 

@@ -30,29 +30,35 @@ Screenshots show made-up sample data.
 
 ### Train
 - 500+ exercises with moving drawings, step by step help and a picture of the muscles they work
-- Routines, or a weekly split: push pull legs, upper lower, full body, two muscles a day or your own mix
+- **New to training?** Answer one question and get five easy moves with no equipment
+- Workouts that fit 20, 40 or 60 minutes
+- Routines, or a week plan: push pull legs, upper lower, full body, two muscles a day or your own mix
 - A live workout with a rest timer, your numbers from last time and personal records
 - A guided warm-up and cool-down for the muscles or sport of the day
 - Log a workout for yesterday or any other day. Did something else than planned? Move the planned one
 
 ### Run
 - GPS tracking for runs, walks, hikes and rides: distance, pace, kilometre splits and route
+- **Running plans** from your first 5 km to a marathon, next to your lifting
+- A goal race with a countdown, fastest times, training paces and distance per shoe
 - Guided interval plans with spoken cues
-- Badminton, football and other sports, logged by hand
+- Yoga, Surya Namaskar, cricket, kabaddi, badminton, football and other sports, logged by hand
 - Take photos while you record. They stay with that run
 - Export a file that Strava accepts
 
 ### Eat
-- Search more than 650 foods, including 112 Indian ones with katori and per-piece portions
+- Search more than 650 foods, including 112 Indian ones. Count pieces or katoris and log a whole thali in one go
+- Search understands daal, sabji and small typing mistakes
 - **My plan** asks a few questions and suggests daily calories, protein, carbs, fat, fiber and water for losing fat, building muscle, gaining weight or staying healthy. It has [safety limits](docs/CALORIE_PLAN.md)
-- Water, supplements, saved meals and recipes
+- Water, supplements, saved meals, recipes and a shopping list
 
 ### Rest
-- Sleep and mood logs with trends
+- Sleep and mood logs with trends, and an optional bedtime reminder
 - A short daily suggestion: train, go easy or rest, with the reason
 
 ### Stay motivated
 - A line of encouragement on Home
+- Weekly streaks that forgive a missed week, and three small goals each month
 - Optional reminders. You choose how often, when and about what
 - Tips and a short tour for new users
 - Share a card of your workout to Instagram, WhatsApp, Snapchat or Reddit
@@ -105,7 +111,7 @@ These are not promises.
 
 - Barcode scanning
 - A tested iPhone and watch version
-- More translations of the newest screens
+- More translations of the newest screens. English and Hindi are complete, except exercise names and steps in Hindi
 
 ## For developers
 

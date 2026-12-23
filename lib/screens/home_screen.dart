@@ -595,7 +595,9 @@ class HomeScreen extends StatelessWidget {
               height: 36,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               decoration:
-                  BoxDecoration(color: Colors.white.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(10)),
+                  BoxDecoration(
+                      color: Color.alphaBlend(Colors.white.withValues(alpha: 0.18), kTrack),
+                      borderRadius: BorderRadius.circular(10)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(icon, size: 15, color: Colors.white),
                 const SizedBox(width: 7),

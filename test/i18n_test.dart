@@ -418,4 +418,13 @@ void main() {
     }
     expect(offenders, isEmpty, reason: 'las fechas se piden a t.longDate / t.shortDate / t.weekday');
   });
+
+  test('sports have Hindi names', () {
+    addTearDown(() => setAppLanguage('en'));
+    setAppLanguage('hi');
+    final devanagari = RegExp(r'[\u0900-\u097F]');
+    for (final id in kSportIcons.keys) {
+      expect(devanagari.hasMatch(t.catalogName(id, id)), isTrue, reason: id);
+    }
+  });
 }

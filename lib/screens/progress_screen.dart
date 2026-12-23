@@ -61,10 +61,12 @@ class ProgressScreen extends StatelessWidget {
     final header = Row(
       children: [
         Expanded(
-          child: Text(t.progressTitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+          child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(t.progressTitle,
+                  maxLines: 1,
+                  style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1))),
         ),
         const SizedBox(width: 12),
         _headerActions(context, gc),
@@ -106,10 +108,12 @@ class ProgressScreen extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(t.progressTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+                  child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(t.progressTitle,
+                  maxLines: 1,
+                  style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1))),
                 ),
                 const SizedBox(width: 12),
                 _headerActions(context, gc),
