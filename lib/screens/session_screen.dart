@@ -2551,13 +2551,13 @@ class SessionScreen extends StatelessWidget {
             const SizedBox(height: 18),
             Rise(
               index: 1,
-              child: Row(children: [
+              child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Expanded(child: _sumCard(gc, t.duration, fit.summaryDurationLabel)),
                 const SizedBox(width: 10),
                 Expanded(child: _countUp(sets.toDouble(), (v) => _sumCard(gc, t.setsCaps, '${v.round()}'))),
                 const SizedBox(width: 10),
                 Expanded(child: _countUp(vol, (v) => _sumCard(gc, t.totalLifted, fit.liftedLabel(v.roundToDouble())))),
-              ]),
+              ])),
             ),
             AnimatedSize(
               duration: const Duration(milliseconds: 280),

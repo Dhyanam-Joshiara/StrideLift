@@ -22,15 +22,12 @@ String? muscleAt(Offset p) {
   return null;
 }
 
-void paintBodyBase(Canvas canvas, BodyArt art, Color main, Color lite) {
+void paintBodyBase(Canvas canvas, BodyArt art, Color lite) {
   final paint = Paint()..isAntiAlias = true;
   final cut = art.head.isNotEmpty;
   if (cut) {
     canvas.save();
     canvas.clipRect(Rect.fromLTRB(-bodyViewW, art.headCut, bodyViewW * 2, bodyViewH * 2));
-  }
-  for (final d in art.base) {
-    canvas.drawPath(svgPath(d), paint..color = main);
   }
   for (final d in art.lite) {
     canvas.drawPath(svgPath(d), paint..color = lite);
@@ -257,18 +254,17 @@ class BodyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final view = crop ?? const Rect.fromLTWH(0, 0, bodyViewW, bodyViewH);
+    final view = crop ?? kBodyBoth;
     canvas.clipRect(Offset.zero & size);
     canvas.scale(size.width / view.width);
     canvas.translate(-view.left, -view.top);
 
-    final bodyMain = quiet ? Color.lerp(gc.bgRaised2, gc.textTertiary, 0.1)! : gc.bgRaised2;
     final bodyLite = Color.lerp(gc.bgRaised2, gc.textTertiary, quiet ? 0.22 : 0.14)!;
 
     void fill(String d, Color c) =>
         canvas.drawPath(svgPath(d), Paint()..color = c..style = PaintingStyle.fill..isAntiAlias = true);
 
-    paintBodyBase(canvas, art, bodyMain, bodyLite);
+    paintBodyBase(canvas, art, bodyLite);
     canvas.save();
     clipMuscles(canvas, art);
     for (final entry in art.fills.entries) {
@@ -336,19 +332,18 @@ class BodyUntrainedMap extends StatelessWidget {
 final Map<String, Rect> _zoneViews = {};
 
 Rect bodyViewFor(List<String> muscles) => _zoneViews.putIfAbsent('${currentBody.id}${muscles.join(',')}', () {
-      const half = bodyViewW / 2;
       var front = false, back = false;
       for (final id in muscles) {
         for (final d in currentBody.fills[id] ?? const <String>[]) {
-          if (svgPath(d).getBounds().center.dx < half) {
+          if (svgPath(d).getBounds().center.dx < bodySplitX) {
             front = true;
           } else {
             back = true;
           }
         }
       }
-      if (front == back) return const Rect.fromLTWH(0, 0, bodyViewW, bodyViewH);
-      return Rect.fromLTWH(front ? 0 : half, 0, half, bodyViewH);
+      if (front == back) return kBodyBoth;
+      return front ? kBodyFront : kBodyBack;
     });
 
 class BodyZoneArt extends StatelessWidget {

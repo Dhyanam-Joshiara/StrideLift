@@ -1537,7 +1537,7 @@ class ShareBodyPainter extends CustomPainter {
     final art = currentBody;
     canvas.clipRect(Offset.zero & size);
     canvas.scale(size.width / bodyViewW);
-    paintBodyBase(canvas, art, color.withValues(alpha: color.a * 0.1), color.withValues(alpha: color.a * 0.15));
+    paintBodyBase(canvas, art, color.withValues(alpha: color.a * 0.15));
     final ranked = muscles.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final top = ranked.isEmpty ? 1.0 : ranked.first.value;
     canvas.save();

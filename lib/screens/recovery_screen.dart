@@ -197,9 +197,9 @@ class _WeekCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Expanded(flex: 3, child: goalBlock(heat: true, sec: week.heat, size: 44)),
+          Expanded(child: goalBlock(heat: true, sec: week.heat, size: 38)),
           const SizedBox(width: 22),
-          Expanded(flex: 2, child: goalBlock(heat: false, sec: week.cold, size: 30)),
+          Expanded(child: goalBlock(heat: false, sec: week.cold, size: 38)),
         ]),
         const SizedBox(height: 18),
         SizedBox(

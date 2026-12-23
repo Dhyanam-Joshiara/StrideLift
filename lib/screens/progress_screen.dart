@@ -2456,7 +2456,7 @@ class _DaySheet extends StatelessWidget {
             if (s == null) ...[
               Text(_quietDay(), style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
             ] else ...[
-              Row(children: [
+              IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Expanded(child: _stat(gc, t.exercisesCaps, '${s.exercises}')),
                 const SizedBox(width: 10),
                 Expanded(child: _stat(gc, t.setsCaps, '${s.sets}')),
@@ -2474,7 +2474,7 @@ class _DaySheet extends StatelessWidget {
                     ),
                   ),
                 ],
-              ]),
+              ])),
               const SizedBox(height: 16),
               Text(t.dayTapHint, style: AppTheme.s(11.5, color: gc.textTertiary)),
               const SizedBox(height: 10),
@@ -2868,7 +2868,7 @@ class _DaySheet extends StatelessWidget {
                 style: AppTheme.s(9, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1)),
             if (onTap != null) ...[
               const SizedBox(width: 4),
-              Icon(PhosphorIconsRegular.pencilSimple, size: 10, color: gc.textSecondary),
+              Icon(PhosphorIconsRegular.pencilSimple, size: 9, color: gc.textSecondary),
             ],
           ])),
           const SizedBox(height: 4),
