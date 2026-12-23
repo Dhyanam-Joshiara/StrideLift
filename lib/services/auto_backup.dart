@@ -56,6 +56,8 @@ class AutoBackup extends ChangeNotifier {
 
   bool get keepsInSync => supported && hasFolder && mode == AutoBackupMode.sync;
 
+  bool holds(int crc) => mode != AutoBackupMode.off && hasFolder && !failed && lastAt != null && _lastCrc == crc;
+
   bool get _liveBusy {
     final live = fit.session;
     return (live != null && !live.complete && !fit.sessionPaused) || fit.recoveryLive != null;

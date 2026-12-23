@@ -379,6 +379,9 @@ extension GymL10n on AppLocalizations {
   String clockTime(DateTime d) =>
       _dates(phoneUses24h ? DateFormat.Hm : (l) => DateFormat('h:mm a', l)).format(d);
 
+  String dayAndMonth(DateTime d) =>
+      _dates(d.year == DateTime.now().year ? DateFormat.MMMMd : DateFormat.yMMMMd).format(d);
+
   String shortDateYear(DateTime d) => _dates(DateFormat.yMMMd).format(d);
 
   String shortMonthYear(DateTime d) => _dates(DateFormat.yMMM).format(d);

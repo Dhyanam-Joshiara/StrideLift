@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="file" path="android_backup/" requireFlags="clientSideEncryption" />
+    <include domain="file" path="android_backup/" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

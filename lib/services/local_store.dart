@@ -42,6 +42,8 @@ class Store {
 
   String? note(String key) => _prefs?.getString('gm_$key');
 
+  String? get savedText => _prefs?.getString(_key);
+
   void setNote(String key, String value) => _prefs?.setString('gm_$key', value);
 
   Future<void> save(Map<String, dynamic> data, {Map<String, String> raw = const {}}) async {
