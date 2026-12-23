@@ -382,3 +382,36 @@ ProgressReport buildReport(ReportLog log, ProgressPeriod p, {int weekStartDay = 
     quieter: quieter,
   );
 }
+
+const kStoryPages = 5;
+const kPageFill = 0.45;
+
+List<List<int>> packPages(List<double> heights, double room, {double gap = 12}) {
+  final n = heights.length;
+  if (n == 0) return const [];
+  var best = <List<int>>[];
+  var least = double.infinity;
+  for (var cuts = 0; cuts < 1 << (n - 1); cuts++) {
+    final pages = <List<int>>[
+      [0]
+    ];
+    for (var i = 1; i < n; i++) {
+      cuts & (1 << (i - 1)) == 0 ? pages.last.add(i) : pages.add([i]);
+    }
+    if (pages.length > kStoryPages) continue;
+    var cost = 0.0;
+    for (final page in pages) {
+      final tall = page.fold(0.0, (a, i) => a + heights[i]) + gap * (page.length - 1);
+      final over = tall - room;
+      if (over > 0) cost += 1000 + over * 10;
+      if (pages.length > 1 && tall < room * kPageFill) cost += 1e7 + (room * kPageFill - tall);
+      if (over < 0) cost += over * over / room / 10;
+    }
+    if (pages.length > 1 && pages.last.length == 1) cost += 1e7;
+    if (cost < least) {
+      least = cost;
+      best = pages;
+    }
+  }
+  return best;
+}
