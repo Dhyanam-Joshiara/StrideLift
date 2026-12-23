@@ -242,6 +242,64 @@ List<ToolRow> _waterRows(BuildContext context) {
   ];
 }
 
+String _planLine() {
+  final plan = fit.energyPlan;
+  if (plan == null) return t.epRowNone;
+  return plan.habits ? t.epRowHabits : planGoalName(plan.goal);
+}
+
+class _PlanCard extends StatelessWidget {
+  const _PlanCard();
+
+  static bool get wanted {
+    if (!fit.nutritionOnToday) return false;
+    return fit.energyPlan == null ? !fit.planCardHidden : fit.planReview?.proposes ?? false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final fresh = fit.energyPlan == null;
+    return Pressable(
+      scale: 0.98,
+      onTap: fit.goPlan,
+      child: SoftCard(
+        radius: 16,
+        padding: const EdgeInsets.fromLTRB(16, 14, 6, 14),
+        child: Row(children: [
+          Icon(PhosphorIconsRegular.compass, size: 22, color: gc.accent),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(fresh ? t.epCardTitle : t.epCardReview,
+                  style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+              const SizedBox(height: 3),
+              Text(fresh ? t.epCardBody : t.epCardReviewBody,
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+            ]),
+          ),
+          if (fresh)
+            Semantics(
+              button: true,
+              label: t.epCardHide,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: fit.hidePlanCard,
+                child: SizedBox(
+                    width: 44, height: 44, child: Icon(PhosphorIconsBold.x, size: 14, color: gc.textTertiary)),
+              ),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
 Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (context) {
       final gc = context.gc;
       final g = fit.activeGoals;
@@ -293,6 +351,17 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
       return _sheetFrame(context, [
         SheetTitle(t.nutritionGoals),
         const SizedBox(height: 14),
+        OptionGroup([
+          OptionItem(t.epTitle,
+              icon: PhosphorIconsRegular.compass,
+              detail: _planLine(),
+              trailing: Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+              onTap: () {
+                Navigator.of(context).pop();
+                fit.goPlan();
+              }),
+        ]),
+        const SizedBox(height: 14),
         Center(
           child: SegToggle([
             SegOption('kcal', !fit.useKj, () => fit.setUseKj(false)),
@@ -324,7 +393,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
           ),
         ]),
         const SizedBox(height: 10),
-        Text(t.addBurnedHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        Text(fit.energyPlan == null ? t.addBurnedHint : t.epBurnedHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
         const SizedBox(height: 12),
         ToolGroup(_waterRows(context)),
         if (fit.trackerOn(Tracker.fiber) || fit.trackerOn(Tracker.sugarSodium) || fit.trackerOn(Tracker.minerals)) ...[

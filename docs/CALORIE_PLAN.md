@@ -1,0 +1,106 @@
+# My plan: how the numbers are made
+
+The plan asks a few questions, then suggests daily calories, protein, carbs, fat, fiber and water. Every number is an estimate, not medical advice. The code is in `lib/models/energy_plan.dart` (pure logic), `lib/state/energy_plan_state.dart` (what gets saved and applied) and `lib/screens/energy_plan_screen.dart` with `energy_plan_steps.dart`.
+
+## Energy your body uses
+
+1. **At rest.** Mifflin-St Jeor: `10 x kg + 6.25 x cm - 5 x age`, plus 5 for men, minus 161 for women. When body fat is known (3 to 60 percent), Katch-McArdle: `370 + 21.6 x lean kg`.
+2. **Your days, without training.** Rest is multiplied by a movement factor.
+
+| Answer | Factor |
+|---|---|
+| Mostly sitting | 1.30 |
+| Some walking | 1.45 |
+| On my feet | 1.60 |
+| Hard physical work | 1.80 |
+
+These four steps are the app's own choice. They sit inside the ranges the Institute of Medicine uses for physical activity levels (sedentary 1.0 to 1.39, low active 1.4 to 1.59, active 1.6 to 1.89).
+
+3. **Training.** `sessions a week x energy per session / 7`. With four or more sessions in the last 28 days, both come from the log. Otherwise a session counts as 50 minutes at 4 kcal per kg an hour above rest, the same value the Burned number uses for lifting.
+
+**Training is never counted twice.** The usual activity factors (1.2 to 1.725) already include exercise. The plan asks about movement and training separately, adds training once, and spreads it over the week, so the target is the same every day. Using a plan therefore switches off "Add burned calories" and removes separate rest day goals. The result page says so first. If someone turns burned calories on later, the plan page points it out and offers to switch it off.
+
+## The three options
+
+| Goal | Gentle | Steady | Faster |
+|---|---|---|---|
+| Lose fat, body weight a week | 0.25 % | 0.5 % | 0.75 %, or 1 % from BMI 30 |
+| Gain weight, or build muscle in the first 6 months | 0.2 % | 0.35 % | 0.5 % |
+| Build muscle, 6 months to 3 years | 0.15 % | 0.25 % | 0.35 % |
+| Build muscle, over 3 years | 0.1 % | 0.15 % | 0.25 % |
+| Lose fat and build muscle | what you use | 5 % less | 10 % less |
+| Stay healthy | what you use | | |
+
+- One kg of body weight counts as 7,700 kcal.
+- A cut is never more than 25 percent of what the body uses, or 1,000 kcal. An increase is never more than 20 percent, or 500 kcal.
+- Steady is suggested. Gentle is suggested below BMI 23 when losing, and for building muscle with fewer than two sessions a week.
+- An option that would come out almost the same as the one before it is left out, so sometimes there are fewer than three.
+
+**Dates.** The app walks week by week. As weight changes, the body uses less or more (about 10 kcal per kg, times the movement factor, plus training). The first date assumes the plan is followed fully, the second assumes 70 percent. The change never drops below half of its first speed in this sum, because the plan is adjusted along the way. Longer than three years is shown as open.
+
+## Protein, fat, carbs, fiber, water
+
+- **Protein per kg:** lose 1.6, or 1.8 with two or more sessions; fat loss with muscle 2.0; muscle 1.8; gain 1.6; stay healthy 1.2, or 1.4 with three or more sessions. At most 35 percent of calories. By hand it can go up to 2.2 g per kg.
+- **Which weight:** above BMI 25, the weight at BMI 25 plus a quarter of the rest.
+- **Fat:** 0.8 g per kg of that weight, between 20 and 35 percent of calories.
+- **Carbs:** what is left.
+- **Fiber:** 14 g per 1,000 kcal, from 20 to 45 g.
+- **Water:** 35 ml per kg of that weight, from 1.5 to 3.5 liters.
+
+## Safety
+
+| Situation | What happens |
+|---|---|
+| Under 18 | No cut and no plan numbers. Habits, and a word about a parent and a doctor |
+| Pregnant or breastfeeding | No cut and no plan numbers. Habits, and the doctor or midwife |
+| An eating disorder, now or in the past | No cut and no plan numbers. Habits, and an offer to hide calories and weight on Food |
+| BMI under 18.5 | Never a cut. Hold or gain |
+| Prefer not to say, or no answer | Never a cut. Hold, or a gentle gain |
+| Diabetes, kidney or heart disease | Only the gentle option, and "talk with your doctor first" |
+| Kidney disease | Protein at most 0.8 g per kg, no protein ideas |
+| Kidney or heart disease | The water goal is not changed |
+| BMI under 20 | Only gentle loss |
+| 65 or older | No fast option, and a note on muscle |
+
+- **Targets below BMI 18.5 are refused.** The lowest one is shown.
+- **Lowest calories:** 1,200 for women, 1,500 for men, and never under 90 percent of rest. The higher one counts. Changing numbers by hand on the plan page stays inside this.
+- A habits plan also clears the weight goal and lifts a lower calorie goal to what the body uses.
+- The older "Suggest from my profile" button follows the same rules: no cut under 18, under BMI 18.5, or after a health answer that rules it out.
+- The goals sheet and the weight goal field can still be edited freely. The app does not lock people out of their own numbers.
+
+**Where the answers live.** Health answers are kept in a separate note on the phone. They are not in backups, exports or server sync. They can be deleted on the plan page, and resetting the app removes them. A backup does hold the plan itself, including that it is a habits plan, but not why. After restoring on a new phone the app does not suggest eating less until the question is answered again.
+
+## Checking the plan
+
+After 14 days, with at least four weigh-ins over ten days, the real change is compared with the expected one. The line through the weigh-ins of the last 28 days, or since the last change, gives the real pace.
+
+- Under 100 kcal a day apart: no change.
+- 100 to 199 apart: a suggestion of 100 kcal. 200 or more: 150 kcal.
+- If at least seven days are logged and the average is more than 10 percent (and 150 kcal) off the target in the direction that explains the difference, the target stays. Days under half the target count as not fully logged.
+- A suggestion to eat less never goes under the limits above.
+- Nothing changes without a tap. After "Change it" or "Not now" the app waits another 14 days.
+- When health answers or weight no longer allow a cut, the app offers the amount that keeps weight steady right away.
+
+## What it cannot know
+
+- Real needs differ between people with the same numbers, often by 10 percent or more.
+- Weight jumps with salt, water, the menstrual cycle, travel and a new training plan. Two weeks can still mislead.
+- Food logs are often too low. The app cannot see what was not logged.
+- Medicines, thyroid problems, menopause, allergies and other conditions are not asked about.
+- BMI says little about very muscular people, and health risk can start at a lower BMI for many people of South Asian origin. The app uses 18.5 for everyone and gives no upper judgement.
+- The formulas were made for adults. Very small, very tall and very old people are less well covered.
+- Protein ideas follow the eating style, not allergies. Portions and values are guides.
+
+## Sources
+
+- Mifflin and others, 1990, American Journal of Clinical Nutrition: the resting energy formula.
+- McArdle, Katch and Katch, Exercise Physiology: the lean mass formula.
+- FAO/WHO/UNU, Human Energy Requirements, and Institute of Medicine, Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat and Protein: activity levels, 14 g fiber per 1,000 kcal, ranges for protein and fat.
+- Ainsworth and others, 2011, Compendium of Physical Activities: energy cost of training.
+- Wishnofsky, 1958, American Journal of Clinical Nutrition: energy in a pound of body weight. Hall and others, 2011, The Lancet: why weight change slows down.
+- Garthe and others, 2011, and Helms, Aragon and Fitschen, 2014: slower loss of about 0.5 to 1 percent a week protects muscle.
+- Morton and others, 2018, British Journal of Sports Medicine, and the International Society of Sports Nutrition position stand on protein, 2017: 1.4 to 2.0 g per kg, little extra gain above about 1.6.
+- KDIGO guideline for chronic kidney disease, 2024: 0.8 g protein per kg.
+- World Health Organization: BMI under 18.5 as underweight. WHO expert consultation, 2004, The Lancet: BMI in Asian populations.
+
+The gain speeds, the older-adult rule, the 25 percent cap, the 90 percent of rest floor and the step sizes are careful choices of this app in line with common practice, not values copied from one study.

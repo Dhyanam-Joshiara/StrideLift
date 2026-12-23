@@ -141,7 +141,6 @@ class HomeScreen extends StatelessWidget {
         TourTarget('today',
             child: ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9))),
       if (fit.photoDue) _away(_photoNudge(gc)),
-      if (nudgeAskDue) const NudgeAskCard(),
     ];
     final calendarFirst = fit.homeOrderShown.first == 'weekdays';
     final parts = <Widget>[
@@ -149,6 +148,7 @@ class HomeScreen extends StatelessWidget {
       for (final id in fit.homeOrderShown) ...[
         ...?blocks[id],
         if (calendarFirst && id == 'weekdays') ...hero,
+        if (nudgeAskDue && id == 'log') const NudgeAskCard(),
       ],
     ];
     return [
