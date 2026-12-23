@@ -18,6 +18,18 @@ Checked in December 2026. A licence decides what we may do: StrideLift is GPL-3.
 | [openGym](https://github.com/DuarteSantos8/openGym) | AGPL-3.0 | Choosing between splits, logging a past workout, calendars with dates, changing the plan of one date, repeating a workout. Its exercise animations have a separate licence and must not be used |
 | [Plate](https://github.com/acara-app/plate) | O'Saasy, not open source in the usual sense | Food, sleep and mood in one place |
 
+## What each project gave us in 1.7.0
+
+We read all of them again in December 2026 and wrote everything ourselves.
+
+| Project | Ideas now in StrideLift |
+|---|---|
+| openGym | A session that fits your time, streaks with rest passes, monthly goals, records in words, exercises you did not get to, "still training?", form videos, strength levels |
+| openathlete | Running plans, goal race, warning before big jumps, effort rating, exact best times, training paces, interval results, shoes |
+| Leafit | Personal challenges, water and bedtime reminders, sleep summary, shopping list |
+| health-app | "What we noticed", calorie goals that keep their history |
+| Plate | Meal photo and note without counting, check for a wrong unit |
+
 ## Good candidates for later
 
 | Project | Licence | What it could bring |

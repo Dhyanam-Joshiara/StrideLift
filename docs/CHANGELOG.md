@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.7.0
+
+Easier for beginners, tested by three imaginary new users, with the best ideas from the open source projects in RESEARCH.md.
+
+**Workouts**
+
+1. "Set done" and the rest timer stay at the bottom of the screen, and a double tap counts once.
+2. Finishing with unticked sets asks first. Before, the app could say "Workout logged" although nothing was saved.
+3. The back button keeps your workout running. Throwing it away is only in the menu.
+4. New to training? One question, then five easy moves without equipment. First weights are light instead of 20 kg for everything.
+5. Choose 20, 40 or 60 minutes and get a workout that fits. Swap one exercise or shuffle all. Tired muscles sit out.
+6. Records in plain words, and small arrows against last time. "First record" needs a real improvement.
+7. Exercises you did not get to are offered next time. If you forget to finish, the app asks, then saves up to your last set.
+8. "How to do it" on the workout page, a YouTube search for the form, undo for deleted workouts and sets, and a strength level for the big lifts.
+
+**Running**
+
+9. Running plans: your first 5 km, 10 km, half marathon and marathon, on Home and in the calendar next to your lifting.
+10. A goal race with a countdown, and a calm note when a run would be a big jump.
+11. Exact fastest times from 400 m to marathon, training paces and likely race times, interval results, and distance per shoe.
+
+**Food, water and sleep**
+
+12. Adding food is one page. Count pieces, katoris or cups, and add a whole thali in one go.
+13. Search understands daal, sabji, chapathi and small typing mistakes, and puts food outside your eating style last.
+14. No calorie goal until you have told the app about yourself.
+15. "What we noticed" shows helpful patterns. A shopping list comes from your meal plans. A meal can have a photo, a note and a time.
+16. Water in one tap, optional water and bedtime reminders, a sleep summary and sleep tags.
+17. A new calorie goal starts today. Earlier days keep their old one.
+
+**Staying motivated**
+
+18. Weekly streaks that forgive: a missed week uses a rest pass.
+19. Three monthly goals that fit you, your own challenges, and "Your week" when a new week starts.
+20. At most one full-screen medal a day.
+
+**Start and planning**
+
+21. The start asks what you want first and leaves your facts empty until you give them.
+22. "My week" is the one place for your weekly plan.
+23. Yoga, Surya Namaskar, cricket, kabaddi, kho kho, pilates, Zumba and skipping rope.
+24. Dates and clock follow your phone, words under the icons, no snow unless you want it.
+25. Hindi is complete, except the exercise names and instructions.
+
 ## 1.6.1
 
 Updates now come to you.

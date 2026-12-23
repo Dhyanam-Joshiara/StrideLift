@@ -5613,5 +5613,17 @@
   "tipMedalsBody": "See which three you are closest to.",
   "tipHealthTitle": "Connect your health apps",
   "tipHealthBody": "Bring in steps, sleep and workouts from Samsung Health and others. Open Run & sports to connect.",
+  "tipFirstTitle": "New to training?",
+  "tipFirstBody": "Press Start and answer \"Never\". You get five easy moves and light weights.",
+  "tipThaliTitle": "Log a whole thali at once",
+  "tipThaliBody": "Search a food, count pieces or katoris, then keep adding until you press Done.",
+  "tipWeekTitle": "One page for your week",
+  "tipWeekBody": "My week shows what each day holds. Tap a day to change it.",
+  "tipRunPlanTitle": "From couch to 5 km and beyond",
+  "tipRunPlanBody": "Pick a running plan and your runs appear on Home, next to your workouts.",
+  "tipChallengeTitle": "Small challenges",
+  "tipChallengeBody": "Three goals a month that fit you, or make your own.",
+  "tipTimeTitle": "Short on time?",
+  "tipTimeBody": "Choose 20, 40 or 60 minutes and get a workout that fits.",
   "startMusclesPast": "What did you train?"
 }

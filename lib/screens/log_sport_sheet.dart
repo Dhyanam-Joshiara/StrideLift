@@ -127,8 +127,10 @@ class _LogSportSheetState extends State<LogSportSheet> {
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(loggableSportIcon(id), size: 17, color: id == _id ? gc.onEmber : gc.text),
                   const SizedBox(width: 8),
-                  Text(t.catalogName(id, fit.exerciseById(id)?.name ?? id),
-                      style: AppTheme.f(13.5, weight: FontWeight.w700, color: id == _id ? gc.onEmber : gc.text)),
+                  Flexible(
+                    child: Text(t.catalogName(id, fit.exerciseById(id)?.name ?? id),
+                        style: AppTheme.f(13.5, weight: FontWeight.w700, color: id == _id ? gc.onEmber : gc.text)),
+                  ),
                 ]),
               ),
             ),
@@ -171,8 +173,11 @@ class _LogSportSheetState extends State<LogSportSheet> {
           constraints: const BoxConstraints(minHeight: 48),
           child: Row(children: [
             Expanded(child: Text(t.runLogWhen, style: label)),
-            Text('${t.shortDate(_end)}, ${TimeOfDay.fromDateTime(_end).format(context)}',
-                style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
+            Flexible(
+              child: Text('${t.shortDate(_end)}, ${t.clockTime(_end)}',
+                  textAlign: TextAlign.end,
+                  style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
+            ),
             const SizedBox(width: 6),
             Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
           ]),

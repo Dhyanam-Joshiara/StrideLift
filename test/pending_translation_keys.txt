@@ -2110,3 +2110,15 @@ a11ySet
 a11yClearSearch
 a11yResetPicks
 a11yNewExercise
+tipFirstTitle
+tipFirstBody
+tipThaliTitle
+tipThaliBody
+tipWeekTitle
+tipWeekBody
+tipRunPlanTitle
+tipRunPlanBody
+tipChallengeTitle
+tipChallengeBody
+tipTimeTitle
+tipTimeBody
