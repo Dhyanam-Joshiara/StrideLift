@@ -3008,7 +3008,6 @@
   "epNextPlan": "अगला प्लान बनाएँ",
   "epAccepted": "लक्ष्य बदल गया",
   "epFoodsTitle": "प्रोटीन के आइडिया",
-  "epFoodsSum": "कुल मिलाकर आपके {goal} g में से लगभग {all} g",
   "epFoodsAbout": "मात्रा अंदाज़े के लिए है।",
   "epFoodsJain": "बिना प्याज़, लहसुन और ज़मीन के नीचे उगने वाली चीज़ों के पकाएँ।",
   "epFoodLine": "{amount}, {energy}",
