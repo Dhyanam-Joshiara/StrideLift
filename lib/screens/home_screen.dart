@@ -29,6 +29,8 @@ import '../widgets/liquid_notch.dart';
 import '../widgets/log_sheet.dart';
 import '../widgets/mobility_sheet.dart';
 import '../widgets/motivation_sheet.dart';
+import '../widgets/motivation_cards.dart';
+import '../widgets/streak_sheet.dart';
 import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/update_sheet.dart';
@@ -64,6 +66,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 20),
             const UpdateCard(),
             const LiveRunCard(),
+            const HomeMotivationCards(),
             ..._homeBlocks(context, gc, routines, recommended),
           ]),
       ),
@@ -103,6 +106,7 @@ class HomeScreen extends StatelessWidget {
             Rise(index: 0, child: _topBar(gc)),
             const DayLine(),
             const SizedBox(height: 26),
+            const HomeMotivationCards(),
             if (nudgeAskDue) ...[const NudgeAskCard(), const SizedBox(height: 22)],
             CardFlow(minColumn: 340, gap: 22, children: [
               for (var i = 0; i < risen.length; i++) wraps[i](risen[i]),
@@ -222,6 +226,7 @@ class HomeScreen extends StatelessWidget {
         LogTile(PhosphorIconsRegular.calculator, _tc(t.tools), fit.goTools),
         LogTile(PhosphorIconsRegular.notebook, _tc(t.journal), fit.goNotes),
         LogTile(PhosphorIconsRegular.moonStars, t.wellTitle, fit.goWellness),
+        if (fit.gamification) LogTile(PhosphorIconsRegular.flagBanner, t.challengesTitle, fit.goChallenges),
         if (Social.instance.available) LogTile(PhosphorIconsRegular.usersThree, t.socFriends, goFriends),
         if (fit.routesOn) LogTile(PhosphorIconsRegular.mapTrifold, _tc(t.routesBeta), fit.goRoutes),
         if (fit.recoveryOn) LogTile(PhosphorIconsRegular.thermometerSimple, _tc(t.recoveryTitle), fit.goRecovery),
@@ -268,19 +273,30 @@ class HomeScreen extends StatelessWidget {
           YearPill(year: year),
           const SizedBox(width: 12),
         ],
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: fit.goProgress,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-            child: Row(
-              children: [
-                SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
-                const SizedBox(width: 6),
-                Text('${fit.currentStreak}',
-                    style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
-              ],
+        Builder(
+          builder: (context) => Semantics(
+            button: true,
+            label: fit.shownStreakText,
+            excludeSemantics: true,
+            onTap: fit.streakWeeks ? () => showStreakSheet(context) : fit.goProgress,
+            child: GestureDetector(
+              key: const ValueKey('streak-pill'),
+              behavior: HitTestBehavior.opaque,
+              onTap: fit.streakWeeks ? () => showStreakSheet(context) : fit.goProgress,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+                  child: Row(
+                    children: [
+                      SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
+                      const SizedBox(width: 6),
+                      Text('${fit.shownStreak}', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
         ),

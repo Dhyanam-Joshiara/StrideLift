@@ -1390,7 +1390,7 @@ class _Sticker extends StatelessWidget {
       if (d >= 0 && d < 7) trained.add(d);
     }
     final todayIdx = todayDate().difference(start).inDays;
-    final days = fit.currentStreak;
+    final days = fit.shownStreak;
 
     Widget week({double dot = 20, double gap = 4}) => Row(mainAxisSize: MainAxisSize.min, children: [
           for (var i = 0; i < 7; i++)
@@ -1423,7 +1423,7 @@ class _Sticker extends StatelessWidget {
           ],
         );
 
-    final label = Text(t.shareStreakLabel, style: _s(10.5, FontWeight.w800, alpha: 0.75, spacing: 1.4));
+    final label = Text(fit.streakWeeks ? t.weekStreakCaps : t.shareStreakLabel, style: _s(10.5, FontWeight.w800, alpha: 0.75, spacing: 1.4));
     final weekCount = _stat(t.stickerWeek, '${trained.length}/7', size: 22);
 
     switch (layout) {
@@ -1474,7 +1474,7 @@ class _Sticker extends StatelessWidget {
           const SizedBox(height: 14),
           week(dot: 26, gap: 5),
           const SizedBox(height: 14),
-          Text(t.streakDays(days), style: _s(13, FontWeight.w800, alpha: 0.9)),
+          Text(fit.shownStreakText, style: _s(13, FontWeight.w800, alpha: 0.9)),
           const SizedBox(height: 14),
           _mark(),
         ]);

@@ -18,6 +18,8 @@ import '../models/exercise.dart';
 import '../models/gym_pass.dart';
 import '../models/energy_plan.dart';
 import '../models/live_session.dart';
+import '../models/challenge.dart';
+import '../models/week_streak.dart';
 import '../models/circuit.dart';
 import '../models/day_clock.dart';
 import '../models/measure.dart';
@@ -56,11 +58,13 @@ import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
 import '../services/workout_import.dart';
+import '../screens/log_sport_sheet.dart' show kLoggableSports;
 
 export '../models/day_clock.dart';
 
 part 'activity_state.dart';
 part 'awards_state.dart';
+part 'challenge_state.dart';
 part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
 part 'energy_plan_state.dart';
@@ -80,6 +84,7 @@ part 'routines_state.dart';
 part 'settings_state.dart';
 part 'split_state.dart';
 part 'stats_state.dart';
+part 'streak_state.dart';
 part 'steps_state.dart';
 part 'timeline_state.dart';
 part 'tools_state.dart';
@@ -87,7 +92,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, WorkoutState, MotivationState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, WorkoutState, MotivationState, ChallengeState {
   FitState() {
     setLoad = loadOf;
   }
@@ -237,6 +242,7 @@ class FitState extends FitCore
       loadSplit(data['split']);
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
+      loadChallenges(data['challenges']);
       _restoreLiveSession(data);
       restoreRecoveryLive(data['recoveryLive']);
     }
@@ -353,6 +359,7 @@ class FitState extends FitCore
     festiveOn = data['festiveOff'] != true;
     librePodsHrm = data['librePodsHrm'] == true;
     streakByGoal = data['streakGoal'] == true;
+    loadStreak(data);
     final auto = data['autoProgress'] as String? ?? 'off';
     autoProgress = SettingsState.autoProgressModes.contains(auto) ? auto : 'off';
     Beeper.instance.chimeOn = toastSound;
@@ -686,6 +693,8 @@ class FitState extends FitCore
         if (!festiveOn) 'festiveOff': true,
         if (librePodsHrm) 'librePodsHrm': true,
         if (streakByGoal) 'streakGoal': true,
+        ...streakJson(),
+        'challenges': challengesJson(),
         if (autoProgress != 'off') 'autoProgress': autoProgress,
         'heatLabels': heatmapLabels,
         if (hideShots) 'hideShots': true,
@@ -998,6 +1007,8 @@ class FitState extends FitCore
     festiveOn = true;
     librePodsHrm = false;
     streakByGoal = false;
+    resetStreak();
+    resetChallenges();
     strapId = '';
     strapName = '';
     autoProgress = 'off';
@@ -1149,6 +1160,7 @@ class FitState extends FitCore
     loadSplit(map['split']);
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
+    loadChallenges(map['challenges']);
     _seedCalculatorsFromProfile();
     _loading = false;
     _persist();

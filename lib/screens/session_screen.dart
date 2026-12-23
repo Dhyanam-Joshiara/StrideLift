@@ -2337,7 +2337,7 @@ class SessionScreen extends StatelessWidget {
 
   Widget _complete(BuildContext context, GymColors gc) {
     final prs = fit.gamification ? fit.summaryPrs : 0;
-    final streak = fit.currentStreak;
+    final streak = fit.streakWeeks ? 0 : fit.currentStreak;
     final goalHit = fit.goalPct >= 100;
     final vsLast = fit.summaryVsLast;
     final vol = fit.summaryVolumeKg;

@@ -285,7 +285,7 @@ MotivationSnapshot snapshotOf(FitState f, DateTime now, {Map<String, DateTime>? 
         f.dayPickOn(d)?.isRest ?? (f.restOn(d) || (!f.trainsOn(d) && (f.splitOn(d)?.isRest ?? false))),
     trainReminders: reminders,
     weekStartOf: f.weekStartOf,
-    streak: f.currentStreak,
+    streak: f.streakWeeks ? 0 : f.currentStreak,
     goalStreak: f.streakByGoal,
     weekTarget: f.weeklyTarget,
     record: _recentRecord(f, today),

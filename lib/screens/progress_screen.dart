@@ -358,7 +358,7 @@ class ProgressScreen extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
-                child: Text(t.streakDays(fit.currentStreak),
+                child: Text(fit.shownStreakText,
                     maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
               ),
             ),

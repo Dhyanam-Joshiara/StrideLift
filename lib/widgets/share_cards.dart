@@ -140,13 +140,13 @@ class ShareCard extends StatelessWidget {
                 end: Alignment.bottomRight,
                 colors: [gc.accent, gc.brass],
               ).createShader(r),
-              child: Text('${fit.currentStreak}',
+              child: Text('${fit.shownStreak}',
                   style: AppTheme.f(104, weight: FontWeight.w800, color: gc.text, height: 1, letterSpacing: -5)
                       .copyWith(fontFeatures: _tabular)),
             ),
             const SizedBox(width: 12),
             Flexible(
-              child: Text(t.shareStreakLabel.toLowerCase(),
+              child: Text((fit.streakWeeks ? t.weekStreakCaps : t.shareStreakLabel).toLowerCase(),
                   maxLines: 2,
                   style: AppTheme.f(17, weight: FontWeight.w700, color: gc.textSecondary, height: 1.15)),
             ),
@@ -195,7 +195,7 @@ class ShareCard extends StatelessWidget {
         _stats([
           (t.shareSessionsLabel, '${fit.sessionsThisWeek}', null),
           (t.allTimeSets, '${fit.weekSetCount}', null),
-          (t.shareStreakLabel, '${fit.currentStreak}', null),
+          (fit.streakWeeks ? t.weekStreakCaps : t.shareStreakLabel, '${fit.shownStreak}', null),
         ]),
         const SizedBox(height: 20),
       ],

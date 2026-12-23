@@ -207,7 +207,7 @@ class StatsWidgetView extends StatelessWidget {
                 const SizedBox(width: 6),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
-                  child: Text(t.daysUnit(streak),
+                  child: Text(fit.streakUnit(streak),
                       style: TextStyle(fontFamily: _kBody, fontSize: 14, color: gc.textSecondary)),
                 ),
               ],

@@ -47,6 +47,12 @@ class _AwardsScreenState extends State<AwardsScreen> {
         eyebrow: _picking ? t.awardsPickHint : t.profile,
         onBack: fit.backFromAwards,
         actions: [
+          RoundAction(
+            label: t.challengesTitle,
+            onTap: fit.goChallenges,
+            child: Icon(PhosphorIconsRegular.flagBanner, size: 17, color: gc.text),
+          ),
+          if (won > 0) const SizedBox(width: 8),
           if (won > 0)
             RoundAction(
               label: t.awardsPick,

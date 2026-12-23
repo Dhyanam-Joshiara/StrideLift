@@ -41,6 +41,7 @@ import '../screens/social/social_group_screen.dart';
 import '../screens/start_sheet.dart';
 import '../widgets/log_sheet.dart';
 import '../screens/awards_screen.dart';
+import '../screens/challenges_screen.dart';
 import '../screens/moments_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/settings_screen.dart';
@@ -75,6 +76,7 @@ import '../theme/app_theme.dart';
 import '../widgets/nfc_sheet.dart';
 import '../widgets/app_background.dart';
 import '../widgets/award_celebration.dart';
+import '../widgets/celebration.dart';
 import '../widgets/snow.dart';
 import '../widgets/medal.dart' show prepareMedalSpin;
 import '../widgets/dialogs.dart';
@@ -123,6 +125,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   List<AwardId>? _summary;
   bool _celebratedOne = false;
   Timer? _awardWait;
+  Timer? _goldWait;
   String? _incoming;
   late final AnimationController _collapse;
   bool _collapsed = false;
@@ -424,6 +427,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     fit.removeListener(_offerIncoming);
     fit.removeListener(_queueCelebration);
     _awardWait?.cancel();
+    _goldWait?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -444,6 +448,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   void _queueCelebration() {
     if (fit.nextCelebration == null) {
       _celebratedOne = false;
+      _queueGold();
       return;
     }
     if (_celebrating != null || _awardWait != null || _noParty.contains(fit.route)) return;
@@ -457,6 +462,18 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         _celebrating = next;
         _summary = fit.pendingAwards.length > 2 ? List.of(fit.pendingAwards) : null;
       });
+    });
+  }
+
+  void _queueGold() {
+    if (_celebrating != null || _goldWait != null || _noParty.contains(fit.route) || !fit.goldDue) return;
+    _goldWait = Timer(_nextAwardWait, () {
+      _goldWait = null;
+      if (!mounted || _noParty.contains(fit.route) || fit.nextCelebration != null || !fit.goldDue) return;
+      fit.markGold();
+      final gc = context.gc;
+      celebrate(context, colors: [gc.brass, gc.accent, gc.sage]);
+      showNotchToast(context, t.chGold, subtitle: t.chGoldBody, icon: PhosphorIconsFill.trophy, accent: gc.brass);
     });
   }
 
@@ -783,6 +800,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'tools' => t.tools,
         'measures' => t.measures,
         'awards' => t.awardsTitle,
+        'challenges' => t.challengesTitle,
         'about' => t.about,
         'health' => t.healthTitle,
         'nutrition' => t.navFood,
@@ -816,6 +834,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return MomentsScreen();
       case 'awards':
         return AwardsScreen();
+      case 'challenges':
+        return ChallengesScreen();
       case 'passes':
         return GymPassScreen();
       case 'about':
