@@ -25,9 +25,9 @@ The one place that says where StrideLift stands: what we are building, what was 
 | 6 | Suggest an exercise for the part of a muscle that was missed, such as the back of the shoulder | In progress |
 | 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months ([how](REPORTS.md)) | Built. Waiting for the full test |
 | 8 | Hints for the next weight, based on last time, energy, sleep and rest ([the rules](WEIGHT_HINTS.md)) | Built. Waiting for the full test |
-| 9 | Data must survive uninstalling: automatic backups and an easy way back | In progress |
+| 9 | Data must survive uninstalling: automatic backups and an easy way back ([how](BACKUPS.md)) | Built. Needs a check on a real phone |
 | 10 | Beginners are not offered a 20 kg barbell bench press | Built. Waiting for the full test |
-| 11 | Hide the other languages, delete nothing | In progress |
+| 11 | Hide the other languages, delete nothing | Built: one switch, `kEnglishOnly` in `lib/language_config.dart` |
 | 12 | Afterwards: a full test as a new user, reported before anything is changed | Waiting for 1 to 11 |
 | 13 | A list of good features from other open source apps | Ready, see [ideas](#ideas-waiting-for-a-decision) |
 
@@ -43,6 +43,9 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | Date | Decision | Why |
 |---|---|---|
+| 23 Dec 2026 | Automatic backups are on from the start, with a switch to turn them off | People who lose data never set anything up before |
+| 23 Dec 2026 | Android's copy goes to the person's own Google account only when it can be locked with their screen lock, and holds one small file without photos, sign-ins or keys | Safe by default |
+| 23 Dec 2026 | Restoring checks the file, asks, and saves the current data first | A restore must never make things worse |
 | 23 Dec 2026 | After 3 x 12 at 12.5 kg the hint says 15 kg for about 5 reps, not 1 | 12 reps at 12.5 kg is about as hard as 5 reps at 15 kg |
 | 23 Dec 2026 | A person who switched on a progression rule keeps that rule. The hint speaks only on tired days | Two different targets would confuse |
 | 23 Dec 2026 | The hint never adds weight after a sick day, an injury, a pain note, or with a heart condition or pregnancy | Safety first |
@@ -78,6 +81,8 @@ Found, but not decided or not solved yet.
 | O6 | Limit | Totals for running shoes start at 0. Earlier kilometres cannot be entered | 1.7.0 |
 | O8 | Limit | Some spice values are estimates: mixes are calculated from typical recipes, and a few values come from product labels or a related spice. Sources are in `tools/indian_foods/spices_sources.tsv` | 1.8.0 |
 | O10 | Decision | Ready-made routines still contain barbell lifts for beginners. Only the app's own suggestions avoid them | 1.8.0 |
+| O12 | Check | Backups on a real phone: does Android bring the copy back after reinstalling from a file, does "Keep app data" show on Samsung, does the file picker open in the right folder, and Android 7 to 9 | 1.8.0 |
+| O13 | Limit | Backup files have no password. Anyone who can open the phone's files can read them | 1.8.0 |
 | O11 | Limit | The studies behind the weight hints were read as summaries only. The full texts could not be opened | 1.8.0 |
 | O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |
