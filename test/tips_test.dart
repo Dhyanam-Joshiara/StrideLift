@@ -108,15 +108,15 @@ void main() {
     });
 
     test('someone who updates sees the news once, newest first, five at most', () {
-      final g = fresh();
+      final g = fresh(current: '1.5.0');
       expect((g.tourDue, g.newsDue), (false, true));
       expect(g.news.first.since, kAppVersion);
       expect(g.news.map((x) => x.since), everyElement(isNot('1.0.0')));
       expect(g.news.length, lessThanOrEqualTo(5));
       g.markNews();
-      expect(fresh().newsDue, isFalse);
+      expect(fresh(current: '1.5.0').newsDue, isFalse);
       Store.instance.setNote('guide', '{"seen":"0.9.0"}');
-      final all = fresh().news;
+      final all = fresh(current: '1.5.0').news;
       expect(all, hasLength(5));
       expect(all.first.since, kAppVersion);
       expect(all.any((x) => x.kind == TipKind.tour), isFalse);

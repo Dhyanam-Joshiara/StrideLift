@@ -117,12 +117,13 @@ class _MotivationSheetState extends State<MotivationSheet> {
   }
 
   Future<void> _showNow() async {
+    if (Motivation.instance.plan().isEmpty) return setState(() => _notice = t.motNextNone);
     final ok = await Motivation.instance.showNow();
     if (mounted) setState(() => _notice = ok ? t.motShown : t.motBlocked);
   }
 
   Future<void> _pickTime() async {
-    final minute = fit.nudgeMin ?? defaultNudgeMinute(fit.usualStartMinute);
+    final minute = fit.nudgeMin ?? autoNudgeMinute(fit);
     final picked = await showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: minute ~/ 60, minute: minute % 60),
@@ -166,7 +167,7 @@ class _MotivationSheetState extends State<MotivationSheet> {
         builder: (context, _) {
           final gc = context.gc;
           final next = fit.nudgesOn ? Motivation.instance.plan().firstOrNull : null;
-          final time = fit.nudgeMin ?? defaultNudgeMinute(fit.usualStartMinute);
+          final time = fit.nudgeMin ?? autoNudgeMinute(fit);
           return AppSheet(children: [
             SheetTitle(t.motSetting, subtitle: t.motSettingHint),
             const SizedBox(height: 18),

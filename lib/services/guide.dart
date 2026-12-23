@@ -29,6 +29,7 @@ class Guide extends ChangeNotifier {
     _load();
     if (seen == null && fit.onboarded) {
       seen = beforeTips;
+      _knowsPages();
       _save();
     }
   }
@@ -62,10 +63,13 @@ class Guide extends ChangeNotifier {
   void sync() {
     if (!active || seen != null || !fit.onboarded) return;
     seen = current;
-    if (fit.sessions.isNotEmpty) {
-      closed.addAll([for (final tip in kTips) if (tip.kind == TipKind.page) tip.id]);
-    }
+    _knowsPages();
     _save();
+  }
+
+  void _knowsPages() {
+    if (fit.sessions.isEmpty) return;
+    closed.addAll([for (final tip in kTips) if (tip.kind == TipKind.page) tip.id]);
   }
 
   void reset() {

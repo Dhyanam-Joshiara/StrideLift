@@ -245,6 +245,7 @@ void main() {
       final s = snapshotOf(fit, DateTime.now());
       expect(s.lastTrained, dayOf(s.trained.single));
       expect(planNudges(s), isNotEmpty);
+      fit.setNudgeTime(s.minute);
       fit.setTrainReminder(s.minute);
       expect(planNudges(snapshotOf(fit, DateTime.now())).where((n) => !isBye(n)), isEmpty);
     });

@@ -14,6 +14,7 @@ import '../state/fit_state.dart';
 import 'alarm_store.dart';
 import 'local_store.dart';
 import 'media_store.dart';
+import 'run_photos.dart';
 
 const String kBackupJsonEntry = 'gymmane.json';
 const String _imagesDir = 'media/images';
@@ -256,6 +257,7 @@ Future<bool> restoreBackupZip(Uint8List zipBytes) async {
     }
     return false;
   }
+  added.addAll([for (final s in RunPhotos.instance.shots) s.file]);
   for (final name in previous) {
     if (!added.contains(name)) await MediaStore.delete(name);
   }
