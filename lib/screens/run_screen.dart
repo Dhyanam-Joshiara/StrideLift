@@ -11,6 +11,9 @@ import '../l10n/l10n.dart';
 import '../models/split.dart';
 import '../models/interval_plan.dart';
 import '../models/route_track.dart';
+import '../services/host.dart';
+import '../services/media_store.dart';
+import '../services/run_photos.dart';
 import '../services/run_source.dart';
 import '../services/run_tracker.dart';
 import '../services/voice_coach.dart';
@@ -18,10 +21,13 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/file_thumb.dart';
+import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart' show routeClock, routeLineColor;
 import '../widgets/mobility_sheet.dart';
 import '../widgets/ui_kit.dart';
+import 'connect_health_screen.dart';
 import 'form_screen.dart' show formZoneText;
 import 'interval_sheet.dart';
 import 'log_sport_sheet.dart';
@@ -73,6 +79,7 @@ class RunScreen extends StatefulWidget {
 
 class _RunScreenState extends State<RunScreen> {
   RunTracker get run => RunTracker.instance;
+  RunPhotos get photos => RunPhotos.instance;
 
   RunActivity _picked = RunScreen.next ?? RunActivity.run;
   RunPermission? _problem;
@@ -82,6 +89,7 @@ class _RunScreenState extends State<RunScreen> {
   void initState() {
     super.initState();
     RunScreen.next = null;
+    if (run.active) unawaited(photos.restore(run));
     run.onSplit = (count, sec, miles) {
       if (miles != fit.isMiFor(run.activity.exerciseId)) return;
       HapticFeedback.mediumImpact();
@@ -137,6 +145,7 @@ class _RunScreenState extends State<RunScreen> {
     }
     setState(() => _busy = true);
     final saved = fit.saveRun(result);
+    photos.attach(result.start, saved, (m) => runDistanceText(m / 1000, digits: 1, activity: result.activity));
     await run.discard();
     HapticFeedback.heavyImpact();
     if (mounted) setState(() => _busy = false);
@@ -145,9 +154,55 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   Future<void> _discard() async {
-    final ok = await askConfirm(context,
-        title: t.runDiscardTitle, body: t.runDiscardBody, confirmLabel: t.runDiscard, danger: true);
-    if (ok) await run.discard();
+    final started = run.startedAt;
+    final count = photos.of(started).length;
+    if (count == 0) {
+      final ok = await askConfirm(context,
+          title: t.runDiscardTitle, body: t.runDiscardBody, confirmLabel: t.runDiscard, danger: true);
+      if (ok) await run.discard();
+      return;
+    }
+    final keep = await showAppSheet<bool>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (sheet) => Container(
+        padding: sheetPad(sheet),
+        decoration: sheetDecoration(sheet.gc),
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            const SheetHandle(),
+            const SizedBox(height: 16),
+            SheetTitle(t.runDiscardTitle),
+            const SizedBox(height: 6),
+            Text(t.runDiscardPhotos(count),
+                style: AppTheme.f(13.5, weight: FontWeight.w500, color: sheet.gc.textSecondary, height: 1.4)),
+            const SizedBox(height: 16),
+            OptionGroup([
+              OptionItem(t.runKeepPhotos,
+                  icon: PhosphorIconsRegular.image, onTap: () => Navigator.of(sheet).pop(true)),
+              OptionItem(t.runDeletePhotos,
+                  icon: PhosphorIconsRegular.trash, danger: true, onTap: () => Navigator.of(sheet).pop(false)),
+              OptionItem(t.cancel, icon: PhosphorIconsRegular.x, onTap: () => Navigator.of(sheet).pop()),
+            ]),
+          ]),
+        ),
+      ),
+    );
+    if (keep == null) return;
+    final activity = run.activity;
+    photos.discard(started,
+        keep: keep, note: (m) => runDistanceText(m / 1000, digits: 1, activity: activity));
+    await run.discard();
+  }
+
+  Future<void> _photo() async {
+    if (photos.busy) return;
+    HapticFeedback.selectionClick();
+    final ok = await photos.take(run);
+    if (!ok && mounted) {
+      showNotchToast(context, t.runPhotoFailed, icon: PhosphorIconsRegular.camera, accent: context.gc.warn);
+    }
   }
 
   @override
@@ -207,6 +262,9 @@ class _RunScreenState extends State<RunScreen> {
                           fit.goForm),
                       _link(gc, PhosphorIconsRegular.soccerBall, t.runLogSport, t.runLogHint,
                           () => showLogSportSheet(context)),
+                      if (onAndroid)
+                        _link(gc, PhosphorIconsRegular.plugsConnected, t.connectHealthTitle, t.connectHealthHint,
+                            () => openConnectHealth(context)),
                     ]),
                   ),
                 ),
@@ -359,18 +417,70 @@ class _RunScreenState extends State<RunScreen> {
         ),
       ),
       const SizedBox(height: 20),
-      Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-        if (paused)
-          _round(gc, label: t.runResume, icon: PhosphorIconsFill.play, size: 84, onTap: _resume)
-        else
-          _round(gc, label: t.runPause, icon: PhosphorIconsFill.pause, size: 84, onTap: () {
-            HapticFeedback.mediumImpact();
-            run.pause();
-          }),
-        HoldButton(label: t.runFinish, onDone: _finish),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(
+          child: paused
+              ? _round(gc, label: t.runResume, icon: PhosphorIconsFill.play, size: 84, onTap: _resume)
+              : _round(gc, label: t.runPause, icon: PhosphorIconsFill.pause, size: 84, onTap: () {
+                  HapticFeedback.mediumImpact();
+                  run.pause();
+                }),
+        ),
+        if (photos.supported) Expanded(child: Padding(padding: const EdgeInsets.only(top: 12), child: _camera(gc))),
+        Expanded(child: HoldButton(label: t.runFinish, onDone: _finish)),
       ]),
     ]);
   }
+
+  Widget _camera(GymColors gc) => ListenableBuilder(
+        listenable: photos,
+        builder: (context, _) {
+          final mine = photos.of(run.startedAt);
+          final path = mine.isEmpty ? null : MediaStore.pathFor(mine.last.file);
+          return Semantics(
+            button: true,
+            label: mine.isEmpty ? t.runPhotoTake : t.runPhotoCount(mine.length),
+            child: Pressable(
+              scale: 0.94,
+              onTap: _photo,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                SizedBox.square(
+                  dimension: 60,
+                  child: Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle, border: Border.all(color: gc.border)),
+                      child: Icon(PhosphorIconsRegular.camera, size: 24, color: gc.text),
+                    ),
+                    if (path != null)
+                      ClipOval(
+                        child: FileThumb(path, width: 60, height: 60, errorBuilder: (_, _, _) => const SizedBox()),
+                      ),
+                    if (mine.isNotEmpty)
+                      PositionedDirectional(
+                        end: -4,
+                        top: -4,
+                        child: Container(
+                          constraints: const BoxConstraints(minWidth: 22),
+                          height: 22,
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(11)),
+                          child: ExcludeSemantics(
+                            child: Text('${mine.length}',
+                                textScaler: TextScaler.noScaling,
+                                style: AppTheme.f(11.5, weight: FontWeight.w800, color: gc.onEmber)),
+                          ),
+                        ),
+                      ),
+                  ]),
+                ),
+                const SizedBox(height: 8),
+                ExcludeSemantics(child: Text(t.runPhoto, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text))),
+              ]),
+            ),
+          );
+        },
+      );
 
   Widget _stat(GymColors gc, String label, String value) => Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -405,7 +515,8 @@ class _RunScreenState extends State<RunScreen> {
               child: Icon(icon, size: size * 0.36, color: gc.onEmber),
             ),
             const SizedBox(height: 8),
-            ExcludeSemantics(child: Text(label, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text))),
+            ExcludeSemantics(
+                child: Text(label, textAlign: TextAlign.center, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text))),
           ]),
         ),
       );
@@ -471,7 +582,9 @@ class _HoldButtonState extends State<HoldButton> with SingleTickerProviderStateM
             ]),
           ),
           const SizedBox(height: 8),
-          ExcludeSemantics(child: Text(widget.label, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text))),
+          ExcludeSemantics(
+              child: Text(widget.label,
+                  textAlign: TextAlign.center, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text))),
         ]),
       ),
     );

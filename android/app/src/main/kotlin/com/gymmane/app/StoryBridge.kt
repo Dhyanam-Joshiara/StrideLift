@@ -14,10 +14,18 @@ object StoryBridge {
     fun attach(activity: Activity, channel: MethodChannel) {
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
-                "available" -> result.success(installed(activity))
+                "shareTo" -> result.success(
+                    shareTo(
+                        activity,
+                        call.argument<String>("package"),
+                        call.argument<String>("path"),
+                        call.argument<String>("mime"),
+                    )
+                )
                 "share" -> result.success(
                     share(
                         activity,
+                        call.argument<String>("appId"),
                         call.argument<String>("sticker"),
                         call.argument<String>("background"),
                         call.argument<String>("top"),
@@ -29,18 +37,30 @@ object StoryBridge {
         }
     }
 
-    private fun installed(activity: Activity): Boolean = try {
-        activity.packageManager.getPackageInfo(INSTAGRAM, 0)
-        true
-    } catch (_: Exception) {
-        false
+    private fun shareTo(activity: Activity, target: String?, path: String?, mime: String?): Boolean {
+        if (target.isNullOrEmpty() || path == null) return false
+        return try {
+            val uri = FileProvider.getUriForFile(activity, "${activity.packageName}.stories", File(path))
+            val intent = Intent(Intent.ACTION_SEND)
+            intent.type = mime ?: "image/png"
+            intent.putExtra(Intent.EXTRA_STREAM, uri)
+            intent.clipData = ClipData.newRawUri("share", uri)
+            intent.flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+            intent.setPackage(target)
+            activity.grantUriPermission(target, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            activity.startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
-    private fun share(activity: Activity, sticker: String?, background: String?, top: String?, bottom: String?): Boolean {
+    private fun share(activity: Activity, appId: String?, sticker: String?, background: String?, top: String?, bottom: String?): Boolean {
+        if (appId.isNullOrEmpty()) return false
         return try {
             val authority = "${activity.packageName}.stories"
             val intent = Intent("com.instagram.share.ADD_TO_STORY")
-            intent.putExtra("source_application", activity.packageName)
+            intent.putExtra("source_application", appId)
             var clip: ClipData? = null
             if (background != null) {
                 val uri = FileProvider.getUriForFile(activity, authority, File(background))

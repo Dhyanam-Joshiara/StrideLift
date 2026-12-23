@@ -14,19 +14,24 @@ import '../widgets/share_cards.dart';
 import '../widgets/ui_kit.dart';
 
 import '../services/file_share.dart';
+import '../services/share_apps.dart';
+import '../catalog/awards.dart';
+import '../widgets/medal.dart';
+import '../widgets/share_app_row.dart';
 
-Future<void> showShareSheet(BuildContext context, {ShareKind initial = ShareKind.streak}) =>
+Future<void> showShareSheet(BuildContext context, {ShareKind initial = ShareKind.streak, AwardId? medal}) =>
     showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _ShareSheet(initial: initial),
+      builder: (_) => _ShareSheet(initial: initial, medal: medal),
     );
 
 class _ShareSheet extends StatefulWidget {
-  const _ShareSheet({required this.initial});
+  const _ShareSheet({required this.initial, this.medal});
 
   final ShareKind initial;
+  final AwardId? medal;
 
   @override
   State<_ShareSheet> createState() => _ShareSheetState();
@@ -49,7 +54,7 @@ class _ShareSheetState extends State<_ShareSheet> {
         ShareKind.compare => t.shareCompare,
       };
 
-  Future<void> _share() async {
+  Future<void> _share([ShareApp? app]) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -61,7 +66,13 @@ class _ShareSheetState extends State<_ShareSheet> {
       if (data == null) return;
 
       if (!mounted) return;
-      await shareFile('stridelift-${_kind.name}.png', data.buffer.asUint8List(), mime: 'image/png', subject: 'StrideLift');
+      final name = 'stridelift-${widget.medal == null ? _kind.name : 'medal'}.png';
+      if (app == null) {
+        await shareFile(name, data.buffer.asUint8List(), mime: 'image/png', subject: 'StrideLift');
+      } else {
+        final flat = await onShareBackdrop(data.buffer.asUint8List());
+        await shareToApp(app, await shareTempFile(name, flat));
+      }
     } catch (_) {
       if (mounted) {
         showNotchToast(context, t.shareFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
@@ -98,6 +109,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                 ],
               ),
             ),
+            if (widget.medal == null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Align(
@@ -128,7 +140,9 @@ class _ShareSheetState extends State<_ShareSheet> {
                       ),
                       child: RepaintBoundary(
                         key: _cards[kind],
-                        child: ShareCard(kind: kind, gc: gc),
+                        child: widget.medal == null
+                            ? MediaQuery.withNoTextScaling(child: ShareCard(kind: kind, gc: gc))
+                            : MedalShareCard(id: widget.medal!, gc: gc),
                       ),
                     ),
                   ),
@@ -143,10 +157,52 @@ class _ShareSheetState extends State<_ShareSheet> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 6, 20, 16),
-              child: PrimaryButton(label: sentenceCase(t.share), height: 52, onTap: _share),
+              child: ShareAppRow(
+                onSend: _share,
+                onMore: _share,
+                alone: PrimaryButton(label: sentenceCase(t.share), height: 52, onTap: _share),
+              ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class MedalShareCard extends StatelessWidget {
+  const MedalShareCard({super.key, required this.id, required this.gc});
+
+  final AwardId id;
+  final GymColors gc;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = fit.awardWonAt(id);
+    return MediaQuery.withNoTextScaling(
+      child: Container(
+        width: kShareCardSize.width,
+        height: kShareCardSize.height,
+        padding: const EdgeInsets.all(26),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Medal(id: id, size: 190),
+          const SizedBox(height: 22),
+          Text(awardName(id), textAlign: TextAlign.center, style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text)),
+          const SizedBox(height: 10),
+          Text(awardLine(id),
+              textAlign: TextAlign.center,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+          if (at != null) ...[
+            const SizedBox(height: 14),
+            Text(t.awardWonOn(t.shortDateYear(at)),
+                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
+          ],
+          const SizedBox(height: 22),
+          Text('StrideLift', style: AppTheme.f(13, weight: FontWeight.w800, color: gc.textSecondary)),
+        ]),
       ),
     );
   }

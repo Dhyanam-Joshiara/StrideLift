@@ -18,6 +18,7 @@ import '../widgets/set_kind.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/ui_kit.dart';
 import 'progress_screen.dart';
+import 'session_photos.dart';
 import 'sticker_screen.dart';
 
 class WorkoutViewScreen extends StatelessWidget {
@@ -65,6 +66,8 @@ class WorkoutViewScreen extends StatelessWidget {
             index: 0,
             child: fit.routesOn && s.route != null ? RouteHeroCard(session: s, records: broke) : _Totals(session: s, records: broke),
           ),
+          const SizedBox(height: 12),
+          Rise(index: 1, child: SessionPhotos(s, key: ValueKey(s.date))),
           if (canAddRoute(s)) ...[
             const SizedBox(height: 12),
             Rise(index: 1, child: RouteAddCard(onTap: () => addRouteTo(context, s))),

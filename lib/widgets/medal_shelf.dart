@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../screens/share_sheet.dart';
 import '../catalog/awards.dart';
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
@@ -139,10 +141,15 @@ class _MedalSheet extends StatelessWidget {
                     weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
           ),
           const SizedBox(height: 18),
-          if (won && at != null)
+          if (won && at != null) ...[
             Text(t.awardWonOn(t.shortDateYear(at)),
-                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary))
-          else
+                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary)),
+            const SizedBox(height: 14),
+            GhostButton(
+                label: t.share,
+                icon: PhosphorIconsRegular.shareNetwork,
+                onTap: () => showShareSheet(context, medal: id)),
+          ] else
             _progress(gc),
         ],
       ),

@@ -26,6 +26,7 @@ import '../widgets/ui_kit.dart';
 import 'gym_pass_screen.dart';
 import 'recap_screen.dart';
 import 'settings_screen.dart';
+import 'moments_screen.dart';
 
 const List<String> kProfileBadges = ['gold', 'blue', 'green'];
 
@@ -607,6 +608,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
 
   Widget _photoFan(GymColors gc, bool big) {
     final shots = fit.momentsNewest.take(4).map((m) => m.file).toList();
+    final runs = fit.runPhotoFiles();
     final w = big ? 168.0 : 104.0, h = big ? 222.0 : 136.0;
     return Semantics(
       button: true,
@@ -631,7 +633,14 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                     height: h,
                     child: Transform.rotate(
                       angle: _turns[i],
-                      child: i < shots.length ? _shot(gc, shots[i]) : _ghost(gc),
+                      child: i >= shots.length
+                          ? _ghost(gc)
+                          : !runs.contains(shots[i])
+                              ? _shot(gc, shots[i])
+                              : Stack(fit: StackFit.expand, children: [
+                                  _shot(gc, shots[i]),
+                                  PositionedDirectional(top: 8, start: 8, child: RunPhotoMark(label: t.photosRuns)),
+                                ]),
                     ),
                   ),
                 if (shots.isEmpty)
