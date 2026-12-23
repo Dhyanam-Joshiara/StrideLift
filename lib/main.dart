@@ -24,6 +24,7 @@ import 'services/heart_rate.dart';
 import 'services/rest_alarm.dart';
 import 'services/run_tracker.dart';
 import 'services/screen_awake.dart';
+import 'services/social/social.dart';
 import 'state/fit_state.dart';
 import 'services/quick_tiles.dart';
 import 'services/watch_phone.dart';
@@ -76,6 +77,7 @@ Future<void> main() async {
   NutritionWidgets.watch(HomeWidgetBridge.update);
   AutoBackup.instance.init();
   DriveBackup.instance.init();
+  Social.instance.init();
   unawaited(AppUpdater.instance.init());
   unawaited(WatchPhone.init());
   unawaited(QuickTiles.init());

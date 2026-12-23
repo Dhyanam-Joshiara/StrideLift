@@ -1,0 +1,830 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/social/friends_screen.dart';
+import 'package:gymmane/screens/social/social_chat_screen.dart';
+import 'package:gymmane/screens/social/social_group_screen.dart';
+import 'package:gymmane/screens/social/social_join.dart';
+import 'package:gymmane/screens/social/social_parts.dart';
+import 'package:gymmane/screens/social/social_sheets.dart';
+import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/services/social/social.dart';
+import 'package:gymmane/services/social/social_auth.dart';
+import 'package:gymmane/services/social/social_db.dart';
+import 'package:gymmane/services/social/social_stats.dart';
+import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/log_sheet.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class FakeCloud {
+  final docs = <String, Map<String, Object?>>{};
+  final calls = <String>[];
+  final commits = <List>[];
+  DateTime now = DateTime.now().toUtc();
+  int status = 200;
+  String fault = '';
+  bool offline = false;
+  bool stale = false;
+  bool loseAnswer = false;
+  String refreshFault = '';
+  int refreshed = 0;
+  Set<String> closed = {};
+
+  http.Client get client => MockClient(_answer);
+
+  http.Response _json(Object body, [int code = 200]) =>
+      http.Response.bytes(utf8.encode(jsonEncode(body)), code, headers: {'content-type': 'application/json'});
+
+  http.Response _error(int code, String status, [String message = '']) =>
+      _json({'error': {'code': code, 'status': status, 'message': message}}, code);
+
+  Map _doc(String path) =>
+      {'name': 'projects/p/databases/(default)/documents/$path', 'fields': encodeFields(docs[path]!)};
+
+  int count(String part) => calls.where((c) => c.contains(part)).length;
+
+  Future<http.Response> _answer(http.Request r) async {
+    final path = Uri.decodeComponent(r.url.path);
+    calls.add('${r.method} $path');
+    if (offline) throw http.ClientException('no route');
+    if (path.endsWith('accounts:signInWithIdp')) {
+      return _json({'localId': 'me', 'idToken': 'id0', 'refreshToken': 'r0', 'expiresIn': '3600'});
+    }
+    if (path.endsWith('accounts:delete')) return _json({});
+    if (path.endsWith('/token')) {
+      if (refreshFault.isNotEmpty) return _error(400, 'INVALID_ARGUMENT', refreshFault);
+      refreshed++;
+      stale = false;
+      return _json({'id_token': 'id$refreshed', 'refresh_token': 'r$refreshed', 'expires_in': '3600'});
+    }
+    if (stale) return _error(401, 'UNAUTHENTICATED');
+    if (status != 200) return _error(status, fault);
+    now = now.add(const Duration(milliseconds: 10));
+    final at = path.split('/documents').last;
+    if (at.endsWith(':commit')) {
+      final writes = (jsonDecode(r.body) as Map)['writes'] as List;
+      commits.add(writes);
+      final fail = _commit(writes);
+      if (fail != null) return fail;
+      if (loseAnswer) {
+        loseAnswer = false;
+        throw http.ClientException('cut');
+      }
+      return _json({});
+    }
+    if (at.endsWith(':runQuery')) return _query(at, (jsonDecode(r.body) as Map)['structuredQuery'] as Map);
+    final key = at.substring(1);
+    if (closed.any(key.startsWith)) return _error(403, 'PERMISSION_DENIED');
+    return docs.containsKey(key) ? _json(_doc(key)) : _error(404, 'NOT_FOUND');
+  }
+
+  http.Response? _commit(List writes) {
+    String pathOf(Object? name) => '$name'.split('/documents/').last;
+    for (final w in writes) {
+      final path = pathOf(w['delete'] ?? w['update']['name']);
+      if (closed.any(path.startsWith)) return _error(403, 'PERMISSION_DENIED');
+      final want = w['currentDocument']?['exists'];
+      if (want == true && !docs.containsKey(path)) return _error(404, 'NOT_FOUND');
+      if (want == false && docs.containsKey(path)) return _error(409, 'ALREADY_EXISTS');
+    }
+    for (final w in writes) {
+      if (w['delete'] != null) {
+        docs.remove(pathOf(w['delete']));
+        continue;
+      }
+      final path = pathOf(w['update']['name']);
+      final fields = decodeFields(w['update']['fields']);
+      final mask = w['updateMask']?['fieldPaths'] as List?;
+      final next = mask == null ? <String, Object?>{} : {...docs[path]!};
+      for (final f in mask ?? const []) {
+        next.remove(f);
+      }
+      next.addAll(fields);
+      for (final x in (w['updateTransforms'] as List?) ?? const []) {
+        next['${x['fieldPath']}'] = x['increment'] == null
+            ? now
+            : ((next[x['fieldPath']] as int?) ?? 0) + (decodeValue(x['increment'])! as int);
+      }
+      docs[path] = next;
+    }
+    return null;
+  }
+
+  http.Response _query(String at, Map q) {
+    final parent = at.substring(0, at.length - ':runQuery'.length);
+    final root = '${parent.isEmpty ? '' : '${parent.substring(1)}/'}${q['from'][0]['collectionId']}/';
+    if (closed.any(root.startsWith)) {
+      return http.Response(jsonEncode([{'error': {'code': 403, 'status': 'PERMISSION_DENIED'}}]), 403);
+    }
+    final filter = q['where']?['fieldFilter'];
+    var found = [
+      for (final p in docs.keys)
+        if (p.startsWith(root) && !p.substring(root.length).contains('/')) p
+    ];
+    if (filter != null) {
+      final name = '${filter['field']['fieldPath']}';
+      final value = decodeValue(filter['value']);
+      found = found.where((p) {
+        final v = docs[p]![name];
+        return switch (filter['op']) {
+          'EQUAL' => v == value,
+          'ARRAY_CONTAINS' => (v as List?)?.contains(value) ?? false,
+          'GREATER_THAN_OR_EQUAL' => !(v! as DateTime).isBefore(value! as DateTime),
+          'LESS_THAN' => (v! as DateTime).isBefore(value! as DateTime),
+          _ => throw StateError('${filter['op']}'),
+        };
+      }).toList();
+    }
+    final order = q['orderBy'] as List?;
+    if (order != null) {
+      final name = '${order.first['field']['fieldPath']}';
+      found.sort((a, b) => (docs[a]![name]! as DateTime).compareTo(docs[b]![name]! as DateTime));
+      if (order.first['direction'] == 'DESCENDING') found = found.reversed.toList();
+    }
+    return _json([
+      if (found.isEmpty) {'readTime': 'x'},
+      for (final p in found.take(q['limit'] as int)) {'document': _doc(p)},
+    ]);
+  }
+
+  void message(String box, String id, String from, String text, DateTime at, {String kind = 'text'}) =>
+      docs['$box/messages/$id'] = {'from': from, 'text': text, 'kind': kind, 'at': at};
+
+  void friend(String uid, String name, {String state = 'on', String by = 'me', int color = 1, Map<String, Object?>? card, int n = 0, DateTime? at}) {
+    final id = pairId('me', uid);
+    final i = id.startsWith('me_') ? 1 : 0;
+    docs['links/$id'] = {
+      'users': id.split('_'), 'by': by, 'state': state, 'code': 'AAAAAAAA', 'fromName': name, 'fromColor': color,
+      'n0': 0, 'n1': 0, 'n$i': n, 't$i': ?at,
+    };
+    docs['users/$uid'] = {'name': name, 'color': color, 'week': isoWeek(todayDate()), ...?card};
+  }
+
+  void groupOf(String id, String name, String owner, Map<String, Map<String, Object?>> members, {Object? challenge}) {
+    docs['groups/$id'] = {
+      'owner': owner, 'state': 'on', 'name': name, 'code': 'GGGGGGGG', 'count': members.length, 'n': 0, 'challenge': challenge,
+    };
+    docs['gcodes/GGGGGGGG'] = {'gid': id, 'name': name};
+    for (final e in members.entries) {
+      docs['groups/$id/members/${e.key}'] = {'color': 1, 'week': isoWeek(todayDate()), ...e.value};
+    }
+  }
+}
+
+class FakeKeys implements SocialKeys {
+  String? next = 'google';
+  int asked = 0;
+
+  @override
+  Future<String?> googleToken() async {
+    asked++;
+    return next;
+  }
+
+  @override
+  Future<void> leave() async {}
+}
+
+class FakeSource implements SocialSource {
+  int done = 2;
+
+  @override
+  int workouts(DateTime from, DateTime to) => done;
+  @override
+  int minutes(DateTime from, DateTime to) => 95;
+  @override
+  double km(DateTime from, DateTime to) => 7.5;
+  @override
+  int get streak => 4;
+  @override
+  int get medals => 9;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late FakeCloud cloud;
+  late FakeKeys keys;
+  late FakeSource source;
+  late DateTime clock;
+
+  Social build({String project = 'p'}) => Social.test(
+      project: project, client: cloud.client, keys: keys, source: source, clock: () => clock, gap: Duration.zero);
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.onboarded = true;
+    fit.gamification = false;
+    fit.setLanguage('en');
+    cloud = FakeCloud();
+    keys = FakeKeys();
+    source = FakeSource();
+    clock = DateTime.now();
+    openChatId = null;
+    openGroupId = null;
+  });
+
+  tearDown(() {
+    Social.instance.forget();
+    Social.instance = Social.test(project: '');
+  });
+
+  Future<Social> joined({Set<String> share = const {'workouts', 'minutes', 'km', 'streak', 'medals'}}) async {
+    final s = Social.instance = build();
+    expect(await s.join(as: 'Me', color: 3, share: share), isNull);
+    await s.refresh(force: true);
+    return s;
+  }
+
+  group('small parts', () {
+    test('ISO weeks agree with the calendar, whatever the week start', () {
+      expect(isoWeek(DateTime(2026, 12, 31)), '2026-W53');
+      expect(isoWeek(DateTime(2027, 1, 3)), '2026-W53');
+      expect(isoWeek(DateTime(2027, 1, 4)), '2027-W01');
+      expect(isoWeek(DateTime(2024, 12, 30)), '2025-W01');
+      expect(isoWeek(DateTime(2021, 1, 3)), '2020-W53');
+      expect(mondayOf(DateTime(2026, 12, 27)), DateTime(2026, 12, 21));
+    });
+
+    test('codes are clear and are found in a pasted invitation', () {
+      for (var i = 0; i < 200; i++) {
+        final c = newCode();
+        expect(c, matches(RegExp(r'^[A-HJ-KM-NP-Z2-9]{8}$')));
+        expect(readCode(showCode(c).toLowerCase()), c);
+        expect(readCode(t.socInvite(showCode(c), 'https://example.com/a')), c);
+      }
+      expect(readCode('hello'), isNull);
+      expect(readCode('AAAA-AAA0'), isNull);
+      expect(newId(), matches(RegExp(r'^[A-Za-z0-9]{20}$')));
+    });
+
+    test('names and texts are cleaned without breaking scripts or emoji', () {
+      expect(tidyName('  An\u202en \n B\u0000ob '), 'Ann Bob');
+      expect(tidyName('क्\u200dष'), 'क्\u200dष');
+      expect(tidyName('x' * 40).length, kNameMost);
+      expect(clipText('${'a' * 23}😀', 24), 'a' * 23);
+      expect(tidyText('a\n\n\n\n\nb'), 'a\n\nb');
+      expect(tidyText('y' * 900).length, kTextMost);
+    });
+
+    test('values survive the trip to the server format', () {
+      final data = {
+        'a': 1, 'b': 2.5, 'c': 'x', 'd': true, 'e': null, 'f': [1, 'y'], 'g': {'h': 3},
+        'i': DateTime.utc(2026, 5, 4, 3, 2, 1, 5, 6),
+      };
+      expect(decodeFields(jsonDecode(jsonEncode(encodeFields(data)))), data);
+    });
+
+    test('numbers of an older week count as zero, a streak lasts one more week', () {
+      final today = DateTime(2026, 12, 23);
+      SocialCard card(String week) => SocialCard(week: week, workouts: 4, km: 3, streak: 8);
+      expect(card('2026-W52').value(SocialMetric.workouts, today: today), 4);
+      expect(card('2026-W51').value(SocialMetric.workouts, today: today), 0);
+      expect(card('2026-W51').value(SocialMetric.streak, today: today), 8);
+      expect(card('2026-W50').value(SocialMetric.streak, today: today), 0);
+      expect(card('2026-W52').value(SocialMetric.minutes, today: today), isNull);
+    });
+
+    test('the week comes from the real log, Monday to Sunday', () {
+      fit.weekStartDay = DateTime.sunday;
+      final monday = mondayOf(todayDate());
+      void add(DateTime day) => fit.sessions.add(LoggedSession(day.add(const Duration(hours: 9)), 1800, [
+            LoggedExercise('outdoor-run', 'Run', 'quads', [LoggedSet(0, 0, sec: 1800, km: 5)])
+          ]));
+      add(shiftDays(monday, -1));
+      add(monday);
+      fit.sessions.sort((a, b) => a.date.compareTo(b.date));
+      fit.notifyListeners();
+      final stats = weekStats(const FitSource(), todayDate(), {...kSocialShares});
+      expect(stats['workouts'], 1);
+      expect(stats['minutes'], 30);
+      expect(stats['km'], 5.0);
+      expect(stats['week'], isoWeek(todayDate()));
+    });
+  });
+
+  group('joining', () {
+    test('sends only what is agreed', () async {
+      await joined(share: {'workouts'});
+      final card = cloud.docs['users/me']!;
+      expect(card.keys, unorderedEquals(['name', 'color', 'week', 'workouts', 'updated']));
+      expect(cloud.docs['private/me']!['age13'], true);
+      expect(cloud.docs['codes/${Social.instance.code}'], {'uid': 'me', 'name': 'Me', 'color': 3});
+    });
+
+    test('canceling Google changes nothing', () async {
+      keys.next = null;
+      final s = build();
+      expect((await s.join(as: 'Me', color: 0, share: {}))?.problem, SocialProblem.canceled);
+      expect(s.joined, isFalse);
+      expect(cloud.docs, isEmpty);
+    });
+
+    test('a returning person gets everything back', () async {
+      final first = await joined(share: {'km'});
+      final code = first.code;
+      cloud.friend('zed', 'Zed', n: 3, at: cloud.now);
+      await first.signOut();
+      expect(first.joined, isFalse);
+      expect(cloud.docs.containsKey('users/me'), isTrue);
+      expect(await first.join(as: 'Other', color: 7, share: {...kSocialShares}), isNull);
+      await first.refresh(force: true);
+      expect((first.name, first.code), ('Me', code));
+      expect(first.shared, {'km'});
+      expect(first.unread, 0);
+    });
+
+    test('state survives a restart and works offline', () async {
+      cloud.friend('zed', 'Zed', card: {'workouts': 5});
+      await joined();
+      cloud.offline = true;
+      final again = build()..load();
+      expect(again.active, isTrue);
+      expect(again.accepted.single.card.workouts, 5);
+      await again.refresh(force: true);
+      expect(again.problem?.problem, SocialProblem.offline);
+      expect(again.accepted.single.name, 'Zed');
+    });
+
+    test('a damaged file does not stop the app', () {
+      Store.instance.setNote('social', '{"on":true,"uid":5,"seen":[1]');
+      Store.instance.setNote('socialCache', '[]');
+      expect((build()..load()).joined, isFalse);
+    });
+  });
+
+  group('keys', () {
+    test('an old key is renewed once and the call repeated', () async {
+      final s = await joined();
+      cloud.stale = true;
+      expect(await s.ask('AAAA-AAAA'), isA<SocialError>().having((e) => e.problem, 'problem', SocialProblem.badCode));
+      expect(cloud.refreshed, 1);
+    });
+
+    test('keys are renewed before they run out, also when the phone clock jumps', () async {
+      final s = await joined();
+      clock = clock.add(const Duration(minutes: 56));
+      await s.refresh(force: true);
+      expect(cloud.refreshed, 1);
+      clock = clock.subtract(const Duration(days: 30));
+      await s.refresh(force: true);
+      expect(cloud.refreshed, 2);
+      expect(s.problem, isNull);
+    });
+
+    test('a revoked key asks to sign in again and keeps the lists', () async {
+      cloud.friend('zed', 'Zed');
+      final s = await joined();
+      cloud
+        ..stale = true
+        ..refreshFault = 'TOKEN_EXPIRED';
+      await s.refresh(force: true);
+      expect(s.needsSignIn, isTrue);
+      expect(s.friends, isNotEmpty);
+      cloud
+        ..stale = false
+        ..refreshFault = '';
+      expect(await s.signInAgain(), isNull);
+      expect(s.active, isTrue);
+    });
+
+    test('an account deleted on another phone is cleared here', () async {
+      final s = await joined();
+      cloud.docs.clear();
+      await s.refresh(force: true);
+      expect(s.joined, isFalse);
+      expect(s.removedElsewhere, isTrue);
+    });
+  });
+
+  group('friends', () {
+    test('double taps send one request', () async {
+      cloud.docs['codes/BBBBBBBB'] = {'uid': 'zed', 'name': 'Zed', 'color': 2};
+      final s = await joined();
+      final both = await Future.wait([s.ask('BBBB-BBBB'), s.ask('BBBB-BBBB')]);
+      expect(both.first, isNull);
+      expect(both.last?.problem, SocialProblem.again);
+      expect(s.outgoing.single.name, 'Zed');
+      expect((await s.ask('BBBB-BBBB'))?.problem, SocialProblem.already);
+    });
+
+    test('typing the code of someone who already asked accepts them', () async {
+      cloud.docs['codes/BBBBBBBB'] = {'uid': 'zed', 'name': 'Zed', 'color': 2};
+      cloud.friend('zed', 'Zed', state: 'asked', by: 'zed');
+      final s = await joined();
+      expect(s.incoming, hasLength(1));
+      expect(s.unread, 1);
+      expect(await s.ask('BBBB-BBBB'), isNull);
+      expect(cloud.docs['links/me_zed']!['state'], 'on');
+    });
+
+    test('removing deletes the chat for both and the link', () async {
+      cloud.friend('zed', 'Zed');
+      for (var i = 0; i < 73; i++) {
+        cloud.message('links/me_zed', 'm$i', 'zed', 'x', cloud.now);
+      }
+      final s = await joined();
+      expect(await s.remove(s.accepted.single), isNull);
+      expect(cloud.docs.keys.where((k) => k.startsWith('links/')), isEmpty);
+    });
+
+    test('a half-finished goodbye is finished later', () async {
+      cloud.friend('zed', 'Zed', state: 'off');
+      cloud.message('links/me_zed', 'm1', 'zed', 'x', cloud.now);
+      final s = await joined();
+      expect(s.friends, isEmpty);
+      expect(cloud.docs.keys.where((k) => k.startsWith('links/')), isEmpty);
+    });
+
+    test('a friend whose profile is closed or gone does not break the list', () async {
+      cloud
+        ..friend('zed', 'Zed')
+        ..friend('abe', 'Abe', card: {'workouts': 1})
+        ..closed = {'users/zed'};
+      final s = await joined();
+      expect(s.accepted, hasLength(2));
+      expect(s.problem, isNull);
+    });
+
+    test('too many calls today: background work stops for a while', () async {
+      final s = await joined();
+      cloud
+        ..status = 429
+        ..fault = 'RESOURCE_EXHAUSTED';
+      await s.refresh(force: true);
+      expect(s.problem?.problem, SocialProblem.busy);
+      final before = cloud.calls.length;
+      source.done = 5;
+      await s.refresh();
+      await s.upload();
+      expect(cloud.calls.length, before);
+    });
+  });
+
+  group('numbers', () {
+    test('are sent only when they changed and not too often', () async {
+      final s = await joined();
+      await s.upload(force: true);
+      final before = cloud.commits.length;
+      await s.upload(force: true);
+      expect(cloud.commits.length, before);
+      source.done = 3;
+      await s.upload();
+      expect(cloud.commits.length, before);
+      clock = clock.add(const Duration(minutes: 6));
+      await s.upload();
+      expect(cloud.commits.length, before + 1);
+      expect(cloud.docs['users/me']!['workouts'], 3);
+      s.forget();
+    });
+
+    test('switching one off removes it online at once, also in groups', () async {
+      final s = await joined();
+      expect(await s.createGroup('Crew'), isNull);
+      final gid = s.groups.single.id;
+      expect(cloud.docs['groups/$gid/members/me']!['workouts'], 2);
+      expect(await s.setShared('workouts', false), isNull);
+      expect(cloud.docs['users/me']!.containsKey('workouts'), isFalse);
+      expect(cloud.docs['groups/$gid/members/me']!.containsKey('workouts'), isFalse);
+      cloud.offline = true;
+      expect((await s.setShared('km', false))?.problem, SocialProblem.offline);
+      expect(s.shared, contains('km'));
+    });
+  });
+
+  group('chat', () {
+    late Social s;
+    late ChatRoom room;
+    setUp(() async {
+      cloud.friend('zed', 'Zed', n: 2, at: DateTime.now().toUtc().subtract(const Duration(minutes: 1)));
+      cloud.message('links/me_zed', 'a', 'zed', 'one', DateTime.now().toUtc().subtract(const Duration(minutes: 2)));
+      cloud.message('links/me_zed', 'b', 'zed', 'two', DateTime.now().toUtc().subtract(const Duration(minutes: 1)));
+      s = await joined();
+    });
+
+    test('unread counts go away once read', () async {
+      s.signOut();
+      await s.join(as: 'Me', color: 1, share: {});
+      await s.refresh(force: true);
+      expect(s.unread, 0);
+      cloud.docs['links/me_zed']!.addAll({'n1': 5, 't1': DateTime.now().toUtc().add(const Duration(seconds: 9))});
+      await s.refresh(force: true);
+      expect(s.unread, 3);
+    });
+
+    test('a phone clock that is ahead does not hide new messages', () async {
+      clock = DateTime.now().add(const Duration(days: 2));
+      room = s.room('me_zed', isGroup: false);
+      await s.openChat(room);
+      s.say(room, 'mine');
+      await room.line;
+      cloud.message('links/me_zed', 'c', 'zed', 'three', cloud.now.add(const Duration(seconds: 1)));
+      s
+        ..pauseChat()
+        ..resumeChat();
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      expect([for (final m in room.messages) m.text], ['one', 'two', 'mine', 'three']);
+      s.closeChat(room);
+    });
+
+    test('quiet chats are asked less and less, a new message wakes them', () async {
+      room = s.room('me_zed', isGroup: false);
+      await s.openChat(room);
+      expect(s.waitSeconds(room), 5);
+      for (var i = 0; i < 9; i++) {
+        s
+          ..pauseChat()
+          ..resumeChat();
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      room.quiet = 40;
+      expect(s.waitSeconds(room), 30);
+      s.say(room, 'hey');
+      await room.line;
+      expect(s.waitSeconds(room), 5);
+      s.pauseChat();
+      final before = cloud.calls.length;
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(cloud.calls.length, before);
+      expect(room.timer, isNull);
+      s.closeChat(room);
+    });
+
+    test('a lost answer never sends twice', () async {
+      room = s.room('me_zed', isGroup: false);
+      cloud.loseAnswer = true;
+      final m = s.say(room, 'once')!;
+      await room.line;
+      expect(m.state, SendState.failed);
+      s.retry(room, m);
+      await room.line;
+      expect(m.state, SendState.sent);
+      expect(cloud.docs.values.where((d) => d['text'] == 'once'), hasLength(1));
+      expect(cloud.docs['links/me_zed']!['n0'], 1);
+    });
+
+    test('the chat ends when the friendship ended', () async {
+      room = s.room('me_zed', isGroup: false);
+      await s.openChat(room);
+      cloud
+        ..closed = {'links/me_zed'}
+        ..docs.remove('links/me_zed');
+      final m = s.say(room, 'still there?')!;
+      await room.line;
+      expect(m.state, SendState.failed);
+      expect(room.ended, isTrue);
+      expect(s.say(room, 'x'), isNull);
+    });
+
+    test('messages of blocked people are hidden in groups', () async {
+      cloud.groupOf('g1', 'Crew', 'zed', {'me': {'name': 'Me'}, 'zed': {'name': 'Zed'}});
+      cloud.docs['private/me']!['groups'] = ['g1'];
+      cloud.message('groups/g1', 'x', 'zed', 'hidden', cloud.now);
+      await s.refresh(force: true);
+      expect(await s.block('zed', 'Zed'), isNull);
+      expect(cloud.docs['blocks/me_zed']!['name'], 'Zed');
+      room = s.room('g1', isGroup: true);
+      await s.openChat(room);
+      expect(room.messages, hasLength(1));
+      expect(s.visible(room), isEmpty);
+      s.closeChat(room);
+    });
+  });
+
+  group('groups and leaving', () {
+    test('a group you were removed from disappears, a failing server does not remove it', () async {
+      final s = await joined();
+      cloud.groupOf('g1', 'Crew', 'zed', {'me': {'name': 'Me'}, 'zed': {'name': 'Zed'}});
+      cloud.docs['private/me']!['groups'] = ['g1'];
+      await s.refresh(force: true);
+      expect(s.groups.single.name, 'Crew');
+      cloud.status = 503;
+      await s.refresh(force: true);
+      expect(s.groups, hasLength(1));
+      cloud
+        ..status = 200
+        ..docs.remove('groups/g1/members/me')
+        ..closed = {'groups/g1/x'}
+        ..docs.remove('groups/g1');
+      await s.refresh(force: true);
+      expect(s.groups, isEmpty);
+      expect(cloud.docs['private/me']!['groups'], isEmpty);
+    });
+
+    test('scores of a challenge follow the shared numbers', () async {
+      final s = await joined();
+      await s.createGroup('Crew');
+      final today = todayDate();
+      final c = GroupChallenge(
+          id: newId(), metric: SocialMetric.km, race: false, target: 20, start: today, end: shiftDays(today, 6));
+      expect(await s.setChallenge(s.groups.single, c), isNull);
+      expect(s.groups.single.member('me')!.score, 7.5);
+      expect(s.groups.single.challenge!.target, 20);
+      await s.setShared('km', false);
+      expect(cloud.docs['groups/${s.groups.single.id}/members/me']!.containsKey('score'), isFalse);
+    });
+
+    test('deleting the account leaves nothing behind and can be continued', () async {
+      cloud
+        ..friend('zed', 'Zed')
+        ..message('links/me_zed', 'a', 'zed', 'x', cloud.now);
+      final s = await joined();
+      await s.createGroup('Mine');
+      cloud.groupOf('g1', 'Crew', 'me', {'me': {'name': 'Me'}, 'zed': {'name': 'Zed', 'joined': cloud.now}});
+      cloud.message('groups/g1', 'b', 'me', 'mine', cloud.now);
+      cloud.message('groups/g1', 'c', 'zed', 'theirs', cloud.now);
+      (cloud.docs['private/me']!['groups']! as List).add('g1');
+      await s.refresh(force: true);
+      cloud.closed = {'codes/'};
+      expect(await s.deleteAccount(), isNotNull);
+      expect(s.leaving, isTrue);
+      expect(s.active, isFalse);
+      final again = Social.instance = build()..load();
+      expect(again.leaving, isTrue);
+      cloud.closed = {};
+      expect(await again.deleteAccount(), isNull);
+      expect(again.joined, isFalse);
+      final left = jsonEncode(cloud.docs.map((k, v) => MapEntry(k, '$v')));
+      expect(cloud.docs['groups/g1']!['owner'], 'zed');
+      expect(cloud.docs.keys.where((k) => k.endsWith('/me') || k.contains('me_') || k.startsWith('codes/')), isEmpty);
+      expect(cloud.docs.containsKey('groups/g1/messages/b'), isFalse);
+      expect(cloud.docs.containsKey('groups/g1/messages/c'), isTrue);
+      expect(left, isNot(contains('Mine')));
+      expect(cloud.count('accounts:delete'), 1);
+      expect(Store.instance.note('social'), isNot(contains('r0')));
+    });
+
+    test('deleting asks Google again when the sign-in is old', () async {
+      final s = await joined();
+      clock = clock.add(const Duration(hours: 3));
+      keys.next = null;
+      expect((await s.deleteAccount())?.problem, SocialProblem.canceled);
+      expect((s.joined, s.leaving), (true, false));
+      expect(cloud.docs.containsKey('users/me'), isTrue);
+    });
+
+    test('resetting the app forgets the account on this phone', () async {
+      final s = await joined();
+      fit.resetAllData();
+      expect(s.joined, isFalse);
+      expect(Store.instance.note('social'), isNot(contains('"key":"r')));
+    });
+  });
+
+  group('screens', () {
+    Future<void> show(WidgetTester tester, Size size) async {
+      tester.view.physicalSize = size * 2;
+      tester.view.devicePixelRatio = 2;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
+
+    Future<void> end(WidgetTester tester) async {
+      Social.instance.forget();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 30));
+    }
+
+    Future<void> down(WidgetTester tester, Type screen) async {
+      for (var i = 0; i < 6; i++) {
+        await tester.drag(find.descendant(of: find.byType(screen), matching: find.byType(Scrollable)).first, const Offset(0, -320),
+            warnIfMissed: false);
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(tester.takeException(), isNull);
+      }
+    }
+
+    testWidgets('without the three values nothing is shown', (tester) async {
+      Social.instance = Social.test(project: '');
+      expect(Social.instance.configured, isFalse);
+      Social.instance.init();
+      await show(tester, const Size(360, 5000));
+      expect(find.byWidgetPredicate((w) => w is TileGrid), findsWidgets);
+      expect(find.text(t.wellTitle), findsWidgets);
+      expect(find.text(t.socFriends), findsNothing);
+      expect(cloud.calls, isEmpty);
+      await end(tester);
+    });
+
+    testWidgets('with them the tile opens the join page', (tester) async {
+      Social.instance = build();
+      await show(tester, const Size(360, 5000));
+      await tester.tap(find.text(t.socFriends));
+      await settle(tester);
+      expect(find.byType(SocialJoin), findsOneWidget);
+      expect(find.text(t.socNeverBody), findsOneWidget);
+      await tester.tap(find.text(titleCase(t.socContinue)), warnIfMissed: false);
+      await settle(tester);
+      expect(keys.asked, 0);
+      await tester.tap(find.text(t.socAge));
+      await tester.tap(find.text(t.socAccept));
+      await settle(tester);
+      await tester.enterText(find.byType(TextField), 'Asha');
+      await settle(tester);
+      await tester.tap(find.text(titleCase(t.socContinue)));
+      await settle(tester);
+      expect(keys.asked, 1);
+      expect(find.text(t.socEmptyTitle), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await end(tester);
+    });
+
+    for (final size in const [Size(320, 640), Size(360, 780)]) {
+      testWidgets('every page fits at ${size.width.toInt()}x${size.height.toInt()}', (tester) async {
+        final today = todayDate();
+        const long = 'Maximiliana Alexandrin';
+        final c = GroupChallenge(
+            id: newId(), metric: SocialMetric.km, race: false, target: 20, start: today, end: shiftDays(today, 6));
+        cloud
+          ..friend('zed', long, card: {'workouts': 12, 'minutes': 1240, 'km': 142.5, 'streak': 365, 'medals': 40},
+              n: 120, at: cloud.now)
+          ..friend('abe', 'Abe', state: 'asked', by: 'abe')
+          ..friend('cat', 'Cat', card: {'medals': 1})
+          ..message('links/me_zed', 'a', 'zed', 'A long line that has to wrap more than once on a small phone', cloud.now)
+          ..message('links/me_zed', 'b', 'me', 'ok', cloud.now)
+          ..message('links/me_zed', 'c', 'zed', t.socCheer1, cloud.now, kind: 'cheer')
+          ..groupOf('g1', 'The very early morning runners', 'me', {
+            'me': {'name': 'Me', 'workouts': 3, 'chal': c.id, 'score': 7.5},
+            'zed': {'name': long, 'workouts': 12, 'chal': c.id, 'score': 22.0},
+            'cat': {'name': 'Cat'},
+          }, challenge: c.toJson())
+          ..message('groups/g1', 'a', 'zed', 'hello', cloud.now)
+          ..message('groups/g1', 'b', 'gone', 'bye', cloud.now);
+        final s = Social.instance = build();
+        await tester.runAsync(() async {
+          await s.join(as: 'Me', color: 1, share: {...kSocialShares});
+          cloud.docs['private/me']!['groups'] = ['g1'];
+          await s.refresh(force: true);
+          await s.refresh(force: true);
+        });
+        await show(tester, size);
+        goFriends();
+        await settle(tester);
+        expect(find.byType(FriendsScreen), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await down(tester, FriendsScreen);
+
+        final context = tester.element(find.byType(FriendsScreen));
+        for (final open in [
+          () => showAddFriend(context),
+          () => showFriendSheet(context, 'zed'),
+          () => showPersonMenu(context, 'zed', long),
+          () => showSocialSettings(context),
+          () => showCardEdit(context),
+          () => showNewGroup(context),
+          () => showReportSheet(context, who: 'zed'),
+          () => showRulesSheet(context),
+          () => showChallengeSheet(context, s.groups.single),
+        ]) {
+          open();
+          await settle(tester);
+          expect(tester.takeException(), isNull);
+          Navigator.of(context, rootNavigator: true).popUntil((r) => r.isFirst);
+          await settle(tester);
+        }
+
+        goFriendChat(s.friend('zed')!);
+        await settle(tester);
+        expect(find.byType(SocialChatScreen), findsOneWidget);
+        expect(find.text('ok'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.enterText(find.byType(TextField), 'Nice\nwork');
+        await settle(tester);
+        await tester.tap(find.bySemanticsLabel(t.socSend));
+        await settle(tester);
+        expect(find.text('Nice\nwork'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        fit.handleBack();
+        await settle(tester);
+
+        goGroup(s.groups.single);
+        await settle(tester);
+        expect(find.byType(SocialGroupScreen), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await down(tester, SocialGroupScreen);
+        goGroupChat(s.groups.single);
+        await settle(tester);
+        expect(find.text(t.socFormer), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await end(tester);
+      });
+    }
+  });
+}

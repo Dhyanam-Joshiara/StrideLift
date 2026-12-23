@@ -10,6 +10,7 @@ import '../state/fit_state.dart';
 import 'auto_backup.dart';
 import 'backup_zip.dart';
 import 'drive_client.dart';
+import 'google_start.dart';
 import 'local_store.dart';
 
 abstract class DriveKeys {
@@ -18,13 +19,9 @@ abstract class DriveKeys {
 }
 
 class GoogleDriveKeys implements DriveKeys {
-  Future<void>? _ready;
-
-  Future<void> _init() => _ready ??= GoogleSignIn.instance.initialize();
-
   @override
   Future<String?> token({required bool ask, String? email}) async {
-    await _init();
+    await startGoogle();
     final data = await GoogleSignInPlatform.instance.clientAuthorizationTokensForScopes(
       ClientAuthorizationTokensForScopesParameters(
         request: AuthorizationRequestDetails(
@@ -40,7 +37,7 @@ class GoogleDriveKeys implements DriveKeys {
 
   @override
   Future<void> drop(String token) async {
-    await _init();
+    await startGoogle();
     await GoogleSignIn.instance.authorizationClient.clearAuthorizationToken(accessToken: token);
   }
 }

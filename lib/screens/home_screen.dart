@@ -9,6 +9,7 @@ import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/split.dart';
 import '../models/workout.dart';
+import '../services/social/social.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -33,6 +34,7 @@ import '../widgets/snow.dart';
 import '../widgets/year_card.dart';
 import 'routines_screen.dart';
 import 'log_sport_sheet.dart' show loggableSportIcon;
+import 'social/social_parts.dart' show goFriends;
 import 'split_screen.dart';
 import 'start_sheet.dart';
 
@@ -213,6 +215,7 @@ class HomeScreen extends StatelessWidget {
         LogTile(PhosphorIconsRegular.calculator, _tc(t.tools), fit.goTools),
         LogTile(PhosphorIconsRegular.notebook, _tc(t.journal), fit.goNotes),
         LogTile(PhosphorIconsRegular.moonStars, t.wellTitle, fit.goWellness),
+        if (Social.instance.available) LogTile(PhosphorIconsRegular.usersThree, t.socFriends, goFriends),
         if (fit.routesOn) LogTile(PhosphorIconsRegular.mapTrifold, _tc(t.routesBeta), fit.goRoutes),
         if (fit.recoveryOn) LogTile(PhosphorIconsRegular.thermometerSimple, _tc(t.recoveryTitle), fit.goRecovery),
       ];

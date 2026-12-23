@@ -46,6 +46,7 @@ import '../services/notif_sound.dart';
 import '../services/progress_reminder.dart';
 import '../services/plan_share.dart';
 import '../services/rest_alarm.dart';
+import '../services/social/social.dart';
 import '../services/run_tracker.dart';
 import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
@@ -863,6 +864,7 @@ class FitState extends FitCore
     _restTimer?.cancel();
     RestAlarm.instance.cancel();
     ProgressReminder.instance.cancel();
+    Social.instance.forget();
     session = null;
     _runningSince = null;
     _elapsedBefore = 0;
