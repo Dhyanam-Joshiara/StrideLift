@@ -45,7 +45,9 @@ String setKindInfo(SetKind kind) => switch (kind) {
     };
 
 class SetKindOptions extends StatefulWidget {
-  const SetKindOptions({super.key, required this.current, required this.onPick});
+  const SetKindOptions({super.key, required this.current, required this.onPick, this.drops = false});
+
+  final bool drops;
 
   final SetKind current;
   final void Function(SetKind) onPick;
@@ -70,7 +72,7 @@ class _SetKindOptionsState extends State<SetKindOptions> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final kind in SetKind.values)
-          if (_all || _plain.contains(kind)) ...[
+          if (kind == SetKind.drop ? widget.drops || current == kind : _all || _plain.contains(kind)) ...[
           if (kind != SetKind.values.first) const SizedBox(height: 8),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -116,7 +118,7 @@ class _SetKindOptionsState extends State<SetKindOptions> {
   }
 }
 
-Future<SetKind?> askSetKind(BuildContext context, SetKind current) {
+Future<SetKind?> askSetKind(BuildContext context, SetKind current, {bool drops = false}) {
   final gc = context.gc;
   return showAppSheet<SetKind>(
     context: context,
@@ -135,7 +137,7 @@ Future<SetKind?> askSetKind(BuildContext context, SetKind current) {
             Text(t.setType,
                 style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4)),
             const SizedBox(height: 12),
-            SetKindOptions(current: current, onPick: (k) => Navigator.of(sheet).pop(k)),
+            SetKindOptions(current: current, drops: drops, onPick: (k) => Navigator.of(sheet).pop(k)),
           ],
         ),
       ),

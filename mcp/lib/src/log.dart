@@ -2,7 +2,7 @@ const _lbPerKg = 2.2046226218;
 const _warmup = 1;
 
 class Lift {
-  Lift(this.reps, this.kg, {this.kind = 0, this.rpe, this.sec, this.km});
+  Lift(this.reps, this.kg, {this.kind = 0, this.rpe, this.sec, this.km, this.parts = const []});
 
   final int reps;
   final double kg;
@@ -10,6 +10,9 @@ class Lift {
   final double? rpe;
   final int? sec;
   final double? km;
+  final List<(int, double)> parts;
+
+  double get volume => parts.fold(reps * kg, (a, p) => a + p.$1 * p.$2);
 
   bool get warmup => kind == _warmup;
 
@@ -22,6 +25,10 @@ class Lift {
         rpe: (j['e'] as num?)?.toDouble(),
         sec: (j['t'] as num?)?.toInt(),
         km: (j['km'] as num?)?.toDouble(),
+        parts: [
+          for (final p in (j['pt'] as List?) ?? const [])
+            if (p is Map && p['r'] is num && p['w'] is num) ((p['r'] as num).toInt(), (p['w'] as num).toDouble()),
+        ],
       );
 }
 
@@ -34,7 +41,7 @@ class Move {
 
   List<Lift> get work => [for (final s in sets) if (!s.warmup) s];
 
-  double get volume => work.fold(0.0, (a, s) => a + s.reps * s.kg);
+  double get volume => work.fold(0.0, (a, s) => a + s.volume);
 
   static Move fromJson(Map j) => Move(
         '${j['n'] ?? j['id'] ?? '?'}',
@@ -195,6 +202,9 @@ class TrainingLog {
     if (s.sec != null && s.sec! > 0) parts.add(_duration(s.sec!));
     if (s.reps > 0) parts.add(s.kg > 0 ? '${s.reps}×${mass(s.kg)}' : '${s.reps} reps');
     var text = parts.isEmpty ? '-' : parts.join(' in ');
+    for (final (reps, kg) in s.parts) {
+      text += ' then $reps×${mass(kg)}';
+    }
     if (s.rpe != null) text += ' @RPE ${_num(s.rpe!)}';
     if (s.warmup) text += ' (warm-up)';
     return text;

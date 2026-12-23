@@ -1458,7 +1458,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () async {
-              final kind = await askSetKind(sheet, p.kind);
+              final kind = await askSetKind(sheet, p.kind, drops: true);
               if (kind != null) edit(i, p.copyWith(kind: kind));
             },
             child: Container(

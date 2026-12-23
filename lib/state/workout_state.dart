@@ -966,11 +966,26 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     for (final e in s.exercises) {
       syncSides(e);
     }
+    _tellBar(s);
     route = 'session';
     persistNow();
     notifyListeners();
     if (countdownUntil == null) _sayNext();
   }
+
+  void _tellBar(WorkoutSession s) {
+    if (barTold || !newToTheBar) return;
+    final first = s.exercises
+        .where((e) => exerciseById(e.id)?.equipment == 'Barbell' && !isAssisted(e.id) && exerciseHistory(e.id).isEmpty)
+        .firstOrNull;
+    if (first == null) return;
+    s.barNote = first.id;
+    barTold = true;
+  }
+
+  String? barWeightNote(String id) => session?.barNote == id
+      ? ltr('${weightValueFor(id, fromDisplayWeight(barFor(id)))} ${unitsFor(id)}')
+      : null;
 
   void _sayNext() {
     if (!voiceCoach || session == null || session!.manual || sessionPaused) return;
@@ -1541,9 +1556,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       final now = DateTime.now();
       for (final st in e.sets) {
         if (!st.done || !st.counts) continue;
-        final x = st.logged;
-        final reps = x.sided ? x.left! + x.right! : x.reps;
-        if (reps > 0) kg += reps * loadOf(e.id, x.weight, now) * (x.sided ? 1 : times);
+        for (final x in st.logged.pieces) {
+          final reps = x.sided ? x.left! + x.right! : x.reps;
+          if (reps > 0) kg += reps * loadOf(e.id, x.weight, now) * (x.sided ? 1 : times);
+        }
       }
     }
     return kg;
@@ -2351,6 +2367,53 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return copy;
   }
 
+  bool canGoLighter(String id, SessionSet st) =>
+      st.counts &&
+      st.parts.length < kMostParts &&
+      takesParts(id) &&
+      (isAssisted(id) || (st.parts.isEmpty ? st.weight : st.parts.last.weight) > 0);
+
+  SetPart? goLighter(int exIdx, int setIdx) {
+    final ex = session?.exercises.elementAtOrNull(exIdx);
+    final st = setIdx < 0 ? null : ex?.sets.elementAtOrNull(setIdx);
+    if (ex == null || st == null || !canGoLighter(ex.id, st)) return null;
+    final part = lighterPart(ex.id, st.parts.isEmpty ? st.weakReps : st.parts.last.reps, st.parts.isEmpty ? st.weight : st.parts.last.weight);
+    st.parts.add(part);
+    _touch();
+    _persist();
+    notifyListeners();
+    return part;
+  }
+
+  void setPart(int exIdx, int setIdx, int at, {int? reps, double? kg}) {
+    final parts = session?.exercises.elementAtOrNull(exIdx)?.sets.elementAtOrNull(setIdx)?.parts;
+    if (parts == null || at < 0 || at >= parts.length) return;
+    final was = parts[at];
+    parts[at] = (reps: (reps ?? was.reps).clamp(0, 999), weight: _round3((kg ?? was.weight).clamp(0, 1000).toDouble()));
+    _persist();
+    notifyListeners();
+  }
+
+  void bumpPartWeight(int exIdx, int setIdx, int at, int dir) {
+    final ex = session?.exercises.elementAtOrNull(exIdx);
+    final part = ex?.sets.elementAtOrNull(setIdx)?.parts.elementAtOrNull(at);
+    if (ex == null || part == null) return;
+    setPart(exIdx, setIdx, at, kg: _bumped(ex.id, part.weight, dir));
+  }
+
+  VoidCallback? removePart(int exIdx, int setIdx, int at) {
+    final st = session?.exercises.elementAtOrNull(exIdx)?.sets.elementAtOrNull(setIdx);
+    if (st == null || at < 0 || at >= st.parts.length) return null;
+    final gone = st.parts.removeAt(at);
+    _persist();
+    notifyListeners();
+    return () {
+      st.parts.insert(at.clamp(0, st.parts.length), gone);
+      _persist();
+      notifyListeners();
+    };
+  }
+
   void removeSetObject(int exIdx, SessionSet set) {
     final s = session;
     if (s == null || exIdx < 0 || exIdx >= s.exercises.length) return;
@@ -2415,14 +2478,13 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   void bumpSessionWeight(int exIdx, int setIdx, int dir) {
     final id = session!.exercises[exIdx].id;
-    if (stackFor(id) != null) {
-      setSessionWeight(exIdx, setIdx, snapToStack(id, session!.exercises[exIdx].sets[setIdx].weight, dir: dir));
-      return;
-    }
-    final current = toShownFor(id, session!.exercises[exIdx].sets[setIdx].weight);
+    setSessionWeight(exIdx, setIdx, _bumped(id, session!.exercises[exIdx].sets[setIdx].weight, dir));
+  }
+
+  double _bumped(String id, double kg, int dir) {
+    if (stackFor(id) != null) return snapToStack(id, kg, dir: dir);
     final step = weightStepFor(id);
-    final next = _roundTo(current, step) + dir * step;
-    setSessionWeight(exIdx, setIdx, fromShownFor(id, math.max(0, next)));
+    return fromShownFor(id, math.max(0, _roundTo(toShownFor(id, kg), step) + dir * step));
   }
 
   List<SessionSet> _warmupFor(List<SessionSet> sets, [String? id]) {
@@ -2579,6 +2641,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final chain = chainAt(s.currentIndex);
     final at = chain.isEmpty ? s.exercises.length : chain.last + 1;
     s.exercises.insert(at, SessionExercise(ex.id, ex.name, ex.primary, _openingSets(id)));
+    _tellBar(s);
     _advanceTimer?.cancel();
     s.currentIndex = at;
     persistNow();
@@ -2646,6 +2709,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       s.exercises[exIdx] = next;
       s.currentIndex = exIdx;
     }
+    _tellBar(s);
     persistNow();
     notifyListeners();
   }
@@ -2740,6 +2804,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         entry.stars = rated.stars;
         entry.strain = rated.strain;
       }
+      entry.energy ??= s.energy;
       _checkInBefore = null;
       sessions.add(entry);
       sessions.sort((a, b) => a.date.compareTo(b.date));
@@ -3197,7 +3262,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     double measure(LoggedExercise e, double Function(LoggedSet) of) =>
         e.workingSets.fold(0.0, (sum, x) => sum + of(x));
     final measures = <double Function(LoggedSet)>[
-      (x) => x.weight * x.reps,
+      (x) => x.pieces.fold(0.0, (kg, p) => kg + p.weight * p.reps),
       (x) => x.reps.toDouble(),
       (x) => (x.sec ?? 0).toDouble(),
       (x) => x.km ?? 0,
@@ -3456,7 +3521,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
               e.primary,
               e.sets
                   .map((x) => SessionSet(x.sided ? x.left! : x.reps, x.weight, true,
-                      kind: x.kind, rpe: x.rpe, sec: x.sec, km: x.km, note: x.note, repsR: x.right))
+                      kind: x.kind, rpe: x.rpe, sec: x.sec, km: x.km, note: x.note, repsR: x.right, parts: x.parts))
                   .toList()))
           .toList();
     _restTimer?.cancel();

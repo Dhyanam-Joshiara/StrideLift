@@ -2,7 +2,8 @@ import 'workout.dart';
 
 class SessionSet {
   SessionSet(this.reps, this.weight, this.done,
-      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.rest, this.note = '', this.repsR, this.goal});
+      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.rest, this.note = '', this.repsR, this.goal, List<SetPart>? parts})
+      : parts = [...?parts];
   int reps;
   int? repsR;
   String? goal;
@@ -15,6 +16,7 @@ class SessionSet {
   double? rpe;
   int? sec;
   double? km;
+  final List<SetPart> parts;
 
   bool get counts => kind != SetKind.warmup;
 
@@ -24,10 +26,10 @@ class SessionSet {
   }
 
   LoggedSet get logged => LoggedSet(weakReps, weight,
-      kind: kind, rpe: rpe, sec: sec, km: km, note: note.trim(), left: repsR == null ? null : reps, right: repsR);
+      kind: kind, rpe: rpe, sec: sec, km: km, note: note.trim(), left: repsR == null ? null : reps, right: repsR, parts: [...parts]);
 
   SessionSet copy({bool done = false}) =>
-      SessionSet(reps, weight, done, kind: kind, rpe: rpe, sec: sec, km: km, repsR: repsR, goal: goal);
+      SessionSet(reps, weight, done, kind: kind, rpe: rpe, sec: sec, km: km, repsR: repsR, goal: goal, parts: parts);
 
   Map<String, dynamic> toJson() => {
         'r': reps,
@@ -42,6 +44,7 @@ class SessionSet {
         if (km != null) 'km': km,
         if (rest != null) 'rs': rest,
         if (note.isNotEmpty) 'n': note,
+        if (parts.isNotEmpty) 'pt': setPartsJson(parts),
       };
   factory SessionSet.fromJson(Map<String, dynamic> j) => SessionSet(
         (j['r'] as num).toInt(),
@@ -55,6 +58,7 @@ class SessionSet {
         note: j['n'] as String? ?? '',
         repsR: (j['rr'] as num?)?.toInt(),
         goal: j['g'] as String?,
+        parts: setPartsFrom(j['pt']),
       )..half = j['h'] as bool? ?? false;
 }
 
@@ -123,6 +127,11 @@ class WorkoutSession {
   DateTime? askedAt;
   bool autoEnded = false;
   List<String> leftFrom = const [];
+  int? energy;
+  bool energySkipped = false;
+  String? barNote;
+  final Set<String> hintsDone = {};
+  final Set<String> hintsUsed = {};
 
   int? get restRemaining {
     final frozen = restFrozen;
@@ -160,6 +169,11 @@ class WorkoutSession {
         if (quietFrom != null) 'qf': quietFrom!.toIso8601String(),
         if (askedAt != null) 'qa': askedAt!.toIso8601String(),
         if (leftFrom.isNotEmpty) 'lf': leftFrom,
+        if (energy != null) 'en': energy,
+        if (energySkipped) 'es': true,
+        if (barNote != null) 'bn': barNote,
+        if (hintsDone.isNotEmpty) 'hd': hintsDone.toList(),
+        if (hintsUsed.isNotEmpty) 'hu': hintsUsed.toList(),
       };
 
   factory WorkoutSession.fromJson(Map<String, dynamic> j) => WorkoutSession()
@@ -183,5 +197,10 @@ class WorkoutSession {
     ..lastDoneElapsed = (j['le'] as num?)?.toInt()
     ..quietFrom = DateTime.tryParse((j['qf'] as String?) ?? '')
     ..askedAt = DateTime.tryParse((j['qa'] as String?) ?? '')
-    ..leftFrom = ((j['lf'] as List?) ?? const []).whereType<String>().toList();
+    ..leftFrom = ((j['lf'] as List?) ?? const []).whereType<String>().toList()
+    ..energy = (j['en'] as num?)?.toInt().clamp(1, 5)
+    ..energySkipped = j['es'] == true
+    ..barNote = j['bn'] as String?
+    ..hintsDone.addAll(((j['hd'] as List?) ?? const []).whereType<String>())
+    ..hintsUsed.addAll(((j['hu'] as List?) ?? const []).whereType<String>());
 }

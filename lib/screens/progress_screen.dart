@@ -2821,7 +2821,7 @@ class _DaySheet extends StatelessWidget {
                     RecordBadge(label: sentenceCase(t.personalRecord), size: 16),
                     const SizedBox(width: 6),
                     Flexible(
-                      child: Text(broke.map(fit.loggedSetLabel).join(' · '),
+                      child: Text(broke.map((x) => fit.loggedSetLabel(fit.bestPiece(e.id, x))).join(' · '),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTheme.s(11, weight: FontWeight.w700, color: gc.brass)),
@@ -3199,15 +3199,18 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
             ),
             const SizedBox(height: 2),
             Builder(
-              builder: (ctx) => StepperControl(
-                value: value,
-                onDec: onDec,
-                onInc: onInc,
-                onEdit: edit == null ? null : () => edit(ctx),
-                minWidth: minWidth,
-                btnSize: 26,
-                gap: 8,
-                fontSize: 14,
+              builder: (ctx) => FittedBox(
+                fit: BoxFit.scaleDown,
+                child: StepperControl(
+                  value: value,
+                  onDec: onDec,
+                  onInc: onInc,
+                  onEdit: edit == null ? null : () => edit(ctx),
+                  minWidth: minWidth,
+                  btnSize: 26,
+                  gap: 8,
+                  fontSize: 14,
+                ),
               ),
             ),
           ],
@@ -3216,10 +3219,7 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
   final time = cell(t.timeCol, durationLabel(set.sec ?? 0), () => fit.bumpLoggedSec(e, i, -1),
       () => fit.bumpLoggedSec(e, i, 1),
       minWidth: 40);
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
-    child: Row(
+  final row = Row(
       children: [
         Builder(
           builder: (ctx) => GestureDetector(
@@ -3305,7 +3305,70 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
           )),
         ),
       ],
-    ),
+    );
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
+    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      row,
+      for (var p = 0; p < set.parts.length; p++)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(children: [
+            SizedBox(
+              width: 22,
+              child: Icon(PhosphorIconsBold.arrowBendDownRight, size: 12, color: gc.textTertiary, semanticLabel: t.partThen),
+            ),
+            cell(set.sided ? t.partEachSide : t.repsCol, '${set.parts[p].reps}',
+                () => fit.setLoggedPart(e, i, p, reps: set.parts[p].reps - 1),
+                () => fit.setLoggedPart(e, i, p, reps: set.parts[p].reps + 1), edit: (ctx) async {
+              final v = await askNumber(ctx, title: t.repsCol, initial: '${set.parts[p].reps}', decimal: false);
+              if (v != null) fit.setLoggedPart(e, i, p, reps: v.round());
+            }),
+            cell(t.weightCol(fit.units.toUpperCase()), fit.weightValue(set.parts[p].weight),
+                () => fit.bumpLoggedPartWeight(e, i, p, -1), () => fit.bumpLoggedPartWeight(e, i, p, 1),
+                minWidth: 34, edit: (ctx) async {
+              final v = await askNumber(ctx,
+                  title: t.weightCol(fit.units.toUpperCase()), initial: fit.weightValue(set.parts[p].weight), decimal: true);
+              if (v != null) fit.setLoggedPart(e, i, p, kg: fit.fromDisplayWeight(v));
+            }),
+            Semantics(
+              button: true,
+              label: t.removePart,
+              child: Builder(
+                builder: (context) => GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    final undo = fit.removeLoggedPart(e, i, p);
+                    if (undo == null) return;
+                    showNotchToast(context, t.partRemoved,
+                        icon: PhosphorIconsFill.trash,
+                        accent: context.gc.danger,
+                        action: t.undo,
+                        onTap: undo,
+                        duration: const Duration(seconds: 5));
+                  },
+                  child: SizedBox(
+                    width: 36,
+                    height: 44,
+                    child: Icon(PhosphorIconsRegular.x, size: 14, color: gc.textTertiary),
+                  ),
+                ),
+              ),
+            ),
+          ]),
+        ),
+      if (fit.canGoLighterLogged(e, i))
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: LinkButton(
+              fit.isAssisted(e.id)
+                  ? (set.parts.isEmpty ? t.moreHelpPart : t.moreHelpAgain)
+                  : (set.parts.isEmpty ? t.wentLighter : t.wentLighterAgain),
+              onTap: () => fit.goLighterLogged(e, i),
+              size: 12.5),
+        ),
+    ]),
   );
 }
 

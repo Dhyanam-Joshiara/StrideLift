@@ -161,7 +161,7 @@ mixin HealthState on FitCore, LibraryState {
       count += e.sets.length;
       final to = start + span * count ~/ total;
       if (to <= from) continue;
-      final reps = e.sets.fold<int>(0, (n, x) => n + (x.sided ? x.left! + x.right! : x.reps));
+      final reps = e.sets.fold<int>(0, (n, x) => n + x.allReps);
       out.add({
         'start': from,
         'end': to,

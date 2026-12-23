@@ -203,7 +203,7 @@ class _ExerciseCard extends StatelessWidget {
           ),
           Expanded(
             child: Text(fit.loggedSetLabel(x, id: exercise.id).replaceAll('×', ' × '),
-                maxLines: 1,
+                maxLines: x.parts.isEmpty ? 1 : 3,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(14.5, weight: FontWeight.w700, color: x.counts ? gc.text : gc.textSecondary)),
           ),

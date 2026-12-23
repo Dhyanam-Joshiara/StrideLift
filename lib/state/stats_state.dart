@@ -296,6 +296,9 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return (s.sec ?? 0).toDouble();
   }
 
+  LoggedSet bestPiece(String id, LoggedSet s) =>
+      s.pieces.reduce((a, b) => _setScore(id, b) > _setScore(id, a) + 1e-9 ? b : a);
+
   LoggedSet? topSetOf(LoggedExercise e) {
     LoggedSet? best;
     for (final s in e.workingSets) {
@@ -304,7 +307,10 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return best;
   }
 
-  bool _beats(String id, LoggedSet st, _Best? best) {
+  bool _beats(String id, LoggedSet st, _Best? best) =>
+      st.parts.isEmpty ? _pieceBeats(id, st, best) : st.pieces.any((p) => _pieceBeats(id, p, best));
+
+  bool _pieceBeats(String id, LoggedSet st, _Best? best) {
     if (best == null || !st.counts || st.reps <= 0 && (st.sec ?? 0) <= 0 && (st.km ?? 0) <= 0) return false;
     if (_onLadder(id, st) && best.front.any((p) => p.$1 >= st.reps && p.$2 >= st.weight - 1e-9)) return false;
     if (_setScore(id, st) > best.score + 1e-9) return true;
@@ -322,6 +328,13 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
       st.reps > 0 && st.weight > 0 && (st.km ?? 0) <= 0 && (st.sec ?? 0) <= 0 && !isAssisted(id);
 
   _Best _raise(String id, LoggedSet st, _Best? best) {
+    if (st.parts.isNotEmpty) {
+      var up = best;
+      for (final p in st.pieces) {
+        up = _raise(id, p, up);
+      }
+      return up!;
+    }
     var front = best?.front ?? const <(int, double)>[];
     if (_onLadder(id, st) && !front.any((p) => p.$1 >= st.reps && p.$2 >= st.weight - 1e-9)) {
       front = [
@@ -416,7 +429,51 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return r.name.isEmpty ? t.newRoutineName : r.name;
   }
 
+  bool takesParts(String id) => modeOf(id).isEmpty && !isRepsOnly(id);
+
+  SetPart lighterPart(String id, int reps, double kg) {
+    final few = math.max(2, (reps / 2).round());
+    if (isAssisted(id)) {
+      if (stackFor(id) != null) return (reps: few, weight: snapToStack(id, kg, dir: 1));
+      final step = weightStepFor(id);
+      return (reps: few, weight: _round3(fromShownFor(id, _roundTo(toShownFor(id, kg), step) + step)));
+    }
+    if (stackFor(id) != null) {
+      final aim = floorToStack(id, kg * 0.85);
+      return (reps: few, weight: aim < kg - 0.001 ? aim : math.min(kg, snapToStack(id, kg, dir: -1)));
+    }
+    final used = _usedLighter(id, kg);
+    if (used != null) return (reps: few, weight: used);
+    final step = weightStepFor(id);
+    final shown = toShownFor(id, kg);
+    var next = _roundTo(shown * 0.8, step);
+    if (next > shown - step + 0.001) next = _roundTo(shown, step) - step;
+    if (exerciseById(id)?.equipment == 'Barbell') {
+      final bar = toShownFor(id, fromDisplayWeight(barFor(id)));
+      if (shown > bar + 0.001 && next < bar) next = bar;
+    }
+    return (reps: few, weight: _round3(fromShownFor(id, math.max(0, next))));
+  }
+
+  double? _usedLighter(String id, double kg) {
+    double? best;
+    for (final h in exerciseHistory(id).take(20)) {
+      for (final x in h.ex.workingSets.expand((s) => s.pieces)) {
+        final w = x.weight;
+        if (w < kg * 0.65 || w > kg * 0.92) continue;
+        if (best == null || (w - kg * 0.8).abs() < (best - kg * 0.8).abs() - 1e-6) best = w;
+      }
+    }
+    return best;
+  }
+
+  String lighterLine(Iterable<SetPart> parts, {String? id, bool unit = true}) => [
+        for (final p in parts)
+          ltr('${id == null ? weightValue(p.weight) : weightValueFor(id, p.weight)}${unit ? ' ${id == null ? units : unitsFor(id)}' : ''} × ${p.reps}'),
+      ].join(', ');
+
   String setText(LoggedSet x) {
+    if (x.parts.isNotEmpty) return '${setText(x.main)}, ${t.setThen(lighterLine(x.parts))}';
     String line() {
       if (x.km != null) return '${distanceLabel(x.km!)} · ${durationLabel(x.sec ?? 0)}';
       if (x.sec != null && x.reps == 0) return durationLabel(x.sec!);
@@ -453,7 +510,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
         ..add(t.catalogName(e.id, e.name));
       for (var i = 0; i < e.sets.length; i++) {
         final x = e.sets[i];
-        if (x.counts) reps += x.reps;
+        if (x.counts) reps += x.pieces.fold(0, (n, p) => n + p.reps);
         out.add('  ${i + 1}. ${full(x)}');
         if (x.note.isNotEmpty) out.add('     ${x.note.replaceAll('\n', ' ')}');
       }
@@ -542,7 +599,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   }
 
   void _replaceLoggedSet(LoggedExercise e, int i,
-      {int? reps, int? left, int? right, double? weight, int? sec, double? km, SetKind? kind}) {
+      {int? reps, int? left, int? right, double? weight, int? sec, double? km, SetKind? kind, List<SetPart>? parts}) {
     if (i < 0 || i >= e.sets.length) return;
     final old = e.sets[i];
     var l = old.left;
@@ -556,17 +613,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
       r = right ?? r;
       reps = l! < r! ? l : r;
     }
-    e.sets[i] = LoggedSet(
-      reps ?? old.reps,
-      weight ?? old.weight,
-      kind: kind ?? old.kind,
-      rpe: old.rpe,
-      sec: sec ?? old.sec,
-      km: km ?? old.km,
-      note: old.note,
-      left: l,
-      right: r,
-    );
+    e.sets[i] = old.copyWith(reps: reps, weight: weight, kind: kind, sec: sec, km: km, left: l, right: r, parts: parts);
     persistNow();
     _refreshWidgets();
     notifyListeners();
@@ -583,14 +630,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
       for (var i = 0; i < e.sets.length; i++) {
         final k = e.sets[i].kind;
         if (on ? k != SetKind.warmup : k == SetKind.warmup) {
-          e.sets[i] = LoggedSet(e.sets[i].reps, e.sets[i].weight,
-              kind: on ? SetKind.warmup : SetKind.normal,
-              rpe: e.sets[i].rpe,
-              sec: e.sets[i].sec,
-              km: e.sets[i].km,
-              note: e.sets[i].note,
-              left: e.sets[i].left,
-              right: e.sets[i].right);
+          e.sets[i] = e.sets[i].copyWith(kind: on ? SetKind.warmup : SetKind.normal);
         }
       }
     }
@@ -750,6 +790,44 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   void bumpLoggedWeight(LoggedExercise e, int i, int dir) {
     final next = _roundTo(toDisplayWeight(e.sets[i].weight), weightStep) + dir * weightStep;
     setLoggedWeight(e, i, fromDisplayWeight(math.max(0, next)));
+  }
+
+  bool canGoLighterLogged(LoggedExercise e, int i) {
+    if (i < 0 || i >= e.sets.length || !takesParts(e.id)) return false;
+    final x = e.sets[i];
+    if (!x.counts || x.reps <= 0 || x.sec != null || x.km != null || x.parts.length >= kMostParts) return false;
+    return isAssisted(e.id) || (x.parts.isEmpty ? x.weight : x.parts.last.weight) > 0;
+  }
+
+  void goLighterLogged(LoggedExercise e, int i) {
+    if (!canGoLighterLogged(e, i)) return;
+    final x = e.sets[i];
+    final from = x.parts.isEmpty ? (reps: x.reps, weight: x.weight) : x.parts.last;
+    _replaceLoggedSet(e, i, parts: [...x.parts, lighterPart(e.id, from.reps, from.weight)]);
+  }
+
+  void setLoggedPart(LoggedExercise e, int i, int at, {int? reps, double? kg}) {
+    if (i < 0 || i >= e.sets.length || at < 0 || at >= e.sets[i].parts.length) return;
+    final parts = [...e.sets[i].parts];
+    final was = parts[at];
+    parts[at] = (reps: (reps ?? was.reps).clamp(0, 999), weight: _round3((kg ?? was.weight).clamp(0, 1000).toDouble()));
+    _replaceLoggedSet(e, i, parts: parts);
+  }
+
+  void bumpLoggedPartWeight(LoggedExercise e, int i, int at, int dir) {
+    final shown = _roundTo(toDisplayWeight(e.sets[i].parts[at].weight), weightStep) + dir * weightStep;
+    setLoggedPart(e, i, at, kg: fromDisplayWeight(math.max(0, shown)));
+  }
+
+  VoidCallback? removeLoggedPart(LoggedExercise e, int i, int at) {
+    if (i < 0 || i >= e.sets.length || at < 0 || at >= e.sets[i].parts.length) return null;
+    final before = e.sets[i];
+    _replaceLoggedSet(e, i, parts: [...before.parts]..removeAt(at));
+    final now = e.sets[i];
+    return () {
+      final j = e.sets.indexWhere((x) => identical(x, now));
+      if (j >= 0) _replaceLoggedSet(e, j, parts: before.parts);
+    };
   }
 
   void addLoggedSet(LoggedExercise e) {
@@ -981,6 +1059,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   double liftScore(String id, LoggedSet s) {
     if (!s.counts) return 0;
     if (!isAssisted(id)) return s.oneRm;
+    if (s.parts.isNotEmpty) return s.pieces.fold(0.0, (top, p) => math.max(top, liftScore(id, p)));
     if (s.reps <= 0) return 0;
     return math.max(0.0, _assistBodyKg - s.weight) * (1 + s.reps / 30);
   }
@@ -1026,7 +1105,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     final assisted = isAssisted(id);
     ({LoggedSet set, DateTime date})? best;
     for (final h in exerciseHistory(id)) {
-      for (final st in h.ex.workingSets) {
+      for (final st in h.ex.workingSets.expand((x) => x.pieces)) {
         if (st.reps <= 0 || (!assisted && st.weight <= 0)) continue;
         if (best == null || liftScore(id, st) > liftScore(id, best.set)) best = (set: st, date: h.date);
       }
@@ -1052,7 +1131,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     if (modeOf(id).isNotEmpty || isRepsOnly(id) || isAssisted(id)) return const [];
     final best = <int, ({double kg, DateTime date})>{};
     for (final h in exerciseHistory(id)) {
-      for (final st in h.ex.workingSets) {
+      for (final st in h.ex.workingSets.expand((x) => x.pieces)) {
         if (st.reps <= 0 || st.weight <= 0) continue;
         final had = best[st.reps];
         if (had == null || st.weight > had.kg || (st.weight == had.kg && h.date.isBefore(had.date))) {
@@ -1422,7 +1501,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     final e = s.exercises.where(loggedDistance).firstOrNull;
     if (e != null && km > 0 && e.sets.isNotEmpty && e.sets.every((x) => (x.km ?? 0) <= 0)) {
       final x = e.sets.first;
-      e.sets[0] = LoggedSet(x.reps, x.weight, kind: x.kind, rpe: x.rpe, sec: x.sec, km: km, note: x.note, left: x.left, right: x.right);
+      e.sets[0] = x.copyWith(km: km);
     }
     healthSave(s);
     persistNow();
@@ -1446,7 +1525,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   double _setEffort(LoggedSet st, [double? top]) {
     final rpe = st.rpe;
     final hard = rpe == null ? (st.kind == SetKind.failure ? 1.2 : 1.0) : ((rpe - 5) / 4).clamp(0.4, 1.3);
-    final reps = st.sided ? (st.left! + st.right!) / 2 : st.reps.toDouble();
+    final reps = st.allReps / (st.sided ? 2 : 1);
     final volume = reps <= 0 ? 1.0 : (0.7 + 0.03 * reps).clamp(0.8, 1.2);
     final rm = st.oneRm;
     final load = top == null || top <= 0 || rm <= 0 ? 1.0 : (0.55 + 0.5 * (rm / top)).clamp(0.6, 1.1);
@@ -1615,14 +1694,14 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     final sets = lastSetsFor(id, nth);
     if (sets.isEmpty) return null;
     final work = sets.where((s) => s.kind != SetKind.warmup).toList();
-    return setsSummary(work.isEmpty ? sets : work);
+    return setsSummary([for (final s in work.isEmpty ? sets : work) s.main]);
   }
 
   String? lastWordsFor(String id, [int nth = 0]) {
     final all = lastSetsFor(id, nth);
     final sets = all.any((s) => s.counts) ? all.where((s) => s.counts).toList() : all;
     if (sets.isEmpty) return null;
-    if (sets.any((s) => s.weight <= 0 || s.reps <= 0 || s.sided || s.rpe != null)) return setsSummary(sets);
+    if (sets.any((s) => s.weight <= 0 || s.reps <= 0 || s.sided || s.rpe != null)) return setsSummary([for (final s in sets) s.main]);
     final out = <String>[];
     for (var i = 0; i < sets.length;) {
       final kg = sets[i].weight;
@@ -1639,6 +1718,9 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
       sets.map((s) => s.rpe == null ? loggedSetLabel(s) : '${loggedSetLabel(s)} ${effortTag(s.rpe!)}').join(' · ');
 
   String loggedSetLabel(LoggedSet s, {String? id}) {
+    if (s.parts.isNotEmpty) {
+      return '${loggedSetLabel(s.main, id: id)}, ${t.setThen(lighterLine(s.parts, id: id, unit: false).replaceAll(' × ', '×'))}';
+    }
     final km = s.km ?? 0;
     final sec = s.sec;
     final w = id == null ? weightValue(s.weight) : weightValueFor(id, s.weight);

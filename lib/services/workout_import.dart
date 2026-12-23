@@ -39,8 +39,9 @@ extension ImportFormatX on ImportFormat {
 }
 
 class ParsedSet {
-  ParsedSet(this.reps, this.weightKg, {this.rpe, this.note = '', this.sec, this.km, this.bodyKg});
+  ParsedSet(this.reps, this.weightKg, {this.rpe, this.note = '', this.sec, this.km, this.bodyKg, this.parts = const []});
   final int reps;
+  final List<({int reps, double weight})> parts;
   final double? bodyKg;
   final int? sec;
   final double? km;
@@ -684,11 +685,17 @@ ImportResult parseImport(String csv, {bool isLb = false}) {
             rpe: _effort(cell(row, fmt.rpe), cell(row, fmt.rir), cell(row, fmt.effort)),
             note: _setNote(cell(row, fmt.note)),
             sec: sec > 0 ? sec : null,
-            km: km > 0 ? double.parse(km.toStringAsFixed(3)) : null));
+            km: km > 0 ? double.parse(km.toStringAsFixed(3)) : null,
+            parts: format == ImportFormat.gymmane ? _parts(cell(row, const ['lighter_parts'])) : const []));
   }
 
   return ImportResult(format, sessions.values.toList());
 }
+
+List<({int reps, double weight})> _parts(String raw) => [
+      for (final m in RegExp(r'(\d+(?:\.\d+)?)x(\d+)').allMatches(raw))
+        (reps: int.parse(m.group(2)!), weight: double.parse(m.group(1)!)),
+    ];
 
 double? _effort(String rpe, String rir, String either) {
   double? read(String v) => double.tryParse(v.replaceAll(',', '.'));

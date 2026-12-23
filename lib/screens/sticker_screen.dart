@@ -1378,7 +1378,7 @@ class _Sticker extends StatelessWidget {
     if (sets.isEmpty) return '';
     final top = sets.reduce((a, b) => a.weight * (a.reps + 1) >= b.weight * (b.reps + 1) ? a : b);
     if (top.weight > 0 && top.reps > 0 && (top.km ?? 0) <= 0) return ltr('${fit.weightLabel(top.weight)} × ${top.reps}');
-    return fit.loggedSetLabel(top);
+    return fit.loggedSetLabel(top.main);
   }
 
   Widget _streakBody() {

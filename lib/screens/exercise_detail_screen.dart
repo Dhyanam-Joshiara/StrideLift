@@ -317,7 +317,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         _goalCard(context, gc, ex.id),
         const SizedBox(height: 20),
       ],
-      if (fit.nextTargetLabel(ex.id) != null) ...[
+      if (!fit.hintSpeaksFor(ex.id) && fit.nextTargetLabel(ex.id) != null) ...[
         _nextCard(gc, ex.id),
         const SizedBox(height: 20),
       ],
