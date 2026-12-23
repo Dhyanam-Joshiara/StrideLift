@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/catalog/tips.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/catalog/program_templates.dart';
 import 'package:gymmane/l10n/l10n.dart';
@@ -228,6 +229,7 @@ void main() {
     final before = Guide.instance;
     Guide.instance = Guide()
       ..active = true
+      ..toured.addAll(kTourSections)
       ..seen = Guide().current;
     addTearDown(() => Guide.instance = before);
     fit.goProgress();
