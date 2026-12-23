@@ -2,9 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
 import 'package:gymmane/l10n/catalog_ru.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/language_config.dart';
 import 'package:gymmane/models/exercise.dart';
 
 void main() {
+  englishOnlyForTests = false;
   test('Russian covers the whole built-in catalog without changing other locales', () {
     addTearDown(() => setAppLanguage('en'));
     final ids = kExercises.map((exercise) => exercise.id).toSet();

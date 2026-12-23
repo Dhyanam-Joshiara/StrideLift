@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 
+import '../language_config.dart';
 import '../models/energy_plan.dart' show EatStyle;
 import '../models/nutrition.dart';
 import 'near_words.dart';
@@ -78,6 +79,8 @@ class FoodLibrary {
   static final Map<String, LibraryFood> _byId = {};
   static final Map<String, List<_Entry>> _index = {};
   static final Map<String, List<_Entry>> _dishIndex = {};
+  static List<_Entry>? _otherNames;
+  static List<_Entry>? _otherDishNames;
   static Future<void>? _loading;
 
   static bool get ready => foods.isNotEmpty;
@@ -91,6 +94,7 @@ class FoodLibrary {
     final lines = tsv.split('\n').where((l) => l.trim().isNotEmpty).toList();
     dishes.clear();
     _dishIndex.clear();
+    _otherDishNames = null;
     if (lines.isEmpty) return;
     final head = lines.first.split('\t');
     final items = head.indexOf('items');
@@ -117,13 +121,15 @@ class FoodLibrary {
     final q = foldText(query.trim());
     if (q.isEmpty) return [...dishes];
     final entries = _dishIndex[lang] ??= [for (final d in dishes) _Entry.of(d.names, lang)];
-    return [for (final i in _ranked(q, entries, (_) => true)) dishes[i]];
+    final others = englishOnly ? _otherDishNames ??= [for (final d in dishes) _Entry.others(d.names)] : null;
+    return [for (final i in _ranked(q, entries, (_) => true, others: others)) dishes[i]];
   }
 
   static void parse(String tsv) {
     final lines = tsv.split('\n').where((l) => l.trim().isNotEmpty).toList();
     if (lines.isEmpty) return;
     _index.clear();
+    _otherNames = null;
     final head = lines.first.split('\t');
     int col(String k) => head.indexOf(k);
     final langs = {for (final h in head.skip(1).takeWhile((h) => h != 'k')) h: col(h)};
@@ -189,28 +195,34 @@ class FoodLibrary {
     final q = foldText(query.trim());
     if (q.isEmpty) return cat == null ? const [] : inCat(cat).take(limit).toList();
     final entries = _index[lang] ??= [for (final f in foods) _Entry.of(f.names, lang)];
+    final others = englishOnly ? _otherNames ??= [for (final f in foods) _Entry.others(f.names)] : null;
     return [
-      for (final i in _ranked(q, entries, (i) => cat == null || foods[i].cat == cat).take(limit)) foods[i],
+      for (final i in _ranked(q, entries, (i) => cat == null || foods[i].cat == cat, others: others).take(limit)) foods[i],
     ];
   }
 
-  static List<int> _ranked(String q, List<_Entry> entries, bool Function(int i) wanted) {
+  static List<int> _ranked(String q, List<_Entry> entries, bool Function(int i) wanted, {List<_Entry>? others}) {
     final typed = splitWords(q);
     if (typed.isEmpty) return const [];
     final forms = [for (final w in typed) spellingsOf(w)];
     final joined = typed.join();
-    List<int> run(bool slips) {
+    List<int> run(bool slips, {List<_Entry>? from, int within = 1 << 30}) {
+      final list = from ?? entries;
       final scored = <(int, int)>[];
-      for (var i = 0; i < entries.length; i++) {
+      for (var i = 0; i < list.length; i++) {
         if (!wanted(i)) continue;
-        final score = entries[i].score(q, typed, forms, joined, slips);
-        if (score != null) scored.add((score, i));
+        final score = list[i].score(q, typed, forms, joined, slips);
+        if (score != null && score < within) scored.add((score, i));
       }
       scored.sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
       return [for (final s in scored) s.$2];
     }
 
     final hits = run(false);
+    if (others != null) {
+      final more = run(false, from: others, within: hits.isEmpty ? 5000 : 1000);
+      if (more.isNotEmpty) return {...hits, ...more}.toList();
+    }
     return hits.isEmpty ? run(true) : hits;
   }
 }
@@ -238,6 +250,11 @@ class _Entry {
             if (part.trim().isNotEmpty) part.trim(),
     };
     return _Entry([...names], [for (final n in names) splitWords(n)], own.length);
+  }
+
+  factory _Entry.others(Map<String, String> all) {
+    final names = {for (final e in all.entries) if (e.key != 'en' && e.key != 'hi') foldText(e.value)}..remove('');
+    return _Entry([...names], [for (final n in names) splitWords(n)], foldText(all['en'] ?? '').length);
   }
 
   final List<String> names;

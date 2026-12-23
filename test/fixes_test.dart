@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/language_config.dart';
 import 'package:gymmane/models/interval_plan.dart';
 import 'package:gymmane/models/split.dart';
 import 'package:gymmane/models/workout.dart';
@@ -22,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'run_tracker_test.dart' show FakeSource;
 
 void main() {
+  englishOnlyForTests = false;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() async {

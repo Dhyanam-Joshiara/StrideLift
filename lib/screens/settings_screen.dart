@@ -16,6 +16,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../brand.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
+import '../language_config.dart';
 import '../models/profile.dart';
 import '../services/route_import.dart';
 import '../widgets/activity_guide.dart';
@@ -170,7 +171,7 @@ class SettingsScreen extends StatelessWidget {
                     fit.setThemePref,
                     hint: t.themeAutoHint,
                   ),
-                  GestureDetector(
+                  if (!englishOnly) GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _editLanguage(context),
                     child: _prefRow(
@@ -627,7 +628,7 @@ class SettingsScreen extends StatelessWidget {
                         hint: t.voiceSettingHint,
                         badge: BetaTag(t.sectionBeta, small: true)),
                   ),
-                  if (fit.voiceCoach)
+                  if (fit.voiceCoach && !englishOnly)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => _editVoiceLanguage(context),
@@ -1159,7 +1160,7 @@ class SettingsScreen extends StatelessWidget {
     return [
       _Category('general', PhosphorIconsRegular.slidersHorizontal, _sectionTitle('general'), [
         (t.theme, PhosphorIconsRegular.moon),
-        (t.languageLabel, PhosphorIconsRegular.translate),
+        if (!englishOnly) (t.languageLabel, PhosphorIconsRegular.translate),
         (t.unitsLabel, PhosphorIconsRegular.scales),
         (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
         (t.dayStartSetting, PhosphorIconsRegular.moonStars),

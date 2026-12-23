@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
+import '../language_config.dart';
 import 'app_localizations.dart';
 import 'catalog_es.dart';
 import 'catalog_hi.dart';
@@ -87,7 +88,7 @@ String? voiceLanguage;
 AppLocalizations? _voiceText;
 String? _voiceTextCode;
 
-String get voiceCode => voiceLanguage != null && appLanguages.contains(voiceLanguage) ? voiceLanguage! : appLanguage;
+String get voiceCode => englishOnly ? 'en' : voiceLanguage != null && appLanguages.contains(voiceLanguage) ? voiceLanguage! : appLanguage;
 
 AppLocalizations get vt {
   final code = voiceCode;
@@ -112,7 +113,7 @@ String resolveLanguage(String code) {
 }
 
 void setAppLanguage(String code) {
-  appLanguage = resolveLanguage(code);
+  appLanguage = englishOnly ? 'en' : resolveLanguage(code);
   t = lookupAppLocalizations(localeOf(appLanguage));
   Intl.defaultLocale = intlLocale;
 }

@@ -50,7 +50,7 @@ class NutritionWidgets {
       fit.isLb,
       fit.useKj,
       fit.shakeFoodId,
-      fit.language,
+      appLanguage,
       today.day,
     ].join('|');
   }

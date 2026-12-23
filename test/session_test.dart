@@ -1,5 +1,6 @@
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/language_config.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/voice_coach.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -11,6 +12,7 @@ void _reset() {
 }
 
 void main() {
+  englishOnlyForTests = false;
   setUp(_reset);
   tearDown(_reset);
 

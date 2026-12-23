@@ -191,14 +191,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   int? alarmAskedAt;
   String language = 'en';
 
-  Locale get locale => localeOf(language);
+  Locale get locale => localeOf(appLanguage);
 
   void _adoptDeviceLanguage() =>
       _applyLanguage(PlatformDispatcher.instance.locale.toLanguageTag());
 
   void _applyLanguage(String code) {
     setAppLanguage(code);
-    language = appLanguage;
+    language = resolveLanguage(code);
   }
 
   void setThemePref(String pref) {
