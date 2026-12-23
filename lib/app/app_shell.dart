@@ -56,6 +56,7 @@ import '../screens/workout_view_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
 import '../services/app_updater.dart';
 import '../services/guide.dart';
+import '../services/progress_reports.dart';
 import '../widgets/guide_host.dart';
 import '../widgets/tip_cards.dart';
 import '../widgets/tour_target.dart';
@@ -474,7 +475,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   bool get _partyBlocked =>
       _noParty.contains(fit.route) ||
-      (Guide.instance.active && Guide.instance.tourDue) ||
+      Guide.instance.dueOnRoute(fit.route) ||
+      (fit.route == 'home' && ProgressReports.instance.due != null) ||
       Guide.instance.closeTour != null ||
       glassOpen.value > 0 ||
       sheetRecede.value > 0.01 ||
@@ -678,7 +680,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                   child: ListenableBuilder(
                     listenable: Guide.instance,
                     builder: (context, _) => _blurTop.contains(fit.route) &&
-                            !(Guide.instance.active && Guide.instance.hintFor(fit.route) != null)
+                            !(Guide.instance.active && Guide.instance.shownHint(fit.route) != null)
                         ? _CollapsedBar(progress: _collapse, title: _compactTitle())
                         : const SizedBox.shrink(),
                   ),
@@ -721,7 +723,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     ),
                   ),
                 ],
-                const Positioned.fill(key: ValueKey('guide'), child: GuideHost()),
+                Positioned.fill(key: const ValueKey('guide'), child: GuideHost(held: _celebrating != null)),
                 if (fit.countdownUntil != null && fit.session != null)
                   Positioned.fill(
                     child: StartCountdown(key: ValueKey(fit.countdownUntil), until: fit.countdownUntil!),

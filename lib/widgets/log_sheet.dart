@@ -18,10 +18,11 @@ import 'liquid_notch.dart';
 import 'nutrition_art.dart' show NutritionColors;
 import 'split_names.dart';
 import 'svg_icon.dart';
+import 'tour_target.dart';
 import 'ui_kit.dart';
 
 class LogTile {
-  const LogTile(this.icon, this.label, this.onTap, {this.value, this.onHold, this.hint, this.holdHint});
+  const LogTile(this.icon, this.label, this.onTap, {this.value, this.onHold, this.hint, this.holdHint, this.tour});
 
   final IconData icon;
   final String label;
@@ -30,6 +31,7 @@ class LogTile {
   final VoidCallback? onHold;
   final String? hint;
   final String? holdHint;
+  final String? tour;
 }
 
 class TileGrid extends StatelessWidget {
@@ -51,12 +53,17 @@ class TileGrid extends StatelessWidget {
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (var c = r; c < r + _columns; c++) ...[
               if (c > r) const SizedBox(width: 10),
-              Expanded(child: c < tiles.length ? _tile(gc, tiles[c]) : const SizedBox.shrink()),
+              Expanded(child: c < tiles.length ? _marked(gc, tiles[c]) : const SizedBox.shrink()),
             ],
           ]),
         ),
       ],
     ]);
+  }
+
+  Widget _marked(GymColors gc, LogTile tile) {
+    final id = tile.tour;
+    return id == null ? _tile(gc, tile) : TourTarget(id, child: _tile(gc, tile));
   }
 
   Widget _tile(GymColors gc, LogTile tile) {
@@ -148,7 +155,8 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
         value: weight == null ? null : fit.weightLabel(weight.kg)),
     LogTile(PhosphorIconsRegular.personSimpleRun, t.logRunSport,
         open(() => isToday ? fit.goRun() : showLogSportSheet(context, day: day)),
-        value: sports.isEmpty ? null : sportName(sports.first)),
+        value: sports.isEmpty ? null : sportName(sports.first),
+        tour: inSheet ? 'add-run' : null),
   ];
 }
 
@@ -260,29 +268,37 @@ class _AddSheetState extends State<AddSheet> {
       builder: (context, _) => AppSheet(children: [
         SheetTitle(today ? t.addTitle : t.addFor(t.longDate(_day))),
         const SizedBox(height: 14),
-        DaySwitch(
-            day: _day,
-            onDay: (d) {
-              HapticFeedback.selectionClick();
-              setState(() => _day = d);
-            }),
+        TourTarget(
+          'add-day',
+          child: DaySwitch(
+              day: _day,
+              onDay: (d) {
+                HapticFeedback.selectionClick();
+                setState(() => _day = d);
+              }),
+        ),
         const SizedBox(height: 18),
-        if (today) ...[
-          PrimaryButton(label: t.addStart(_todayTitle), icon: Ic.play, onTap: _startToday),
-          const SizedBox(height: 8),
-          OptionGroup([
-            OptionItem(t.addOtherWorkout,
-                icon: PhosphorIconsRegular.swap, onTap: () => _leave(() => showStartSheet(context))),
-            OptionItem(t.addAlreadyDone,
-                icon: PhosphorIconsRegular.pencilSimple,
-                onTap: () => _leave(() => showStartSheet(context, day: _day))),
+        TourTarget(
+          'add-workout',
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (today) ...[
+              PrimaryButton(label: t.addStart(_todayTitle), icon: Ic.play, onTap: _startToday),
+              const SizedBox(height: 8),
+              OptionGroup([
+                OptionItem(t.addOtherWorkout,
+                    icon: PhosphorIconsRegular.swap, onTap: () => _leave(() => showStartSheet(context))),
+                OptionItem(t.addAlreadyDone,
+                    icon: PhosphorIconsRegular.pencilSimple,
+                    onTap: () => _leave(() => showStartSheet(context, day: _day))),
+              ]),
+            ] else
+              PrimaryButton(
+                  label: t.logTitle,
+                  onTap: () => _leave(() => showStartSheet(context, day: _day))),
           ]),
-        ] else
-          PrimaryButton(
-              label: t.logTitle,
-              onTap: () => _leave(() => showStartSheet(context, day: _day))),
+        ),
         const SizedBox(height: 18),
-        TileGrid(logTiles(context, _day, inSheet: true), color: gc.bgRaised2),
+        TourTarget('add-log', child: TileGrid(logTiles(context, _day, inSheet: true), color: gc.bgRaised2)),
       ]),
     );
   }

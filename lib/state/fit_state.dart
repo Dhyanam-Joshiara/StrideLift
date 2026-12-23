@@ -45,6 +45,7 @@ import '../models/split.dart';
 import '../models/wellness.dart';
 import '../models/workout.dart';
 import '../services/guide.dart';
+import '../services/progress_reports.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
 import '../services/device_kind.dart';
@@ -1069,6 +1070,7 @@ class FitState extends FitCore
     onboarded = false;
     bodyKnown = false;
     Guide.instance.reset();
+    ProgressReports.instance.reset();
     Store.instance.setNote('onboarding', '');
     strengthExerciseId = null;
     _photoBytes = null;

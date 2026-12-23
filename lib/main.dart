@@ -8,6 +8,7 @@ import 'app/gymmane_app.dart';
 import 'services/alarm_store.dart';
 import 'services/app_updater.dart';
 import 'services/guide.dart';
+import 'services/progress_reports.dart';
 import 'services/auto_backup.dart';
 import 'services/drive_backup.dart';
 import 'services/device_kind.dart';
@@ -82,6 +83,7 @@ Future<void> main() async {
   AutoBackup.instance.init();
   DriveBackup.instance.init();
   Guide.instance.init();
+  ProgressReports.instance.init();
   Social.instance.init();
   unawaited(AppUpdater.instance.init());
   unawaited(WatchPhone.init());

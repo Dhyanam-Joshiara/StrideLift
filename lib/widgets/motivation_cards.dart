@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
-import '../screens/recap_screen.dart' show openRecap;
 import '../services/app_updater.dart';
 import '../services/guide.dart';
 import '../state/fit_state.dart';
@@ -11,7 +10,6 @@ import '../theme/app_theme.dart';
 import 'challenge_text.dart';
 import 'motivation_sheet.dart' show nudgeAskDue;
 import 'ui_kit.dart';
-import 'week_sheet.dart';
 
 class HomeMotivationCards extends StatelessWidget {
   const HomeMotivationCards({super.key, this.updater});
@@ -29,41 +27,10 @@ class HomeMotivationCards extends StatelessWidget {
             u.offer ||
             (Guide.instance.active && Guide.instance.hintFor('home') != null);
         if (waiting) return const SizedBox.shrink();
-        final card = _week(context) ?? _challenge(context);
+        final card = _challenge(context);
         return card == null ? const SizedBox.shrink() : Padding(padding: const EdgeInsets.only(bottom: 14), child: card);
       },
     );
-  }
-
-  Widget? _week(BuildContext context) {
-    final today = todayDate();
-    if (today != fit.weekStartDate || !fit.weekUnseen) return null;
-    final host = Navigator.of(context).context;
-    if (today.day == 1) {
-      final last = DateTime(today.year, today.month - 1);
-      if (fit.sessions.any((s) => s.dayKey.year == last.year && s.dayKey.month == last.month)) {
-        return _card(context,
-            icon: PhosphorIconsRegular.calendarStar,
-            title: t.wkMonthCard(t.monthInline(last.month)),
-            closeLabel: t.tipsClose,
-            onClose: fit.markWeekSeen,
-            onTap: () {
-              openRecap(host);
-              fit.markWeekSeen();
-            });
-      }
-    }
-    final week = weekSummary(shiftDays(fit.weekStartDate, -7));
-    if (week.workouts == 0) return null;
-    return _card(context,
-        icon: PhosphorIconsRegular.chartBar,
-        title: t.wkCard(weekLine(week)),
-        closeLabel: t.tipsClose,
-        onClose: fit.markWeekSeen,
-        onTap: () {
-          showWeekSheet(host);
-          fit.markWeekSeen();
-        });
   }
 
   Widget? _challenge(BuildContext context) {

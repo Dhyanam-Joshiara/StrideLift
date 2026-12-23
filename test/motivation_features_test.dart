@@ -260,16 +260,7 @@ void main() {
       await tester.pumpWidget(const GymManeApp());
       await settle();
       expect(find.byType(HomeMotivationCards), findsOneWidget);
-      final cardText = todayDate().day == 1 ? t.wkMonthCard(t.monthInline(from.month)) : null;
-      if (cardText == null) {
-        await tester.tap(find.textContaining('Your week:'));
-        await settle();
-        expect(find.text(t.wkTitle), findsOneWidget);
-        Navigator.of(tester.element(find.text(t.wkTitle))).pop();
-        await settle();
-        expect(find.textContaining('Your week:'), findsNothing);
-        expect(find.textContaining(t.chMonth), findsOneWidget);
-      }
+      expect(find.textContaining(t.chMonth), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('streak-pill')));
       await settle();

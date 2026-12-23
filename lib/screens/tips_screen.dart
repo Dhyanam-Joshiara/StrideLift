@@ -7,9 +7,50 @@ import '../services/guide.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/glass.dart' show showAppSheet;
+import '../widgets/log_sheet.dart' show showAddSheet;
 import '../widgets/tip_cards.dart';
 import '../widgets/ui_kit.dart';
 import 'help_topics.dart' show helpPlain;
+
+Future<void> showTourPicker(BuildContext context) {
+  final host = Navigator.of(context).context;
+  return showAppSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (sheet) {
+      OptionItem item(String section, String label, IconData icon) => OptionItem(label, icon: icon, onTap: () {
+            Navigator.of(sheet).pop();
+            Guide.instance.replay(section);
+            switch (section) {
+              case 'food':
+                fit.goNutritionTab();
+              case 'progress':
+                fit.goProgress();
+              case 'profile':
+                fit.goSettings();
+              case 'add':
+                fit.goHome();
+                showAddSheet(host);
+              default:
+                fit.goHome();
+            }
+          });
+      return AppSheet(children: [
+        SheetTitle(t.tipsTourAgain),
+        const SizedBox(height: 16),
+        OptionGroup([
+          item('home', t.tourNameHome, PhosphorIconsRegular.house),
+          if (fit.nutritionBeta) item('food', t.tourNameFood, PhosphorIconsRegular.forkKnife),
+          item('add', t.tourNameAdd, PhosphorIconsRegular.plus),
+          item('progress', t.tourNameProgress, PhosphorIconsRegular.chartLineUp),
+          item('profile', t.tourNameProfile, PhosphorIconsRegular.userCircle),
+        ]),
+      ]);
+    },
+  );
+}
 
 class TipsScreen extends StatefulWidget {
   const TipsScreen({super.key});
@@ -35,7 +76,8 @@ class _TipsScreenState extends State<TipsScreen> {
     final words = helpPlain(_query).split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
     final found = [
       for (final tip in kTips)
-        if (words.every(helpPlain('${tip.title()} ${tip.body()}').contains)) tip,
+        if (tip.tour == 'home' &&
+            words.every(helpPlain('${tip.title()} ${tip.body()}').contains)) tip,
     ];
     return SafeArea(
       bottom: false,
@@ -45,12 +87,7 @@ class _TipsScreenState extends State<TipsScreen> {
         children: [
           ScreenHeader(title: t.tipsTitle, onBack: fit.popRoute, titleSize: 22),
           const SizedBox(height: 16),
-          PrimaryButton(
-              label: t.tipsTourAgain,
-              onTap: () {
-                Guide.instance.restartTour();
-                fit.goHome();
-              }),
+          PrimaryButton(label: t.tipsTourAgain, onTap: () => showTourPicker(context)),
           const SizedBox(height: 14),
           TextField(
             onChanged: (v) => setState(() => _query = v),

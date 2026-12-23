@@ -19,6 +19,7 @@ import '../l10n/l10n.dart';
 import '../models/profile.dart';
 import '../services/route_import.dart';
 import '../widgets/activity_guide.dart';
+import '../widgets/progress_report_view.dart' show showReportSettings;
 import '../widgets/hevy_paste_sheet.dart';
 import '../services/graphics_mode.dart';
 import '../services/alarm_store.dart';
@@ -749,6 +750,17 @@ class SettingsScreen extends StatelessWidget {
       case 'alerts':
         return [
           _card(gc, [
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showReportSettings(context),
+                    child: _prefRow(
+                      gc,
+                      PhosphorIconsRegular.chartBar,
+                      t.repSetting,
+                      Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                      hint: t.repSettingHint,
+                    ),
+                  ),
                   if (!kIsWeb)
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -1200,6 +1212,7 @@ class SettingsScreen extends StatelessWidget {
       _Category('alerts', PhosphorIconsRegular.bellSimple, _sectionTitle('alerts'), [
         (t.trainReminder, PhosphorIconsRegular.bellSimple),
         (t.motSetting, PhosphorIconsRegular.handHeart),
+        (t.repSetting, PhosphorIconsRegular.chartBar),
         (t.notifSoundSetting, PhosphorIconsRegular.musicNotes),
         (t.alarmSound, PhosphorIconsRegular.speakerHigh),
         (t.alarmStyleTitle, PhosphorIconsRegular.vibrate),

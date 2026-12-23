@@ -19,10 +19,11 @@ const Size kShareCardSize = Size(340, 425);
 enum ShareKind { streak, body, compare }
 
 class ShareCard extends StatelessWidget {
-  const ShareCard({super.key, required this.kind, required this.gc});
+  const ShareCard({super.key, required this.kind, required this.gc, this.child});
 
   final ShareKind kind;
   final GymColors gc;
+  final Widget? child;
 
   static const _tabular = [FontFeature.tabularFigures()];
 
@@ -51,7 +52,7 @@ class ShareCard extends StatelessWidget {
                   style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
             ],
           ),
-          Expanded(child: _body()),
+          Expanded(child: child ?? _body()),
           Container(height: 1, color: gc.text.withValues(alpha: 0.08)),
           const SizedBox(height: 14),
           Row(

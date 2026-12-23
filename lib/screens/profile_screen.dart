@@ -22,6 +22,7 @@ import '../widgets/medal_shelf.dart';
 import '../widgets/name_ticker.dart';
 import '../widgets/photo_source_sheet.dart';
 import '../widgets/profile_avatar.dart';
+import '../widgets/tour_target.dart';
 import '../widgets/ui_kit.dart';
 import 'gym_pass_screen.dart';
 import 'recap_screen.dart';
@@ -177,7 +178,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                     if (fit.gamification) ...[
                       Rise(
                         index: 1,
-                        child: _box(gc,
+                        child: TourTarget('profile-medals', child: _box(gc,
                             title: t.awardsTitle,
                             count: '${fit.awardCount}',
                             onMore: fit.goAwards,
@@ -185,7 +186,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                                 ? FairyLights(
                                     items: fit.profileMedals.length,
                                     child: const SizedBox(height: 82, child: MedalShelf(size: 54)))
-                                : const SizedBox(height: 82, child: MedalShelf(size: 54))),
+                                : const SizedBox(height: 82, child: MedalShelf(size: 54)))),
                       ),
                       const SizedBox(height: 30),
                     ],
@@ -221,11 +222,11 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                     ],
                     Rise(
                       index: 4,
-                      child: _box(gc,
+                      child: TourTarget('profile-history', child: _box(gc,
                           title: t.historyTitle,
                           count: fit.sessions.isEmpty ? null : '${fit.sessions.length}',
                           onMore: fit.sessions.isEmpty ? null : fit.goHistory,
-                          child: _year(gc)),
+                          child: _year(gc))),
                     ),
                   ],
                 ),
@@ -849,7 +850,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
         Positioned(
           top: top + 9,
           right: 16,
-          child: _round(PhosphorIconsRegular.gearSix, fit.goPreferences),
+          child: TourTarget('profile-settings', child: _round(PhosphorIconsRegular.gearSix, fit.goPreferences)),
         ),
         Positioned(
           left: 0,
@@ -884,7 +885,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
           top: avatarTop + _avatar - 36,
           child: Opacity(
             opacity: fade,
-            child: IgnorePointer(ignoring: fade < 0.5, child: _editPill()),
+            child: IgnorePointer(ignoring: fade < 0.5, child: TourTarget('profile-you', child: _editPill())),
           ),
         ),
         Positioned(
