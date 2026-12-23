@@ -34,6 +34,8 @@ Screenshots show made-up sample data.
 - Workouts that fit 20, 40 or 60 minutes
 - Routines, or a week plan: push pull legs, upper lower, full body, two muscles a day or your own mix
 - A live workout with a rest timer, your numbers from last time and personal records
+- **What to lift next:** a suggestion from your last workouts, sleep, energy and rest, [with the reason](docs/WEIGHT_HINTS.md)
+- Lower the weight in the middle of a set, and see [which part of a muscle](docs/MUSCLE_PARTS.md) got no work
 - A guided warm-up and cool-down for the muscles or sport of the day
 - Log a workout for yesterday or any other day. Did something else than planned? Move the planned one
 
@@ -47,7 +49,7 @@ Screenshots show made-up sample data.
 - Export a file that Strava accepts
 
 ### Eat
-- Search more than 650 foods, including 112 Indian ones. Count pieces or katoris and log a whole thali in one go
+- Search more than 700 foods, with Indian dishes, masalas and other kitchen basics. Count pieces or katoris and log a whole thali in one go
 - Search understands daal, sabji and small typing mistakes
 - **My plan** asks a few questions and suggests daily calories, protein, carbs, fat, fiber and water for losing fat, building muscle, gaining weight or staying healthy. It has [safety limits](docs/CALORIE_PLAN.md)
 - Water, supplements, saved meals, recipes and a shopping list
@@ -67,6 +69,10 @@ Screenshots show made-up sample data.
 - About 100 medals across training, running, sports, food, sleep, mind, recovery and more
 - See which ones you are closest to
 
+### Look back
+- A short [progress report](docs/REPORTS.md) every week and month, and after 3, 6, 9 and 12 months
+- Share pictures with a colour for every muscle group
+
 ## How it is different
 
 | | |
@@ -74,7 +80,7 @@ Screenshots show made-up sample data.
 | Free | No price, no subscription |
 | No ads | No ads and no analytics |
 | No account needed | Open it and start |
-| Your data is yours | Stored on your phone. Export it any time |
+| Your data is yours | Stored on your phone, with [automatic backups](docs/BACKUPS.md) that stay when you remove the app |
 | Open source | Read and change the code under GPL-3.0 |
 
 ## Install in 3 steps
@@ -91,7 +97,9 @@ The download is the newest published release. If something on this page is missi
 
 **Is it really free?** Yes. There is nothing to buy.
 
-**Is my data private?** Your logs stay on your phone. There is no StrideLift account. The app uses the internet to ask GitHub for a newer version (you can switch this off), and for Google Drive backup if you turn it on, which goes to your own Drive.
+**Is my data private?** Your logs stay on your phone. There is no StrideLift account. The app uses the internet to ask GitHub for a newer version (you can switch this off), and for Google Drive backup if you turn it on, which goes to your own Drive. If backup is on in your phone's settings, Android also keeps one small encrypted copy, without photos, in your own Google account. You can switch backups off in the app. [Everything about backups](docs/BACKUPS.md).
+
+**What if I remove the app?** Copies stay in the folder Documents, StrideLift. After installing again, the first page helps you bring your data back.
 
 **Does it work offline?** Yes. Logging, food search, suggestions and GPS tracking need no internet.
 
@@ -111,7 +119,7 @@ These are not promises.
 
 - Barcode scanning
 - A tested iPhone and watch version
-- More translations of the newest screens. English and Hindi are complete, except exercise names and steps in Hindi
+- Other languages. The app is in English for now, and the translations are kept in the code
 
 ## For developers
 

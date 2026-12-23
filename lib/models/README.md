@@ -9,6 +9,10 @@ Plain classes that describe one thing, usually with `toJson` and `fromJson`. No 
 | `exercise.dart` | `Exercise`, `Muscle` and the list of 14 muscles (`kMuscles`). `muscleFamily()` sorts them into push, pull, legs and core |
 | `workout.dart` | What was done: `LoggedSession` holds `LoggedExercise`, which holds `LoggedSet`. Also `Routine` and personal records |
 | `live_session.dart` | The workout in progress, before it is filed |
+| `next_set_advice.dart` | The hint for the next weight ([rules](../../docs/WEIGHT_HINTS.md)) |
+| `muscle_parts.dart` | Parts of a muscle, and which one got no work ([rules](../../docs/MUSCLE_PARTS.md)) |
+| `progress_report.dart` | Weekly to yearly reports ([rules](../../docs/REPORTS.md)) |
+| `backup_rules.dart` | When to back up, and which copies to keep ([rules](../../docs/BACKUPS.md)) |
 | `progression.dart` | Rules for when to add reps or weight |
 | `circuit.dart` | Timed circuits made of steps |
 | `phase_clock.dart` | Counts through timed phases without drifting |

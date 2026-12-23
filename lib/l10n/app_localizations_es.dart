@@ -262,7 +262,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gymPassShow => 'Enseñar en la entrada';
 
   @override
-  String get gymPassPrivate => 'Stays on your phone, and in your own Google Drive if you turn on backup.';
+  String get gymPassPrivate => 'Stays on your phone and in your own backups.';
 
   @override
   String get gymPassColor => 'Color';
@@ -492,6 +492,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get firstTimeBar => 'This is the empty bar. A lighter bar or dumbbells are fine too.';
+
+  @override
+  String barAlready(String weight) {
+    return 'The empty bar already weighs $weight. A lighter bar or dumbbells are fine too.';
+  }
 
   @override
   String liftedSoFar(String w) {
@@ -1875,6 +1880,167 @@ class AppLocalizationsEs extends AppLocalizations {
   String get muscleObliques => 'Oblicuos';
 
   @override
+  String partName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'chestMiddle': 'middle chest',
+      'chestUpper': 'upper chest',
+      'chestLower': 'lower chest',
+      'shoulderFront': 'front of the shoulder',
+      'shoulderSide': 'side of the shoulder',
+      'shoulderBack': 'back of the shoulder',
+      'backSides': 'sides of the back',
+      'backMiddle': 'middle of the back',
+      'backLower': 'lower back',
+      'backTop': 'top of the back',
+      'bicepsFront': 'front of the upper arm',
+      'bicepsSide': 'side of the upper arm',
+      'forearm': 'forearm',
+      'tricepsOuter': 'outer back of the upper arm',
+      'tricepsLong': 'inner back of the upper arm',
+      'thighFront': 'front of the thigh',
+      'thighBack': 'back of the thigh',
+      'glutes': 'glutes',
+      'calf': 'calf',
+      'thighInner': 'inner thigh',
+      'hipSide': 'side of the hip',
+      'calfDeep': 'lower calf',
+      'absFront': 'front of the belly',
+      'absSide': 'sides of the belly',
+      'other': 'muscle',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String partReal(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'chestMiddle': 'sternal pectoralis',
+      'chestUpper': 'clavicular pectoralis',
+      'chestLower': 'abdominal pectoralis',
+      'shoulderFront': 'anterior deltoid',
+      'shoulderSide': 'lateral deltoid',
+      'shoulderBack': 'posterior deltoid',
+      'backSides': 'latissimus dorsi',
+      'backMiddle': 'rhomboids, middle trapezius',
+      'backLower': 'erector spinae',
+      'backTop': 'upper trapezius',
+      'bicepsFront': 'biceps brachii',
+      'bicepsSide': 'brachialis',
+      'forearm': 'wrist and finger muscles',
+      'tricepsOuter': 'triceps, lateral head',
+      'tricepsLong': 'triceps, long head',
+      'thighFront': 'quadriceps',
+      'thighBack': 'hamstrings',
+      'glutes': 'gluteus maximus',
+      'calf': 'gastrocnemius',
+      'thighInner': 'adductors',
+      'hipSide': 'gluteus medius',
+      'calfDeep': 'soleus',
+      'absFront': 'rectus abdominis',
+      'absSide': 'obliques',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String partAnd(String a, String b) {
+    return '$a and $b';
+  }
+
+  @override
+  String partHintAdd(int count, String done, String missing) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$done are done.',
+      one: '$done is done.',
+    );
+    return '$_temp0 Add one for the $missing?';
+  }
+
+  @override
+  String partHintSwap(int count, String same, String missing) {
+    return '$count exercises work the $same. Swap one for the $missing?';
+  }
+
+  @override
+  String partSwapFrom(String name) {
+    return 'Instead of $name';
+  }
+
+  @override
+  String partSetsMin(int sets, int minutes) {
+    return '$sets sets, about $minutes min';
+  }
+
+  @override
+  String get partAdd => 'Add';
+
+  @override
+  String get partSwap => 'Swap';
+
+  @override
+  String get partHow => 'How to do it';
+
+  @override
+  String get partNotNow => 'Not now';
+
+  @override
+  String get partNever => 'Do not show this';
+
+  @override
+  String get partOffToast => 'Tips are off. Turn them on in Settings.';
+
+  @override
+  String get partNextTitle => 'Next time';
+
+  @override
+  String partNextBody(String missing) {
+    return 'The $missing got little work in the last 7 days. Add one next time?';
+  }
+
+  @override
+  String get partNextAdd => 'Add';
+
+  @override
+  String partNextSaved(String name, String muscle) {
+    return '$name will be in your next $muscle workout. You can take it out there.';
+  }
+
+  @override
+  String get partUndo => 'Undo';
+
+  @override
+  String partBrought(String name, String part) {
+    return '$name is added at the end for the $part, as you wanted last time.';
+  }
+
+  @override
+  String get partRemove => 'Remove';
+
+  @override
+  String get partKeep => 'Keep';
+
+  @override
+  String get partFromLast => 'From last time';
+
+  @override
+  String get partWeek => 'Sets per part, last 7 days';
+
+  @override
+  String get partSetting => 'Missing muscle part';
+
+  @override
+  String get partSettingHint => 'Says when one part of a muscle got no work and offers an exercise for it';
+
+  @override
+  String get stickerByMuscle => 'By muscle';
+
+  @override
+  String get stickerByMuscleHint => 'A colour for each muscle group';
+
+  @override
   String get muscleQuads => 'Cuádriceps';
 
   @override
@@ -1962,7 +2128,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fullyOfflineWhy =>
-      'No account and no servers of ours. Your data stays on this phone unless you turn on backup to your own Google Drive.';
+      'No account and no servers of ours. Your data stays on this phone and in your own backups.';
 
   @override
   String get yoursToTake => 'Tus datos son tuyos';
@@ -3834,6 +4000,309 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setTypeDropInfo => 'Justo al acabar una serie, bajas el peso y sigues sin descansar.';
 
   @override
+  String setThen(String parts) {
+    return 'then $parts';
+  }
+
+  @override
+  String get wentLighter => 'Went lighter';
+
+  @override
+  String get wentLighterAgain => 'Lighter again';
+
+  @override
+  String wentLighterInSet(int n) {
+    return 'Went lighter in set $n';
+  }
+
+  @override
+  String moreHelpInSet(int n) {
+    return 'Took more help in set $n';
+  }
+
+  @override
+  String get wentLighterInfo => 'Same set, less weight. It still counts as one set.';
+
+  @override
+  String get moreHelpPart => 'Took more help';
+
+  @override
+  String get moreHelpAgain => 'More help again';
+
+  @override
+  String get partThen => 'then';
+
+  @override
+  String get partRemoved => 'Lighter part removed';
+
+  @override
+  String get removePart => 'Remove the lighter part';
+
+  @override
+  String get partEachSide => 'Reps, each side';
+
+  @override
+  String partGroup(int n, int p) {
+    return 'Set $n, lighter part $p';
+  }
+
+  @override
+  String hintLast(String what) {
+    return 'Last time: $what.';
+  }
+
+  @override
+  String hintLastSets(String kg, int sets, int reps) {
+    return '$kg, $sets × $reps';
+  }
+
+  @override
+  String hintFirstUp(String kg, int reps, String base) {
+    return 'Try $kg for the first set, about $reps reps. Then $base.';
+  }
+
+  @override
+  String hintOnlyUp(String kg, int reps) {
+    return 'Try $kg for about $reps reps.';
+  }
+
+  @override
+  String hintAllUp(String kg, int reps) {
+    return 'Try $kg for every set, about $reps reps.';
+  }
+
+  @override
+  String hintMoreReps(String kg) {
+    return 'Stay at $kg and try one or two more reps.';
+  }
+
+  @override
+  String get hintMoreRepsBody => 'Try one or two more reps.';
+
+  @override
+  String get hintSame => 'The same again is a good plan today.';
+
+  @override
+  String hintLighter(String kg) {
+    return 'Take $kg today.';
+  }
+
+  @override
+  String get hintFewer => 'Keep the weight and do a few reps less today.';
+
+  @override
+  String get hintFewerBody => 'Do a few reps less today.';
+
+  @override
+  String hintBack(String kg) {
+    return 'Welcome back. Start with $kg and see how it feels.';
+  }
+
+  @override
+  String get hintBackReps => 'Welcome back. Do a few reps less and see how it feels.';
+
+  @override
+  String hintRuleSame(String kg) {
+    return 'Your plan goes up today. Staying at $kg is fine too.';
+  }
+
+  @override
+  String get hintRuleSameReps => 'Your plan asks for more today. The same as last time is fine too.';
+
+  @override
+  String hintHelp(String kg) {
+    return '$kg of help';
+  }
+
+  @override
+  String get hintNoWeight => 'no extra weight';
+
+  @override
+  String get hintUse => 'Use this';
+
+  @override
+  String get hintNotToday => 'Not today';
+
+  @override
+  String get hintOk => 'OK';
+
+  @override
+  String get hintWhy => 'Why?';
+
+  @override
+  String get hintUsed => 'Numbers changed';
+
+  @override
+  String get hintEnergyAsk => 'How is your energy today?';
+
+  @override
+  String get hintEnergySkip => 'Skip';
+
+  @override
+  String get hintWhyTitle => 'Why this hint';
+
+  @override
+  String get hintWhyFoot => 'Only a suggestion from simple rules. You know your body best.';
+
+  @override
+  String hintUnknown(String list) {
+    return 'Not known, so not used: $list.';
+  }
+
+  @override
+  String get hintUnknownSleep => 'sleep';
+
+  @override
+  String get hintUnknownEnergy => 'mood and energy';
+
+  @override
+  String get hintUnknownFood => 'food';
+
+  @override
+  String get hintUnknownWeight => 'body weight changes';
+
+  @override
+  String get hintTurnOff => 'Turn these hints off';
+
+  @override
+  String get hintsOffToast => 'Weight hints are off';
+
+  @override
+  String get hintsOffToastSub => 'Settings, Training turns them back on';
+
+  @override
+  String get weightHintsSetting => 'Weight hints';
+
+  @override
+  String get weightHintsHint => 'What to try next, from last time, sleep and energy';
+
+  @override
+  String factAllReps(int n) {
+    return 'You reached $n reps in every set last time.';
+  }
+
+  @override
+  String get factRoomLeft => 'You had reps left in every set last time.';
+
+  @override
+  String factNotAllReps(int n) {
+    return 'Not every set reached $n reps yet. Reps first, then weight.';
+  }
+
+  @override
+  String factTryWorked(String kg, int n) {
+    return '$kg went well last time: $n reps.';
+  }
+
+  @override
+  String factTryAgain(String kg, int n) {
+    return 'You did $n reps with $kg last time. Aim for one more.';
+  }
+
+  @override
+  String factTwoTries(String kg) {
+    return '$kg did not move forward twice. A few more reps first will help.';
+  }
+
+  @override
+  String factBigStep(int n) {
+    return 'The next weight is $n% heavier, a big jump. So only one set.';
+  }
+
+  @override
+  String factBigStepReps(int n) {
+    return 'The next weight is $n% heavier, a big jump. More reps first make it easier.';
+  }
+
+  @override
+  String get factNoStep => 'There is no next weight on your list, so add reps.';
+
+  @override
+  String factSleptLess(String hours, String usual) {
+    return 'You slept $hours, less than your usual $usual.';
+  }
+
+  @override
+  String factSleptLessAvg(String hours, String usual) {
+    return 'You slept about $hours a night, less than your usual $usual.';
+  }
+
+  @override
+  String factSleptLessNoUsual(String hours) {
+    return 'You slept $hours. Your usual is not known yet, so 7 h is used.';
+  }
+
+  @override
+  String factSleptFine(String hours) {
+    return 'Your sleep looks fine: $hours.';
+  }
+
+  @override
+  String get factLowEnergy => 'You said your energy is low.';
+
+  @override
+  String get factGoodEnergy => 'You said your energy is good.';
+
+  @override
+  String get factLowMood => 'You said you feel low.';
+
+  @override
+  String get factGoodMood => 'You said you feel good.';
+
+  @override
+  String get factFeltTired => 'You marked yourself as tired or sore.';
+
+  @override
+  String factMuscleTired(String muscle) {
+    return 'Still recovering from the last workout: $muscle.';
+  }
+
+  @override
+  String factMuscleRested(int n, String muscle) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Trained $n days ago: $muscle.',
+      one: 'Trained yesterday: $muscle.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get factLegsBusy => 'Your legs did a run or a sport in the last days.';
+
+  @override
+  String get factLosingFast => 'Your weight is going down fairly fast.';
+
+  @override
+  String get factAteLittle => 'You logged less food than planned yesterday.';
+
+  @override
+  String factBreakLong(int n) {
+    return 'Your last workout was $n days ago.';
+  }
+
+  @override
+  String factLiftLongAgo(int n) {
+    return 'You last did this exercise $n days ago.';
+  }
+
+  @override
+  String get factLater => 'It comes later in the workout than last time, so a rep or two less is normal.';
+
+  @override
+  String get factOffSick => 'You marked a sick day recently.';
+
+  @override
+  String get factOffInjury => 'You marked an injury recently.';
+
+  @override
+  String get factPlanSteady => 'Because of your answers in My plan, this hint never adds weight.';
+
+  @override
+  String get factPainNote => 'Your last note for this exercise mentions pain.';
+
+  @override
   String get setTypeFailureInfo =>
       'Sigues hasta que no sale otra repetición limpia. Apunta las que hiciste de verdad.';
 
@@ -4247,8 +4716,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stepsInfoRead => 'Solo lee tu número de pasos. Nunca lee nada más ni escribe en Health Connect.';
 
   @override
-  String get stepsInfoLocal =>
-      'Your steps stay on your phone, and in your own Google Drive if you turn on backup.';
+  String get stepsInfoLocal => 'Your steps stay on your phone and in your own backups.';
 
   @override
   String get stepsInfoOff => 'Puedes quitarlo cuando quieras, en Ajustes o en Health Connect.';
@@ -6419,6 +6887,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchFoodsPrompt => '¿Qué has comido?';
 
   @override
+  String portionPinch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pinches', one: '1 pinch');
+    return '$_temp0';
+  }
+
+  @override
+  String portionHandful(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count handfuls',
+      one: '1 handful',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spicesBasics => 'Spices and basics';
+
+  @override
+  String get spicesHint =>
+      'Small amounts of spices hardly change the calories, so a rough guess is fine. Tap again to add more.';
+
+  @override
   String get shelfEmpty => 'Busca un alimento o hazle una foto al tuyo: aquí saldrán los que más apuntes.';
 
   @override
@@ -6568,7 +7060,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone, and in your own Google Drive if you turn on backup.';
+      'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone and in your own backups.';
 
   @override
   String get nutritionAboutBetaTitle => 'Todavía en beta';
@@ -8198,6 +8690,296 @@ class AppLocalizationsEs extends AppLocalizations {
   String get autoBackupLost => 'No se pudo guardar la última copia. Vuelve a elegir la carpeta.';
 
   @override
+  String get bkTitle => 'Backups';
+
+  @override
+  String get bkHint => 'The app keeps copies of your data by itself. There is nothing you need to do.';
+
+  @override
+  String get bkWherePath => 'In Documents, folder StrideLift. The files stay even if you remove the app.';
+
+  @override
+  String bkInFolder(String name) {
+    return 'Your own folder $name already has the newest copy, so it is not saved twice.';
+  }
+
+  @override
+  String bkLast(String when) {
+    return 'Last backup $when';
+  }
+
+  @override
+  String get bkNever => 'No backup yet. The first one is made when you leave the app.';
+
+  @override
+  String get bkNothing => 'No backup yet. The first one is made after you log something.';
+
+  @override
+  String get bkOff => 'Backups are off. Your data is only inside the app.';
+
+  @override
+  String get bkNow => 'Back up now';
+
+  @override
+  String get bkSaved => 'Backup saved';
+
+  @override
+  String get bkFailedNow => 'The backup did not work. Check that your phone has free space, then try again.';
+
+  @override
+  String get bkBring => 'Bring data back';
+
+  @override
+  String get bkBringHint => 'Choose one of your copies';
+
+  @override
+  String get bkShare => 'Share a copy';
+
+  @override
+  String get bkShareHint => 'One file with everything, photos too';
+
+  @override
+  String get bkAuto => 'Keep backups';
+
+  @override
+  String get bkAutoHint => 'Once a day and after each workout';
+
+  @override
+  String get bkPhotos => 'Photos too';
+
+  @override
+  String get bkPhotosHint => 'If you have many, once a week in their own file';
+
+  @override
+  String bkPhotosLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n large photos or videos did not fit. Share a copy has them.',
+      one: '1 large photo or video did not fit. Share a copy has it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkAndroid =>
+      'Android can keep a copy in your Google account too, locked with your screen lock. It does this if backup is on in your phone\'s settings.';
+
+  @override
+  String bkStale(String when) {
+    return 'Your data has changed since your last good backup on $when. Tap Back up now.';
+  }
+
+  @override
+  String get bkStaleNever => 'Your data is not backed up yet. Tap Back up now.';
+
+  @override
+  String bkStaleHome(String when) {
+    return 'Your last good backup is from $when';
+  }
+
+  @override
+  String get bkStaleHomeNever => 'Your data is not backed up yet';
+
+  @override
+  String get bkAskHome => 'Keep a copy of your data on this phone, even if you remove the app?';
+
+  @override
+  String get bkNeedsOk => 'Allow saving files';
+
+  @override
+  String get bkNeedsOkHint => 'Android asks once. Without it, no copy can stay on this phone.';
+
+  @override
+  String get bkDenied => 'Not allowed yet';
+
+  @override
+  String get bkDeniedHint => 'You can allow Storage for StrideLift in your phone\'s settings.';
+
+  @override
+  String get bkChoose => 'Which copy?';
+
+  @override
+  String get bkChooseHint => 'Newest first. Nothing changes until you say yes.';
+
+  @override
+  String get bkWithPhotos => 'With photos';
+
+  @override
+  String get bkKept => 'Kept inside the app';
+
+  @override
+  String get bkOther => 'Choose another file';
+
+  @override
+  String get bkOtherHint => 'Opens the files on your phone';
+
+  @override
+  String get bkConfirm => 'Bring this back?';
+
+  @override
+  String bkFrom(String when, String what) {
+    return 'From $when: $what.';
+  }
+
+  @override
+  String bkWhat(String what) {
+    return 'This copy has $what.';
+  }
+
+  @override
+  String get bkReplaces => 'It replaces what is in the app now. A copy of that is saved first.';
+
+  @override
+  String bkNewerApp(String version) {
+    return 'This copy was made by a newer version of StrideLift ($version). It is better to update the app first, or some things may be missing.';
+  }
+
+  @override
+  String get bkYes => 'Bring it back';
+
+  @override
+  String bkWorkouts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '1 workout');
+    return '$_temp0';
+  }
+
+  @override
+  String bkMeals(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n meals', one: '1 meal');
+    return '$_temp0';
+  }
+
+  @override
+  String bkWeights(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n weigh-ins', one: '1 weigh-in');
+    return '$_temp0';
+  }
+
+  @override
+  String bkNights(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nights of sleep',
+      one: '1 night of sleep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkSettings => 'your profile and settings';
+
+  @override
+  String get bkDone => 'Your data is back';
+
+  @override
+  String get bkDamaged => 'This file is damaged';
+
+  @override
+  String get bkForeign => 'This is not a StrideLift backup';
+
+  @override
+  String get bkNewer => 'This copy comes from a newer version of StrideLift';
+
+  @override
+  String get bkNewerHint => 'Update the app, then try again. Nothing was changed.';
+
+  @override
+  String get bkUnchanged => 'Nothing was changed. Try another copy.';
+
+  @override
+  String get bkBusy => 'Finish your workout first';
+
+  @override
+  String get bkBusyHint => 'Then you can bring your data back.';
+
+  @override
+  String get bkFailed => 'That did not work';
+
+  @override
+  String bkMissing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n photos are not here yet',
+      one: '1 photo is not here yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkMissingHint => 'Choose the file that starts with StrideLift-photos';
+
+  @override
+  String bkPhotosAdded(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n photos added',
+      one: '1 photo added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkPhotosNone => 'None of the missing photos are in that file';
+
+  @override
+  String get bkFoundTitle => 'Welcome back';
+
+  @override
+  String bkFoundWhen(String when, String what) {
+    return 'We found your data from $when: $what.';
+  }
+
+  @override
+  String bkFoundWhat(String what) {
+    return 'We found your data: $what.';
+  }
+
+  @override
+  String bkFoundPhotos(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n photos are in a separate file. You can add them afterwards in Settings, under Backups.',
+      one: '1 photo is in a separate file. You can add it afterwards in Settings, under Backups.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bkFoundNew => 'Start new';
+
+  @override
+  String get bkFoundNote =>
+      'If you start new, this copy is kept. You can bring it back later in Settings, under Backups.';
+
+  @override
+  String get bkFoundOther => 'Choose a file instead';
+
+  @override
+  String get bkUsedBefore => 'Used StrideLift before? Bring my data back';
+
+  @override
+  String get bkResetNote =>
+      'Backup files in Documents, folder StrideLift, stay until you delete them yourself.';
+
+  @override
+  String bkHelpPhoneA(String section, String line) {
+    return 'Tap Share a copy in Settings › $section › Backups and send it to yourself. On the new phone, tap “$line” on the first page and choose that file.';
+  }
+
+  @override
+  String get bkHelpGoneQ => 'What happens to my data if I remove the app?';
+
+  @override
+  String bkHelpGoneA(String line) {
+    return 'The copies in Documents, folder StrideLift, stay on your phone. After installing again, tap “$line” on the first page and choose the newest one.';
+  }
+
+  @override
   String get autoBackupSaved => 'Copia guardada';
 
   @override
@@ -8432,7 +9214,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get healthPickHint =>
-      'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read. It stays on your phone, and in your own Google Drive if you turn on backup.';
+      'Pick what to bring from Health Connect. Android asks once for each one. It\'s only read. It stays on your phone and in your own backups.';
 
   @override
   String get healthGroupHeart => 'Corazón';
@@ -16185,7 +16967,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tipsNone => 'No tip matches that.';
 
   @override
-  String get tipsTourAgain => 'Show the tour again';
+  String get tipsTourAgain => 'Show the tours again';
 
   @override
   String get tipsClose => 'Close tip';
@@ -16198,6 +16980,380 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tipsGotIt => 'Got it';
+
+  @override
+  String get repTitle => 'My reports';
+
+  @override
+  String get repThen => 'Then';
+
+  @override
+  String get repNow => 'Now';
+
+  @override
+  String get repNoChange => 'No change';
+
+  @override
+  String repFaster(String pace) {
+    return '$pace faster';
+  }
+
+  @override
+  String repSlower(String pace) {
+    return '$pace slower';
+  }
+
+  @override
+  String repHeroWorkouts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'workouts', one: 'workout');
+    return '$_temp0';
+  }
+
+  @override
+  String repHeroHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours of training',
+      one: '1 hour of training',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repHeroRan => 'run';
+
+  @override
+  String repHeroRuns(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n runs', one: '1 run');
+    return '$_temp0';
+  }
+
+  @override
+  String repHeroFood(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days with food logged',
+      one: 'day with food logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repHeroMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'months of logging',
+      one: 'month of logging',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repDaily => 'Day to day';
+
+  @override
+  String get repSeeAll => 'See all reports';
+
+  @override
+  String get repSetting => 'Progress reports';
+
+  @override
+  String get repSettingHint => 'When short look-backs appear on Home.';
+
+  @override
+  String get repWeekly => 'Every week';
+
+  @override
+  String get repMonthly => 'Every month';
+
+  @override
+  String get repMilestones => 'At 3, 6, 9 and 12 months, then yearly';
+
+  @override
+  String repWeekOf(String day) {
+    return 'Week of $day';
+  }
+
+  @override
+  String repMonthName(String month, String year) {
+    return '$month $year';
+  }
+
+  @override
+  String repMonthsName(int n) {
+    return '$n months of logging';
+  }
+
+  @override
+  String repYearsName(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n years of logging',
+      one: '1 year of logging',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repWorkouts => 'Workouts';
+
+  @override
+  String get repTime => 'Time';
+
+  @override
+  String get repActiveDays => 'Days you trained';
+
+  @override
+  String repMoreThanMonth(int n, String month) {
+    return '$n more than $month';
+  }
+
+  @override
+  String repFewerThanMonth(int n, String month) {
+    return '$n fewer than $month';
+  }
+
+  @override
+  String repSameAsMonth(String month) {
+    return 'Same as $month';
+  }
+
+  @override
+  String repTimeMore(String time, String month) {
+    return '$time more than $month';
+  }
+
+  @override
+  String repTimeLess(String time, String month) {
+    return '$time less than $month';
+  }
+
+  @override
+  String get repBest => 'Best improvement';
+
+  @override
+  String get repMuscles => 'Favourite muscles';
+
+  @override
+  String get repWeight => 'Weight';
+
+  @override
+  String get repRuns => 'Runs';
+
+  @override
+  String get repSleep => 'Sleep, on average';
+
+  @override
+  String get repInARow => 'Weeks in a row';
+
+  @override
+  String get repQuieterMonth => 'A quieter month. That happens, and what you did still counts.';
+
+  @override
+  String get repQuieter =>
+      'The last weeks were quieter than the first. That happens, and what you did still counts.';
+
+  @override
+  String get repPerWeek => 'Workouts per week';
+
+  @override
+  String get repPerMonth => 'Workouts per month';
+
+  @override
+  String get repThenNow => 'Then and now';
+
+  @override
+  String repThenNowNote(int n) {
+    return 'Your first $n days against your last $n days.';
+  }
+
+  @override
+  String repFromTo(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get repLiftNote => 'Best single lift, estimated from your sets.';
+
+  @override
+  String get repPace => 'Running pace';
+
+  @override
+  String get repWeightLine => 'Body weight';
+
+  @override
+  String get repBalance => 'Sets per muscle';
+
+  @override
+  String get repMedals => 'Medals won';
+
+  @override
+  String get repFoodDays => 'Days with food logged';
+
+  @override
+  String get repHabit => 'Something that went together';
+
+  @override
+  String repHabitSleep(int rested, int short) {
+    return 'You trained on $rested% of days after 7 hours of sleep or more, and on $short% after shorter nights. This does not show that one caused the other.';
+  }
+
+  @override
+  String get repNext => 'One next step';
+
+  @override
+  String repNextKeep(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '1 workout');
+    return 'Keep your rhythm. $_temp0 so far, and the next one is what counts.';
+  }
+
+  @override
+  String get repNextTwo => 'Try two short workouts a week. Small and regular goes a long way.';
+
+  @override
+  String repNextMuscle(String muscle) {
+    return 'Add a few sets for $muscle when you next train.';
+  }
+
+  @override
+  String get repNextTry => 'When you feel ready, try one short workout.';
+
+  @override
+  String get repShare => 'Share picture';
+
+  @override
+  String get repStory => 'Watch the month story';
+
+  @override
+  String repPage(int n, int total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String get repNextPage => 'Next page';
+
+  @override
+  String get tipsSkipAll => 'Skip all tours';
+
+  @override
+  String get tourNameHome => 'Home';
+
+  @override
+  String get tourNameFood => 'Food';
+
+  @override
+  String get tourNameAdd => 'The + button';
+
+  @override
+  String get tourNameProgress => 'Progress';
+
+  @override
+  String get tourNameProfile => 'Profile';
+
+  @override
+  String get tourFoodLogTitle => 'Search and log';
+
+  @override
+  String get tourFoodLogBody =>
+      'Type what you ate and pick it from the list. Foods you use often are quick to find.';
+
+  @override
+  String get tourFoodMealsTitle => 'Meals and portions';
+
+  @override
+  String get tourFoodMealsBody => 'See each meal of the day. Tap a food to change how much you had.';
+
+  @override
+  String get tourFoodWaterTitle => 'Water';
+
+  @override
+  String get tourFoodWaterBody => 'Tap to add a glass and watch your day fill up.';
+
+  @override
+  String get tourFoodPlanTitle => 'My plan';
+
+  @override
+  String get tourFoodPlanBody =>
+      'Get daily food aims that suit you, or set your own. Nothing changes until you say so.';
+
+  @override
+  String get tourAddDayTitle => 'Pick the day';
+
+  @override
+  String get tourAddDayBody => 'Log for today, yesterday or any earlier day.';
+
+  @override
+  String get tourAddWorkoutTitle => 'Workouts';
+
+  @override
+  String get tourAddWorkoutBody => 'Start today\'s workout, pick another one or note one you already did.';
+
+  @override
+  String get tourAddLogTitle => 'Quick logs';
+
+  @override
+  String get tourAddLogBody => 'Each tile adds one thing, like sleep, mood or weight, in a tap or two.';
+
+  @override
+  String get tourAddRunTitle => 'Runs and sports';
+
+  @override
+  String get tourAddRunBody => 'Start a run here. For an earlier day, add the run or sport you did.';
+
+  @override
+  String get tourProgressDaysTitle => 'Your training days';
+
+  @override
+  String get tourProgressDaysBody => 'Coloured days are days you trained. Tap one to see what you did.';
+
+  @override
+  String get tourProgressBodyTitle => 'Body map';
+
+  @override
+  String get tourProgressBodyBody => 'See which muscles got work lately and which are still waiting.';
+
+  @override
+  String get tourProgressRecordsTitle => 'Records';
+
+  @override
+  String get tourProgressRecordsBody =>
+      'Your best lifts are kept here, so you can see yourself getting stronger.';
+
+  @override
+  String get tourProgressReportsTitle => 'My reports';
+
+  @override
+  String get tourProgressReportsBody =>
+      'Short looks back at your weeks and months. Open or share one at any time.';
+
+  @override
+  String get tourProfileYouTitle => 'About you';
+
+  @override
+  String get tourProfileYouBody => 'Your name, picture and body facts. They help the app suggest better.';
+
+  @override
+  String get tourProfileMedalsTitle => 'Medals';
+
+  @override
+  String get tourProfileMedalsBody => 'The medals you win as you train and log are kept here.';
+
+  @override
+  String get tourProfileYearTitle => 'Your year';
+
+  @override
+  String get tourProfileYearBody => 'Your workouts this year, month by month.';
+
+  @override
+  String get tourProfileSettingsTitle => 'Settings and backups';
+
+  @override
+  String get tourProfileSettingsBody =>
+      'Change units, look and reminders. Under Data you can save a backup and bring it back.';
 
   @override
   String tipsStep(int at, int total) {
@@ -16395,6 +17551,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tipTimeBody => 'Choose 20, 40 or 60 minutes and get a workout that fits.';
+
+  @override
+  String get tipHintTitle => 'What to lift next';
+
+  @override
+  String get tipHintBody =>
+      'Start an exercise you did before. The app suggests the next weight and tells you why.';
+
+  @override
+  String get tipLighterTitle => 'Went lighter?';
+
+  @override
+  String get tipLighterBody =>
+      'Lowered the weight in the middle of a set? Tap \"Went lighter\" and add it to the same set.';
+
+  @override
+  String get tipSafeTitle => 'Your data is safe';
+
+  @override
+  String get tipSafeBody =>
+      'The app keeps copies in the folder Documents, StrideLift. They stay when you remove the app.';
+
+  @override
+  String get tipPartsTitle => 'Which part is missing?';
+
+  @override
+  String get tipPartsBody => 'Tap a muscle on the map to see the sets for each part of it.';
+
+  @override
+  String get tipReportsTitle => 'Look back at your progress';
+
+  @override
+  String get tipReportsBody =>
+      'A report comes every week and month, and after 3, 6, 9 and 12 months. All of them are here.';
+
+  @override
+  String get tipSpiceTitle => 'Spices in one tap';
+
+  @override
+  String get tipSpiceBody => 'Create your own dish and tap the spices you used. Tap again for more.';
 
   @override
   String get startMusclesPast => 'What did you train?';

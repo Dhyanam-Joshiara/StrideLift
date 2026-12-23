@@ -19,6 +19,7 @@ Everything that touches the phone, files or the network. Screens never call the 
 | `local_store.dart` | Reads and writes the app's data on the phone. |
 | `media_store.dart` | Photos and videos. |
 | `backup_zip.dart` | Builds, checks, restores and merges backup files. |
+| `own_backup.dart`, `own_backup_pack.dart` | Backups by themselves in Documents/StrideLift, the copy for Android, and bringing data back. |
 | `auto_backup.dart` | Automatic copies to a folder, and syncing through it. |
 | `drive_client.dart` | The few Google Drive calls we need, with clear errors. |
 | `drive_backup.dart` | Connecting, daily copies, pruning and restoring from Google Drive. |

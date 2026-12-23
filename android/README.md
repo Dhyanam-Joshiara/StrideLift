@@ -22,6 +22,7 @@ The Kotlin package keeps its old name, `com.gymmane.app`. Phones only see `com.s
 | `HealthBridge` | Health Connect |
 | `HeartBridge`, `StrapBridge`, `LibrePodsBridge` | Heart rate from the watch, a strap or earbuds |
 | `VoiceBridge`, `SoundBridge` | Speech and notification sounds |
+| `OwnBackupBridge` | Writes the automatic backups to Documents/StrideLift and opens the file picker there |
 | `BackupBridge` | Reads and writes the backup folder the user chose |
 | `UpdateBridge` | Opens the installer for a downloaded update |
 | `VideoBridge`, `StoryBridge` | Share videos, Instagram stories and pictures to chosen apps |

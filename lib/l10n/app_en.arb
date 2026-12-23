@@ -5993,5 +5993,17 @@
   "tipChallengeBody": "Three goals a month that fit you, or make your own.",
   "tipTimeTitle": "Short on time?",
   "tipTimeBody": "Choose 20, 40 or 60 minutes and get a workout that fits.",
+  "tipHintTitle": "What to lift next",
+  "tipHintBody": "Start an exercise you did before. The app suggests the next weight and tells you why.",
+  "tipLighterTitle": "Went lighter?",
+  "tipLighterBody": "Lowered the weight in the middle of a set? Tap \"Went lighter\" and add it to the same set.",
+  "tipSafeTitle": "Your data is safe",
+  "tipSafeBody": "The app keeps copies in the folder Documents, StrideLift. They stay when you remove the app.",
+  "tipPartsTitle": "Which part is missing?",
+  "tipPartsBody": "Tap a muscle on the map to see the sets for each part of it.",
+  "tipReportsTitle": "Look back at your progress",
+  "tipReportsBody": "A report comes every week and month, and after 3, 6, 9 and 12 months. All of them are here.",
+  "tipSpiceTitle": "Spices in one tap",
+  "tipSpiceBody": "Create your own dish and tap the spices you used. Tap again for more.",
   "startMusclesPast": "What did you train?"
 }

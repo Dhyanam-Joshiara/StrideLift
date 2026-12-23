@@ -30,6 +30,10 @@ We read all of them again in December 2026 and wrote everything ourselves.
 | health-app | "What we noticed", calorie goals that keep their history |
 | Plate | Meal photo and note without counting, check for a wrong unit |
 
+## Looked at for 1.9.0
+
+A list of ideas from other apps, and which ones were picked, is in the [project log](PROJECT.md#ideas-waiting-for-a-decision).
+
 ## Good candidates for later
 
 | Project | Licence | What it could bring |

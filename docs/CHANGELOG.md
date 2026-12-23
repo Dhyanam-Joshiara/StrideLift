@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.8.0
+
+The app now thinks along with you, and your data survives removing the app.
+
+**Workouts**
+
+1. **What to lift next.** Before the first set the app says what you did last time and what to try now, for example 15 kg for the first set, then 12.5 kg. It looks at your last workouts, sleep, energy and rest, and "Why?" shows the reasons. Your numbers change only when you tap "Use this". [How it works](WEIGHT_HINTS.md)
+2. **Less weight inside one set.** 10 kg x 8, then 8 kg x 4, saved as one set.
+3. **The missing part.** When the back of your shoulder or your upper chest got no work, the app can offer an exercise for it, now or next time. [How it works](MUSCLE_PARTS.md)
+4. The workouts the app builds cover all parts of a muscle.
+5. Beginners are no longer offered a barbell.
+
+**Your data**
+
+6. **Automatic backups**, once a day and after each workout, in the folder Documents, StrideLift. They stay when the app is removed. [How it works](BACKUPS.md)
+7. After installing again, the app offers your data back, or you choose the file.
+8. Bringing data back checks the file and saves what you have first.
+
+**Looking back**
+
+9. **Progress reports** every week and month, and after 3, 6, 9 and 12 months. Find them all under My reports on Progress. [How it works](REPORTS.md)
+10. **By muscle**: a share picture where every muscle group has its own colour.
+11. Body drawings are in the middle, and front and back have the same size.
+
+**Food**
+
+12. 41 new ingredients: masalas, spices, dals and other kitchen basics. Search works with namak, jeera, haldi and more.
+13. Add spices to your own dish with one tap.
+
+**Getting to know the app**
+
+14. A short tour for Food, the + button, Progress and Profile. See them again any time under Tips.
+15. The app is in English for now. The other languages are kept for later.
+
 ## 1.7.0
 
 Easier for beginners, tested by three imaginary new users, with the best ideas from the open source projects in RESEARCH.md.

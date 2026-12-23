@@ -10,6 +10,7 @@
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
 | [`BACKUPS.md`](BACKUPS.md) | How data stays safe, what is saved and how to get it back |
 | [`WEIGHT_HINTS.md`](WEIGHT_HINTS.md) | How the app suggests the next weight |
+| [`MUSCLE_PARTS.md`](MUSCLE_PARTS.md) | Which exercise counts for which part of a muscle |
 | [`REPORTS.md`](REPORTS.md) | Weekly, monthly and 3 to 12 month reports |
 | [`RUNNING_PLANS.md`](RUNNING_PLANS.md) | How the running plans are built |
 | [`STRENGTH_LEVELS.md`](STRENGTH_LEVELS.md) | Where the strength levels come from |

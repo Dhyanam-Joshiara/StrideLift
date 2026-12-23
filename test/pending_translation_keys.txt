@@ -2406,3 +2406,15 @@ partFromLast
 partWeek
 partSetting
 partSettingHint
+tipHintTitle
+tipHintBody
+tipLighterTitle
+tipLighterBody
+tipSafeTitle
+tipSafeBody
+tipPartsTitle
+tipPartsBody
+tipReportsTitle
+tipReportsBody
+tipSpiceTitle
+tipSpiceBody

@@ -20,15 +20,15 @@ The one place that says where StrideLift stands: what we are building, what was 
 | 1 | A guide tour for Food, the + button, Progress and Profile, like the one on Home | Built. Waiting for the full test |
 | 2 | More ingredients: masalas, salt, green chili, spice powders | Built: 41 new ones, one tap to add. Waiting for the full test |
 | 3 | Lower the weight inside the same set (10 kg x 8, then 8 kg x 4) | Built. Waiting for the full test |
-| 4 | Body drawings in the middle and symmetric. Check the same everywhere else | In progress |
-| 5 | Share picture where every muscle group has its own colour | In progress |
-| 6 | Suggest an exercise for the part of a muscle that was missed, such as the back of the shoulder | In progress |
+| 4 | Body drawings in the middle and symmetric. Check the same everywhere else | Built. The back figure was 5 percent off, the front 7 percent. Three rows of unequal tiles fixed too |
+| 5 | Share picture where every muscle group has its own colour | Built. Waiting for the full test |
+| 6 | Suggest an exercise for the part of a muscle that was missed, such as the back of the shoulder ([the rules](MUSCLE_PARTS.md)) | Built. Waiting for the full test |
 | 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months ([how](REPORTS.md)) | Built. Waiting for the full test |
 | 8 | Hints for the next weight, based on last time, energy, sleep and rest ([the rules](WEIGHT_HINTS.md)) | Built. Waiting for the full test |
 | 9 | Data must survive uninstalling: automatic backups and an easy way back ([how](BACKUPS.md)) | Built. Needs a check on a real phone |
 | 10 | Beginners are not offered a 20 kg barbell bench press | Built. Waiting for the full test |
 | 11 | Hide the other languages, delete nothing | Built: one switch, `kEnglishOnly` in `lib/language_config.dart` |
-| 12 | Afterwards: a full test as a new user, reported before anything is changed | Waiting for 1 to 11 |
+| 12 | Afterwards: a full test as a new user, reported before anything is changed | Next |
 | 13 | A list of good features from other open source apps | Ready, see [ideas](#ideas-waiting-for-a-decision) |
 
 ## Version 1.9.0: picked, starts after 1.8.0
@@ -43,6 +43,8 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | Date | Decision | Why |
 |---|---|---|
+| 23 Dec 2026 | Only one hint at a time in a workout: first the weight, then the missing part | Two cards at once are too much between sets |
+| 23 Dec 2026 | A part trained in the last 7 days is not called missing. Three times "Not now" means two quiet weeks | Helpful, not nagging |
 | 23 Dec 2026 | Automatic backups are on from the start, with a switch to turn them off | People who lose data never set anything up before |
 | 23 Dec 2026 | Android's copy goes to the person's own Google account only when it can be locked with their screen lock, and holds one small file without photos, sign-ins or keys | Safe by default |
 | 23 Dec 2026 | Restoring checks the file, asks, and saves the current data first | A restore must never make things worse |
@@ -83,6 +85,8 @@ Found, but not decided or not solved yet.
 | O10 | Decision | Ready-made routines still contain barbell lifts for beginners. Only the app's own suggestions avoid them | 1.8.0 |
 | O12 | Check | Backups on a real phone: does Android bring the copy back after reinstalling from a file, does "Keep app data" show on Samsung, does the file picker open in the right folder, and Android 7 to 9 | 1.8.0 |
 | O13 | Limit | Backup files have no password. Anyone who can open the phone's files can read them | 1.8.0 |
+| O14 | Change | Rack Pull is listed under the front of the thigh and Step-down under the calf. Both look wrong | 1.8.0 |
+| O15 | Change | The older colour circles in the share editor have no name for screen readers | 1.8.0 |
 | O11 | Limit | The studies behind the weight hints were read as summaries only. The full texts could not be opened | 1.8.0 |
 | O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |
