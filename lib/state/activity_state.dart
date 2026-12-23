@@ -63,7 +63,7 @@ class TrainingForm {
   }
 }
 
-mixin ActivityState on SplitState, FitCore, StatsState {
+mixin ActivityState on SplitState, FitCore, StatsState, RunState {
   void goRun() => pushRoute('run');
   void goForm() => pushRoute('form');
 
@@ -75,7 +75,13 @@ mixin ActivityState on SplitState, FitCore, StatsState {
     notifyListeners();
   }
 
+  static const _effortPoints = [2, 3.5, 5, 7, 9];
+
   double trainingLoad(LoggedSession s) {
+    final strain = s.strain;
+    if (strain != null && s.exercises.every((e) => kRunIds.contains(e.id)) && runSecOf(s) > 0) {
+      return _effortPoints[strain.clamp(1, 5) - 1] * runSecOf(s) / 60 / 3;
+    }
     final kg = _weightOn(s.day);
     var load = 0.0;
     var cardio = 0;
@@ -136,7 +142,12 @@ mixin ActivityState on SplitState, FitCore, StatsState {
       route: build == null
           ? null
           : RouteTrack(build.track.points,
-              climb: build.track.climb, kmSplits: r.kmSplits, miSplits: r.miSplits),
+              climb: build.track.climb,
+              kmSplits: r.kmSplits,
+              miSplits: r.miSplits,
+              efforts: r.activity == RunActivity.run ? build.track.efforts : null),
+      laps: r.laps,
+      walks: r.walks,
     );
   }
 
@@ -144,8 +155,16 @@ mixin ActivityState on SplitState, FitCore, StatsState {
       _fileActivity(exerciseId, end: end, elapsedSec: sec, sec: sec, km: km == null || km <= 0 ? null : _round3(km));
 
   LoggedSession _fileActivity(String id,
-      {required DateTime end, required int elapsedSec, required int sec, double? km, RouteTrack? route}) {
+      {required DateTime end,
+      required int elapsedSec,
+      required int sec,
+      double? km,
+      RouteTrack? route,
+      List<RunLap> laps = const [],
+      bool walks = false}) {
     final ex = exerciseById(id);
+    final guided = laps.any((l) => l.kind == RunStepKind.work);
+    final run = RunDetails(laps: guided ? laps : const [], walks: guided && walks, shoe: shoeFor(id)?.id);
     final entry = LoggedSession(
       end,
       elapsedSec.clamp(1, 48 * 3600),
@@ -153,6 +172,7 @@ mixin ActivityState on SplitState, FitCore, StatsState {
         LoggedExercise(id, ex?.name ?? id, ex?.primary ?? 'quads', [LoggedSet(0, 0, sec: sec, km: km)]),
       ],
       route: route,
+      run: run.isEmpty ? null : run,
     );
     sessions
       ..add(entry)

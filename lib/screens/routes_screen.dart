@@ -14,6 +14,7 @@ import '../theme/app_theme.dart';
 import '../app/desktop.dart';
 import '../widgets/entrance.dart';
 import '../widgets/route_view.dart';
+import '../widgets/run_after_cards.dart' show AllBestsCard;
 import '../widgets/share_looks.dart';
 import '../widgets/ui_kit.dart';
 import 'sticker_screen.dart';
@@ -76,11 +77,11 @@ class RoutesScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 22),
                 Rise(index: 1, child: _Month(all)),
-                if (_Bests.rows(all).isNotEmpty) ...[
+                if (AllBestsCard.rows().isNotEmpty) ...[
                   const SizedBox(height: 26),
-                  Rise(index: 2, child: SectionLabel(sentenceCase(t.routeBestsCaps))),
+                  Rise(index: 2, child: SectionLabel(t.beTitle)),
                   const SizedBox(height: 10),
-                  Rise(index: 3, child: _Bests(all)),
+                  Rise(index: 3, child: const AllBestsCard()),
                 ],
                 const SizedBox(height: 26),
                 Rise(index: 4, child: SectionLabel(sentenceCase(t.recoveryRecent))),
@@ -167,60 +168,6 @@ class _Month extends StatelessWidget {
           cell(sentenceCase(t.timeCaps), routeClock(sec)),
           cell(t.routesBeta, '${month.length}'),
         ]),
-      ]),
-    );
-  }
-}
-
-class _Bests extends StatelessWidget {
-  const _Bests(this.all);
-
-  final List<LoggedSession> all;
-
-  static List<(int, int, LoggedSession)> rows(List<LoggedSession> all) {
-    final out = <(int, int, LoggedSession)>[];
-    for (final km in const [1, 5, 10, 21]) {
-      (int, LoggedSession)? best;
-      for (final s in all) {
-        final st = RouteStats.of(s);
-        if (st.ride || st.miles) continue;
-        final b = routeBestOver(s.route!.kmSplits, km);
-        if (b != null && (best == null || b < best.$1)) best = (b, s);
-      }
-      if (best != null) out.add((km, best.$1, best.$2));
-    }
-    return out;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    const tabular = [ui.FontFeature.tabularFigures()];
-    return SoftCard(
-      radius: 16,
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      child: Column(children: [
-        for (final (km, sec, s) in rows(all))
-          Pressable(
-            scale: 0.98,
-            onTap: () => fit.openWorkout(s),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
-              child: Row(children: [
-                SizedBox(
-                  width: 64,
-                  child: Text(ltr('$km km'), style: AppTheme.f(14, weight: FontWeight.w700, color: gc.textSecondary)),
-                ),
-                Expanded(
-                  child: Text(routeClock(sec),
-                      style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text).copyWith(fontFeatures: tabular)),
-                ),
-                Text(t.shortDate(s.dayKey), style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary)),
-                const SizedBox(width: 6),
-                Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
-              ]),
-            ),
-          ),
       ]),
     );
   }

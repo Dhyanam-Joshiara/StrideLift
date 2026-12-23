@@ -14,6 +14,7 @@ import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart';
+import '../widgets/run_after_cards.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/ui_kit.dart';
@@ -68,6 +69,7 @@ class WorkoutViewScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Rise(index: 1, child: SessionPhotos(s, key: ValueKey(s.date))),
+          for (final card in runCards(s)) ...[const SizedBox(height: 12), Rise(index: 1, child: card)],
           if (canAddRoute(s)) ...[
             const SizedBox(height: 12),
             Rise(index: 1, child: RouteAddCard(onTap: () => addRouteTo(context, s))),
@@ -76,7 +78,7 @@ class WorkoutViewScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Rise(index: 1, child: RouteSplitsCard(session: s)),
           ],
-          if (RouteBestsCard.shows(s)) ...[
+          if (!fit.isRunSession(s) && RouteBestsCard.shows(s)) ...[
             const SizedBox(height: 12),
             Rise(index: 2, child: RouteBestsCard(session: s)),
           ],

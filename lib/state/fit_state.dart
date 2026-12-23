@@ -30,6 +30,9 @@ import '../models/progress_shot.dart';
 import '../models/interval_plan.dart';
 import '../models/recovery.dart';
 import '../models/route_track.dart';
+import '../models/best_efforts.dart';
+import '../models/run_details.dart';
+import '../models/run_plan.dart';
 import '../models/split.dart';
 import '../models/wellness.dart';
 import '../models/workout.dart';
@@ -77,6 +80,7 @@ part 'places_state.dart';
 part 'recovery_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
+part 'run_state.dart';
 part 'settings_state.dart';
 part 'split_state.dart';
 part 'stats_state.dart';
@@ -87,7 +91,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, WorkoutState, MotivationState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, WorkoutState, MotivationState {
   FitState() {
     setLoad = loadOf;
   }
@@ -234,6 +238,7 @@ class FitState extends FitCore
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
       runPlan = IntervalPlan.fromJson(data['runPlan']);
+      loadRunning(data['running']);
       loadSplit(data['split']);
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
@@ -815,6 +820,7 @@ class FitState extends FitCore
         'wellness': wellnessJson(),
         'split': ?splitJson(),
         if (runPlan != null) 'runPlan': runPlan!.toJson(),
+        'running': ?runningJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
         'health': healthJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
@@ -835,6 +841,10 @@ class FitState extends FitCore
         s.hrMax,
         s.sleep,
         s.energy,
+        s.stars,
+        s.strain,
+        s.route,
+        s.run,
         s.deload,
         for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
       ];
@@ -901,6 +911,7 @@ class FitState extends FitCore
     loadRecovery(null);
     loadWellness(null);
     runPlan = null;
+    loadRunning(null);
     loadSplit(null);
     recoveryLive = null;
     syncRecoveryNotice();
@@ -1146,6 +1157,7 @@ class FitState extends FitCore
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
     runPlan = IntervalPlan.fromJson(map['runPlan']);
+    loadRunning(map['running']);
     loadSplit(map['split']);
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
@@ -1215,7 +1227,8 @@ class FitState extends FitCore
     );
   }
 
-  SplitDay? get activeSplit => dayPick ?? (todayRoutine == null && !rotating ? todaySplit : null);
+  SplitDay? get activeSplit =>
+      dayPick ?? (todayRoutine != null ? null : rotating ? _runSplitOn(todayDate()) : todaySplit);
 
   @override
   bool _routineRules(DateTime day) => rotating || routinesOn(day).isNotEmpty;
@@ -1223,11 +1236,11 @@ class FitState extends FitCore
   SplitDay workPlannedOn(DateTime day) {
     final pick = dayPickOn(day);
     if (pick != null) return pick;
-    if (!_routineRules(day)) return weekPlanOn(day) ?? SplitDay.rest;
+    if (!_routineRules(day)) return splitOn(day) ?? SplitDay.rest;
     final all = [for (final r in routinesOn(day)) for (final s in routineSlots(r)) s.ex];
     return SplitDay(
       muscles: {for (final e in all) if (countsForMuscles(e.id)) e.primary}.toList(),
-      sports: {for (final e in all) if (isCardio(e.id) || kindOf(e) == 'sport') e.id}.toList(),
+      sports: {for (final e in all) if (isCardio(e.id) || kindOf(e) == 'sport') e.id, ...?_runSplitOn(day)?.sports}.toList(),
     );
   }
 
@@ -1270,7 +1283,7 @@ class FitState extends FitCore
   bool trainsOn(DateTime day) {
     final pick = dayPickOn(day);
     if (pick != null) return !pick.isRest;
-    return routineOn(day) != null || (!rotating && !(splitOn(day)?.isRest ?? true));
+    return routineOn(day) != null || (!rotating && !(splitOn(day)?.isRest ?? true)) || _runSplitOn(day) != null;
   }
 
   @override
@@ -1288,7 +1301,7 @@ class FitState extends FitCore
       if (days.isNotEmpty) return days.toSet();
     }
     if (rotating) return const {};
-    return {...weeklyPlan.keys, ...splitWeek.keys};
+    return {...weeklyPlan.keys, ...splitWeek.keys, ...?runProgram?.days};
   }
 
   Exercise? matchExerciseByName(String name) => matchExercise(name, allExercises);

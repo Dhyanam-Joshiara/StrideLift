@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/run_after_cards.dart' show PacesCard;
 import '../widgets/track_lanes.dart';
 import '../widgets/ui_kit.dart';
 import 'run_screen.dart' show runDistanceText;
@@ -89,6 +90,7 @@ class FormScreen extends StatelessWidget {
                   ]),
                 ),
               ],
+              if (fit.runFitness != null) ...[const SizedBox(height: 14), const PacesCard()],
               if (ran) ...[
                 const SizedBox(height: 14),
                 SoftCard(

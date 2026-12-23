@@ -17,7 +17,16 @@ mixin SplitState on FitCore {
 
   SplitDay? weekPlanOn(DateTime day) => splitId.isEmpty ? null : splitWeek[day.weekday] ?? SplitDay.rest;
 
-  SplitDay? splitOn(DateTime day) => splitDates[dayOf(day)] ?? weekPlanOn(day);
+  SplitDay? splitOn(DateTime day) => splitDates[dayOf(day)] ?? _plannedOn(day);
+
+  SplitDay? _runSplitOn(DateTime day);
+
+  SplitDay? _plannedOn(DateTime day) {
+    final week = weekPlanOn(day), run = _runSplitOn(day);
+    return week == null || run == null
+        ? week ?? run
+        : SplitDay(muscles: week.muscles, sports: {...week.sports, ...run.sports}.toList());
+  }
 
   void pickToday(SplitDay? day) => pickDay(todayDate(), day);
 
@@ -28,7 +37,7 @@ mixin SplitState on FitCore {
 
   void _setDate(DateTime date, SplitDay? day) {
     final key = dayOf(date);
-    day == null || (day == weekPlanOn(key) && !_routineRules(key)) ? splitDates.remove(key) : splitDates[key] = day;
+    day == null || (day == _plannedOn(key) && !_routineRules(key)) ? splitDates.remove(key) : splitDates[key] = day;
   }
 
   bool _routineRules(DateTime day);

@@ -8,6 +8,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'route_view.dart' show routeClock;
+import 'run_plan_parts.dart' show runCapText;
 import 'split_names.dart';
 import 'ui_kit.dart';
 
@@ -21,6 +22,7 @@ String coachReasonText(CoachReason r) => switch (r) {
       CoachReason.bigLegs => t.coachBigLegs,
       CoachReason.runBuild => t.coachRunBuild,
       CoachReason.runLimit => t.coachRunLimit,
+      CoachReason.runJump => runCapText() ?? t.rpJumped,
       CoachReason.hardWeek => t.coachHardWeek,
     };
 

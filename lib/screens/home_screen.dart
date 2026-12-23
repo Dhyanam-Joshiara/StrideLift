@@ -17,6 +17,7 @@ import '../widgets/entrance.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
 import '../widgets/routine_folder.dart';
+import '../widgets/run_plan_parts.dart';
 import '../widgets/scroll_away.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
@@ -85,6 +86,7 @@ class HomeScreen extends StatelessWidget {
     }
     if (hero) add(_cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9), (c) => FlowSlot(child: c));
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(child: c));
+    if (raceCardDue) add(const RaceCard(), (c) => FlowSlot(child: c));
     for (final id in fit.homeOrderShown) {
       if (blocks[id] case final b? when b.isNotEmpty) {
         add(one(b), id == 'recommended' ? (c) => FlowSlot(span: 2, child: c) : (c) => FlowSlot(child: c));
@@ -143,6 +145,7 @@ class HomeScreen extends StatelessWidget {
         TourTarget('today',
             child: ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9))),
       if (fit.photoDue) _away(_photoNudge(gc)),
+      if (raceCardDue) _away(const RaceCard()),
     ];
     final calendarFirst = fit.homeOrderShown.first == 'weekdays';
     final parts = <Widget>[
@@ -345,6 +348,8 @@ class HomeScreen extends StatelessWidget {
     final isRoutine = routine != null && routine.exerciseIds.isNotEmpty;
     final off = split?.isRest ?? false;
     final sportOnly = split != null && split.muscles.isEmpty && !off;
+    final run = fit.runToday;
+    final runOnly = run != null && sportOnly && split.sports.first == 'outdoor-run';
     final today = fit.routinesOn(todayDate());
     final logs = fit.sessionsOn(todayDate());
     final did = fit.workOf(logs);
@@ -371,6 +376,8 @@ class HomeScreen extends StatelessWidget {
           ].join(' · ')
         : off
         ? t.splitRestHint
+        : runOnly
+        ? [if (run.minutes > 0) '${run.minutes} min', plannedRunDetail(run)].join(' · ')
         : sportOnly
         ? t.splitSportHint
         : split != null
@@ -399,6 +406,8 @@ class HomeScreen extends StatelessWidget {
 
     final label = free
         ? t.heroDone
+        : runOnly
+        ? runPlanPlace()
         : split != null
         ? (fit.dayPick != null ? t.pickedToday : splitName(fit.splitId))
         : rest != null
@@ -412,7 +421,7 @@ class HomeScreen extends StatelessWidget {
         ? (off
             ? t.restDayShort
             : split.muscles.isEmpty
-                ? split.sports.map(sportName).join(' + ')
+                ? (runOnly ? plannedRunName(run) : split.sports.map(sportName).join(' + '))
                 : musclesTitle(split.muscles))
         : rest != null
         ? t.restDayShort
@@ -534,8 +543,12 @@ class HomeScreen extends StatelessWidget {
                           () => showMobilitySheet(context, work, warm: !done)),
                     if (split != null)
                       for (final id in split.sports.skip(sportOnly && !done ? 1 : 0))
-                        _heroChip(did.sports.contains(id) ? PhosphorIconsBold.check : loggableSportIcon(id), sportName(id),
+                        _heroChip(did.sports.contains(id) ? PhosphorIconsBold.check : loggableSportIcon(id),
+                            run != null && id == 'outdoor-run' ? plannedRunTitle(run) : sportName(id),
                             () => startSport(context, id)),
+                    if (split == null && run != null)
+                      _heroChip(PhosphorIconsRegular.personSimpleRun, plannedRunTitle(run),
+                          () => startSport(context, 'outdoor-run')),
                     if (moveTo != null)
                       _heroChip(PhosphorIconsRegular.calendarPlus,
                           t.heroMove(planTitle, t.weekdayShort(moveTo.weekday)), () {

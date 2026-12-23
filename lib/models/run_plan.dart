@@ -1,0 +1,316 @@
+import 'dart:math' as math;
+
+import 'best_efforts.dart';
+import 'interval_plan.dart';
+
+enum RunGoal {
+  first5k(5000, 9, 0, 0, 0),
+  tenK(10000, 10, 4, 4, 25),
+  half(kHalfMeters, 12, 6, 8, 50),
+  marathon(kMarathonMeters, 16, 10, 12, 75);
+
+  const RunGoal(this.meters, this.weeks, this.minWeeks, this.baseKm, this.baseMinutes);
+
+  final double meters;
+  final int weeks;
+  final int minWeeks;
+  final double baseKm;
+  final int baseMinutes;
+
+  double get km => meters / 1000;
+  RunGoal? get shorter => switch (this) { marathon => half, half => tenK, tenK => first5k, first5k => null };
+
+  static RunGoal? forKm(double km) =>
+      km < 7 ? null : km <= 12 ? tenK : km <= 25 ? half : km <= 43 ? marathon : null;
+}
+
+const kRunFactors = <RunGoal, List<double>>{
+  RunGoal.tenK: [.70, .78, .86, .62, .86, .93, 1, .72, .78, .45],
+  RunGoal.half: [.66, .74, .82, .60, .80, .88, .95, .68, .94, 1, .72, .42],
+  RunGoal.marathon: [.60, .67, .74, .55, .74, .81, .88, .64, .88, .95, 1, .72, .97, .78, .60, .38],
+};
+
+const kLongPeak = <RunGoal, List<int>>{
+  RunGoal.tenK: [65, 70, 80],
+  RunGoal.half: [100, 100, 105],
+  RunGoal.marathon: [160, 170, 180],
+};
+
+const kEasyPeak = <RunGoal, List<int>>{
+  RunGoal.tenK: [40, 45, 45],
+  RunGoal.half: [45, 50, 50],
+  RunGoal.marathon: [50, 55, 60],
+};
+
+const kRunLadder = <({int reps, int run, int walk})>[
+  (reps: 8, run: 60, walk: 90),
+  (reps: 7, run: 90, walk: 90),
+  (reps: 6, run: 120, walk: 90),
+  (reps: 5, run: 180, walk: 90),
+  (reps: 4, run: 300, walk: 120),
+  (reps: 3, run: 420, walk: 90),
+  (reps: 2, run: 720, walk: 120),
+  (reps: 1, run: 1620, walk: 0),
+  (reps: 1, run: 1800, walk: 0),
+];
+
+enum RunKind { walkRun, easy, long, quality, steady, recovery, race }
+
+class PlannedRun {
+  const PlannedRun(this.kind, this.steps);
+
+  final RunKind kind;
+  final List<RunStep> steps;
+
+  int get sec => steps.fold(0, (a, s) => a + s.sec);
+  int get minutes => (sec / 60).round();
+  List<RunStep> get work => [for (final s in steps) if (s.kind == RunStepKind.work) s];
+  IntervalPlan? get guide => steps.isEmpty ? null : IntervalPlan.guided(steps, walks: kind == RunKind.walkRun);
+}
+
+typedef DatedRun = ({DateTime day, PlannedRun run});
+
+enum PlanStart { now, later, late, tooShort }
+
+DateTime runMonday(DateTime d) => DateTime(d.year, d.month, d.day - (d.weekday - 1));
+
+DateTime addDays(DateTime d, int by) => DateTime(d.year, d.month, d.day + by);
+
+int daysApart(DateTime a, DateTime b) =>
+    DateTime.utc(b.year, b.month, b.day).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
+
+class RunPlan {
+  const RunPlan({
+    required this.goal,
+    required this.days,
+    required this.from,
+    this.first = 0,
+    this.race,
+    this.level = 0,
+  });
+
+  final RunGoal goal;
+  final List<int> days;
+  final DateTime from;
+  final int first;
+  final DateTime? race;
+  final int level;
+
+  static const slots = <int, List<RunKind>>{
+    3: [RunKind.quality, RunKind.easy, RunKind.long],
+    4: [RunKind.quality, RunKind.easy, RunKind.steady, RunKind.long],
+    5: [RunKind.quality, RunKind.easy, RunKind.steady, RunKind.recovery, RunKind.long],
+  };
+
+  static const usualDays = <int, List<int>>{
+    3: [2, 4, 7],
+    4: [2, 3, 5, 7],
+    5: [2, 3, 4, 6, 7],
+  };
+
+  bool get beginner => goal == RunGoal.first5k;
+  int get weeks => goal.weeks;
+  int get perWeek => days.length;
+  DateTime get monday => runMonday(from);
+  List<double> get factors => kRunFactors[goal]!;
+
+  RunPlan copyWith({List<int>? days, DateTime? from, int? first, int? level, DateTime? Function()? race}) => RunPlan(
+      goal: goal,
+      days: days ?? this.days,
+      from: from ?? this.from,
+      first: first ?? this.first,
+      level: level ?? this.level,
+      race: race == null ? this.race : race());
+
+  static ({PlanStart start, DateTime from, int first, DateTime? better}) fitTo(RunGoal goal, DateTime today,
+      {DateTime? race, List<int>? days}) {
+    final monday = runMonday(today);
+    if (race == null || goal == RunGoal.first5k) {
+      final left = (days ?? usualDays[3]!).where((d) => d >= today.weekday).length;
+      final now = goal == RunGoal.first5k || left >= 2;
+      return (start: PlanStart.now, from: now ? today : addDays(monday, 7), first: 0, better: null);
+    }
+    final have = daysApart(monday, runMonday(race)) ~/ 7 + 1;
+    final need = goal.weeks;
+    if (have > need) {
+      return (start: PlanStart.later, from: addDays(monday, 7 * (have - need)), first: 0, better: null);
+    }
+    final first = math.min(need - have, need - 1);
+    return (
+      start: have == need
+          ? PlanStart.now
+          : have >= goal.minWeeks
+              ? PlanStart.late
+              : PlanStart.tooShort,
+      from: today,
+      first: first,
+      better: have >= goal.minWeeks ? null : addDays(race, 7 * (need - have)),
+    );
+  }
+
+  static int longMinutes(RunGoal goal, int perWeek, double factor) =>
+      math.max(easyMinutes(goal, perWeek, factor), _five(kLongPeak[goal]![perWeek - 3] * math.pow(factor, 1.3)));
+
+  static int easyMinutes(RunGoal goal, int perWeek, double factor) =>
+      math.max(25, _five(kEasyPeak[goal]![perWeek - 3] * (.35 + .65 * factor)));
+
+  static int _five(num minutes) => (minutes / 5).round() * 5;
+
+  static PlannedRun ladderRun(int level) {
+    final l = kRunLadder[level.clamp(0, kRunLadder.length - 1)];
+    return PlannedRun(RunKind.walkRun, [
+      const RunStep(RunStepKind.warmup, sec: 300),
+      for (var i = 1; i <= l.reps; i++) ...[
+        RunStep(RunStepKind.work, sec: l.run, rep: i),
+        if (i < l.reps) RunStep(RunStepKind.rest, sec: l.walk, rep: i),
+      ],
+      const RunStep(RunStepKind.cooldown, sec: 300),
+    ]);
+  }
+
+  static List<RunStep> _reps(int n, int push, int easy, {int warm = 600, int cool = 300}) => [
+        RunStep(RunStepKind.warmup, sec: warm),
+        for (var i = 1; i <= n; i++) ...[
+          RunStep(RunStepKind.work, sec: push, rep: i),
+          if (i < n) RunStep(RunStepKind.rest, sec: easy, rep: i),
+        ],
+        RunStep(RunStepKind.cooldown, sec: cool),
+      ];
+
+  static PlannedRun _flat(RunKind kind, int minutes) =>
+      PlannedRun(kind, [RunStep(RunStepKind.rest, sec: minutes * 60)]);
+
+  bool restWeek(int index) => index > 0 && index < weeks - 1 && factors[index] < factors[index - 1] - 0.1;
+
+  PlannedRun runFor(RunKind kind, int index, {bool eased = false}) {
+    if (beginner) return ladderRun(index);
+    final f = factors[index.clamp(0, weeks - 1)] * (eased ? 0.8 : 1);
+    final easy = easyMinutes(goal, perWeek, f);
+    final light = eased || restWeek(index);
+    final last = index >= weeks - 1;
+    return switch (kind) {
+      RunKind.long => _flat(RunKind.long, longMinutes(goal, perWeek, f)),
+      RunKind.recovery => _flat(RunKind.recovery, 25),
+      RunKind.quality when eased => _flat(RunKind.easy, easy),
+      RunKind.quality when last => PlannedRun(RunKind.quality, _reps(4, 60, 90)),
+      RunKind.quality when light => PlannedRun(RunKind.quality, _reps(6, 20, 70)),
+      RunKind.quality => PlannedRun(
+          RunKind.quality,
+          switch (index % 3) {
+            0 => _reps(math.max(5, (10 * f).round()), 60, 90),
+            1 => _reps(f > .85 ? 3 : 2, goal == RunGoal.tenK ? 480 : 600, 120),
+            _ => _reps(math.max(3, (6 * f).round()), 180, 120),
+          }),
+      RunKind.steady when light || last => _flat(RunKind.easy, easy),
+      RunKind.steady => PlannedRun(RunKind.steady, _reps(f > .85 ? 3 : 2, 360, 180)),
+      _ => _flat(RunKind.easy, easy),
+    };
+  }
+
+  int? weekOn(DateTime monday, bool Function(DateTime day) sick) {
+    if (beginner) return level;
+    final at = daysApart(this.monday, monday) ~/ 7;
+    if (at < 0) return null;
+    var index = first + at;
+    if (race == null) {
+      for (var w = 0; w < at; w++) {
+        if (_sickDays(addDays(this.monday, 7 * w), sick) >= 3) index--;
+      }
+    }
+    return index >= weeks ? null : index;
+  }
+
+  static int _sickDays(DateTime monday, bool Function(DateTime day) sick) =>
+      [for (var d = 0; d < 7; d++) if (sick(addDays(monday, d))) d].length;
+
+  List<DatedRun> weekRuns(DateTime monday, bool Function(DateTime day) sick) {
+    final index = weekOn(monday, sick);
+    if (index == null) return const [];
+    final eased = !beginner && race != null && _sickDays(addDays(monday, -7), sick) >= 3 && !monday.isBefore(from);
+    final kinds = beginner ? List.filled(days.length, RunKind.walkRun) : slots[days.length]!;
+    final out = <DateTime, PlannedRun>{};
+    final moved = <DateTime>[];
+    for (final (i, weekday) in days.indexed) {
+      final day = addDays(monday, weekday - 1);
+      if (day.isBefore(from)) continue;
+      if (race != null && !day.isBefore(addDays(race!, -1))) continue;
+      if (sick(day)) {
+        moved.add(day);
+        continue;
+      }
+      final soon = race != null && daysApart(day, race!) < (kinds[i] == RunKind.long ? 7 : 3);
+      out[day] = runFor(soon && !beginner ? RunKind.easy : kinds[i], index, eased: eased);
+    }
+    for (final day in moved) {
+      for (var next = addDays(day, 1); next.isBefore(addDays(monday, 7)); next = addDays(next, 1)) {
+        if (sick(next) || out.containsKey(next) || (race != null && !next.isBefore(addDays(race!, -1)))) continue;
+        out[next] = runFor(beginner ? RunKind.walkRun : RunKind.easy, index, eased: eased);
+        break;
+      }
+    }
+    if (race != null && runMonday(race!) == monday) out[race!] = const PlannedRun(RunKind.race, []);
+    final order = out.keys.toList()..sort();
+    return [for (final d in order) (day: d, run: out[d]!)];
+  }
+
+  DateTime lastWeek(bool Function(DateTime day) sick) {
+    var monday = this.monday;
+    if (beginner) return monday;
+    for (var i = 0; i < 80 && weekOn(addDays(monday, 7), sick) != null; i++) {
+      monday = addDays(monday, 7);
+    }
+    return monday;
+  }
+
+  Map<String, dynamic> toJson() => {
+        'g': goal.name,
+        'd': days,
+        's': _text(from),
+        if (first > 0) 'f': first,
+        if (race != null) 'r': _text(race!),
+        if (level > 0) 'l': level,
+      };
+
+  static RunPlan? fromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final goal = RunGoal.values.asNameMap()[raw['g']];
+    final from = DateTime.tryParse('${raw['s']}');
+    final days = raw['d'] is List
+        ? ({for (final d in raw['d'] as List) if (d is num && d >= 1 && d <= 7) d.toInt()}.toList())
+        : const <int>[];
+    if (goal == null || from == null || !slots.containsKey(days.length)) return null;
+    final race = DateTime.tryParse('${raw['r']}');
+    int read(String k, int top) => raw[k] is num ? (raw[k] as num).toInt().clamp(0, top) : 0;
+    return RunPlan(
+      goal: goal,
+      days: days,
+      from: DateTime(from.year, from.month, from.day),
+      first: read('f', goal.weeks - 1),
+      race: race == null || goal == RunGoal.first5k ? null : DateTime(race.year, race.month, race.day),
+      level: read('l', kRunLadder.length - 1),
+    );
+  }
+
+  static String _text(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
+
+List<T?> matchRuns<T>(List<DatedRun> planned, List<({DateTime day, int minutes, T run})> done) {
+  final out = List<T?>.filled(planned.length, null);
+  final left = [...done]..sort((a, b) => b.minutes.compareTo(a.minutes));
+  for (final (i, p) in planned.indexed) {
+    final same = left.where((d) => d.day == p.day).firstOrNull;
+    if (same == null) continue;
+    out[i] = same.run;
+    left.removeWhere((d) => d.day == p.day);
+  }
+  left.sort((a, b) => a.day.compareTo(b.day));
+  for (final d in left) {
+    final open = [for (var i = 0; i < planned.length; i++) if (out[i] == null && planned[i].run.kind != RunKind.race) i];
+    final missed = open.where((i) => planned[i].day.isBefore(d.day)).firstOrNull;
+    final early = open.where((i) => d.minutes >= planned[i].run.minutes * 0.8).firstOrNull;
+    final at = missed ?? early;
+    if (at != null) out[at] = d.run;
+  }
+  return out;
+}

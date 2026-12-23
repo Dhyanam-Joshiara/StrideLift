@@ -9,9 +9,11 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
 import '../widgets/route_view.dart' show routeClock;
+import '../widgets/run_plan_parts.dart' show plannedRunDetail, plannedRunTitle;
 import '../widgets/ui_kit.dart';
 
 String intervalName(IntervalPlan p) => switch (p.id) {
+      IntervalPlan.guidedId => t.rpTodayPlan,
       'walkrun' => t.intWalkRun,
       'speed' => t.intSpeed,
       'long' => t.intLong,
@@ -26,7 +28,9 @@ String intervalWork(IntervalPlan p) => p.byDistance ? intervalMeters(p.workMeter
 
 String intervalSummary(IntervalPlan p) => t.intSummary(p.reps, intervalWork(p), routeClock(p.restSec));
 
-String runStepName(RunStepKind k, [AppLocalizations? text]) => switch (k) {
+String runStepName(RunStepKind k, {AppLocalizations? text, bool walks = false}) => switch (k) {
+      RunStepKind.work when walks => (text ?? t).rpRun,
+      RunStepKind.rest when walks => (text ?? t).rpWalk,
       RunStepKind.warmup => (text ?? t).intWarm,
       RunStepKind.work => (text ?? t).intWork,
       RunStepKind.rest => (text ?? t).intEasy,
@@ -35,15 +39,17 @@ String runStepName(RunStepKind k, [AppLocalizations? text]) => switch (k) {
 
 String runStepSpoken(IntervalGuide g, AppLocalizations text) {
   final s = g.step;
-  if (s == null) return text.intDoneSpoken;
+  final own = text.localeName == 'en';
+  if (s == null) return g.planned && own ? text.rpRunDoneSpoken : text.intDoneSpoken;
   final size = s.meters > 0
       ? (s.meters >= 1000 && s.meters % 1000 == 0 ? text.intKmSpoken(s.meters ~/ 1000) : text.intMetersSpoken(s.meters))
       : s.sec < 120
           ? text.intSecSpoken(s.sec)
           : text.intMinSpoken((s.sec / 60).round());
+  if (own && g.walks) return text.rpSpokenStep(runStepName(s.kind, text: text, walks: true), size);
   return s.kind == RunStepKind.work
       ? text.intWorkSpoken(s.rep, g.reps, size)
-      : '${runStepName(s.kind, text)}. $size.';
+      : '${runStepName(s.kind, text: text)}. $size.';
 }
 
 class IntervalBanner extends StatelessWidget {
@@ -77,15 +83,15 @@ class IntervalBanner extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                   Text(
                       s == null
-                          ? t.intDone
+                          ? (g.planned ? t.rpRunDone : t.intDone)
                           : hard
-                              ? t.intRep(s.rep, g.reps)
-                              : runStepName(s.kind),
+                              ? (g.walks ? t.rpRunRep(s.rep, g.reps) : t.intRep(s.rep, g.reps))
+                              : runStepName(s.kind, walks: g.walks),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(15, weight: FontWeight.w800, color: fg)),
                   if (next != null)
-                    Text(t.intNext(runStepName(next.kind)),
+                    Text(t.intNext(runStepName(next.kind, walks: g.walks)),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(12, weight: FontWeight.w600, color: fg.withValues(alpha: 0.85))),
@@ -134,7 +140,14 @@ void showIntervalSheet(BuildContext context) => showAppSheet<void>(
         listenable: fit,
         builder: (sheet, _) {
           final gc = sheet.gc;
-          final plan = fit.runPlan;
+          final today = fit.runToday;
+          final following = fit.followsRunPlan;
+          final plan = following ? null : fit.runPlan;
+          void pick(IntervalPlan? p) {
+            if (following) fit.followRunPlan(false);
+            fit.setRunPlan(p);
+          }
+
           Widget row(String label, String value, void Function(int dir) bump) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 7),
                 child: Row(children: [
@@ -155,12 +168,15 @@ void showIntervalSheet(BuildContext context) => showAppSheet<void>(
                 child: SingleChildScrollView(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     OptionGroup([
-                      OptionItem(t.intFree, selected: plan == null, onTap: () => fit.setRunPlan(null)),
+                      if (today?.guide != null)
+                        OptionItem(plannedRunTitle(today!),
+                            detail: plannedRunDetail(today), selected: following, onTap: () => fit.followRunPlan(true)),
+                      OptionItem(t.intFree, selected: !following && plan == null, onTap: () => pick(null)),
                       for (final p in IntervalPlan.presets)
                         OptionItem(intervalName(p),
                             detail: intervalSummary(plan?.id == p.id ? plan! : p),
                             selected: plan?.id == p.id,
-                            onTap: () => plan?.id == p.id ? null : fit.setRunPlan(p)),
+                            onTap: () => plan?.id == p.id ? null : pick(p)),
                     ]),
                     if (plan != null) ...[
                       const SizedBox(height: 12),
