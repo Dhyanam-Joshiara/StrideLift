@@ -16,7 +16,7 @@ The Kotlin package keeps its old name, `com.gymmane.app`. Phones only see `com.s
 
 | File | What it does |
 |---|---|
-| `MainActivity` | Starts the app and connects the channels |
+| `MainActivity` | Starts the app and connects the channels, including `gymmane/device` (installed health apps) |
 | `GymManeApplication`, `GraphicsMode` | Start-up, and a safer renderer after graphics crashes |
 | `LiveNotifier`, `LiveService` | Live workout notification with buttons |
 | `HealthBridge` | Health Connect |
@@ -24,7 +24,7 @@ The Kotlin package keeps its old name, `com.gymmane.app`. Phones only see `com.s
 | `VoiceBridge`, `SoundBridge` | Speech and notification sounds |
 | `BackupBridge` | Reads and writes the backup folder the user chose |
 | `UpdateBridge` | Opens the installer for a downloaded update |
-| `VideoBridge`, `StoryBridge` | Share videos and Instagram stories |
+| `VideoBridge`, `StoryBridge` | Share videos, Instagram stories and pictures to chosen apps |
 | `ShakeBridge` | Movement for the drink animations |
 | `NfcBridge`, `QuickTiles` | NFC tags and Quick Settings tiles |
 | `AppIconBridge` | Switches the launcher icon |
@@ -40,12 +40,16 @@ GPS and Google sign-in come from Flutter packages, so there is no Kotlin for the
 |---|---|
 | Location | Recording runs. Asked when you start one |
 | Foreground service | Recording and timers with the screen off |
-| Internet | Google Drive backup, only if connected, and checking for updates |
+| Internet | Checking for updates, Google Drive backup if connected, Friends if set up |
 | Install apps | Installing an update the user asked for |
 | Notifications, exact alarms | Rest timer and reminders |
 | Health Connect | Steps, sleep, heart rate and more, each one optional |
 | Bluetooth | Heart rate strap and watch |
 | NFC | Opening today's workout from a tag |
+
+## Other apps the app looks for
+
+Android hides other apps unless they are listed under `<queries>` in the manifest: Instagram, WhatsApp, Snapchat, Reddit, the health apps on the connect screen and a few helpers. Add a new one there as well as in the Dart list.
 
 ## Building
 

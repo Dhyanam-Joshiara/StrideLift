@@ -31,6 +31,7 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 | `steps_state.dart` | Daily steps. |
 | `health_state.dart` | Values read from Health Connect. |
 | `recovery_state.dart` | Recovery sessions and goals. |
+| `motivation_state.dart` | Reminder settings: on or off, how often, time and topics, and the line of the day. |
 
 ## Progress
 
@@ -48,6 +49,7 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 | File | What it does |
 |---|---|
 | `nutrition_state.dart` | Food log, water, supplements, goals, meal plans, fasting. |
+| `energy_plan_state.dart` | My plan: saving, applying and checking it. Health answers are kept in a separate note that is not backed up. |
 | `notes_state.dart` | Journal. |
 | `moments_state.dart` | Photos of gym moments. |
 | `gym_pass_state.dart` | Membership passes. |
@@ -55,6 +57,11 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 ## How it fits together
 
 `FitState` is a `ChangeNotifier` made of mixins. Every file here is a `part of 'fit_state.dart'`, so they share private members. A later mixin can use an earlier one, so the order in the `with` list matters.
+
+```mermaid
+graph LR
+  C[fit_core] --> T[training and library] --> A[activity and wellness] --> N[food and plan] --> W[awards] --> K[workout and motivation]
+```
 
 A change always follows the same steps:
 
@@ -78,3 +85,14 @@ Ask `fit.activeSplit` for steps 1 and 3 together, and `fit.trainsOn(day)` for wh
 ## Where the data is
 
 One JSON text in the phone's preferences, written by `Store` in `lib/services/local_store.dart`. Photos are separate files. Slow sums use `_remember()`, which runs again only when sessions change.
+
+## Adding something to remember
+
+1. Put the value in the right mixin, or a new small one added to the `with` list and the `part` list.
+2. Call `_persist()` and `notifyListeners()` after a change.
+3. Write it in `toJson`, read it in `loadFromStore` and `tryApplyBackup`, and clear it in `resetAllData`.
+
+## Pitfalls
+
+- Old saves and backups must keep loading, so give every new field a default.
+- Reminders and run photos live outside this object. Reset and restore call `Motivation`, `RunPhotos`, `Guide` and `Social` from `fit_state.dart`.

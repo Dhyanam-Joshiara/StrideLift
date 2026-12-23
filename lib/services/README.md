@@ -23,6 +23,7 @@ Everything that touches the phone, files or the network. Screens never call the 
 | `drive_client.dart` | The few Google Drive calls we need, with clear errors. |
 | `drive_backup.dart` | Connecting, daily copies, pruning and restoring from Google Drive. |
 | `merged_ids.dart` | Moves old exercise ids to new ones when loading. |
+| `google_start.dart` | Starts Google sign-in once, for Drive and Friends. |
 
 ## Importing and exporting
 
@@ -55,6 +56,8 @@ Everything that touches the phone, files or the network. Screens never call the 
 | `notif_sound.dart` | Notification sounds. |
 | `voice_coach.dart` | Speaks with the phone's voice. Used for rests, kilometres and intervals. |
 | `train_reminder.dart`, `supplement_reminder.dart`, `progress_reminder.dart` | Scheduled reminders. |
+| `motivation.dart` | Plans the optional encouraging reminders for the next 14 days, and the line of the day. |
+| `motivation_lines.dart` | The messages themselves. |
 
 ## Heart rate, health and watch
 
@@ -64,6 +67,7 @@ Everything that touches the phone, files or the network. Screens never call the 
 | `heart_rate.dart` | Bluetooth heart rate straps and the watch sensor. |
 | `librepods_hrm.dart` | Heart rate from earbuds through LibrePods. |
 | `watch_link.dart`, `watch_phone.dart` | Bluetooth link between phone and watch. |
+| `device_apps.dart` | Which health apps are installed, the phone maker, and opening an app. |
 
 ## Widgets, notifications and tiles
 
@@ -80,7 +84,9 @@ Everything that touches the phone, files or the network. Screens never call the 
 |---|---|
 | `sticker_cutout.dart` | Cuts a person out of a photo, on the phone. |
 | `video_export.dart` | Writes a share card as a video. |
-| `instagram_story.dart` | Sends a card to Instagram stories. |
+| `instagram_story.dart` | Sends a card to Instagram stories. Needs an app id in `share_config.dart`. |
+| `share_apps.dart` | Sends a picture straight to Instagram, WhatsApp, Snapchat or Reddit. |
+| `run_photos.dart` | Photos taken while recording a run. |
 | `pass_scan.dart` | Reads a QR code from a picture. |
 
 ## Phone details
@@ -96,6 +102,7 @@ Everything that touches the phone, files or the network. Screens never call the 
 | `app_icon.dart` | Changes the launcher icon. |
 | `community_apps.dart` | Opens the community barcode scanner. Switched off in StrideLift. |
 | `trend_math.dart` | Straight-line fit for trend charts. |
+| `guide.dart` | Remembers which tips were seen and whether the tour is due. |
 
 ## Talking to Android
 
@@ -103,8 +110,24 @@ Most services use a `MethodChannel` such as `gymmane/voice`. The other side is a
 
 ## The network
 
-Two services use the internet: `drive_client.dart`, only after the user connects Google Drive, and `app_updater.dart`, which asks GitHub for the newest version once a day and can be switched off. The web version also talks to its own server through `server/`. Keep it that way.
+The internet is used by:
+
+- `app_updater.dart`: asks GitHub for the newest release when the app is opened, at most once an hour. Can be switched off.
+- `drive_client.dart`: only after the user connects Google Drive.
+- [`social/`](social/README.md): only when Friends is set up and the user joins.
+- [`server/`](server/README.md): the web version only.
+
+Logging, coaching and GPS tracking must keep working without internet.
+
+## Adding a service
+
+Put phone or network code in its own file with a small interface, so tests can pass a fake. Add the Kotlin side under `android/app/src/main/kotlin` if it needs a new channel, and add any queried package to `AndroidManifest.xml`.
 
 ## Testing
 
 Services that touch the phone can be replaced in tests: `RunSource`, `RunJournal` and `DriveKeys` are interfaces, and `DriveClient` accepts a fake web client. See `test/run_tracker_test.dart` and `test/drive_backup_test.dart`.
+
+## Pitfalls
+
+- Services that keep their own data (`Guide`, `RunPhotos`, `Social`) must be cleared by "reset all data". Check `fit_state.dart` when adding one.
+- Android only shows other apps that are listed under `<queries>` in the manifest.

@@ -1,17 +1,25 @@
 # Releasing a new version
 
-The app looks at the newest [GitHub release](https://github.com/Dhyanam-Joshiara/StrideLift/releases) once a day. Publishing a release is what offers an update to everyone.
+The app looks at the newest [GitHub release](https://github.com/Dhyanam-Joshiara/StrideLift/releases) when it is opened (at most once an hour). Publishing a release is what offers an update to everyone.
 
 ## Every time
 
-1. Raise the version in **both** `lib/brand.dart` (`1.4.0`) and `pubspec.yaml` (`1.4.0+6`). The number after `+` must always go up. A test checks that the versions match.
-2. Commit and push to `main`, and wait for the checks to pass.
-3. Create a release with the tag `v1.4.0`. Its description is shown in the app as "What's new", so write it for users.
-4. Attach the two signed APKs with exactly these names:
+1. Raise the version in **both** `lib/brand.dart` (`1.6.0`) and `pubspec.yaml` (`1.6.0+8`). The number after `+` must always go up. A test checks that the versions match.
+2. Add at least one tip for new users to `lib/catalog/tips.dart` with `since:` set to the new version. If there is truly nothing to say, add the version to `kVersionsWithoutTips`. `test/tips_test.dart` fails otherwise.
+3. Add a section to [`CHANGELOG.md`](CHANGELOG.md) in plain words.
+4. Update the READMEs and screenshots if what people see has changed ([`screenshots/`](screenshots/README.md)).
+5. If `firebase/firestore.rules` changed and Friends is on, publish the rules first ([`FRIENDS_SETUP.md`](FRIENDS_SETUP.md)).
+6. Commit and push to `main`, and wait for the checks to pass.
+7. Create a release with the tag, for example `v1.6.0`. Its description is shown in the app as "What's new", so write it for users.
+8. Attach the two signed APKs with exactly these names:
    - `StrideLift-arm64-v8a.apk` (nearly every phone)
    - `StrideLift-armeabi-v7a.apk` (older phones)
 
-## Letting GitHub do steps 3 and 4
+A release without the APKs offers nothing to users, and the download link in the README stops working until they are attached.
+
+**Old tags from GymMane.** A clone that fetched the `upstream` remote has GymMane's tags, including ones such as `v1.6.0` that point at GymMane code. Check with `git log -1 v1.6.0` before tagging. If it shows a GymMane commit, run `git tag -d v1.6.0` first, then tag your own commit.
+
+## Letting GitHub do steps 7 and 8
 
 Add two secrets once, under **Settings > Secrets and variables > Actions**:
 
@@ -20,11 +28,11 @@ Add two secrets once, under **Settings > Secrets and variables > Actions**:
 | `KEYSTORE_BASE64` | The signing key as text. In PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("stridelift-release.jks"))` |
 | `KEYSTORE_PASSWORD` | `storePassword` from `key.properties` |
 
-After that, pushing a tag builds, signs and publishes on its own:
+After that, pushing a tag runs the checks, builds, signs and publishes (steps 7 and 8):
 
 ```
-git tag v1.4.0
-git push origin v1.4.0
+git tag v1.6.0
+git push origin v1.6.0
 ```
 
 ## How the app stays safe

@@ -12,3 +12,7 @@ Used only when StrideLift runs in a browser from someone's own server. The phone
 | `transport_web.dart` | Real requests from the browser. |
 
 The server itself is in [`server/`](../../../server/README.md).
+
+## Changing it
+
+Anything you add to `transport_web.dart` needs the same method in `transport_stub.dart`, or phone builds fail. Not tested since the fork.

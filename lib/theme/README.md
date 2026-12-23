@@ -27,3 +27,11 @@ Text('Hello', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text));
 Text of 24 px and more switches to the wide display font on its own. Scripts the main font lacks fall back to Nunito.
 
 `test/training_form_test.dart` fails if a colour drops below readable contrast. The reasons behind the design are in [`docs/DESIGN.md`](../../docs/DESIGN.md).
+
+## Adding a colour
+
+Add the field to `GymColors` and give it a value in every theme (dark, black and light). Prefer an existing role first.
+
+## Pitfalls
+
+Use the blue track card once per screen. Do not write colour codes in screens.

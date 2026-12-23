@@ -1,0 +1,27 @@
+# docs/screenshots: pictures for the README
+
+The banner and the eight screenshots on the main page. They show the real app with made-up sample data.
+
+## Files
+
+| File | What it shows |
+|---|---|
+| `banner.png` | Logo, motto and three screens |
+| `home.webp` | Home with today's plan |
+| `workout.webp` | A workout in progress |
+| `exercise.webp` | An exercise and the muscles it works |
+| `run.webp` | A run being recorded |
+| `food.webp` | Food with Indian dishes |
+| `plan.webp` | The result of My plan |
+| `medals.webp` | Medals |
+| `progress.webp` | Progress |
+
+## Replacing one
+
+The pictures were rendered from the real widgets in a temporary widget test: load the fonts from `FontManifest.json`, fill `fit` with sample data, and save a `RepaintBoundary` with `toImage`. Screens were 393 x 852, saved as WebP 480 px wide. A phone screenshot works too.
+
+## Pitfalls
+
+- Never use a real person's data.
+- Keep the same size for all of them, and keep files small.
+- Do not commit the temporary test.

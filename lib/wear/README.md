@@ -13,3 +13,11 @@ A separate, smaller interface for Wear OS. The same APK runs on phone and watch;
 | `wear_sync.dart` | Sends and merges data with the phone. |
 
 Installing it on a watch is explained in [`WEAR.md`](../../WEAR.md). StrideLift has not been tested on a real watch yet.
+
+## Adding a watch page
+
+Add it in `wear_shell.dart` and keep it usable with the crown on a round screen.
+
+## Pitfalls
+
+The newest phone features (My plan, reminders, Friends, run photos) have no watch screens.
