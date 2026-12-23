@@ -396,6 +396,18 @@
     <queries>
         <package android:name="de.gymmane.scanner"/>
         <package android:name="com.instagram.android"/>
+        <package android:name="com.whatsapp"/>
+        <package android:name="com.snapchat.android"/>
+        <package android:name="com.reddit.frontpage"/>
+        <package android:name="com.sec.android.app.shealth"/>
+        <package android:name="com.motorola.watch"/>
+        <package android:name="com.xiaomi.wearable"/>
+        <package android:name="com.google.android.apps.fitness"/>
+        <package android:name="com.fitbit.FitbitMobile"/>
+        <package android:name="com.garmin.android.apps.connectmobile"/>
+        <package android:name="com.huami.watch.hmwatchmanager"/>
+        <package android:name="com.strava"/>
+        <package android:name="com.ouraring.oura"/>
         <package android:name="me.kavishdevar.librepods"/>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>

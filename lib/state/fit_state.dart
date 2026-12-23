@@ -47,6 +47,7 @@ import '../services/notif_sound.dart';
 import '../services/progress_reminder.dart';
 import '../services/plan_share.dart';
 import '../services/rest_alarm.dart';
+import '../services/run_photos.dart';
 import '../services/run_tracker.dart';
 import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
@@ -880,6 +881,7 @@ class FitState extends FitCore
     notes.clear();
     noteFolders.clear();
     moments.clear();
+    RunPhotos.instance.clear();
     loadNutrition(null);
     loadSteps(null);
     loadRecovery(null);
@@ -1159,7 +1161,7 @@ class FitState extends FitCore
           .map((e) => Moment.fromJson((e as Map).cast<String, dynamic>()))
           .map((m) => restored == null
               ? m
-              : Moment(m.date, restored[m.file] ?? m.file, note: m.note))
+              : m.copy(file: restored[m.file]))
           .where((m) => m.file.isNotEmpty));
   }
 

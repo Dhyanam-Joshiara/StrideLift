@@ -73,6 +73,7 @@ import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
 import '../widgets/widget_showcase.dart';
 import 'profile_screen.dart';
+import 'connect_health_screen.dart';
 import 'strava_sheet.dart';
 
 import '../services/host.dart';
@@ -842,6 +843,14 @@ class SettingsScreen extends StatelessWidget {
                           ]),
                           hint: health(t.healthSettingHint)),
                     ),
+                  if (onAndroid)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => openConnectHealth(context),
+                      child: _prefRow(gc, PhosphorIconsRegular.plugsConnected, t.connectHealthTitle,
+                          Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
+                          hint: t.connectHealthHint),
+                    ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleGamification,
@@ -1144,6 +1153,7 @@ class SettingsScreen extends StatelessWidget {
         (t.homeWeekStats, PhosphorIconsRegular.chartBar),
         (health(t.stepsSetting), PhosphorIconsRegular.footprints),
         (t.healthSetting, PhosphorIconsRegular.heartbeat),
+        if (onAndroid) (t.connectHealthTitle, PhosphorIconsRegular.plugsConnected),
         (t.gamificationSetting, PhosphorIconsRegular.medal),
         (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
         (t.gymPass, PhosphorIconsRegular.qrCode),

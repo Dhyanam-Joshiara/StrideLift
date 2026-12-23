@@ -14,6 +14,7 @@ import 'services/device_kind.dart';
 import 'services/home_widget_bridge.dart';
 import 'services/nutrition_widgets.dart';
 import 'services/live_recovery.dart';
+import 'services/run_photos.dart';
 import 'services/librepods_hrm.dart';
 import 'services/live_workout.dart';
 import 'services/local_store.dart';
@@ -83,7 +84,7 @@ Future<void> main() async {
   unawaited(QuickTiles.init());
   unawaited(HeartStrap.init());
   LibrePodsHrm.init();
-  unawaited(RunTracker.instance.recover());
+  unawaited(RunTracker.instance.recover().then((_) => RunPhotos.instance.restore(RunTracker.instance)));
   runApp(const GymManeApp());
 
   GraphicsMode.watchFirstFrame();

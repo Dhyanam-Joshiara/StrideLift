@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../screens/connect_health_screen.dart';
+import '../services/host.dart';
 import '../l10n/l10n.dart';
 import '../screens/pressure_screen.dart' show openPressureScreen;
 import '../screens/trend_screen.dart';
@@ -276,6 +278,14 @@ class HealthScreen extends StatelessWidget {
                       ]),
                     ],
                   ),
+              if (onAndroid)
+                Padding(
+                  padding: const EdgeInsets.only(top: 24),
+                  child: GhostButton(
+                      label: t.connectHealthTitle,
+                      icon: PhosphorIconsRegular.plugsConnected,
+                      onTap: () => openConnectHealth(context)),
+                ),
             ]),
           ),
         ),

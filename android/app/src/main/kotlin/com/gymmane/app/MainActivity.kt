@@ -216,6 +216,11 @@ class MainActivity : FlutterActivity() {
                         result.success(runCatching { startActivity(launch) }.isSuccess)
                     }
                 }
+                "installed" -> {
+                    val wanted = call.argument<List<String>>("packages").orEmpty()
+                    result.success(wanted.filter { runCatching { packageManager.getPackageInfo(it, 0) }.isSuccess })
+                }
+                "phone" -> result.success(mapOf("maker" to Build.MANUFACTURER, "sdk" to Build.VERSION.SDK_INT))
                 "maxRefresh" -> result.success(maxRefreshRate())
                 "setHighRefresh" -> {
                     highRefresh = call.argument<Boolean>("on") ?: false

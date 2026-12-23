@@ -1,19 +1,24 @@
 part of 'fit_state.dart';
 
 class Moment {
-  const Moment(this.date, this.file, {this.note = ''});
+  const Moment(this.date, this.file, {this.note = '', this.run = false});
 
   final DateTime date;
   final String file;
   final String note;
+  final bool run;
+
+  Moment copy({DateTime? date, String? file, String? note}) =>
+      Moment(date ?? this.date, file ?? this.file, note: note ?? this.note, run: run);
 
   Map<String, dynamic> toJson() =>
-      {'d': date.toIso8601String(), 'f': file, if (note.isNotEmpty) 'n': note};
+      {'d': date.toIso8601String(), 'f': file, if (note.isNotEmpty) 'n': note, if (run) 'r': true};
 
   factory Moment.fromJson(Map<String, dynamic> j) => Moment(
         DateTime.tryParse((j['d'] as String?) ?? '') ?? DateTime.now(),
         (j['f'] as String?) ?? '',
         note: (j['n'] as String?) ?? '',
+        run: j['r'] == true,
       );
 }
 
@@ -37,13 +42,30 @@ mixin MomentsState on FitCore {
     return true;
   }
 
+  static const _runIds = {'outdoor-run', 'running', 'outdoor-walk', 'outdoor-hike', 'outdoor-cycling'};
+
+  Set<String> runPhotoFiles() {
+    final runs = {
+      for (final s in sessions)
+        if (s.route != null || s.exercises.any((e) => _runIds.contains(e.id))) s.date.microsecondsSinceEpoch,
+    };
+    return {for (final m in moments) if (m.run || runs.contains(m.date.microsecondsSinceEpoch)) m.file};
+  }
+
+  void addRunMoments(List<Moment> list) {
+    final have = {for (final m in moments) m.file};
+    moments.addAll(list.where((m) => !have.contains(m.file)));
+    persistNow();
+    notifyListeners();
+  }
+
   List<Moment> momentsOf(LoggedSession s) => [for (final m in moments) if (m.date.isAtSameMomentAs(s.date)) m];
 
   void _moveMoments(DateTime from, DateTime to) {
     if (from.isAtSameMomentAs(to)) return;
     for (var i = 0; i < moments.length; i++) {
       final m = moments[i];
-      if (m.date.isAtSameMomentAs(from)) moments[i] = Moment(to, m.file, note: m.note);
+      if (m.date.isAtSameMomentAs(from)) moments[i] = m.copy(date: to);
     }
   }
 
@@ -59,7 +81,7 @@ mixin MomentsState on FitCore {
     if (i < 0) return;
     final clean = note.trim();
     if (moments[i].note == clean) return;
-    moments[i] = Moment(moments[i].date, file, note: clean);
+    moments[i] = moments[i].copy(note: clean);
     _persist();
     notifyListeners();
   }

@@ -28,6 +28,8 @@ import '../widgets/profile_avatar.dart';
 import '../widgets/ui_kit.dart';
 
 import '../services/file_share.dart';
+import '../services/share_apps.dart';
+import '../widgets/share_app_row.dart';
 
 const double kRecapAvatar = 150;
 
@@ -302,7 +304,7 @@ class _RecapScreenState extends State<RecapScreen> {
         _Page.share => 'StrideLift',
       };
 
-  Future<void> _share() async {
+  Future<void> _share([ShareApp? app]) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -313,8 +315,12 @@ class _RecapScreenState extends State<RecapScreen> {
       image.dispose();
       if (data == null) return;
       if (!mounted) return;
-      await shareFile('stridelift-${_recap.month.year}${_recap.year ? '' : '-${_recap.month.month}'}-$_variant.png', data.buffer.asUint8List(),
-          mime: 'image/png', subject: 'StrideLift');
+      final name = 'stridelift-${_recap.month.year}${_recap.year ? '' : '-${_recap.month.month}'}-$_variant.png';
+      if (app == null) {
+        await shareFile(name, data.buffer.asUint8List(), mime: 'image/png', subject: 'StrideLift');
+      } else {
+        await shareToApp(app, await shareTempFile(name, data.buffer.asUint8List()));
+      }
     } catch (_) {
       if (mounted) {
         showNotchToast(context, t.shareFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
@@ -1231,7 +1237,11 @@ class _RecapScreenState extends State<RecapScreen> {
       const SizedBox(height: 16),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: PrimaryButton(label: t.recapShare, onTap: _share),
+        child: ShareAppRow(
+          onSend: _share,
+          onMore: _share,
+          alone: PrimaryButton(label: t.recapShare, onTap: _share),
+        ),
       ),
     ]);
   }

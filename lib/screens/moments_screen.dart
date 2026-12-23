@@ -29,6 +29,8 @@ class MomentsScreen extends StatefulWidget {
 class _MomentsScreenState extends State<MomentsScreen> {
   bool _busy = false;
   bool _grouped = false;
+  bool _runsOnly = false;
+  Set<String> _runFiles = const {};
 
   Future<void> _add() async {
     if (_busy) return;
@@ -97,7 +99,9 @@ class _MomentsScreenState extends State<MomentsScreen> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final shots = fit.momentsNewest;
+    _runFiles = fit.runPhotoFiles();
+    final runsOnly = _runsOnly && _runFiles.isNotEmpty;
+    final shots = [for (final m in fit.momentsNewest) if (!runsOnly || _runFiles.contains(m.file)) m];
     final picks = fit.momentPicks.length;
 
     return RiseScope(
@@ -138,10 +142,28 @@ class _MomentsScreenState extends State<MomentsScreen> {
             : [
                 SliverToBoxAdapter(child: Rise(index: 0, child: _stats(gc, shots))),
                 const SliverToBoxAdapter(child: SizedBox(height: 22)),
+                if (_runFiles.isNotEmpty)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: SegToggle([
+                          SegOption(t.photosAll, !runsOnly, () => _filter(false)),
+                          SegOption(t.photosRuns, runsOnly, () => _filter(true)),
+                        ]),
+                      ),
+                    ),
+                  ),
                 if (_grouped) ..._byDate(gc, shots) else _plainGrid(gc, shots),
               ],
       ),
     );
+  }
+
+  void _filter(bool runs) {
+    fit.clearMomentPicks();
+    setState(() => _runsOnly = runs);
   }
 
   Widget _stats(GymColors gc, List<Moment> shots) {
@@ -279,6 +301,8 @@ class _MomentsScreenState extends State<MomentsScreen> {
               flightShuttleBuilder: _photoFlight(path),
               child: FileThumb(path, errorBuilder: (_, _, _) => ColoredBox(color: gc.bgRaised2)),
             ),
+            if (_runFiles.contains(moment.file))
+              PositionedDirectional(top: 6, start: 6, child: RunPhotoMark(label: t.photosRuns)),
             Positioned(
               left: 0,
               right: 0,
@@ -305,6 +329,23 @@ class _MomentsScreenState extends State<MomentsScreen> {
       )),
     );
   }
+}
+
+class RunPhotoMark extends StatelessWidget {
+  const RunPhotoMark({super.key, required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: label,
+        child: Container(
+          width: 22,
+          height: 22,
+          decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.55), shape: BoxShape.circle),
+          child: const Icon(PhosphorIconsRegular.personSimpleRun, size: 13, color: Colors.white),
+        ),
+      );
 }
 
 Future<void> addMomentsFrom(ImageSource source, {DateTime? date}) async {

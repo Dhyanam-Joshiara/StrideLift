@@ -16,14 +16,19 @@ import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../services/gallery.dart';
 import '../services/instagram_story.dart';
+import '../services/share_apps.dart';
+import '../services/media_store.dart';
 import '../services/video_export.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_icon_sheet.dart' show FadedStrip;
 import '../widgets/color_pick_sheet.dart';
+import '../widgets/file_thumb.dart';
+import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart';
+import '../widgets/share_app_row.dart';
 import '../widgets/body_map.dart';
 import '../widgets/share_looks.dart';
 import '../widgets/ui_kit.dart';
@@ -71,7 +76,6 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
   final _canvas = GlobalKey();
   final _close = GlobalKey();
   File? _photo;
-  bool _instagram = false;
   bool _streak = false;
   bool _date = true;
   static const _maxLayers = 3;
@@ -202,14 +206,6 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
         gc.sage,
         const Color(0xFFE8E1D7),
       ];
-
-  @override
-  void initState() {
-    super.initState();
-    instagramInstalled().then((on) {
-      if (on && mounted) setState(() => _instagram = true);
-    });
-  }
 
   Future<void> _pick(ImageSource source) async {
     try {
@@ -380,37 +376,53 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
     return data?.buffer.asUint8List();
   }
 
-  Future<void> _story() async {
-    if (_video) {
-      return _runVideo((path) async {
-        if (!await shareInstagramStory(null, background: File(path))) throw StateError('story');
-      });
+  Future<bool> _story() async {
+    if (_photo != null) {
+      final png = await _render();
+      return png != null && await shareInstagramStory(null, background: await shareTempFile('stridelift-story.png', png));
     }
-    if (_busy) return;
-    setState(() => _busy = true);
-    var ok = false;
-    try {
-      if (_photo != null) {
-        final png = await _render();
-        if (png != null) {
-          final dir = await getTemporaryDirectory();
-          final file = File('${dir.path}/gymmane-story.png');
-          await file.writeAsBytes(png, flush: true);
-          ok = await shareInstagramStory(null, background: file);
-        }
-      } else {
-        final png = await _renderStickers();
-        if (png != null) {
-          ok = await shareInstagramStory(png, top: const Color(0xFF1C1A19), bottom: const Color(0xFF0E0E0E));
-        }
-      }
-    } catch (_) {
-      ok = false;
-    }
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (!ok) showNotchToast(context, t.shareFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
+    final png = await _renderStickers();
+    return png != null && await shareInstagramStory(png, top: const Color(0xFF1C1A19), bottom: const Color(0xFF0E0E0E));
   }
+
+  Future<void> _pickShare() async {
+    if (_busy) return;
+    final apps = await installedShareApps();
+    if (!mounted) return;
+    if (apps.isEmpty) return _share();
+    await showAppSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) => Container(
+        padding: sheetPad(sheet),
+        decoration: sheetDecoration(sheet.gc),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const SheetHandle(),
+          const SizedBox(height: 16),
+          SheetTitle(sentenceCase(t.share)),
+          const SizedBox(height: 16),
+          ShareAppRow(
+            onSend: (app) {
+              Navigator.of(sheet).pop();
+              _sendTo(app);
+            },
+            onMore: () {
+              Navigator.of(sheet).pop();
+              _share();
+            },
+          ),
+        ]),
+      ),
+    );
+  }
+
+  Future<void> _sendTo(ShareApp app) => _video
+      ? _runVideo((path) => shareToApp(app, File(path), mime: 'video/mp4'))
+      : _run((png) async {
+          var image = png;
+          if (_photo == null) image = await onShareBackdrop(await _renderStickers() ?? png);
+          await shareToApp(app, await shareTempFile('stridelift-share.png', image), story: _story);
+        });
 
   Future<void> _share() => _video
       ? _runVideo((path) => SharePlus.instance.share(
@@ -467,7 +479,8 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
               ]),
             ),
             Expanded(
-              child: Padding(
+              child: Stack(children: [
+              Padding(
                 padding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
                 child: Center(
                   child: AspectRatio(
@@ -482,6 +495,9 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                   ),
                 ),
               ),
+              if (fit.momentsOf(widget.session).isNotEmpty)
+                PositionedDirectional(start: 12, top: 10, bottom: 12, child: _sessionShots(gc)),
+              ]),
             ),
             _controls(gc),
           ],
@@ -812,21 +828,6 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           ),
           const SizedBox(height: 14),
           Row(children: [
-            AnimatedSize(
-              duration: const Duration(milliseconds: 260),
-              curve: Curves.easeOutCubic,
-              child: _instagram
-                  ? Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 10),
-                      child: RoundAction(
-                        label: t.shareInstagramStory,
-                        size: 52,
-                        onTap: _story,
-                        child: Icon(PhosphorIconsRegular.instagramLogo, size: 24, color: context.gc.text),
-                      ),
-                    )
-                  : const SizedBox(height: 52),
-            ),
             Expanded(
               child: PrimaryButton(
                 label: t.save,
@@ -837,12 +838,44 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
               ),
             ),
             const SizedBox(width: 10),
-            Expanded(child: PrimaryButton(label: t.share, height: 52, onTap: _share)),
+            Expanded(child: PrimaryButton(label: t.share, height: 52, onTap: _pickShare)),
           ]),
         ],
       ),
     );
   }
+
+  Widget _sessionShots(GymColors gc) => SizedBox(
+        width: 48,
+        child: ListView(padding: EdgeInsets.zero, children: [
+          for (final (i, m) in fit.momentsOf(widget.session).indexed)
+            if (MediaStore.pathFor(m.file) case final path?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Semantics(
+                  button: true,
+                  selected: _photo?.path == path,
+                  label: t.stickerSessionPhoto(i + 1),
+                  child: Pressable(
+                    onTap: () => setState(() => _photo = File(path)),
+                    child: Container(
+                      width: 48,
+                      height: 48,
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: _photo?.path == path ? gc.text : gc.border, width: 2),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: FileThumb(path, width: 44, height: 44, errorBuilder: (_, _, _) => ColoredBox(color: gc.bgRaised2)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+        ]),
+      );
 
   Widget _chip(GymColors gc, IconData icon, String label, bool on, VoidCallback onTap) => Expanded(
         child: Pressable(

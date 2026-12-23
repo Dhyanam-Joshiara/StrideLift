@@ -243,10 +243,13 @@ mixin HealthState on FitCore, LibraryState {
       if (ex == null || seconds < 180 || seconds > 24 * 3600) continue;
       final key = r[0].round() ~/ 60000;
       if (hcSeenWorkouts.contains(key)) continue;
+      final live = RunTracker.instance.active ? RunTracker.instance.startedAt : null;
+      if (live != null && end.isAfter(live)) continue;
       final overlaps = sessions.any((s) {
         final from = s.day.isAfter(start) ? s.day : start;
         final to = s.date.isBefore(end) ? s.date : end;
-        return to.difference(from).inSeconds > seconds ~/ 2;
+        final same = s.exercises.length == 1 && s.exercises.single.id == ex.id;
+        return to.difference(from).inSeconds > (same ? math.min(seconds, s.durationSec) : seconds) ~/ 2;
       });
       if (overlaps) continue;
       hcSeenWorkouts.add(key);
@@ -325,6 +328,33 @@ mixin HealthState on FitCore, LibraryState {
     if (!dirty) return;
     _persist();
     notifyListeners();
+  }
+
+  Future<HealthArrival> checkHealth() async {
+    final keys = await HealthMetrics.grantedKeys();
+    final now = DateTime.now();
+    final from = DateTime(now.year, now.month, now.day - 6);
+    Future<List<List<double>>> rows(String permission, String key) async =>
+        keys.contains(permission) ? await HealthMetrics.readKey(key, from, now) ?? const [] : const [];
+    var stepDays = 0;
+    if (keys.contains('steps')) {
+      final counts = await HealthSteps.read([for (var i = 0; i < 7; i++) shiftDays(todayDate(), -i)]);
+      stepDays = counts?.values.where((n) => n > 0).length ?? 0;
+    }
+    final workouts = await rows('workouts', 'workouts');
+    final heart = await rows('heartRate', 'heartRate');
+    final sleep = await rows('sleep', 'sleep');
+    final weights = await rows('weight', 'weight');
+    final before = sessions.length;
+    await refreshHealth();
+    return HealthArrival(
+      stepDays: stepDays,
+      workouts: workouts.where((r) => r.length > 1 && r[1] - r[0] >= 180000).length,
+      added: math.max(0, sessions.length - before),
+      heartDays: HealthMetrics.byDay(HealthMetric.heartRate, heart).length,
+      sleepNights: HealthMetrics.byDay(HealthMetric.sleep, sleep).length,
+      weighIns: weights.length,
+    );
   }
 
   List<HealthMetric> get healthMetrics => [for (final m in HealthMetric.values) if (healthShown.contains(m)) m];
@@ -514,4 +544,18 @@ mixin HealthState on FitCore, LibraryState {
     }
     return true;
   }
+}
+
+class HealthArrival {
+  const HealthArrival(
+      {this.stepDays = 0, this.workouts = 0, this.added = 0, this.heartDays = 0, this.sleepNights = 0, this.weighIns = 0});
+
+  final int stepDays;
+  final int workouts;
+  final int added;
+  final int heartDays;
+  final int sleepNights;
+  final int weighIns;
+
+  bool get empty => stepDays + workouts + heartDays + sleepNights + weighIns == 0;
 }
