@@ -329,6 +329,16 @@ void main() {
       expect(find.text('99999 pieces'), findsOneWidget);
       await tester.tap(find.textContaining('Log ·'));
       await settle(tester);
+      expect(find.text(t.highTitle), findsNothing);
+      expect(find.text(t.foodTooMuch), findsOneWidget);
+      expect(fit.foodLog, isEmpty);
+      await tester.pump(const Duration(seconds: 6));
+      await settle(tester);
+      await tap(tester, find.text('99999 pieces'));
+      await tester.enterText(find.byType(TextField), '60');
+      await tap(tester, find.text(t.set));
+      await tester.tap(find.textContaining('Log ·'));
+      await settle(tester);
       expect(find.text(t.highTitle), findsOneWidget);
       await tap(tester, find.text(t.wrongFix));
       expect(fit.foodLog, isEmpty);
