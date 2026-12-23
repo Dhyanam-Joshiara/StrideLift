@@ -17,6 +17,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   int planMinutes = 40;
   bool setHints = true;
   bool weightHints = true;
+  bool barTold = false;
   int idleMinutes = 45;
   final Map<String, ({DateTime at, List<String> slots})> leftovers = {};
 
@@ -45,6 +46,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
         'min': planMinutes,
         'hints': setHints,
         if (!weightHints) 'weightHints': false,
+        if (barTold) 'barTold': true,
         'idle': idleMinutes,
         if (trained != null) 'trained': trained,
         if (leftovers.isNotEmpty)
@@ -58,6 +60,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     planMinutes = planChoices.contains(j['min']) ? j['min'] as int : 40;
     setHints = j['hints'] != false;
     weightHints = j['weightHints'] != false;
+    barTold = j['barTold'] == true;
     idleMinutes = idleChoices.contains(j['idle']) ? j['idle'] as int : 45;
     trained = trainedAnswers.contains(j['trained']) ? j['trained'] as String : null;
     leftovers.clear();
@@ -276,9 +279,19 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     return [...out, ...core];
   }
 
+  bool get newToTheBar => liftCount < firstWorkouts && trained != 'regular';
+
+  bool _heavyBar(Exercise e) => e.equipment == 'Barbell' && favorites[e.id] != true && exerciseHistory(e.id).isEmpty;
+
+  List<Exercise> _withoutBar(List<Exercise> pool) {
+    if (!newToTheBar) return pool;
+    final easier = {for (final e in pool) if (!_heavyBar(e)) e.primary};
+    return [for (final e in pool) if (!_heavyBar(e) || !easier.contains(e.primary)) e];
+  }
+
   List<Exercise> _suggestable(List<Exercise> pool) {
     bool lifts(Exercise e) => !isCardio(e.id) && const {'strength', 'calisthenics'}.contains(kindOf(e));
-    final some = [for (final e in pool) if (!noSuggest.contains(e.id) && lifts(e)) e];
+    final some = _withoutBar([for (final e in pool) if (!noSuggest.contains(e.id) && lifts(e)) e]);
     return some.isNotEmpty ? some : [for (final e in pool) if (!noSuggest.contains(e.id)) e];
   }
 

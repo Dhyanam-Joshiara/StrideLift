@@ -966,11 +966,26 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     for (final e in s.exercises) {
       syncSides(e);
     }
+    _tellBar(s);
     route = 'session';
     persistNow();
     notifyListeners();
     if (countdownUntil == null) _sayNext();
   }
+
+  void _tellBar(WorkoutSession s) {
+    if (barTold || !newToTheBar) return;
+    final first = s.exercises
+        .where((e) => exerciseById(e.id)?.equipment == 'Barbell' && !isAssisted(e.id) && exerciseHistory(e.id).isEmpty)
+        .firstOrNull;
+    if (first == null) return;
+    s.barNote = first.id;
+    barTold = true;
+  }
+
+  String? barWeightNote(String id) => session?.barNote == id
+      ? ltr('${weightValueFor(id, fromDisplayWeight(barFor(id)))} ${unitsFor(id)}')
+      : null;
 
   void _sayNext() {
     if (!voiceCoach || session == null || session!.manual || sessionPaused) return;
@@ -2626,6 +2641,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final chain = chainAt(s.currentIndex);
     final at = chain.isEmpty ? s.exercises.length : chain.last + 1;
     s.exercises.insert(at, SessionExercise(ex.id, ex.name, ex.primary, _openingSets(id)));
+    _tellBar(s);
     _advanceTimer?.cancel();
     s.currentIndex = at;
     persistNow();
@@ -2693,6 +2709,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       s.exercises[exIdx] = next;
       s.currentIndex = exIdx;
     }
+    _tellBar(s);
     persistNow();
     notifyListeners();
   }

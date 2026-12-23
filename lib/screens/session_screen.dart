@@ -261,10 +261,18 @@ class SessionScreen extends StatelessWidget {
       );
   }
 
-  bool _coaches(SessionExercise ex) => fit.session?.manual != true && fit.trained != 'regular' && fit.neverDone(ex.id);
+  bool _coaches(SessionExercise ex) =>
+      fit.barWeightNote(ex.id) != null || fit.session?.manual != true && fit.trained != 'regular' && fit.neverDone(ex.id);
 
   Widget _firstTimeLine(GymColors gc, SessionExercise ex) {
-    final bar = fit.exerciseById(ex.id)?.equipment == 'Barbell';
+    final weight = fit.barWeightNote(ex.id);
+    final text = [
+      if (fit.session?.manual != true) t.firstTimeLight,
+      if (weight != null)
+        t.barAlready(weight)
+      else if (!fit.newToTheBar && fit.exerciseById(ex.id)?.equipment == 'Barbell')
+        t.firstTimeBar,
+    ].join(' ');
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.only(top: 1),
@@ -272,7 +280,7 @@ class SessionScreen extends StatelessWidget {
       ),
       const SizedBox(width: 8),
       Expanded(
-        child: Text(bar ? '${t.firstTimeLight} ${t.firstTimeBar}' : t.firstTimeLight,
+        child: Text(text,
             style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
       ),
     ]);
@@ -461,7 +469,7 @@ class SessionScreen extends StatelessWidget {
 
   Widget _listActive(BuildContext context, GymColors gc, WorkoutSession s, bool warm) {
     final locked = fit.sessionLocked && !s.manual;
-    final coached = s.exercises.where(_coaches).firstOrNull;
+    final coached = s.exercises.where((e) => fit.barWeightNote(e.id) != null).firstOrNull ?? s.exercises.where(_coaches).firstOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

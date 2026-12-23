@@ -31,6 +31,7 @@ void main() {
     fit.onboarded = true;
     fit.gamification = false;
     fit.setLanguage('en');
+    fit.setUnits('kg');
   });
 
   group('a set with lighter parts', () {

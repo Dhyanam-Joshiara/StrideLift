@@ -171,6 +171,8 @@
   "howToDoIt": "How to do it",
   "firstTimeLight": "Never done this? Start light. The last 2 reps should feel like work, not a fight.",
   "firstTimeBar": "This is the empty bar. A lighter bar or dumbbells are fine too.",
+  "barAlready": "The empty bar already weighs {weight}. A lighter bar or dumbbells are fine too.",
+  "@barAlready": {"placeholders": {"weight": {"type": "String"}}},
   "liftedSoFar": "{w} so far",
   "@liftedSoFar": {"placeholders": {"w": {"type": "String"}}},
   "totalLifted": "TOTAL LIFTED",
