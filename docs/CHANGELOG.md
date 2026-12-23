@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.6.0
+
+Track, motivate, grow better.
+
+**Updates and help**
+
+1. A new version pops up by itself when you open the app, once, and never during a workout or run.
+2. First-time users get a five-step tour. Seven pages have one small tip each, and "What's new" shows the main changes after an update. All tips are under Help, and you can replay the tour.
+
+**Motivation**
+
+3. Optional nudges at the pace you choose: every day, every two days, twice a week or once a week. They follow your own progress, praise rest days, welcome you back after a break, and never come at night.
+4. A quiet line of the day on Home. It can be switched off.
+5. 60 new medals, 101 in all, in 13 categories: running, sports, food, sleep, mood, recovery, body tracking and more. The page shows the three you are closest to.
+6. Several medals earned at once appear as one summary.
+
+**My plan: calories made for you**
+
+7. A few questions about your goal, body, days, training, food style and health, then three options with calories, protein, carbs and fat, and the reason for each number.
+8. Careful by design: no calorie cut for anyone under 18, pregnant, underweight or with a history of an eating disorder. Health answers stay on the phone and out of backups.
+9. After two weeks the plan compares expected and real weight and may suggest a small change. You decide.
+10. Protein ideas for vegetarian, egg, vegan and Jain food. How the numbers are made is in CALORIE_PLAN.md.
+
+**Running, health apps and sharing**
+
+11. Take photos during a run. They stay with that run and appear in your profile, with the distance where you took them.
+12. A page to connect Samsung Health and others through Health Connect, with a "Check now" button.
+13. Share straight to Instagram, WhatsApp, Snapchat or Reddit.
+
+**Fixed**
+
+14. The back of the 3D medals carries our name.
+15. The steps window no longer runs off small screens.
+
 ## 1.5.0
 
 Easier for a new user: fewer things on screen, real dates, and everything you log within one tap.
