@@ -267,6 +267,15 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  bool bodyKnown = false;
+
+  void markBodyKnown() {
+    if (bodyKnown) return;
+    bodyKnown = true;
+    _persist();
+    notifyListeners();
+  }
+
   void updateProfile({
     String? name,
     String? sex,
@@ -278,6 +287,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     int? weeklyGoalDelta,
   }) {
     if (name != null) profile.name = name.trim();
+    if (sex != null || ageDelta != null || birthday != null || heightDelta != null || weightDelta != null) bodyKnown = true;
     if (sex != null) profile.sex = sex;
     if (ageDelta != null) profile.age = (profile.age + ageDelta).clamp(10, 90);
     if (birthday != null) profile.setBirthday(birthday);

@@ -191,6 +191,7 @@ class FitState extends FitCore
       _loadToggles(data);
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
       onboarded = data['onboarded'] as bool? ?? false;
+      bodyKnown = data['bodyKnown'] as bool? ?? onboarded;
       favorites
         ..clear()
         ..addAll(((data['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
@@ -694,6 +695,7 @@ class FitState extends FitCore
         'exPins': exPins,
         'bgDim': bgDim,
         'homeLayout': kHomeLayout,
+        'bodyKnown': bodyKnown,
         'showFocus': showFocus,
         'showRecs': showRecommended,
         'showWeek': showWeekStats,
@@ -1050,6 +1052,7 @@ class FitState extends FitCore
     loadTraining(null);
     Motivation.instance.forget();
     onboarded = false;
+    bodyKnown = false;
     Guide.instance.reset();
     strengthExerciseId = null;
     _photoBytes = null;
