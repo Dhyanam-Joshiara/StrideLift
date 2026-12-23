@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1
+
+Updates now come to you.
+
+1. The app looks for a new version every time you open it, instead of once an hour, and tries again when the connection fails.
+2. The update window opens by itself on any main page, never during a workout or run. "Later" means tomorrow: it comes back until you update.
+3. The check no longer depends on a GitHub limit that many phones on one mobile network share.
+
 ## 1.6.0
 
 Track, motivate, grow better.

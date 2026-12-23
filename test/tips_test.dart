@@ -53,7 +53,8 @@ void main() {
 
   Future<void> close(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 10));
+    await tester.pump(const Duration(minutes: 3));
+    await tester.pump(const Duration(minutes: 3));
   }
 
   void offerUpdate([String version = '9.0.0']) => AppUpdater.instance
@@ -108,9 +109,10 @@ void main() {
     });
 
     test('someone who updates sees the news once, newest first, five at most', () {
+      final newest = kTips.map((x) => x.since).reduce((a, b) => isNewer(a, b) ? a : b);
       final g = fresh();
       expect((g.tourDue, g.newsDue), (false, true));
-      expect(g.news.first.since, kAppVersion);
+      expect(g.news.first.since, newest);
       expect(g.news.map((x) => x.since), everyElement(isNot('1.0.0')));
       expect(g.news.length, lessThanOrEqualTo(5));
       g.markNews();
@@ -118,7 +120,7 @@ void main() {
       Store.instance.setNote('guide', '{"seen":"0.9.0"}');
       final all = fresh().news;
       expect(all, hasLength(5));
-      expect(all.first.since, kAppVersion);
+      expect(all.first.since, newest);
       expect(all.any((x) => x.kind == TipKind.tour), isFalse);
     });
 
@@ -190,15 +192,18 @@ void main() {
 
     testWidgets('news and the tips page fit at ${w.toInt()}', (tester) async {
       fresh();
-      offerUpdate();
       await open(tester, Size(w, h));
       await settle(tester);
       expect(find.text(t.tipsNewSub), findsOneWidget);
-      expect(find.text(t.updateFound('9.0.0')), findsOneWidget, reason: 'only the card, not the sheet as well');
+      offerUpdate();
+      AppUpdater.instance.setAutomatic(true);
       expect(tester.takeException(), isNull);
       Navigator.of(tester.element(find.text(t.tipsNewSub))).pop();
       await settle(tester);
-      expect(AppUpdater.instance.popDue, isTrue, reason: 'waits for the next open');
+      expect(find.text(t.updateSafe), findsOneWidget, reason: 'the update follows the news');
+      expect(tester.takeException(), isNull);
+      Navigator.of(tester.element(find.text(t.updateSafe))).pop();
+      await settle(tester);
       fit.pushRoute('tips');
       await settle(tester, 4);
       expect(find.text(t.tipsTourAgain), findsOneWidget);
@@ -239,15 +244,17 @@ void main() {
     await settle(tester);
     expect(find.text(t.updateSafe), findsNothing, reason: 'the workout is only parked');
     fit.discardSession();
-    fit.goProgress();
+    fit.pushRoute('split');
     await settle(tester);
-    expect(find.text(t.updateSafe), findsNothing, reason: 'only on Home');
-    fit.goHome();
+    expect(find.text(t.updateSafe), findsNothing, reason: 'not on inner pages');
+    fit.goProgress();
     await settle(tester);
     expect(find.text(t.updateSafe), findsOneWidget);
     await tester.tap(find.text(t.updateNotNow));
     await settle(tester);
     expect(find.text(t.updateSafe), findsNothing);
+    fit.goHome();
+    await settle(tester);
     expect(find.text(t.updateFound('9.0.0')), findsOneWidget);
     await close(tester);
     await open(tester, const Size(360, 780));

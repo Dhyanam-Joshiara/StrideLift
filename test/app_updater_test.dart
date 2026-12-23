@@ -31,6 +31,8 @@ void main() {
   late Object release;
   late List<int> served;
   late List<Uri> asked;
+  late List<Uri> files;
+  Object? file;
 
   Map<String, Object?> make(String tag, {String? url, String? digest, Map<String, Object?> more = const {}}) => {
         'tag_name': tag,
@@ -53,6 +55,12 @@ void main() {
       installed: '1.3.0',
       folder: () async => Directory('${dir.path}/updates'),
       client: MockClient.streaming((r, _) async {
+        if (r.url.path.endsWith('/latest/download/$kUpdateFile')) {
+          files.add(r.url);
+          return file == null || status != 200
+              ? http.StreamedResponse(const Stream.empty(), 404)
+              : http.StreamedResponse(Stream.value(utf8.encode(jsonEncode(file))), 200);
+        }
         asked.add(r.url);
         if (status != 200) return http.StreamedResponse(const Stream.empty(), status);
         if (r.url.host == 'api.github.com') {
@@ -76,6 +84,8 @@ void main() {
     dir = await Directory.systemTemp.createTemp('update');
     calls = [];
     asked = [];
+    files = [];
+    file = null;
     allowed = true;
     store = false;
     status = 200;
@@ -188,7 +198,7 @@ void main() {
     expect(calls.last.method, 'install');
   });
 
-  test('it asks at most once an hour, remembers a skipped version, and can be switched off', () async {
+  test('it asks at most every ten minutes, remembers a skipped version, and can be switched off', () async {
     var u = await updater();
     await u.checkIfDue();
     await u.checkIfDue();
@@ -204,6 +214,44 @@ void main() {
     expect(u.offer, isTrue, reason: 'asking by hand shows it again');
     u.setAutomatic(false);
     expect((await updater()).automatic, isFalse);
+  });
+
+  test('the small file in the release is enough, GitHub is only asked without it', () async {
+    file = make('v1.4.0');
+    status = 200;
+    final u = await updater();
+    await u.checkIfDue();
+    expect((files.length, asked.length, u.popDue), (1, 0, true));
+    expect(u.update!.version, '1.4.0');
+    file = {'tag_name': 'v9.0.0', 'assets': <Object>[]};
+    await u.check(quiet: true);
+    expect((asked.length, u.update!.version), (1, '1.4.0'));
+  });
+
+  test('later means tomorrow, until it is updated', () async {
+    final u = await updater();
+    var now = DateTime(2026, 5, 4, 9);
+    u.clock = () => now;
+    await u.check(quiet: true);
+    u.markOffered();
+    now = now.add(const Duration(hours: 11));
+    expect(u.popDue, isFalse);
+    now = now.add(const Duration(hours: 2));
+    expect(u.popDue, isTrue);
+    u.markOffered();
+    expect(u.popDue, isFalse);
+  });
+
+  testWidgets('a failed check is tried again on its own', (tester) async {
+    status = 403;
+    final u = await updater();
+    await u.checkIfDue();
+    expect((asked.length, u.popDue, u.stage), (1, false, UpdateStage.idle));
+    status = 200;
+    await tester.pump(const Duration(seconds: 21));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await tester.pump();
+    expect((asked.length, u.popDue), (2, true));
   });
 
   test('it pops up once per version and remembers that', () async {
@@ -231,14 +279,14 @@ void main() {
     expect((u.offer, u.popDue), (true, false));
   });
 
-  test('a check over an hour old is repeated, a newer one is not', () async {
+  test('a check over ten minutes old is repeated, a newer one is not', () async {
     release = make('v1.3.0');
     void at(Duration ago) => Store.instance.setNote(
         'appUpdate', jsonEncode({'at': DateTime.now().subtract(ago).millisecondsSinceEpoch}));
-    at(const Duration(minutes: 50));
+    at(const Duration(minutes: 8));
     await (await updater()).checkIfDue();
     expect(asked, isEmpty);
-    at(const Duration(minutes: 70));
+    at(const Duration(minutes: 12));
     await (await updater()).checkIfDue();
     expect(asked, hasLength(1));
   });

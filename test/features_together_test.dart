@@ -213,7 +213,7 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('someone who updates sees one medal page, then the news, and no update pop-up', (tester) async {
+  testWidgets('someone who updates sees one medal page, then the next update, and no third window', (tester) async {
     for (var i = 1; i <= 12; i++) {
       fit.sessions.add(LoggedSession(shiftDays(DateTime.now(), -i), 3600, [
         LoggedExercise('outdoor-run', 'Run', 'quads', [LoggedSet(0, 0, km: 6, sec: 2000)]),
@@ -233,8 +233,8 @@ void main() {
     expect(find.text(t.tipsNewSub), findsNothing);
     await tester.binding.handlePopRoute();
     await settle(tester, 12);
-    expect(find.text(t.tipsNewSub), findsOneWidget);
-    expect(find.text(t.updateSafe), findsNothing);
+    expect(find.text(t.tipsNewSub), findsNothing);
+    expect(find.text(t.updateSafe), findsOneWidget);
     await tester.binding.handlePopRoute();
     await settle(tester, 30);
     expect(find.text(t.tipsNewSub), findsNothing);

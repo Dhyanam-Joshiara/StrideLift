@@ -1,6 +1,6 @@
 # Releasing a new version
 
-The app looks at the newest [GitHub release](https://github.com/Dhyanam-Joshiara/StrideLift/releases) when it is opened (at most once an hour). Publishing a release is what offers an update to everyone.
+The app looks at the newest [GitHub release](https://github.com/Dhyanam-Joshiara/StrideLift/releases) every time it is opened. Publishing a release is what offers an update to everyone.
 
 ## Every time
 
@@ -14,6 +14,8 @@ The app looks at the newest [GitHub release](https://github.com/Dhyanam-Joshiara
 8. Attach the two signed APKs with exactly these names:
    - `StrideLift-arm64-v8a.apk` (nearly every phone)
    - `StrideLift-armeabi-v7a.apk` (older phones)
+
+The build also attaches `update.json`, made by `tools/update_file.sh`. The app reads that small file first and asks the GitHub API only when it is missing.
 
 A release without the APKs offers nothing to users, and the download link in the README stops working until they are attached.
 

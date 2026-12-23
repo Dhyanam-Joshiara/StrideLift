@@ -17,6 +17,8 @@ enum UpdateStage { idle, checking, current, available, downloading, ready, faile
 
 enum UpdateProblem { offline, damaged, noFile, busy, blocked }
 
+const kUpdateFile = 'update.json';
+
 class AppUpdate {
   const AppUpdate({required this.version, required this.notes, required this.url, required this.bytes, required this.sha256});
 
@@ -68,8 +70,12 @@ class AppUpdater extends ChangeNotifier {
 
   static const _channel = MethodChannel('gymmane/update');
   static const _note = 'appUpdate';
-  static const _every = Duration(hours: 1);
+  static const every = Duration(minutes: 10);
+  static const remind = Duration(hours: 12);
+  static const _retries = [Duration(seconds: 20), Duration(minutes: 2)];
   static const _stall = Duration(seconds: 40);
+
+  DateTime Function() clock = DateTime.now;
 
   final http.Client _http;
   final Future<Directory> Function() _folder;
@@ -86,6 +92,9 @@ class AppUpdater extends ChangeNotifier {
   String _skipped = '';
   String _found = '';
   String _offered = '';
+  DateTime? _offeredAt;
+  int _tries = 0;
+  Timer? _retry;
   DateTime? _checkedAt;
   File? _file;
   bool _waitingForPermission = false;
@@ -100,7 +109,9 @@ class AppUpdater extends ChangeNotifier {
       automatic &&
       offer &&
       (stage == UpdateStage.available || stage == UpdateStage.ready) &&
-      update!.version != _offered;
+      (update!.version != _offered ||
+          _offeredAt == null ||
+          clock().difference(_offeredAt!).abs() >= remind);
 
   bool get working => stage == UpdateStage.checking || stage == UpdateStage.downloading;
 
@@ -126,6 +137,8 @@ class AppUpdater extends ChangeNotifier {
       _skipped = j['skip'] as String? ?? '';
       _found = j['found'] as String? ?? '';
       _offered = j['pop'] as String? ?? '';
+      final shown = (j['popAt'] as num?)?.toInt();
+      _offeredAt = shown == null ? null : DateTime.fromMillisecondsSinceEpoch(shown);
       final at = (j['at'] as num?)?.toInt();
       _checkedAt = at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
     } catch (_) {}
@@ -138,6 +151,7 @@ class AppUpdater extends ChangeNotifier {
         if (_skipped.isNotEmpty) 'skip': _skipped,
         if (_found.isNotEmpty) 'found': _found,
         if (_offered.isNotEmpty) 'pop': _offered,
+        if (_offeredAt != null) 'popAt': _offeredAt!.millisecondsSinceEpoch,
         if (_checkedAt != null) 'at': _checkedAt!.millisecondsSinceEpoch,
       }));
 
@@ -155,8 +169,9 @@ class AppUpdater extends ChangeNotifier {
 
   void markOffered() {
     final version = update?.version;
-    if (version == null || version == _offered) return;
+    if (version == null) return;
     _offered = version;
+    _offeredAt = clock();
     _save();
   }
 
@@ -164,8 +179,33 @@ class AppUpdater extends ChangeNotifier {
     final last = _checkedAt;
     if (!supported || !automatic || working || stage == UpdateStage.ready) return;
     final known = update == null && _found != _skipped && isNewer(_found, installed);
-    if (!known && last != null && DateTime.now().difference(last).abs() < _every) return;
+    if (!known && last != null && clock().difference(last).abs() < every) return;
     await check(quiet: true);
+    if (_checkFailed && _tries < _retries.length) {
+      _retry?.cancel();
+      _retry = Timer(_retries[_tries++], () => unawaited(checkIfDue()));
+    } else if (!_checkFailed) {
+      _tries = 0;
+    }
+  }
+
+  bool _checkFailed = false;
+
+  Future<Object?> _latest() async {
+    const limit = Duration(seconds: 20);
+    try {
+      final r = await _http.get(Uri.parse('$repo/releases/latest/download/$kUpdateFile')).timeout(limit);
+      if (r.statusCode == 200) {
+        final raw = jsonDecode(utf8.decode(r.bodyBytes));
+        if (AppUpdate.parse(raw, abi: _abi, repo: repo) != null) return raw;
+      }
+    } catch (e) {
+      debugPrint('Update file not read: $e');
+    }
+    final r = await _http.get(Uri.https('api.github.com', '/repos${Uri.parse(repo).path}/releases/latest'),
+        headers: const {'Accept': 'application/vnd.github+json'}).timeout(limit);
+    if (r.statusCode != 200 && r.statusCode != 404) throw HttpException('${r.statusCode}');
+    return r.statusCode == 404 ? null : jsonDecode(utf8.decode(r.bodyBytes));
   }
 
   Future<void> check({bool quiet = false}) async {
@@ -173,12 +213,9 @@ class AppUpdater extends ChangeNotifier {
     final before = stage;
     _set(UpdateStage.checking);
     try {
-      final path = Uri.parse(repo).path;
-      final r = await _http.get(Uri.https('api.github.com', '/repos$path/releases/latest'),
-          headers: const {'Accept': 'application/vnd.github+json'}).timeout(const Duration(seconds: 20));
-      if (r.statusCode != 200 && r.statusCode != 404) throw HttpException('${r.statusCode}');
-      _checkedAt = DateTime.now();
-      final raw = r.statusCode == 404 ? null : jsonDecode(utf8.decode(r.bodyBytes));
+      final raw = await _latest();
+      _checkFailed = false;
+      _checkedAt = clock();
       final found = AppUpdate.parse(raw, abi: _abi, repo: repo);
       if (raw is Map && found == null && raw['assets'] is List && (raw['assets'] as List).isEmpty) _checkedAt = null;
       _found = found != null && isNewer(found.version, installed) ? found.version : '';
@@ -191,6 +228,7 @@ class AppUpdater extends ChangeNotifier {
         if (!quiet) {
           _skipped = '';
           _offered = found.version;
+          _offeredAt = clock();
         }
         _file = await _kept(found);
         _set(_file == null ? UpdateStage.available : UpdateStage.ready);
@@ -198,6 +236,7 @@ class AppUpdater extends ChangeNotifier {
       _save();
     } catch (e) {
       debugPrint('Update check failed: $e');
+      _checkFailed = true;
       quiet ? _set(before) : _fail(UpdateProblem.offline);
     }
   }

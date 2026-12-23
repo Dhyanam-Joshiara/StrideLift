@@ -28,7 +28,7 @@ class Tip {
   final String? route;
 }
 
-const kVersionsWithoutTips = <String>{};
+const kVersionsWithoutTips = <String>{'1.6.1'};
 
 final List<Tip> kTips = [
   Tip('calendar',

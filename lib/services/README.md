@@ -112,7 +112,7 @@ Most services use a `MethodChannel` such as `gymmane/voice`. The other side is a
 
 The internet is used by:
 
-- `app_updater.dart`: asks GitHub for the newest release when the app is opened, at most once an hour. Can be switched off.
+- `app_updater.dart`: reads `update.json` from the newest release every time the app is opened, and asks the GitHub API when that file is missing. Can be switched off.
 - `drive_client.dart`: only after the user connects Google Drive.
 - [`social/`](social/README.md): only when Friends is set up and the user joins.
 - [`server/`](server/README.md): the web version only.

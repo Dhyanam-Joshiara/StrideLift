@@ -34,6 +34,7 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
   Timer? _wait;
   DateTime? _left;
   bool _armed = true;
+  bool _popArmed = true;
   bool _moving = false;
   List<Tip> _steps = const [];
   int _at = 0;
@@ -71,7 +72,7 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
     if (state != AppLifecycleState.resumed) return;
     final left = _left;
     _left = null;
-    if (left != null && DateTime.now().difference(left) >= GuideHost.away) _armed = true;
+    if (left != null && DateTime.now().difference(left) >= GuideHost.away) _armed = _popArmed = true;
     _changed();
   }
 
@@ -81,14 +82,16 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
   }
 
   bool get _pending =>
-      (_guide.active && (_guide.tourDue || (_armed && _guide.newsDue))) || (_armed && _updater.popDue);
+      (_guide.active && (_guide.tourDue || (_armed && _guide.newsDue))) || _popDue;
+
+  bool get _popDue => _popArmed && _updater.popDue;
 
   bool get _busy =>
       !fit.onboarded ||
       (fit.session != null && !fit.session!.complete) ||
       fit.recoveryLive != null ||
       RunTracker.instance.active ||
-      fit.route != 'home';
+      !(fit.route == 'home' || (_popDue && !_touring && fit.showNav));
 
   bool get _blocked {
     final life = WidgetsBinding.instance.lifecycleState;
@@ -121,16 +124,18 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
       _wait = Timer(GuideHost.retry, _try);
       return;
     }
-    if (_guide.active && _guide.tourDue) {
+    final home = fit.route == 'home';
+    if (home && _guide.active && _guide.tourDue) {
+      _popArmed = false;
       _startTour();
-    } else if (_armed && _guide.newsDue) {
+    } else if (_popDue) {
+      _popArmed = _armed = false;
+      showUpdateSheet(context, updater: _updater);
+    } else if (home && _armed && _guide.newsDue) {
       final news = _guide.news;
       _armed = false;
       _guide.markNews();
-      unawaited(showNewsSheet(context, news));
-    } else {
-      _armed = false;
-      showUpdateSheet(context, updater: _updater);
+      unawaited(showNewsSheet(context, news).then((_) => _changed()));
     }
   }
 
