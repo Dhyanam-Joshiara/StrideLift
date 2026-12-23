@@ -806,6 +806,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
           ),
         ),
       GhostButton(label: t.prepAddIngredient, icon: PhosphorIconsBold.plus, onTap: _add),
+      if (_own) _Seasonings(items: items, onChanged: _set),
       const SizedBox(height: 12),
       ToolRow(
         label: t.servingsLabel,
@@ -871,6 +872,82 @@ class _RecipeSheetState extends State<_RecipeSheet> {
           );
         },
       ));
+  }
+}
+
+const kSeasonings = [
+  'salt', 'turmeric', 'cayenne-pepper', 'cumin', 'coriander-powder', 'garam-masala', 'mustard-seeds', 'hing',
+  'green-chili', 'ginger-garlic-paste', 'curry-leaves', 'cilantro',
+];
+
+bool _isSeasoning(FoodItem f) =>
+    f.cat == FoodCat.spice || (f.isLibrary && kSeasonings.contains(f.id.substring(kLibraryPrefix.length)));
+
+class _Seasonings extends StatelessWidget {
+  const _Seasonings({required this.items, required this.onChanged});
+
+  final List<FoodEntry> items;
+  final ValueChanged<List<FoodEntry>> onChanged;
+
+  void _add(FoodItem food) {
+    HapticFeedback.selectionClick();
+    final one = food.portionGrams / food.grams;
+    final i = items.indexWhere((e) => e.foodId == food.id);
+    if (i < 0) return onChanged([...items, fit.entryFor(food, servings: one).copyWith(id: fit.newPlanItemId())]);
+    onChanged([...items]..[i] = items[i].copyWith(servings: items[i].servings + one));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final foods = [
+      for (final f in [for (final s in kSeasonings) fit.foodById('$kLibraryPrefix$s')].nonNulls)
+        if (f.portion != null && f.portionGrams > 0) f,
+    ];
+    if (foods.isEmpty) return const SizedBox.shrink();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 18),
+      _kicker(gc, t.spicesBasics.toUpperCase()),
+      const SizedBox(height: 6),
+      Text(t.spicesHint, style: AppTheme.s(12, color: gc.textSecondary, height: 1.4)),
+      const SizedBox(height: 10),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final f in foods) _chip(gc, f),
+      ]),
+    ]);
+  }
+
+  Widget _chip(GymColors gc, FoodItem f) {
+    final used = items.where((e) => e.foodId == f.id).firstOrNull;
+    final label = used == null ? f.name : '${f.name} · ${_servingLine(used, f)}';
+    return Semantics(
+      button: true,
+      selected: used != null,
+      label: label,
+      excludeSemantics: true,
+      onTap: () => _add(f),
+      child: Pressable(
+        onTap: () => _add(f),
+        scale: 0.94,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+          decoration: BoxDecoration(
+            color: used != null ? gc.accentSoft : gc.bgRaised2,
+            borderRadius: BorderRadius.circular(100),
+            border: Border.all(color: used != null ? gc.accent.withValues(alpha: 0.7) : Colors.transparent),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(PhosphorIconsBold.plus, size: 11, color: used != null ? gc.accent : gc.textTertiary),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(label,
+                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: used != null ? gc.accent : gc.textSecondary)),
+            ),
+          ]),
+        ),
+      ),
+    );
   }
 }
 
@@ -1331,6 +1408,7 @@ class _DishEditorState extends State<_DishEditor> {
                     ]),
                   ),
                 ),
+                _Seasonings(items: _items, onChanged: _set),
                 const SizedBox(height: 16),
               ])),
             ),

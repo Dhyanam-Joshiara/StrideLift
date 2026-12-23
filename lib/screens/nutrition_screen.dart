@@ -100,9 +100,18 @@ String portionName(PortionKind k, [int n = 1]) => switch (k) {
       PortionKind.cup => t.portionCup(n),
       PortionKind.glass => t.portionGlass(n),
       PortionKind.bowl => t.portionBowl(n),
+      PortionKind.pinch => t.portionPinch(n),
+      PortionKind.handful => t.portionHandful(n),
     };
 
-String _servingLine(FoodEntry e, FoodItem? food) => fit.servingLabel(e);
+String _servingLine(FoodEntry e, FoodItem? food) {
+  final kind = food?.portion;
+  if (kind != null && e.grams > 0 && e.cooked == 0 && food!.portionGrams > 0 && _isSeasoning(food)) {
+    final halves = e.totalGrams / food.portionGrams * 2;
+    if (halves >= 0.99 && (halves - halves.round()).abs() < 0.02) return portionCount(kind, halves.round() / 2);
+  }
+  return fit.servingLabel(e);
+}
 
 Future<void> _copyDay(BuildContext context) async {
   final gc = context.gc;

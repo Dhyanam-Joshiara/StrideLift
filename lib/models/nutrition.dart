@@ -217,7 +217,7 @@ double _num(Object? v) {
   return n.isFinite && n > 0 ? n : 0;
 }
 
-enum PortionKind { unit, slice, scoop, tbsp, tsp, cup, glass, bowl }
+enum PortionKind { unit, slice, scoop, tbsp, tsp, cup, glass, bowl, pinch, handful }
 
 const kLibraryPrefix = 'a:';
 const kDishPrefix = 'd:';
