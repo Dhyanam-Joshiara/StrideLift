@@ -719,6 +719,7 @@ class FitState extends FitCore
         if (librePodsHrm) 'librePodsHrm': true,
         if (streakByGoal) 'streakGoal': true,
         ...streakJson(),
+        ...ProgressReports.instance.backupJson(),
         'challenges': challengesJson(),
         if (autoProgress != 'off') 'autoProgress': autoProgress,
         'heatLabels': heatmapLabels,
@@ -1130,6 +1131,7 @@ class FitState extends FitCore
       Map<String, String>? restoredPasses}) {
     final map = withMergedExercises(backup);
     _detailedMuscles.load(map[detailedMusclesKey]);
+    ProgressReports.instance.restore(map['reportsOff']);
     if (restoredMedia != null) restoredMedia = withMergedExercises(restoredMedia).cast<String, String>();
     _loading = true;
     profile = Profile.fromJson((map['profile'] as Map?)?.cast<String, dynamic>() ?? {});

@@ -149,6 +149,35 @@ void main() {
     });
   });
 
+  group('story pages', () {
+    test('no page is thin, and the last one is never a single block', () {
+      expect(packPages(const [], 600), isEmpty);
+      expect(packPages(const [200, 100, 250, 180, 60, 90], 600), [
+        [0, 1, 2],
+        [3, 4, 5],
+      ]);
+      expect(packPages(const [226, 84, 279, 190, 100], 600), [
+        [0, 1],
+        [2, 3, 4],
+      ], reason: 'a few points over is better than one long page');
+      expect(packPages(const [200, 100], 600), [
+        [0, 1],
+      ]);
+      for (var seed = 0; seed < 300; seed++) {
+        final heights = [for (var i = 0; i < 2 + seed % 8; i++) 40.0 + (seed * 37 + i * 131) % 420];
+        final pages = packPages(heights, 560);
+        expect([for (final p in pages) ...p], [for (var i = 0; i < heights.length; i++) i]);
+        expect(pages.length, lessThanOrEqualTo(kStoryPages));
+        if (pages.length == 1) continue;
+        for (final p in pages) {
+          expect(p.fold(0.0, (a, i) => a + heights[i]) + 12 * (p.length - 1), greaterThanOrEqualTo(560 * kPageFill),
+              reason: '$heights $pages');
+        }
+        expect(pages.last.length, greaterThan(1), reason: '$heights $pages');
+      }
+    });
+  });
+
   group('in the app', () {
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
@@ -215,6 +244,20 @@ void main() {
       expect(again.since, todayDate());
     });
 
+    test('the three switches travel with a backup', () {
+      ProgressReports.instance.setShown(ProgressKind.weekly, false);
+      final backup = fit.exportJson();
+      ProgressReports.instance.setShown(ProgressKind.weekly, true);
+      ProgressReports.instance.setShown(ProgressKind.monthly, false);
+      expect(fit.importJson(backup), isTrue);
+      expect(ProgressReports.instance.off, {ProgressKind.weekly});
+      final older = jsonDecode(backup) as Map<String, dynamic>;
+      older.remove('reportsOff');
+      (older['data'] as Map?)?.remove('reportsOff');
+      expect(fit.importJson(jsonEncode(older)), isTrue);
+      expect(ProgressReports.instance.off, {ProgressKind.weekly}, reason: 'an older backup says nothing about it');
+    });
+
     for (final (w, h) in const [(320.0, 640.0), (360.0, 780.0)]) {
       testWidgets('every report opens and can be shared at ${w.toInt()}', (tester) async {
         final handle = tester.ensureSemantics();
@@ -256,7 +299,7 @@ void main() {
               await settle();
               pages++;
             }
-            expect(pages, inInclusiveRange(3, 5));
+            expect(pages, inInclusiveRange(2, 5));
           }
           final share = find.text(t.repShare).evaluate().isNotEmpty ? find.text(t.repShare) : find.text(t.chShare);
           await tester.ensureVisible(share);

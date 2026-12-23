@@ -2296,3 +2296,14 @@ factPlanSteady
 factPainNote
 hintOk
 barAlready
+repThen
+repNow
+repNoChange
+repFaster
+repSlower
+repHeroWorkouts
+repHeroHours
+repHeroRan
+repHeroRuns
+repHeroFood
+repHeroMonths

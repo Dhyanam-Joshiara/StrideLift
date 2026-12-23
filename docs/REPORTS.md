@@ -56,7 +56,11 @@ The app stays silent for a period with almost no data:
 - Sometimes "Something that went together" (see below).
 - One next step.
 
-3 months is one page. 6 months and longer is a short story of 3 to 5 pages that you swipe.
+3 months is one page. 6 months and longer is a short story that you swipe:
+
+- It opens with one large fact from your own log: your number of workouts and hours of training. If you only ran, the distance you ran. If you only logged food, the number of days.
+- "Then and now" shows each exercise with two bars (then and now) and the change. Running pace is shown the same way; a longer bar means faster.
+- Pages are filled from blocks according to the size of your screen. A page with less than about half its height filled is joined with its neighbour, and "One next step" is never alone on a page. So there are at most 5 pages, and fewer when there is less to tell.
 
 ## How the numbers are worked out
 
@@ -77,5 +81,5 @@ The app stays silent for a period with almost no data:
 ## Limits
 
 - Reports are computed from your log each time. If you edit or delete old entries, old reports change too.
-- Which reports you have already seen, and your switches, are kept on the phone and are not part of backups.
+- The three switches are part of backup and restore. Which reports you have already seen is not.
 - With imported history, the first log date comes from that history.

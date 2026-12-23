@@ -73,6 +73,22 @@ class ProgressReports extends ChangeNotifier {
     notifyListeners();
   }
 
+  Map<String, dynamic> backupJson() => {
+        'reportsOff': [for (final k in off) k.name]
+      };
+
+  void restore(Object? list) {
+    if (list is! List) return;
+    off
+      ..clear()
+      ..addAll([
+        for (final k in ProgressKind.values)
+          if (list.contains(k.name)) k,
+      ]);
+    _save();
+    notifyListeners();
+  }
+
   static bool get mayShowWeight =>
       fit.trackerOn(Tracker.weight) && !(fit.planSafety?.has(HealthFact.eating) ?? false);
 

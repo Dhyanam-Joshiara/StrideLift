@@ -22,6 +22,7 @@ import 'nutrition_art.dart' show ValueLineChart;
 import 'run_after_cards.dart' show paceText;
 import 'share_app_row.dart';
 import 'share_cards.dart';
+import 'track_lanes.dart';
 import 'ui_kit.dart';
 import 'week_sheet.dart';
 
@@ -62,7 +63,7 @@ Future<void> openProgressReport(BuildContext context, ProgressPeriod p) {
     builder: (sheet) => AppSheet(children: [
       SheetTitle(reportName(p), subtitle: reportDates(p)),
       const SizedBox(height: 16),
-      for (final page in reportSections(sheet, report)) ...page,
+      ...reportSections(sheet, report),
       const SizedBox(height: 18),
       PrimaryButton(label: t.repShare, onTap: () => showReportShare(sheet, report)),
       if (p.kind == ProgressKind.monthly && p.from == fit.recapMonth) ...[
@@ -134,24 +135,135 @@ String? _timeDiff(ProgressReport r) {
 
 String _range(String a, String b) => t.repFromTo(a, b);
 
-List<List<Widget>> reportSections(BuildContext context, ProgressReport r) {
+List<(DateTime, double)> _fewer(List<(DateTime, double)> weights) => [
+      for (var i = 0; i < math.min(weights.length, 20); i++)
+        weights[weights.length <= 20 ? i : (i * (weights.length - 1) / 19).round()],
+    ];
+
+List<Widget> _totals(BuildContext context, ProgressReport r, {bool headline = false}) {
   final gc = context.gc;
-  final p = r.period;
-  final month = p.kind == ProgressKind.monthly;
-  final weights = r.weights;
-  final line = [
-    for (var i = 0; i < math.min(weights.length, 20); i++)
-      weights[weights.length <= 20 ? i : (i * (weights.length - 1) / 19).round()],
-  ];
-  final names = [for (final m in r.muscles.take(3)) t.muscle(m.$1)];
-  final medals = [for (final m in r.medals) if (AwardId.values.asNameMap()[m] case final id?) awardName(id)];
-  final overview = <Widget>[
-    if (r.workouts > 0) _row(gc, t.repWorkouts, '${r.workouts}', r.workoutsBefore == null ? null : _monthDiff(r)),
-    if (r.seconds >= 60) _row(gc, t.repTime, weekTime(r.seconds), _timeDiff(r)),
+  final month = r.period.kind == ProgressKind.monthly;
+  final ran = headline && _ranOnly(r);
+  return [
+    if (r.workouts > 0 && !headline) _row(gc, t.repWorkouts, '${r.workouts}', r.workoutsBefore == null ? null : _monthDiff(r)),
+    if (r.seconds >= 60 && !headline) _row(gc, t.repTime, weekTime(r.seconds), _timeDiff(r)),
     if (!month && r.activeDays > 0) _row(gc, t.repActiveDays, '${r.activeDays}'),
-    if (r.runs > 0) _row(gc, t.repRuns, r.runKm > 0 ? '${r.runs} · ${fit.distanceLabel(r.runKm)}' : '${r.runs}'),
+    if (r.runs > 0 && !ran) _row(gc, t.repRuns, r.runKm > 0 ? '${r.runs} · ${fit.distanceLabel(r.runKm)}' : '${r.runs}'),
     if (r.weeksInARow >= 2) _row(gc, t.repInARow, '${r.weeksInARow}'),
-    if (month) ...[
+    if (r.quieter) _words(gc, month ? t.repQuieterMonth : t.repQuieter),
+  ];
+}
+
+List<Widget> _perTime(BuildContext context, ProgressReport r, double chart) => [
+      if (r.buckets.any((n) => n > 0)) ...[
+        _head(context.gc, r.period.months > 3 ? t.repPerMonth : t.repPerWeek),
+        CountBars(
+          height: chart,
+          values: r.buckets,
+          labels: [
+            for (final d in r.bucketStarts)
+              r.period.months > 3 ? t.repMonthName(t.monthName(d.month), '${d.year}') : t.shortDate(d),
+          ],
+        ),
+      ],
+    ];
+
+List<Widget> _lifts(BuildContext context, ProgressReport r) => [
+      if (r.lifts.isNotEmpty) ...[
+        _head(context.gc, t.repThenNow, t.repThenNowNote(kWindowDays)),
+        for (final l in r.lifts)
+          ThenNow(
+            name: _liftName(l.id),
+            change: '+${fit.weightLabel(l.now - l.then)}',
+            then: (fit.weightLabel(l.then), l.then),
+            now: (fit.weightLabel(l.now), l.now),
+          ),
+        Text(t.repLiftNote, style: AppTheme.f(11.5, weight: FontWeight.w500, color: context.gc.textTertiary)),
+      ],
+    ];
+
+List<Widget> _pace(BuildContext context, ProgressReport r) {
+  final pace = r.pace;
+  if (pace == null) return const [];
+  final diff = pace.then - pace.now;
+  return [
+    if (r.lifts.isEmpty) _head(context.gc, t.repThenNow, t.repThenNowNote(kWindowDays)),
+    ThenNow(
+      name: t.repPace,
+      change: diff.abs() < 1 ? t.repNoChange : (diff > 0 ? t.repFaster(paceText(diff)) : t.repSlower(paceText(-diff))),
+      then: (paceText(pace.then), 1 / pace.then),
+      now: (paceText(pace.now), 1 / pace.now),
+    ),
+  ];
+}
+
+List<Widget> _weightLine(BuildContext context, ProgressReport r, double chart) {
+  final gc = context.gc;
+  final weights = r.weights;
+  if (weights.length < 3) return const [];
+  final line = _fewer(weights);
+  final span = _range(fit.weightLabel(weights.first.$2), fit.weightLabel(weights.last.$2));
+  return [
+    _head(gc, t.repWeightLine, span),
+    Semantics(
+      label: '${t.repWeightLine}, $span',
+      child: ExcludeSemantics(
+        child: ValueLineChart(
+          values: [for (final w in line) fit.toDisplayWeight(w.$2)],
+          labels: [
+            for (var i = 0; i < line.length; i++) i == 0 || i == line.length - 1 ? t.shortDate(line[i].$1) : '',
+          ],
+          tags: [for (var i = 0; i < line.length; i++) i == 0 || i == line.length - 1 ? null : ''],
+          format: (v) => fmt((v * 10).round() / 10),
+          color: gc.accent,
+          fromZero: false,
+          height: chart,
+        ),
+      ),
+    ),
+  ];
+}
+
+List<Widget> _balance(BuildContext context, ProgressReport r) => [
+      if (r.muscles.isNotEmpty) ...[
+        _head(context.gc, t.repBalance),
+        for (final m in r.muscles.take(8)) _muscleBar(context.gc, t.muscle(m.$1), m.$2, r.muscles.first.$2),
+      ],
+    ];
+
+List<Widget> _daily(BuildContext context, ProgressReport r) {
+  final gc = context.gc;
+  final medals = [for (final m in r.medals) if (AwardId.values.asNameMap()[m] case final id?) awardName(id)];
+  return [
+    if (medals.isNotEmpty || r.foodDays > 0 || r.sleep != null) _head(gc, t.repDaily),
+    if (medals.isNotEmpty) _row(gc, t.repMedals, '${medals.length}', medals.take(3).join(', ')),
+    if (r.foodDays > 0) _row(gc, t.repFoodDays, '${r.foodDays}'),
+    if (r.sleep case final h?) _row(gc, t.repSleep, weekTime((h * 60).round() * 60)),
+    if (r.sleepHabit case final s?) ...[_head(gc, t.repHabit), _words(gc, t.repHabitSleep(s.rested, s.short))],
+  ];
+}
+
+List<Widget> _next(BuildContext context, ProgressReport r) => [
+      if (r.next case final step?) ...[
+        _head(context.gc, t.repNext),
+        _words(
+            context.gc,
+            switch (step) {
+              NextStep.keepGoing => t.repNextKeep(r.workouts),
+              NextStep.twoWorkouts => t.repNextTwo,
+              NextStep.addMuscle => t.repNextMuscle(t.muscle(r.nextMuscle!)),
+              NextStep.tryWorkout => t.repNextTry,
+            }),
+      ],
+    ];
+
+List<Widget> reportSections(BuildContext context, ProgressReport r) {
+  final gc = context.gc;
+  if (r.period.kind == ProgressKind.monthly) {
+    final weights = r.weights;
+    final names = [for (final m in r.muscles.take(3)) t.muscle(m.$1)];
+    return [
+      ..._totals(context, r),
       if (r.best case final b?)
         _row(gc, t.repBest, _liftName(b.id), _range(fit.weightLabel(b.then), fit.weightLabel(b.now))),
       if (names.isNotEmpty) _row(gc, t.repMuscles, names.join(', ')),
@@ -159,78 +271,154 @@ List<List<Widget>> reportSections(BuildContext context, ProgressReport r) {
         _row(gc, t.repWeight, _range(fit.weightLabel(weights.first.$2), fit.weightLabel(weights.last.$2))),
       if (r.sleep case final h?) _row(gc, t.repSleep, weekTime((h * 60).round() * 60)),
       if (r.foodDays > 0 && r.workouts == 0) _row(gc, t.repFoodDays, '${r.foodDays}'),
-    ],
-    if (r.quieter) _words(gc, month ? t.repQuieterMonth : t.repQuieter),
-    if (r.buckets.any((n) => n > 0)) ...[
-      _head(gc, p.months > 3 ? t.repPerMonth : t.repPerWeek),
-      CountBars(
-        values: r.buckets,
-        labels: [
-          for (final d in r.bucketStarts) p.months > 3 ? t.repMonthName(t.monthName(d.month), '${d.year}') : t.shortDate(d),
-        ],
-      ),
-    ],
+      ..._perTime(context, r, 112),
+    ];
+  }
+  return [
+    ..._totals(context, r),
+    ..._perTime(context, r, 112),
+    ..._lifts(context, r),
+    ..._pace(context, r),
+    ..._weightLine(context, r, 140),
+    ..._balance(context, r),
+    ..._daily(context, r),
+    ..._next(context, r),
   ];
-  if (month) return [overview];
+}
 
-  final stronger = <Widget>[
-    if (r.lifts.isNotEmpty || r.pace != null) ...[
-      _head(gc, t.repThenNow, t.repThenNowNote(kWindowDays)),
-      for (final l in r.lifts) _row(gc, _liftName(l.id), _range(fit.weightLabel(l.then), fit.weightLabel(l.now))),
-      if (r.lifts.isNotEmpty)
-        Text(t.repLiftNote, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
-      if (r.pace case final pace?) _row(gc, t.repPace, _range(paceText(pace.then), paceText(pace.now))),
-    ],
-  ];
-  final body = <Widget>[
-    if (weights.length >= 3) ...[
-      _head(gc, t.repWeightLine, _range(fit.weightLabel(weights.first.$2), fit.weightLabel(weights.last.$2))),
-      Semantics(
-        label: '${t.repWeightLine}, ${_range(fit.weightLabel(weights.first.$2), fit.weightLabel(weights.last.$2))}',
-        child: ExcludeSemantics(
-          child: ValueLineChart(
-            values: [for (final w in line) fit.toDisplayWeight(w.$2)],
-            labels: [
-              for (var i = 0; i < line.length; i++) i == 0 || i == line.length - 1 ? t.shortDate(line[i].$1) : '',
+bool _ranOnly(ProgressReport r) => r.runKm > 0 && r.runs == r.workouts;
+
+class ReportHeadline extends StatelessWidget {
+  const ReportHeadline(this.report, {super.key, this.height = 180});
+
+  final ProgressReport report;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = report;
+    final hours = r.seconds ~/ 3600;
+    final time = hours >= 1 ? t.repHeroHours(hours) : (r.seconds >= 60 ? weekTime(r.seconds) : null);
+    final (big, word, under) = _ranOnly(r)
+        ? (
+            fit.distanceLabel(r.runKm),
+            t.repHeroRan,
+            [t.repHeroRuns(r.runs), if (r.seconds >= 60) weekTime(r.seconds)].join(', ')
+          )
+        : r.workouts > 0
+            ? ('${r.workouts}', t.repHeroWorkouts(r.workouts), time)
+            : r.foodDays > 0
+                ? ('${r.foodDays}', t.repHeroFood(r.foodDays), null)
+                : ('${r.period.months}', t.repHeroMonths(r.period.months), null);
+    return MergeSemantics(
+      child: TrackCard(
+        progress: 1,
+        padding: const EdgeInsets.fromLTRB(22, 18, 22, 20),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: math.max(0, height - 38), minWidth: double.infinity),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(big,
+                  maxLines: 1,
+                  style: AppTheme.f(76, weight: FontWeight.w900, color: Colors.white, letterSpacing: -3, height: 1.05)),
+            ),
+            Text(word, style: AppTheme.f(22, weight: FontWeight.w800, color: Colors.white, height: 1.2)),
+            if (under != null) ...[
+              const SizedBox(height: 8),
+              Text(under, style: AppTheme.f(15, weight: FontWeight.w700, color: Colors.white, height: 1.35)),
             ],
-            tags: [for (var i = 0; i < line.length; i++) i == 0 || i == line.length - 1 ? null : ''],
-            format: (v) => fmt((v * 10).round() / 10),
-            color: gc.accent,
-            fromZero: false,
-            height: 140,
-          ),
+          ]),
         ),
       ),
-    ],
-    if (r.muscles.isNotEmpty) ...[
-      _head(gc, t.repBalance),
-      for (final m in r.muscles.take(8)) _muscleBar(gc, t.muscle(m.$1), m.$2, r.muscles.first.$2),
-    ],
-  ];
-  final habits = <Widget>[
-    if (medals.isNotEmpty || r.foodDays > 0 || r.sleep != null) _head(gc, t.repDaily),
-    if (medals.isNotEmpty) _row(gc, t.repMedals, '${medals.length}', medals.take(3).join(', ')),
-    if (r.foodDays > 0) _row(gc, t.repFoodDays, '${r.foodDays}'),
-    if (r.sleep case final h?) _row(gc, t.repSleep, weekTime((h * 60).round() * 60)),
-    if (r.sleepHabit case final s?) ...[_head(gc, t.repHabit), _words(gc, t.repHabitSleep(s.rested, s.short))],
-  ];
-  final next = <Widget>[
-    if (r.next case final step?) ...[
-      _head(gc, t.repNext),
-      _words(
-          gc,
-          switch (step) {
-            NextStep.keepGoing => t.repNextKeep(r.workouts),
-            NextStep.twoWorkouts => t.repNextTwo,
-            NextStep.addMuscle => t.repNextMuscle(t.muscle(r.nextMuscle!)),
-            NextStep.tryWorkout => t.repNextTry,
-          }),
-    ],
-  ];
+    );
+  }
+}
+
+List<Widget> storyBlocks(BuildContext context, ProgressReport r, double room) {
+  final chart = (room * 0.36).clamp(130.0, 250.0);
+  Widget card(List<Widget> children) => SoftCard(
+        borderColor: Colors.transparent,
+        padding: const EdgeInsets.fromLTRB(18, 6, 18, 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+      );
   return [
-    for (final page in [overview, stronger, body, habits, next])
-      if (page.isNotEmpty) page,
+    ReportHeadline(r, height: (room * 0.34).clamp(150.0, 240.0)),
+    for (final part in [
+      _totals(context, r, headline: true),
+      _perTime(context, r, chart),
+      _lifts(context, r),
+      _pace(context, r),
+      _weightLine(context, r, chart),
+      _balance(context, r),
+      _daily(context, r),
+      _next(context, r),
+    ])
+      if (part.isNotEmpty) card(part),
   ];
+}
+
+class ThenNow extends StatelessWidget {
+  const ThenNow({super.key, required this.name, required this.change, required this.then, required this.now});
+
+  final String name;
+  final String change;
+  final (String, double) then;
+  final (String, double) now;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final most = math.max(then.$2, now.$2);
+    Widget bar(String when, (String, double) value, Color color) => Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(children: [
+            SizedBox(
+              width: MediaQuery.textScalerOf(context).scale(38),
+              child: Text(when, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FractionallySizedBox(
+                  widthFactor: most <= 0 ? 0 : value.$2 / most,
+                  child: Container(
+                    height: 14,
+                    decoration: BoxDecoration(
+                      color: color,
+                      borderRadius: const BorderRadius.horizontal(right: Radius.circular(4)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            SizedBox(
+              width: MediaQuery.textScalerOf(context).scale(74),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(value.$1, style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
+              ),
+            ),
+          ]),
+        );
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.end, spacing: 8, children: [
+            Text(name, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+            Text(change, style: AppTheme.f(19, weight: FontWeight.w900, color: gc.text)),
+          ]),
+          bar(t.repThen, then, gc.textTertiary),
+          bar(t.repNow, now, gc.accent),
+        ]),
+      ),
+    );
+  }
 }
 
 Widget _muscleBar(GymColors gc, String name, int sets, int most) => MergeSemantics(
@@ -268,7 +456,9 @@ Widget _muscleBar(GymColors gc, String name, int sets, int most) => MergeSemanti
     );
 
 class CountBars extends StatelessWidget {
-  const CountBars({super.key, required this.values, required this.labels});
+  const CountBars({super.key, required this.values, required this.labels, this.height = 112});
+
+  final double height;
 
   final List<int> values;
   final List<String> labels;
@@ -285,7 +475,7 @@ class CountBars extends StatelessWidget {
           maxScaleFactor: 1.3,
           child: Column(children: [
             SizedBox(
-              height: 112,
+              height: height,
               child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 for (var i = 0; i < values.length; i++)
                   Expanded(
@@ -298,7 +488,7 @@ class CountBars extends StatelessWidget {
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 22),
                           child: Container(
-                            height: 2 + 80 * values[i] / most,
+                            height: 2 + (height - 32) * values[i] / most,
                             decoration: BoxDecoration(
                               color: values[i] == 0 ? gc.bgRaised2 : gc.accent,
                               borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
@@ -333,6 +523,8 @@ class ReportStory extends StatefulWidget {
 
 class _ReportStoryState extends State<ReportStory> {
   final _pages = PageController();
+  final List<GlobalKey> _keys = [];
+  List<double> _heights = const [];
   int _at = 0;
 
   @override
@@ -341,70 +533,145 @@ class _ReportStoryState extends State<ReportStory> {
     super.dispose();
   }
 
+  void _measure() {
+    if (!mounted) return;
+    final found = <double>[];
+    for (final key in _keys) {
+      final box = key.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.hasSize) return;
+      found.add(box.size.height);
+    }
+    if (found.length == _heights.length &&
+        [for (var i = 0; i < found.length; i++) (found[i] - _heights[i]).abs()].every((d) => d < 0.5)) {
+      return;
+    }
+    setState(() => _heights = found);
+  }
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final r = widget.report;
-    final pages = reportSections(context, r);
-    final last = _at >= pages.length - 1;
     return Scaffold(
       backgroundColor: gc.bg,
       body: SafeArea(
         child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-            child: ScreenHeader(title: reportName(r.period), onBack: () => Navigator.of(context).pop(), titleSize: 20),
-          ),
-          Text(reportDates(r.period), style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-          Expanded(
-            child: PageView(
-              controller: _pages,
-              onPageChanged: (i) => setState(() => _at = i),
-              children: [
-                for (final page in pages)
-                  SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                    child: SoftCard(
-                      borderColor: Colors.transparent,
-                      padding: const EdgeInsets.fromLTRB(18, 6, 18, 14),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: page),
-                    ),
+            child: Row(children: [
+              RoundAction(
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                onTap: () => Navigator.of(context).pop(),
+                child: Icon(PhosphorIconsBold.caretLeft, size: 17, color: gc.textSecondary),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Semantics(
+                    header: true,
+                    child: Text(reportName(r.period),
+                        style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text, height: 1.2)),
                   ),
-              ],
-            ),
-          ),
-          Semantics(
-            label: t.repPage(_at + 1, pages.length),
-            liveRegion: true,
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              for (var i = 0; i < pages.length; i++)
-                Container(
-                  width: i == _at ? 18 : 6,
-                  height: 6,
-                  margin: const EdgeInsets.symmetric(horizontal: 3),
-                  decoration: BoxDecoration(
-                      color: i == _at ? gc.text : gc.bgRaised2, borderRadius: BorderRadius.circular(3)),
-                ),
+                  Text(reportDates(r.period),
+                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                ]),
+              ),
             ]),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-            child: PrimaryButton(
-              label: last ? t.repShare : t.repNextPage,
-              onTap: () {
-                if (last) {
-                  showReportShare(context, r);
-                } else if (MediaQuery.disableAnimationsOf(context)) {
-                  _pages.jumpToPage(_at + 1);
-                } else {
-                  _pages.nextPage(duration: const Duration(milliseconds: 280), curve: Curves.easeOutCubic);
-                }
-              },
-            ),
-          ),
+          Expanded(child: LayoutBuilder(builder: _story)),
         ]),
       ),
     );
+  }
+
+  Widget _story(BuildContext context, BoxConstraints box) {
+    final gc = context.gc;
+    final r = widget.report;
+    const foot = 92.0;
+    final room = math.max(100.0, box.maxHeight - foot - 24);
+    final blocks = storyBlocks(context, r, room);
+    while (_keys.length < blocks.length) {
+      _keys.add(GlobalKey());
+    }
+    _keys.length = blocks.length;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
+    final pages = _heights.length == blocks.length ? packPages(_heights, room) : const <List<int>>[];
+    final at = math.min(_at, math.max(0, pages.length - 1));
+    final last = at >= pages.length - 1;
+    return Stack(children: [
+      Positioned(
+        left: 20,
+        right: 20,
+        top: 0,
+        child: Offstage(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (var i = 0; i < blocks.length; i++) KeyedSubtree(key: _keys[i], child: blocks[i]),
+          ]),
+        ),
+      ),
+      if (pages.isNotEmpty)
+        Positioned.fill(
+          child: Column(children: [
+            Expanded(
+              child: PageView(
+                controller: _pages,
+                onPageChanged: (i) => setState(() => _at = i),
+                children: [
+                  for (final page in pages)
+                    SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: room),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final (n, i) in page.indexed)
+                              Padding(padding: EdgeInsets.only(top: n == 0 ? 0 : 12), child: blocks[i]),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 12,
+              child: Semantics(
+                label: t.repPage(at + 1, pages.length),
+                liveRegion: true,
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  if (pages.length > 1)
+                    for (var i = 0; i < pages.length; i++)
+                      Container(
+                        width: i == at ? 18 : 6,
+                        height: 6,
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        decoration: BoxDecoration(
+                            color: i == at ? gc.text : gc.bgRaised2, borderRadius: BorderRadius.circular(3)),
+                      ),
+                ]),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+              child: PrimaryButton(
+                label: last ? t.repShare : t.repNextPage,
+                height: 56,
+                onTap: () {
+                  if (last) {
+                    showReportShare(context, r);
+                  } else if (MediaQuery.disableAnimationsOf(context)) {
+                    _pages.jumpToPage(at + 1);
+                  } else {
+                    _pages.nextPage(duration: const Duration(milliseconds: 280), curve: Curves.easeOutCubic);
+                  }
+                },
+              ),
+            ),
+          ]),
+        ),
+    ]);
   }
 }
 
