@@ -1006,7 +1006,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
     final pace = fit.weightPace!;
     final status = fit.weightPaceStatus;
     final aim = fit.effectiveWeightAim;
-    final band = NutritionState.paceCorridors[aim];
+    final band = fit.paceBand;
     final (text, color) = switch (status) {
       'onPace' => (t.paceOn, gc.sage),
       'tooFast' => (t.paceTooFast, gc.warn),

@@ -102,6 +102,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   bool _finishing = false;
 
+  Future<void> _finishWithPlan() async {
+    await _finish();
+    fit.goPlan();
+  }
+
   Future<void> _finish() async {
     if (_finishing) return;
     _finishing = true;
@@ -306,7 +311,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               : t.next,
       onTap: () => _index == _last ? _finish() : _go(_index + 1),
     );
-    return Padding(
+    final bar = Padding(
       padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 32) : const EdgeInsets.fromLTRB(24, 8, 24, 22),
       child: Row(
         children: [
@@ -345,6 +350,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       ),
     );
+    if (_index != _last) return bar;
+    return Column(mainAxisSize: MainAxisSize.min, children: [LinkButton(t.epOnboarding, onTap: _finishWithPlan), bar]);
   }
 
   Widget _step(

@@ -56,12 +56,18 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return w > 0 ? w : 75;
   }
 
+  bool get mayCutCalories {
+    final metres = profile.heightCm / 100;
+    return profile.age >= EnergyInput.adultAge && _nutritionWeight / (metres * metres) >= EnergyInput.lowBmi;
+  }
+
   NutritionGoals get suggestedGoals {
     final kg = _nutritionWeight;
     final base = tdee > 0 ? tdee : (kg * 30).round();
     final aim = weightGoalKg <= 0 ? 0.0 : weightGoalKg - kg;
-    final cutting = aim < -0.5, bulking = aim > 0.5;
-    final kcal = (base + (cutting ? -500 : bulking ? 300 : 0)).clamp(1200, 9000).toInt();
+    final cutting = aim < -0.5 && mayCutCalories, bulking = aim > 0.5;
+    final floor = profile.sex == 'male' ? 1500 : 1200;
+    final kcal = (base + (cutting ? -500 : bulking ? 300 : 0)).clamp(floor, 9000).toInt();
     final protein = (kg * (cutting ? 2.0 : 1.8)).round();
     final fat = (kg * 0.8).round();
     final carbs = math.max(0, ((kcal - protein * 4 - fat * 9) / 4).round());
@@ -196,12 +202,15 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   static const paceCorridors = {'lose': (-1.0, -0.5), 'gain': (0.25, 0.5), 'hold': (-0.25, 0.25)};
 
-  ({double kgPerWeek, double pctPerWeek})? get weightPace {
-    final now = DateTime.now();
-    final from = now.subtract(const Duration(days: 21));
+  (double, double)? get paceBand => paceCorridors[effectiveWeightAim];
+
+  ({double kgPerWeek, double pctPerWeek})? get weightPace =>
+      weightPaceSince(DateTime.now().subtract(const Duration(days: 21)));
+
+  ({double kgPerWeek, double pctPerWeek})? weightPaceSince(DateTime from, {int points = 3, int days = 7}) {
     final pts = [for (final b in bodyweight) if (!b.date.isBefore(from)) b]
       ..sort((a, b) => a.date.compareTo(b.date));
-    if (pts.length < 3 || pts.last.date.difference(pts.first.date).inDays < 7) return null;
+    if (pts.length < points || pts.last.date.difference(pts.first.date).inDays < days) return null;
     final xs = [for (final p in pts) p.date.difference(pts.first.date).inMinutes / 1440];
     final ys = [for (final p in pts) p.kg];
     final mx = xs.reduce((a, b) => a + b) / xs.length;
@@ -218,7 +227,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   String? get weightPaceStatus {
     final pace = weightPace;
-    final band = paceCorridors[effectiveWeightAim];
+    final band = paceBand;
     if (pace == null || band == null) return null;
     final p = pace.pctPerWeek;
     final (lo, hi) = band;

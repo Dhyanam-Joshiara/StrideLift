@@ -15,6 +15,7 @@ import '../screens/compare_screen.dart';
 import '../screens/exercise_detail_screen.dart';
 import '../screens/exercises_screen.dart';
 import '../screens/gym_pass_screen.dart';
+import '../screens/energy_plan_screen.dart';
 import '../screens/history_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/measures_screen.dart';
@@ -790,6 +791,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const SplitScreen();
       case 'form':
         return const FormScreen();
+      case 'plan':
+        return const EnergyPlanScreen();
       case 'wellness':
         return const WellnessScreen();
       case 'health':

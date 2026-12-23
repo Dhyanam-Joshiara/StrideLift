@@ -16,6 +16,7 @@ import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/gym_pass.dart';
+import '../models/energy_plan.dart';
 import '../models/live_session.dart';
 import '../models/circuit.dart';
 import '../models/day_clock.dart';
@@ -58,6 +59,7 @@ part 'activity_state.dart';
 part 'awards_state.dart';
 part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
+part 'energy_plan_state.dart';
 part 'fit_core.dart';
 part 'gym_pass_state.dart';
 part 'health_state.dart';
@@ -80,7 +82,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, WorkoutState {
   FitState() {
     setLoad = loadOf;
   }
@@ -219,6 +221,7 @@ class FitState extends FitCore
       photoIntervalDays = (data['photoEvery'] as num?)?.toInt() ?? 30;
       bodyTimeline = data['bodyTl'] as bool? ?? false;
       loadNutrition((data['nutrition'] as Map?)?.cast<String, dynamic>());
+      loadEnergyPlan(data['energyPlan']);
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
@@ -797,6 +800,7 @@ class FitState extends FitCore
         'photoEvery': photoIntervalDays,
         'bodyTl': bodyTimeline,
         'nutrition': nutritionJson(),
+        'energyPlan': ?energyPlanJson(),
         'steps': stepsJson(),
         'recovery': recoveryJson(),
         'wellness': wellnessJson(),
@@ -880,6 +884,8 @@ class FitState extends FitCore
     noteFolders.clear();
     moments.clear();
     loadNutrition(null);
+    loadEnergyPlan(null);
+    _clearPlanSafety();
     loadSteps(null);
     loadRecovery(null);
     loadWellness(null);
@@ -1120,6 +1126,7 @@ class FitState extends FitCore
     photoIntervalDays = (map['photoEvery'] as num?)?.toInt() ?? photoIntervalDays;
     bodyTimeline = map['bodyTl'] as bool? ?? bodyTimeline;
     loadNutrition((map['nutrition'] as Map?)?.cast<String, dynamic>(), restored: restoredFoods);
+    loadEnergyPlan(map['energyPlan']);
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
@@ -1727,6 +1734,7 @@ class FitState extends FitCore
   }
 
   bool handleBack() {
+    if (route == 'plan' && (planBack?.call() ?? false)) return true;
     switch (route) {
       case 'exercise-detail':
         closeExerciseDetail();

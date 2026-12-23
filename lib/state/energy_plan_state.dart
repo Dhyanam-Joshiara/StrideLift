@@ -1,0 +1,290 @@
+part of 'fit_state.dart';
+
+mixin EnergyPlanState on NutritionState, MeasuresState {
+  static const _safetyNote = 'planSafety';
+
+  FoodPlan? energyPlan;
+  bool planCardHidden = false;
+  bool Function()? planBack;
+  PlanSafety? _safety;
+  bool _safetyRead = false;
+
+  void goPlan() => pushRoute('plan');
+
+  PlanSafety? get planSafety {
+    if (_safetyRead) return _safety;
+    _safetyRead = true;
+    final raw = Store.instance.note(_safetyNote);
+    if (raw == null || raw.isEmpty) return _safety = null;
+    try {
+      return _safety = PlanSafety.fromJson(jsonDecode(raw));
+    } catch (_) {
+      return _safety = null;
+    }
+  }
+
+  void setPlanSafety(PlanSafety safety) {
+    _safety = safety;
+    _safetyRead = true;
+    Store.instance.setNote(_safetyNote, jsonEncode(safety.toJson()));
+    notifyListeners();
+  }
+
+  void _clearPlanSafety() {
+    _safety = null;
+    _safetyRead = true;
+    if ((Store.instance.note(_safetyNote) ?? '').isNotEmpty) Store.instance.setNote(_safetyNote, '');
+  }
+
+  void forgetPlanSafety() {
+    _clearPlanSafety();
+    notifyListeners();
+  }
+
+  Map<String, dynamic>? energyPlanJson() => energyPlan == null && !planCardHidden
+      ? null
+      : {
+          if (planCardHidden) 'hidden': true,
+          'plan': ?energyPlan?.toJson(),
+        };
+
+  void loadEnergyPlan(Object? raw) {
+    energyPlan = raw is Map ? FoodPlan.fromJson(raw['plan']) : null;
+    planCardHidden = raw is Map && raw['hidden'] == true;
+  }
+
+  void _planSaved() {
+    _persist();
+    notifyListeners();
+  }
+
+  void hidePlanCard() {
+    planCardHidden = true;
+    _planSaved();
+  }
+
+  double? get knownBodyFat {
+    final m = latestMeasure('bodyfat');
+    if (m == null || DateTime.now().difference(m.date).inDays > 180) return null;
+    return m.value >= 3 && m.value <= 60 ? m.value : null;
+  }
+
+  List<LoggedSession> get _monthSessions {
+    final since = shiftDays(todayDate(), -28);
+    return [for (final s in sessions) if (!s.date.isBefore(since)) s];
+  }
+
+  bool get trainingFromLog => _monthSessions.length >= 4;
+
+  int get usualTraining {
+    final recent = _monthSessions;
+    if (recent.length < 4) return profile.weeklyGoal.clamp(0, 7);
+    final first = recent.map((s) => s.date).reduce((a, b) => a.isBefore(b) ? a : b);
+    final weeks = (DateTime.now().difference(first).inDays / 7).clamp(1.0, 4.0);
+    return (recent.length / weeks).round().clamp(1, 14);
+  }
+
+  double? get usualSessionKcal {
+    final recent = _monthSessions;
+    if (recent.length < 4) return null;
+    final days = {for (final s in recent) s.day};
+    final total = days.fold(0, (sum, d) => sum + burnedOn(d));
+    return total <= 0 ? null : (total / recent.length).clamp(60, 900).toDouble();
+  }
+
+  LiftYears get usualYears {
+    if (sessions.isEmpty) return LiftYears.fresh;
+    final first = sessions.map((s) => s.date).reduce((a, b) => a.isBefore(b) ? a : b);
+    final days = DateTime.now().difference(first).inDays;
+    return days > 365 * 3 ? LiftYears.long : days > 180 ? LiftYears.some : LiftYears.fresh;
+  }
+
+  EnergyInput planInput({
+    PlanGoal? goal,
+    double? weightKg,
+    double? bodyFat,
+    bool useKnownFat = true,
+    DayMove? move,
+    int? sessions,
+    LiftYears? years,
+    double? targetKg,
+    EatStyle? style,
+    PlanSafety? safety,
+    double? knownMaintenance,
+  }) =>
+      EnergyInput(
+        sex: profile.sex,
+        age: profile.age,
+        heightCm: profile.heightCm,
+        weightKg: weightKg ?? _nutritionWeight,
+        bodyFat: bodyFat ?? (useKnownFat ? knownBodyFat : null),
+        move: move ?? energyPlan?.move ?? DayMove.sitting,
+        sessions: sessions ?? (trainingFromLog ? null : energyPlan?.sessions) ?? usualTraining,
+        sessionKcal: usualSessionKcal,
+        years: years ?? energyPlan?.years ?? usualYears,
+        goal: goal ?? energyPlan?.goal ?? PlanGoal.healthy,
+        targetKg: targetKg,
+        style: style ?? energyPlan?.style ?? EatStyle.anything,
+        safety: safety ?? planSafety ?? const PlanSafety.unsaid(),
+        knownMaintenance: knownMaintenance,
+      );
+
+  static double _activityFor(double ratio) =>
+      const [1.2, 1.375, 1.55, 1.725].reduce((a, b) => (a - ratio).abs() <= (b - ratio).abs() ? a : b);
+
+  static String _aimOf(PlanGoal goal) => switch (goal) {
+        PlanGoal.lose => 'lose',
+        PlanGoal.gain || PlanGoal.muscle => 'gain',
+        _ => 'hold',
+      };
+
+  void useEnergyPlan(EnergyInput input, {PlanOption? option, bool hideNumbers = false}) {
+    final now = DateTime.now();
+    final last = latestBodyweight;
+    if (last == null || (last.kg - input.weightKg).abs() >= 0.05) addBodyweight(input.weightKg);
+    final fat = input.bodyFat;
+    if (fat != null && fat != knownBodyFat) addMeasure('bodyfat', fat);
+    setPlanSafety(input.safety);
+    profile.activity = _activityFor(input.maintenance / input.resting);
+    _seedCalculatorsFromProfile();
+    addBurned = false;
+    restGoals = null;
+    final habits = input.habitsOnly || option == null;
+    final keep = (math.max(input.maintenance, input.floor) / 10).ceil() * 10;
+    final kcal = habits ? math.max(keep, nutritionGoalsSet ? nutritionGoals.kcal : 0) : option.kcal;
+    final macros = habits ? input.macrosFor(kcal) : option.macros;
+    energyPlan = FoodPlan(
+      goal: input.safeGoal,
+      style: input.style,
+      move: input.move,
+      years: input.years,
+      sessions: input.sessions,
+      pace: habits ? PlanPace.gentle : option.pace,
+      maintenance: input.maintenance,
+      kcal: kcal,
+      protein: macros.protein,
+      carbs: macros.carbs,
+      fat: macros.fat,
+      fiber: macros.fiber,
+      water: input.waterMl ?? 0,
+      weeklyKg: habits ? 0 : option.weeklyKg,
+      startKg: input.weightKg,
+      from: now,
+      changed: now,
+      habits: habits,
+      targetKg: habits ? null : input.safeTarget,
+    );
+    weightGoalKg = habits ? 0 : _round3(input.safeTarget ?? 0);
+    weightAim = habits ? '' : _aimOf(input.safeGoal);
+    if (hideNumbers) trackers.removeAll(const {Tracker.calories, Tracker.weight, Tracker.week});
+    nutritionGoals = _planGoals(energyPlan!);
+    nutritionGoalsSet = true;
+    _planSaved();
+  }
+
+  NutritionGoals _planGoals(FoodPlan p) => activeGoalsBase.copyWith(
+        kcal: p.kcal,
+        protein: p.protein,
+        carbs: p.carbs,
+        fat: p.fat,
+        fiber: p.fiber,
+        waterMl: p.water > 0 ? p.water : null,
+      );
+
+  NutritionGoals get activeGoalsBase => nutritionGoalsSet ? nutritionGoals : super.suggestedGoals;
+
+  @override
+  bool get mayCutCalories => super.mayCutCalories && (planSafety == null || planInput().mayCut);
+
+  @override
+  NutritionGoals get suggestedGoals => energyPlan == null ? super.suggestedGoals : _planGoals(energyPlan!);
+
+  @override
+  (double, double)? get paceBand {
+    final plan = energyPlan;
+    final base = super.paceBand;
+    if (plan == null || plan.habits || base == null || plan.weeklyKg == 0) return base;
+    if (effectiveWeightAim == 'hold' || effectiveWeightAim != _aimOf(plan.goal)) return base;
+    final pct = plan.weeklyPct;
+    final room = math.max(0.1, pct.abs() * 0.4);
+    return (pct - room, pct + room);
+  }
+
+  bool get planEdited {
+    final p = energyPlan;
+    if (p == null || p.habits) return false;
+    final g = activeGoals;
+    return g.kcal != p.kcal || g.protein != p.protein || g.carbs != p.carbs || g.fat != p.fat;
+  }
+
+  void usePlanGoals() => setNutritionGoals(suggestedGoals);
+
+  void deleteEnergyPlan() {
+    energyPlan = null;
+    planCardHidden = true;
+    _planSaved();
+  }
+
+  ({int kcal, int days})? loggedKcalSince(DateTime from) {
+    final today = todayDate();
+    final least = activeGoals.kcal / 2;
+    final totals = <double>[];
+    for (var d = dayOf(from); d.isBefore(today); d = shiftDays(d, 1)) {
+      final kcal = totalOn(d).kcal;
+      if (kcal >= least) totals.add(kcal);
+    }
+    return totals.isEmpty ? null : (kcal: (totals.reduce((a, b) => a + b) / totals.length).round(), days: totals.length);
+  }
+
+  PlanReview? get planReview {
+    final plan = energyPlan;
+    if (plan == null) return null;
+    final now = DateTime.now();
+    final month = now.subtract(const Duration(days: 28));
+    final from = plan.changed.isAfter(month) ? plan.changed : month;
+    final kcal = activeGoals.kcal;
+    final food = plan.habits ? null : loggedKcalSince(from);
+    return PlanReview.of(
+      plan: kcal == plan.kcal
+          ? plan
+          : plan.copyWith(weeklyKg: (kcal - plan.maintenance) * 7 / EnergyInput.kcalPerKg),
+      now: planInput(targetKg: plan.targetKg, knownMaintenance: plan.maintenance),
+      kcal: kcal,
+      today: now,
+      actualWeekly: plan.habits ? null : weightPaceSince(from, points: 4, days: 10)?.kgPerWeek,
+      loggedKcal: food?.kcal,
+      loggedDays: food?.days ?? 0,
+    );
+  }
+
+  void acceptPlanReview() {
+    final plan = energyPlan;
+    final review = planReview;
+    if (plan == null || review == null || !review.proposes) return;
+    final g = activeGoals;
+    final step = review.kcal - g.kcal;
+    final carbs = math.max(0, g.carbs + (step / 4).round());
+    final now = DateTime.now();
+    final stop = review.kind == PlanCheck.tooLow;
+    energyPlan = plan.copyWith(
+      maintenance: stop ? review.kcal.toDouble() : plan.maintenance + step,
+      kcal: review.kcal,
+      carbs: carbs,
+      weeklyKg: stop ? 0 : review.expected,
+      changed: now,
+    );
+    if (stop) {
+      weightAim = 'hold';
+      weightGoalKg = 0;
+    }
+    final split = restGoals != null;
+    nutritionGoals = g.copyWith(kcal: review.kcal, carbs: carbs);
+    nutritionGoalsSet = true;
+    split ? splitRestGoals(true) : _planSaved();
+  }
+
+  void declinePlanReview() {
+    energyPlan = energyPlan?.copyWith(checked: DateTime.now());
+    _planSaved();
+  }
+}

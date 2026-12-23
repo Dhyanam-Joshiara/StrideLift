@@ -28,6 +28,7 @@ import '../widgets/home_folder.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/nutrition_art.dart';
 import '../widgets/photo_source_sheet.dart';
+import '../widgets/plan_parts.dart' show planGoalName;
 import '../widgets/rolling_text.dart';
 import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
@@ -279,6 +280,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
             Rise(index: 0, child: header),
             const SizedBox(height: 16),
             Rise(index: 1, child: _WeekStrip()),
+            if (_PlanCard.wanted) ...[const SizedBox(height: 16), const _PlanCard()],
             const SizedBox(height: 18),
             CardFlow(minColumn: 340, gap: 20, children: top),
             const SizedBox(height: 30),
@@ -307,6 +309,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
             header,
             const SizedBox(height: 16),
             _WeekStrip(),
+            if (_PlanCard.wanted) ...[const SizedBox(height: 12), const _PlanCard()],
             if (on(Tracker.calories) || on(Tracker.protein) || on(Tracker.carbs) || on(Tracker.fat)) ...[
               const SizedBox(height: 12),
               _HeroCard(),
