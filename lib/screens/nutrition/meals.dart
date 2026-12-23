@@ -9,7 +9,7 @@ class _SearchBar extends StatelessWidget {
     return Row(children: [
       Expanded(
         child: Pressable(
-          onTap: () => showAddFoodSheet(context, fit.defaultMeal, focus: true),
+          onTap: () => showAddFoodSheet(context, fit.openMeal, focus: true),
           scale: 0.98,
           child: Container(
             height: 52,
@@ -56,7 +56,7 @@ class _FoodShelf extends StatelessWidget {
     ];
     if (foods.isEmpty) {
       return Pressable(
-        onTap: () => showAddFoodSheet(context, fit.defaultMeal),
+        onTap: () => showAddFoodSheet(context, fit.openMeal),
         scale: 0.98,
         child: Container(
           padding: const EdgeInsets.all(14),
@@ -156,21 +156,21 @@ Future<void> showFavoritesSheet(BuildContext context) => _sheet<void>(context, (
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.zero,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 10,
-                  childAspectRatio: 0.66,
+                  childAspectRatio: _tileShape(context),
                 ),
                 itemCount: favs.length,
                 itemBuilder: (_, i) => _FoodTile(
                   food: favs[i],
                   onTap: () async {
-                    final done = await showLogFoodSheet(context, favs[i], fit.defaultMeal);
+                    final done = await showLogFoodSheet(context, favs[i], fit.openMeal);
                     if (done == true && context.mounted) Navigator.of(context).pop();
                   },
                   onLongPress: () async {
-                    final done = await showFoodInfoSheet(context, favs[i], fit.defaultMeal);
+                    final done = await showLogFoodSheet(context, favs[i], fit.openMeal, more: true);
                     if (done == true && context.mounted) Navigator.of(context).pop();
                   },
                 ),
@@ -181,7 +181,7 @@ Future<void> showFavoritesSheet(BuildContext context) => _sheet<void>(context, (
               icon: PhosphorIconsBold.magnifyingGlass,
               onTap: () {
                 Navigator.of(context).pop();
-                showAddFoodSheet(context, fit.defaultMeal);
+                showAddFoodSheet(context, fit.openMeal);
               },
             ),
           ]);
@@ -196,7 +196,7 @@ Future<void> showSavedMealsSheet(BuildContext context) => _sheet<void>(context, 
             title: r.name,
             detail: '${_energy(r.total.kcal)} · ${t.recipeItems(r.items.length)}',
             onTap: () async {
-              final done = await showRecipeSheet(context, r, fit.defaultMeal);
+              final done = await showRecipeSheet(context, r, fit.openMeal);
               if (done == true && context.mounted) Navigator.of(context).pop();
             },
           );
@@ -216,7 +216,7 @@ Future<void> showSavedMealsSheet(BuildContext context) => _sheet<void>(context, 
             detail: t.dishNewHint,
             onTap: () {
               Navigator.of(context).pop();
-              showDishEditor(context, meal: fit.defaultMeal);
+              showDishEditor(context, meal: fit.openMeal);
             },
           ),
           for (final r in fit.activeRecipes) recipeRow(r),
@@ -245,8 +245,8 @@ class _ShelfItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return Pressable(
-      onTap: () => showLogFoodSheet(context, food, fit.defaultMeal),
-      onLongPress: () => showFoodInfoSheet(context, food, fit.defaultMeal),
+      onTap: () => showLogFoodSheet(context, food, fit.openMeal),
+      onLongPress: () => showLogFoodSheet(context, food, fit.openMeal, more: true),
       scale: 0.93,
       child: SizedBox(
         width: 80,
@@ -674,11 +674,14 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
       ]);
     });
 
-Future<bool?> showRecipeSheet(BuildContext context, Recipe recipe, Meal meal) =>
-    _sheet<bool>(context, (_) => _RecipeSheet(recipe: recipe, meal: meal));
+Future<bool?> showRecipeSheet(BuildContext context, Recipe recipe, Meal meal,
+        {ValueChanged<List<FoodEntry>>? onLogged}) =>
+    _sheet<bool>(context, (_) => _RecipeSheet(recipe: recipe, meal: meal, onLogged: onLogged));
 
 class _RecipeSheet extends StatefulWidget {
-  const _RecipeSheet({required this.recipe, required this.meal});
+  const _RecipeSheet({required this.recipe, required this.meal, this.onLogged});
+
+  final ValueChanged<List<FoodEntry>>? onLogged;
 
   final Recipe recipe;
   final Meal meal;
@@ -818,29 +821,6 @@ class _RecipeSheetState extends State<_RecipeSheet> {
       ),
       const SizedBox(height: 12),
       _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)),
-      const SizedBox(height: 18),
-      PrimaryButton(
-        label: t.logFood,
-        onTap: () {
-          final added = fit.logRecipe(Recipe(id: r.id, name: r.name, items: items), meal: _meal, factor: _factor);
-          Navigator.of(context).pop(true);
-          if (added.isEmpty) return;
-          HapticFeedback.lightImpact();
-          showNotchToast(
-            context,
-            t.loggedToast(mealInSentence(_meal)),
-            subtitle: r.name,
-            icon: PhosphorIconsFill.forkKnife,
-            accent: context.gc.accent,
-            action: t.undo,
-            onTap: () {
-              for (final e in added) {
-                fit.removeEntry(e.id);
-              }
-            },
-          );
-        },
-      ),
       const SizedBox(height: 8),
       if (!_own)
         Center(
@@ -867,7 +847,30 @@ class _RecipeSheetState extends State<_RecipeSheet> {
             }, color: gc.textSecondary),
           LinkButton(t.delete, onTap: _delete, color: gc.danger),
         ]),
-    ]);
+    ], footer: PrimaryButton(
+        label: t.logFood,
+        onTap: () async {
+          if (!await _sureAmount(context, kcal: total.kcal * _factor) || !context.mounted) return;
+          final added = fit.logRecipe(Recipe(id: r.id, name: r.name, items: items), meal: _meal, factor: _factor);
+          Navigator.of(context).pop(true);
+          if (added.isEmpty) return;
+          if (widget.onLogged case final tell?) return tell(added);
+          HapticFeedback.lightImpact();
+          showNotchToast(
+            context,
+            t.loggedToast(mealInSentence(_meal)),
+            subtitle: r.name,
+            icon: PhosphorIconsFill.forkKnife,
+            accent: context.gc.accent,
+            action: t.undo,
+            onTap: () {
+              for (final e in added) {
+                fit.removeEntry(e.id);
+              }
+            },
+          );
+        },
+      ));
   }
 }
 
@@ -1065,7 +1068,7 @@ Future<void> showDishEditor(BuildContext context, {Recipe? recipe, Meal? meal}) 
       isScrollControlled: true,
       enableDrag: false,
       backgroundColor: Colors.transparent,
-      builder: (_) => _DishEditor(recipe: recipe, meal: meal ?? fit.defaultMeal),
+      builder: (_) => _DishEditor(recipe: recipe, meal: meal ?? fit.openMeal),
     );
 
 Future<String?> _pickRecipePhoto(BuildContext context, VoidCallback? onRemove) async {

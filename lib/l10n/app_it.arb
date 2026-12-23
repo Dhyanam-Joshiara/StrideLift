@@ -1940,7 +1940,6 @@
   "shakeUntag": "Non è uno shake",
   "proteinSource": "Fonte di proteine",
   "proteinMixedShort": "Mista",
-  "fillDay": "Completa la giornata · {amount}",
   "leftAfterKcal": "Ti resteranno {kcal}",
   "leftAfterBoth": "Ti resteranno {kcal} e {grams} g di proteine",
   "leftAfterOver": "{kcal} oltre il tuo obiettivo",

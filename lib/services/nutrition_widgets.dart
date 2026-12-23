@@ -154,7 +154,7 @@ class NutritionWidgets {
           title: t.macroProtein,
           icon: PhosphorIconsFill.lightning,
           tone: gc.protein,
-          goal: '/ ${g.protein} g',
+          goal: g.protein > 0 ? '/ ${g.protein} g' : 'g',
           pill: shake == null ? t.widgetPickShake : '+ $step g',
           message: off,
           framed: framed,

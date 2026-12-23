@@ -19,7 +19,6 @@ dishSave
 entryDay
 favFoodsEmpty
 favFoodsHint
-fillDay
 foodCategory
 fromPlan
 kcalFromMacros

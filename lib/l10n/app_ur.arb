@@ -1545,7 +1545,6 @@
   "nextMoreReps": "وہی وزن، ایک ریپ زیادہ",
   "nextAddSet": "ایک اور سیٹ",
   "nextAmrap": "آخری سیٹ: جتنے ہو سکیں",
-  "fillDay": "اپنا دن بھرو · {amount}",
   "leftAfterKcal": "تمہارے پاس {kcal} باقی رہیں گی",
   "leftAfterBoth": "تمہارے پاس {kcal} اور {grams} گرام پروٹین باقی رہے گا",
   "leftAfterOver": "ہدف سے {kcal} زیادہ",

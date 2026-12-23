@@ -1545,7 +1545,6 @@
   "nextMoreReps": "वही वज़न, एक रेप और",
   "nextAddSet": "एक सेट और",
   "nextAmrap": "आख़िरी सेट: जितने हो सकें",
-  "fillDay": "अपना दिन पूरा करें · {amount}",
   "leftAfterKcal": "आपके पास {kcal} बचेंगी",
   "leftAfterBoth": "आपके पास {kcal} और {grams} ग्रा प्रोटीन बचेगा",
   "leftAfterOver": "लक्ष्य से {kcal} ज़्यादा",

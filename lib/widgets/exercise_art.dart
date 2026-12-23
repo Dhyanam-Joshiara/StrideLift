@@ -27,6 +27,12 @@ IconData? sportIcon(String id) => switch (kSportIcons[id]) {
       'waves' => PhosphorIconsRegular.waves,
       'musicNotes' => PhosphorIconsRegular.musicNotes,
       'golf' => PhosphorIconsRegular.golf,
+      'personSimpleTaiChi' => PhosphorIconsRegular.personSimpleTaiChi,
+      'sun' => PhosphorIconsRegular.sun,
+      'cricket' => PhosphorIconsRegular.cricket,
+      'usersThree' => PhosphorIconsRegular.usersThree,
+      'musicNotesPlus' => PhosphorIconsRegular.musicNotesPlus,
+      'personArmsSpread' => PhosphorIconsRegular.personArmsSpread,
       _ => null,
     };
 

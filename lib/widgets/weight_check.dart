@@ -28,6 +28,9 @@ Future<bool?> _ask(BuildContext context, {required String title, String body = '
       ]),
     );
 
+Future<bool> looksRight(BuildContext context, {required String title, String body = ''}) async =>
+    await _ask(context, title: title, body: body, yes: t.wrongFix, no: t.wrongKeep) == false;
+
 Future<double?> checkedWeight(BuildContext context, double kg, {bool weighIn = false}) async {
   if (fit.weightConfirmed(kg)) return kg;
   final other = unitSlipKg(kg, fit.profile.heightCm, lb: fit.isLb);
@@ -38,6 +41,12 @@ Future<double?> checkedWeight(BuildContext context, double kg, {bool weighIn = f
         title: t.wrongUnit(meant), yes: t.wrongUnitYes(meant), no: t.wrongUnitNo('$typed ${fit.units}'));
     if (yes == null) return null;
     if (yes) return other;
+    fit.keepWeight(kg);
+    return kg;
+  }
+  if (kg < 25 || kg > 250) {
+    final sure = await looksRight(context, title: kg < 25 ? t.lowTitle : t.highTitle, body: fit.weightLabel(kg));
+    if (!sure) return null;
     fit.keepWeight(kg);
     return kg;
   }

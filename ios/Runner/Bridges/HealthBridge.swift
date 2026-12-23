@@ -413,6 +413,9 @@ enum HealthBridge {
     case "surfing": return .surfingSports
     case "dance": return .socialDance
     case "golf": return .golf
+    case "cricket": return .cricket
+    case "pilates": return .pilates
+    case "aerobics": return .cardioDance
     default: return .other
     }
   }

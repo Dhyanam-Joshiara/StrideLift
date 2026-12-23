@@ -81,6 +81,29 @@ After 14 days, with at least four weigh-ins over ten days, the real change is co
 - Nothing changes without a tap. After "Change it" or "Not now" the app waits another 14 days.
 - When health answers or weight no longer allow a cut, the app offers the amount that keeps weight steady right away.
 
+## Before the app knows you
+
+Until a person gives sex, age, height and weight, or types an own calorie number, there is no goal: the Food page, widgets, medals, recap, reports and "What we noticed" show only what was eaten. The water goal is then a general 2.5 L, not one worked out from a guessed weight. In My plan every question has its own page, and only "Next" moves on.
+
+Each protein idea stays under a sixth of the day's calories, so any three of them take at most half the day. Bigger usual portions are made smaller.
+
+## Calories of sports
+
+Calories are MET x body weight x hours. Values follow the Compendium of Physical Activities (Ainsworth and others, 2011) for normal, social play.
+
+| Sport | MET | Taken from |
+|---|---|---|
+| Yoga | 2.5 | Hatha yoga |
+| Surya Namaskar | 3.3 | Surya Namaskar |
+| Pilates | 3.0 | Pilates, general |
+| Cricket | 4.8 | Batting, bowling, fielding |
+| Kho kho | 5.8 | No own entry. Running and tagging games played by adults |
+| Kabaddi | 6.3 | No own entry. Touch rugby |
+| Zumba and aerobics | 7.3 | Aerobic dance, general |
+| Skipping rope | 8.8 | Slow pace, because most people pause between rounds |
+
+Skipping counts as a sport when it is logged on its own. Inside a workout it stays a warm-up.
+
 ## What it cannot know
 
 - Real needs differ between people with the same numbers, often by 10 percent or more.

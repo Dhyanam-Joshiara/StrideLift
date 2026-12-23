@@ -47,6 +47,9 @@ mixin HealthState on FitCore, LibraryState {
     'surfing',
     'dance',
     'golf',
+    'yoga',
+    'cricket',
+    'pilates',
   ];
 
   Future<bool> setHcWrite(bool on) async {
@@ -86,6 +89,7 @@ mixin HealthState on FitCore, LibraryState {
   String healthWorkoutType(LoggedSession s) {
     if (s.exercises.isEmpty || s.exercises.any((e) => countsForMuscles(e.id))) return 'strength';
     final id = s.exercises.first.id.toLowerCase();
+    if (id == 'surya-namaskar') return 'yoga';
     if (kSportIcons.containsKey(id)) return id;
     bool has(List<String> words) => words.any(id.contains);
     if (has(['treadmill'])) return 'treadmill';

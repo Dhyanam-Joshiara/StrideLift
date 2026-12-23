@@ -866,7 +866,7 @@ class KcalWidgetView extends StatelessWidget {
               ),
               Text('${value.round()}',
                   style: TextStyle(fontFamily: _kDisplay, fontSize: 11, fontWeight: FontWeight.w800, color: gc.text)),
-              Text(' / $target g',
+              Text(target > 0 ? ' / $target g' : ' g',
                   style: TextStyle(
                       fontFamily: _kBody, fontSize: 10, fontWeight: FontWeight.w600, color: gc.textTertiary)),
             ]),
@@ -896,15 +896,15 @@ class KcalWidgetView extends StatelessWidget {
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text('${left.abs()}',
+                      child: Text('${goal > 0 ? left.abs() : kcal}',
                           style: TextStyle(
                               fontFamily: _kDisplay,
                               fontSize: 25,
                               height: 1.05,
                               fontWeight: FontWeight.w800,
-                              color: left < 0 ? gc.danger : gc.text)),
+                              color: left < 0 && goal > 0 ? gc.danger : gc.text)),
                     ),
-                    Text(left < 0 ? t.kcalOver : sentenceCase(t.kcalRemaining),
+                    Text(goal <= 0 ? t.kcalEaten : left < 0 ? t.kcalOver : sentenceCase(t.kcalRemaining),
                         style: TextStyle(
                             fontFamily: _kBody, fontSize: 9.5, fontWeight: FontWeight.w700, color: gc.textSecondary)),
                   ]),
@@ -925,7 +925,7 @@ class KcalWidgetView extends StatelessWidget {
                                 style: TextStyle(
                                     fontFamily: _kDisplay, fontSize: 18, fontWeight: FontWeight.w800, color: gc.text)),
                             Flexible(
-                              child: Text(' / $goal $unit',
+                              child: Text(goal > 0 ? ' / $goal $unit' : ' $unit',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(

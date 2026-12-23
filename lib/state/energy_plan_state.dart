@@ -53,6 +53,23 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     planCardHidden = raw is Map && raw['hidden'] == true;
   }
 
+  void saveFirstWeight([double? kg]) {
+    final v = kg ?? profile.weightKg;
+    if (!bodyKnown || bodyweight.isNotEmpty || v <= 0) return;
+    addBodyweight(v);
+  }
+
+  void confirmBody(double kg) {
+    bodyKnown = true;
+    if (bodyweight.isEmpty) return saveFirstWeight(kg);
+    _planSaved();
+  }
+
+  void bodyStillOpen() {
+    bodyKnown = false;
+    _planSaved();
+  }
+
   void _planSaved() {
     _persist();
     notifyListeners();
@@ -140,6 +157,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
 
   void useEnergyPlan(EnergyInput input, {PlanOption? option, bool hideNumbers = false}) {
     keepGoalHistory(() {
+      bodyKnown = true;
       final now = DateTime.now();
       final last = latestBodyweight;
       if (last == null || (last.kg - input.weightKg).abs() >= 0.05) addBodyweight(input.weightKg);

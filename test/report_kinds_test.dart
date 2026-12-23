@@ -31,6 +31,7 @@ void main() {
     fit.setUnits('kg');
     setAppLanguage('en');
     fit.nutritionBeta = true;
+    fit.bodyKnown = true;
   });
 
   void lift(int daysAgo, double kg, {String note = ''}) {

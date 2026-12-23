@@ -1,6 +1,7 @@
 import '../catalog/exercise_aliases.dart';
-import '../catalog/exercise_catalog.dart' show kFilterMuscles;
+import '../catalog/exercise_catalog.dart' show kExercises, kFilterMuscles;
 import '../models/exercise.dart';
+import 'near_words.dart';
 
 const _stop = {'the', 'a', 'an', 'with', 'on', 'to', 'and', 'or', 'in', 'for', 'v', 'var'};
 
@@ -88,7 +89,7 @@ ExerciseFilter exerciseSearch(String query) {
       if (folded.length > 2 && (_fold(muscleLabel(m)).startsWith(folded) || _fold(m).startsWith(folded))) m,
   };
 
-  return (e) {
+  bool strict(Exercise e) {
     if (muscles.contains(e.primary)) return true;
     final label = exerciseName(e);
     if (e.name.toLowerCase().contains(plain) || label.toLowerCase().contains(plain)) return true;
@@ -102,7 +103,22 @@ ExerciseFilter exerciseSearch(String query) {
         _hasWords(words, label) ||
         e.aliases.any((a) => _hasWords(words, a)) ||
         (kExerciseAliases[e.name]?.any((a) => _hasWords(words, a)) ?? false);
-  };
+  }
+
+  if (words.every((w) => w.length < 4) || kExercises.any(strict)) return strict;
+  final typed = [for (final w in key.split(' ')) if (w.isNotEmpty) w];
+  return (e) =>
+      strict(e) ||
+      _nearlyHasWords(typed, e.name) ||
+      _nearlyHasWords(typed, exerciseName(e)) ||
+      e.aliases.any((a) => _nearlyHasWords(typed, a));
+}
+
+bool _nearlyHasWords(List<String> query, String name) {
+  final words = _wordsOf(name);
+  final joined = [for (var i = 1; i < words.length; i++) words[i - 1] + words[i]];
+  return query.every((q) =>
+      words.any((w) => w.startsWith(_stem(q)) || oneSlip(q, w)) || joined.any((w) => w.startsWith(q) || oneSlip(q, w)));
 }
 
 bool _sameEquipment(Set<String> q, Set<String> c) {

@@ -44,6 +44,7 @@ void main() {
     fit.resetAllData();
     fit.forgetPlanSafety();
     fit.onboarded = true;
+    fit.bodyKnown = true;
     fit.gamification = false;
     fit.setLanguage('en');
     WellReminders.instance.enabled = false;

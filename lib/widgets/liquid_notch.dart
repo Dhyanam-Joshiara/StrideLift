@@ -462,18 +462,19 @@ class _ToastHostState extends State<_ToastHost> {
     super.dispose();
   }
 
-  static double _extraFor(_ToastRequest r) {
+  static double _extraFor(_ToastRequest r, TextScaler scaler) {
     final sub = r.subtitle;
     if (sub == null || sub.isEmpty) return 0;
-    final room = 307 - 26 - (r.icon == null ? 0 : 46) - (r.action == null ? 0 : 60);
+    final room = 307 - 26 - (r.icon == null ? 0 : 46) - (r.action == null ? 0 : scaler.scale(60));
     final painter = TextPainter(
       text: TextSpan(text: sub, style: _ToastContent.subStyle),
       textDirection: TextDirection.ltr,
       maxLines: 3,
+      textScaler: scaler,
     )..layout(maxWidth: room.toDouble());
     final lines = painter.computeLineMetrics().length.clamp(1, 3);
     painter.dispose();
-    return (lines - 1) * 14.0;
+    return (lines - 1) * scaler.scale(14) + math.max(0, scaler.scale(30) - 30);
   }
 
   static Rect sourceFor(MediaQueryData media, double width) {
@@ -507,7 +508,7 @@ class _ToastHostState extends State<_ToastHost> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final source = sourceFor(media, constraints.maxWidth);
-              final extra = _extraFor(widget.request);
+              final extra = _extraFor(widget.request, media.textScaler);
               return Align(
                 alignment: Alignment.topCenter,
                 child: SizedBox(

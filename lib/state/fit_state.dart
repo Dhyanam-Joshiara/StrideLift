@@ -1141,6 +1141,7 @@ class FitState extends FitCore
     if (map['exPins'] case final List pins) exPins = [...pins.whereType<String>()];
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
+    bodyKnown = map['bodyKnown'] as bool? ?? true;
     favorites
       ..clear()
       ..addAll(((map['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));

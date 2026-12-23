@@ -14,17 +14,22 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'calendar_card.dart' show planTitleOn;
 import 'glass.dart';
+import 'liquid_notch.dart';
+import 'nutrition_art.dart' show NutritionColors;
 import 'split_names.dart';
 import 'svg_icon.dart';
 import 'ui_kit.dart';
 
 class LogTile {
-  const LogTile(this.icon, this.label, this.onTap, {this.value});
+  const LogTile(this.icon, this.label, this.onTap, {this.value, this.onHold, this.hint, this.holdHint});
 
   final IconData icon;
   final String label;
   final String? value;
   final VoidCallback onTap;
+  final VoidCallback? onHold;
+  final String? hint;
+  final String? holdHint;
 }
 
 class TileGrid extends StatelessWidget {
@@ -64,8 +69,13 @@ class TileGrid extends StatelessWidget {
       button: true,
       label: showValues ? '${tile.label}, ${value ?? t.addTitle}' : tile.label,
       excludeSemantics: true,
+      onTap: tile.onTap,
+      onLongPress: tile.onHold,
+      onTapHint: tile.hint,
+      onLongPressHint: tile.holdHint,
       child: Pressable(
         onTap: tile.onTap,
+        onLongPress: tile.onHold,
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 13, 10, 12),
           decoration: BoxDecoration(color: color ?? gc.bgRaised, borderRadius: BorderRadius.circular(14)),
@@ -84,6 +94,17 @@ class TileGrid extends StatelessWidget {
   }
 }
 
+void _oneGlass(BuildContext context, DateTime day) {
+  HapticFeedback.lightImpact();
+  final sip = fit.addGlass(day);
+  showNotchToast(context, t.waterAdded(fit.waterLabel(sip.ml)),
+      subtitle: t.waterHold,
+      icon: PhosphorIconsFill.drop,
+      accent: context.gc.water,
+      action: t.undo,
+      onTap: () => fit.removeWaterSip(sip));
+}
+
 List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false}) {
   final today = todayDate();
   final isToday = day == today;
@@ -91,6 +112,11 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
         if (inSheet) Navigator.of(context).pop();
         act();
       };
+  void waterSheet() {
+    fit.setNutritionDay(day);
+    showWaterSheet(context);
+  }
+
   final food = fit.totalOn(day);
   final water = fit.waterOn(day);
   final hours = fit.sleepHoursOn(day);
@@ -104,10 +130,12 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
         fit.goNutritionTab();
         fit.setNutritionDay(day);
       }), value: food.isEmpty ? null : '${groupedInt(fit.energyOf(food.kcal))} ${fit.energyUnit}'),
-      LogTile(PhosphorIconsRegular.drop, sentenceCase(t.waterLabel), open(() {
-        fit.setNutritionDay(day);
-        showWaterSheet(context);
-      }), value: water == 0 ? null : fit.waterLabel(water)),
+      LogTile(PhosphorIconsRegular.drop, sentenceCase(t.waterLabel),
+          inSheet ? open(waterSheet) : () => _oneGlass(context, day),
+          value: water == 0 ? null : fit.waterLabel(water),
+          onHold: inSheet ? null : waterSheet,
+          hint: inSheet ? null : t.waterOneMore(fit.waterLabel(fit.activeGoals.glassMl)),
+          holdHint: inSheet ? null : t.waterOptions),
     ],
     LogTile(PhosphorIconsRegular.moon, t.wellSleep,
         open(() => showSleepSheet(context, entry: fit.sleepOn(day), day: day)),

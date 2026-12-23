@@ -13,6 +13,8 @@ import '../widgets/plan_parts.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 
+enum _Fact { sex, age, height, weight }
+
 enum PlanStep { goal, you, move, train, years, target, style, health, result }
 
 class PlanSteps extends StatefulWidget {
@@ -43,6 +45,15 @@ class _PlanStepsState extends State<PlanSteps> {
   int? _protein;
   int? _fatGrams;
   bool? _hide;
+  final Set<_Fact> _open = fit.bodyKnown ? {} : {..._Fact.values};
+  bool _asking = !fit.bodyKnown;
+
+  void _given(_Fact fact) {
+    if (!mounted) return;
+    _open.remove(fact);
+    if (_asking && fit.bodyKnown) fit.bodyStillOpen();
+    setState(() {});
+  }
 
   @override
   void initState() {
@@ -118,6 +129,7 @@ class _PlanStepsState extends State<PlanSteps> {
 
   bool get _ready => switch (_step) {
         PlanStep.goal => _goal != null,
+        PlanStep.you => _open.isEmpty,
         PlanStep.move => _move != null,
         PlanStep.style => _style != null,
         PlanStep.health => _said != null,
@@ -128,6 +140,10 @@ class _PlanStepsState extends State<PlanSteps> {
     if (!_ready) return;
     HapticFeedback.selectionClick();
     if (_step == PlanStep.result) return _use();
+    if (_step == PlanStep.you) {
+      _asking = false;
+      fit.confirmBody(_kg);
+    }
     final next = _steps[_steps.indexOf(_step) + 1];
     if (next == PlanStep.result) _resetNumbers();
     _show(next);
@@ -157,8 +173,8 @@ class _PlanStepsState extends State<PlanSteps> {
   }
 
   void _pick(VoidCallback set) {
-    set();
-    _next();
+    HapticFeedback.selectionClick();
+    setState(set);
   }
 
   @override
@@ -228,7 +244,7 @@ class _PlanStepsState extends State<PlanSteps> {
             enabled: _ready,
             child: PrimaryButton(
               label: !_ready
-                  ? t.epPickOne
+                  ? (_step == PlanStep.you ? t.epFillIn : t.epPickOne)
                   : switch (_step) {
                       PlanStep.result => t.epUse,
                       PlanStep.health => t.epSeePlan,
@@ -246,7 +262,7 @@ class _PlanStepsState extends State<PlanSteps> {
 
   (String, String) _head() => switch (_step) {
         PlanStep.goal => (t.epGoalQ, t.epGoalWhy),
-        PlanStep.you => (t.epYouQ, t.epYouWhy),
+        PlanStep.you => (_asking ? t.epYouNew : t.epYouQ, t.epYouWhy),
         PlanStep.move => (t.epMoveQ, t.epMoveWhy),
         PlanStep.train => (t.epTrainQ, fit.trainingFromLog ? t.epTrainLog : t.epTrainWhy),
         PlanStep.years => (t.epYearsQ, t.epYearsWhy),
@@ -296,14 +312,8 @@ class _PlanStepsState extends State<PlanSteps> {
         PlanStep.target => _targetPage(gc),
         PlanStep.style => [
             _choices([
-              for (final (s, name) in [
-                (EatStyle.anything, t.epStyleAnything),
-                (EatStyle.vegetarian, t.epStyleVegetarian),
-                (EatStyle.eggs, t.epStyleEggs),
-                (EatStyle.vegan, t.epStyleVegan),
-                (EatStyle.jain, t.epStyleJain),
-              ])
-                OptionItem(name, selected: _style == s, onTap: () => _pick(() => _style = s)),
+              for (final s in EatStyle.values)
+                OptionItem(eatStyleName(s), selected: _style == s, onTap: () => _pick(() => _style = s)),
             ]),
           ],
         PlanStep.health => _health(gc),
@@ -366,6 +376,14 @@ class _PlanStepsState extends State<PlanSteps> {
 
   List<Widget> _you(GymColors gc) {
     final p = fit.profile;
+    final sexGiven = !_open.contains(_Fact.sex);
+    void sex(String v) {
+      fit.updateProfile(sex: v);
+      _given(_Fact.sex);
+    }
+
+    String shown(_Fact fact, String value) => _open.contains(fact) ? t.addTitle : value;
+
     return [
       _lines(gc, [
         ConstrainedBox(
@@ -383,20 +401,25 @@ class _PlanStepsState extends State<PlanSteps> {
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerEnd,
                   child: SegToggle([
-                    SegOption(t.male, p.sex == 'male', () => setState(() => fit.updateProfile(sex: 'male'))),
-                    SegOption(t.female, p.sex == 'female', () => setState(() => fit.updateProfile(sex: 'female'))),
+                    SegOption(t.male, sexGiven && p.sex == 'male', () => sex('male')),
+                    SegOption(t.female, sexGiven && p.sex == 'female', () => sex('female')),
                   ]),
                 ),
               ),
             ]),
           ),
         ),
-        _line(gc, sentenceCase(t.ageLabel), '${p.age}', () => editAge(context).then((_) => _refresh())),
-        _line(gc, sentenceCase(t.heightLabel), fit.heightLabel(p.heightCm),
-            () => editHeight(context).then((_) => _refresh())),
-        _line(gc, sentenceCase(t.weightLabel), fit.weightLabel(_kg), () async {
+        _line(gc, sentenceCase(t.ageLabel), shown(_Fact.age, '${p.age}'), () async {
+          if (await editAge(context)) _given(_Fact.age);
+        }),
+        _line(gc, sentenceCase(t.heightLabel), shown(_Fact.height, fit.heightLabel(p.heightCm)), () async {
+          if (await editHeight(context)) _given(_Fact.height);
+        }),
+        _line(gc, sentenceCase(t.weightLabel), shown(_Fact.weight, fit.weightLabel(_kg)), () async {
           final v = await _askKg(t.weightLabel, _kg);
-          if (v != null && mounted) setState(() => _kg = v);
+          if (v == null || !mounted) return;
+          _kg = v;
+          _given(_Fact.weight);
         }),
         _line(gc, t.epBodyFat, _fat == null ? t.epBodyFatNone : '${fmt(_fat!)} %', () async {
           final v = await askRuler(context,
@@ -412,10 +435,6 @@ class _PlanStepsState extends State<PlanSteps> {
         }),
       ]),
     ];
-  }
-
-  void _refresh() {
-    if (mounted) setState(() {});
   }
 
   List<Widget> _training(GymColors gc) => [

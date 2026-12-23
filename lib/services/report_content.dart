@@ -194,7 +194,8 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
     final total = fit.totalOn(d);
     final budget = fit.kcalBudgetOn(d);
     if (budget > 0 && (total.kcal - budget).abs() <= budget * 0.1) onTarget++;
-    if (total.protein >= fit.goalsFor(d).protein) protein++;
+    final goal = fit.goalsFor(d).protein;
+    if (goal > 0 && total.protein >= goal) protein++;
     fiber += total.fiber;
   }
   final rest = fit.restGoals;
@@ -208,10 +209,12 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
       RepStat('${f.fat.round()} g', t.macroFat.toUpperCase()),
     ]),
     RepPairs([
-      (t.reportGoalsLabel, _goalLine(fit.activeGoals)),
+      if (fit.foodGoalKnown) (t.reportGoalsLabel, _goalLine(fit.activeGoals)),
       if (rest != null) (t.reportGoalsRest, _goalLine(rest)),
-      (t.reportKcalOnTarget, '$onTarget / ${days.length}'),
-      (t.reportProteinMet, '$protein / ${days.length}'),
+      if (fit.foodGoalKnown) ...[
+        (t.reportKcalOnTarget, '$onTarget / ${days.length}'),
+        (t.reportProteinMet, '$protein / ${days.length}'),
+      ],
       if (fiber > 0) (t.fiberLabel, '${(fiber / days.length).round()} g'),
       if (f.waterMl > 0) (sentenceCase(t.waterLabel), fit.waterLabel(f.waterMl)),
     ]),

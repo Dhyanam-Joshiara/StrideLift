@@ -1937,7 +1937,6 @@
   "shakeUntag": "Geen shake",
   "proteinSource": "Eiwitbron",
   "proteinMixedShort": "Gemengd",
-  "fillDay": "Vul je dag aan · {amount}",
   "leftAfterKcal": "Je houdt {kcal} over",
   "leftAfterBoth": "Je houdt {kcal} en {grams} g eiwit over",
   "leftAfterOver": "{kcal} boven je doel",

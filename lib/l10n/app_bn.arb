@@ -1551,7 +1551,6 @@
   "nextMoreReps": "একই ওজন, আরও একটা রেপ",
   "nextAddSet": "আরও একটা সেট",
   "nextAmrap": "শেষ সেট: যত পারো",
-  "fillDay": "তোমার দিন পূরণ করো · {amount}",
   "leftAfterKcal": "তোমার {kcal} বাকি থাকবে",
   "leftAfterBoth": "তোমার {kcal} আর {grams} গ্রা প্রোটিন বাকি থাকবে",
   "leftAfterOver": "লক্ষ্যের চেয়ে {kcal} বেশি",

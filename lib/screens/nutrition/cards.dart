@@ -12,6 +12,7 @@ class _HeroCard extends StatelessWidget {
     final burned = fit.burnedOn(day);
     final budget = fit.kcalBudgetOn(day);
     final left = fit.energyOf(budget) - fit.energyOf(total.kcal);
+    final known = fit.foodGoalKnown;
     Widget side(IconData icon, Color color, String value, String label) => Expanded(
           child: Column(children: [
             Icon(icon, size: 16, color: color),
@@ -32,14 +33,16 @@ class _HeroCard extends StatelessWidget {
               textBaseline: TextBaseline.alphabetic,
               children: [
                 RollingText('${value.round()}', style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
-                Text('/${goal}g', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                Text(known ? '/${goal}g' : ' g', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               ],
             ))),
-            const SizedBox(height: 7),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: MacroTrack(pct: goal <= 0 ? 0 : value / goal, color: color),
-            ),
+            if (known) ...[
+              const SizedBox(height: 7),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: MacroTrack(pct: goal <= 0 ? 0 : value / goal, color: color),
+              ),
+            ],
             const SizedBox(height: 7),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               Icon(icon, size: 13, color: color),
@@ -72,7 +75,21 @@ class _HeroCard extends StatelessWidget {
           ]),
           const SizedBox(height: 10),
         ],
-        if (fit.trackerOn(Tracker.calories))
+        if (fit.trackerOn(Tracker.calories) && !known)
+          Column(children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+                RollingText('${fit.energyOf(total.kcal)}',
+                    style: AppTheme.f(40, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+                const SizedBox(width: 6),
+                Text(fit.energyUnit, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
+              ])),
+            ),
+            const SizedBox(height: 2),
+            Text(t.kcalEaten, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+          ])
+        else if (fit.trackerOn(Tracker.calories))
           Row(children: [
             side(PhosphorIconsFill.forkKnife, gc.accent, '${fit.energyOf(total.kcal)}', t.kcalEaten),
             CalorieRing(
@@ -579,7 +596,7 @@ class _FatTypesCard extends StatelessWidget {
           legend(gc.sage, t.fatMono, total.mono),
           legend(gc.info, t.fatPoly, total.poly),
         ]),
-        if (of == null) ...[
+        if (of == null && fit.foodGoalKnown) ...[
           const SizedBox(height: 12),
           Text(t.satLimitLine(_g(total.sat), limit),
               style: AppTheme.f(11.5, weight: FontWeight.w600, color: over ? gc.danger : gc.textTertiary)),
@@ -876,7 +893,7 @@ class _ShakeTile extends StatelessWidget {
         ),
       )),
       value: '${protein.round()}',
-      unit: '/ $goal g',
+      unit: goal > 0 ? '/ $goal g' : 'g',
       hint: shake == null ? t.shakeEmpty : t.shakeTapHint(shake.name),
       hintColor: gc.protein,
     );
@@ -2159,7 +2176,7 @@ class _WeekTile extends StatelessWidget {
       title: t.weekAverage,
       value: w == null ? '—' : '${fit.energyOf(w.kcal)}',
       unit: w == null ? '' : t.perDayUnit(fit.energyUnit),
-      lines: w == null ? [t.weekNoData] : [t.weekProteinAvg(w.protein), t.weekDaysOnTarget(w.kcalMet, w.days)],
+      lines: w == null ? [t.weekNoData] : [t.weekProteinAvg(w.protein), if (fit.foodGoalKnown) t.weekDaysOnTarget(w.kcalMet, w.days)],
       chart: w == null
           ? null
           : ValueLineChart(

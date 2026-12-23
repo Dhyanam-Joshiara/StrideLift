@@ -1696,7 +1696,6 @@
   "nextMoreReps": "mismo peso, una repe más",
   "nextAddSet": "una serie más",
   "nextAmrap": "última serie: todas las que puedas",
-  "fillDay": "Completa tu día · {amount}",
   "leftAfterKcal": "Te quedarán {kcal}",
   "leftAfterBoth": "Te quedarán {kcal} y {grams} g de proteína",
   "leftAfterOver": "{kcal} por encima de tu objetivo",

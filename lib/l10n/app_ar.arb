@@ -1937,7 +1937,6 @@
   "shakeUntag": "ليس مشروب بروتين",
   "proteinSource": "مصدر البروتين",
   "proteinMixedShort": "مختلط",
-  "fillDay": "أكمل يومك · {amount}",
   "leftAfterKcal": "سيتبقى لك {kcal}",
   "leftAfterBoth": "سيتبقى لك {kcal} و{grams} غ بروتين",
   "leftAfterOver": "{kcal} فوق هدفك",

@@ -308,7 +308,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
               ),
             ),
             const SizedBox(height: 10),
-            Text(t.mealAiLeft(_energy(_left), _leftProtein),
+            if (fit.foodGoalKnown) Text(t.mealAiLeft(_energy(_left), _leftProtein),
                 style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.35)),
           ] else
             Padding(

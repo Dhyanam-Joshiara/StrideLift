@@ -677,7 +677,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   ({int active, int total, int sec, bool own})? _metKcal(LoggedSession s, LoggedExercise e) {
     final sec = e.sets.fold(0, (sum, x) => sum + (x.sec ?? 0));
     final km = e.sets.fold(0.0, (sum, x) => sum + (x.km ?? 0));
-    final met = e.id == 'outdoor-cycling' ? rideMet(sec > 0 && km > 0 ? km / (sec / 3600) : null) : kSportMets[e.id];
+    final met = e.id == 'outdoor-cycling' ? rideMet(sec > 0 && km > 0 ? km / (sec / 3600) : null) : kSportMets[e.id] ?? (ropeOnly(s) ? kRopeMet : null);
     if (met == null) return null;
     final kg = _weightOn(s.day);
     final own = e.kcal;
@@ -2225,8 +2225,8 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   SplitDay workOf(Iterable<LoggedSession> list) {
     final sets = <String, int>{};
     final sports = <String>{};
-    for (final e in list.expand((s) => s.exercises)) {
-      if (_lifts(e)) {
+    for (final (e, rope) in [for (final s in list) for (final e in s.exercises) (e, ropeOnly(s))]) {
+      if (_lifts(e) && !rope) {
         sets[e.primary] = (sets[e.primary] ?? 0) + e.workingSets.length;
       } else if (exerciseById(e.id)?.kind != 'stretch' && !kStretchIds.contains(e.id)) {
         sports.add(e.id);

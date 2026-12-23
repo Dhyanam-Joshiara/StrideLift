@@ -52,7 +52,7 @@ class _DayPickSheet extends StatefulWidget {
 
 class _DayPickSheetState extends State<_DayPickSheet> {
   static const _common = [
-    'outdoor-run', 'outdoor-walk', 'outdoor-cycling', 'badminton', 'football', 'swim', 'tennis', 'basketball', //
+    'outdoor-run', 'outdoor-walk', 'outdoor-cycling', 'yoga', 'surya-namaskar', 'cricket', 'badminton', 'football', 'swim', //
   ];
 
   late final Set<String> _muscles;
