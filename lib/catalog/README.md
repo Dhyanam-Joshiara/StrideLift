@@ -1,40 +1,45 @@
 # lib/catalog: built-in content
 
-Everything that ships with the app and never changes while it runs: exercises, drawings of the body, medals and ready-made programmes.
+Everything that ships with the app and never changes while it runs: exercises, body drawings, medals, programmes and tips. No user data lives here.
 
-## Exercises
-
-| File | What it does |
-|---|---|
-| `exercise_catalog.dart` | The 515 exercises: id, name, main and secondary muscles, equipment, level, steps and the drawing to use. Also the sports and their icons (`kSportIcons`). |
-| `exercise_aliases.dart` | Other names people use for an exercise, so search and import find it. |
-| `garmin_exercises.dart` | Garmin's numbers for exercises, used to read and write `.fit` files. |
-| `opengym_ids.dart` | openGym's exercise ids, used only when importing an openGym export. |
-| `merged_exercises.dart` | Re-exports the list of duplicate exercises that were joined into one. |
-
-## Programmes
+## Files
 
 | File | What it does |
 |---|---|
-| `program_templates.dart` | Ready-made routines: full body, push pull legs, Arnold, upper lower, StrongLifts, Starting Strength, home and calisthenics progressions. |
+| `exercise_catalog.dart` | The 515 exercises: id, name, main and secondary muscles, equipment, level, steps and drawing. Also the sports and their icons (`kSportIcons`) |
+| `exercise_aliases.dart` | Other names people use for an exercise, so search and import find it |
+| `garmin_exercises.dart` | Garmin's numbers for exercises, used to read and write `.fit` files |
+| `opengym_ids.dart` | openGym's exercise ids, used only when importing an openGym export |
+| `merged_exercises.dart` | Re-exports the list of duplicate exercises joined into one |
+| `program_templates.dart` | Ready-made routines: full body, push pull legs, Arnold, upper lower, StrongLifts, Starting Strength, home and calisthenics |
+| `body_svg.dart`, `body_svg_female.dart` | Outlines of the male and female body, one path per muscle |
+| `body_art.dart` | Picks which of the two to draw |
+| `detailed_muscles.dart` | Finer regions, such as upper chest or side delts |
+| `awards.dart` | Medal categories, names, texts and which medals have picture files |
+| `medal_look.dart` | Metal, shape and icon of each medal |
+| `tips.dart` | The tips for new users, the tour steps and "What's new" |
 
-## Body drawings
+Weekly splits are in `lib/models/split.dart`. A split says *which muscles*, a programme says *which exercises*.
 
-| File | What it does |
-|---|---|
-| `body_svg.dart` | Outline of the male body, one path per muscle. |
-| `body_svg_female.dart` | Outline of the female body. |
-| `body_art.dart` | Picks which of the two to draw. |
-| `detailed_muscles.dart` | Finer regions, such as upper chest or side delts. |
+## Adding an exercise
 
-## Medals
+1. Add an `Exercise(...)` to `exercise_catalog.dart` with a new id that was never used.
+2. Point `art:` at a file in `assets/art/`. Add the drawing if it does not exist, with a licence that allows it, and credit it in [`CREDITS.md`](../../CREDITS.md).
+3. Run `flutter test test/catalog_test.dart`. It checks that drawings exist and that none is left unused.
 
-| File | What it does |
-|---|---|
-| `awards.dart` | Names, texts and pictures of the achievements. |
-| `medal_look.dart` | Metal and shape of each medal. |
+## Adding a medal
 
-## Good to know
+1. Add a value to `AwardId` in `lib/state/awards_state.dart`, and its goal and current value in `awardGoal` and `awardValue`.
+2. Put it in one group of `kAwardGroups` in `awards.dart`.
+3. Add its name, line and "what is missing" text (`awardName`, `awardLine`, and for counted medals the "more to go" case in `medalMissing`), with keys in `lib/l10n/app_en.arb`.
+4. Give it an icon, metal and shape in `medal_look.dart`. No picture is needed: medals without one are painted by `lib/widgets/painted_medal.dart`.
+5. Update the expected count in `test/medals_test.dart` and run it.
 
-- An exercise id is saved in people's history. **Never rename or reuse one.** To join two exercises, add the old id to the list in `packages/sync/lib/merged_exercises.dart`.
-- Weekly splits (push pull legs, two muscles a day and so on) are in `lib/models/split.dart`. A split says *which muscles*, a programme says *which exercises*.
+## Adding a tip
+
+Add a `Tip` to `kTips` in `tips.dart` with `since:` set to the version that brings it, a kind (`tour`, `page` or `fresh` for What's new), a topic, an icon, a title and body from `app_en.arb`, and a `route` if it points to a screen. **Every release needs at least one tip** with its version, or the version listed in `kVersionsWithoutTips`. `test/tips_test.dart` enforces this and checks that every route exists.
+
+## Pitfalls
+
+- An exercise id is saved in people's history. **Never rename or reuse one.** To join two exercises, add the old id to `packages/sync/lib/merged_exercises.dart`.
+- A medal's name in `AwardId` is saved too. Do not rename it.

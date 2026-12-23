@@ -16,8 +16,20 @@ The parts of the food page. Every file is a `part of '../nutrition_screen.dart'`
 | `ai.dart` | The copy-and-paste chatbot helper for meals. |
 | `settings.dart` | Goals, what to track, and the page about nutrition. |
 
+## How it connects
+
+`nutrition_screen.dart` holds the page; these parts draw it and call `lib/state/nutrition_state.dart`. The calorie goal can come from My plan (`lib/screens/energy_plan_screen.dart`).
+
 ## Where the foods come from
 
-`assets/data/foods.tsv` holds about 670 foods, with 112 Indian ones built by [`tools/indian_foods`](../../../tools/indian_foods/README.md). `assets/data/dishes.tsv` holds ready meals made from them, such as a veg thali.
+`assets/data/foods.tsv` holds more than 650 foods, with 112 Indian ones built by [`tools/indian_foods`](../../../tools/indian_foods/README.md). `assets/data/dishes.tsv` holds ready meals made from them, such as a veg thali.
 
 A new food category needs a value in `FoodCat`, a place in `foodCatOrder`, and a name and picture in `food.dart`.
+
+## Adding a food
+
+Indian dishes: add a recipe in `tools/indian_foods/recipes.py` and run the build. Others: add a row to `foods.tsv` (columns in [`assets/README.md`](../../../assets/README.md)) and a picture in `assets/food/`.
+
+## Pitfalls
+
+Saved meals point to food ids, so never change one.

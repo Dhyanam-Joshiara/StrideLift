@@ -1,6 +1,6 @@
 # lib/l10n: languages
 
-Every text the user reads. `app_en.arb` is the source; the other `app_*.arb` files are translations. 22 languages in total.
+Every text the user reads. `app_en.arb` is the source; the other `app_*.arb` files are translations. 22 languages in total: ar, bn, de, en, es, fa, fr, hi, id, it, ja, ko, nl, pl, pt, ru, tr, uk, ur, vi, zh and zh_Hant.
 
 | File | What it is |
 |---|---|
@@ -26,3 +26,15 @@ Every text the user reads. `app_en.arb` is the source; the other `app_*.arb` fil
 4. If you did not translate it everywhere, add the key to `test/pending_translation_keys.txt`. Those languages show English until someone translates it.
 
 Texts StrideLift added are mostly English only for now. Translations are welcome, see [`TRANSLATING.md`](../../TRANSLATING.md).
+
+## Adding a language
+
+1. Copy `app_en.arb` to `app_<code>.arb`, change `@@locale`, and translate `languageName` first.
+2. Run `flutter gen-l10n`, then `flutter test test/i18n_test.dart`.
+
+Full steps: [`TRANSLATING.md`](../../TRANSLATING.md).
+
+## Pitfalls
+
+- Do not commit edits to generated files by hand.
+- Keep `{placeholders}` as they are in every language.

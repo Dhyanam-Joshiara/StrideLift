@@ -10,7 +10,7 @@ Files shipped inside the app. A folder must be listed in `pubspec.yaml` to be in
 | `icon/` | The app icon and its colour variants | StrideLift |
 | `img/` | Logo, default avatar and banner, drinks, recovery pictures | StrideLift logo and avatar, the rest GymMane |
 | `fonts/` | Stride Sans and Stride Display (from Archivo), Nunito for other scripts, and fonts for share cards | SIL Open Font License, see the `*-OFL.txt` files |
-| `badges/`, `badges3d/` | Medals, flat and in layers for spinning | GymMane |
+| `badges/`, `badges3d/` | Pictures for the older medals, flat and in layers for spinning. Newer medals are painted in code | GymMane |
 | `audio/` | Rest alarm, and a silent file that keeps audio ready | GymMane |
 | `seasonal/` | Fairy lights | GymMane |
 | `shaders/` | Medal shine, colour picking and soft edges | GymMane |
@@ -36,3 +36,7 @@ One food per line, values per 100 g, tab separated. Drinks use 100 ml.
 **Never change an id.** Saved meals point to it. Do not edit rows with `cat` = `indian` by hand; change `tools/indian_foods/recipes.py` and run the build.
 
 Keep notes like this one out of the subfolders: every file in them is packed into the app.
+
+## Adding a file
+
+Put it in the folder above that fits, keep it small, note its source and licence in [`CREDITS.md`](../CREDITS.md), and if you make a new folder, list it in `pubspec.yaml`.

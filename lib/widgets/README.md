@@ -23,6 +23,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 |---|---|
 | `split_names.dart` | Names for splits, muscle groups and days. |
 | `today_cards.dart` | The coach line and the card of a run in progress. |
+| `motivation_sheet.dart` | The line of the day, the card offering reminders, and the reminder settings. |
 | `log_sheet.dart` | The + sheet, and the tiles that log food, water, sleep, mood, weight and sports for any day. |
 | `calendar_card.dart` | The calendar with dates, as one week or a month. |
 | `mobility_sheet.dart` | Guided warm-up and cool-down with a timer. |
@@ -71,6 +72,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | File | What it does |
 |---|---|
 | `nutrition_art.dart` | Food pictures, calorie ring, water and shake drawings. |
+| `plan_parts.dart` | Pieces of My plan: the plan card, notes, habits, food ideas and the weight trend. |
 
 ## Routes and sharing
 
@@ -79,6 +81,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `route_view.dart` | Draws a route, its colours and its numbers. |
 | `share_cards.dart`, `share_looks.dart` | Cards to share after a workout. |
 | `report_sheet.dart` | Choosing what goes in a report. |
+| `share_app_row.dart` | Buttons for the share apps that are installed (Instagram, WhatsApp, Snapchat, Reddit). |
 
 ## Celebrations
 
@@ -86,6 +89,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 |---|---|
 | `celebration.dart`, `award_celebration.dart` | Confetti and new medals. |
 | `medal.dart`, `medal_shelf.dart` | Medals, flat and spinning. |
+| `painted_medal.dart` | Draws medals that have no picture file. |
 | `snow.dart`, `fairy_lights.dart` | Seasonal decoration. |
 
 ## Photos and files
@@ -95,6 +99,16 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `photo_source_sheet.dart`, `photo_crop.dart`, `cutout_editor.dart` | Taking, cropping and cutting out photos. |
 | `profile_avatar.dart`, `local_image.dart`, `file_thumb.dart` | Showing a photo from the phone. |
 | `color_pick_sheet.dart` | Choosing any colour. |
+
+## Tips and tour
+
+| File | What it does |
+|---|---|
+| `guide_host.dart` | Sits over the app and shows the tour, "What's new" and the update pop-up when nothing else is in the way. |
+| `tip_cards.dart` | One tip as a row, the news sheet and the hint at the top of a page. |
+| `tour_target.dart` | Marks a widget so the tour can point at it. |
+
+To make the tour point at something new, wrap it in `TourTarget` with the tip's id and add a tour tip in `lib/catalog/tips.dart`.
 
 ## Journal and passes
 
@@ -130,6 +144,10 @@ Pieces used by more than one page. Look here before making a new one, especially
 | File | What it does |
 |---|---|
 | `tool_art.dart`, `recovery_art.dart` | Pictures for calculators and recovery. |
+
+## Pitfalls
+
+Widgets here must work at 320 px wide with text at 1.3, in light and dark.
 
 ## Before adding a widget
 

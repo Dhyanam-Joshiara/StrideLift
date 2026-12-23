@@ -1,0 +1,42 @@
+# lib/services/social: friends, groups and chat
+
+The code that talks to Firebase for friends, groups, challenges and chat, over plain web requests with no Firebase package. It does nothing until the three values in [`lib/social_config.dart`](../../social_config.dart) are filled in, and only on Android.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `social.dart` | `Social.instance`, the one object screens use: joining, saved state, what you share, uploading your weekly numbers, leaving. The three files below are parts of it |
+| `social_people.dart` | Adding friends by code, requests, cheers, blocking, reporting |
+| `social_groups.dart` | Groups, invite codes, members, challenges |
+| `social_chat.dart` | Chat rooms: sending, and asking for new messages on a timer that slows down when quiet |
+| `social_auth.dart` | Google sign-in and the Firebase login tokens |
+| `social_db.dart` | A small client for the Firestore web interface |
+| `social_models.dart` | Friends, groups, messages, limits and friend codes |
+| `social_stats.dart` | The numbers you can share: workouts, minutes, km, streak, medals |
+| `social_error.dart` | The kinds of problem, so screens can say something useful |
+
+## How it works
+
+```mermaid
+graph LR
+  UI[screens/social] --> S[Social]
+  S --> A[social_auth] --> G[Google sign-in]
+  S --> D[social_db] --> FS[(Firestore)]
+  S --> FIT[social_stats reads fit]
+  R[firestore.rules] -. allows or refuses .-> FS
+```
+
+Setup: [`docs/FRIENDS_SETUP.md`](../../../docs/FRIENDS_SETUP.md). Rules: [`firebase/`](../../../firebase/README.md). Tests: `test/social_test.dart` and `test/social_e2e_test.dart`.
+
+## Adding something
+
+1. Add the field or collection here and to `firebase/firestore.rules`. The rules refuse anything they do not list.
+2. Add a rules test in `firebase/test/rules.test.js`.
+3. Publish the rules before releasing the app that needs them.
+
+## Pitfalls
+
+- Limits such as 50 friends, 5 groups, 20 members and 500 characters are in `social_models.dart`; several are also in the rules. Change both.
+- Each read costs part of the free daily quota. Do not poll more often than needed.
+- There are no push notifications for messages.

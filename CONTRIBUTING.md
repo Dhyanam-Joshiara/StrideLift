@@ -9,17 +9,17 @@ StrideLift is based on GymMane by InlitX.
 ## Rules
 
 1. **No ads, no analytics, no StrideLift account.**
-2. **The network is only for backup the user turned on, and for checking for updates.** Logging, coaching and GPS tracking must keep working in flight mode.
+2. **The network is only for checking for updates, and for backup or Friends that the user turned on.** Logging, coaching and GPS tracking must keep working in flight mode.
 
 ## Getting set up
 
 ```bash
 flutter pub get
-flutter test          # 350+ tests, all of them should pass
+flutter test          # all of them should pass
 flutter run
 ```
 
-Requires Flutter 3.41+ (Dart 3.11+). Android only for now.
+Requires Flutter 3.41.9 (Dart 3.11+). Android only for now.
 
 ## Where things live
 

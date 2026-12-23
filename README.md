@@ -1,59 +1,115 @@
-# StrideLift
+<div align="center">
 
-<img src="docs/icon.png" width="96" alt="StrideLift logo" />
+![StrideLift. Track. Motivate. Grow better.](docs/screenshots/banner.png)
 
-A free Android app that keeps lifting, running, food, sleep and mood in one place, and tells you what to train today.
+[![Latest release](https://img.shields.io/github/v/release/Dhyanam-Joshiara/StrideLift?color=1B49D8)](https://github.com/Dhyanam-Joshiara/StrideLift/releases/latest)
+[![Licence GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-FFC933)](LICENSE)
+![Platform Android 7+](https://img.shields.io/badge/platform-Android%207%2B-1B49D8)
 
-**Based on GymMane by InlitX.** StrideLift is a modified version of [GymMane](https://github.com/InlitX/GymMane), changed from December 2026 onwards. Most of the gym and food tracking is their work.
+**[Download for Android](https://github.com/Dhyanam-Joshiara/StrideLift/releases/latest/download/StrideLift-arm64-v8a.apk)** · [What's new](docs/CHANGELOG.md) · [For developers](#for-developers)
 
-## What StrideLift adds
+</div>
 
-- **GPS tracking** for runs, walks, hikes and rides: live distance, pace, kilometre splits, route and a crash-safe recording that survives the app being closed
-- **Guided intervals**: four run plans you can adjust, with spoken cues that work with the screen off
-- **Training load**: fitness against fatigue, so you can see when you are building up too fast
-- **Other sports**, logged with time and distance, with calories estimated from your weight
-- **Sleep and mood** logs with trends
-- **Today's coach**: suggests train, go easy or rest from your sleep, mood, recent training and running load, and says why
-- **Your own split**: two muscles a day, push pull legs, upper lower, full body or your own mix with runs and badminton. Any day can be changed on the day, and a missed workout moves to the next free day
-- **Log anything for any day**: one + button for workouts, food, water, sleep, mood and weight, today or in the past
-- **Warm-up and cool-down** matched to the muscles you train
-- **112 Indian foods** with katori and per-piece portions, from roti and dal to dosa and jalebi, with Hindi names
-- **Google Drive backup** to your own account, in a folder only this app can open
+StrideLift is a free app that keeps workouts, runs, food, sleep, mood and weight in one place, and suggests what to do today. It is made for ordinary people, including people who are just starting.
 
-## Install
+**Based on GymMane by InlitX.** StrideLift is a modified version of [GymMane](https://github.com/InlitX/GymMane), changed from December 2026 onwards. Much of the gym and food tracking is their work.
 
-Download `StrideLift-arm64-v8a.apk` from the [newest release](https://github.com/Dhyanam-Joshiara/StrideLift/releases/latest) and open it on your phone. After that, the app offers updates itself.
+## A look inside
 
-## What comes from GymMane
+| Today | Workout | Exercise | Run |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.webp" width="190" alt="Home with today's plan and logging tiles"> | <img src="docs/screenshots/workout.webp" width="190" alt="Workout in progress with rest timer"> | <img src="docs/screenshots/exercise.webp" width="190" alt="Exercise drawing and the muscles it works"> | <img src="docs/screenshots/run.webp" width="190" alt="Run being recorded with distance, pace and route"> |
 
-- 500+ exercises with animations, a body map, routines, weekly plans, progression and personal records
-- Food, calories, protein, water and supplements, with 500+ foods included
-- Bodyweight, measurements, progress photos, steps and heart rate through Health Connect
-- Import from Strong, Hevy, FitNotes, Garmin and others, and CSV, PDF and zip export
+| Food | My plan | Medals | Progress |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/food.webp" width="190" alt="Food page with Indian dishes"> | <img src="docs/screenshots/plan.webp" width="190" alt="Suggested daily calories"> | <img src="docs/screenshots/medals.webp" width="190" alt="Medals and the three closest ones"> | <img src="docs/screenshots/progress.webp" width="190" alt="Volume, weight and training calendar"> |
 
-## Your data
+Screenshots show made-up sample data.
 
-Everything is stored on the phone. There is no StrideLift account and no StrideLift server. If you turn on Google Drive backup, a copy goes to your own Drive and nowhere else. Once a day the app asks GitHub whether a newer version exists. That sends nothing about you, and you can turn it off under About.
+## What it does for you
 
-## Find your way around
+### Train
+- 500+ exercises with moving drawings, step by step help and a picture of the muscles they work
+- Routines, or a weekly split: push pull legs, upper lower, full body, two muscles a day or your own mix
+- A live workout with a rest timer, your numbers from last time and personal records
+- A guided warm-up and cool-down for the muscles or sport of the day
+- Log a workout for yesterday or any other day. Did something else than planned? Move the planned one
 
-Every folder has its own README.
+### Run
+- GPS tracking for runs, walks, hikes and rides: distance, pace, kilometre splits and route
+- Guided interval plans with spoken cues
+- Badminton, football and other sports, logged by hand
+- Take photos while you record. They stay with that run
+- Export a file that Strava accepts
 
-| Folder | What is inside |
+### Eat
+- Search more than 650 foods, including 112 Indian ones with katori and per-piece portions
+- **My plan** asks a few questions and suggests daily calories, protein, carbs, fat, fiber and water for losing fat, building muscle, gaining weight or staying healthy. It has [safety limits](docs/CALORIE_PLAN.md)
+- Water, supplements, saved meals and recipes
+
+### Rest
+- Sleep and mood logs with trends
+- A short daily suggestion: train, go easy or rest, with the reason
+
+### Stay motivated
+- A line of encouragement on Home
+- Optional reminders. You choose how often, when and about what
+- Tips and a short tour for new users
+- Share a card of your workout to Instagram, WhatsApp, Snapchat or Reddit
+
+### Medals
+- About 100 medals across training, running, sports, food, sleep, mind, recovery and more
+- See which ones you are closest to
+
+## How it is different
+
+| | |
 |---|---|
-| [`lib/`](lib/README.md) | The app: screens, state, services. **Start here** |
-| [`assets/`](assets/README.md) | Pictures, sounds, fonts, the food list |
-| [`test/`](test/README.md) | Automated checks |
-| [`tools/`](tools/README.md) | Scripts that prepare foods and drawings |
-| [`android/`](android/README.md) | Android project, permissions, signing |
-| [`docs/`](docs/README.md) | Design, Google Drive setup, research |
-| [`packages/sync/`](packages/sync/README.md) | Merging data from two devices |
-| [`wear/`](wear/README.md), [`ios/`](ios/README.md) | Watch and iPhone, not tested yet |
-| [`web/`](web/README.md), [`server/`](server/README.md), [`selfhost/`](selfhost/README.md), [`mcp/`](mcp/README.md) | Optional extras from GymMane, not tested yet |
+| Free | No price, no subscription |
+| No ads | No ads and no analytics |
+| No account needed | Open it and start |
+| Your data is yours | Stored on your phone. Export it any time |
+| Open source | Read and change the code under GPL-3.0 |
 
-## Build it
+## Install in 3 steps
 
-Needs Flutter 3.41.9 and Java 17 or newer.
+1. On your phone, download [`StrideLift-arm64-v8a.apk`](https://github.com/Dhyanam-Joshiara/StrideLift/releases/latest/download/StrideLift-arm64-v8a.apk). For an older 32-bit phone, take `armeabi-v7a` from the [release page](https://github.com/Dhyanam-Joshiara/StrideLift/releases/latest).
+2. Open the file. If Android asks, allow your browser or file app to install apps.
+3. Open StrideLift and follow the short setup.
+
+**Updating:** when a new version is out, the app offers it when you open it. You can also go to About and check for updates. Android always asks before installing, and your data stays.
+
+The download is the newest published release. If something on this page is missing in your app, see [the changelog](docs/CHANGELOG.md) for the version that brings it.
+
+## Questions
+
+**Is it really free?** Yes. There is nothing to buy.
+
+**Is my data private?** Your logs stay on your phone. There is no StrideLift account. The app uses the internet to ask GitHub for a newer version (you can switch this off), and for Google Drive backup if you turn it on, which goes to your own Drive.
+
+**Does it work offline?** Yes. Logging, food search, suggestions and GPS tracking need no internet.
+
+**Does it work with Samsung Health?** It can share steps, sleep, heart rate, weight and workouts through Health Connect, which needs **Android 14 or newer**. Open Run & sports to connect. What arrives depends on what the other app shares. Some watch apps do not share with Health Connect yet.
+
+**Is there an iPhone app?** No. The project has iPhone files from GymMane, but StrideLift has never been built or tested on an iPhone. The watch interface is untested too.
+
+**Is this medical advice?** No. Calories, training load and suggestions are estimates. If you have a health condition, are pregnant or are under 18, talk to a doctor.
+
+## Coming soon
+
+- **Friends, groups and chat.** The code is written but switched off until the publisher sets up a free Firebase project ([how](docs/FRIENDS_SETUP.md)). Current downloads do not show it.
+
+## Ideas for later
+
+These are not promises.
+
+- Barcode scanning
+- A tested iPhone and watch version
+- More translations of the newest screens
+
+## For developers
+
+You need Flutter 3.41.9 and Java 17 or newer.
 
 ```
 flutter pub get
@@ -61,7 +117,45 @@ flutter test
 flutter build apk --release --target-platform android-arm64
 ```
 
-Without `android/key.properties` the APK is signed with the debug key. Google Drive backup only works in builds signed with a key you registered. See [docs/DRIVE_SETUP.md](docs/DRIVE_SETUP.md).
+Without `android/key.properties` the APK is signed with the debug key. Google Drive backup only works in builds signed with a key you registered, see [docs/DRIVE_SETUP.md](docs/DRIVE_SETUP.md).
+
+### How it fits together
+
+```mermaid
+graph LR
+  S[lib/screens and lib/widgets] -->|calls| F[lib/state, one object named fit]
+  F -->|redraw| S
+  F --> M[lib/models]
+  F --> C[lib/catalog]
+  F --> V[lib/services]
+  V --> P[Phone storage, GPS, notifications, Health Connect]
+  V --> N[GitHub, Google Drive, Firebase when set up]
+```
+
+### Folder map
+
+Every folder has its own README.
+
+| Folder | What is inside |
+|---|---|
+| [`lib/`](lib/README.md) | The app. **Start here** |
+| [`assets/`](assets/README.md) | Pictures, sounds, fonts, the food list |
+| [`test/`](test/README.md) | Automated checks |
+| [`tools/`](tools/README.md) | Scripts that prepare foods and drawings |
+| [`android/`](android/README.md) | Android project, permissions, signing |
+| [`docs/`](docs/README.md) | Design, setup guides, releasing, research |
+| [`firebase/`](firebase/README.md) | Database rules for friends and chat |
+| [`packages/sync/`](packages/sync/README.md) | Merging data from two devices |
+| [`wear/`](wear/README.md), [`ios/`](ios/README.md) | Watch and iPhone, not tested |
+| [`web/`](web/README.md), [`server/`](server/README.md), [`selfhost/`](selfhost/README.md), [`mcp/`](mcp/README.md) | Optional extras from GymMane, not tested since the fork |
+
+## Contributing
+
+Bug reports and small fixes are welcome. Open an issue before anything big. Read [CONTRIBUTING.md](CONTRIBUTING.md), and [TRANSLATING.md](TRANSLATING.md) to add a language.
+
+## Thanks
+
+[GymMane](https://github.com/InlitX/GymMane) is the base of the app. Exercise drawings come from [Workout Guide](https://github.com/bryllim/workout-guide), [Everkinetic](https://github.com/everkinetic/data) and [Open Exercise Art](https://github.com/AlexMollard/Open-Exercise-Art). The method for Indian recipes comes from [health-app](https://github.com/shivamjaiswal011/health-app). Ideas, not code, came from [openathlete](https://github.com/openathleteorg/openathlete), [Leafit](https://github.com/So1uv/Leafit), [openGym](https://github.com/DuarteSantos8/openGym) and [Plate](https://github.com/acara-app/plate). Full details: [CREDITS.md](CREDITS.md) and [docs/RESEARCH.md](docs/RESEARCH.md).
 
 ## Licence
 
