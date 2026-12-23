@@ -45,6 +45,9 @@ mixin _Groups on _SocialCore, _People {
     if (uid != who) return;
     groups = found;
     if (lost.isNotEmpty) {
+      for (final id in lost) {
+        await _sweepMine(id);
+      }
       _groupIds.removeWhere(lost.contains);
       lost.forEach(_forgetRoom);
       await _db.commit([
@@ -52,6 +55,9 @@ mixin _Groups on _SocialCore, _People {
       ]);
     }
   }
+
+  Future<void> _sweepMine(String id) => _ignore(
+      _SocialCore._gone, () => _deleteAll('groups/$id/messages', where: [('from', 'EQUAL', uid)]));
 
   void _putGroup(SocialGroup g) {
     groups = [
@@ -229,36 +235,36 @@ mixin _Groups on _SocialCore, _People {
 
   @override
   Future<void> _leaveGroup(String id) async {
-    final own = await _db.get('groups/$id/members/$uid');
-    final left = _groupIds.where((x) => x != id).toList();
-    if (own != null) {
+    final me = 'groups/$id/members/$uid';
+    for (var tries = 3; await _db.get(me) != null; tries--) {
+      if (tries == 0) throw const SocialError(SocialProblem.denied);
       final d = await _db.get('groups/$id');
       final g = SocialGroup.read(id, d?.data ?? const {'state': 'off'});
+      String? next;
       if (g.owner == uid) {
         final members = await _db.query('groups/$id/members', limit: 50);
-        final next = (members.where((m) => m.id != uid).toList()
+        next = (members.where((m) => m.id != uid).toList()
               ..sort((a, b) => '${a.data['joined']}'.compareTo('${b.data['joined']}')))
-            .firstOrNull;
+            .firstOrNull
+            ?.id;
         if (next == null || g.state == 'off') {
           await _close(g);
           await _dropGroup(id);
           return;
         }
-        await _db.commit([
-          SocialWrite.patch('groups/$id', {'owner': next.id})
-        ]);
       }
-      await _deleteAll('groups/$id/messages', where: [('from', 'EQUAL', uid)]);
+      await _sweepMine(id);
       await _ignore(
           _SocialCore._gone,
           () => _db.commit([
-                if (g.state == 'on') SocialWrite.patch('groups/$id', {'gone': uid}, adds: const {'count': -1}),
-                SocialWrite.delete('groups/$id/members/$uid'),
+                if (g.state == 'on')
+                  SocialWrite.patch('groups/$id', {'gone': uid, 'owner': ?next}, adds: const {'count': -1}),
+                SocialWrite.delete(me),
               ]));
-      if (await _db.get('groups/$id/members/$uid') != null) throw const SocialError(SocialProblem.denied);
     }
+    await _sweepMine(id);
     await _db.commit([
-      SocialWrite.patch('private/$uid', {'groups': left})
+      SocialWrite.patch('private/$uid', {'groups': _groupIds.where((x) => x != id).toList()})
     ]);
     await _dropGroup(id);
   }

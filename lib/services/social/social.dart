@@ -211,6 +211,7 @@ abstract class _SocialCore extends ChangeNotifier {
 
   Future<SocialError?> act(String key, Future<void> Function() work) async {
     if (!_running.add(key)) return const SocialError(SocialProblem.again);
+    final who = joined ? uid : '';
     notifyListeners();
     try {
       await work();
@@ -224,6 +225,7 @@ abstract class _SocialCore extends ChangeNotifier {
       return SocialError(SocialProblem.failed, '$e');
     } finally {
       _running.remove(key);
+      if (who.isNotEmpty && uid.isEmpty) _clear();
       notifyListeners();
     }
   }
@@ -367,6 +369,7 @@ abstract class _SocialCore extends ChangeNotifier {
         return;
       }
     }
+    final who = uid;
     if (!_running.add('upload')) {
       if (force) _uploadTimer ??= Timer(const Duration(seconds: 5), _uploadLater);
       return;
@@ -380,6 +383,7 @@ abstract class _SocialCore extends ChangeNotifier {
           SocialWrite.patch(path, card,
               stamps: const ['updated'], clear: [for (final k in keys) if (!card.containsKey(k)) k])
         ]);
+        if (uid != who) return;
         _sentCards[path] = text;
         _uploadedAt = _clock();
         _save();
@@ -418,18 +422,22 @@ abstract class _SocialCore extends ChangeNotifier {
         on ? shared.add(key) : shared.remove(key);
         notifyListeners();
         try {
+          while (_running.contains('upload')) {
+            await Future<void>.delayed(const Duration(milliseconds: 50));
+          }
           final card = _cardFor(null);
           await _db.commit([
             SocialWrite.patch('users/$uid', card,
                 stamps: const ['updated'], clear: [for (final k in kSocialShares) if (!card.containsKey(k)) k])
           ]);
-          for (final g in [...groups]) {
-            if (g.state != 'on') continue;
+          for (final id in [..._groupIds]) {
+            final g = groups.where((g) => g.id == id).firstOrNull;
+            if (g != null && g.state != 'on') continue;
             final mine = _cardFor(g);
             await _ignore(
                 _gone,
                 () => _db.commit([
-                      SocialWrite.patch('groups/${g.id}/members/$uid', mine, stamps: const ['updated'], clear: [
+                      SocialWrite.patch('groups/$id/members/$uid', mine, stamps: const ['updated'], clear: [
                         for (final k in const [...kSocialShares, 'chal', 'score']) if (!mine.containsKey(k)) k
                       ])
                     ]));
@@ -463,6 +471,10 @@ abstract class _SocialCore extends ChangeNotifier {
 
   void forget() {
     if (!joined && _auth.uid.isEmpty) return;
+    _clear();
+  }
+
+  void _clear() {
     _uploadTimer?.cancel();
     _uploadTimer = null;
     _forgetChats();

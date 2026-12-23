@@ -69,7 +69,14 @@ Future<http.Response> socialSend(Future<http.Response> Function() send) async {
   }
 }
 
+final _secret = RegExp(r'eyJ[\w-]+(\.[\w-]+)*');
+
 (String, String) socialFault(http.Response r) {
+  final (status, text) = _socialFault(r);
+  return (status, text.replaceAll(_secret, '***'));
+}
+
+(String, String) _socialFault(http.Response r) {
   try {
     var body = jsonDecode(utf8.decode(r.bodyBytes));
     if (body is List && body.isNotEmpty) body = body.first;

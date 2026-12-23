@@ -34,7 +34,9 @@ String? readCode(String text) {
   return found == null ? null : '${found.group(1)}${found.group(2)}';
 }
 
-final _hidden = RegExp('[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]');
+final _hidden = RegExp(
+    '[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f\u1160\u180b-\u180e\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\u2800\u3164\ufeff\uffa0\ufff9-\ufffb]');
+final _seen = RegExp('[^\\s\u200c\u200d\ufe00-\ufe0f]');
 
 String clipText(String s, int most) {
   if (s.length <= most) return s;
@@ -42,8 +44,10 @@ String clipText(String s, int most) {
   return s.substring(0, last >= 0xD800 && last <= 0xDBFF ? most - 1 : most);
 }
 
-String tidyName(String s, [int most = kNameMost]) =>
-    clipText(s.replaceAll(_hidden, '').replaceAll(RegExp(r'\s+'), ' ').trim(), most).trim();
+String tidyName(String s, [int most = kNameMost]) {
+  final name = clipText(s.replaceAll(_hidden, '').replaceAll(RegExp(r'\s+'), ' ').trim(), most).trim();
+  return _seen.hasMatch(name) ? name : '';
+}
 
 String tidyText(String s) => clipText(
         s.replaceAll('\r\n', '\n').replaceAll(_hidden, '').replaceAll(RegExp(r'\n{3,}'), '\n\n').trim(), kTextMost)
@@ -155,7 +159,8 @@ class Friend {
   String get name => card.name;
 
   static Friend? read(String me, String id, Map j) {
-    final users = [for (final u in (j['users'] as List?) ?? const []) '$u'];
+    final list = j['users'];
+    final users = [if (list is List) for (final u in list) '$u'];
     if (users.length != 2 || !users.contains(me)) return null;
     final i = users.first == me ? 1 : 0;
     final mine = j['by'] == me;
@@ -220,6 +225,7 @@ class GroupChallenge {
     final end = DateTime.tryParse('${raw['end']}');
     final metric = SocialMetric.values.where((m) => m.name == raw['metric']).firstOrNull;
     if (start == null || end == null || metric == null || end.isBefore(start)) return null;
+    if (end.difference(start).inDays > kChallengeDaysMost) return null;
     return GroupChallenge(
       id: '${raw['id']}',
       metric: metric,

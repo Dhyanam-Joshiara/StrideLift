@@ -82,6 +82,10 @@ There are no notifications for new messages: they need the paid plan. Messages a
 - **Remove someone**: **Authentication > Users**, find the id from `who`, then **Disable account**. Their app stops working within an hour. Delete `users/ID` to remove their numbers, and the document in `codes` that holds their id.
 - You can read messages in the console, and the join page says so. Only do it when something is reported.
 - Numbers come from each phone, so someone determined can send wrong ones. The rules only refuse impossible values.
+- A report's `text` is sent by the person who reports, so it can be made up. Look at the real message under `place` before you remove anyone.
+- The free limits are shared by everyone. One person with a self-made program can use them up, and Friends then rests until the next day. Disable that account. Firebase App Check is the stronger answer if it keeps happening.
+- Anyone with a group code can join, without a yes from the owner. The owner can remove people, which also changes the code.
+- People only tick that they are 13 or older. Some countries ask for more, for example a parent's consent under 18 in India (DPDP Act) or under 16 in parts of Europe. Check this before you offer the chat to many people.
 - If you put the app on the Play Store, declare the data that Friends collects (name, email for sign-in, messages, fitness numbers), give a web address where people can ask for deletion, and link a privacy policy.
 
 ## Test the rules
