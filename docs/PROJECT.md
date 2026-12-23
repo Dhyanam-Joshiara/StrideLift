@@ -31,10 +31,19 @@ The one place that says where StrideLift stands: what we are building, what was 
 | 12 | Afterwards: a full test as a new user, reported before anything is changed | Waiting for 1 to 11 |
 | 13 | A list of good features from other open source apps | Ready, see [ideas](#ideas-waiting-for-a-decision) |
 
+## Version 1.9.0: picked, starts after 1.8.0
+
+| # | Wish | Status |
+|---|---|---|
+| 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2) | Picked |
+| 2 | Auto-pause for walks and runs, with a switch (idea I3) | Picked |
+| 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4) | Picked |
+
 ## Decisions
 
 | Date | Decision | Why |
 |---|---|---|
+| 23 Dec 2026 | After 1.8.0: one-line meals, auto-pause and a built-in barcode scanner | Picked by the owner from the list of ideas |
 | 23 Dec 2026 | Three quiet layers of backup: a file in `Documents/StrideLift`, Android's own backup, and "Keep app data" when uninstalling | A person lost everything by reinstalling. None of the three needs any setup |
 | 23 Dec 2026 | The app always asks before it restores something | Bringing back the wrong data is as bad as losing it |
 | 23 Dec 2026 | Weight and exercise hints are suggestions. Nothing changes without a tap | The person knows their body better than the app |
@@ -64,14 +73,14 @@ Found, but not decided or not solved yet.
 
 ## Ideas waiting for a decision
 
-Found in other open source apps in December 2026 and checked against our code. None is started.
+Found in other open source apps in December 2026 and checked against our code. Three are picked for 1.9.0, the others wait.
 
 | # | Idea | What people get | From | Work | Watch out |
 |---|---|---|---|---|---|
 | I1 | Step counter with the phone's own sensor | Daily steps on nearly any phone. Today steps need Health Connect | [Leafit](https://github.com/So1uv/Leafit), GPL-3.0 | Medium | A new permission and probably a permanent notification. Some phone brands stop it |
-| I2 | Type a meal in one line | "2 roti, 1 katori dal, curd" becomes a list to check and save | Idea from [FitBuddy](https://github.com/anantdark/FitBuddy), GPL-3.0 | Medium | Can match the wrong food, so it always shows the list first |
-| I3 | Auto-pause for walks and runs | The clock stops at a traffic light | [OpenTracks](https://github.com/OpenTracksApp/OpenTracks), Apache-2.0 | Small | Weak GPS can pause a slow walker. Needs a switch |
-| I4 | Barcode scanner inside the app | Packet food without typing. Today the scan button sends people to a separate GymMane app | [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker), GPL-3.0 | Medium | Needs internet for each new product. Indian products have gaps |
+| I2 (picked for 1.9.0) | Type a meal in one line | "2 roti, 1 katori dal, curd" becomes a list to check and save | Idea from [FitBuddy](https://github.com/anantdark/FitBuddy), GPL-3.0 | Medium | Can match the wrong food, so it always shows the list first |
+| I3 (picked for 1.9.0) | Auto-pause for walks and runs | The clock stops at a traffic light | [OpenTracks](https://github.com/OpenTracksApp/OpenTracks), Apache-2.0 | Small | Weak GPS can pause a slow walker. Needs a switch |
+| I4 (picked for 1.9.0) | Barcode scanner inside the app | Packet food without typing. Today the scan button sends people to a separate GymMane app | [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker), GPL-3.0 | Medium | Needs internet for each new product. Indian products have gaps |
 | I5 | App lock with PIN or fingerprint | Food, weight, mood and photos stay private on a shared phone | Idea from [drip](https://github.com/bloodyhealth/drip), GPL-3.0 | Small | A forgotten PIN |
 | I6 | Share a meal or routine by QR code | A friend scans it and has your thali or plan | OpenNutriTracker, GPL-3.0 | Small | Big plans may not fit in one code |
 | I7 | Daily habits on their own page | Tick "walk after dinner". One miss does not reset everything | Idea from [Loop Habit Tracker](https://github.com/iSoron/uhabits), GPL-3.0 | Small to medium | Own challenges can already count a habit, so it could feel double |
