@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/interval_plan.dart';
 import '../models/route_track.dart';
+import '../models/run_details.dart';
 import 'run_journal.dart';
 import 'run_source.dart';
 
@@ -32,7 +33,9 @@ class RunResult {
       required this.activeSec,
       this.build,
       this.kmSplits = const [],
-      this.miSplits = const []});
+      this.miSplits = const [],
+      this.laps = const [],
+      this.walks = false});
 
   final RunActivity activity;
   final DateTime start;
@@ -41,6 +44,8 @@ class RunResult {
   final RouteBuild? build;
   final List<int> kmSplits;
   final List<int> miSplits;
+  final List<RunLap> laps;
+  final bool walks;
 }
 
 class RunTracker extends ChangeNotifier {
@@ -79,6 +84,7 @@ class RunTracker extends ChangeNotifier {
   int _splitAtMs = 0;
   int _mileAtMs = 0;
   int _sampleAtMs = 0;
+  int _endsKept = 0;
   DateTime? _lastFixAt;
   DateTime? _since;
   StreamSubscription<RunFix>? _sub;
@@ -183,7 +189,10 @@ class RunTracker extends ChangeNotifier {
   }
 
   void _stepped(IntervalGuide g) {
-    unawaited(_journal.step(g.index, g.fromSec, g.fromMeters));
+    for (; _endsKept < g.ends.length; _endsKept++) {
+      final e = g.ends[_endsKept];
+      unawaited(_journal.step(e.step, e.sec, e.meters));
+    }
     onStep?.call(g);
   }
 
@@ -254,7 +263,9 @@ class RunTracker extends ChangeNotifier {
     return RunResult(activity: activity, start: start, end: end, activeSec: activeSec,
         build: build,
         kmSplits: List.of(kmSplits),
-        miSplits: List.of(miSplits));
+        miSplits: List.of(miSplits),
+        laps: guide?.laps(sec: _elapsedMs / 1000, meters: meters) ?? const [],
+        walks: guide?.walks ?? false);
   }
 
   Future<void> discard() async {
@@ -284,7 +295,8 @@ class RunTracker extends ChangeNotifier {
     miSplits.addAll((track?.miSplits ?? const <int>[]).take((km / kKmPerMile).floor()));
     _mileAtMs = math.min(_activeMs, miSplits.fold(0, (a, b) => a + b) * 1000);
     final plan = saved.plan;
-    if (plan != null) guide = IntervalGuide(plan)..restore(saved.stepIndex, saved.stepSec, saved.stepMeters);
+    if (plan != null) guide = IntervalGuide(plan)..restore(saved.stepIndex, saved.stepSec, saved.stepMeters, saved.stepEnds);
+    _endsKept = guide?.ends.length ?? 0;
     _splitAtMs = math.min(_activeMs, kmSplits.fold(0, (a, b) => a + b) * 1000);
     phase = RunPhase.paused;
     recovered = true;
@@ -300,6 +312,7 @@ class RunTracker extends ChangeNotifier {
 
   void _clear() {
     guide = null;
+    _endsKept = 0;
     samples.clear();
     kmSplits.clear();
     miSplits.clear();

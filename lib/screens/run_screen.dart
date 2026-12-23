@@ -26,6 +26,8 @@ import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart' show routeClock, routeLineColor;
 import '../widgets/mobility_sheet.dart';
+import '../widgets/run_plan_parts.dart';
+import '../widgets/shoe_sheet.dart';
 import '../widgets/ui_kit.dart';
 import 'connect_health_screen.dart';
 import 'form_screen.dart' show formZoneText;
@@ -123,7 +125,11 @@ class _RunScreenState extends State<RunScreen> {
     });
   }
 
-  IntervalPlan? get _plan => _picked == RunActivity.run ? fit.runPlan : null;
+  IntervalPlan? get _plan => _picked != RunActivity.run
+      ? null
+      : fit.followsRunPlan
+          ? fit.runToday?.guide
+          : fit.runPlan;
 
   void _start() => _go(() async {
         final result =
@@ -232,54 +238,84 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   Widget _ready(GymColors gc) => LayoutBuilder(
-        builder: (context, box) => SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: box.maxHeight),
-            child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  for (final (i, a) in RunActivity.values.indexed) ...[
-                    if (i > 0) const SizedBox(width: 10),
-                    Expanded(child: _choice(gc, a)),
-                  ],
-                ]),
-                const SizedBox(height: 16),
-                Text(t.runIntro, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
-                const SizedBox(height: 18),
-                SoftCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                  borderColor: Colors.transparent,
-                  child: ListenableBuilder(
-                    listenable: fit,
-                    builder: (context, _) => Column(children: [
-                      if (_picked == RunActivity.run)
-                        _link(gc, PhosphorIconsRegular.timer, t.intTitle,
-                            _plan == null ? t.intFree : '${intervalName(_plan!)}, ${intervalSummary(_plan!)}',
-                            () => showIntervalSheet(context)),
-                      _link(gc, mobilityIcon(true), t.mobWarm, t.mobFor(runActivityName(_picked)),
-                          () => showMobilitySheet(context, SplitDay(sports: [_picked.exerciseId]), warm: true)),
-                      _link(gc, PhosphorIconsRegular.chartLineUp, t.formTitle, formZoneText(fit.trainingForm?.zone ?? FormZone.learning).$1,
-                          fit.goForm),
-                      _link(gc, PhosphorIconsRegular.soccerBall, t.runLogSport, t.runLogHint,
-                          () => showLogSportSheet(context)),
-                      if (onAndroid)
-                        _link(gc, PhosphorIconsRegular.plugsConnected, t.connectHealthTitle, t.connectHealthHint,
-                            () => openConnectHealth(context)),
+        builder: (context, box) {
+          final small = box.maxHeight < 620;
+          return Column(children: [
+            Expanded(
+              child: ScrollFade(
+                child: SingleChildScrollView(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Row(children: [
+                      for (final (i, a) in RunActivity.values.indexed) ...[
+                        if (i > 0) const SizedBox(width: 10),
+                        Expanded(child: _choice(gc, a)),
+                      ],
                     ]),
-                  ),
+                    const SizedBox(height: 16),
+                    ListenableBuilder(listenable: fit, builder: (context, _) => _intro(gc)),
+                    const SizedBox(height: 18),
+                    SoftCard(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                      borderColor: Colors.transparent,
+                      child: ListenableBuilder(
+                        listenable: fit,
+                        builder: (context, _) => Column(children: [
+                          if (_picked == RunActivity.run)
+                            _link(gc, PhosphorIconsRegular.timer, t.intTitle,
+                                _plan == null
+                                    ? t.intFree
+                                    : _plan!.isGuided
+                                        ? intervalName(_plan!)
+                                        : '${intervalName(_plan!)}, ${intervalSummary(_plan!)}',
+                                () => showIntervalSheet(context)),
+                          if (_picked == RunActivity.run)
+                            _link(gc, PhosphorIconsRegular.path, t.rpTitle, runPlanLine(), fit.goRunPlan),
+                          _link(gc, mobilityIcon(true), t.mobWarm, t.mobFor(runActivityName(_picked)),
+                              () => showMobilitySheet(context, SplitDay(sports: [_picked.exerciseId]), warm: true)),
+                          _link(gc, PhosphorIconsRegular.chartLineUp, t.formTitle, formZoneText(fit.trainingForm?.zone ?? FormZone.learning).$1,
+                              fit.goForm),
+                          if (_picked != RunActivity.ride)
+                            _link(gc, PhosphorIconsRegular.sneaker, t.shTitle, switch (fit.shoeFor(_picked.exerciseId)) {
+                              final shoe? => wornShoeText(shoe) ?? shoeLine(shoe),
+                              _ => t.shHint,
+                            }, () => showShoesSheet(context)),
+                          _link(gc, PhosphorIconsRegular.soccerBall, t.runLogSport, t.runLogHint,
+                              () => showLogSportSheet(context)),
+                          if (onAndroid)
+                            _link(gc, PhosphorIconsRegular.plugsConnected, t.connectHealthTitle, t.connectHealthHint,
+                                () => openConnectHealth(context)),
+                        ]),
+                      ),
+                    ),
+                  ]),
                 ),
-              ]),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 24),
-                child: Column(children: [
-                  if (_problem != null) ...[_problemCard(gc, _problem!), const SizedBox(height: 20)],
-                  _round(gc, label: t.runStart, icon: PhosphorIconsFill.play, size: 104, onTap: _start),
-                ]),
               ),
-            ]),
-          ),
-        ),
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: small ? 10 : 20, bottom: small ? 0 : 16),
+              child: Column(children: [
+                if (_problem != null) ...[_problemCard(gc, _problem!), const SizedBox(height: 14)],
+                _round(gc, label: t.runStart, icon: PhosphorIconsFill.play, size: small ? 80 : 104, onTap: _start),
+              ]),
+            ),
+          ]);
+        },
       );
+
+  Widget _intro(GymColors gc) {
+    final today = _picked == RunActivity.run ? fit.runToday : null;
+    final race = _picked == RunActivity.run ? fit.raceOn(todayDate()) : null;
+    final cap = _picked == RunActivity.run ? runCapText() : null;
+    final body = AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45);
+    if (race == null && (today == null || !fit.followsRunPlan)) return Text(t.runIntro, style: body);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(race != null ? t.grTodayTitle(raceName(race)) : plannedRunTitle(today!),
+          style: AppTheme.f(20, weight: FontWeight.w800, color: gc.text, height: 1.2)),
+      const SizedBox(height: 4),
+      Text(race != null ? t.grToday : plannedRunDetail(today!), style: body),
+      if (cap != null && race == null) ...[const SizedBox(height: 12), InfoLine(cap)],
+    ]);
+  }
 
   Widget _link(GymColors gc, IconData icon, String title, String detail, VoidCallback onTap) => Semantics(
         button: true,
@@ -404,6 +440,11 @@ class _RunScreenState extends State<RunScreen> {
       ]),
       const SizedBox(height: 14),
       if (run.guide != null) ...[IntervalBanner(run: run), const SizedBox(height: 14)],
+      if (_past case final cap?) ...[
+        Text(t.rpCapPassed(runLength(cap)),
+            style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
+        const SizedBox(height: 14),
+      ],
       Expanded(
         child: RepaintBoundary(
           child: Container(
@@ -430,6 +471,11 @@ class _RunScreenState extends State<RunScreen> {
         Expanded(child: HoldButton(label: t.runFinish, onDone: _finish)),
       ]),
     ]);
+  }
+
+  double? get _past {
+    final cap = run.activity == RunActivity.run ? fit.runCap?.cap : null;
+    return cap != null && run.km > cap ? cap : null;
   }
 
   Widget _camera(GymColors gc) => ListenableBuilder(

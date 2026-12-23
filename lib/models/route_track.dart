@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'best_efforts.dart';
+
 class RoutePoint {
   const RoutePoint(this.lat, this.lon, {this.t, this.ele});
   final double lat;
@@ -43,12 +45,13 @@ double geoMeters(double lat1, double lon1, double lat2, double lon2) {
 }
 
 class RouteTrack {
-  RouteTrack(this.points, {this.climb = 0, this.kmSplits = const [], this.miSplits = const []});
+  RouteTrack(this.points, {this.climb = 0, this.kmSplits = const [], this.miSplits = const [], this.efforts});
 
   final List<RoutePoint> points;
   final int climb;
   final List<int> kmSplits;
   final List<int> miSplits;
+  final Map<int, double>? efforts;
 
   static const maxPoints = 500;
 
@@ -70,6 +73,25 @@ class RouteTrack {
     return m;
   }
 
+  Map<int, double> roughEfforts(double meters) {
+    if (!hasTime) {
+      return {
+        for (final m in kEffortMeters)
+          if (m % 1000 == 0 && kmSplits.length >= m ~/ 1000)
+            m: [
+              for (var i = 0; i + m ~/ 1000 <= kmSplits.length; i++)
+                kmSplits.sublist(i, i + m ~/ 1000).fold(0, (a, b) => a + b),
+            ].reduce(math.min).toDouble(),
+      }..removeWhere((m, sec) => !effortPossible(m, sec));
+    }
+    final scale = length < 1 ? 1.0 : meters / length;
+    final dist = [0.0];
+    for (var i = 1; i < points.length; i++) {
+      dist.add(dist.last + geoMeters(points[i - 1].lat, points[i - 1].lon, points[i].lat, points[i].lon) * scale);
+    }
+    return bestEfforts(dist, [for (final p in points) p.t!.toDouble()]);
+  }
+
   List<int> splitsFor(bool miles) => miles ? miSplits : kmSplits;
 
   Map<String, dynamic> toJson() => {
@@ -78,6 +100,7 @@ class RouteTrack {
         if (climb > 0) 'c': climb,
         if (kmSplits.isNotEmpty) 'sk': kmSplits,
         if (miSplits.isNotEmpty) 'sm': miSplits,
+        if (efforts != null) 'b': efforts!.map((k, v) => MapEntry('$k', v)),
       };
 
   static RouteTrack? fromJson(Object? raw) {
@@ -90,7 +113,15 @@ class RouteTrack {
       if (points.length < 2) return null;
       List<int> ints(Object? v) => v is List ? [for (final x in v) if (x is num) x.toInt()] : const [];
       return RouteTrack(points,
-          climb: (raw['c'] as num?)?.toInt() ?? 0, kmSplits: ints(raw['sk']), miSplits: ints(raw['sm']));
+          climb: (raw['c'] as num?)?.toInt() ?? 0, kmSplits: ints(raw['sk']),
+          miSplits: ints(raw['sm']),
+          efforts: raw['b'] is Map
+              ? {
+                  for (final MapEntry(:key, :value) in (raw['b'] as Map).entries)
+                    if (int.tryParse('$key') case final m?)
+                      if (value is num) m: value.toDouble(),
+                }
+              : null);
     } catch (_) {
       return null;
     }
@@ -151,7 +182,10 @@ class RouteTrack {
     final track = RouteTrack(points,
         climb: climb ?? (withEle ? _climb(samples, dist) : 0),
         kmSplits: splits(1000),
-        miSplits: splits(1000 * kKmPerMile));
+        miSplits: splits(1000 * kKmPerMile),
+        efforts: timed
+            ? bestEfforts(dist, [for (final s in samples) s.time!.difference(start!).inMilliseconds / 1000])
+            : null);
     return RouteBuild(
       track,
       meters,

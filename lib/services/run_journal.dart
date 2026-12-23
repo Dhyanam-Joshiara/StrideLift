@@ -9,12 +9,13 @@ import '../models/route_track.dart';
 
 class SavedRun {
   const SavedRun(this.activity, this.start, this.samples, this.activeMs,
-      {this.plan, this.stepIndex = 0, this.stepSec = 0, this.stepMeters = 0});
+      {this.plan, this.stepIndex = 0, this.stepSec = 0, this.stepMeters = 0, this.stepEnds = const []});
 
   final IntervalPlan? plan;
   final int stepIndex;
   final double stepSec;
   final double stepMeters;
+  final List<({int step, double sec, double meters})> stepEnds;
 
   final String activity;
   final DateTime start;
@@ -87,6 +88,7 @@ class FileRunJournal implements RunJournal {
     int? last;
     IntervalPlan? plan;
     var step = (0, 0.0, 0.0);
+    final ends = <({int step, double sec, double meters})>[];
     for (final line in lines) {
       try {
         final row = jsonDecode(line) as List;
@@ -98,6 +100,7 @@ class FileRunJournal implements RunJournal {
             if (row.length > 3) plan = IntervalPlan.fromJson(row[3]);
           case 'i':
             step = ((row[1] as num).toInt(), (row[2] as num).toDouble(), (row[3] as num).toDouble());
+            ends.add((step: step.$1, sec: step.$2, meters: step.$3));
           case 's':
             last = (row[3] as num).toInt();
             samples.add(RouteSample((row[1] as num).toDouble(), (row[2] as num).toDouble(),
@@ -118,6 +121,6 @@ class FileRunJournal implements RunJournal {
     if (activity == null || start == null) return null;
     if (since != null && last != null && last > since) activeMs += last - since;
     return SavedRun(activity, start, samples, activeMs,
-        plan: plan, stepIndex: step.$1, stepSec: step.$2, stepMeters: step.$3);
+        plan: plan, stepIndex: step.$1, stepSec: step.$2, stepMeters: step.$3, stepEnds: ends);
   }
 }

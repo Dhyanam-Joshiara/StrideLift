@@ -1,5 +1,6 @@
 import 'day_clock.dart';
 import 'route_track.dart';
+import 'run_details.dart';
 
 enum SetKind { normal, warmup, drop, failure, restPause, cluster }
 
@@ -143,7 +144,7 @@ class LoggedExercise {
 }
 
 class LoggedSession {
-  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.stars, this.strain, this.deload = false, this.route}) {
+  LoggedSession(this.date, this.durationSec, this.exercises, {this.routineId, this.name, this.hrAvg, this.hrMax, this.sleep, this.energy, this.stars, this.strain, this.deload = false, this.route, this.run}) {
     for (final e in exercises) {
       e.on ??= date;
     }
@@ -161,6 +162,7 @@ class LoggedSession {
   int? strain;
   final bool deload;
   RouteTrack? route;
+  RunDetails? run;
 
   DateTime get day => date.subtract(Duration(seconds: durationSec));
   DateTime get dayKey => dayOf(day);
@@ -185,6 +187,7 @@ class LoggedSession {
         if (strain != null) 'strain': strain,
         if (deload) 'dl': true,
         if (route != null) 'rt': route!.toJson(),
+        if (run != null) 'run': run!.toJson(),
       };
   factory LoggedSession.fromJson(Map<String, dynamic> j) => LoggedSession(
         DateTime.parse(j['d'] as String),
@@ -200,6 +203,7 @@ class LoggedSession {
         strain: (j['strain'] as num?)?.toInt().clamp(1, 5),
         deload: j['dl'] == true,
         route: RouteTrack.fromJson(j['rt']),
+        run: RunDetails.fromJson(j['run']),
       );
 }
 

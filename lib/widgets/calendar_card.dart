@@ -9,6 +9,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'body_map.dart' show heatLevelColor;
 import 'day_off_sheet.dart';
+import 'run_plan_parts.dart' show joinRun, raceName;
 import 'split_names.dart';
 
 class CalendarView extends StatefulWidget {
@@ -150,6 +151,7 @@ class _CalendarViewState extends State<CalendarView> {
     final isToday = day == today;
     final future = day.isAfter(today);
     final off = fit.dayOffOn(day);
+    final race = future || isToday ? fit.raceOn(day) : null;
     final planned = !done && off == null && !day.isBefore(today) && planTitleOn(day).isNotEmpty && fit.trainsOn(day);
     final fill = heatLevelColor(gc, level);
     final fg = done
@@ -166,7 +168,7 @@ class _CalendarViewState extends State<CalendarView> {
                 : t.heatNothing;
     return Semantics(
       button: true,
-      label: '${t.fullDate(day)}, $state',
+      label: '${t.fullDate(day)}, ${race == null ? state : raceName(race)}',
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -193,6 +195,8 @@ class _CalendarViewState extends State<CalendarView> {
               height: 11,
               child: off != null
                   ? Icon(dayOffIcon(off), size: 11, color: gc.textSecondary)
+                  : race != null
+                  ? Icon(PhosphorIconsFill.flagCheckered, size: 11, color: gc.accent)
                   : planned
                       ? Center(
                           child: Container(
@@ -208,9 +212,22 @@ class _CalendarViewState extends State<CalendarView> {
 
 String planTitleOn(DateTime day) {
   final pick = fit.dayPickOn(day);
-  if (pick != null) return splitDayTitle(pick);
-  if (fit.rotating && day.isAfter(todayDate())) return '';
-  final routine = fit.routineOn(day);
+  final run = fit.runPlannedOn(day);
+  if (pick != null) {
+    final title = splitDayTitle(pick);
+    return run != null && pick.sports.contains('outdoor-run') ? joinRun(title, run) : title;
+  }
+  final rotated = fit.rotating && day.isAfter(todayDate());
+  final routine = rotated ? null : fit.routineOn(day);
+  if (run != null) {
+    final week = rotated ? null : fit.weekPlanOn(day);
+    return joinRun(routine != null
+        ? fit.routineTitle(routine)
+        : week == null || week.isRest
+            ? ''
+            : splitDayTitle(week), run);
+  }
+  if (rotated) return '';
   if (routine != null) return fit.routineTitle(routine);
   final split = fit.splitOn(day);
   return split == null ? '' : splitDayTitle(split);

@@ -31,6 +31,7 @@ import '../screens/routes_screen.dart';
 import '../screens/routine_edit_screen.dart';
 import '../screens/routines_screen.dart';
 import '../screens/form_screen.dart';
+import '../screens/run_plan_screen.dart';
 import '../screens/run_screen.dart';
 import '../screens/session_screen.dart';
 import '../screens/tips_screen.dart';
@@ -884,6 +885,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const RoutesScreen();
       case 'run':
         return const RunScreen();
+      case 'run-plan':
+        return const RunPlanScreen();
       case 'split':
         return const SplitScreen();
       case 'form':

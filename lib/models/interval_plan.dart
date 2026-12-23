@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'run_details.dart';
+
 enum RunStepKind { warmup, work, rest, cooldown }
 
 class RunStep {
@@ -20,8 +22,23 @@ class IntervalPlan {
     this.workMeters = 0,
     this.restSec = 60,
     this.coolSec = 300,
+    this.parts = const [],
+    this.walks = false,
   });
 
+  const IntervalPlan.guided(this.parts, {this.walks = false})
+      : id = guidedId,
+        warmSec = 0,
+        reps = 0,
+        workSec = 0,
+        workMeters = 0,
+        restSec = 0,
+        coolSec = 0;
+
+  static const guidedId = 'plan';
+
+  final List<RunStep> parts;
+  final bool walks;
   final String id;
   final int warmSec;
   final int reps;
@@ -38,37 +55,58 @@ class IntervalPlan {
   ];
 
   bool get byDistance => workMeters > 0;
+  bool get isGuided => id == guidedId;
+  int get rounds => isGuided ? parts.where((s) => s.kind == RunStepKind.work).length : reps;
 
-  List<RunStep> get steps => [
-        if (warmSec > 0) RunStep(RunStepKind.warmup, sec: warmSec),
-        for (var i = 1; i <= reps; i++) ...[
-          RunStep(RunStepKind.work, sec: byDistance ? 0 : workSec, meters: workMeters, rep: i),
-          if (i < reps && restSec > 0) RunStep(RunStepKind.rest, sec: restSec, rep: i),
-        ],
-        if (coolSec > 0) RunStep(RunStepKind.cooldown, sec: coolSec),
-      ];
+  List<RunStep> get steps => isGuided
+      ? parts
+      : [
+          if (warmSec > 0) RunStep(RunStepKind.warmup, sec: warmSec),
+          for (var i = 1; i <= reps; i++) ...[
+            RunStep(RunStepKind.work, sec: byDistance ? 0 : workSec, meters: workMeters, rep: i),
+            if (i < reps && restSec > 0) RunStep(RunStepKind.rest, sec: restSec, rep: i),
+          ],
+          if (coolSec > 0) RunStep(RunStepKind.cooldown, sec: coolSec),
+        ];
 
-  IntervalPlan copyWith({int? warmSec, int? reps, int? work, int? restSec, int? coolSec}) => IntervalPlan(
-        id: id,
-        warmSec: (warmSec ?? this.warmSec).clamp(0, 3600),
-        reps: (reps ?? this.reps).clamp(1, 30),
-        workSec: byDistance ? 0 : (work ?? workSec).clamp(10, 3600),
-        workMeters: byDistance ? (work ?? workMeters).clamp(100, 10000) : 0,
-        restSec: (restSec ?? this.restSec).clamp(0, 1800),
-        coolSec: (coolSec ?? this.coolSec).clamp(0, 3600),
-      );
+  IntervalPlan copyWith({int? warmSec, int? reps, int? work, int? restSec, int? coolSec}) => isGuided
+      ? this
+      : IntervalPlan(
+          id: id,
+          warmSec: (warmSec ?? this.warmSec).clamp(0, 3600),
+          reps: (reps ?? this.reps).clamp(1, 30),
+          workSec: byDistance ? 0 : (work ?? workSec).clamp(10, 3600),
+          workMeters: byDistance ? (work ?? workMeters).clamp(100, 10000) : 0,
+          restSec: (restSec ?? this.restSec).clamp(0, 1800),
+          coolSec: (coolSec ?? this.coolSec).clamp(0, 3600),
+          );
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'w': warmSec,
-        'n': reps,
-        if (byDistance) 'm': workMeters else 's': workSec,
-        'r': restSec,
-        'c': coolSec,
-      };
+  Map<String, dynamic> toJson() => isGuided
+      ? {
+          'id': id,
+          'p': [for (final s in parts) [s.kind.index, s.sec, s.meters, s.rep]],
+          if (walks) 'walk': true,
+        }
+      : {
+          'id': id,
+          'w': warmSec,
+          'n': reps,
+          if (byDistance) 'm': workMeters else 's': workSec,
+          'r': restSec,
+          'c': coolSec,
+        };
 
   static IntervalPlan? fromJson(Object? raw) {
     if (raw is! Map) return null;
+    if (raw['id'] == guidedId) {
+      final parts = [
+        for (final p in raw['p'] is List ? raw['p'] as List : const [])
+          if (p is List && p.length > 3 && p.every((x) => x is int) && p[0] >= 0 && p[0] < RunStepKind.values.length)
+            if ((p[1] as int) > 0 || (p[2] as int) > 0)
+              RunStep(RunStepKind.values[p[0] as int], sec: p[1] as int, meters: p[2] as int, rep: p[3] as int),
+      ];
+      return parts.isEmpty ? null : IntervalPlan.guided(parts, walks: raw['walk'] == true);
+    }
     final base = presets.where((p) => p.id == raw['id']).firstOrNull;
     if (base == null) return null;
     int? read(String k) => raw[k] is num ? (raw[k] as num).toInt() : null;
@@ -78,10 +116,17 @@ class IntervalPlan {
 }
 
 class IntervalGuide {
-  IntervalGuide(IntervalPlan plan) : steps = plan.steps, reps = plan.reps;
+  IntervalGuide(IntervalPlan plan)
+      : steps = plan.steps,
+        reps = plan.rounds,
+        walks = plan.walks,
+        planned = plan.isGuided;
 
   final List<RunStep> steps;
   final int reps;
+  final bool walks;
+  final bool planned;
+  final List<({int step, double sec, double meters})> ends = [];
   int index = 0;
   double _fromSec = 0;
   double _fromMeters = 0;
@@ -89,10 +134,13 @@ class IntervalGuide {
   double get fromSec => _fromSec;
   double get fromMeters => _fromMeters;
 
-  void restore(int at, double sec, double meters) {
+  void restore(int at, double sec, double meters, [List<({int step, double sec, double meters})> before = const []]) {
     index = at.clamp(0, steps.length);
     _fromSec = sec;
     _fromMeters = meters;
+    ends
+      ..clear()
+      ..addAll(before);
   }
 
   bool get finished => index >= steps.length;
@@ -119,18 +167,40 @@ class IntervalGuide {
         _fromSec = sec;
       } else {
         if (sec - _fromSec < s.sec) break;
+        _fromMeters += (meters - _fromMeters) * s.sec / (sec - _fromSec);
         _fromSec += s.sec;
-        _fromMeters = meters;
       }
-      index++;
+      _close();
     }
     return index != before;
   }
 
   void skip(double sec, double meters) {
     if (finished) return;
-    index++;
     _fromSec = sec;
     _fromMeters = meters;
+    _close();
+  }
+
+  void _close() {
+    index++;
+    ends.add((step: index, sec: _fromSec, meters: _fromMeters));
+  }
+
+  List<RunLap> laps({double? sec, double? meters}) {
+    final all = [
+      ...ends,
+      if (!finished && sec != null && meters != null && sec - _fromSec >= 5) (step: index + 1, sec: sec, meters: meters),
+    ];
+    var before = (step: 0, sec: 0.0, meters: 0.0);
+    final out = <RunLap>[];
+    for (final e in all) {
+      if (e.step == before.step + 1 && e.step <= steps.length) {
+        final s = steps[e.step - 1];
+        out.add(RunLap(s.kind, s.rep, math.max(0, e.sec - before.sec), math.max(0, e.meters - before.meters)));
+      }
+      before = e;
+    }
+    return out;
   }
 }

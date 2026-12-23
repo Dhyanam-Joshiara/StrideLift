@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 enum CoachLoad { rest, light, ready }
 
-enum CoachReason { shortSleep, goodSleep, lowMood, tiredMuscles, freshMuscles, longStreak, bigLegs, runBuild, runLimit, hardWeek }
+enum CoachReason { shortSleep, goodSleep, lowMood, tiredMuscles, freshMuscles, longStreak, bigLegs, runBuild, runLimit, runJump, hardWeek }
 
 mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   final List<SleepEntry> sleepLog = [];
@@ -168,6 +168,7 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
       if (recovery < 60) CoachReason.tiredMuscles,
       if (enduranceLegLoad() >= 0.4) CoachReason.bigLegs,
       if (run != null && run.usual > 0 && run.done > run.cap) CoachReason.runLimit,
+      if (runJumpAhead != null || ranFarLately) CoachReason.runJump,
       if (sleep != null && sleep >= 7) CoachReason.goodSleep,
       if (sessions.isNotEmpty && recovery >= 80) CoachReason.freshMuscles,
       if (run != null && run.usual > 0 && run.done < run.usual) CoachReason.runBuild,

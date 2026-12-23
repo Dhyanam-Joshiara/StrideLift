@@ -437,6 +437,9 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
       if (at.weekday == DateTime.saturday || at.weekday == DateTime.sunday) out.weekend++;
       if (at.hour >= 20 && at.hour < 23) out.evening++;
     }
+    if (runBest(5000) case final exact? when !exact.check && !exact.approx) {
+      out.best5k = math.min(out.best5k, exact.sec);
+    }
     for (final set in muscles.values) {
       out.weekMuscles = math.max(out.weekMuscles, set.length);
     }
