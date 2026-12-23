@@ -284,7 +284,10 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         _BodyMap(routine: routine),
         const SizedBox(height: 24),
         Row(children: [
-          Expanded(child: _label(gc, t.exercisesWithCount(count))),
+          Expanded(child: _label(gc, [
+            t.exercisesWithCount(count),
+            if (fit.routineById(_id) case final r? when fit.routineMinutes(r) > 0) t.pdfMinutes(fit.routineMinutes(r)).toUpperCase(),
+          ].join(' · '))),
           if (fit.canArrangeRoutine(routine))
             Semantics(
               button: true,

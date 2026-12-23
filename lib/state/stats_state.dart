@@ -480,10 +480,41 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     pushRoute('workout');
   }
 
-  void deleteSession(LoggedSession s) {
+  VoidCallback deleteSession(LoggedSession s) {
+    final had = sessions.contains(s);
+    final back = _levelKeeper();
     sessions.remove(s);
     healthForget(s);
     _releaseLevel(s, s.exercises.map((e) => e.id));
+    persistNow();
+    _refreshWidgets();
+    notifyListeners();
+    return () {
+      if (!had || sessions.contains(s)) return;
+      back();
+      _putBack(s);
+    };
+  }
+
+  VoidCallback _levelKeeper() {
+    final seen = Map.of(levelSeen);
+    final shown = {for (final e in levelShown.entries) e.key: List.of(e.value)};
+    return () {
+      levelSeen
+        ..clear()
+        ..addAll(seen);
+      levelShown
+        ..clear()
+        ..addAll(shown);
+    };
+  }
+
+  void _putBack(LoggedSession s) {
+    if (!sessions.contains(s)) {
+      sessions.add(s);
+      sessions.sort((a, b) => a.date.compareTo(b.date));
+    }
+    healthSave(s);
     persistNow();
     _refreshWidgets();
     notifyListeners();
@@ -729,16 +760,27 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     notifyListeners();
   }
 
-  void removeLoggedSet(LoggedSession s, LoggedExercise e, int i) {
-    if (i < 0 || i >= e.sets.length) return;
-    e.sets.removeAt(i);
+  VoidCallback? removeLoggedSet(LoggedSession s, LoggedExercise e, int i) {
+    if (i < 0 || i >= e.sets.length) return null;
+    final at = s.exercises.indexOf(e);
+    final back = _levelKeeper();
+    final gone = e.sets.removeAt(i);
     if (e.sets.isEmpty) {
       deleteLoggedExercise(s, e);
-      return;
+    } else {
+      persistNow();
+      _refreshWidgets();
+      notifyListeners();
     }
-    persistNow();
-    _refreshWidgets();
-    notifyListeners();
+    return () {
+      if (e.sets.contains(gone)) return;
+      e.sets.insert(i.clamp(0, e.sets.length), gone);
+      if (!s.exercises.contains(e)) {
+        back();
+        s.exercises.insert(at.clamp(0, s.exercises.length), e);
+      }
+      _putBack(s);
+    };
   }
 
   void deleteBodyweight(BodyweightEntry e) {
@@ -1594,15 +1636,6 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
 
   String? strengthExerciseId;
 
-  static const _ratioSteps = {
-    'EIeI8Vf': ([0.8, 1.15, 1.5, 2.0], [0.5, 0.7, 1.0, 1.3]),
-    'qXTaZnJ': ([1.0, 1.4, 1.9, 2.5], [0.75, 1.1, 1.5, 1.9]),
-    'ila4NZS': ([1.25, 1.75, 2.25, 3.0], [1.0, 1.35, 1.75, 2.3]),
-    'Kyd9Rz5': ([0.5, 0.7, 0.95, 1.25], [0.35, 0.45, 0.65, 0.85]),
-    'kTbSH9h': ([0.5, 0.7, 0.95, 1.25], [0.35, 0.45, 0.65, 0.85]),
-    'eZyBC3j': ([0.6, 0.85, 1.15, 1.5], [0.4, 0.6, 0.8, 1.05]),
-  };
-
   static const balanceLifts = <(String, double, List<String>)>[
     ('qXTaZnJ', 1.0, ['qXTaZnJ']),
     ('ila4NZS', 1.2, ['ila4NZS']),
@@ -1976,9 +2009,9 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   }
 
   ({double ratio, int level, double toNext})? relativeStrength(String id) {
-    final steps = _ratioSteps[id];
+    final lift = kStrengthLifts[id];
     final body = latestBodyweight?.kg ?? profile.weightKg;
-    if (steps == null || body <= 0) return null;
+    if (lift == null || body <= 0) return null;
     final since = DateTime.now().subtract(const Duration(days: 90));
     var best = 0.0;
     for (final h in exerciseHistory(id)) {
@@ -1987,7 +2020,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     }
     if (best <= 0) return null;
     final ratio = best / body;
-    final cuts = profile.sex == 'female' ? steps.$2 : steps.$1;
+    final cuts = strengthCuts(lift, profile.sex, profile.age);
     final level = cuts.where((c) => ratio >= c).length;
     final lo = level == 0 ? 0.0 : cuts[level - 1];
     final toNext = level >= cuts.length ? 1.0 : ((ratio - lo) / (cuts[level] - lo)).clamp(0.0, 1.0);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart';
@@ -12,6 +13,7 @@ import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/glass.dart';
+import '../widgets/liquid_notch.dart';
 import '../widgets/ui_kit.dart';
 import 'exercises_screen.dart' show showCreateExerciseSheet;
 
@@ -98,7 +100,7 @@ class _TrainScreenState extends State<TrainScreen> {
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 8, 20, 14 + MediaQuery.of(context).padding.bottom),
       child: PrimaryButton(
-        label: n == 0 ? t.pickAnExercise : t.startCount(n),
+        label: n == 0 ? t.pickAnExercise : '${t.startCount(n)} · ${t.pdfMinutes(fit.trainMinutes).toUpperCase()}',
         bg: n == 0 ? gc.bgRaised2 : gc.ember,
         fg: n == 0 ? gc.textTertiary : gc.onEmber,
         onTap: fit.startSession,
@@ -256,6 +258,10 @@ class _TrainScreenState extends State<TrainScreen> {
           ],
         ),
         const SizedBox(height: 14),
+        if (fit.timedPlan) ...[
+          _timeRow(gc),
+          const SizedBox(height: 12),
+        ],
         _searchRow(context, gc),
         const SizedBox(height: 12),
         if (musclesHere.length > 1) ...[
@@ -292,9 +298,9 @@ class _TrainScreenState extends State<TrainScreen> {
           _emptyReview(context, gc, searching)
         else ...[
           if (seeded.isNotEmpty) ...[
-            _sectionLabel(gc, t.suggestedPicks),
+            if (fit.timedPlan) _suggestedHeader(gc) else _sectionLabel(gc, t.suggestedPicks),
             for (final ex in seeded) ...[
-              _pickRow(context, gc, ex),
+              _pickRow(context, gc, ex, swap: fit.timedPlan),
               const SizedBox(height: 10),
             ],
             if (others.isNotEmpty) ...[
@@ -317,6 +323,100 @@ class _TrainScreenState extends State<TrainScreen> {
         ],
       ],
     );
+  }
+
+  Widget _timeRow(GymColors gc) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            container: true,
+            label: t.planTimeLabel,
+            child: SegToggle([
+              for (final n in TrainingState.planChoices)
+                SegOption(t.planTimeChoice(n), fit.planMinutes == n, () => fit.setPlanMinutes(n)),
+            ], vPad: 13),
+          ),
+          for (final m in fit.tiredMuscles)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Row(children: [
+                Icon(PhosphorIconsRegular.moon, size: 16, color: gc.textTertiary),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(t.planTired(t.muscle(m)),
+                      style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                ),
+                const SizedBox(width: 8),
+                LinkButton(t.planTiredAnyway, onTap: () => fit.trainTiredAnyway(m), size: 12.5),
+              ]),
+            ),
+          if (fit.allTired)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Row(children: [
+                Icon(PhosphorIconsRegular.moon, size: 16, color: gc.textTertiary),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(t.planGoEasy,
+                      style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                ),
+              ]),
+            ),
+        ],
+      );
+
+  Widget _suggestedHeader(GymColors gc) => Row(children: [
+        Expanded(
+          child: Text(t.suggestedPicks.toUpperCase(),
+              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        ),
+        Semantics(
+          button: true,
+          child: Pressable(
+            scale: 0.94,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              fit.shufflePicks();
+            },
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(PhosphorIconsRegular.shuffle, size: 15, color: gc.accent),
+                const SizedBox(width: 6),
+                Text(t.planShuffle, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
+              ]),
+            ),
+          ),
+        ),
+      ]);
+
+  Widget _swapButton(BuildContext context, GymColors gc, Exercise ex) => Semantics(
+        button: true,
+        label: t.planSwap(exerciseName(ex)),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            if (!fit.swapPick(ex.id)) {
+              showNotchToast(context, t.planNoSwap, icon: PhosphorIconsRegular.arrowsLeftRight, accent: gc.accent);
+            }
+          },
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Icon(PhosphorIconsRegular.arrowsLeftRight, size: 18, color: gc.textSecondary),
+          ),
+        ),
+      );
+
+  String _pickLine(Exercise ex) {
+    final last = fit.lastSummaryFor(ex.id);
+    if (last != null) return last;
+    final plan = fit.pickPlans[ex.id];
+    if (plan == null) return muscleLabel(ex.primary);
+    final each = plan.sec == null ? '${plan.reps}' : durationLabel(plan.sec!);
+    return '${ltr('${plan.sets} × $each')} · ${muscleLabel(ex.primary)}';
   }
 
   Widget _sectionLabel(GymColors gc, String label) => Padding(
@@ -458,7 +558,7 @@ class _TrainScreenState extends State<TrainScreen> {
     );
   }
 
-  Widget _pickRow(BuildContext context, GymColors gc, Exercise ex) {
+  Widget _pickRow(BuildContext context, GymColors gc, Exercise ex, {bool swap = false}) {
     final picked = fit.isPicked(ex.id);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -484,14 +584,18 @@ class _TrainScreenState extends State<TrainScreen> {
               children: [
                 Text(exerciseName(ex), style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
                 const SizedBox(height: 2),
-                Text(fit.lastSummaryFor(ex.id) ?? muscleLabel(ex.primary),
+                Text(_pickLine(ex),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
               ],
             ),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: swap ? 2 : 10),
+          if (swap) ...[
+            _swapButton(context, gc, ex),
+            const SizedBox(width: 4),
+          ],
           Container(
             width: 26,
             height: 26,

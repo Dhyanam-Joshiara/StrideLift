@@ -235,19 +235,7 @@ class _PlanDoc {
 
   int _setsOf(Routine r) => r.exerciseIds.fold<int>(0, (m, id) => m + fit.routineSets(r, id));
 
-  int _minutesOf(Routine r) {
-    var sec = 0;
-    for (final id in r.exerciseIds) {
-      final sets = fit.routineSets(r, id);
-      final planned = fit.plannedSets(r, id).where((p) => p.kind != SetKind.warmup);
-      final work = planned.map((p) => p.sec ?? 0).fold<int>(0, math.max);
-      sec += sets * (work > 0 ? work : 40);
-      if (!fit.chainsToNext(r, id)) {
-        sec += math.max(0, sets - 1) * (fit.routineRest(r.id, id) ?? fit.restFor(slotExercise(id))) + 90;
-      }
-    }
-    return ((sec / 60) / 5).round() * 5;
-  }
+  int _minutesOf(Routine r) => fit.routineMinutes(r);
 
   List<int> get _weekdays => [for (var i = 0; i < 7; i++) (fit.weekStartDay - 1 + i) % 7 + 1];
 

@@ -11,6 +11,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'exercise_media.dart';
+import 'form_video.dart';
 import 'glass.dart';
 import 'shimmer.dart';
 import 'svg_icon.dart';
@@ -175,6 +176,10 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
                                 _step(gc, i, steps[i], video),
                                 if (i < steps.length - 1) const SizedBox(height: 12),
                               ],
+                            ],
+                            if (widget.details) ...[
+                              const SizedBox(height: 20),
+                              FormVideoRow(ex, color: gc.bgRaised2),
                             ],
                           ],
                         ),

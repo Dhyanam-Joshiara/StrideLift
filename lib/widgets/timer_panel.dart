@@ -133,7 +133,10 @@ class TimerPanel extends StatelessWidget {
   Widget _stat(GymColors gc, String value, String caption, CrossAxisAlignment align) => Column(
         crossAxisAlignment: align,
         children: [
-          RollingText(value, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: RollingText(value, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+          ),
           const SizedBox(height: 3),
           FittedBox(
             fit: BoxFit.scaleDown,

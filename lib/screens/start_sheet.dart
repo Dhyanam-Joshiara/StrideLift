@@ -108,7 +108,7 @@ class StartSheet extends StatelessWidget {
 
   String _detail(Routine r) {
     final ago = fit.daysSinceDone(r.id);
-    return [t.exerciseCount(r.exerciseIds.length), if (ago != null) t.lastDoneAgo(ago)].join(' · ');
+    return [fit.routineSize(r), if (ago != null) t.lastDoneAgo(ago)].join(' · ');
   }
 
   Widget _label(GymColors gc, String text) => Padding(

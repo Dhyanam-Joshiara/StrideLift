@@ -60,7 +60,7 @@ class SessionSet {
 
 class SessionExercise {
   SessionExercise(this.id, this.name, this.primary, this.sets,
-      {this.linkedNext = false, this.jumpNext = false, this.swappedFrom, this.slot});
+      {this.linkedNext = false, this.jumpNext = false, this.swappedFrom, this.slot, this.rest});
   final String id;
   final String name;
   final String primary;
@@ -69,6 +69,7 @@ class SessionExercise {
   bool jumpNext;
   final String? swappedFrom;
   String? slot;
+  final int? rest;
 
   String get routineSlot => slot ?? swappedFrom ?? id;
 
@@ -83,6 +84,7 @@ class SessionExercise {
         if (jumpNext) 'j': true,
         if (swappedFrom != null) 'sw': swappedFrom,
         if (slot != null) 'sl': slot,
+        if (rest != null) 'rh': rest,
       };
   factory SessionExercise.fromJson(Map<String, dynamic> j) => SessionExercise(
         j['id'] as String,
@@ -93,6 +95,7 @@ class SessionExercise {
         jumpNext: j['j'] as bool? ?? false,
         swappedFrom: j['sw'] as String?,
         slot: j['sl'] as String?,
+        rest: (j['rh'] as num?)?.toInt().clamp(0, 3600),
       );
 }
 
@@ -116,6 +119,10 @@ class WorkoutSession {
   int? summaryDuration;
   DateTime? lastDoneAt;
   int? lastDoneElapsed;
+  DateTime? quietFrom;
+  DateTime? askedAt;
+  bool autoEnded = false;
+  List<String> leftFrom = const [];
 
   int? get restRemaining {
     final frozen = restFrozen;
@@ -150,6 +157,9 @@ class WorkoutSession {
         'sd': summaryDuration,
         if (lastDoneAt != null) 'ld': lastDoneAt!.toIso8601String(),
         if (lastDoneElapsed != null) 'le': lastDoneElapsed,
+        if (quietFrom != null) 'qf': quietFrom!.toIso8601String(),
+        if (askedAt != null) 'qa': askedAt!.toIso8601String(),
+        if (leftFrom.isNotEmpty) 'lf': leftFrom,
       };
 
   factory WorkoutSession.fromJson(Map<String, dynamic> j) => WorkoutSession()
@@ -170,5 +180,8 @@ class WorkoutSession {
     ..summarySets = (j['ss'] as num?)?.toInt()
     ..summaryDuration = (j['sd'] as num?)?.toInt()
     ..lastDoneAt = DateTime.tryParse((j['ld'] as String?) ?? '')
-    ..lastDoneElapsed = (j['le'] as num?)?.toInt();
+    ..lastDoneElapsed = (j['le'] as num?)?.toInt()
+    ..quietFrom = DateTime.tryParse((j['qf'] as String?) ?? '')
+    ..askedAt = DateTime.tryParse((j['qa'] as String?) ?? '')
+    ..leftFrom = ((j['lf'] as List?) ?? const []).whereType<String>().toList();
 }

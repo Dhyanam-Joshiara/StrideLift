@@ -10,6 +10,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../l10n/l10n.dart';
 import '../models/recovery.dart';
 import 'headphones.dart';
+import 'idle_check.dart';
 import 'motivation.dart';
 import 'supplement_reminder.dart';
 import 'well_reminders.dart';
@@ -139,8 +140,9 @@ class RestAlarm {
           SupplementReminder.instance.tapped(r.payload);
           Motivation.instance.tapped(r.payload);
           WellReminders.instance.tapped(r);
+          IdleCheck.instance.tapped(r);
         },
-        onDidReceiveBackgroundNotificationResponse: reminderActionInBackground,
+        onDidReceiveBackgroundNotificationResponse: notificationActionInBackground,
       );
       _ready = true;
     } catch (e) {
@@ -261,7 +263,7 @@ class RestAlarm {
         await _plugin.show(
           id: _id,
           title: t.restOverTitle,
-          body: t.restOverBody,
+          body: _next ?? t.restOverBody,
           notificationDetails: NotificationDetails(android: _androidAlert, iOS: _darwinAlert),
         );
       } catch (e) {
@@ -339,7 +341,10 @@ class RestAlarm {
     } catch (_) {}
   }
 
-  Future<void> schedule(Duration after) async {
+  String? _next;
+
+  Future<void> schedule(Duration after, {String? next}) async {
+    _next = next;
     if (!_ready) return;
     final mine = ++_generation;
 
@@ -351,7 +356,7 @@ class RestAlarm {
       await _plugin.zonedSchedule(
         id: _id,
         title: t.restOverTitle,
-        body: t.restOverBody,
+        body: next ?? t.restOverBody,
         scheduledDate: tz.TZDateTime.now(tz.local).add(after),
         notificationDetails: NotificationDetails(android: _android, iOS: _darwin),
         androidScheduleMode: AndroidScheduleMode.alarmClock,

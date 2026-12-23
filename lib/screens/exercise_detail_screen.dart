@@ -20,11 +20,13 @@ import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/exercise_media.dart';
+import '../widgets/form_video.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/progression_sheet.dart';
 import '../widgets/stopwatch_card.dart';
+import '../widgets/strength_level_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/muscle_target_card.dart';
@@ -219,6 +221,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         const SizedBox(height: 10),
       ],
       _addToRoutineRow(context, gc, ex),
+      const SizedBox(height: 10),
+      FormVideoRow(ex),
       if (!desktop) ...[
         const SizedBox(height: 10),
         _settingsRow(context, gc, ex),
@@ -292,6 +296,10 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             ],
           ),
         ),
+        const SizedBox(height: 20),
+      ],
+      if (fit.strengthLevelOf(ex.id) != null) ...[
+        StrengthLevelCard(ex.id),
         const SizedBox(height: 20),
       ],
       if (fit.goalFits(ex.id)) ...[
