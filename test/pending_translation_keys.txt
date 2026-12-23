@@ -1257,3 +1257,15 @@ motAskNo
 motChannel
 motChannelWhy
 motBlockedShort
+tipFriendsTitle
+tipFriendsBody
+tipPlanTitle
+tipPlanBody
+tipNudgeTitle
+tipNudgeBody
+tipRunPhotoTitle
+tipRunPhotoBody
+tipMedalsTitle
+tipMedalsBody
+tipHealthTitle
+tipHealthBody

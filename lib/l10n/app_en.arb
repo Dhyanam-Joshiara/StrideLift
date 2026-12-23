@@ -4605,5 +4605,17 @@
   "tipMoveBody": "Log it, then use Move on today's card to keep the planned one for a free day.",
   "tipWarmTitle": "Warm up and cool down",
   "tipWarmBody": "The buttons on today's card guide you through both, step by step.",
+  "tipFriendsTitle": "Train with friends",
+  "tipFriendsBody": "Add friends with a code, compare your week and cheer each other on.",
+  "tipPlanTitle": "Calories made for you",
+  "tipPlanBody": "Answer a few questions and get a daily target that fits your goal.",
+  "tipNudgeTitle": "A nudge when you want one",
+  "tipNudgeBody": "Choose how often you get a kind message. Settings, then Alerts.",
+  "tipRunPhotoTitle": "Photos on the run",
+  "tipRunPhotoBody": "Tap the camera while you record. The photos stay with that run and in your profile.",
+  "tipMedalsTitle": "60 new medals",
+  "tipMedalsBody": "See which three you are closest to.",
+  "tipHealthTitle": "Connect your health apps",
+  "tipHealthBody": "Bring in steps, sleep and workouts from Samsung Health and others. Open Run & sports to connect.",
   "startMusclesPast": "What did you train?"
 }

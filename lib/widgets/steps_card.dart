@@ -157,9 +157,11 @@ void showStepsSheet(BuildContext context) {
     backgroundColor: Colors.transparent,
     builder: (sheet) => StatefulBuilder(
       builder: (sheet, setSheet) => Container(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.9),
         padding: sheetPad(sheet),
         decoration: sheetDecoration(gc),
-        child: Column(
+        child: SheetScroll(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -209,7 +211,7 @@ void showStepsSheet(BuildContext context) {
             ],
             PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop()),
           ],
-        ),
+        )),
       ),
     ),
   );

@@ -80,6 +80,9 @@ void main() {
       final shell = File('lib/app/app_shell.dart').readAsStringSync();
       final screens = {
         'home',
+        ...RegExp(r"_Category\('([a-z]+)'")
+            .allMatches(File('lib/screens/settings_screen.dart').readAsStringSync())
+            .map((m) => 'preferences/${m.group(1)!}'),
         ...RegExp(r"case '([a-z-]+)':\s*return (?:const )?\w+Screen\(").allMatches(shell).map((m) => m.group(1)!),
       };
       for (final tip in kTips) {
