@@ -38,6 +38,7 @@ void main() {
     fit.resetAllData();
     fit.gamification = true;
     fit.onboarded = true;
+    fit.bodyKnown = true;
     fit.profile.birthday = null;
     fit.profile.medals.clear();
     fit.awards.clear();

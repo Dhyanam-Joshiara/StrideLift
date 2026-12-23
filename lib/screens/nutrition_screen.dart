@@ -10,7 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../brand.dart';
 import '../models/exercise.dart' show exerciseName;
-import '../models/energy_plan.dart' show EatStyle;
+import '../models/energy_plan.dart' show EatStyle, FoodPlan;
 import '../models/insights.dart';
 import '../models/shopping.dart';
 import '../widgets/local_image.dart';
@@ -34,11 +34,12 @@ import '../widgets/home_folder.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/nutrition_art.dart';
 import '../widgets/photo_source_sheet.dart';
-import '../widgets/plan_parts.dart' show planGoalName;
+import '../widgets/plan_parts.dart' show eatStyleName, planGoalName;
 import '../widgets/rolling_text.dart';
 import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/weight_check.dart' show looksRight;
 import '../widgets/when_row.dart';
 import '../services/file_share.dart';
 import '../services/health_steps.dart';
@@ -544,12 +545,15 @@ class _WeekRow extends StatelessWidget {
               child: Column(children: [
                 SizedBox(
                   height: 17,
-                  child: Text(
-                    d == today ? t.nutritionToday : t.weekdayInitial(d.weekday),
-                    maxLines: 1,
-                    style: d == today
-                        ? AppTheme.f(12.5, weight: FontWeight.w800, color: gc.text)
-                        : AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.6),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      d == today ? t.nutritionToday : t.weekdayInitial(d.weekday),
+                      maxLines: 1,
+                      style: d == today
+                          ? AppTheme.f(12.5, weight: FontWeight.w800, color: gc.text)
+                          : AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.6),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 7),
@@ -601,7 +605,7 @@ class _DayDot extends StatelessWidget {
   }
 }
 
-Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFactor = 0}) {
+Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFactor = 0, Widget? footer}) {
   final gc = context.gc;
   final pad = sheetPad(context, bottom: 18);
   return Padding(
@@ -611,33 +615,53 @@ Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFa
       height: heightFactor > 0 ? MediaQuery.of(context).size.height * heightFactor : null,
       padding: EdgeInsets.only(top: pad.top, bottom: pad.bottom),
       decoration: sheetDecoration(gc),
-      child: SheetScroll(
-        padding: EdgeInsets.only(left: pad.left, right: pad.right),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [const SheetHandle(), const SizedBox(height: 16), ...children],
+      child: _footed(
+        pad,
+        footer,
+        SheetScroll(
+          padding: EdgeInsets.only(left: pad.left, right: pad.right),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [const SheetHandle(), const SizedBox(height: 16), ...children],
+          ),
         ),
       ),
     ),
   );
 }
 
-Widget _sheetSlivers(BuildContext context, List<Widget> slivers, {double heightFactor = 0}) {
+Widget _footed(EdgeInsets pad, Widget? footer, Widget body) => footer == null
+    ? body
+    : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Flexible(child: body),
+        Padding(padding: EdgeInsets.fromLTRB(pad.left, 12, pad.right, 0), child: footer),
+      ]);
+
+Widget _sheetSlivers(BuildContext context, List<Widget> slivers, {double heightFactor = 0, Widget? footer, ScrollController? controller}) {
   final gc = context.gc;
+  final pad = sheetPad(context, bottom: 18);
   return Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
     child: Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.88),
       height: heightFactor > 0 ? MediaQuery.of(context).size.height * heightFactor : null,
-      padding: sheetPad(context, bottom: 18),
+      padding: EdgeInsets.only(top: pad.top, bottom: pad.bottom),
       decoration: sheetDecoration(gc),
-      child: CustomScrollView(
-        shrinkWrap: heightFactor <= 0,
-        slivers: [
-          const SliverToBoxAdapter(child: Column(children: [SheetHandle(), SizedBox(height: 16)])),
-          for (final s in slivers) s is SliverGrid || s is SliverList ? s : SliverToBoxAdapter(child: s),
-        ],
+      child: _footed(
+        pad,
+        footer,
+        Padding(
+          padding: EdgeInsets.only(left: pad.left, right: pad.right),
+          child: CustomScrollView(
+            controller: controller,
+            shrinkWrap: heightFactor <= 0,
+            slivers: [
+              const SliverToBoxAdapter(child: Column(children: [SheetHandle(), SizedBox(height: 16)])),
+              for (final s in slivers) s is SliverGrid || s is SliverList ? s : SliverToBoxAdapter(child: s),
+            ],
+          ),
+        ),
       ),
     ),
   );
@@ -712,6 +736,12 @@ Widget _macroSummary(BuildContext context, Macros m) {
       ],
     ]),
   );
+}
+
+Future<bool> _sureAmount(BuildContext context, {double grams = 0, bool liquid = false, required double kcal}) async {
+  if (kcal <= 2500 && grams <= (liquid ? 3000 : 1500)) return true;
+  return looksRight(context,
+      title: t.highTitle, body: [if (grams > 0) _amount(grams, liquid), _energy(kcal)].join(', '));
 }
 
 void _loggedToast(BuildContext context, FoodEntry e) {

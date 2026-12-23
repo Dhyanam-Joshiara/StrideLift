@@ -124,36 +124,6 @@ void main() {
       fit.setTracker(Tracker.protein, true);
     });
 
-    FoodItem chicken() =>
-        fit.saveFood(name: 'Pollo', grams: 100, macros: const Macros(kcal: 120, protein: 25, carbs: 0, fat: 2));
-    FoodItem rice() =>
-        fit.saveFood(name: 'Arroz', grams: 100, macros: const Macros(kcal: 350, protein: 7, carbs: 78, fat: 1));
-
-    test('un alimento proteico cierra la proteína sin pasarse de kcal', () {
-      fit.logFood(fit.saveFood(name: 'Base', grams: 100, macros: const Macros(kcal: 1500, protein: 100, carbs: 150, fat: 50)));
-      expect(fit.fillGrams(chicken()), closeTo(200, 0.01));
-    });
-
-    test('si las kcal se acaban antes, manda el tope de kcal', () {
-      fit.logFood(fit.saveFood(name: 'Base', grams: 100, macros: const Macros(kcal: 1880, protein: 60, carbs: 200, fat: 60)));
-      expect(fit.fillGrams(chicken()), closeTo(100, 0.01));
-    });
-
-    test('un alimento con poca proteína solo rellena las kcal', () {
-      fit.logFood(fit.saveFood(name: 'Base', grams: 100, macros: const Macros(kcal: 1300, protein: 145, carbs: 100, fat: 40)));
-      expect(fit.fillGrams(rice()), closeTo(200, 0.01));
-    });
-
-    test('sin kcal libres no propone nada', () {
-      fit.logFood(fit.saveFood(name: 'Base', grams: 100, macros: const Macros(kcal: 2100, protein: 100, carbs: 200, fat: 60)));
-      expect(fit.fillGrams(chicken()), isNull);
-    });
-
-    test('al editar una entrada, su propia ración no cuenta como comida', () {
-      final e = fit.logFood(chicken(), servings: 2);
-      expect(fit.fillGrams(chicken(), replacing: e.total), closeTo(600, 0.01));
-    });
-
     test('te quedarán: resta lo que vas a apuntar', () {
       fit.logFood(fit.saveFood(name: 'Base', grams: 100, macros: const Macros(kcal: 1000, protein: 50, carbs: 100, fat: 30)));
       final left = fit.leftAfter(const Macros(kcal: 240, protein: 50, carbs: 0, fat: 4));

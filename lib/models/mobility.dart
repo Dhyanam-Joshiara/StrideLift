@@ -51,15 +51,22 @@ const _sided = {
   'hamstring-stretch', 'leg-swings-stretch', 'hip-airplane', 'fire-hydrant', 'worlds-greatest-stretch',
 };
 
-const _armSports = {'swim', 'badminton', 'tennis', 'padel', 'table-tennis', 'volleyball', 'basketball', 'handball'};
+const _armSports = {
+  'swim', 'badminton', 'tennis', 'padel', 'table-tennis', 'volleyball', 'basketball', 'handball', //
+  'cricket', 'kabaddi', 'aerobics',
+};
 
-List<String> sportMuscles(String sport) => [
-      if (_armSports.contains(sport)) 'shoulders',
-      'calves',
-      'quads',
-      'hamstrings',
-      'glutes',
-    ];
+const _wholeBodySports = {'yoga', 'surya-namaskar', 'pilates'};
+
+List<String> sportMuscles(String sport) => _wholeBodySports.contains(sport)
+    ? const ['back', 'hamstrings', 'shoulders', 'glutes']
+    : [
+        if (_armSports.contains(sport)) 'shoulders',
+        'calves',
+        'quads',
+        'hamstrings',
+        'glutes',
+      ];
 
 List<MobilityMove> mobilityFor(
   Iterable<String> muscles, {

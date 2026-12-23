@@ -206,6 +206,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       await Store.instance.init();
       fit.resetAllData();
+      fit.bodyKnown = true;
     });
 
     test('el objetivo de una comida reparte lo que queda entre las comidas vacías', () {

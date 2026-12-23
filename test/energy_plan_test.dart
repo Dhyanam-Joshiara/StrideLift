@@ -51,6 +51,7 @@ void main() {
     await Store.instance.init();
     fit.resetAllData();
     fit.onboarded = true;
+    fit.bodyKnown = true;
     fit.gamification = false;
     fit.setLanguage('en');
     fit.setUnits('kg');
@@ -508,8 +509,12 @@ void main() {
       testWidgets('from the first question to a plan at ${size.width}', (tester) async {
         await open(tester, size, 1.3);
         await press(tester, t.epGoalLose);
+        expect(find.text(t.epGoalQ), findsOneWidget);
+        await press(tester, titleCase(t.epNext));
         await press(tester, titleCase(t.epNext));
         await press(tester, t.epMoveLight);
+        expect(find.text(t.epMoveQ), findsOneWidget);
+        await press(tester, titleCase(t.epNext));
         expect(find.text(t.epTrainQ), findsOneWidget);
         await press(tester, '3');
         expect(fit.handleBack(), isTrue);
@@ -520,6 +525,7 @@ void main() {
         expect(find.text(t.epTargetQ), findsOneWidget);
         await press(tester, titleCase(t.epNext));
         await press(tester, t.epStyleVegetarian);
+        await press(tester, titleCase(t.epNext));
         expect(find.text(t.epFactPregnant), findsNothing);
         expect(find.text(titleCase(t.epPickOne)), findsOneWidget);
         await press(tester, t.epFactNone);
@@ -551,11 +557,15 @@ void main() {
         fit.profile.age = 16;
         await open(tester, size, 1.3);
         await press(tester, t.epGoalLose);
+        expect(find.text(t.epGoalQ), findsOneWidget);
+        await press(tester, titleCase(t.epNext));
         await press(tester, titleCase(t.epNext));
         await press(tester, t.epMoveSitting);
         await press(tester, titleCase(t.epNext));
+        await press(tester, titleCase(t.epNext));
         expect(find.text(t.epTargetQ), findsNothing);
         await press(tester, t.epStyleJain);
+        await press(tester, titleCase(t.epNext));
         await press(tester, t.epFactUnsaid);
         await press(tester, titleCase(t.epSeePlan));
         expect(find.text(t.epNoteMinor), findsOneWidget);

@@ -170,6 +170,7 @@ void main() {
     final now = DateTime.now();
     fit.sessions.add(lift(DateTime(now.year, now.month, 1, 19), [('EIeI8Vf', 60)]));
     fit.nutritionBeta = true;
+    fit.bodyKnown = true;
     fit.foodLog.clear();
     fit.nutritionDay = DateTime(now.year, now.month, 1);
     fit.logQuick('Pollo', const Macros(kcal: 600, protein: 400, carbs: 50, fat: 10));

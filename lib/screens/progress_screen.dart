@@ -2883,6 +2883,7 @@ class _LogBodyweightSheet extends StatefulWidget {
 class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
   late double _shown = ((fit.toDisplayWeight(widget.start)) * 10).round() / 10;
   final _note = TextEditingController();
+  late DateTime _day = widget.day ?? todayDate();
 
   @override
   void dispose() {
@@ -2890,86 +2891,98 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
     super.dispose();
   }
 
+  Future<void> _type() async {
+    final v = await askNumber(context,
+        title: '${sentenceCase(t.weightLabel)} (${fit.units})', initial: _shown.toStringAsFixed(1), decimal: true);
+    if (v != null && v > 0 && mounted) setState(() => _shown = (v * 10).round() / 10);
+  }
+
+  Future<void> _save() async {
+    final kg = await checkedWeight(context, fit.fromDisplayWeight(_shown), weighIn: true);
+    if (kg == null || !mounted) return;
+    fit.addBodyweight(kg, note: _note.text, at: _day == todayDate() ? null : atClock(_day, 8, 0));
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return Container(
-      padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.of(context).viewInsets.bottom + MediaQuery.paddingOf(context).bottom),
-      decoration: sheetDecoration(gc),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SheetHandle(),
-          const SizedBox(height: 18),
-          Text(t.logBodyweight,
-              style: AppTheme.d(14, weight: FontWeight.w600, color: gc.text, letterSpacing: 2)),
-          const SizedBox(height: 4),
-          Text(widget.day == null ? t.trackWeight : t.longDate(widget.day!), style: AppTheme.s(13, color: gc.textSecondary)),
-          const SizedBox(height: 18),
-          Ltr(child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              RollingText(decimalText(_shown.toStringAsFixed(1)),
-                  style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-              const SizedBox(width: 6),
-              Text(fit.units, style: AppTheme.f(18, weight: FontWeight.w700, color: gc.textSecondary)),
-            ],
-          )),
-          const SizedBox(height: 16),
-          RulerPicker(
-            value: _shown,
-            min: fit.isLb ? 60 : 25,
-            max: fit.isLb ? 660 : 300,
-            step: 0.1,
-            majorEvery: 10,
-            label: (v) => '${v.round()}',
-            onChanged: (v) => setState(() => _shown = v),
+    final big = AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1.1);
+    return AppSheet(children: [
+      SheetTitle(sentenceCase(t.weightLabel)),
+      const SizedBox(height: 14),
+      DaySwitch(
+          day: _day,
+          onDay: (d) {
+            HapticFeedback.selectionClick();
+            setState(() => _day = d);
+          }),
+      const SizedBox(height: 12),
+      Semantics(
+        button: true,
+        hint: t.typeNumber,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _type,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Ltr(child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                RollingText(decimalText(_shown.toStringAsFixed(1)), style: big),
+                const SizedBox(width: 6),
+                Text(fit.units, style: AppTheme.f(18, weight: FontWeight.w700, color: gc.textSecondary)),
+                const SizedBox(width: 6),
+                Icon(PhosphorIconsBold.pencilSimple, size: 14, color: gc.textTertiary),
+              ],
+            )),
           ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
-            child: Row(children: [
-              Icon(PhosphorIconsRegular.notePencil, size: 16, color: gc.textTertiary),
-              const SizedBox(width: 10),
-              Expanded(
-                child: TextField(
-                  controller: _note,
-                  maxLines: 3,
-                  minLines: 1,
-                  maxLength: 200,
-                  textCapitalization: TextCapitalization.sentences,
-                  cursorColor: gc.accent,
-                  style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text),
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    counterText: '',
-                    isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                    hintText: t.bodyweightNoteHint,
-                    hintStyle: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textTertiary),
-                  ),
-                ),
-              ),
-            ]),
-          ),
-          const SizedBox(height: 16),
-          PrimaryButton(
-            label: t.save,
-            onTap: () async {
-              final kg = await checkedWeight(context, fit.fromDisplayWeight(_shown), weighIn: true);
-              if (kg == null || !context.mounted) return;
-              fit.addBodyweight(kg, note: _note.text, at: widget.day == null ? null : atClock(widget.day!, 8, 0));
-              Navigator.of(context).pop();
-            },
-          ),
-        ],
+        ),
       ),
-    );
+      const SizedBox(height: 12),
+      RulerPicker(
+        value: _shown,
+        min: fit.isLb ? 60 : 25,
+        max: fit.isLb ? 660 : 300,
+        step: 0.1,
+        majorEvery: 10,
+        label: (v) => '${v.round()}',
+        onChanged: (v) => setState(() => _shown = v),
+      ),
+      const SizedBox(height: 14),
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
+        child: Row(children: [
+          Icon(PhosphorIconsRegular.notePencil, size: 16, color: gc.textTertiary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              controller: _note,
+              maxLines: 3,
+              minLines: 1,
+              maxLength: 200,
+              textCapitalization: TextCapitalization.sentences,
+              cursorColor: gc.accent,
+              style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text),
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                counterText: '',
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                hintText: t.bodyweightNoteHint,
+                hintStyle: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textTertiary),
+              ),
+            ),
+          ),
+        ]),
+      ),
+      const SizedBox(height: 16),
+      PrimaryButton(label: t.save, onTap: _save),
+    ]);
   }
-
 }
 
 void showEditLoggedSheet(BuildContext context, LoggedSession s, LoggedExercise e) {

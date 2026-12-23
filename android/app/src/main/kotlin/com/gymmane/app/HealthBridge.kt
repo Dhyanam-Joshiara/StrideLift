@@ -149,6 +149,9 @@ object HealthBridge {
         ExerciseSessionType.EXERCISE_SESSION_TYPE_SURFING to "surfing",
         ExerciseSessionType.EXERCISE_SESSION_TYPE_DANCING to "dance",
         ExerciseSessionType.EXERCISE_SESSION_TYPE_GOLF to "golf",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_YOGA to "yoga",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_CRICKET to "cricket",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_PILATES to "pilates",
     )
 
     private val sessionTypes = mapOf(
@@ -183,6 +186,9 @@ object HealthBridge {
         "surfing" to ExerciseSessionType.EXERCISE_SESSION_TYPE_SURFING,
         "dance" to ExerciseSessionType.EXERCISE_SESSION_TYPE_DANCING,
         "golf" to ExerciseSessionType.EXERCISE_SESSION_TYPE_GOLF,
+        "cricket" to ExerciseSessionType.EXERCISE_SESSION_TYPE_CRICKET,
+        "pilates" to ExerciseSessionType.EXERCISE_SESSION_TYPE_PILATES,
+        "aerobics" to ExerciseSessionType.EXERCISE_SESSION_TYPE_EXERCISE_CLASS,
     )
 
     fun attach(activity: Activity, channel: MethodChannel) {

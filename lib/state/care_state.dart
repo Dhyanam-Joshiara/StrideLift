@@ -196,6 +196,12 @@ mixin CareState on EnergyPlanState, WellnessState {
     super.addWater(ml);
   }
 
+  @override
+  WaterSip addGlass(DateTime day) {
+    if (dayOf(day) == todayDate()) waterSnoozedUntil = null;
+    return super.addGlass(day);
+  }
+
   void snoozeWater() {
     waterSnoozedUntil = DateTime.now().add(const Duration(hours: 1));
     _careChanged();
@@ -229,6 +235,7 @@ mixin CareState on EnergyPlanState, WellnessState {
 
   bool get foodInsightsAllowed =>
       nutritionBeta &&
+      foodGoalKnown &&
       !(energyPlan?.habits ?? false) &&
       profile.age >= EnergyInput.adultAge &&
       !(planSafety?.has(HealthFact.eating) ?? false);

@@ -222,6 +222,7 @@ class HomeScreen extends StatelessWidget {
         LogTile(PhosphorIconsRegular.barbell, titleCase(t.exercises), fit.goExercises),
         LogTile(PhosphorIconsRegular.listChecks, _tc(t.routines), fit.goRoutines),
         LogTile(PhosphorIconsRegular.calendarDots, t.splitTitle, fit.goSplit),
+        if (fit.nutritionBeta) LogTile(PhosphorIconsRegular.compass, t.epTitle, fit.goPlan),
         LogTile(PhosphorIconsRegular.clockCounterClockwise, sentenceCase(t.historyTitle), fit.goHistory),
         LogTile(PhosphorIconsRegular.calculator, _tc(t.tools), fit.goTools),
         LogTile(PhosphorIconsRegular.notebook, _tc(t.journal), fit.goNotes),

@@ -150,7 +150,9 @@ class PlanHabits extends StatelessWidget {
 }
 
 class PlanFoods extends StatefulWidget {
-  const PlanFoods({super.key, required this.style, required this.goal});
+  const PlanFoods({super.key, required this.style, required this.goal, required this.kcal});
+
+  final int kcal;
 
   final EatStyle style;
   final int goal;
@@ -172,11 +174,10 @@ class _PlanFoodsState extends State<PlanFoods> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final ideas = planFoods(widget.style);
+    final ideas = planFoods(widget.style, dayKcal: widget.kcal);
     if (ideas.isEmpty) return const SizedBox.shrink();
-    final all = ideas.fold(0.0, (sum, f) => sum + f.protein).round();
     return PlanCard(title: t.epFoodsTitle, children: [
-      Text(t.epFoodsSum(all, widget.goal), style: planBody(gc)),
+      Text(t.epFoodsPick(widget.goal), style: planBody(gc)),
       for (final f in ideas)
         Padding(
           padding: const EdgeInsets.only(top: 12),
@@ -207,12 +208,27 @@ class _PlanFoodsState extends State<PlanFoods> {
 
 typedef PlanFood = ({LibraryFood food, double grams, double protein, double kcal});
 
-List<PlanFood> planFoods(EatStyle style) => [
-      for (final (slug, grams, styles) in kProteinIdeas)
+List<PlanFood> planFoods(EatStyle style, {int dayKcal = 0}) => [
+      for (final (slug, usual, styles) in kProteinIdeas)
         if (styles.contains(style))
           if (FoodLibrary.byId('a:$slug') case final food?)
-            (food: food, grams: grams, protein: food.per100.protein * grams / 100, kcal: food.per100.kcal * grams / 100),
+            if (_modest(usual, food.per100.kcal, dayKcal) case final grams)
+              (food: food, grams: grams, protein: food.per100.protein * grams / 100, kcal: food.per100.kcal * grams / 100),
     ];
+
+double _modest(double grams, double per100, int dayKcal) {
+  final room = dayKcal / 6;
+  if (dayKcal <= 0 || per100 <= 0 || per100 * grams / 100 <= room) return grams;
+  return math.max(10, (room / per100 * 20).floorToDouble() * 5);
+}
+
+String eatStyleName(EatStyle s) => switch (s) {
+      EatStyle.anything => t.epStyleAnything,
+      EatStyle.vegetarian => t.epStyleVegetarian,
+      EatStyle.eggs => t.epStyleEggs,
+      EatStyle.vegan => t.epStyleVegan,
+      EatStyle.jain => t.epStyleJain,
+    };
 
 class PlanTrend extends StatelessWidget {
   const PlanTrend({super.key, required this.plan, required this.entries});

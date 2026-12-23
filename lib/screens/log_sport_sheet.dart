@@ -19,8 +19,15 @@ final List<String> kLoggableSports = [
   'outdoor-walk',
   'outdoor-hike',
   'outdoor-cycling',
+  'yoga',
+  'surya-namaskar',
+  'cricket',
+  'badminton',
+  'football',
   'swim',
-  ...kSportIcons.keys,
+  'jump-rope',
+  for (final id in kSportIcons.keys)
+    if (!const {'yoga', 'surya-namaskar', 'cricket', 'badminton', 'football'}.contains(id)) id,
 ];
 
 IconData loggableSportIcon(String id) => switch (id) {
@@ -29,6 +36,7 @@ IconData loggableSportIcon(String id) => switch (id) {
       'outdoor-hike' => PhosphorIconsRegular.personSimpleHike,
       'outdoor-cycling' => PhosphorIconsRegular.bicycle,
       'swim' => PhosphorIconsRegular.personSimpleSwim,
+      'jump-rope' => PhosphorIconsRegular.infinity,
       _ => sportIcon(id) ?? PhosphorIconsRegular.medal,
     };
 

@@ -19,7 +19,18 @@ const Map<String, double> kSportMets = {
   'surfing': 3,
   'dance': 7.8,
   'golf': 4.8,
+  'yoga': 2.5,
+  'surya-namaskar': 3.3,
+  'cricket': 4.8,
+  'kabaddi': 6.3,
+  'kho-kho': 5.8,
+  'pilates': 3,
+  'aerobics': 7.3,
 };
+
+const kRopeMet = 8.8;
+
+bool ropeOnly(LoggedSession s) => s.exercises.length == 1 && s.exercises.single.id == 'jump-rope';
 
 double rideMet(double? kmh) => switch (kmh) {
       null => 7.5,

@@ -57,7 +57,7 @@ class _BatchCard extends StatelessWidget {
     final gc = context.gc;
     final b = batch;
     return Pressable(
-      onTap: () => showBatchLogSheet(context, b, fit.defaultMeal),
+      onTap: () => showBatchLogSheet(context, b, fit.openMeal),
       onLongPress: () => showBatchEditor(context, batch: b),
       scale: 0.96,
       child: Container(
@@ -134,7 +134,7 @@ class _BatchEditorState extends State<_BatchEditor> {
 
   double get _raw => _items.fold(0.0, (s, e) => s + e.totalGrams);
 
-  void _add() => showAddFoodSheet(context, fit.defaultMeal, onPick: (e) => setState(() => _items.add(e)));
+  void _add() => showAddFoodSheet(context, fit.openMeal, onPick: (e) => setState(() => _items.add(e)));
 
   void _save() {
     final saved = fit.saveBatch(
@@ -357,7 +357,8 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
         const SizedBox(height: 18),
         PrimaryButton(
           label: t.prepLogAmount(_amount(_take, false)),
-          onTap: () {
+          onTap: () async {
+            if (!await _sureAmount(context, grams: _take, kcal: b.per100.kcal * _take / 100) || !context.mounted) return;
             final e = fit.logFromBatch(b, _take, meal: _meal, day: _day);
             if (e == null) {
               HapticFeedback.heavyImpact();

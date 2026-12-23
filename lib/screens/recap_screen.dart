@@ -1079,13 +1079,13 @@ class _RecapScreenState extends State<RecapScreen> {
           _Count(f.protein.toDouble(), style: _num(96, gc.text)),
           _unit('g', 96, tone),
         ]),
-        Text(t.recapFoodProtein(f.goal), style: AppTheme.f(18, weight: FontWeight.w800, color: gc.textSecondary)),
+        Text(f.goal > 0 ? t.recapFoodProtein(f.goal) : t.recapFoodProteinLabel, style: AppTheme.f(18, weight: FontWeight.w800, color: gc.textSecondary)),
       ],
       const SizedBox(height: 22),
       Row(children: [
         if (star != null)
           _chip(gc, _Count(f.protein.toDouble(), style: _num(30, gc.text), delay: 400), t.recapFoodProteinLabel, 400),
-        _chip(gc, Text('${f.hit}/${f.days}', style: _num(30, gc.text)), t.recapFoodGoalDays, 550),
+        if (f.goal > 0) _chip(gc, Text('${f.hit}/${f.days}', style: _num(30, gc.text)), t.recapFoodGoalDays, 550),
         if (f.water > 0)
           _chip(gc, Text(fit.waterValue(f.water), style: _num(30, gc.text)), '${t.recapFoodWaterLabel} · ${fit.waterUnit}',
               700)
@@ -1396,7 +1396,8 @@ RecapExtras recapExtras(MonthRecap recap) {
       final m = fit.totalOn(d);
       kcal += m.kcal;
       protein += m.protein;
-      final reached = m.protein >= fit.goalsFor(d).protein;
+      final goal = fit.goalsFor(d).protein;
+      final reached = goal > 0 && m.protein >= goal;
       if (reached) hit++;
       for (final e in entries) {
         if ((photos[e.name] ?? '').isEmpty) photos[e.name] = fit.photoForEntry(e);

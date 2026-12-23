@@ -1604,7 +1604,6 @@
   "nextMoreReps": "giữ mức tạ, thêm một lần lặp",
   "nextAddSet": "thêm một hiệp",
   "nextAmrap": "hiệp cuối: càng nhiều càng tốt",
-  "fillDay": "Lấp đầy ngày của bạn · {amount}",
   "leftAfterKcal": "Bạn sẽ còn {kcal}",
   "leftAfterBoth": "Bạn sẽ còn {kcal} và {grams} g đạm",
   "leftAfterOver": "Vượt mục tiêu {kcal}",

@@ -93,7 +93,7 @@ class _Summary extends StatelessWidget {
             if (notes.isNotEmpty) ...[gap, PlanNotes(notes)],
             if (!input.safety.has(HealthFact.kidney)) ...[
               gap,
-              PlanFoods(style: plan.style, goal: fit.activeGoals.protein),
+              PlanFoods(style: plan.style, goal: fit.activeGoals.protein, kcal: fit.activeGoals.kcal),
             ],
           ],
           const SizedBox(height: 20),

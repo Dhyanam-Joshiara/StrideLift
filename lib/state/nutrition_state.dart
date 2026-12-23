@@ -63,7 +63,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return profile.age >= EnergyInput.adultAge && _nutritionWeight / (metres * metres) >= EnergyInput.lowBmi;
   }
 
+  bool get foodGoalKnown => bodyKnown || nutritionGoalsSet;
+
   NutritionGoals get suggestedGoals {
+    if (!bodyKnown) return nutritionGoals.copyWith(kcal: 0, protein: 0, carbs: 0, fat: 0);
     final kg = _nutritionWeight;
     final base = tdee > 0 ? tdee : (kg * 30).round();
     final aim = weightGoalKg <= 0 ? 0.0 : weightGoalKg - kg;
@@ -93,12 +96,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       a?.kcal == b?.kcal && a?.protein == b?.protein && a?.carbs == b?.carbs && a?.fat == b?.fat;
 
   void keepGoalHistory(void Function() change) {
+    final known = foodGoalKnown;
     final was = activeGoals, wasRest = restGoals;
     change();
     final now = activeGoals, nowRest = restGoals;
     if (_sameDaily(was, now) && _sameDaily(wasRest, nowRest)) return;
     final today = todayDate();
-    if (goalHistory.isEmpty) {
+    if (goalHistory.isEmpty && known) {
       var first = today;
       for (final e in foodLog) {
         final d = _dayKey(e.at);
@@ -123,6 +127,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   void setNutritionGoals(NutritionGoals g) {
+    if (g.kcal <= 0) {
+      final n = nutritionGoals;
+      nutritionGoals = g.copyWith(kcal: n.kcal, protein: n.protein, carbs: n.carbs, fat: n.fat);
+      _persist();
+      notifyListeners();
+      return;
+    }
     keepGoalHistory(() {
       nutritionGoals = g;
       nutritionGoalsSet = true;
@@ -130,6 +141,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     _persist();
     notifyListeners();
   }
+
+  void setOwnCalories(int kcal) => setNutritionGoals(activeGoals.copyWith(
+        kcal: kcal,
+        protein: (kcal * 0.2 / 4).round(),
+        carbs: (kcal * 0.5 / 4).round(),
+        fat: (kcal * 0.3 / 9).round(),
+      ));
 
   void useSuggestedGoals() => setNutritionGoals(suggestedGoals);
 
@@ -198,7 +216,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return kcal.round();
   }
 
-  int kcalBudgetOn(DateTime day) => goalsFor(day).kcal + (addBurned ? burnedOn(day) : 0);
+  int kcalBudgetOn(DateTime day) {
+    final goal = goalsFor(day).kcal;
+    return goal <= 0 ? 0 : goal + (addBurned ? burnedOn(day) : 0);
+  }
 
   void setAddBurned(bool on) {
     addBurned = on;
@@ -367,18 +388,6 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final day = nutritionDay;
     final eaten = totalOn(day) + replacing * -1 + adding;
     return (kcal: kcalBudgetOn(day) - eaten.kcal, protein: goalsFor(day).protein - eaten.protein);
-  }
-
-  double? fillGrams(FoodItem food, {Macros replacing = Macros.zero}) {
-    if (!food.byWeight || food.macros.kcal <= 0) return null;
-    final left = leftAfter(Macros.zero, replacing: replacing);
-    if (left.kcal <= 0) return null;
-    final perGram = food.macros * (1 / food.grams);
-    var grams = left.kcal / perGram.kcal;
-    if (trackerOn(Tracker.protein) && perGram.protein * 100 >= 8 && left.protein > 0) {
-      grams = math.min(grams, left.protein / perGram.protein);
-    }
-    return grams >= 1 ? grams : null;
   }
 
   int waterOn(DateTime day) => sipsOn(day) + waterFromFoodOn(day);
@@ -569,6 +578,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   ({int kcal, int protein, int carbs, int fat, int leftKcal, int leftProtein}) mealAiTargets(Meal meal, {required bool day}) {
     final goals = goalsFor(nutritionDay);
+    if (goals.kcal <= 0) {
+      return day
+          ? (kcal: 2000, protein: 100, carbs: 250, fat: 65, leftKcal: 0, leftProtein: 0)
+          : (kcal: 500, protein: 25, carbs: 60, fat: 17, leftKcal: 0, leftProtein: 0);
+    }
     final today = entriesOn(nutritionDay);
     final eaten = totalOn(nutritionDay);
     final leftK = math.max(0.0, goals.kcal - eaten.kcal);
@@ -845,6 +859,14 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     notifyListeners();
   }
 
+  WaterSip addGlass(DateTime day) {
+    final sip = WaterSip(_stampFor(day), activeGoals.glassMl.clamp(1, 5000));
+    waterLog.add(sip);
+    _persist();
+    notifyListeners();
+    return sip;
+  }
+
   int takeWidgetLog(String pending) {
     var n = 0;
     final today = todayDate();
@@ -948,22 +970,18 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   List<Recipe> searchRecipes(String query) {
-    final q = foldText(query.trim());
-    return [
-      for (final r in activeRecipes)
-        if (q.isEmpty || foldText(r.name).contains(q)) r,
-    ];
+    return rankNames(query, activeRecipes, (r) => r.name);
   }
 
   List<FoodItem> searchFoods(String query, {FoodCat? cat, String? group}) {
-    final q = foldText(query.trim());
-    return [
+    final pool = [
       for (final f in foodsByUse)
-        if ((q.isEmpty ? !archivedFoods.contains(f.id) : foldText(f.name).contains(q)) &&
+        if ((query.trim().isNotEmpty || !archivedFoods.contains(f.id)) &&
             (cat == null || f.cat == cat) &&
             (group == null || f.group == group))
           f,
     ];
+    return rankNames(query, pool, (f) => f.name);
   }
 
   final List<FoodGroup> foodGroups = [];

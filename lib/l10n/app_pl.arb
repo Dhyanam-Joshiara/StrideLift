@@ -1937,7 +1937,6 @@
   "shakeUntag": "To nie shake",
   "proteinSource": "Źródło białka",
   "proteinMixedShort": "Mieszane",
-  "fillDay": "Uzupełnij dzień · {amount}",
   "leftAfterKcal": "Zostanie ci {kcal}",
   "leftAfterBoth": "Zostanie ci {kcal} i {grams} g białka",
   "leftAfterOver": "{kcal} ponad cel",

@@ -8,6 +8,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'dialogs.dart';
 import 'glass.dart';
+import 'liquid_notch.dart';
 import 'rolling_text.dart';
 import 'ui_kit.dart';
 
@@ -285,7 +286,13 @@ Future<double?> askRuler(
     step = units[picked].step;
   }
   final typedIsDecimal = typedDecimals || step != step.roundToDouble();
-  double fit2(double typed) => (typed.clamp(min, max) * 100).round() / 100;
+  double? fit2(BuildContext from, double typed) {
+    if (typed >= min && typed <= max) return (typed * 100).round() / 100;
+    String edge(double v) => [format?.call(v) ?? decimalText(fmt(v)), if (unit.isNotEmpty && format == null) unit].join(' ');
+    showNotchToast(from, t.typedRange(edge(min), edge(max)), icon: PhosphorIconsRegular.warningCircle, accent: from.gc.warn);
+    return null;
+  }
+
   var current = value.clamp(min, max).toDouble();
   var decimals = step == step.roundToDouble() ? 0 : (step < 0.1 || step * 10 != (step * 10).roundToDouble() ? 2 : 1);
   void switchTo(int i) {
@@ -319,7 +326,7 @@ Future<double?> askRuler(
         switchLabel: t.useRuler);
     if (!typed.switched) {
       final v = typed.value;
-      return v == null ? null : fit2(v);
+      return v == null || !context.mounted ? null : fit2(context, v);
     }
     fit.setTypeNumbers(false);
     if (!context.mounted) return null;
@@ -390,8 +397,10 @@ Future<double?> askRuler(
                     onTap: () async {
                       final typed = await askNumber(sheet, title: title, initial: show(current), decimal: typedIsDecimal);
                       if (typed == null || !sheet.mounted) return;
+                      final v = fit2(sheet, typed);
+                      if (v == null) return;
                       if (typeFirst) fit.setTypeNumbers(true);
-                      Navigator.of(sheet).pop(done(fit2(typed)));
+                      Navigator.of(sheet).pop(done(v));
                     },
                     child: Padding(
                       padding: const EdgeInsets.all(8),
@@ -403,11 +412,11 @@ Future<double?> askRuler(
               const SizedBox(height: 10),
               if (vertical)
                 Row(children: [
-                  Expanded(child: Center(child: reading)),
+                  Expanded(child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: reading))),
                   SizedBox(width: 130, child: ruler),
                 ])
               else ...[
-                Center(child: reading),
+                Center(child: FittedBox(fit: BoxFit.scaleDown, child: reading)),
                 const SizedBox(height: 18),
                 ruler,
               ],

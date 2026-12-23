@@ -1937,7 +1937,6 @@
   "shakeUntag": "不是奶昔",
   "proteinSource": "蛋白质来源",
   "proteinMixedShort": "混合",
-  "fillDay": "补齐今天 · {amount}",
   "leftAfterKcal": "还剩 {kcal}",
   "leftAfterBoth": "还剩 {kcal} 和 {grams} g 蛋白质",
   "leftAfterOver": "超出目标 {kcal}",

@@ -1551,7 +1551,6 @@
   "nextMoreReps": "beban sama, tambah satu repetisi",
   "nextAddSet": "tambah satu set",
   "nextAmrap": "set terakhir: sebanyak mungkin",
-  "fillDay": "Lengkapi harimu · {amount}",
   "leftAfterKcal": "Kamu akan sisa {kcal}",
   "leftAfterBoth": "Kamu akan sisa {kcal} dan {grams} g protein",
   "leftAfterOver": "{kcal} melebihi targetmu",

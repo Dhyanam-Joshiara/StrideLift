@@ -5,7 +5,7 @@ import '../state/fit_state.dart';
 import 'ruler_picker.dart';
 import 'weight_check.dart';
 
-Future<void> editAge(BuildContext context) async {
+Future<bool> editAge(BuildContext context) async {
   final now = DateTime.now();
   final first = DateTime(now.year - 90, now.month, now.day);
   final last = DateTime(now.year - 10, now.month, now.day);
@@ -18,10 +18,12 @@ Future<void> editAge(BuildContext context) async {
     initialDatePickerMode: DatePickerMode.year,
     helpText: t.birthDate,
   );
-  if (picked != null) fit.updateProfile(birthday: picked);
+  if (picked == null) return false;
+  fit.updateProfile(birthday: picked);
+  return true;
 }
 
-Future<void> editHeight(BuildContext context) async {
+Future<bool> editHeight(BuildContext context) async {
   final cm = fit.profile.heightCm;
   if (fit.isInches) {
     String feet(double v) => '${v.round() ~/ 12}′${v.round() % 12}″';
@@ -35,8 +37,9 @@ Future<void> editHeight(BuildContext context) async {
         format: feet,
         tickLabel: feet,
         vertical: true);
-    if (v != null) fit.updateProfile(heightDelta: v * 2.54 - cm);
-    return;
+    if (v == null) return false;
+    fit.updateProfile(heightDelta: v * 2.54 - cm);
+    return true;
   }
   final v = await askRuler(context,
       title: t.heightLabel,
@@ -47,7 +50,9 @@ Future<void> editHeight(BuildContext context) async {
       majorEvery: 10,
       unit: 'cm',
       vertical: true);
-  if (v != null) fit.updateProfile(heightDelta: v - cm);
+  if (v == null) return false;
+  fit.updateProfile(heightDelta: v - cm);
+  return true;
 }
 
 Future<void> editBodyWeight(BuildContext context) async {

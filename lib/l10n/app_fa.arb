@@ -1937,7 +1937,6 @@
   "shakeUntag": "شیک نیست",
   "proteinSource": "منبع پروتئین",
   "proteinMixedShort": "ترکیبی",
-  "fillDay": "روزت را کامل کن · {amount}",
   "leftAfterKcal": "{kcal} برایت می‌ماند",
   "leftAfterBoth": "{kcal} و {grams} گرم پروتئین برایت می‌ماند",
   "leftAfterOver": "{kcal} بالاتر از هدفت",

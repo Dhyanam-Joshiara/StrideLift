@@ -1937,7 +1937,6 @@
   "shakeUntag": "셰이크 아님",
   "proteinSource": "단백질 공급원",
   "proteinMixedShort": "혼합",
-  "fillDay": "하루 채우기 · {amount}",
   "leftAfterKcal": "{kcal} 남아요",
   "leftAfterBoth": "{kcal}와 단백질 {grams} g이 남아요",
   "leftAfterOver": "목표보다 {kcal} 초과",

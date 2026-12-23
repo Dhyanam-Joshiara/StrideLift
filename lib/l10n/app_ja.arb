@@ -1937,7 +1937,6 @@
   "shakeUntag": "シェイクではない",
   "proteinSource": "たんぱく源",
   "proteinMixedShort": "混合",
-  "fillDay": "一日を埋める · {amount}",
   "leftAfterKcal": "残り {kcal}",
   "leftAfterBoth": "残り {kcal}、たんぱく質 {grams} g",
   "leftAfterOver": "目標を {kcal} 超過",

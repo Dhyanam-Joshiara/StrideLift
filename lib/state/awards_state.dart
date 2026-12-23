@@ -402,7 +402,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
     final known = {for (final m in kMuscles) m.id};
     for (final s in sessions) {
       final at = s.day;
-      final played = <String>{};
+      final played = <String>{if (ropeOnly(s)) 'jump-rope'};
       var runKm = 0.0;
       var ran = false;
       for (final e in s.exercises) {

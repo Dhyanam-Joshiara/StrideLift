@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 
+import '../models/energy_plan.dart' show EatStyle;
 import '../models/nutrition.dart';
+import 'near_words.dart';
 
 class LibraryFood {
   const LibraryFood({
@@ -74,7 +76,8 @@ class FoodLibrary {
   static final List<LibraryFood> foods = [];
   static final List<ReadyDish> dishes = [];
   static final Map<String, LibraryFood> _byId = {};
-  static final Map<String, List<(String, String)>> _folded = {};
+  static final Map<String, List<_Entry>> _index = {};
+  static final Map<String, List<_Entry>> _dishIndex = {};
   static Future<void>? _loading;
 
   static bool get ready => foods.isNotEmpty;
@@ -87,6 +90,7 @@ class FoodLibrary {
   static void parseDishes(String tsv) {
     final lines = tsv.split('\n').where((l) => l.trim().isNotEmpty).toList();
     dishes.clear();
+    _dishIndex.clear();
     if (lines.isEmpty) return;
     final head = lines.first.split('\t');
     final items = head.indexOf('items');
@@ -110,17 +114,16 @@ class FoodLibrary {
   }
 
   static List<ReadyDish> searchDishes(String query, String lang) {
-    final words = foldText(query.trim()).split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
-    return [
-      for (final d in dishes)
-        if (words.every('${foldText(d.nameFor(lang))} ${foldText(d.names['en'] ?? '')}'.contains)) d,
-    ];
+    final q = foldText(query.trim());
+    if (q.isEmpty) return [...dishes];
+    final entries = _dishIndex[lang] ??= [for (final d in dishes) _Entry.of(d.names, lang)];
+    return [for (final i in _ranked(q, entries, (_) => true)) dishes[i]];
   }
 
   static void parse(String tsv) {
     final lines = tsv.split('\n').where((l) => l.trim().isNotEmpty).toList();
     if (lines.isEmpty) return;
-    _folded.clear();
+    _index.clear();
     final head = lines.first.split('\t');
     int col(String k) => head.indexOf(k);
     final langs = {for (final h in head.skip(1).takeWhile((h) => h != 'k')) h: col(h)};
@@ -185,29 +188,145 @@ class FoodLibrary {
   static List<LibraryFood> search(String query, String lang, {FoodCat? cat, int limit = 60}) {
     final q = foldText(query.trim());
     if (q.isEmpty) return cat == null ? const [] : inCat(cat).take(limit).toList();
-    final words = q.split(RegExp(r'\s+'));
-    final starts = RegExp('(^|\\s)${RegExp.escape(words.first)}');
-    final folded = _folded[lang] ??= [
-      for (final f in foods) (foldText(f.nameFor(lang)), '${foldText(f.nameFor(lang))} ${foldText(f.names['en'] ?? '')}'),
+    final entries = _index[lang] ??= [for (final f in foods) _Entry.of(f.names, lang)];
+    return [
+      for (final i in _ranked(q, entries, (i) => cat == null || foods[i].cat == cat).take(limit)) foods[i],
     ];
-    final scored = <(int, LibraryFood)>[];
-    for (var i = 0; i < foods.length; i++) {
-      final f = foods[i];
-      if (cat != null && f.cat != cat) continue;
-      final (name, hay) = folded[i];
-      if (!words.every(hay.contains)) continue;
-      final score = name == q
-          ? 0
-          : name.startsWith(q)
-              ? 1
-              : starts.hasMatch(name)
-                  ? 2
-                  : name.contains(words.first)
-                      ? 3
-                      : 4;
-      scored.add((score * 1000 + name.length, f));
+  }
+
+  static List<int> _ranked(String q, List<_Entry> entries, bool Function(int i) wanted) {
+    final typed = splitWords(q);
+    if (typed.isEmpty) return const [];
+    final forms = [for (final w in typed) spellingsOf(w)];
+    final joined = typed.join();
+    List<int> run(bool slips) {
+      final scored = <(int, int)>[];
+      for (var i = 0; i < entries.length; i++) {
+        if (!wanted(i)) continue;
+        final score = entries[i].score(q, typed, forms, joined, slips);
+        if (score != null) scored.add((score, i));
+      }
+      scored.sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
+      return [for (final s in scored) s.$2];
     }
-    scored.sort((a, b) => a.$1.compareTo(b.$1));
-    return [for (final s in scored.take(limit)) s.$2];
+
+    final hits = run(false);
+    return hits.isEmpty ? run(true) : hits;
   }
 }
+
+List<T> rankNames<T>(String query, List<T> all, String Function(T) name) {
+  final q = foldText(query.trim());
+  if (q.isEmpty) return all;
+  final plain = [for (final x in all) if (foldText(name(x)).contains(q)) x];
+  if (plain.isNotEmpty) return plain;
+  final entries = [for (final x in all) _Entry.of({'en': name(x)}, 'en')];
+  return [for (final i in FoodLibrary._ranked(q, entries, (_) => true)) all[i]];
+}
+
+class _Entry {
+  const _Entry(this.names, this.words, this.length);
+
+  factory _Entry.of(Map<String, String> all, String lang) {
+    final own = foldText(all[lang] ?? all[lang.split('_').first] ?? all['en'] ?? '');
+    final whole = {own, foldText(all['en'] ?? ''), foldText(all['hi'] ?? '')}..remove('');
+    final names = {
+      ...whole,
+      for (final n in whole)
+        if (n.contains('('))
+          for (final part in n.split(RegExp(r'[()]')))
+            if (part.trim().isNotEmpty) part.trim(),
+    };
+    return _Entry([...names], [for (final n in names) splitWords(n)], own.length);
+  }
+
+  final List<String> names;
+  final List<List<String>> words;
+  final int length;
+
+  int? score(String q, List<String> typed, List<List<String>> forms, String joined, bool slips) {
+    int? best;
+    for (var n = 0; n < names.length; n++) {
+      final name = names[n];
+      final own = words[n];
+      if (own.isEmpty) continue;
+      int? rank;
+      var lead = false;
+      var all = true;
+      var worst = wholeWord;
+      for (final (k, options) in forms.indexed) {
+        int? near;
+        for (final o in options) {
+          final v = nearness(o, own, slips: slips);
+          if (v != null && (near == null || v < near)) near = v;
+          if (k == 0 && own.first == o) lead = true;
+          if (near == wholeWord) break;
+        }
+        if (near == null) {
+          all = false;
+          break;
+        }
+        if (near > worst) worst = near;
+      }
+      if (name == q || (all && lead && own.length == typed.length && worst == wholeWord)) {
+        rank = 0;
+      } else if (all) {
+        rank = switch (worst) {
+          wholeWord => lead ? 1 : 2,
+          wordStart => name.startsWith(q) ? 3 : 4,
+          insideWord => 5,
+          _ => 6,
+        };
+      } else if (joined.length > 4 && own.join().contains(joined)) {
+        rank = 2;
+      }
+      if (rank != null && (best == null || rank < best)) best = rank;
+    }
+    return best == null ? null : best * 1000 + length;
+  }
+}
+
+const _plantMilk = {'oat-milk', 'soy-milk', 'almond-milk', 'coconut-milk-beverage'};
+const _meatExtra = {
+  'chicken-broth', 'beef-broth-bouillon-canned-soup', 'chicken-broth-cube-dry-soup', 'fish-broth', 'jelly', //
+  'oyster-sauce', 'worcestershire-sauce', 'caesar-dressing', 'keema', 'prawn-masala',
+};
+const _eggExtra = {
+  'mayonnaise', 'aioli', 'tartar-sauce', 'ranch-dressing', 'thousand-island-dressing', 'caesar-dressing', //
+  'milk-snack-cakes', 'muffin', 'waffles', 'crepes', 'panettone', 'brioche', 'fresh-egg-pasta', 'egg-noodle', 'tagliatelle',
+};
+const _dairyExtra = {
+  'honey', 'honey-mustard-sauce', 'white-chocolate', 'chocolate-hazelnut-spread', 'croissant', 'pain-au-chocolat', //
+  'roti-ghee', 'naan', 'sooji-halwa', 'besan-ladoo', 'kaju-katli', 'milk-chocolate',
+};
+const _rootExtra = {
+  'onion', 'red-onion', 'spring-onion', 'green-onion', 'shallot', 'leek', 'garlic', 'garlic-powder', 'onion-powder', //
+  'potato', 'sweet-potato', 'frozen-fries', 'carrot', 'beet', 'turnip', 'parsnip', 'breakfast-radish', 'ginger-root',
+  'ground-ginger', 'yuca', 'white-mushroom', 'portabella-mushroom', 'shiitake-mushroom', 'oyster-mushroom',
+  'fresh-porcini', 'honey', 'garlic-naan', 'aloo-paratha', 'aloo-sabzi', 'aloo-gobi', 'aloo-matar', 'batata-vada',
+  'vada-pav', 'pav-bhaji', 'samosa', 'onion-pakora', 'masala-dosa', 'commercial-hummus', 'gnocchi', 'kimchi',
+};
+final _meatName = RegExp(r'(^|-)(chicken|mutton|fish|beef|pork|lamb|ham|bacon|prawn)(-|$)');
+final _eggName = RegExp(r'(^|-)egg(-|$)');
+const _notAnimal = {'eggplant', 'butter-bean'};
+
+bool suitsStyle(EatStyle style, {String slug = '', FoodCat? cat, double animal = 0}) {
+  if (style == EatStyle.anything) return true;
+  if (cat == FoodCat.meat || cat == FoodCat.fish || _meatExtra.contains(slug) || _meatName.hasMatch(slug)) return false;
+  final egg = cat == FoodCat.egg || _eggExtra.contains(slug) || _eggName.hasMatch(slug);
+  if (egg) return style == EatStyle.eggs;
+  return switch (style) {
+    EatStyle.vegan => _plantMilk.contains(slug) ||
+        !(cat == FoodCat.dairy || _dairyExtra.contains(slug) || (animal > 0 && !_notAnimal.contains(slug))),
+    EatStyle.jain => !_rootExtra.contains(slug),
+    _ => true,
+  };
+}
+
+extension FoodStyle on FoodItem {
+  bool suits(EatStyle style) =>
+      suitsStyle(style, slug: isLibrary ? id.substring(kLibraryPrefix.length) : '', cat: cat, animal: isLibrary ? macros.animal : 0);
+}
+
+bool dishSuits(ReadyDish dish, EatStyle style) =>
+    dish.items.every((i) => FoodLibrary.byId('$kLibraryPrefix${i.$1}')?.item('en').suits(style) ?? true);

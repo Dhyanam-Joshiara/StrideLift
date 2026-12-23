@@ -1515,7 +1515,6 @@
   "shakeUntag": "Не коктейль",
   "proteinSource": "Источник белка",
   "proteinMixedShort": "Смешанный",
-  "fillDay": "Дополнить рацион · {amount}",
   "leftAfterKcal": "Останется {kcal}",
   "leftAfterBoth": "Останется {kcal} и {grams} г белка",
   "leftAfterOver": "На {kcal} больше цели",

@@ -1937,7 +1937,6 @@
   "shakeUntag": "Не коктейль",
   "proteinSource": "Джерело білка",
   "proteinMixedShort": "Змішаний",
-  "fillDay": "Доповни день · {amount}",
   "leftAfterKcal": "Залишиться {kcal}",
   "leftAfterBoth": "Залишиться {kcal} і {grams} г білка",
   "leftAfterOver": "{kcal} понад ціль",

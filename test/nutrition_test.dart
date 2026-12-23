@@ -186,6 +186,7 @@ void main() {
 
   group('objetivos', () {
     test('sin tocar nada salen del perfil, y al fijarlos mandan los tuyos', () {
+      fit.bodyKnown = true;
       fit.profile.weightKg = 80;
       final auto = fit.activeGoals;
       expect(auto.protein, 144);
@@ -516,6 +517,7 @@ void main() {
     });
 
     test('las calorías sugeridas siguen al objetivo de peso', () {
+      fit.bodyKnown = true;
       fit.profile.weightKg = 80;
       final base = fit.suggestedGoals.kcal;
       fit.setWeightGoal(74);

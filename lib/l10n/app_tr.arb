@@ -1937,7 +1937,6 @@
   "shakeUntag": "Shake değil",
   "proteinSource": "Protein kaynağı",
   "proteinMixedShort": "Karışık",
-  "fillDay": "Gününü tamamla · {amount}",
   "leftAfterKcal": "{kcal} kalacak",
   "leftAfterBoth": "{kcal} ve {grams} g protein kalacak",
   "leftAfterOver": "Hedefinin {kcal} üstünde",
