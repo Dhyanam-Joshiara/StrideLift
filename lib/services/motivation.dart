@@ -101,6 +101,20 @@ int defaultNudgeMinute(int? usualStart) => usualStart == null
     ? kNudgeDefaultMin
     : (usualStart - 45).clamp(MotivationState.nudgeFirstMin, MotivationState.nudgeLastMin);
 
+int autoNudgeMinute(FitState f) {
+  final wish = defaultNudgeMinute(f.usualStartMinute);
+  if (f.trainReminderMin == null) return wish;
+  final at = f.reminderMinute;
+  final taken = [at, if (f.trainAgainMin > 0) at + f.trainAgainMin];
+  for (var by = 0; by <= MotivationState.nudgeLastMin; by += 15) {
+    for (final m in [wish - by, wish + by]) {
+      if (m < MotivationState.nudgeFirstMin || m > MotivationState.nudgeLastMin) continue;
+      if (taken.every((x) => (x - m).abs() > _nearTrainingMin)) return m;
+    }
+  }
+  return wish;
+}
+
 int _hash(String s) {
   var h = 0x811c9dc5;
   for (final c in s.codeUnits) {
@@ -261,7 +275,7 @@ MotivationSnapshot snapshotOf(FitState f, DateTime now, {Map<String, DateTime>? 
   return MotivationSnapshot(
     now: now,
     every: f.nudgeEvery,
-    minute: f.nudgeMin ?? defaultNudgeMinute(f.usualStartMinute),
+    minute: f.nudgeMin ?? autoNudgeMinute(f),
     topics: {...f.nudgeTopics},
     trained: trained,
     lastTrained: lastTrained,

@@ -87,7 +87,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
   double? get usualSessionKcal {
     final recent = _monthSessions;
     if (recent.length < 4) return null;
-    final days = {for (final s in recent) s.day};
+    final days = {for (final s in recent) s.dayKey};
     final total = days.fold(0, (sum, d) => sum + burnedOn(d));
     return total <= 0 ? null : (total / recent.length).clamp(60, 900).toDouble();
   }

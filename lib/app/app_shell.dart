@@ -110,7 +110,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     'nutrition',
   };
 
-  static const _noParty = {'session', 'run'};
+  static const _noParty = {'session', 'run', 'plan'};
   static const _pillSpace = 68.0;
   static const _firstAwardWait = Duration(milliseconds: 4000);
   static const _nextAwardWait = Duration(milliseconds: 6000);
@@ -222,6 +222,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   void _openFromNudge(String page) {
     if (!mounted || !fit.onboarded || fit.isSessionActive) return;
+    if (fit.isSessionComplete) fit.saveAndExit();
     switch (page) {
       case 'nutrition' when fit.nutritionBeta:
         if (fit.route != 'nutrition') fit.goNutrition();
@@ -521,6 +522,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           canPop: false,
           onPopInvokedWithResult: (didPop, _) async {
             if (didPop) return;
+            if (_celebrating != null && !_noParty.contains(fit.route)) {
+              return _summary != null ? _closeSummary() : _closeCelebration();
+            }
             if (Guide.instance.handleBack()) return;
             if (fit.isSessionActive && fit.sessionLocked) {
               HapticFeedback.mediumImpact();
