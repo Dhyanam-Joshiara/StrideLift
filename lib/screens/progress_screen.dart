@@ -36,6 +36,7 @@ import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/strength_level_card.dart';
+import '../widgets/tour_target.dart';
 import '../widgets/ui_kit.dart';
 import 'nutrition_screen.dart' show InsightCard;
 import 'session_photos.dart';
@@ -78,9 +79,9 @@ class ProgressScreen extends StatelessWidget {
       if (fit.sessions.isEmpty) _setupCard(context, gc),
       _heroRow(context, gc, change, bw),
       if (noticed.isNotEmpty) InsightCard(noticed, training: true),
-      _consistency(context, gc),
+      TourTarget('progress-calendar', child: _consistency(context, gc)),
       _totals(gc),
-      _MuscleMapCard(),
+      TourTarget('progress-body', child: _MuscleMapCard()),
       if (fit.sessions.isNotEmpty) MuscleRadarCard(),
       ..._blocks(context, gc, bw, split, prs),
       if (fit.sessions.isNotEmpty && _missing.isNotEmpty) _setupCard(context, gc),
@@ -130,11 +131,11 @@ class ProgressScreen extends StatelessWidget {
             _heroRow(context, gc, change, bw),
             const SizedBox(height: 12),
             if (noticed.isNotEmpty) ...[InsightCard(noticed, training: true), const SizedBox(height: 12)],
-            _consistency(context, gc),
+            TourTarget('progress-calendar', child: _consistency(context, gc)),
             const SizedBox(height: 12),
             _totals(gc),
             const SizedBox(height: 12),
-            _MuscleMapCard(),
+            TourTarget('progress-body', child: _MuscleMapCard()),
             if (fit.sessions.isNotEmpty) ...[
               const SizedBox(height: 12),
               MuscleRadarCard(),
@@ -615,7 +616,7 @@ class ProgressScreen extends StatelessWidget {
       if (fit.trackedExercises.isNotEmpty) _StrengthCard(),
       if (fit.structuralBalance != null) const _BalanceCard(),
       if (fit.readinessRecent.rated > 0) _ReadinessCard(),
-      if (prs.isNotEmpty) _PrCard(prs),
+      if (prs.isNotEmpty) TourTarget('progress-records', child: _PrCard(prs)),
       if (fit.shotCount > 0) _timelineCard(gc),
       if (fit.measures.isNotEmpty) _measuresCard(gc),
       if (fit.healthShown.isNotEmpty) const HealthCard(),

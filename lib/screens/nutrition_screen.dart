@@ -36,6 +36,7 @@ import '../widgets/nutrition_art.dart';
 import '../widgets/photo_source_sheet.dart';
 import '../widgets/plan_parts.dart' show eatStyleName, planGoalName;
 import '../widgets/rolling_text.dart';
+import '../widgets/tour_target.dart';
 import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
@@ -185,6 +186,15 @@ class _NutritionScreenState extends State<NutritionScreen> {
     return t.longDate(day);
   }
 
+  Widget _planButton(BuildContext context) {
+    final button = RoundAction(
+      label: t.nutritionGoals,
+      onTap: () => showGoalsSheet(context),
+      child: Icon(PhosphorIconsRegular.target, size: 17, color: context.gc.textSecondary),
+    );
+    return _PlanCard.wanted ? button : TourTarget('food-plan', child: button);
+  }
+
   Widget _pair(Widget? a, Widget? b) {
     if (a == null || b == null) return a ?? b ?? const SizedBox.shrink();
     return IntrinsicHeight(
@@ -203,7 +213,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
     final cards = <Widget>[
       if (on(Tracker.fasting) && fit.nutritionOnToday) _FastingCard(),
       if (on(Tracker.water) || on(Tracker.shake))
-        _pair(on(Tracker.water) ? _WaterTile() : null, on(Tracker.shake) ? _ShakeTile() : null),
+        _pair(on(Tracker.water) ? TourTarget('food-water', child: _WaterTile()) : null, on(Tracker.shake) ? _ShakeTile() : null),
       if (on(Tracker.supplements)) _SupplementsCard(),
     ];
     final planned = on(Tracker.plans) ? fit.planOn(fit.nutritionDay) : null;
@@ -241,11 +251,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
           child: Icon(PhosphorIconsRegular.slidersHorizontal, size: 17, color: gc.textSecondary),
         ),
         const SizedBox(width: 8),
-        RoundAction(
-          label: t.nutritionGoals,
-          onTap: () => showGoalsSheet(context),
-          child: Icon(PhosphorIconsRegular.target, size: 17, color: gc.textSecondary),
-        ),
+        _planButton(context),
     ]);
     if (DesktopScope.of(context)) {
       Widget stack(List<Widget> ws, {double gap = 12}) => Column(
@@ -321,14 +327,14 @@ class _NutritionScreenState extends State<NutritionScreen> {
             header,
             const SizedBox(height: 16),
             _WeekStrip(),
-            if (_PlanCard.wanted) ...[const SizedBox(height: 12), const _PlanCard()],
+            if (_PlanCard.wanted) ...[const SizedBox(height: 12), const TourTarget('food-plan', child: _PlanCard())],
             if (on(Tracker.calories) || on(Tracker.protein) || on(Tracker.carbs) || on(Tracker.fat)) ...[
               const SizedBox(height: 12),
               _HeroCard(),
             ],
             if (noticed.isNotEmpty) ...[const SizedBox(height: 12), InsightCard(noticed)],
             const SizedBox(height: 12),
-            const _SearchBar(),
+            const TourTarget('food-log', child: _SearchBar()),
             if (on(Tracker.foods)) ...[
               const SizedBox(height: 14),
               _FoodShelf(),
@@ -340,7 +346,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
               _TodayPlanCard(plan: todayPlan),
             ],
             const SizedBox(height: 22),
-            _MealTabs(),
+            TourTarget('food-meals', child: _MealTabs()),
             for (final c in cards) ...[const SizedBox(height: 12), c],
             if (on(Tracker.prep)) ...[
               const SizedBox(height: 26),

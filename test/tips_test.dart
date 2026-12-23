@@ -170,7 +170,8 @@ void main() {
 
     testWidgets('page hints fit and close for good at ${w.toInt()}', (tester) async {
       final handle = tester.ensureSemantics();
-      fresh().markNews();
+      (fresh()..skipAllTours()).markNews();
+      Guide.instance.closed.clear();
       await open(tester, Size(w, h));
       for (final route in hinted) {
         fit.goHome();
@@ -214,6 +215,8 @@ void main() {
       expect(find.text(t.tipFoodTitle), findsNothing);
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.tap(find.text(t.tipsTourAgain));
+      await settle(tester, 4);
+      await tester.tap(find.text(t.tourNameHome));
       await settle(tester);
       expect(find.text(t.tipCalendarTitle), findsOneWidget);
       await close(tester);
@@ -233,7 +236,7 @@ void main() {
   });
 
   testWidgets('the update opens by itself once, never during a workout or over a sheet', (tester) async {
-    fresh().markNews();
+    (fresh()..skipAllTours()).markNews();
     offerUpdate();
     fit.startMuscles(const ['chest']);
     fit.startSession();

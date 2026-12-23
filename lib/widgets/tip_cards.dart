@@ -85,7 +85,7 @@ class PageHint extends StatelessWidget {
             fit.recoveryLive != null ||
             RunTracker.instance.active ||
             guide.closeTour != null;
-        final tip = busy ? null : guide.hintFor(route);
+        final tip = busy ? null : guide.shownHint(route);
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (tip == null)
             const SizedBox.shrink()

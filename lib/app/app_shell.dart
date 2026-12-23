@@ -474,7 +474,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   bool get _partyBlocked =>
       _noParty.contains(fit.route) ||
-      (Guide.instance.active && Guide.instance.tourDue) ||
+      Guide.instance.dueOnRoute(fit.route) ||
       Guide.instance.closeTour != null ||
       glassOpen.value > 0 ||
       sheetRecede.value > 0.01 ||
@@ -678,7 +678,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                   child: ListenableBuilder(
                     listenable: Guide.instance,
                     builder: (context, _) => _blurTop.contains(fit.route) &&
-                            !(Guide.instance.active && Guide.instance.hintFor(fit.route) != null)
+                            !(Guide.instance.active && Guide.instance.shownHint(fit.route) != null)
                         ? _CollapsedBar(progress: _collapse, title: _compactTitle())
                         : const SizedBox.shrink(),
                   ),
@@ -721,7 +721,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     ),
                   ),
                 ],
-                const Positioned.fill(key: ValueKey('guide'), child: GuideHost()),
+                Positioned.fill(key: const ValueKey('guide'), child: GuideHost(held: _celebrating != null)),
                 if (fit.countdownUntil != null && fit.session != null)
                   Positioned.fill(
                     child: StartCountdown(key: ValueKey(fit.countdownUntil), until: fit.countdownUntil!),

@@ -20,6 +20,8 @@ class Guide extends ChangeNotifier {
 
   bool active = false;
   bool tourDue = false;
+  final Set<String> toured = {};
+  String? asked;
   String? seen;
   final Set<String> closed = {};
   VoidCallback? closeTour;
@@ -42,6 +44,9 @@ class Guide extends ChangeNotifier {
       closed
         ..clear()
         ..addAll(((j['closed'] as List?) ?? const []).whereType<String>());
+      toured
+        ..clear()
+        ..addAll(((j['toured'] as List?) ?? const []).whereType<String>());
     } catch (_) {}
   }
 
@@ -51,12 +56,14 @@ class Guide extends ChangeNotifier {
         if (seen != null) 'seen': seen,
         if (tourDue) 'tour': true,
         if (closed.isNotEmpty) 'closed': closed.toList(),
+        if (toured.isNotEmpty) 'toured': toured.toList(),
       }));
 
   void welcome() {
     seen = current;
     tourDue = true;
     closed.clear();
+    toured.clear();
     _save();
   }
 
@@ -76,6 +83,8 @@ class Guide extends ChangeNotifier {
     seen = null;
     tourDue = false;
     closed.clear();
+    toured.clear();
+    asked = null;
     Store.instance.setNote(_note, '');
     notifyListeners();
   }
@@ -98,17 +107,50 @@ class Guide extends ChangeNotifier {
     _save();
   }
 
-  void restartTour() {
-    tourDue = true;
+  bool due(String section) =>
+      active && (asked == section || (section == 'home' ? tourDue : !toured.contains(section)));
+
+  bool dueOnRoute(String route) {
+    final section = sectionOfRoute(route);
+    return section != null && due(section);
+  }
+
+  bool firstTour(String section) => asked != section && toured.isEmpty;
+
+  void replay(String section) {
+    if (section == 'home') {
+      tourDue = true;
+      _save();
+    } else {
+      asked = section;
+    }
+    notifyListeners();
+  }
+
+  void finishTour([String section = 'home']) {
+    if (section == 'home') tourDue = false;
+    if (asked == section) asked = null;
+    toured.add(section);
+    _closePageHint(section);
     _save();
     notifyListeners();
   }
 
-  void finishTour() {
+  void skipAllTours() {
     tourDue = false;
+    asked = null;
+    toured.addAll(kTourSections);
+    kTourSections.forEach(_closePageHint);
     _save();
     notifyListeners();
   }
+
+  void _closePageHint(String section) => closed.addAll([
+        for (final tip in kTips)
+          if (tip.kind == TipKind.page && sectionOfRoute(tip.route!) == section) tip.id,
+      ]);
+
+  Tip? shownHint(String route) => dueOnRoute(route) ? null : hintFor(route);
 
   Tip? hintFor(String route) {
     if (!active) return null;
