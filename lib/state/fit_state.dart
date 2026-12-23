@@ -20,6 +20,7 @@ import '../models/gym_pass.dart';
 import '../models/energy_plan.dart';
 import '../models/live_session.dart';
 import '../models/challenge.dart';
+import '../models/muscle_parts.dart';
 import '../models/week_streak.dart';
 import '../models/circuit.dart';
 import '../models/day_clock.dart';
@@ -106,7 +107,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, MusclePartsState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, TrainingState, WorkoutState, MotivationState, ChallengeState, CareState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState {
   FitState() {
     setLoad = loadOf;
   }

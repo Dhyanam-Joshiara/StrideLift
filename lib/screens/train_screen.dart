@@ -489,6 +489,11 @@ class _TrainScreenState extends State<TrainScreen> {
       );
 
   String _pickLine(Exercise ex) {
+    final line = _pickWords(ex);
+    return fit.nextParts.any((n) => n.id == ex.id) ? '${t.partFromLast} · $line' : line;
+  }
+
+  String _pickWords(Exercise ex) {
     final last = fit.lastWordsFor(ex.id);
     if (last != null) return last;
     final plan = fit.pickPlans[ex.id];
