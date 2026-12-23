@@ -32,6 +32,7 @@ import '../services/flex_backup.dart';
 import '../services/gymkeeper_backup.dart';
 import '../services/heart_rate.dart';
 import '../services/home_widget_bridge.dart';
+import '../widgets/motivation_sheet.dart';
 import '../services/notif_sound.dart';
 import '../services/rest_alarm.dart';
 import '../services/realm_reader.dart';
@@ -733,6 +734,23 @@ class SettingsScreen extends StatelessWidget {
                       hint: t.trainReminderRowHint,
                     ),
                   ),
+                  if (!kIsWeb)
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showMotivationSheet(context),
+                    child: _prefRow(
+                      gc,
+                      PhosphorIconsRegular.handHeart,
+                      t.motSetting,
+                      Row(mainAxisSize: MainAxisSize.min, children: [
+                        Text(fit.nudgesOn ? nudgePaceLabel(fit.nudgeEvery) : t.motOff,
+                            style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+                        const SizedBox(width: 6),
+                        Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                      ]),
+                      hint: t.motSettingHint,
+                    ),
+                  ),
                   if (onAndroid)
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -1140,6 +1158,7 @@ class SettingsScreen extends StatelessWidget {
       ]),
       _Category('alerts', PhosphorIconsRegular.bellSimple, _sectionTitle('alerts'), [
         (t.trainReminder, PhosphorIconsRegular.bellSimple),
+        (t.motSetting, PhosphorIconsRegular.handHeart),
         (t.notifSoundSetting, PhosphorIconsRegular.musicNotes),
         (t.alarmSound, PhosphorIconsRegular.speakerHigh),
         (t.alarmStyleTitle, PhosphorIconsRegular.vibrate),
