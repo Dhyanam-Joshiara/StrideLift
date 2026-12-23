@@ -26,6 +26,7 @@ import '../widgets/color_pick_sheet.dart';
 import '../widgets/file_thumb.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/muscle_colors.dart';
 import '../widgets/route_view.dart';
 import '../widgets/share_app_row.dart';
 import '../widgets/body_map.dart';
@@ -228,6 +229,8 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
 
   bool get _video => _animated && _canAnimate;
 
+  bool get _drawsBody => !_streak && _layers.any((l) => shareLookBody(widget.session, l.look));
+
   void _play() {
     if (!_video || (MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
       _motion.value = 1;
@@ -286,6 +289,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
         _routeMotion,
         _swatch,
         _custom?.toARGB32(),
+        fit.shareByMuscle,
         Theme.of(context).brightness,
         for (final l in _layers) '${l.look}:${l.pos}:${l.scale}:${l.turn}',
       ].join('|');
@@ -592,6 +596,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                               child: AnimatedBuilder(
                                 animation: _motion,
                                 builder: (_, _) => _Sticker(
+                                  byMuscle: fit.shareByMuscle,
                                   session: widget.session,
                                   prs: widget.prs,
                                   streak: _streak,
@@ -767,6 +772,36 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              if (_drawsBody) ...[
+                Semantics(
+                  button: true,
+                  toggled: fit.shareByMuscle,
+                  label: t.stickerByMuscleHint,
+                  child: Tooltip(
+                    message: t.stickerByMuscle,
+                    excludeFromSemantics: true,
+                    child: Pressable(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        setState(() => fit.setShareByMuscle(!fit.shareByMuscle));
+                        _play();
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        width: 34,
+                        height: 34,
+                        padding: const EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: fit.shareByMuscle ? gc.text : Colors.transparent, width: 2),
+                        ),
+                        child: const MuscleSwatch(dark: true),
+                      ),
+                    ),
+                  ),
+                ),
+                Container(width: 1, height: 22, color: gc.border),
+              ],
               for (final (i, c) in swatches.indexed)
                 Pressable(
                   onTap: () => setState(() => _swatch = i),
@@ -957,6 +992,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                     Positioned.fill(
                       child: FittedBox(
                         child: _Sticker(
+                          byMuscle: fit.shareByMuscle,
                           session: widget.session,
                           prs: widget.prs,
                           streak: _streak,
@@ -991,6 +1027,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
 
 class _Sticker extends StatelessWidget {
   const _Sticker({
+    required this.byMuscle,
     required this.session,
     required this.prs,
     required this.streak,
@@ -1002,6 +1039,7 @@ class _Sticker extends StatelessWidget {
     this.motion = RouteMotion.draw,
   });
 
+  final bool byMuscle;
   final LoggedSession session;
   final int prs;
   final bool streak;
@@ -1039,6 +1077,8 @@ class _Sticker extends StatelessWidget {
 
   bool get _hasBody => _muscles.isNotEmpty;
 
+  MuscleTones get _tones => ShareFacts.of(session, prs).tones(color);
+
   static const _widths = [230.0, 300.0, 260.0, 280.0, 280.0, 320.0];
 
   @override
@@ -1056,6 +1096,7 @@ class _Sticker extends StatelessWidget {
           showDate: showDate,
           at: progress,
           motion: motion,
+          byMuscle: byMuscle,
         ),
         if (mark) ...[
           const SizedBox(height: 14),
@@ -1107,7 +1148,7 @@ class _Sticker extends StatelessWidget {
   Widget _body(double height) => SizedBox(
         width: height / kBodyAspect,
         height: height,
-        child: CustomPaint(painter: ShareBodyPainter(muscles: _muscles, color: color, progress: progress)),
+        child: CustomPaint(painter: ShareBodyPainter(muscles: _muscles, color: color, progress: progress, tones: byMuscle ? _tones : null)),
       );
 
   Widget _date({TextAlign align = TextAlign.left}) =>
@@ -1366,6 +1407,10 @@ class _Sticker extends StatelessWidget {
             ])
           else
             stats,
+          if (byMuscle && _hasBody) ...[
+            const SizedBox(height: 14),
+            MuscleLegend(groups: _tones.groups, dark: _tones.dark, style: _s(11.5, FontWeight.w700, alpha: 0.9)),
+          ],
           if (prs > 0) ...[const SizedBox(height: 12), _prs()],
           const SizedBox(height: 16),
           _mark(),

@@ -4265,7 +4265,7 @@ void showSessionMusclesSheet(BuildContext context) {
                               value: v,
                               minHeight: 8,
                               backgroundColor: gc.bgRaised2,
-                              color: heatRamp(gc, fit.heatTone)[heatLevels - 1],
+                              color: bodyRamp(gc, id)[heatLevels - 1],
                             ),
                           ),
                         ),

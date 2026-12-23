@@ -11,6 +11,7 @@ import '../theme/app_theme.dart';
 import 'ui_kit.dart';
 import 'body_map.dart';
 import 'charts.dart';
+import 'muscle_colors.dart';
 import 'profile_avatar.dart';
 import 'local_image.dart';
 
@@ -171,6 +172,7 @@ class ShareCard extends StatelessWidget {
         .take(3)
         .map((e) => muscleLabel(e.key))
         .toList();
+    final groups = MuscleTones(heat, {for (final e in heat.entries) if (heatLevel(e.value) > 0) e.key}, dark: true).groups;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -189,9 +191,18 @@ class ShareCard extends StatelessWidget {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Center(child: FittedBox(child: BodyHeatArt(gc: gc, intensity: heat, width: 250))),
+            child: Center(child: FittedBox(child: BodyHeatArt(gc: gc, intensity: heat, width: 250, byMuscle: fit.shareByMuscle ? true : null))),
           ),
         ),
+        if (fit.shareByMuscle && groups.isNotEmpty) ...[
+          MuscleLegend(
+            groups: groups,
+            dark: gc.bg.computeLuminance() < 0.5,
+            dot: 7,
+            style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textSecondary),
+          ),
+          const SizedBox(height: 14),
+        ],
         _stats([
           (t.shareSessionsLabel, '${fit.sessionsThisWeek}', null),
           (t.allTimeSets, '${fit.weekSetCount}', null),

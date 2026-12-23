@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/muscle_colors.dart';
 import '../widgets/share_cards.dart';
 import '../widgets/ui_kit.dart';
 
@@ -125,6 +126,33 @@ class _ShareSheetState extends State<_ShareSheet> {
                 ),
               ),
             ),
+            if (widget.medal == null && kind == ShareKind.body)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                child: Semantics(
+                  button: true,
+                  toggled: fit.shareByMuscle,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => fit.setShareByMuscle(!fit.shareByMuscle)),
+                    child: SizedBox(
+                      height: 44,
+                      child: Row(children: [
+                        SizedBox(width: 18, height: 18, child: MuscleSwatch(dark: gc.bg.computeLuminance() < 0.5)),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(t.stickerByMuscleHint,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text, height: 1.2)),
+                        ),
+                        const SizedBox(width: 10),
+                        TinySwitch(on: fit.shareByMuscle),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
             Flexible(
               child: SheetScroll(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),

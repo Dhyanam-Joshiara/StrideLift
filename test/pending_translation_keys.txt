@@ -2124,3 +2124,5 @@ tipTimeTitle
 tipTimeBody
 chRemoved
 foodTooMuch
+stickerByMuscle
+stickerByMuscleHint

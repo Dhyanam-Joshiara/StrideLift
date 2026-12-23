@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../catalog/body_art.dart';
 import '../catalog/body_svg.dart' show bodyBackX, bodyFrontX;
-import 'body_map.dart' show clipMuscles, currentBody, heatLevelColor, heatRamp, paintBodyBase;
+import 'body_map.dart' show bodyRamp, clipMuscles, currentBody, heatRamp, paintBodyBase;
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -155,7 +155,7 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
                 painter: MuscleFigurePainter(
                     gc: gc,
                     muscle: id,
-                    fill: heatLevelColor(gc, math.max(1, heatLevel(top <= 0 ? 0 : sets[id]! / top))))),
+                    fill: bodyRamp(gc, id)[(heatLevel(top <= 0 ? 0 : sets[id]! / top) - 1).clamp(0, heatLevels - 1)])),
           ),
         ),
       ),
