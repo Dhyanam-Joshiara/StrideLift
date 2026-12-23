@@ -18,7 +18,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 | # | Wish | Status |
 |---|---|---|
 | 1 | A guide tour for Food, the + button, Progress and Profile, like the one on Home | In progress |
-| 2 | More ingredients: masalas, salt, green chili, spice powders | In progress |
+| 2 | More ingredients: masalas, salt, green chili, spice powders | Built: 41 new ones, one tap to add. Waiting for the full test |
 | 3 | Lower the weight inside the same set (10 kg x 8, then 8 kg x 4) | In progress |
 | 4 | Body drawings in the middle and symmetric. Check the same everywhere else | In progress |
 | 5 | Share picture where every muscle group has its own colour | In progress |
@@ -69,6 +69,8 @@ Found, but not decided or not solved yet.
 | O4 | Decision | Friends, groups and chat are written but switched off. They need a free Firebase project ([how](FRIENDS_SETUP.md)) and a minimum age | 1.6.0 |
 | O5 | Check | Calorie values for kabaddi and kho kho are estimates from similar sports. The official table does not list them | 1.7.0 |
 | O6 | Limit | Totals for running shoes start at 0. Earlier kilometres cannot be entered | 1.7.0 |
+| O8 | Limit | Some spice values are estimates: mixes are calculated from typical recipes, and a few values come from product labels or a related spice. Sources are in `tools/indian_foods/spices_sources.tsv` | 1.8.0 |
+| O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |
 
 ## Ideas waiting for a decision
