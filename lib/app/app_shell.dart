@@ -32,6 +32,7 @@ import '../screens/routines_screen.dart';
 import '../screens/form_screen.dart';
 import '../screens/run_screen.dart';
 import '../screens/session_screen.dart';
+import '../screens/tips_screen.dart';
 import '../screens/split_screen.dart';
 import '../screens/start_sheet.dart';
 import '../widgets/log_sheet.dart';
@@ -47,6 +48,10 @@ import '../screens/wellness_screen.dart';
 import '../screens/workout_view_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
 import '../services/app_updater.dart';
+import '../services/guide.dart';
+import '../widgets/guide_host.dart';
+import '../widgets/tip_cards.dart';
+import '../widgets/tour_target.dart';
 import '../services/auto_backup.dart';
 import '../services/run_tracker.dart';
 import '../services/drive_backup.dart';
@@ -488,6 +493,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           canPop: false,
           onPopInvokedWithResult: (didPop, _) async {
             if (didPop) return;
+            if (Guide.instance.handleBack()) return;
             if (fit.isSessionActive && fit.sessionLocked) {
               HapticFeedback.mediumImpact();
               return;
@@ -603,6 +609,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     ),
                   ),
                 ],
+                const Positioned.fill(key: ValueKey('guide'), child: GuideHost()),
                 if (fit.countdownUntil != null && fit.session != null)
                   Positioned.fill(
                     child: StartCountdown(key: ValueKey(fit.countdownUntil), until: fit.countdownUntil!),
@@ -731,7 +738,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           if (currentChild != null) Positioned.fill(key: currentChild.key, child: currentChild),
         ],
       ),
-      child: KeyedSubtree(key: ValueKey(fit.route), child: _DesktopPage(route: fit.route, child: _screen())),
+      child: KeyedSubtree(key: ValueKey(fit.route), child: _DesktopPage(route: fit.route, child: PageHint(route: fit.route, child: _screen()))),
     );
   }
 
@@ -817,6 +824,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const WellnessScreen();
       case 'health':
         return const HealthScreen();
+      case 'tips':
+        return const TipsScreen();
       case 'note-edit':
         return NoteEditScreen(key: ValueKey(fit.editingNoteId ?? 'new'));
       case 'home':
@@ -1155,9 +1164,10 @@ class _NavBarState extends State<_NavBar> {
                     children: [
                       _item(context, 0, PhosphorIconsRegular.house, PhosphorIconsFill.house, t.home, fit.goHome),
                       fit.nutritionBeta
-                          ? _item(context, 1, PhosphorIconsRegular.forkKnife, PhosphorIconsFill.forkKnife, t.navFood, _second)
+                          ? TourTarget('food',
+                              child: _item(context, 1, PhosphorIconsRegular.forkKnife, PhosphorIconsFill.forkKnife, t.navFood, _second))
                           : _item(context, 1, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises, _second),
-                      _fab(context),
+                      TourTarget('add', child: _fab(context)),
                       _item(context, 2, PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp, t.progress,
                           fit.goProgress),
                       _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),

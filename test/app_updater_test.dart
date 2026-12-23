@@ -188,7 +188,7 @@ void main() {
     expect(calls.last.method, 'install');
   });
 
-  test('it asks once a day, remembers a skipped version, and can be switched off', () async {
+  test('it asks at most once an hour, remembers a skipped version, and can be switched off', () async {
     var u = await updater();
     await u.checkIfDue();
     await u.checkIfDue();
@@ -204,6 +204,55 @@ void main() {
     expect(u.offer, isTrue, reason: 'asking by hand shows it again');
     u.setAutomatic(false);
     expect((await updater()).automatic, isFalse);
+  });
+
+  test('it pops up once per version and remembers that', () async {
+    var u = await updater();
+    await u.checkIfDue();
+    expect(u.popDue, isTrue);
+    u.markOffered();
+    expect((u.popDue, u.offer), (false, true));
+    u = await updater();
+    await u.checkIfDue();
+    expect((u.popDue, u.offer), (false, true), reason: 'the card stays after a restart');
+    release = make('v1.5.0');
+    await u.check(quiet: true);
+    expect(u.popDue, isTrue);
+    u.setAutomatic(false);
+    expect(u.popDue, isFalse);
+    u.setAutomatic(true);
+    u.skip();
+    expect((u.popDue, u.offer), (false, false));
+  });
+
+  test('a check asked by hand counts as seen', () async {
+    final u = await updater();
+    await u.check();
+    expect((u.offer, u.popDue), (true, false));
+  });
+
+  test('a check over an hour old is repeated, a newer one is not', () async {
+    release = make('v1.3.0');
+    void at(Duration ago) => Store.instance.setNote(
+        'appUpdate', jsonEncode({'at': DateTime.now().subtract(ago).millisecondsSinceEpoch}));
+    at(const Duration(minutes: 50));
+    await (await updater()).checkIfDue();
+    expect(asked, isEmpty);
+    at(const Duration(minutes: 70));
+    await (await updater()).checkIfDue();
+    expect(asked, hasLength(1));
+  });
+
+  test('a file already downloaded is ready to install after a restart', () async {
+    var u = await updater();
+    await u.check(quiet: true);
+    await u.start();
+    u = await updater();
+    await u.checkIfDue();
+    expect((u.stage, u.popDue), (UpdateStage.ready, true));
+    calls.clear();
+    await u.install();
+    expect(calls.last.method, 'install');
   });
 
   test('an install from the Play Store never updates itself', () async {
@@ -252,7 +301,11 @@ void main() {
         ..stage = UpdateStage.available
         ..setAutomatic(true);
       await tester.pump();
-      await tester.tap(find.textContaining(RegExp('Skip This Version', caseSensitive: false)));
+      await tester.tap(find.textContaining(RegExp(r'^later$', caseSensitive: false)));
+      await tester.pumpAndSettle();
+      expect((u.offer, u.popDue), (true, false), reason: 'later keeps the card');
+      expect(find.text('Version 1.4.0 is ready'), findsWidgets);
+      await tester.tap(find.bySemanticsLabel('Hide this card'));
       await tester.pumpAndSettle();
       expect(u.offer, isFalse);
     });

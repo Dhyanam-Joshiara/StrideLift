@@ -42,6 +42,7 @@ const kHelpCommon = ['past', 'otherWorkout', 'superset', 'range', 'dayOff', 'lb'
 List<HelpTopic> helpTopics() {
   String s(String id) => SettingsScreen.sectionTitleOf(id);
   return [
+    HelpTopic('tips', t.helpTipsQ, t.helpTipsA, go: () => fit.pushRoute('tips')),
     HelpTopic('past', t.helpPastQ, t.helpPastA, go: fit.goHome),
     HelpTopic('otherWorkout', t.helpOtherQ, t.helpOtherA, go: fit.goHome),
     HelpTopic('strava', t.helpStravaQ, t.helpStravaA(s('data'), t.stravaRow), section: 'data', row: t.stravaRow),

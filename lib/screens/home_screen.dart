@@ -20,6 +20,7 @@ import '../widgets/scroll_away.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/today_cards.dart';
+import '../widgets/tour_target.dart';
 import '../widgets/track_lanes.dart';
 import '../widgets/calendar_card.dart';
 import '../widgets/charts.dart';
@@ -133,7 +134,8 @@ class HomeScreen extends StatelessWidget {
     final blocks = _blockMap(context, gc, routines, recommended);
     final hero = [
       if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true)
-        ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9)),
+        TourTarget('today',
+            child: ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9))),
       if (fit.photoDue) _away(_photoNudge(gc)),
     ];
     final calendarFirst = fit.homeOrderShown.first == 'weekdays';
@@ -153,8 +155,8 @@ class HomeScreen extends StatelessWidget {
       BuildContext context, GymColors gc, List<Routine> routines, List<Exercise> recommended) {
     return <String, List<Widget>>{
       'coach': [if (fit.coach != null && !fit.trainedToday) _away(const CoachCard())],
-      'weekdays': [_away(_weekCard(context, gc))],
-      'log': [_away(TileGrid(logTiles(context, todayDate())))],
+      'weekdays': [TourTarget('calendar', child: _away(_weekCard(context, gc)))],
+      'log': [TourTarget('log', child: _away(TileGrid(logTiles(context, todayDate()))))],
       'steps': [
             if (fit.stepsOn && fit.stepsAvailable) _away(StepsCard()),
       ],
