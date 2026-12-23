@@ -2,6 +2,7 @@
 
 | File | What it covers |
 |---|---|
+| [`PROJECT.md`](PROJECT.md) | **Where the project stands:** wishes, decisions and why, open issues, ideas |
 | [`DESIGN.md`](DESIGN.md) | Colours, type, shapes and the track card |
 | [`DRIVE_SETUP.md`](DRIVE_SETUP.md) | Turning on Google Drive backup, done once by the publisher |
 | [`FRIENDS_SETUP.md`](FRIENDS_SETUP.md) | Turning on friends, groups and chat with a free Firebase project |

@@ -155,6 +155,10 @@ Every folder has its own README.
 | [`wear/`](wear/README.md), [`ios/`](ios/README.md) | Watch and iPhone, not tested |
 | [`web/`](web/README.md), [`server/`](server/README.md), [`selfhost/`](selfhost/README.md), [`mcp/`](mcp/README.md) | Optional extras from GymMane, not tested since the fork |
 
+## Project log
+
+What we are building, what was decided and why, and what is still open: [docs/PROJECT.md](docs/PROJECT.md).
+
 ## Contributing
 
 Bug reports and small fixes are welcome. Open an issue before anything big. Read [CONTRIBUTING.md](CONTRIBUTING.md), and [TRANSLATING.md](TRANSLATING.md) to add a language.
