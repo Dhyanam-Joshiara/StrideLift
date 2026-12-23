@@ -29,7 +29,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 | 10 | Beginners are not offered a 20 kg barbell bench press | In progress |
 | 11 | Hide the other languages, delete nothing | In progress |
 | 12 | Afterwards: a full test as a new user, reported before anything is changed | Waiting for 1 to 11 |
-| 13 | A list of good features from other open source apps | In progress |
+| 13 | A list of good features from other open source apps | Ready, see [ideas](#ideas-waiting-for-a-decision) |
 
 ## Decisions
 
@@ -64,7 +64,22 @@ Found, but not decided or not solved yet.
 
 ## Ideas waiting for a decision
 
-The list from other open source projects is added here when it is ready.
+Found in other open source apps in December 2026 and checked against our code. None is started.
+
+| # | Idea | What people get | From | Work | Watch out |
+|---|---|---|---|---|---|
+| I1 | Step counter with the phone's own sensor | Daily steps on nearly any phone. Today steps need Health Connect | [Leafit](https://github.com/So1uv/Leafit), GPL-3.0 | Medium | A new permission and probably a permanent notification. Some phone brands stop it |
+| I2 | Type a meal in one line | "2 roti, 1 katori dal, curd" becomes a list to check and save | Idea from [FitBuddy](https://github.com/anantdark/FitBuddy), GPL-3.0 | Medium | Can match the wrong food, so it always shows the list first |
+| I3 | Auto-pause for walks and runs | The clock stops at a traffic light | [OpenTracks](https://github.com/OpenTracksApp/OpenTracks), Apache-2.0 | Small | Weak GPS can pause a slow walker. Needs a switch |
+| I4 | Barcode scanner inside the app | Packet food without typing. Today the scan button sends people to a separate GymMane app | [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker), GPL-3.0 | Medium | Needs internet for each new product. Indian products have gaps |
+| I5 | App lock with PIN or fingerprint | Food, weight, mood and photos stay private on a shared phone | Idea from [drip](https://github.com/bloodyhealth/drip), GPL-3.0 | Small | A forgotten PIN |
+| I6 | Share a meal or routine by QR code | A friend scans it and has your thali or plan | OpenNutriTracker, GPL-3.0 | Small | Big plans may not fit in one code |
+| I7 | Daily habits on their own page | Tick "walk after dinner". One miss does not reset everything | Idea from [Loop Habit Tracker](https://github.com/iSoron/uhabits), GPL-3.0 | Small to medium | Own challenges can already count a habit, so it could feel double |
+| I8 | Period log | Periods and symptoms next to energy and training | Idea from drip | Medium | Very private. Optional, never shared, no fertility predictions |
+| I9 | Calcium and B12 | Shows likely gaps, useful for vegetarians. Iron and potassium can be tracked today | Idea from OpenNutriTracker | Large | Reliable numbers for Indian dishes are hard to find |
+| I10 | Bluetooth weighing scale | Step on the scale and the weight is logged | [openScale](https://github.com/oliexdev/openScale), GPL-3.0 | Large | Few people own one, and it cannot be tested without the scale |
+
+Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://github.com/LiamMorrow/LiftLog), [wger](https://github.com/wger-project/flutter)), sleep recording with the microphone, and AI photo logging that needs a paid key.
 
 ## Progress so far
 
