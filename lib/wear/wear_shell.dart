@@ -1442,18 +1442,18 @@ class WearSession extends StatelessWidget {
     final prs = fit.gamification ? fit.summaryPrs : 0;
     return WearPage(children: [
       Center(
-        child: Icon(PhosphorIconsFill.checkCircle, size: 28, color: gc.sage),
+        child: Icon(fit.nothingSaved ? PhosphorIconsRegular.warningCircle : PhosphorIconsFill.checkCircle, size: 28, color: fit.nothingSaved ? gc.brass : gc.sage),
       ),
       const SizedBox(height: 6),
       Center(
-        child: Text(t.finishHeadline(prs: prs, streak: fit.currentStreak, goalHit: fit.goalPct >= 100),
+        child: Text(fit.nothingSaved ? t.nothingSavedTitle : t.finishHeadline(prs: prs, streak: fit.currentStreak, goalHit: fit.goalPct >= 100),
             textAlign: TextAlign.center,
             style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text, height: 1.15)),
       ),
       const SizedBox(height: 12),
       _stat(gc, t.duration, fit.summaryDurationLabel),
       _stat(gc, t.setsCaps, '${s.summarySets ?? 0}'),
-      _stat(gc, t.volume, fit.volumeLabel(fit.summaryVolumeKg)),
+      _stat(gc, t.totalLifted, fit.liftedLabel(fit.summaryVolumeKg)),
       const SizedBox(height: 10),
       WearButton(label: t.done, icon: PhosphorIconsBold.check, filled: true, onTap: fit.saveAndExit),
       const SizedBox(height: 8),

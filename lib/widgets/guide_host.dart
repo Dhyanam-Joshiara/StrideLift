@@ -97,7 +97,7 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
     final life = WidgetsBinding.instance.lifecycleState;
     return _busy ||
         (life != null && life != AppLifecycleState.resumed) ||
-        fit.nextCelebration != null ||
+        (fit.partyDue && !_guide.tourDue) ||
         glassOpen.value > 0 ||
         sheetRecede.value > 0.01 ||
         !(ModalRoute.of(context)?.isCurrent ?? true) ||

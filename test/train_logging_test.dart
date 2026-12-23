@@ -38,6 +38,7 @@ void main() {
     fit.setUnits('kg');
     fit.startCountdown = false;
     fit.autoAdvance = false;
+    fit.trained = 'regular';
   });
 
   tearDown(() {

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/home_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
@@ -24,6 +23,7 @@ void main() {
     fit.awards.clear();
     fit.awardsSeen.clear();
     fit.pendingAwards.clear();
+    fit.partyDay = null;
     fit.resetRoute('home');
   });
 
@@ -53,7 +53,8 @@ void main() {
     await tester.pumpWidget(const GymManeApp());
     await tester.pump();
 
-    fit.refreshAwards();
+    fit.pendingAwards.add(AwardId.firstWorkout);
+    fit.goHome();
     await tester.pump();
     expect(find.byType(AwardCelebration), findsNothing);
 
@@ -71,17 +72,12 @@ void main() {
     fit.persistNow();
   });
 
-  testWidgets('medals queue up one after another with a pause in between', (tester) async {
+  testWidgets('a second medal the same day is a small message after a pause', (tester) async {
     await tester.pumpWidget(const GymManeApp());
     await tester.pump();
 
-    fit.sessions.add(LoggedSession(DateTime.now(), 1200, [
-      LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(10, 60)]),
-    ]));
-    fit.awards['firstStep'] = DateTime.now();
-    fit.awardsSeen.add('firstStep');
-    fit.refreshAwards();
-    expect(fit.pendingAwards.length, 2);
+    fit.pendingAwards.addAll([AwardId.firstWorkout, AwardId.firstRoutine]);
+    fit.goHome();
 
     await tester.pump(const Duration(milliseconds: 4500));
     expect(find.byType(AwardCelebration), findsOneWidget);
@@ -94,8 +90,12 @@ void main() {
     expect(find.byType(AwardCelebration), findsNothing,
         reason: 'la segunda medalla salía pegada a la primera');
 
+    expect(find.text(t.medalToast), findsNothing);
     await tester.pump(const Duration(milliseconds: 2500));
-    expect(find.byType(AwardCelebration), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(AwardCelebration), findsNothing);
+    expect(find.text(t.medalToast), findsOneWidget);
+    expect(fit.pendingAwards, isEmpty);
 
     await tester.pump(const Duration(seconds: 2));
     fit.persistNow();

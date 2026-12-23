@@ -430,6 +430,13 @@ abstract class FitCore extends ChangeNotifier {
   }
   String get volumeUnit => isLb ? 'k lb' : 't';
 
+  int minutesOf(int sec) => sec <= 0 ? 0 : math.max(1, (sec / 60).round());
+
+  String liftedLabel(double kg) {
+    final v = toDisplayWeight(kg);
+    return '${v >= 1000 ? groupedInt(v.round()) : fmt(_roundWeight(v))} $units';
+  }
+
   String volumeValue(double kg) {
     final v = _round1(toDisplayWeight(kg) / 1000);
     return v >= 1000 ? groupedInt(v.round()) : fmt(v);

@@ -156,7 +156,7 @@ void main() {
   testWidgets('back closes a medal instead of leaving, and the plan questions are not covered', (tester) async {
     fit.gamification = true;
     fit.pushRoute('plan');
-    fit.pendingAwards.add(AwardId.firstStep);
+    fit.pendingAwards.add(AwardId.firstWorkout);
     await open(tester);
     await settle(tester, 24);
     expect(find.byType(AwardCelebration), findsNothing);
@@ -167,6 +167,7 @@ void main() {
     await settle(tester, 2);
     expect(find.byType(AwardCelebration), findsNothing);
     expect(fit.pendingAwards, isEmpty);
+    fit.partyDay = null;
     fit.pendingAwards.addAll([AwardId.firstStep, AwardId.firstWorkout, AwardId.firstRoutine]);
     fit.goHome();
     await settle(tester, 40);
@@ -191,7 +192,7 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('a new person gets the medal first and then the tour, never both', (tester) async {
+  testWidgets('a new person gets the tour first and then a small medal message', (tester) async {
     fit.onboarded = false;
     fit.gamification = true;
     fit.nudgesOn = false;
@@ -199,17 +200,21 @@ void main() {
     Guide.instance.welcome();
     fit.completeOnboarding();
     await open(tester);
-    var medals = 0;
-    for (var i = 0; i < 120 && find.text(t.tipsSkip).evaluate().isEmpty; i++) {
+    for (var i = 0; i < 60 && find.text(t.tipsSkip).evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 250));
-      if (find.byType(AwardCelebration).evaluate().isEmpty) continue;
-      expect(find.text(t.tipsSkip), findsNothing);
-      medals++;
-      await tester.binding.handlePopRoute();
+      expect(find.byType(AwardCelebration), findsNothing);
     }
-    expect(medals, greaterThan(0));
     expect(find.text(t.tipsSkip), findsOneWidget);
+    expect(find.text(t.medalToast), findsNothing);
     expect(find.byType(NudgeAskCard), findsNothing);
+    await tester.binding.handlePopRoute();
+    var told = false;
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+      told = told || find.text(t.medalToast).evaluate().isNotEmpty;
+      expect(find.byType(AwardCelebration), findsNothing);
+    }
+    expect(told, isTrue);
     await close(tester);
   });
 

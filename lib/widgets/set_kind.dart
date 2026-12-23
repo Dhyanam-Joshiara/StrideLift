@@ -44,11 +44,24 @@ String setKindInfo(SetKind kind) => switch (kind) {
       SetKind.normal => t.setTypeNormalInfo,
     };
 
-class SetKindOptions extends StatelessWidget {
+class SetKindOptions extends StatefulWidget {
   const SetKindOptions({super.key, required this.current, required this.onPick});
 
   final SetKind current;
   final void Function(SetKind) onPick;
+
+  @override
+  State<SetKindOptions> createState() => _SetKindOptionsState();
+}
+
+class _SetKindOptionsState extends State<SetKindOptions> {
+  static const _plain = {SetKind.normal, SetKind.warmup};
+
+  late bool _all = !_plain.contains(widget.current);
+
+  SetKind get current => widget.current;
+
+  void Function(SetKind) get onPick => widget.onPick;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +69,8 @@ class SetKindOptions extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final kind in SetKind.values) ...[
+        for (final kind in SetKind.values)
+          if (_all || _plain.contains(kind)) ...[
           if (kind != SetKind.values.first) const SizedBox(height: 8),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -96,6 +110,7 @@ class SetKindOptions extends StatelessWidget {
             ),
           ),
         ],
+        if (!_all) Center(child: LinkButton(t.setMoreKinds, onTap: () => setState(() => _all = true))),
       ],
     );
   }

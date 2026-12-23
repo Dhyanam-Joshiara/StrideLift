@@ -441,15 +441,20 @@ class _Signature extends StatelessWidget {
           children: [
             ProfileAvatar(size: avatar),
             const SizedBox(width: 12),
-            Column(
+            Flexible(
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(fit.displayName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
                 Text('@${fit.profileHandle}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ],
-            ),
+            )),
           ],
         ),
         if (date != null) ...[
@@ -535,11 +540,12 @@ class _FitTall extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tall = 600 * MediaQuery.textScalerOf(context).scale(10).clamp(10.0, 14.0) / 10;
     return LayoutBuilder(builder: (context, box) {
-      if (box.maxHeight >= 600) return child;
+      if (box.maxHeight >= tall) return child;
       return FittedBox(
         fit: BoxFit.scaleDown,
-        child: SizedBox(width: math.min(box.maxWidth, 440), height: 600, child: child),
+        child: SizedBox(width: math.min(box.maxWidth, 440), height: tall, child: child),
       );
     });
   }

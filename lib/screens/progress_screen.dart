@@ -433,7 +433,7 @@ class ProgressScreen extends StatelessWidget {
             Text(t.thisWeekTitle.toUpperCase(),
                 style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
             const Spacer(),
-            Text(t.setsThisWeek(sets.fold(0, (a, b) => a + b)),
+            Text(t.setCount(sets.fold(0, (a, b) => a + b)),
                 style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
           ]),
           const SizedBox(height: 18),
@@ -2191,7 +2191,7 @@ class _StrengthCard extends StatelessWidget {
             children: [
               const SheetHandle(),
               const SizedBox(height: 16),
-              SheetTitle(sentenceCase(t.strength1rm)),
+              SheetTitle(sentenceCase(t.strength1rm), subtitle: t.bestLiftWhat),
               const SizedBox(height: 14),
               Flexible(
                 child: OptionGroup(
@@ -2454,7 +2454,7 @@ class _DaySheet extends StatelessWidget {
                     child: _stat(
                       gc,
                       t.timeCaps,
-                      s.durationSec > 0 ? '${s.durationSec ~/ 60}m' : '–',
+                      s.durationSec > 0 ? '${fit.minutesOf(s.durationSec)}m' : '–',
                       hint: t.editDuration,
                       onTap: fit.sessionsOn(date).length == 1 ? () => _editDuration(context, fit.sessionsOn(date).single) : null,
                     ),
@@ -2703,7 +2703,7 @@ class _DaySheet extends StatelessWidget {
     final parts = [
       t.setCount(s.shownSetCount),
       if (s.volume > 0) fit.volumeLabel(s.volume),
-      if (s.durationSec > 0) '${(s.durationSec / 60).round()} min',
+      if (s.durationSec > 0) '${fit.minutesOf(s.durationSec)} min',
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

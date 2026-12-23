@@ -28,6 +28,7 @@ import '../models/note.dart';
 import '../models/nutrition.dart';
 import '../models/insights.dart';
 import '../models/shopping.dart';
+import '../models/starter_load.dart';
 import '../models/well_times.dart';
 import '../services/well_reminders.dart';
 import '../models/place.dart';
@@ -242,6 +243,7 @@ class FitState extends FitCore
       awardsSeen
         ..clear()
         ..addAll(((data['awardsSeen'] as List?) ?? const []).cast<String>());
+      partyDay = DateTime.tryParse('${data['partyDay']}');
       moments
         ..clear()
         ..addAll(((data['moments'] as List?) ?? const [])
@@ -835,6 +837,7 @@ class FitState extends FitCore
         'shots': shots.map((s) => s.toJson()).toList(),
         'awards': awards.map((k, v) => MapEntry(k, v.toIso8601String())),
         'awardsSeen': awardsSeen.toList(),
+        if (partyDay != null) 'partyDay': partyDay!.toIso8601String(),
         'moments': moments.map((m) => m.toJson()).toList(),
         'photoEvery': photoIntervalDays,
         'bodyTl': bodyTimeline,
@@ -948,6 +951,7 @@ class FitState extends FitCore
     awards.clear();
     awardsSeen.clear();
     pendingAwards.clear();
+    partyDay = null;
     places.clear();
     activePlaceId = '';
     gymPasses.clear();
@@ -1215,6 +1219,7 @@ class FitState extends FitCore
     awardsSeen
       ..clear()
       ..addAll(((map['awardsSeen'] as List?) ?? const []).cast<String>());
+    partyDay = DateTime.tryParse('${map['partyDay']}');
     pendingAwards.clear();
   }
 
