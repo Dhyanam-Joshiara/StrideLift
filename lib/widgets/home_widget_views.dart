@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import 'body_map.dart';
+import 'muscle_colors.dart';
 import 'nutrition_art.dart';
 import 'ui_kit.dart';
 
@@ -526,7 +527,7 @@ class BodyWidgetView extends StatelessWidget {
                     width: 12,
                     height: 6,
                     decoration: BoxDecoration(
-                      color: heatLevelColor(gc, i),
+                      color: heatLevelColor(gc, i, tone: fit.heatTone == kByMuscle ? 'mono' : null),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),

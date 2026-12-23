@@ -4,6 +4,7 @@ import '../catalog/body_art.dart';
 import '../catalog/body_svg.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
+import 'muscle_colors.dart';
 import 'svg_icon.dart';
 
 const double kBodyAspect = bodyViewH / bodyViewW;
@@ -22,15 +23,12 @@ String? muscleAt(Offset p) {
   return null;
 }
 
-void paintBodyBase(Canvas canvas, BodyArt art, Color main, Color lite) {
+void paintBodyBase(Canvas canvas, BodyArt art, Color lite) {
   final paint = Paint()..isAntiAlias = true;
   final cut = art.head.isNotEmpty;
   if (cut) {
     canvas.save();
     canvas.clipRect(Rect.fromLTRB(-bodyViewW, art.headCut, bodyViewW * 2, bodyViewH * 2));
-  }
-  for (final d in art.base) {
-    canvas.drawPath(svgPath(d), paint..color = main);
   }
   for (final d in art.lite) {
     canvas.drawPath(svgPath(d), paint..color = lite);
@@ -76,8 +74,16 @@ const List<String> kHeatTones = ['ember', 'green', 'blue', 'mono'];
 
 List<Color> heatRamp(GymColors gc, String tone) {
   final table = gc.bg.computeLuminance() < 0.5 ? kHeatRampsDark : kHeatRampsLight;
-  return table[tone] ?? table['ember']!;
+  return table[tone == kByMuscle ? 'blue' : tone] ?? table['ember']!;
 }
+
+List<Color> bodyRamp(GymColors gc, String muscle, {bool? byMuscle}) =>
+    byMuscle ?? fit.heatTone == kByMuscle
+        ? muscleRamp(muscle, idleMuscle(gc), dark: gc.bg.computeLuminance() < 0.5)
+        : heatRamp(gc, fit.heatTone);
+
+List<Color> dotsByMuscle(GymColors gc) =>
+    [for (final g in kColorGroups.take(heatLevels)) groupColor(g, dark: gc.bg.computeLuminance() < 0.5)];
 
 Color heatLevelColor(GymColors gc, int level, {String? tone}) {
   if (level <= 0) return idleMuscle(gc);
@@ -85,7 +91,10 @@ Color heatLevelColor(GymColors gc, int level, {String? tone}) {
   return ramp[(level - 1).clamp(0, heatLevels - 1)];
 }
 
-Color heatColor(GymColors gc, double v) => heatLevelColor(gc, heatLevel(v));
+Color heatColor(GymColors gc, String muscle, double v, {bool? byMuscle}) {
+  final level = heatLevel(v);
+  return level <= 0 ? idleMuscle(gc) : bodyRamp(gc, muscle, byMuscle: byMuscle)[(level - 1).clamp(0, heatLevels - 1)];
+}
 
 String heatToken(Map<String, double> intensity) {
   final keys = intensity.keys.toList()..sort();
@@ -110,14 +119,14 @@ class BodyMap extends StatelessWidget {
     final top = sets?.values.fold(0.0, (a, b) => b > a ? b : a) ?? 0.0;
 
     final idle = idleMuscle(gc);
-    final ramp = heatRamp(gc, fit.heatTone);
-    final faint = Color.lerp(idle, ramp[1], 0.55)!;
     final ticked = done;
 
     Color colorOf(String id) {
       if (sets == null) return idle;
       final n = sets![id] ?? 0;
       if (n <= 0 || top <= 0) return idle;
+      final ramp = bodyRamp(gc, id);
+      final faint = Color.lerp(idle, ramp[1], 0.55)!;
       if (ticked == null) {
         return ramp[((n / top) * (heatLevels - 1)).round().clamp(
             0, heatLevels - 1)];
@@ -158,7 +167,7 @@ class BodyHeatMap extends StatelessWidget {
       painter: BodyPainter(
         gc: gc,
         token: _token,
-        color: (id) => heatColor(gc, intensity[id] ?? 0),
+        color: (id) => heatColor(gc, id, intensity[id] ?? 0),
         outline: focus,
       ),
     );
@@ -195,11 +204,12 @@ class BodyRecoveryMap extends StatelessWidget {
 }
 
 class BodyHeatArt extends StatelessWidget {
-  const BodyHeatArt({super.key, required this.gc, required this.intensity, required this.width});
+  const BodyHeatArt({super.key, required this.gc, required this.intensity, required this.width, this.byMuscle});
 
   final GymColors gc;
   final Map<String, double> intensity;
   final double width;
+  final bool? byMuscle;
 
   @override
   Widget build(BuildContext context) {
@@ -207,8 +217,8 @@ class BodyHeatArt extends StatelessWidget {
       size: Size(width, width * kBodyAspect),
       painter: BodyPainter(
         gc: gc,
-        token: heatToken(intensity),
-        color: (id) => heatColor(gc, intensity[id] ?? 0),
+        token: '${heatToken(intensity)}|$byMuscle|${fit.heatTone}',
+        color: (id) => heatColor(gc, id, intensity[id] ?? 0, byMuscle: byMuscle),
       ),
     );
   }
@@ -257,18 +267,17 @@ class BodyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final view = crop ?? const Rect.fromLTWH(0, 0, bodyViewW, bodyViewH);
+    final view = crop ?? kBodyBoth;
     canvas.clipRect(Offset.zero & size);
     canvas.scale(size.width / view.width);
     canvas.translate(-view.left, -view.top);
 
-    final bodyMain = quiet ? Color.lerp(gc.bgRaised2, gc.textTertiary, 0.1)! : gc.bgRaised2;
     final bodyLite = Color.lerp(gc.bgRaised2, gc.textTertiary, quiet ? 0.22 : 0.14)!;
 
     void fill(String d, Color c) =>
         canvas.drawPath(svgPath(d), Paint()..color = c..style = PaintingStyle.fill..isAntiAlias = true);
 
-    paintBodyBase(canvas, art, bodyMain, bodyLite);
+    paintBodyBase(canvas, art, bodyLite);
     canvas.save();
     clipMuscles(canvas, art);
     for (final entry in art.fills.entries) {
@@ -336,19 +345,18 @@ class BodyUntrainedMap extends StatelessWidget {
 final Map<String, Rect> _zoneViews = {};
 
 Rect bodyViewFor(List<String> muscles) => _zoneViews.putIfAbsent('${currentBody.id}${muscles.join(',')}', () {
-      const half = bodyViewW / 2;
       var front = false, back = false;
       for (final id in muscles) {
         for (final d in currentBody.fills[id] ?? const <String>[]) {
-          if (svgPath(d).getBounds().center.dx < half) {
+          if (svgPath(d).getBounds().center.dx < bodySplitX) {
             front = true;
           } else {
             back = true;
           }
         }
       }
-      if (front == back) return const Rect.fromLTWH(0, 0, bodyViewW, bodyViewH);
-      return Rect.fromLTWH(front ? 0 : half, 0, half, bodyViewH);
+      if (front == back) return kBodyBoth;
+      return front ? kBodyFront : kBodyBack;
     });
 
 class BodyZoneArt extends StatelessWidget {
@@ -363,14 +371,13 @@ class BodyZoneArt extends StatelessWidget {
     final gc = context.gc;
     final view = bodyViewFor(muscles);
     final idle = idleMuscle(gc);
-    final on = color ?? heatRamp(gc, fit.heatTone)[2];
     return CustomPaint(
       size: Size(height * view.width / view.height, height),
       painter: BodyPainter(
         gc: gc,
-        token: 'z${muscles.join(',')}$on',
+        token: 'z${muscles.join(',')}$color${fit.heatTone}',
         crop: view,
-        color: (id) => muscles.contains(id) ? on : idle,
+        color: (id) => muscles.contains(id) ? color ?? bodyRamp(gc, id)[2] : idle,
       ),
     );
   }
@@ -388,12 +395,12 @@ class MiniBody extends StatelessWidget {
     final gc = context.gc;
     final top = sets.values.fold(0.0, (a, b) => b > a ? b : a);
     final idle = idleMuscle(gc);
-    final ramp = heatRamp(gc, fit.heatTone);
-    final faint = Color.lerp(idle, ramp[1], 0.55)!;
     final ticked = done;
     Color colorOf(String id) {
       final n = sets[id] ?? 0;
       if (n <= 0 || top <= 0) return idle;
+      final ramp = bodyRamp(gc, id);
+      final faint = Color.lerp(idle, ramp[1], 0.55)!;
       if (ticked == null) return ramp[((n / top) * (heatLevels - 1)).round().clamp(0, heatLevels - 1)];
       final d = ticked[id] ?? 0;
       if (d <= 0) return faint;

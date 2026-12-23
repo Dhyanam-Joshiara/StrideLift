@@ -4,7 +4,7 @@ typedef PickPlan = ({int sets, int reps, int? sec, int rest});
 
 enum RecordWord { heaviest, leastHelp, repsAtWeight, bestMax, biggestSet, weightForReps, mostReps, longest, farthest }
 
-mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState {
+mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState, MusclePartsState {
   static const planChoices = [20, 40, 60];
   static const idleChoices = [0, 30, 45, 60, 90];
   static const starterRest = 90;
@@ -305,7 +305,10 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     }
     allTired = tired.isNotEmpty && tired.length == muscles.length;
     tiredMuscles = allTired ? const [] : tired;
-    final active = _inTurns(muscles.where((m) => !tiredMuscles.contains(m)).toList());
+    final turns = _inTurns(muscles.where((m) => !tiredMuscles.contains(m)).toList());
+    final week = partSetsOver(kPartDays);
+    final behind = {for (final p in shortParts(const {}, week)) p.muscle};
+    final active = [...turns.where(behind.contains), ...turns.where((m) => !behind.contains(m))];
 
     final usable = _suggestable(pool);
     final queues = <String, List<Exercise>>{};
@@ -313,12 +316,31 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
       final direct = usable.where((e) => e.primary == m);
       queues[m] = _ranked(direct.isNotEmpty ? direct : usable.where((e) => e.secondary.contains(m)),
           shuffleAway: shuffleAway);
+      final reach = {for (final e in queues[m]!) ...mainParts(sharesOf(e))};
+      final lacks = {for (final p in MusclePart.values) if (p.needed && p.muscle == m && !reach.contains(p)) p};
+      if (lacks.isNotEmpty) {
+        queues[m]!.addAll(_ranked(usable.where((e) => !queues[m]!.contains(e) && mainParts(sharesOf(e)).any(lacks.contains)),
+            shuffleAway: shuffleAway));
+      }
     }
     final target = planMinutes * 60;
     final picks = <Exercise>[];
     final moves = <String>{};
     final count = <String, int>{};
+    final seat = <Exercise, int>{};
     var total = 0;
+    final back = <Exercise>[
+      if (day == null)
+        for (final n in nextPartsFor(active))
+          ...usable.where((e) => e.id == n.id && active.contains(e.primary)),
+    ];
+    for (final e in back.take(1)) {
+      pickPlans[e.id] = _starterFor(e);
+      total += pickSeconds(e.id);
+      picks.add(e);
+      moves.add(movementOf(e).id);
+      count[e.primary] = 1;
+    }
     bool full() => picks.length >= mostPicks || total >= target - planSlack;
 
     var added = true;
@@ -328,7 +350,11 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
         if (full()) break;
         final cap = active.length == 1 ? 4 : (kBigMuscles.contains(m) ? 3 : 2);
         if ((count[m] ?? 0) >= cap) continue;
-        final next = queues[m]!.where((e) => !picks.contains(e) && !moves.contains(movementOf(e).id)).firstOrNull;
+        final short = shortParts(partSets([for (final e in picks) ?partWork(e.id, pickPlans[e.id]?.sets ?? 3)]), week);
+        final next = pickForParts([
+          for (final e in queues[m]!)
+            if (!picks.contains(e) && (!moves.contains(movementOf(e).id) || mainParts(sharesOf(e)).any(short.contains))) e,
+        ], sharesOf, short: short, muscle: m);
         if (next == null) continue;
         pickPlans[next.id] = _starterFor(next);
         final sec = pickSeconds(next.id);
@@ -338,12 +364,21 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
         }
         total += sec;
         picks.add(next);
+        seat[next] = (count[m] ?? 0) * 100 + turns.indexOf(m);
         moves.add(movementOf(next).id);
         count[m] = (count[m] ?? 0) + 1;
         added = true;
       }
     }
 
+    for (final m in active) {
+      final mine = [for (final e in queues[m]!) if (seat[e] case final at? when at % 100 == turns.indexOf(m)) e];
+      final seats = [for (final e in mine) seat[e]!]..sort();
+      for (final (i, e) in mine.indexed) {
+        seat[e] = seats[i];
+      }
+    }
+    picks.sort((a, b) => (seat[a] ?? 9999).compareTo(seat[b] ?? 9999));
     final fresh = [for (final e in picks) if (!_known(e.id) && !progressRules.containsKey(e.id)) e];
     var grew = true;
     while (grew && total < target - planSlack) {

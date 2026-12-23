@@ -858,7 +858,7 @@ class _RecapScreenState extends State<RecapScreen> {
         child: _Enter(
           from: 30,
           child: LayoutBuilder(
-            builder: (context, box) => BodyHeatArt(gc: gc, intensity: _recap.heat, width: math.min(box.maxWidth, 320)),
+            builder: (context, box) => BodyHeatArt(gc: gc, intensity: _recap.heat, width: math.min(box.maxWidth, 320), byMuscle: fit.shareByMuscle ? true : null),
           ),
         ),
       ),
@@ -2124,7 +2124,7 @@ class RecapCard extends StatelessWidget {
       const SizedBox(height: 2),
       Text(t.recapDays(recap.days.length), style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary)),
       const Spacer(),
-      Center(child: BodyHeatArt(gc: gc, intensity: recap.heat, width: 220)),
+      Center(child: BodyHeatArt(gc: gc, intensity: recap.heat, width: 220, byMuscle: fit.shareByMuscle ? true : null)),
       if (recap.topMuscle != null) ...[
         const SizedBox(height: 8),
         Center(

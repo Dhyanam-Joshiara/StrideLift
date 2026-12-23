@@ -832,7 +832,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: t.onbBodyTitle,
       why: t.onbBodyWhy,
       hero: (h) {
-        const view = Rect.fromLTRB(-4, -2, 234, 466);
+        const view = kBodyFront;
         final art = bodyArtFor(_sex == 'female' ? 'female' : 'male');
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 360),

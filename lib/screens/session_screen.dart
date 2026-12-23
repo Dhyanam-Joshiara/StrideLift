@@ -35,6 +35,7 @@ import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
 import '../widgets/track_lanes.dart';
 import '../widgets/mobility_sheet.dart';
+import '../widgets/part_hints.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/weight_hint.dart';
 import '../widgets/workout_notes.dart';
@@ -187,7 +188,7 @@ class SessionScreen extends StatelessWidget {
       ];
     }
     final left = fit.leftoverAsk;
-    if (left.isEmpty) return const [];
+    if (left.isEmpty) return [if (fit.broughtPart case final part?) BroughtPartNote(part)];
     return [
       _askCard(gc, PhosphorIconsRegular.listChecks, t.leftTitle,
           t.leftBody([for (final e in left) t.catalogName(e.id, e.name)].join(', ')),
@@ -417,6 +418,7 @@ class SessionScreen extends StatelessWidget {
           warmRow,
         ],
         const SizedBox(height: 16),
+        const PartHint(),
         _guard(
           locked,
           Row(
@@ -489,6 +491,7 @@ class SessionScreen extends StatelessWidget {
           SizedBox(height: s.exercises[i].linkedNext && i < s.exercises.length - 1 ? 4 : 12),
         ],
         const SizedBox(height: 6),
+        const PartHint(),
         _guard(
           locked,
           GhostButton(
@@ -2746,13 +2749,13 @@ class SessionScreen extends StatelessWidget {
             const SizedBox(height: 18),
             Rise(
               index: 1,
-              child: Row(children: [
+              child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Expanded(child: _sumCard(gc, t.duration, fit.summaryDurationLabel)),
                 const SizedBox(width: 10),
                 Expanded(child: _countUp(sets.toDouble(), (v) => _sumCard(gc, t.setsCaps, '${v.round()}'))),
                 const SizedBox(width: 10),
                 Expanded(child: _countUp(vol, (v) => _sumCard(gc, t.totalLifted, fit.liftedLabel(v.roundToDouble())))),
-              ]),
+              ])),
             ),
             AnimatedSize(
               duration: const Duration(milliseconds: 280),
@@ -2807,6 +2810,7 @@ class SessionScreen extends StatelessWidget {
               const SizedBox(height: 10),
               const Rise(index: 3, child: _ExtrasCard()),
             ],
+            const Rise(index: 3, child: PartNextCard()),
             if (fit.filedSession case final filed?) ...[
               const SizedBox(height: 10),
               Rise(index: 3, child: SessionPhotos(filed)),
@@ -3449,6 +3453,7 @@ void showAddToSessionSheet(BuildContext context) {
                       padding: const EdgeInsets.fromLTRB(20, 10, 20, 8),
                       shrinkWrap: true,
                       children: [
+                        if (q.isEmpty) PartHint(adding: true, onTaken: () => Navigator.pop(sheetCtx)),
                         if (list.isEmpty)
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 18),
@@ -4460,7 +4465,7 @@ void showSessionMusclesSheet(BuildContext context) {
                               value: v,
                               minHeight: 8,
                               backgroundColor: gc.bgRaised2,
-                              color: heatRamp(gc, fit.heatTone)[heatLevels - 1],
+                              color: bodyRamp(gc, id)[heatLevels - 1],
                             ),
                           ),
                         ),

@@ -550,6 +550,12 @@ class SettingsScreen extends StatelessWidget {
                     child: _prefRow(gc, PhosphorIconsRegular.lightbulb, t.weightHintsSetting,
                         TinySwitch(on: fit.weightHints), hint: t.weightHintsHint),
                   ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => fit.setPartHints(!fit.partHints),
+                    child: _prefRow(gc, PhosphorIconsRegular.target, t.partSetting,
+                        TinySwitch(on: fit.partHints), hint: t.partSettingHint),
+                  ),
                   _choiceRow(
                     context,
                     gc,
@@ -1209,6 +1215,7 @@ class SettingsScreen extends StatelessWidget {
         (t.autoHold, PhosphorIconsRegular.hourglassMedium),
         (t.setHintsSetting, PhosphorIconsRegular.trophy),
         (t.weightHintsSetting, PhosphorIconsRegular.lightbulb),
+        (t.partSetting, PhosphorIconsRegular.target),
         (t.idleSetting, PhosphorIconsRegular.clockCountdown),
         (t.countdownSetting, PhosphorIconsRegular.timer),
         (t.keepScreenOn, PhosphorIconsRegular.sun),

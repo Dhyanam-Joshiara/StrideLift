@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/exercise.dart';
 import '../models/route_track.dart';
 import '../models/workout.dart';
 import '../catalog/body_svg.dart';
 import '../state/fit_state.dart';
 import 'body_map.dart';
+import 'muscle_colors.dart';
 import 'route_view.dart';
 import 'svg_icon.dart';
 import 'ui_kit.dart';
@@ -37,6 +39,11 @@ _Look _lookOf(LoggedSession s, int look) {
 bool shareHasRoute(LoggedSession s) => fit.routesOn && s.route != null;
 
 bool shareLookMoves(LoggedSession s, int look) => look >= kShareClassic && _moving.contains(_lookOf(s, look));
+
+bool shareLookBody(LoggedSession s, int look) =>
+    !shareHasRoute(s) &&
+    (ShareFacts._cache[s] ?? ShareFacts.of(s, 0)).muscles.isNotEmpty &&
+    (look == 0 || look >= kShareClassic && const {_Look.grid, _Look.body}.contains(_lookOf(s, look)));
 
 enum RouteMotion { draw, comet, rise }
 
@@ -144,6 +151,13 @@ class ShareFacts {
     return out;
   }();
 
+  late final Set<String> mains = {
+    for (final e in session.exercises)
+      if (fit.countsForMuscles(e.id) && e.workingSets.isNotEmpty) ?fit.exerciseById(e.id)?.primary,
+  };
+
+  MuscleTones tones(Color ink) => MuscleTones(muscles, mains, dark: ink.computeLuminance() > 0.5);
+
   String best(LoggedExercise e) {
     final sets = e.workingSets.isEmpty ? e.sets : e.workingSets;
     if (sets.isEmpty) return '';
@@ -179,6 +193,7 @@ class ShareLook extends StatelessWidget {
     required this.showDate,
     this.at = 1,
     this.motion = RouteMotion.draw,
+    this.byMuscle = false,
   });
 
   final ShareFacts facts;
@@ -188,6 +203,9 @@ class ShareLook extends StatelessWidget {
   final bool showDate;
   final double at;
   final RouteMotion motion;
+  final bool byMuscle;
+
+  MuscleTones? get _tones => byMuscle ? facts.tones(color) : null;
 
   static double widthOf(LoggedSession s, int look) => switch (_lookOf(s, look)) {
         _Look.line => 260,
@@ -625,9 +643,13 @@ class ShareLook extends StatelessWidget {
       SizedBox(
         width: 120 / kBodyAspect,
         height: 120,
-        child: CustomPaint(painter: ShareBodyPainter(muscles: facts.muscles, color: color, progress: 1)),
+        child: CustomPaint(painter: ShareBodyPainter(muscles: facts.muscles, color: color, progress: 1, tones: _tones)),
       ),
       ]),
+      if (_tones case final tones?) ...[
+        const SizedBox(height: 14),
+        MuscleLegend(groups: tones.groups, dark: tones.dark, dot: 7, style: _wide(9.5, weight: 640, alpha: 0.9)),
+      ],
     ]);
   }
 
@@ -736,7 +758,16 @@ class ShareLook extends StatelessWidget {
   Widget _liftBody() {
     final muscles = facts.muscles.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final top = muscles.isEmpty ? 1.0 : muscles.first.value;
-    final shown = muscles.take(5).toList();
+    final tones = _tones;
+    final shown = tones == null
+        ? muscles.take(5).toList()
+        : [
+            for (final g in tones.groups) muscles.firstWhere((m) => muscleGroup(m.key) == g && facts.mains.contains(m.key)),
+          ];
+    if (tones != null) {
+      shown.addAll(muscles.where((m) => !shown.contains(m)).take(math.max(0, 6 - shown.length)));
+      shown.sort((a, b) => b.value.compareTo(a.value));
+    }
     const h = 170.0;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       _rise(shareStep(at, 0, 0.3), _fit(facts.title.toUpperCase(), _wide(22, weight: 840, spacing: -0.3))),
@@ -750,7 +781,7 @@ class ShareLook extends StatelessWidget {
         child: SizedBox(
           width: h / kBodyAspect,
           height: h,
-          child: CustomPaint(painter: ShareBodyPainter(muscles: facts.muscles, color: color, progress: shareStep(at, 0.15, 0.8, Curves.linear))),
+          child: CustomPaint(painter: ShareBodyPainter(muscles: facts.muscles, color: color, progress: shareStep(at, 0.15, 0.8, Curves.linear), tones: _tones)),
         ),
       ),
       const SizedBox(height: 14),
@@ -771,7 +802,7 @@ class ShareLook extends StatelessWidget {
                 alignment: AlignmentDirectional.centerStart,
                 child: FractionallySizedBox(
                   widthFactor: (m.value / top) * shareStep(at, 0.4 + k * 0.08, 0.75 + k * 0.08, Curves.easeOutQuart),
-                  child: Container(height: 3, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2))),
+                  child: Container(height: 3, decoration: BoxDecoration(color: tones == null ? color : muscleColor(m.key, dark: tones.dark), borderRadius: BorderRadius.circular(2))),
                 ),
               ),
             ]),
@@ -1526,18 +1557,19 @@ class ShareRoutePainter extends CustomPainter {
 
 
 class ShareBodyPainter extends CustomPainter {
-  ShareBodyPainter({required this.muscles, required this.color, required this.progress});
+  ShareBodyPainter({required this.muscles, required this.color, required this.progress, this.tones});
 
   final Map<String, double> muscles;
   final Color color;
   final double progress;
+  final MuscleTones? tones;
 
   @override
   void paint(Canvas canvas, Size size) {
     final art = currentBody;
     canvas.clipRect(Offset.zero & size);
     canvas.scale(size.width / bodyViewW);
-    paintBodyBase(canvas, art, color.withValues(alpha: color.a * 0.1), color.withValues(alpha: color.a * 0.15));
+    paintBodyBase(canvas, art, color.withValues(alpha: color.a * (tones == null ? 0.15 : 0.2)));
     final ranked = muscles.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final top = ranked.isEmpty ? 1.0 : ranked.first.value;
     canvas.save();
@@ -1546,9 +1578,11 @@ class ShareBodyPainter extends CustomPainter {
       final start = ranked.length <= 1 ? 0.0 : i / ranked.length * 0.6;
       final shown = ((progress - start) / 0.4).clamp(0.0, 1.0);
       if (shown <= 0) continue;
-      final alpha = (0.38 + 0.62 * m.value / top) * shown;
+      final tone = tones?.of(m.key);
+      final alpha = (tone?.a ?? 0.38 + 0.62 * m.value / top) * shown;
       final paint = Paint()..color = color.withValues(alpha: color.a * alpha);
       for (final d in art.fills[m.key] ?? const <String>[]) {
+        if (tone != null) paint.shader = muscleShader(tone.withValues(alpha: alpha), svgPath(d).getBounds());
         canvas.drawPath(svgPath(d), paint);
       }
     }
@@ -1556,7 +1590,7 @@ class ShareBodyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(ShareBodyPainter old) => old.progress != progress || old.color != color || old.muscles != muscles;
+  bool shouldRepaint(ShareBodyPainter old) => old.progress != progress || old.color != color || old.muscles != muscles || (old.tones == null) != (tones == null);
 }
 
 

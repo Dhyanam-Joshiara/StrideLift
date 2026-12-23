@@ -3,7 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../catalog/body_art.dart';
-import 'body_map.dart' show clipMuscles, currentBody, heatLevelColor, heatRamp, paintBodyBase;
+import '../catalog/body_svg.dart' show bodyBackX, bodyFrontX;
+import 'body_map.dart' show bodyRamp, clipMuscles, currentBody, heatRamp, paintBodyBase;
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -154,7 +155,7 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
                 painter: MuscleFigurePainter(
                     gc: gc,
                     muscle: id,
-                    fill: heatLevelColor(gc, math.max(1, heatLevel(top <= 0 ? 0 : sets[id]! / top))))),
+                    fill: bodyRamp(gc, id)[(heatLevel(top <= 0 ? 0 : sets[id]! / top) - 1).clamp(0, heatLevels - 1)])),
           ),
         ),
       ),
@@ -234,10 +235,10 @@ class MuscleFigurePainter extends CustomPainter {
   final BodyArt art;
 
   static Rect _half(String id) =>
-      _backView.contains(id) ? const Rect.fromLTRB(270, 0, 540, 462) : const Rect.fromLTRB(0, 0, 262, 462);
+      _backView.contains(id) ? kBodyBack : kBodyFront;
 
   static Rect crop(String id) {
-    final cx = _backView.contains(id) ? 411.0 : 115.0;
+    final cx = _backView.contains(id) ? bodyBackX : bodyFrontX;
     if (id == 'calves') return Rect.fromCenter(center: Offset(cx, 362), width: 200, height: 200);
     final top = id == 'quads' || id == 'hamstrings' || id == 'glutes' ? 160.0 : -4.0;
     return Rect.fromLTWH(cx - 135, top, 270, 270);
@@ -248,7 +249,7 @@ class MuscleFigurePainter extends CustomPainter {
   static Rect content(String id) => _content.putIfAbsent('${currentBody.id}$id', () {
         final box = crop(id).intersect(_half(id));
         var l = double.infinity, t = double.infinity, r = -double.infinity, b = -double.infinity;
-        for (final d in [...currentBody.base, ...currentBody.lite, ...currentBody.head]) {
+        for (final d in [...currentBody.lite, ...currentBody.head]) {
           for (final m in svgPath(d).computeMetrics()) {
             for (var at = 0.0; at < m.length; at += 2) {
               final p = m.getTangentForOffset(at)?.position;
@@ -277,7 +278,7 @@ class MuscleFigurePainter extends CustomPainter {
     canvas.translate(-crop.left, -crop.top);
     canvas.clipRect(_half(muscle));
     final paint = Paint()..isAntiAlias = true;
-    paintBodyBase(canvas, art, skin, skin);
+    paintBodyBase(canvas, art, skin);
     clipMuscles(canvas, art);
     for (final e in art.fills.entries) {
       paint.color = lit.contains(e.key) ? fill ?? gc.accent : rest;

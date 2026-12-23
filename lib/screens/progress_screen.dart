@@ -32,7 +32,9 @@ import '../widgets/glass.dart';
 import '../widgets/health_cards.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/report_sheet.dart';
+import '../widgets/muscle_colors.dart';
 import '../widgets/muscle_radar.dart';
+import '../widgets/part_hints.dart';
 import '../widgets/nutrition_art.dart' show ValueLineChart;
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
@@ -1561,7 +1563,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                 child: Container(
                   height: 7,
                   decoration: BoxDecoration(
-                    color: heatLevelColor(gc, i),
+                    color: heatLevelColor(gc, i, tone: fit.heatTone == kByMuscle ? 'mono' : null),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -1570,6 +1572,14 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
             const SizedBox(width: 8),
             Text(t.heatHigh, style: AppTheme.s(11, color: gc.textTertiary)),
           ]),
+          if (fit.heatTone == kByMuscle) ...[
+            const SizedBox(height: 12),
+            MuscleLegend(
+              groups: kColorGroups,
+              dark: gc.bg.computeLuminance() < 0.5,
+              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+            ),
+          ],
           const SizedBox(height: 14),
           Container(
             constraints: const BoxConstraints(minHeight: 36),
@@ -1585,6 +1595,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                     style: AppTheme.s(13, color: gc.textSecondary),
                   ),
           ),
+          if (focus != null && fit.sessions.isNotEmpty) PartWeekRows(focus),
           if (sets.isNotEmpty) ...[
             ..._muscleList(gc, heat),
             DetailedMuscleBreakdown(week: week),
@@ -1646,7 +1657,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                         Container(
                           width: 10,
                           height: 10,
-                          decoration: BoxDecoration(color: heatColor(gc, heat[id] ?? 0), shape: BoxShape.circle),
+                          decoration: BoxDecoration(color: heatColor(gc, id, heat[id] ?? 0), shape: BoxShape.circle),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -1661,7 +1672,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                             child: LinearProgressIndicator(
                               value: target <= 0 ? 0 : (sets / target).clamp(0.0, 1.0),
                               minHeight: 5,
-                              color: heatColor(gc, heat[id] ?? 0),
+                              color: heatColor(gc, id, heat[id] ?? 0),
                               backgroundColor: gc.bgRaised2,
                             ),
                           ),
@@ -1984,7 +1995,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
       Container(
         width: 10,
         height: 10,
-        decoration: BoxDecoration(color: heatColor(gc, heat), shape: BoxShape.circle),
+        decoration: BoxDecoration(color: heatColor(gc, id, heat), shape: BoxShape.circle),
       ),
       const SizedBox(width: 8),
       Text(t.muscle(id), style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text)),
@@ -2466,7 +2477,7 @@ class _DaySheet extends StatelessWidget {
             if (s == null) ...[
               Text(_quietDay(), style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
             ] else ...[
-              Row(children: [
+              IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Expanded(child: _stat(gc, t.exercisesCaps, '${s.exercises}')),
                 const SizedBox(width: 10),
                 Expanded(child: _stat(gc, t.setsCaps, '${s.sets}')),
@@ -2484,7 +2495,7 @@ class _DaySheet extends StatelessWidget {
                     ),
                   ),
                 ],
-              ]),
+              ])),
               const SizedBox(height: 16),
               Text(t.dayTapHint, style: AppTheme.s(11.5, color: gc.textTertiary)),
               const SizedBox(height: 10),
@@ -2878,7 +2889,7 @@ class _DaySheet extends StatelessWidget {
                 style: AppTheme.s(9, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 1)),
             if (onTap != null) ...[
               const SizedBox(width: 4),
-              Icon(PhosphorIconsRegular.pencilSimple, size: 10, color: gc.textSecondary),
+              Icon(PhosphorIconsRegular.pencilSimple, size: 9, color: gc.textSecondary),
             ],
           ])),
           const SizedBox(height: 4),
@@ -3405,7 +3416,7 @@ class _HeatToneSheetState extends State<_HeatToneSheet> {
               textAlign: TextAlign.center,
               style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
           const SizedBox(height: 20),
-          for (final tone in kHeatTones)
+          for (final tone in [...kHeatTones, kByMuscle])
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => setState(() => fit.setHeatTone(tone)),
@@ -3419,7 +3430,7 @@ class _HeatToneSheetState extends State<_HeatToneSheet> {
                       color: fit.heatTone == tone ? gc.text : Colors.transparent, width: 1.4),
                 ),
                 child: Row(children: [
-                  for (final c in heatRamp(gc, tone))
+                  for (final c in tone == kByMuscle ? dotsByMuscle(gc) : heatRamp(gc, tone))
                     Container(
                       width: 20,
                       height: 20,

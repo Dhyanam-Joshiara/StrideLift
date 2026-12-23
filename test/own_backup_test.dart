@@ -91,7 +91,7 @@ const everything = <String, Object?>{
   'stacks': {'EIeI8Vf': [5.0, 10.0]}, 'plateBar': 10.0, 'marks': {'EIeI8Vf': {'1': 1200}}, 'exMode': {'3d7wHyd': 'time'},
   'exSecondary': {'EIeI8Vf': ['triceps']}, 'trainAt': 1100, 'trainSmart': true,
   'motivation': {'on': true, 'every': 'twice', 'at': 600, 'topics': ['food'], 'line': false, 'asked': true},
-  'training': {'min': 60, 'hints': false, 'idle': 30, 'trained': 'bit'}, 'trainAgain': 60, 'onboarded': true,
+  'training': {'min': 60, 'hints': false, 'idle': 30, 'trained': 'bit', 'weightHints': false}, 'trainAgain': 60, 'onboarded': true,
   'favorites': {'EIeI8Vf': true},
   'notes': [{'id': 'n1', 'x': '', 'd': '2026-05-01T00:00:00.000', 'k': 0, 't': 'Hello', 'c': '2026-05-01T10:00:00.000'}],
   'noteFolders': [{'id': 'f1', 'n': 'Gym', 'k': 2}],
@@ -107,7 +107,7 @@ const everything = <String, Object?>{
   'warmupRamp': [[50, 8]], 'warmup': ['EIeI8Vf'], 'repsOnly': ['a'], 'repsOnlyOff': ['b'], 'eachSide': ['c'],
   'eachSideOff': ['d'], 'keepCounting': ['e'], 'pairOn': ['f'], 'assisted': ['g'], 'assistedOff': ['h'], 'bodyOn': ['i'],
   'bodyOff': ['j'], 'bodyShare': {'i': 60},
-  'sessions': [{'d': '2026-05-01T18:00:00.000', 'dur': 1800, 'ex': [{'id': 'EIeI8Vf', 'n': 'Bench', 'p': 'chest', 's': [{'r': 8, 'w': 40.0}]}], 'n': 'Push'}],
+  'sessions': [{'d': '2026-05-01T18:00:00.000', 'dur': 1800, 'ex': [{'id': 'EIeI8Vf', 'n': 'Bench', 'p': 'chest', 's': [{'r': 8, 'w': 40.0, 'pt': [{'r': 4, 'w': 30.0}]}]}], 'n': 'Push'}],
   'bodyweight': [{'d': '2026-05-01T08:00:00.000', 'kg': 61.5, 'n': 'ok'}],
   'measures': [{'d': '2026-05-01T08:00:00.000', 'k': 'waist', 'v': 70.0}], 'measureEvery': 14,
   'awards': {'first': '2026-05-01T18:00:00.000'}, 'awardsSeen': ['first'], 'partyDay': '2026-05-01T00:00:00.000',
@@ -124,6 +124,7 @@ const everything = <String, Object?>{
   'wellness': {'goal': 450, 'tags': ['Tea']}, 'care': {'water': true, 'bed': true, 'bedAt': 1320, 'okKg': 60.0},
   'split': {'id': 'custom', 'w': {'2': {'m': ['chest']}}}, 'runPlan': {'id': 'plan', 'p': [[0, 300, 0, 0]], 'walk': true},
   'running': {'shoes': [{'id': 's1', 'n': 'Blue', 'u': ['road'], 'm': true}]}, 'health': {'w': true, 'hr': true},
+  'reportsOff': ['monthly'], 'parts': {'share': true, 'off': true},
   'circuits': [{'id': 'c1', 'n': 'Core', 's': [{'e': 'EIeI8Vf', 'w': 30, 'r': 10}], 'rn': 3, 'rr': 60}],
 };
 
@@ -450,6 +451,9 @@ void main() {
       final next = OwnBackup.instance = make()..load();
       expect(await next.restore(file.path), RestoreOutcome.done);
       final after = localSyncState();
+      final set = fit.sessions.single.exercises.single.sets.single;
+      expect((set.parts.single.reps, set.parts.single.weight, set.volume), (4, 30.0, 8 * 40.0 + 4 * 30.0));
+      expect((fit.weightHints, fit.partHints, fit.shareByMuscle), (false, false, true));
       for (final k in {...before.keys, ...after.keys}) {
         if (k == 'live' || k == 'media') continue;
         expect(jsonEncode(after[k]), jsonEncode(before[k]), reason: '$k changed');

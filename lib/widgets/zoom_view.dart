@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-import '../catalog/body_svg.dart' show bodyViewH, bodyViewW;
+import '../catalog/body_art.dart' show kBodyBack, kBodyFront;
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../services/media_store.dart';
@@ -45,14 +45,14 @@ void openExercisePicture(BuildContext context, Exercise ex) {
 
 void openTargetBody(BuildContext context, {required String primary, required List<String> helpers}) {
   Widget side(BuildContext context, Size box, bool front) {
-    const half = Rect.fromLTWH(0, 0, bodyViewW / 2, bodyViewH);
-    final width = (box.height / (bodyViewH / (bodyViewW / 2))).clamp(0.0, box.width);
+    final view = front ? kBodyFront : kBodyBack;
+    final width = (box.height * view.width / view.height).clamp(0.0, box.width);
     return CustomPaint(
-      size: Size(width, width * bodyViewH / (bodyViewW / 2)),
+      size: Size(width, width * view.height / view.width),
       painter: BodyPainter(
         gc: context.gc,
         token: 'zoom $front $primary ${helpers.join(' ')}',
-        crop: front ? half : half.translate(bodyViewW / 2, 0),
+        crop: view,
         color: targetColors(context, primary, helpers),
       ),
     );

@@ -20,6 +20,7 @@ import '../models/gym_pass.dart';
 import '../models/energy_plan.dart';
 import '../models/live_session.dart';
 import '../models/challenge.dart';
+import '../models/muscle_parts.dart';
 import '../models/week_streak.dart';
 import '../models/circuit.dart';
 import '../models/day_clock.dart';
@@ -100,6 +101,7 @@ part 'settings_state.dart';
 part 'split_state.dart';
 part 'stats_state.dart';
 part 'streak_state.dart';
+part 'muscle_parts_state.dart';
 part 'steps_state.dart';
 part 'timeline_state.dart';
 part 'tools_state.dart';
@@ -108,7 +110,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, TrainingState, WorkoutState, MotivationState, ChallengeState, CareState, NextSetState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState {
   FitState() {
     setLoad = loadOf;
   }
@@ -264,6 +266,7 @@ class FitState extends FitCore
       runPlan = IntervalPlan.fromJson(data['runPlan']);
       loadRunning(data['running']);
       loadSplit(data['split']);
+      loadParts(data['parts']);
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       loadChallenges(data['challenges']);
@@ -852,6 +855,7 @@ class FitState extends FitCore
         'wellness': wellnessJson(),
         'care': careJson(),
         'split': ?splitJson(),
+        'parts': ?partsJson(),
         if (runPlan != null) 'runPlan': runPlan!.toJson(),
         'running': ?runningJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
@@ -947,6 +951,7 @@ class FitState extends FitCore
     runPlan = null;
     loadRunning(null);
     loadSplit(null);
+    loadParts(null);
     recoveryLive = null;
     syncRecoveryNotice();
     loadHealth(null);
@@ -1204,6 +1209,7 @@ class FitState extends FitCore
     runPlan = IntervalPlan.fromJson(map['runPlan']);
     loadRunning(map['running']);
     loadSplit(map['split']);
+    loadParts(map['parts']);
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     loadChallenges(map['challenges']);
