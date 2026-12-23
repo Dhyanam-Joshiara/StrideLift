@@ -41,6 +41,58 @@ enum PlanNote {
 
 T? _byName<T extends Enum>(List<T> values, Object? name) => values.where((v) => v.name == name).firstOrNull;
 
+/// Answers of a My plan round that is not finished yet. Health answers are never kept here.
+class PlanDraft {
+  const PlanDraft({
+    required this.step,
+    required this.at,
+    this.goal,
+    this.move,
+    this.train = 0,
+    this.years = LiftYears.fresh,
+    this.style,
+    this.target,
+  });
+
+  static const keepDays = 7;
+
+  final String step;
+  final DateTime at;
+  final PlanGoal? goal;
+  final DayMove? move;
+  final int train;
+  final LiftYears years;
+  final EatStyle? style;
+  final double? target;
+
+  Map<String, dynamic> toJson() => {
+        'step': step,
+        'at': at.toIso8601String(),
+        'goal': ?goal?.name,
+        'move': ?move?.name,
+        'train': train,
+        'years': years.name,
+        'style': ?style?.name,
+        'target': ?target,
+      };
+
+  static PlanDraft? fromJson(Object? raw) {
+    if (raw is! Map || raw['step'] is! String) return null;
+    final at = DateTime.tryParse('${raw['at']}');
+    if (at == null || DateTime.now().difference(at).inDays >= keepDays) return null;
+    return PlanDraft(
+      step: raw['step'] as String,
+      at: at,
+      goal: _byName(PlanGoal.values, raw['goal']),
+      move: _byName(DayMove.values, raw['move']),
+      train: raw['train'] is int ? (raw['train'] as int).clamp(0, 14) : 0,
+      years: _byName(LiftYears.values, raw['years']) ?? LiftYears.fresh,
+      style: _byName(EatStyle.values, raw['style']),
+      target: raw['target'] is num ? (raw['target'] as num).toDouble() : null,
+    );
+  }
+}
+
 class PlanSafety {
   const PlanSafety(this.facts) : said = true;
 

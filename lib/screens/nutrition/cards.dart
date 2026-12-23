@@ -2100,7 +2100,11 @@ class _WeightTile extends StatelessWidget {
     final gc = context.gc;
     final latest = fit.latestBodyweight;
     final trend = fit.bodyweightTrend;
-    final kg = trend.isNotEmpty ? trend.last.kg : fit.profile.weightKg;
+    final kg = trend.isNotEmpty
+        ? trend.last.kg
+        : fit.weightKnown
+            ? fit.profile.weightKg
+            : 0.0;
     final goal = fit.weightGoalKg;
     final diff = goal > 0 && kg > 0 ? goal - kg : 0.0;
     final recent = trend.reversed.take(7).toList().reversed.toList();

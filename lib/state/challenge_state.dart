@@ -288,11 +288,19 @@ mixin ChallengeState on FitCore, SplitState, SettingsState, StatsState, StepsSta
     return c;
   }
 
-  void removeChallenge(OwnChallenge c) {
+  VoidCallback removeChallenge(OwnChallenge c) {
+    final own = ownChallenges.indexOf(c);
+    final past = pastChallenges.indexOf(c);
     ownChallenges.remove(c);
     pastChallenges.remove(c);
     _persist();
     notifyListeners();
+    return () {
+      if (own >= 0) ownChallenges.insert(own.clamp(0, ownChallenges.length), c);
+      if (past >= 0) pastChallenges.insert(past.clamp(0, pastChallenges.length), c);
+      _persist();
+      notifyListeners();
+    };
   }
 
   void finishChallenge(OwnChallenge c) {

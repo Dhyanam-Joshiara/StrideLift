@@ -3212,12 +3212,16 @@ class _SettingsHomeState extends State<_SettingsHome> {
                         ),
                         if (p > 0.45)
                           Positioned.fill(
-                            child: GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: _openSearch,
-                              child: Opacity(
-                                opacity: ((p - 0.45) / 0.55).clamp(0.0, 1.0),
-                                child: Icon(PhosphorIconsRegular.magnifyingGlass, size: 16, color: gc.text),
+                            child: Semantics(
+                              button: true,
+                              label: t.settingsSearch,
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: _openSearch,
+                                child: Opacity(
+                                  opacity: ((p - 0.45) / 0.55).clamp(0.0, 1.0),
+                                  child: Icon(PhosphorIconsRegular.magnifyingGlass, size: 16, color: gc.text),
+                                ),
                               ),
                             ),
                           ),

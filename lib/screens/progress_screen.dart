@@ -37,6 +37,7 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/strength_level_card.dart';
 import '../widgets/ui_kit.dart';
+import 'nutrition_screen.dart' show InsightCard;
 import 'session_photos.dart';
 import 'share_sheet.dart';
 import 'sticker_screen.dart';
@@ -58,6 +59,7 @@ class ProgressScreen extends StatelessWidget {
     final split = fit.muscleSplit;
     final prs = fit.personalRecords;
     final bw = fit.bodyweightSeries;
+    final noticed = fit.insightsAbout(training: true);
     final header = Row(
       children: [
         Expanded(
@@ -75,6 +77,7 @@ class ProgressScreen extends StatelessWidget {
     final cards = <Widget>[
       if (fit.sessions.isEmpty) _setupCard(context, gc),
       _heroRow(context, gc, change, bw),
+      if (noticed.isNotEmpty) InsightCard(noticed, training: true),
       _consistency(context, gc),
       _totals(gc),
       _MuscleMapCard(),
@@ -126,6 +129,7 @@ class ProgressScreen extends StatelessWidget {
             ],
             _heroRow(context, gc, change, bw),
             const SizedBox(height: 12),
+            if (noticed.isNotEmpty) ...[InsightCard(noticed, training: true), const SizedBox(height: 12)],
             _consistency(context, gc),
             const SizedBox(height: 12),
             _totals(gc),
@@ -393,7 +397,7 @@ class ProgressScreen extends StatelessWidget {
       (t.allTimeSets, groupedInt(fit.totalSets), ''),
       (
         t.allTimeTime,
-        hours >= 1 ? groupedInt(hours) : '${fit.totalTime.inMinutes}',
+        hours >= 1 ? groupedInt(hours) : '${(fit.totalTime.inSeconds / 60).round()}',
         hours >= 1 ? t.unitHours : 'min'
       ),
       (t.allTimeLifted, lifted.$1, lifted.$2),

@@ -1,6 +1,18 @@
 import 'day_clock.dart';
 
-enum InsightKind { best, trainingFood, protein, stalled, volume, weekend, logging }
+enum InsightKind {
+  best(training: true),
+  trainingFood,
+  protein,
+  stalled(training: true),
+  volume(training: true),
+  weekend,
+  logging;
+
+  const InsightKind({this.training = false});
+
+  final bool training;
+}
 
 class Insight {
   const Insight(this.kind, {this.exerciseId = '', this.values = const [], this.weight = 0, this.before = 0});

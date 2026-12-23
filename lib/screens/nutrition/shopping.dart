@@ -70,7 +70,9 @@ class _ShoppingListState extends State<_ShoppingList> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _list(context));
+
+  Widget _list(BuildContext context) {
     final gc = context.gc;
     final plan = fit.shopFromPlan;
     final mine = fit.shopMine;

@@ -13,6 +13,7 @@ import '../theme/app_theme.dart';
 import '../widgets/challenge_text.dart';
 import '../widgets/glass.dart' show showAppSheet;
 import '../widgets/ui_kit.dart';
+import '../widgets/liquid_notch.dart';
 import 'split_screen.dart' show PickChip;
 
 class ChallengesScreen extends StatelessWidget {
@@ -51,7 +52,7 @@ class ChallengesScreen extends StatelessWidget {
           if (fit.pastChallenges.isNotEmpty) ...[
             const SizedBox(height: 22),
             _heading(gc, t.chPast),
-            for (final c in fit.pastChallenges) _past(gc, c),
+            for (final c in fit.pastChallenges) _past(context, gc, c),
           ],
         ],
       ),
@@ -114,7 +115,7 @@ class ChallengesScreen extends StatelessWidget {
     );
   }
 
-  Widget _past(GymColors gc, OwnChallenge c) {
+  Widget _past(BuildContext context, GymColors gc, OwnChallenge c) {
     final result = fit.ownReached(c) ? t.chDone : t.chEnded;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -132,11 +133,17 @@ class ChallengesScreen extends StatelessWidget {
           ),
           _iconAction(gc, PhosphorIconsRegular.shareNetwork, t.chShare,
               () => unawaited(SharePlus.instance.share(ShareParams(text: t.chShareText(challengeName(c), result))))),
-          _iconAction(gc, PhosphorIconsRegular.x, t.chRemove, () => fit.removeChallenge(c)),
+          _iconAction(gc, PhosphorIconsRegular.x, t.chRemove, () => _remove(context, c)),
         ]),
       ),
     );
   }
+}
+
+void _remove(BuildContext context, OwnChallenge c) {
+  final back = fit.removeChallenge(c);
+  showNotchToast(context, t.chRemoved,
+      icon: PhosphorIconsRegular.x, accent: context.gc.textSecondary, action: t.undo, onTap: back);
 }
 
 Widget _bar(GymColors gc, double value) => ClipRRect(
@@ -180,7 +187,7 @@ class _Running extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             Expanded(child: Text(challengeName(c), style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text))),
-            _iconAction(gc, PhosphorIconsRegular.x, t.chRemove, () => fit.removeChallenge(c)),
+            _iconAction(gc, PhosphorIconsRegular.x, t.chRemove, () => _remove(context, c)),
           ]),
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),

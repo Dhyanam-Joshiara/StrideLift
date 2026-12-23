@@ -43,6 +43,8 @@ Easier for beginners, tested by three imaginary new users, with the best ideas f
 23. Yoga, Surya Namaskar, cricket, kabaddi, kho kho, pilates, Zumba and skipping rope.
 24. Dates and clock follow your phone, words under the icons, no snow unless you want it.
 25. Hindi is complete, except the exercise names and instructions.
+26. My plan remembers where you stopped. Health answers are never kept half way.
+27. Fixed: titles lying on top of the page with the "Faster" setting.
 
 ## 1.6.1
 

@@ -299,13 +299,13 @@ abstract class AppLocalizations {
   /// No description provided for @pushDay.
   ///
   /// In en, this message translates to:
-  /// **'PUSH DAY'**
+  /// **'CHEST AND ARMS DAY'**
   String get pushDay;
 
   /// No description provided for @pullDay.
   ///
   /// In en, this message translates to:
-  /// **'PULL DAY'**
+  /// **'BACK AND ARMS DAY'**
   String get pullDay;
 
   /// No description provided for @legDay.
@@ -323,7 +323,7 @@ abstract class AppLocalizations {
   /// No description provided for @pullFocus.
   ///
   /// In en, this message translates to:
-  /// **'Back · Biceps · Traps'**
+  /// **'Back · Biceps · Upper back'**
   String get pullFocus;
 
   /// No description provided for @legFocus.
@@ -479,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @dropExerciseAction.
   ///
   /// In en, this message translates to:
-  /// **'Drop exercise'**
+  /// **'Remove exercise'**
   String get dropExerciseAction;
 
   /// No description provided for @restOff.
@@ -884,6 +884,252 @@ abstract class AppLocalizations {
   /// **'Keep training'**
   String get keepTraining;
 
+  /// No description provided for @prevExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous exercise'**
+  String get prevExercise;
+
+  /// No description provided for @finishAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all sets as done?'**
+  String get finishAskTitle;
+
+  /// No description provided for @finishAskSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} set has numbers but no tick.} other{{n} sets have numbers but no tick.}}'**
+  String finishAskSome(int n);
+
+  /// No description provided for @finishAskNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is ticked yet, so nothing would be saved.'**
+  String get finishAskNone;
+
+  /// No description provided for @finishAskAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all as done'**
+  String get finishAskAll;
+
+  /// No description provided for @finishAskTicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the ticked ones'**
+  String get finishAskTicked;
+
+  /// No description provided for @finishAskLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving'**
+  String get finishAskLeave;
+
+  /// No description provided for @finishShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finishShort;
+
+  /// No description provided for @allSetsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All sets done'**
+  String get allSetsDone;
+
+  /// No description provided for @nothingSavedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT SAVED'**
+  String get nothingSavedTag;
+
+  /// No description provided for @nothingSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing ticked, nothing saved'**
+  String get nothingSavedTitle;
+
+  /// No description provided for @nothingSavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back, tick the sets you did, and finish again.'**
+  String get nothingSavedBody;
+
+  /// No description provided for @keepsRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workout keeps running'**
+  String get keepsRunning;
+
+  /// No description provided for @keepsPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workout is waiting for you'**
+  String get keepsPlace;
+
+  /// No description provided for @keepsRunningSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bar below to go back.'**
+  String get keepsRunningSub;
+
+  /// No description provided for @workoutMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout menu'**
+  String get workoutMenu;
+
+  /// No description provided for @discardWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard workout'**
+  String get discardWorkout;
+
+  /// No description provided for @howToDoIt.
+  ///
+  /// In en, this message translates to:
+  /// **'How to do it'**
+  String get howToDoIt;
+
+  /// No description provided for @firstTimeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Never done this? Start light. The last 2 reps should feel like work, not a fight.'**
+  String get firstTimeLight;
+
+  /// No description provided for @firstTimeBar.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the empty bar. A lighter bar or dumbbells are fine too.'**
+  String get firstTimeBar;
+
+  /// No description provided for @liftedSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{w} so far'**
+  String liftedSoFar(String w);
+
+  /// No description provided for @totalLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL LIFTED'**
+  String get totalLifted;
+
+  /// No description provided for @setMoreKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'More kinds'**
+  String get setMoreKinds;
+
+  /// No description provided for @setNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n}'**
+  String setNumber(int n);
+
+  /// No description provided for @setCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy set'**
+  String get setCopy;
+
+  /// No description provided for @trainedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you trained with weights before?'**
+  String get trainedTitle;
+
+  /// No description provided for @trainedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We ask once, to pick the right start for you.'**
+  String get trainedSub;
+
+  /// No description provided for @trainedNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get trainedNever;
+
+  /// No description provided for @trainedNeverSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a few easy moves'**
+  String get trainedNeverSub;
+
+  /// No description provided for @trainedBit.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit'**
+  String get trainedBit;
+
+  /// No description provided for @trainedBitSub.
+  ///
+  /// In en, this message translates to:
+  /// **'I know some of the moves'**
+  String get trainedBitSub;
+
+  /// No description provided for @trainedRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regularly'**
+  String get trainedRegular;
+
+  /// No description provided for @trainedRegularSub.
+  ///
+  /// In en, this message translates to:
+  /// **'I know my way around a gym'**
+  String get trainedRegularSub;
+
+  /// No description provided for @firstPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first workouts'**
+  String get firstPlanTitle;
+
+  /// No description provided for @firstPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} easy moves for the whole body. You need no equipment. Go slowly and rest as long as you like.'**
+  String firstPlanBody(int n);
+
+  /// No description provided for @firstPlanDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout {n} of 3 to get started'**
+  String firstPlanDone(int n);
+
+  /// No description provided for @firstPlanNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the normal suggestions'**
+  String get firstPlanNormal;
+
+  /// No description provided for @medalToast.
+  ///
+  /// In en, this message translates to:
+  /// **'New medal'**
+  String get medalToast;
+
+  /// No description provided for @medalToastMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} new medals'**
+  String medalToastMany(int n);
+
+  /// No description provided for @medalToastSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get medalToastSee;
+
+  /// No description provided for @bestLiftWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The most you could probably lift one time (also called 1RM), worked out from your sets.'**
+  String get bestLiftWhat;
+
   /// No description provided for @discard.
   ///
   /// In en, this message translates to:
@@ -995,25 +1241,25 @@ abstract class AppLocalizations {
   /// No description provided for @days7.
   ///
   /// In en, this message translates to:
-  /// **'7D'**
+  /// **'7 days'**
   String get days7;
 
   /// No description provided for @days30.
   ///
   /// In en, this message translates to:
-  /// **'30D'**
+  /// **'30 days'**
   String get days30;
 
   /// No description provided for @days90.
   ///
   /// In en, this message translates to:
-  /// **'90D'**
+  /// **'90 days'**
   String get days90;
 
   /// No description provided for @days365.
   ///
   /// In en, this message translates to:
-  /// **'1Y'**
+  /// **'1 year'**
   String get days365;
 
   /// No description provided for @daysAll.
@@ -1073,7 +1319,7 @@ abstract class AppLocalizations {
   /// No description provided for @muscleMapBehind.
   ///
   /// In en, this message translates to:
-  /// **'Falling behind: {names}'**
+  /// **'Next idea: a few sets for {names}'**
   String muscleMapBehind(String names);
 
   /// No description provided for @ofTarget.
@@ -1097,7 +1343,7 @@ abstract class AppLocalizations {
   /// No description provided for @strength1rm.
   ///
   /// In en, this message translates to:
-  /// **'STRENGTH · EST. 1RM'**
+  /// **'BEST SINGLE LIFT (ESTIMATE)'**
   String get strength1rm;
 
   /// No description provided for @strengthEmpty.
@@ -1109,7 +1355,7 @@ abstract class AppLocalizations {
   /// No description provided for @oneRmEst.
   ///
   /// In en, this message translates to:
-  /// **'1RM est. {w}'**
+  /// **'Best single lift (estimate) {w}'**
   String oneRmEst(String w);
 
   /// No description provided for @restDayShort.
@@ -2153,7 +2399,7 @@ abstract class AppLocalizations {
   /// No description provided for @setTypeNormal.
   ///
   /// In en, this message translates to:
-  /// **'Working'**
+  /// **'Normal set'**
   String get setTypeNormal;
 
   /// No description provided for @setTypeWarmup.
@@ -2225,13 +2471,13 @@ abstract class AppLocalizations {
   /// No description provided for @volumeSuffix.
   ///
   /// In en, this message translates to:
-  /// **'{v} volume'**
+  /// **'{v} lifted'**
   String volumeSuffix(String v);
 
   /// No description provided for @weeklyPlan.
   ///
   /// In en, this message translates to:
-  /// **'WEEKLY PLAN'**
+  /// **'MY WEEK'**
   String get weeklyPlan;
 
   /// No description provided for @yourRoutines.
@@ -2321,7 +2567,7 @@ abstract class AppLocalizations {
   /// No description provided for @dropExercise.
   ///
   /// In en, this message translates to:
-  /// **'Drop this exercise?'**
+  /// **'Remove this exercise?'**
   String get dropExercise;
 
   /// No description provided for @dropExerciseBody.
@@ -2333,7 +2579,7 @@ abstract class AppLocalizations {
   /// No description provided for @drop.
   ///
   /// In en, this message translates to:
-  /// **'Drop'**
+  /// **'Remove'**
   String get drop;
 
   /// No description provided for @resetData.
@@ -3179,19 +3425,19 @@ abstract class AppLocalizations {
   /// No description provided for @muscleTrapezius.
   ///
   /// In en, this message translates to:
-  /// **'Trapezius'**
+  /// **'Upper back'**
   String get muscleTrapezius;
 
   /// No description provided for @muscleAbdomen.
   ///
   /// In en, this message translates to:
-  /// **'Abdomen'**
+  /// **'Abs'**
   String get muscleAbdomen;
 
   /// No description provided for @muscleObliques.
   ///
   /// In en, this message translates to:
-  /// **'Obliques'**
+  /// **'Side abs'**
   String get muscleObliques;
 
   /// No description provided for @muscleQuads.
@@ -3545,7 +3791,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbBodyWhy.
   ///
   /// In en, this message translates to:
-  /// **'They feed the calculators. You can change them any time in Settings.'**
+  /// **'Only used for your calories. Leave any of these empty.'**
   String get onbBodyWhy;
 
   /// No description provided for @onbGoalTitle.
@@ -4169,13 +4415,13 @@ abstract class AppLocalizations {
   /// No description provided for @supersetLink.
   ///
   /// In en, this message translates to:
-  /// **'Chain with the next one'**
+  /// **'Superset with next'**
   String get supersetLink;
 
   /// No description provided for @supersetUnlink.
   ///
   /// In en, this message translates to:
-  /// **'Unchain from the next one'**
+  /// **'Undo superset'**
   String get supersetUnlink;
 
   /// No description provided for @supersetHint.
@@ -4625,7 +4871,7 @@ abstract class AppLocalizations {
   /// No description provided for @tileVolume30.
   ///
   /// In en, this message translates to:
-  /// **'Volume · 30d'**
+  /// **'Lifted · 30 days'**
   String get tileVolume30;
 
   /// No description provided for @tileAddWeight.
@@ -7025,7 +7271,7 @@ abstract class AppLocalizations {
   /// No description provided for @radarFocus.
   ///
   /// In en, this message translates to:
-  /// **'Needs more: {list}'**
+  /// **'Next idea: a few sets for {list}'**
   String radarFocus(String list);
 
   /// No description provided for @countdownReady.
@@ -8231,7 +8477,7 @@ abstract class AppLocalizations {
   /// No description provided for @toolDescRpe.
   ///
   /// In en, this message translates to:
-  /// **'Weight for the effort you want'**
+  /// **'How heavy to go for the effort you want'**
   String get toolDescRpe;
 
   /// No description provided for @toolNameDots.
@@ -8363,7 +8609,7 @@ abstract class AppLocalizations {
   /// No description provided for @toolDescWilks.
   ///
   /// In en, this message translates to:
-  /// **'The classic powerlifting score'**
+  /// **'Compares lifting strength across body weights'**
   String get toolDescWilks;
 
   /// No description provided for @wilksExplain.
@@ -8387,7 +8633,7 @@ abstract class AppLocalizations {
   /// No description provided for @toolDescFfmi.
   ///
   /// In en, this message translates to:
-  /// **'How much muscle for your height'**
+  /// **'Muscle for your height, from body fat'**
   String get toolDescFfmi;
 
   /// No description provided for @ffmiBodyFat.
@@ -8599,6 +8845,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yesterday'**
   String get nutritionYesterday;
+
+  /// No description provided for @foodAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us a little about you and get your own number'**
+  String get foodAskTitle;
+
+  /// No description provided for @foodAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A few short questions. Until then you simply see what you ate.'**
+  String get foodAskBody;
+
+  /// No description provided for @foodOwnNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'I know my number'**
+  String get foodOwnNumber;
+
+  /// No description provided for @foodOwnNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the calories you want to aim for'**
+  String get foodOwnNumberHint;
+
+  /// No description provided for @foodPlanLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}, {energy}'**
+  String foodPlanLine(String goal, String energy);
+
+  /// No description provided for @foodMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More about this food'**
+  String get foodMore;
+
+  /// No description provided for @foodAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added. Anything else?'**
+  String get foodAdded;
+
+  /// No description provided for @foodRemoveAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String foodRemoveAdded(String name);
+
+  /// No description provided for @foodUseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {unit} instead'**
+  String foodUseAmount(String unit);
+
+  /// No description provided for @unitGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'grams'**
+  String get unitGrams;
+
+  /// No description provided for @epYouNew.
+  ///
+  /// In en, this message translates to:
+  /// **'A little about you'**
+  String get epYouNew;
+
+  /// No description provided for @foodUsePortions.
+  ///
+  /// In en, this message translates to:
+  /// **'Count portions instead'**
+  String get foodUsePortions;
+
+  /// No description provided for @foodOffStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in your eating style ({style})'**
+  String foodOffStyle(String style);
+
+  /// No description provided for @highTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That looks high. Is it right?'**
+  String get highTitle;
+
+  /// No description provided for @lowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That looks low. Is it right?'**
+  String get lowTitle;
+
+  /// No description provided for @typedRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Please type a number from {low} to {high}'**
+  String typedRange(String low, String high);
+
+  /// No description provided for @typeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the number'**
+  String get typeNumber;
+
+  /// No description provided for @waterAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of water added'**
+  String waterAdded(String amount);
+
+  /// No description provided for @waterHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold for other amounts'**
+  String get waterHold;
+
+  /// No description provided for @waterOneMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds {amount}'**
+  String waterOneMore(String amount);
+
+  /// No description provided for @epFillIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the open lines'**
+  String get epFillIn;
+
+  /// No description provided for @epFoodsPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick two or three of these. You need about {goal} g of protein a day.'**
+  String epFoodsPick(int goal);
 
   /// No description provided for @nutritionGoals.
   ///
@@ -9883,12 +10261,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Protein ideas'**
   String get epFoodsTitle;
-
-  /// No description provided for @epFoodsSum.
-  ///
-  /// In en, this message translates to:
-  /// **'Together about {all} g of your {goal} g'**
-  String epFoodsSum(int all, int goal);
 
   /// No description provided for @epFoodsAbout.
   ///
@@ -11777,7 +12149,7 @@ abstract class AppLocalizations {
   /// No description provided for @moveToDayHint.
   ///
   /// In en, this message translates to:
-  /// **'Just this once; your weekly plan stays the same.'**
+  /// **'Just this once; your week stays the same.'**
   String get moveToDayHint;
 
   /// No description provided for @movedToast.
@@ -11789,7 +12161,7 @@ abstract class AppLocalizations {
   /// No description provided for @backToPlan.
   ///
   /// In en, this message translates to:
-  /// **'Back to the weekly plan'**
+  /// **'Back to my week'**
   String get backToPlan;
 
   /// No description provided for @tomorrow.
@@ -13334,6 +13706,234 @@ abstract class AppLocalizations {
   /// **'Want a nudge now and then?'**
   String get motAskTitle;
 
+  /// No description provided for @a11yPrevExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous exercise'**
+  String get a11yPrevExercise;
+
+  /// No description provided for @a11yNextExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Next exercise'**
+  String get a11yNextExercise;
+
+  /// No description provided for @a11yHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How to do {name}'**
+  String a11yHowTo(String name);
+
+  /// No description provided for @a11ySet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n}'**
+  String a11ySet(int n);
+
+  /// No description provided for @a11yClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get a11yClearSearch;
+
+  /// No description provided for @a11yResetPicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo my changes'**
+  String get a11yResetPicks;
+
+  /// No description provided for @a11yNewExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your own exercise'**
+  String get a11yNewExercise;
+
+  /// No description provided for @pickPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest and arms (push)'**
+  String get pickPush;
+
+  /// No description provided for @pickPull.
+  ///
+  /// In en, this message translates to:
+  /// **'Back and arms (pull)'**
+  String get pickPull;
+
+  /// No description provided for @widgetsPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture of the widgets. Add them from your phone\'s home screen.'**
+  String get widgetsPicture;
+
+  /// No description provided for @ideasLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Train for a few weeks and ideas show up here.'**
+  String get ideasLater;
+
+  /// No description provided for @strengthBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best in 90 days: {weight}, {value}× your bodyweight'**
+  String strengthBest(String weight, String value);
+
+  /// No description provided for @weekLastDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days} days'**
+  String weekLastDays(Object days);
+
+  /// No description provided for @expertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For experts'**
+  String get expertsTitle;
+
+  /// No description provided for @startGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like most?'**
+  String get startGoalTitle;
+
+  /// No description provided for @startGoalWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'We use this to suggest where to begin. You can still do everything else.'**
+  String get startGoalWhy;
+
+  /// No description provided for @startLose.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose fat'**
+  String get startLose;
+
+  /// No description provided for @startStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Get stronger'**
+  String get startStrong;
+
+  /// No description provided for @startRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get startRun;
+
+  /// No description provided for @startHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay healthy'**
+  String get startHealthy;
+
+  /// No description provided for @startTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Just track'**
+  String get startTrack;
+
+  /// No description provided for @startSexNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get startSexNo;
+
+  /// No description provided for @startAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get startAdd;
+
+  /// No description provided for @startNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to begin'**
+  String get startNext;
+
+  /// No description provided for @startPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan'**
+  String get startPlanTitle;
+
+  /// No description provided for @startPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Food and calories for your goal'**
+  String get startPlanHint;
+
+  /// No description provided for @startRunTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go for a run or walk'**
+  String get startRunTitle;
+
+  /// No description provided for @startRunHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Track it with GPS'**
+  String get startRunHint;
+
+  /// No description provided for @startReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made plan'**
+  String get startReadyTitle;
+
+  /// No description provided for @startReadyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a week that is already made'**
+  String get startReadyHint;
+
+  /// No description provided for @weekOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your week'**
+  String get weekOpen;
+
+  /// No description provided for @weekNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing set yet'**
+  String get weekNotSet;
+
+  /// No description provided for @weekUseNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the new plan for your week?'**
+  String get weekUseNewTitle;
+
+  /// No description provided for @weekUseNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week will follow the new plan and the old one is switched off. Days you changed by hand from today on are cleared.'**
+  String get weekUseNewBody;
+
+  /// No description provided for @weekUseNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it'**
+  String get weekUseNew;
+
+  /// No description provided for @weekKeepOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get weekKeepOld;
+
+  /// No description provided for @weekMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles or a sport'**
+  String get weekMuscles;
+
+  /// No description provided for @weekStartFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a ready week'**
+  String get weekStartFrom;
+
   /// No description provided for @motAskBody.
   ///
   /// In en, this message translates to:
@@ -13553,13 +14153,13 @@ abstract class AppLocalizations {
   /// No description provided for @progLinear.
   ///
   /// In en, this message translates to:
-  /// **'Linear'**
+  /// **'Add weight step by step'**
   String get progLinear;
 
   /// No description provided for @progLinearHint.
   ///
   /// In en, this message translates to:
-  /// **'Hit every rep and the weight goes up.'**
+  /// **'Hit every rep and the weight goes up. Also called linear.'**
   String get progLinearHint;
 
   /// No description provided for @progDouble.
@@ -13663,12 +14263,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'last set: as many as you can'**
   String get nextAmrap;
-
-  /// No description provided for @fillDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Fill your day · {amount}'**
-  String fillDay(String amount);
 
   /// No description provided for @leftAfterKcal.
   ///
@@ -14681,7 +15275,7 @@ abstract class AppLocalizations {
   /// No description provided for @estOneRm.
   ///
   /// In en, this message translates to:
-  /// **'est. 1RM'**
+  /// **'Best single lift (estimate)'**
   String get estOneRm;
 
   /// No description provided for @newInWorkout.
@@ -15551,7 +16145,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkInTitle.
   ///
   /// In en, this message translates to:
-  /// **'How did you show up?'**
+  /// **'How were you feeling?'**
   String get checkInTitle;
 
   /// No description provided for @checkInSleep.
@@ -16181,7 +16775,7 @@ abstract class AppLocalizations {
   /// No description provided for @perfLite.
   ///
   /// In en, this message translates to:
-  /// **'Saver'**
+  /// **'Faster'**
   String get perfLite;
 
   /// No description provided for @perfLiteHint.
@@ -16193,7 +16787,7 @@ abstract class AppLocalizations {
   /// No description provided for @perfBalanced.
   ///
   /// In en, this message translates to:
-  /// **'Balanced'**
+  /// **'Normal'**
   String get perfBalanced;
 
   /// No description provided for @perfBalancedHint.
@@ -16205,7 +16799,7 @@ abstract class AppLocalizations {
   /// No description provided for @perfMax.
   ///
   /// In en, this message translates to:
-  /// **'Maximum'**
+  /// **'Prettiest'**
   String get perfMax;
 
   /// No description provided for @perfMaxHint.
@@ -16259,13 +16853,13 @@ abstract class AppLocalizations {
   /// No description provided for @lowEndLiteBody.
   ///
   /// In en, this message translates to:
-  /// **'Saver mode (no blur, calmer motion) will run smoother on it. You can change it in Settings → General → Performance.'**
+  /// **'Faster mode (no blur, calmer motion) will run smoother on it. You can change it in Settings → General → Performance.'**
   String get lowEndLiteBody;
 
   /// No description provided for @lowEndLiteOn.
   ///
   /// In en, this message translates to:
-  /// **'Turn on Saver'**
+  /// **'Turn on Faster'**
   String get lowEndLiteOn;
 
   /// No description provided for @dayOffHint.
@@ -17375,7 +17969,7 @@ abstract class AppLocalizations {
   /// No description provided for @lightSession.
   ///
   /// In en, this message translates to:
-  /// **'Light session'**
+  /// **'Easy workout'**
   String get lightSession;
 
   /// No description provided for @lightSessionHint.
@@ -18545,7 +19139,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpStreakA.
   ///
   /// In en, this message translates to:
-  /// **'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › {section} › {row} so only your weekly goal counts.'**
+  /// **'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or set Settings › {section} › {row} to weeks or your weekly goal.'**
   String helpStreakA(String section, String row);
 
   /// No description provided for @helpPlatesQ.
@@ -18953,7 +19547,7 @@ abstract class AppLocalizations {
   /// No description provided for @measureAbdomen.
   ///
   /// In en, this message translates to:
-  /// **'Abdomen'**
+  /// **'Belly'**
   String get measureAbdomen;
 
   /// No description provided for @bfNeckBelow.
@@ -18965,7 +19559,7 @@ abstract class AppLocalizations {
   /// No description provided for @bfAbdomen.
   ///
   /// In en, this message translates to:
-  /// **'Abdomen (at the navel)'**
+  /// **'Belly (at the navel)'**
   String get bfAbdomen;
 
   /// No description provided for @bfWaistNarrow.
@@ -19085,7 +19679,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryKindContrast.
   ///
   /// In en, this message translates to:
-  /// **'Contrast'**
+  /// **'Hot and cold in turns'**
   String get recoveryKindContrast;
 
   /// No description provided for @recoveryKindBreath.
@@ -19565,7 +20159,7 @@ abstract class AppLocalizations {
   /// No description provided for @bodyweightRatio.
   ///
   /// In en, this message translates to:
-  /// **'Your estimated 1RM is {x}× your body weight'**
+  /// **'Your best single lift is about {x}× your body weight'**
   String bodyweightRatio(String x);
 
   /// No description provided for @healthAddReading.
@@ -22604,6 +23198,846 @@ abstract class AppLocalizations {
   /// **'Activity saved'**
   String get runLogged;
 
+  /// No description provided for @rpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Running plan'**
+  String get rpTitle;
+
+  /// No description provided for @rpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From your first run to a marathon'**
+  String get rpHint;
+
+  /// No description provided for @rpAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you running for?'**
+  String get rpAsk;
+
+  /// No description provided for @rpGoal5k.
+  ///
+  /// In en, this message translates to:
+  /// **'Run 5 km without stopping'**
+  String get rpGoal5k;
+
+  /// No description provided for @rpGoal5kHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For beginners. 9 weeks, 3 runs a week, walking breaks that slowly disappear.'**
+  String get rpGoal5kHint;
+
+  /// No description provided for @rpGoalWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} weeks, 3 to 5 runs a week'**
+  String rpGoalWeeks(int weeks);
+
+  /// No description provided for @rpHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half marathon'**
+  String get rpHalf;
+
+  /// No description provided for @rpMarathon.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon'**
+  String get rpMarathon;
+
+  /// No description provided for @rpPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs a week'**
+  String get rpPerWeek;
+
+  /// No description provided for @rpRaceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Race date'**
+  String get rpRaceDate;
+
+  /// No description provided for @rpRaceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No date yet'**
+  String get rpRaceNone;
+
+  /// No description provided for @rpDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your days'**
+  String get rpDays;
+
+  /// No description provided for @rpDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the days that suit you. A rest day between a faster run and a long run helps.'**
+  String get rpDaysHint;
+
+  /// No description provided for @rpBaseAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you run {distance} or more in one go in the last month?'**
+  String rpBaseAsk(String distance);
+
+  /// No description provided for @rpYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get rpYes;
+
+  /// No description provided for @rpNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get rpNotYet;
+
+  /// No description provided for @rpBaseMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Then build up first. {goal} is a good next step, and you can come back to this one after.'**
+  String rpBaseMissing(String goal);
+
+  /// No description provided for @rpChooseGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose: {goal}'**
+  String rpChooseGoal(String goal);
+
+  /// No description provided for @rpStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'There is plenty of time. The plan starts on {date}. Until then, keep running easy.'**
+  String rpStartsOn(String date);
+
+  /// No description provided for @rpStartsLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your race is {weeks} weeks away, so you join the plan at week {week}.'**
+  String rpStartsLate(int weeks, int week);
+
+  /// No description provided for @rpBigStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first long run would be about {minutes} min, a big step from your longest run lately. A shorter goal or a later race is safer.'**
+  String rpBigStep(int minutes);
+
+  /// No description provided for @rpTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, =1{One week} other{{weeks} weeks}} is too short to get ready safely. A full plan fits a race from {date}, or pick a shorter goal.'**
+  String rpTooShort(int weeks, String date);
+
+  /// No description provided for @rpPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'First week: {runs} runs, the longest {first} min. At the peak, the long run is {peak} min.'**
+  String rpPreview(int runs, int first, int peak);
+
+  /// No description provided for @rpPreview5k.
+  ///
+  /// In en, this message translates to:
+  /// **'You start with 1 minute of running and 90 seconds of walking, 8 times. In week 9 you run 30 minutes in one go, which is close to 5 km for many people.'**
+  String get rpPreview5k;
+
+  /// No description provided for @rpStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start this plan'**
+  String get rpStart;
+
+  /// No description provided for @rpStartAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Start anyway'**
+  String get rpStartAnyway;
+
+  /// No description provided for @rpCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'New to exercise, pregnant, or living with a heart condition? Check with your doctor before you start.'**
+  String get rpCalm;
+
+  /// No description provided for @rpWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} of {weeks}'**
+  String rpWeekOf(int week, int weeks);
+
+  /// No description provided for @rpNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String rpNotStarted(String date);
+
+  /// No description provided for @rpFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished the plan'**
+  String get rpFinished;
+
+  /// No description provided for @rpFinishedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a few easy days, then choose what comes next.'**
+  String get rpFinishedBody;
+
+  /// No description provided for @rpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {run}'**
+  String rpToday(String run);
+
+  /// No description provided for @rpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {day}, {run}'**
+  String rpNext(String day, String run);
+
+  /// No description provided for @rpNoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No run today'**
+  String get rpNoneToday;
+
+  /// No description provided for @rpThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get rpThisWeek;
+
+  /// No description provided for @rpDoneOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {runs} runs'**
+  String rpDoneOf(int done, int runs);
+
+  /// No description provided for @rpMinutesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {planned} min'**
+  String rpMinutesOf(int done, int planned);
+
+  /// No description provided for @rpAllWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Week by week'**
+  String get rpAllWeeks;
+
+  /// No description provided for @rpPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get rpPlanned;
+
+  /// No description provided for @rpDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get rpDone;
+
+  /// No description provided for @rpStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} done'**
+  String rpStepDone(int week);
+
+  /// No description provided for @rpStepDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Three runs. If they felt fine, move on. If not, one more week like this is a good choice too.'**
+  String get rpStepDoneBody;
+
+  /// No description provided for @rpStepNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to week {week}'**
+  String rpStepNext(int week);
+
+  /// No description provided for @rpStepRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat this week'**
+  String get rpStepRepeat;
+
+  /// No description provided for @rpStepLast.
+  ///
+  /// In en, this message translates to:
+  /// **'You can run 30 minutes without stopping'**
+  String get rpStepLast;
+
+  /// No description provided for @rpStepLastBody.
+  ///
+  /// In en, this message translates to:
+  /// **'That is a real milestone. Keep running three times a week and add a few minutes until you reach 5 km, or start the 10 km plan.'**
+  String get rpStepLastBody;
+
+  /// No description provided for @rpSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to week {week}?'**
+  String rpSwitchTitle(int week);
+
+  /// No description provided for @rpSwitchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The runs of the week you are in start counting again.'**
+  String get rpSwitchBody;
+
+  /// No description provided for @rpSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get rpSwitch;
+
+  /// No description provided for @rpChangeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Change days'**
+  String get rpChangeDays;
+
+  /// No description provided for @rpChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another plan'**
+  String get rpChange;
+
+  /// No description provided for @rpEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End this plan'**
+  String get rpEnd;
+
+  /// No description provided for @rpEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your runs stay. Only the planned ones go away.'**
+  String get rpEndBody;
+
+  /// No description provided for @rpSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark a sick day in the calendar and the plan makes room for it.'**
+  String get rpSick;
+
+  /// No description provided for @rpKindEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy run'**
+  String get rpKindEasy;
+
+  /// No description provided for @rpKindLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long run'**
+  String get rpKindLong;
+
+  /// No description provided for @rpKindFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster run'**
+  String get rpKindFast;
+
+  /// No description provided for @rpKindSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady run'**
+  String get rpKindSteady;
+
+  /// No description provided for @rpKindRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow recovery run'**
+  String get rpKindRecovery;
+
+  /// No description provided for @rpKindRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race day'**
+  String get rpKindRace;
+
+  /// No description provided for @rpKindWalkRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run and walk'**
+  String get rpKindWalkRun;
+
+  /// No description provided for @rpKindRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get rpKindRun;
+
+  /// No description provided for @rpEasyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow enough to chat the whole way.'**
+  String get rpEasyHint;
+
+  /// No description provided for @rpFastSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} x {push} fast, {easy} easy between'**
+  String rpFastSteps(int reps, String push, String easy);
+
+  /// No description provided for @rpSteadySteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} x {push} brisk but under control'**
+  String rpSteadySteps(int reps, String push);
+
+  /// No description provided for @rpWalkSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} x {push} running, {easy} walking between'**
+  String rpWalkSteps(int reps, String push, String easy);
+
+  /// No description provided for @rpRunSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} running, with a walk before and after'**
+  String rpRunSteps(String time);
+
+  /// No description provided for @rpRunMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{run}, {minutes} min'**
+  String rpRunMinutes(String run, int minutes);
+
+  /// No description provided for @rpTodayPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s planned run'**
+  String get rpTodayPlan;
+
+  /// No description provided for @rpRunRep.
+  ///
+  /// In en, this message translates to:
+  /// **'Run {rep} of {reps}'**
+  String rpRunRep(int rep, int reps);
+
+  /// No description provided for @rpRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get rpRun;
+
+  /// No description provided for @rpWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get rpWalk;
+
+  /// No description provided for @rpRunDone.
+  ///
+  /// In en, this message translates to:
+  /// **'That was today\'s run'**
+  String get rpRunDone;
+
+  /// No description provided for @rpRunDoneSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'That was today\'s run. Well done.'**
+  String get rpRunDoneSpoken;
+
+  /// No description provided for @rpSpokenStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}. {size}.'**
+  String rpSpokenStep(String step, String size);
+
+  /// No description provided for @rpCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Your longest run lately is {longest}. Today, stay under {cap}.'**
+  String rpCap(String longest, String cap);
+
+  /// No description provided for @rpCapPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are past {cap}. That is a good place to stop today.'**
+  String rpCapPassed(String cap);
+
+  /// No description provided for @rpJumped.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last run was longer than usual. Take it easy.'**
+  String get rpJumped;
+
+  /// No description provided for @grTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal race'**
+  String get grTitle;
+
+  /// No description provided for @grAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a goal race'**
+  String get grAdd;
+
+  /// No description provided for @grAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A date to look forward to'**
+  String get grAddHint;
+
+  /// No description provided for @grName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, for example City 10K'**
+  String get grName;
+
+  /// No description provided for @grDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get grDistance;
+
+  /// No description provided for @grOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get grOther;
+
+  /// No description provided for @grDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get grDate;
+
+  /// No description provided for @grGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal time'**
+  String get grGoal;
+
+  /// No description provided for @grGoalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get grGoalNone;
+
+  /// No description provided for @grGoalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours and minutes, like 1:55. For under an hour, 0:52.'**
+  String get grGoalHint;
+
+  /// No description provided for @grGoalLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal {time}'**
+  String grGoalLine(String time);
+
+  /// No description provided for @grIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Tomorrow} other{In {days} days}}'**
+  String grIn(int days);
+
+  /// No description provided for @grToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You have done the work. Enjoy it.'**
+  String get grToday;
+
+  /// No description provided for @grTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{race} is today'**
+  String grTodayTitle(String race);
+
+  /// No description provided for @grHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this card'**
+  String get grHide;
+
+  /// No description provided for @grDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this race'**
+  String get grDelete;
+
+  /// No description provided for @grResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} for {distance}'**
+  String grResult(String time, String distance);
+
+  /// No description provided for @grPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past races'**
+  String get grPast;
+
+  /// No description provided for @grNoResult.
+  ///
+  /// In en, this message translates to:
+  /// **'No run saved that day'**
+  String get grNoResult;
+
+  /// No description provided for @grWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal race: {race}'**
+  String grWas(String race);
+
+  /// No description provided for @rfHard.
+  ///
+  /// In en, this message translates to:
+  /// **'How hard was it?'**
+  String get rfHard;
+
+  /// No description provided for @rfHardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It makes your training load more accurate.'**
+  String get rfHardHint;
+
+  /// No description provided for @rfLaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval results'**
+  String get rfLaps;
+
+  /// No description provided for @rfLapsAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get rfLapsAverage;
+
+  /// No description provided for @rfLapsAverageWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Average run'**
+  String get rfLapsAverageWalk;
+
+  /// No description provided for @beTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest times'**
+  String get beTitle;
+
+  /// No description provided for @beHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The fastest stretch inside any run, with stops counted.'**
+  String get beHint;
+
+  /// No description provided for @beAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'about {time}'**
+  String beAbout(String time);
+
+  /// No description provided for @beAboutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Times marked about come from older or imported runs with fewer points.'**
+  String get beAboutNote;
+
+  /// No description provided for @beCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get beCheck;
+
+  /// No description provided for @beCheckBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} for {distance} is much faster than before. GPS can jump. Is it right?'**
+  String beCheckBody(String time, String distance);
+
+  /// No description provided for @beKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks right'**
+  String get beKeep;
+
+  /// No description provided for @beLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it out'**
+  String get beLeave;
+
+  /// No description provided for @beLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} is left out of your fastest times.'**
+  String beLeftOut(String distance);
+
+  /// No description provided for @beBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Count it again'**
+  String get beBack;
+
+  /// No description provided for @tpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your training paces'**
+  String get tpTitle;
+
+  /// No description provided for @tpFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {distance} in {time} on {date}. These are estimates.'**
+  String tpFrom(String distance, String time, String date);
+
+  /// No description provided for @tpEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get tpEasy;
+
+  /// No description provided for @tpEasyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Most of your running'**
+  String get tpEasyHint;
+
+  /// No description provided for @tpThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortably hard'**
+  String get tpThreshold;
+
+  /// No description provided for @tpThresholdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks of 8 to 10 min'**
+  String get tpThresholdHint;
+
+  /// No description provided for @tpInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast repeats'**
+  String get tpInterval;
+
+  /// No description provided for @tpIntervalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 5 min at a time'**
+  String get tpIntervalHint;
+
+  /// No description provided for @tpRaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely race times'**
+  String get tpRaces;
+
+  /// No description provided for @tpRacesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate, if you train for the distance.'**
+  String get tpRacesHint;
+
+  /// No description provided for @tpRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high}'**
+  String tpRange(String low, String high);
+
+  /// No description provided for @shTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoes'**
+  String get shTitle;
+
+  /// No description provided for @shHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See how far each pair has gone'**
+  String get shHint;
+
+  /// No description provided for @shAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a pair'**
+  String get shAdd;
+
+  /// No description provided for @shName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, for example blue trainers'**
+  String get shName;
+
+  /// No description provided for @shFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for'**
+  String get shFor;
+
+  /// No description provided for @shMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick this pair by itself'**
+  String get shMain;
+
+  /// No description provided for @shRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me at a distance'**
+  String get shRemind;
+
+  /// No description provided for @shRetire.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire this pair'**
+  String get shRetire;
+
+  /// No description provided for @shRetireHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Its runs and distance stay'**
+  String get shRetireHint;
+
+  /// No description provided for @shUnretire.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this pair again'**
+  String get shUnretire;
+
+  /// No description provided for @shRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get shRetired;
+
+  /// No description provided for @shDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this pair'**
+  String get shDelete;
+
+  /// No description provided for @shWorn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has done {distance}. You asked to be told.'**
+  String shWorn(String name, String distance);
+
+  /// No description provided for @shNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No shoes'**
+  String get shNone;
+
+  /// No description provided for @shWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which shoes?'**
+  String get shWhich;
+
+  /// No description provided for @shWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {distance}'**
+  String shWorks(String name, String distance);
+
   /// No description provided for @runPhoto.
   ///
   /// In en, this message translates to:
@@ -22723,6 +24157,594 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mood'**
   String get wellMood;
+
+  /// No description provided for @goalsFromToday.
+  ///
+  /// In en, this message translates to:
+  /// **'From today. Earlier days keep their goal.'**
+  String get goalsFromToday;
+
+  /// No description provided for @insTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What we noticed'**
+  String get insTitle;
+
+  /// No description provided for @insAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {n}'**
+  String insAll(int n);
+
+  /// No description provided for @insDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for 2 weeks'**
+  String get insDismiss;
+
+  /// No description provided for @insHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden for 2 weeks'**
+  String get insHidden;
+
+  /// No description provided for @insEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to point out right now.'**
+  String get insEmpty;
+
+  /// No description provided for @insBestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New best: {name}'**
+  String insBestTitle(String name);
+
+  /// No description provided for @insBestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{now} estimated max, up from {before}.'**
+  String insBestBody(String now, String before);
+
+  /// No description provided for @insBestNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work. Keep the same plan next week.'**
+  String get insBestNext;
+
+  /// No description provided for @insTrainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You eat less on training days'**
+  String get insTrainTitle;
+
+  /// No description provided for @insTrainBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{on} on training days, {off} on other days.'**
+  String insTrainBody(String on, String off);
+
+  /// No description provided for @insTrainNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adding a snack before or after you train.'**
+  String get insTrainNext;
+
+  /// No description provided for @insProteinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein is below your goal'**
+  String get insProteinTitle;
+
+  /// No description provided for @insProteinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'About {got} g a day, goal {goal} g. Gap {gap} g.'**
+  String insProteinBody(int got, int goal, int gap);
+
+  /// No description provided for @insFoodAnything.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adding two eggs or a bowl of curd.'**
+  String get insFoodAnything;
+
+  /// No description provided for @insFoodVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adding a bowl of curd or 100 g of paneer.'**
+  String get insFoodVegetarian;
+
+  /// No description provided for @insFoodEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adding two boiled eggs.'**
+  String get insFoodEggs;
+
+  /// No description provided for @insFoodVegan.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adding a bowl of dal or 100 g of tofu.'**
+  String get insFoodVegan;
+
+  /// No description provided for @insFoodJain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adding a bowl of curd or moong dal.'**
+  String get insFoodJain;
+
+  /// No description provided for @insStallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has been steady'**
+  String insStallTitle(String name);
+
+  /// No description provided for @insStallBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No new best in {n} sessions. Best {best}.'**
+  String insStallBody(int n, String best);
+
+  /// No description provided for @insStallNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Take 10% off the weight and build back up.'**
+  String get insStallNext;
+
+  /// No description provided for @insVolumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer sets lately'**
+  String get insVolumeTitle;
+
+  /// No description provided for @insVolumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets per week: {list}.'**
+  String insVolumeBody(String list);
+
+  /// No description provided for @insVolumeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one short workout this week.'**
+  String get insVolumeNext;
+
+  /// No description provided for @insWeekendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekends look different'**
+  String get insWeekendTitle;
+
+  /// No description provided for @insWeekendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{end} on weekend days, {week} on weekdays.'**
+  String insWeekendBody(String end, String week);
+
+  /// No description provided for @insWeekendNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan one weekend meal ahead if you like.'**
+  String get insWeekendNext;
+
+  /// No description provided for @insLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A few days are missing'**
+  String get insLogTitle;
+
+  /// No description provided for @insLogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged food on {n} of the last 14 days.'**
+  String insLogBody(int n);
+
+  /// No description provided for @insLogNext.
+  ///
+  /// In en, this message translates to:
+  /// **'One quick entry today is enough.'**
+  String get insLogNext;
+
+  /// No description provided for @remMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{m}m'**
+  String remMinutes(int m);
+
+  /// No description provided for @waterRemRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to drink'**
+  String get waterRemRow;
+
+  /// No description provided for @waterRemWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'About 2 hours after your last glass, 8 am to 10 pm.'**
+  String get waterRemWhy;
+
+  /// No description provided for @waterRemQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet while you are fasting.'**
+  String get waterRemQuiet;
+
+  /// No description provided for @waterRemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for some water'**
+  String get waterRemTitle;
+
+  /// No description provided for @waterRemAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} of {b} ml.'**
+  String waterRemAmount(String a, String b);
+
+  /// No description provided for @waterRemAmountOz.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} of {b} fl oz.'**
+  String waterRemAmountOz(String a, String b);
+
+  /// No description provided for @waterRemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} Last glass {ago} ago'**
+  String waterRemBody(String amount, String ago);
+
+  /// No description provided for @waterRemLater.
+  ///
+  /// In en, this message translates to:
+  /// **'In 1 hour'**
+  String get waterRemLater;
+
+  /// No description provided for @waterRemChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Water reminder'**
+  String get waterRemChannel;
+
+  /// No description provided for @waterRemChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet nudge to drink water'**
+  String get waterRemChannelWhy;
+
+  /// No description provided for @waterUndoLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last glass'**
+  String get waterUndoLast;
+
+  /// No description provided for @bedRemRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime reminder'**
+  String get bedRemRow;
+
+  /// No description provided for @bedRemWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested {time}, from your usual wake time and sleep goal.'**
+  String bedRemWhy(String time);
+
+  /// No description provided for @bedRemAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at'**
+  String get bedRemAt;
+
+  /// No description provided for @bedRemSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Use suggested'**
+  String get bedRemSuggested;
+
+  /// No description provided for @bedRemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to wind down'**
+  String get bedRemTitle;
+
+  /// No description provided for @bedRemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep now to wake around {time}'**
+  String bedRemBody(String time);
+
+  /// No description provided for @bedRemLater.
+  ///
+  /// In en, this message translates to:
+  /// **'In 15 min'**
+  String get bedRemLater;
+
+  /// No description provided for @bedRemChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime reminder'**
+  String get bedRemChannel;
+
+  /// No description provided for @bedRemChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A nudge when it is time for bed'**
+  String get bedRemChannelWhy;
+
+  /// No description provided for @glanceAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get glanceAverage;
+
+  /// No description provided for @glanceMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep missed this week'**
+  String get glanceMissed;
+
+  /// No description provided for @glanceBedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual bedtime'**
+  String get glanceBedtime;
+
+  /// No description provided for @glanceRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'How regular'**
+  String get glanceRegular;
+
+  /// No description provided for @glanceVery.
+  ///
+  /// In en, this message translates to:
+  /// **'Very regular'**
+  String get glanceVery;
+
+  /// No description provided for @glanceFairly.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly regular'**
+  String get glanceFairly;
+
+  /// No description provided for @glanceVaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Varies'**
+  String get glanceVaries;
+
+  /// No description provided for @glanceHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How this is worked out'**
+  String get glanceHow;
+
+  /// No description provided for @glanceHowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Average and missed sleep use the last 7 days that have sleep. Missed is what was under your goal, added up. Usual bedtime is the average time you went to bed, so nights around midnight count correctly. How regular looks at the night furthest from it: within 30 minutes is very regular, within 75 is fairly regular. Bedtime and regularity need 3 nights.'**
+  String get glanceHowBody;
+
+  /// No description provided for @sleepTagWoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Woke up often'**
+  String get sleepTagWoke;
+
+  /// No description provided for @sleepTagNightmares.
+  ///
+  /// In en, this message translates to:
+  /// **'Nightmares'**
+  String get sleepTagNightmares;
+
+  /// No description provided for @sleepTagSnoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoring'**
+  String get sleepTagSnoring;
+
+  /// No description provided for @sleepTagScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Late screen'**
+  String get sleepTagScreen;
+
+  /// No description provided for @sleepTagMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Late meal'**
+  String get sleepTagMeal;
+
+  /// No description provided for @sleepTagAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get sleepTagAlcohol;
+
+  /// No description provided for @sleepTagAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own'**
+  String get sleepTagAdd;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get shopTitle;
+
+  /// No description provided for @shopFromPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'From your plan'**
+  String get shopFromPlan;
+
+  /// No description provided for @shopMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My list'**
+  String get shopMine;
+
+  /// No description provided for @shopPlanEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a meal plan for a day of the week and its food shows here.'**
+  String get shopPlanEmpty;
+
+  /// No description provided for @shopMineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one item, or paste many lines.'**
+  String get shopMineEmpty;
+
+  /// No description provided for @shopAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get shopAddHint;
+
+  /// No description provided for @shopAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get shopAdd;
+
+  /// No description provided for @shopClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear ticked'**
+  String get shopClear;
+
+  /// No description provided for @shopCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked items cleared'**
+  String get shopCleared;
+
+  /// No description provided for @shopShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share list'**
+  String get shopShare;
+
+  /// No description provided for @shopOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get shopOther;
+
+  /// No description provided for @shopTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'x{n}'**
+  String shopTimes(String n);
+
+  /// No description provided for @wrongUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you mean {value}?'**
+  String wrongUnit(String value);
+
+  /// No description provided for @wrongUnitYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, {value}'**
+  String wrongUnitYes(String value);
+
+  /// No description provided for @wrongUnitNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, {value}'**
+  String wrongUnitNo(String value);
+
+  /// No description provided for @wrongJump.
+  ///
+  /// In en, this message translates to:
+  /// **'{now} is far from your last weigh-in of {last}.'**
+  String wrongJump(String now, String last);
+
+  /// No description provided for @wrongJumpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this weight'**
+  String get wrongJumpTitle;
+
+  /// No description provided for @wrongFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it'**
+  String get wrongFix;
+
+  /// No description provided for @wrongKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'It is right'**
+  String get wrongKeep;
+
+  /// No description provided for @memoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, note and time'**
+  String get memoTitle;
+
+  /// No description provided for @memoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get memoCamera;
+
+  /// No description provided for @memoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get memoGallery;
+
+  /// No description provided for @memoNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Note about this meal'**
+  String get memoNoteHint;
+
+  /// No description provided for @memoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get memoTime;
+
+  /// No description provided for @memoNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get memoNoTime;
+
+  /// No description provided for @memoRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get memoRemovePhoto;
+
+  /// No description provided for @memoDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all'**
+  String get memoDelete;
+
+  /// No description provided for @memoLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged'**
+  String get memoLogged;
+
+  /// No description provided for @memoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get memoRemoved;
+
+  /// No description provided for @memoPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal photo'**
+  String get memoPhotoLabel;
 
   /// No description provided for @wellLogSleep.
   ///
@@ -23417,13 +25439,13 @@ abstract class AppLocalizations {
   /// No description provided for @setPush.
   ///
   /// In en, this message translates to:
-  /// **'Push'**
+  /// **'Chest and arms'**
   String get setPush;
 
   /// No description provided for @setPull.
   ///
   /// In en, this message translates to:
-  /// **'Pull'**
+  /// **'Back and arms'**
   String get setPull;
 
   /// No description provided for @setLegs.
@@ -23465,13 +25487,13 @@ abstract class AppLocalizations {
   /// No description provided for @splitTitle.
   ///
   /// In en, this message translates to:
-  /// **'My weekly split'**
+  /// **'My week'**
   String get splitTitle;
 
   /// No description provided for @splitHint.
   ///
   /// In en, this message translates to:
-  /// **'Pick a split to start from, then change any day. You can always train something else on the day.'**
+  /// **'Tap a day to change it. You can always train something else on the day.'**
   String get splitHint;
 
   /// No description provided for @splitAuto.
@@ -23561,7 +25583,7 @@ abstract class AppLocalizations {
   /// No description provided for @splitRoutineNote.
   ///
   /// In en, this message translates to:
-  /// **'If a day has a routine in your weekly plan, the routine is shown first.'**
+  /// **'If a day has a routine, the routine is shown first.'**
   String get splitRoutineNote;
 
   /// No description provided for @splitRestHint.
@@ -23591,7 +25613,7 @@ abstract class AppLocalizations {
   /// No description provided for @splitReplaceBody.
   ///
   /// In en, this message translates to:
-  /// **'The week you put together will be replaced by this split.'**
+  /// **'The week you put together will be replaced by this one.'**
   String get splitReplaceBody;
 
   /// No description provided for @splitReplace.
@@ -24998,6 +27020,768 @@ abstract class AppLocalizations {
   /// **'planned'**
   String get calPlanned;
 
+  /// No description provided for @streakSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get streakSetting;
+
+  /// No description provided for @streakKindWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get streakKindWeeks;
+
+  /// No description provided for @streakKindDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in a row'**
+  String get streakKindDays;
+
+  /// No description provided for @streakKindGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Days, by weekly goal'**
+  String get streakKindGoal;
+
+  /// No description provided for @streakKindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks forgive a missed day. Medals keep counting days as before.'**
+  String get streakKindHint;
+
+  /// No description provided for @restPassSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest passes'**
+  String get restPassSetting;
+
+  /// No description provided for @restPassGentle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle'**
+  String get restPassGentle;
+
+  /// No description provided for @restPassGentleDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at most 1'**
+  String get restPassGentleDetail;
+
+  /// No description provided for @restPassGenerous.
+  ///
+  /// In en, this message translates to:
+  /// **'Generous'**
+  String get restPassGenerous;
+
+  /// No description provided for @restPassGenerousDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at most 2'**
+  String get restPassGenerousDetail;
+
+  /// No description provided for @restPassNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get restPassNone;
+
+  /// No description provided for @restPassNoneDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'A missed week ends the streak'**
+  String get restPassNoneDetail;
+
+  /// No description provided for @restPassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 4th week you train earns a pass. It covers a week you miss. A change counts from this week.'**
+  String get restPassHint;
+
+  /// No description provided for @weekStreakN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}-week streak'**
+  String weekStreakN(int n);
+
+  /// No description provided for @weeksUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{week} other{weeks}}'**
+  String weeksUnit(int n);
+
+  /// No description provided for @weekStreakCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'WEEK STREAK'**
+  String get weekStreakCaps;
+
+  /// No description provided for @streakSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak'**
+  String get streakSheetTitle;
+
+  /// No description provided for @streakCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get streakCurrent;
+
+  /// No description provided for @streakBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get streakBest;
+
+  /// No description provided for @streakPasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes left'**
+  String get streakPasses;
+
+  /// No description provided for @streakLast12.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 weeks'**
+  String get streakLast12;
+
+  /// No description provided for @streakTapWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a dot to see that week.'**
+  String get streakTapWeek;
+
+  /// No description provided for @streakLeftWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {goal} left this week'**
+  String streakLeftWeek(int n, int goal);
+
+  /// No description provided for @streakWeekDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done this week. Nice.'**
+  String get streakWeekDone;
+
+  /// No description provided for @streakWeekLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}. {what}'**
+  String streakWeekLine(String date, String what);
+
+  /// No description provided for @streakDotTrained.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{You trained on 1 day} other{You trained on {n} days}}'**
+  String streakDotTrained(int n);
+
+  /// No description provided for @streakDotPass.
+  ///
+  /// In en, this message translates to:
+  /// **'No workout, so a rest pass covered it'**
+  String get streakDotPass;
+
+  /// No description provided for @streakDotExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'A sick, travel or injury week, so it cost no pass'**
+  String get streakDotExcused;
+
+  /// No description provided for @streakDotMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'No workout this week'**
+  String get streakDotMissed;
+
+  /// No description provided for @streakDotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This week is still open'**
+  String get streakDotOpen;
+
+  /// No description provided for @streakDotBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your first workout'**
+  String get streakDotBefore;
+
+  /// No description provided for @streakHow.
+  ///
+  /// In en, this message translates to:
+  /// **'A week counts when you log at least one workout or sport.'**
+  String get streakHow;
+
+  /// No description provided for @helpStreakWeeksA.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak counts weeks with at least one workout or sport. A rest pass covers a missed week. You can change this in Settings › {section} › {row}.'**
+  String helpStreakWeeksA(String section, String row);
+
+  /// No description provided for @challengesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get challengesTitle;
+
+  /// No description provided for @chMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get chMonth;
+
+  /// No description provided for @chOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'My own'**
+  String get chOwn;
+
+  /// No description provided for @chDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get chDone;
+
+  /// No description provided for @chEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Period ended'**
+  String get chEnded;
+
+  /// No description provided for @chFirstWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first goals for the month appear after your first workout.'**
+  String get chFirstWorkout;
+
+  /// No description provided for @chGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold month'**
+  String get chGold;
+
+  /// No description provided for @chGoldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All three goals reached. Well done.'**
+  String get chGoldBody;
+
+  /// No description provided for @chGoalsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 3 goals'**
+  String chGoalsDone(int n);
+
+  /// No description provided for @chProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {target}'**
+  String chProgress(String done, String target);
+
+  /// No description provided for @chDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day left} other{{n} days left}}'**
+  String chDaysLeft(int n);
+
+  /// No description provided for @chGoalWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Do {n} workouts'**
+  String chGoalWorkouts(int n);
+
+  /// No description provided for @chGoalWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Train every week'**
+  String get chGoalWeeks;
+
+  /// No description provided for @chGoalVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift {what} in total'**
+  String chGoalVolume(String what);
+
+  /// No description provided for @chGoalRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Set 1 record} other{Set {n} records}}'**
+  String chGoalRecords(int n);
+
+  /// No description provided for @chGoalMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Be active for {n} minutes'**
+  String chGoalMinutes(int n);
+
+  /// No description provided for @chGoalKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover {what}'**
+  String chGoalKm(String what);
+
+  /// No description provided for @chGoalNewEx.
+  ///
+  /// In en, this message translates to:
+  /// **'Try {n} new exercises'**
+  String chGoalNewEx(int n);
+
+  /// No description provided for @chGoalMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Train every muscle group once'**
+  String get chGoalMuscles;
+
+  /// No description provided for @chGoalWeighIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Weigh in on {n} days'**
+  String chGoalWeighIns(int n);
+
+  /// No description provided for @chGoalNewSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a sport you have not done'**
+  String get chGoalNewSport;
+
+  /// No description provided for @chNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New challenge'**
+  String get chNew;
+
+  /// No description provided for @chPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an idea'**
+  String get chPick;
+
+  /// No description provided for @chMakeOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your own'**
+  String get chMakeOwn;
+
+  /// No description provided for @chFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 3 running. Finish or remove one first.'**
+  String get chFull;
+
+  /// No description provided for @chEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing running. Pick a small one.'**
+  String get chEmpty;
+
+  /// No description provided for @chName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get chName;
+
+  /// No description provided for @chWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What to count'**
+  String get chWhat;
+
+  /// No description provided for @chTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get chTarget;
+
+  /// No description provided for @chLength.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get chLength;
+
+  /// No description provided for @chDaysN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String chDaysN(int n);
+
+  /// No description provided for @chStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get chStart;
+
+  /// No description provided for @chRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get chRemove;
+
+  /// No description provided for @chRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge removed'**
+  String get chRemoved;
+
+  /// No description provided for @foodTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'Too much for one entry. Please check the number.'**
+  String get foodTooMuch;
+
+  /// No description provided for @chMoveDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to finished'**
+  String get chMoveDone;
+
+  /// No description provided for @chPlusOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Add 1'**
+  String get chPlusOne;
+
+  /// No description provided for @chUndoOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get chUndoOne;
+
+  /// No description provided for @chPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished challenges'**
+  String get chPast;
+
+  /// No description provided for @chShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get chShare;
+
+  /// No description provided for @chShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {result} on StrideLift'**
+  String chShareText(String name, String result);
+
+  /// No description provided for @chHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for this month'**
+  String get chHide;
+
+  /// No description provided for @chMetricWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get chMetricWorkouts;
+
+  /// No description provided for @chMetricMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Active minutes'**
+  String get chMetricMinutes;
+
+  /// No description provided for @chMetricKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get chMetricKm;
+
+  /// No description provided for @chMetricSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get chMetricSteps;
+
+  /// No description provided for @chMetricWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get chMetricWater;
+
+  /// No description provided for @chMetricSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Nights of 7 hours'**
+  String get chMetricSleep;
+
+  /// No description provided for @chMetricFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with food logged'**
+  String get chMetricFood;
+
+  /// No description provided for @chMetricMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with mood logged'**
+  String get chMetricMood;
+
+  /// No description provided for @chMetricHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'My own habit'**
+  String get chMetricHabit;
+
+  /// No description provided for @chIdea1.
+  ///
+  /// In en, this message translates to:
+  /// **'Three workouts this week'**
+  String get chIdea1;
+
+  /// No description provided for @chIdea2.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve workouts in a month'**
+  String get chIdea2;
+
+  /// No description provided for @chIdea3.
+  ///
+  /// In en, this message translates to:
+  /// **'Six workouts in two weeks'**
+  String get chIdea3;
+
+  /// No description provided for @chIdea4.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty workouts in a month'**
+  String get chIdea4;
+
+  /// No description provided for @chIdea5.
+  ///
+  /// In en, this message translates to:
+  /// **'100 active minutes'**
+  String get chIdea5;
+
+  /// No description provided for @chIdea6.
+  ///
+  /// In en, this message translates to:
+  /// **'150 active minutes in a week'**
+  String get chIdea6;
+
+  /// No description provided for @chIdea7.
+  ///
+  /// In en, this message translates to:
+  /// **'300 minutes in two weeks'**
+  String get chIdea7;
+
+  /// No description provided for @chIdea8.
+  ///
+  /// In en, this message translates to:
+  /// **'600 minutes in a month'**
+  String get chIdea8;
+
+  /// No description provided for @chIdea9.
+  ///
+  /// In en, this message translates to:
+  /// **'A 10 km week'**
+  String get chIdea9;
+
+  /// No description provided for @chIdea10.
+  ///
+  /// In en, this message translates to:
+  /// **'25 km in two weeks'**
+  String get chIdea10;
+
+  /// No description provided for @chIdea11.
+  ///
+  /// In en, this message translates to:
+  /// **'50 km in a month'**
+  String get chIdea11;
+
+  /// No description provided for @chIdea12.
+  ///
+  /// In en, this message translates to:
+  /// **'35,000 steps in a week'**
+  String get chIdea12;
+
+  /// No description provided for @chIdea13.
+  ///
+  /// In en, this message translates to:
+  /// **'70,000 steps in two weeks'**
+  String get chIdea13;
+
+  /// No description provided for @chIdea14.
+  ///
+  /// In en, this message translates to:
+  /// **'150,000 steps in a month'**
+  String get chIdea14;
+
+  /// No description provided for @chIdea15.
+  ///
+  /// In en, this message translates to:
+  /// **'10 litres of water in a week'**
+  String get chIdea15;
+
+  /// No description provided for @chIdea16.
+  ///
+  /// In en, this message translates to:
+  /// **'25 litres of water in two weeks'**
+  String get chIdea16;
+
+  /// No description provided for @chIdea17.
+  ///
+  /// In en, this message translates to:
+  /// **'Five good nights'**
+  String get chIdea17;
+
+  /// No description provided for @chIdea18.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten good nights'**
+  String get chIdea18;
+
+  /// No description provided for @chIdea19.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty good nights'**
+  String get chIdea19;
+
+  /// No description provided for @chIdea20.
+  ///
+  /// In en, this message translates to:
+  /// **'Log food on 5 days'**
+  String get chIdea20;
+
+  /// No description provided for @chIdea21.
+  ///
+  /// In en, this message translates to:
+  /// **'Log food on 20 days'**
+  String get chIdea21;
+
+  /// No description provided for @chIdea22.
+  ///
+  /// In en, this message translates to:
+  /// **'Note your mood on 5 days'**
+  String get chIdea22;
+
+  /// No description provided for @chIdea23.
+  ///
+  /// In en, this message translates to:
+  /// **'Two weeks of mood notes'**
+  String get chIdea23;
+
+  /// No description provided for @chIdea24.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch ten times'**
+  String get chIdea24;
+
+  /// No description provided for @chIdea25.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the stairs 20 times'**
+  String get chIdea25;
+
+  /// No description provided for @chIdea26.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh air five times'**
+  String get chIdea26;
+
+  /// No description provided for @wkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week'**
+  String get wkTitle;
+
+  /// No description provided for @wkCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week: {what}'**
+  String wkCard(String what);
+
+  /// No description provided for @wkWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 workout} other{{n} workouts}}'**
+  String wkWorkouts(int n);
+
+  /// No description provided for @wkRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 record} other{{n} records}}'**
+  String wkRecords(int n);
+
+  /// No description provided for @wkMonthCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {month} is ready'**
+  String wkMonthCard(String month);
+
+  /// No description provided for @wkStatWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get wkStatWorkouts;
+
+  /// No description provided for @wkTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get wkTime;
+
+  /// No description provided for @wkVsBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} than the week before'**
+  String wkVsBefore(String change);
+
+  /// No description provided for @wkMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{t} more'**
+  String wkMore(String t);
+
+  /// No description provided for @wkLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{t} less'**
+  String wkLess(String t);
+
+  /// No description provided for @wkSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same time as the week before'**
+  String get wkSame;
+
+  /// No description provided for @wkMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Top muscles'**
+  String get wkMuscles;
+
+  /// No description provided for @wkRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs'**
+  String get wkRuns;
+
+  /// No description provided for @wkLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest session'**
+  String get wkLongest;
+
+  /// No description provided for @wkRecordsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get wkRecordsLabel;
+
+  /// No description provided for @wkSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Average sleep'**
+  String get wkSleep;
+
+  /// No description provided for @wkPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned this week'**
+  String get wkPlanned;
+
   /// No description provided for @mobWarm.
   ///
   /// In en, this message translates to:
@@ -25171,6 +27955,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Logging for {day}'**
   String trainLogging(String day);
+
+  /// No description provided for @planTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How much time do you have?'**
+  String get planTimeLabel;
+
+  /// No description provided for @planTimeChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String planTimeChoice(int n);
+
+  /// No description provided for @planTired.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscle} is still recovering, so it sits this one out.'**
+  String planTired(String muscle);
+
+  /// No description provided for @planTiredAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it anyway'**
+  String get planTiredAnyway;
+
+  /// No description provided for @planGoEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything here is still recovering. Go easy today.'**
+  String get planGoEasy;
+
+  /// No description provided for @planShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get planShuffle;
+
+  /// No description provided for @planSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap {name}'**
+  String planSwap(String name);
+
+  /// No description provided for @planNoSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing else to swap to for this muscle'**
+  String get planNoSwap;
+
+  /// No description provided for @recHeaviest.
+  ///
+  /// In en, this message translates to:
+  /// **'Heaviest yet'**
+  String get recHeaviest;
+
+  /// No description provided for @recLeastHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Least help yet'**
+  String get recLeastHelp;
+
+  /// No description provided for @recRepsAtWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Most reps at this weight'**
+  String get recRepsAtWeight;
+
+  /// No description provided for @recBestMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Best estimated max'**
+  String get recBestMax;
+
+  /// No description provided for @recBiggestSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest set yet'**
+  String get recBiggestSet;
+
+  /// No description provided for @recWeightForReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Heaviest for {n, plural, one{{n} rep} other{{n} reps}}'**
+  String recWeightForReps(int n);
+
+  /// No description provided for @recMostReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Most reps yet'**
+  String get recMostReps;
+
+  /// No description provided for @recLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest yet'**
+  String get recLongest;
+
+  /// No description provided for @recFarthest.
+  ///
+  /// In en, this message translates to:
+  /// **'Farthest yet'**
+  String get recFarthest;
+
+  /// No description provided for @recClose.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} more rep} other{{n} more reps}} would be a record at this weight'**
+  String recClose(int n);
+
+  /// No description provided for @trendUpSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Better than last time'**
+  String get trendUpSet;
+
+  /// No description provided for @trendSameSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as last time'**
+  String get trendSameSet;
+
+  /// No description provided for @trendDownSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Below last time'**
+  String get trendDownSet;
+
+  /// No description provided for @setHintsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Records and arrows'**
+  String get setHintsSetting;
+
+  /// No description provided for @setHintsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Says which record a set is and compares it with last time'**
+  String get setHintsHint;
+
+  /// No description provided for @leftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done last time'**
+  String get leftTitle;
+
+  /// No description provided for @leftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not get to {names}. Start with those?'**
+  String leftBody(String names);
+
+  /// No description provided for @leftFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with those'**
+  String get leftFirst;
+
+  /// No description provided for @leftPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Just today\'s plan'**
+  String get leftPlan;
+
+  /// No description provided for @idleChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Still training?'**
+  String get idleChannel;
+
+  /// No description provided for @idleChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks when a workout has been quiet for a while'**
+  String get idleChannelWhy;
+
+  /// No description provided for @idleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still training?'**
+  String get idleTitle;
+
+  /// No description provided for @idleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing ticked for {n} minutes. Without an answer the workout is saved up to your last set.'**
+  String idleBody(int n);
+
+  /// No description provided for @idleKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get idleKeep;
+
+  /// No description provided for @idleFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get idleFinish;
+
+  /// No description provided for @idleSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout saved'**
+  String get idleSavedTitle;
+
+  /// No description provided for @idleSavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It ended with your last set at {time}. You can open it and keep going.'**
+  String idleSavedBody(String time);
+
+  /// No description provided for @idleSavedCard.
+  ///
+  /// In en, this message translates to:
+  /// **'It was quiet for a while, so this ended with your last set at {time}. Not done yet? Tap Keep training below.'**
+  String idleSavedCard(String time);
+
+  /// No description provided for @idleSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask if I am still training'**
+  String get idleSetting;
+
+  /// No description provided for @idleSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After quiet minutes. Without an answer the workout is saved up to your last set.'**
+  String get idleSettingHint;
+
+  /// No description provided for @idleAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After {n} minutes'**
+  String idleAfter(int n);
+
+  /// No description provided for @youtubeForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the form on YouTube'**
+  String get youtubeForm;
+
+  /// No description provided for @youtubeFormHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a YouTube search'**
+  String get youtubeFormHint;
+
+  /// No description provided for @workoutDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout deleted'**
+  String get workoutDeleted;
+
+  /// No description provided for @strengthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength level'**
+  String get strengthTitle;
+
+  /// No description provided for @strengthNovice.
+  ///
+  /// In en, this message translates to:
+  /// **'Novice'**
+  String get strengthNovice;
+
+  /// No description provided for @strengthNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} from about {weight} estimated max'**
+  String strengthNext(String level, String weight);
+
+  /// No description provided for @strengthTop.
+  ///
+  /// In en, this message translates to:
+  /// **'The top level here. Nice and steady from now on.'**
+  String get strengthTop;
+
+  /// No description provided for @strengthRough.
+  ///
+  /// In en, this message translates to:
+  /// **'A rough guide, not a grade.'**
+  String get strengthRough;
 
   /// No description provided for @stravaUpload.
   ///
@@ -25451,7 +28517,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipSplitBody.
   ///
   /// In en, this message translates to:
-  /// **'Pick a split, then tap any day to change its muscles, cardio or sport.'**
+  /// **'Tap any day in My week to change its muscles, cardio or sport.'**
   String get tipSplitBody;
 
   /// No description provided for @tipExercisesTitle.
@@ -25585,6 +28651,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bring in steps, sleep and workouts from Samsung Health and others. Open Run & sports to connect.'**
   String get tipHealthBody;
+
+  /// No description provided for @tipFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New to training?'**
+  String get tipFirstTitle;
+
+  /// No description provided for @tipFirstBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Start and answer \"Never\". You get five easy moves and light weights.'**
+  String get tipFirstBody;
+
+  /// No description provided for @tipThaliTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a whole thali at once'**
+  String get tipThaliTitle;
+
+  /// No description provided for @tipThaliBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a food, count pieces or katoris, then keep adding until you press Done.'**
+  String get tipThaliBody;
+
+  /// No description provided for @tipWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One page for your week'**
+  String get tipWeekTitle;
+
+  /// No description provided for @tipWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'My week shows what each day holds. Tap a day to change it.'**
+  String get tipWeekBody;
+
+  /// No description provided for @tipRunPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From couch to 5 km and beyond'**
+  String get tipRunPlanTitle;
+
+  /// No description provided for @tipRunPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a running plan and your runs appear on Home, next to your workouts.'**
+  String get tipRunPlanBody;
+
+  /// No description provided for @tipChallengeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Small challenges'**
+  String get tipChallengeTitle;
+
+  /// No description provided for @tipChallengeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Three goals a month that fit you, or make your own.'**
+  String get tipChallengeBody;
+
+  /// No description provided for @tipTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Short on time?'**
+  String get tipTimeTitle;
+
+  /// No description provided for @tipTimeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose 20, 40 or 60 minutes and get a workout that fits.'**
+  String get tipTimeBody;
 
   /// No description provided for @startMusclesPast.
   ///

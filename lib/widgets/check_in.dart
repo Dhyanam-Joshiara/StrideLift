@@ -4,6 +4,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
+import '../screens/wellness_screen.dart' show MoodPicker;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -29,21 +30,17 @@ class CheckInCard extends StatelessWidget {
       Text(t.checkInTitle.toUpperCase(),
           style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
       const SizedBox(height: 12),
-      CheckInRow(
-        icon: PhosphorIconsRegular.moon,
-        label: t.checkInSleep,
-        value: session.sleep,
-        color: gc.sage,
-        onPick: (v) => fit.rateSession(session, sleep: true, value: v),
-      ),
-      const SizedBox(height: 12),
-      CheckInRow(
-        icon: PhosphorIconsRegular.lightning,
-        label: t.checkInEnergy,
-        value: session.energy,
-        color: gc.brass,
-        onPick: (v) => fit.rateSession(session, sleep: false, value: v),
-      ),
+      for (final (sleep, label, value) in [
+        (true, t.checkInSleep, session.sleep),
+        (false, t.checkInEnergy, session.energy),
+      ]) ...[
+        if (!sleep) const SizedBox(height: 12),
+        Text(label, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
+        MoodPicker(
+          value: value,
+          onPick: (v) => fit.rateSession(session, sleep: sleep, value: v == value ? null : v),
+        ),
+      ],
     ]);
     if (flat) return body;
     return SoftCard(radius: 16, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);

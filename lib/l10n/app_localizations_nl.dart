@@ -424,6 +424,149 @@ class AppLocalizationsNl extends AppLocalizations {
   String get keepTraining => 'Doorgaan met trainen';
 
   @override
+  String get prevExercise => 'Previous exercise';
+
+  @override
+  String get finishAskTitle => 'Save all sets as done?';
+
+  @override
+  String finishAskSome(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sets have numbers but no tick.',
+      one: '$n set has numbers but no tick.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get finishAskNone => 'Nothing is ticked yet, so nothing would be saved.';
+
+  @override
+  String get finishAskAll => 'Save all as done';
+
+  @override
+  String get finishAskTicked => 'Only the ticked ones';
+
+  @override
+  String get finishAskLeave => 'Leave without saving';
+
+  @override
+  String get finishShort => 'Finish';
+
+  @override
+  String get allSetsDone => 'All sets done';
+
+  @override
+  String get nothingSavedTag => 'NOT SAVED';
+
+  @override
+  String get nothingSavedTitle => 'Nothing ticked, nothing saved';
+
+  @override
+  String get nothingSavedBody => 'Go back, tick the sets you did, and finish again.';
+
+  @override
+  String get keepsRunning => 'Your workout keeps running';
+
+  @override
+  String get keepsPlace => 'Your workout is waiting for you';
+
+  @override
+  String get keepsRunningSub => 'Tap the bar below to go back.';
+
+  @override
+  String get workoutMenu => 'Workout menu';
+
+  @override
+  String get discardWorkout => 'Discard workout';
+
+  @override
+  String get howToDoIt => 'How to do it';
+
+  @override
+  String get firstTimeLight =>
+      'Never done this? Start light. The last 2 reps should feel like work, not a fight.';
+
+  @override
+  String get firstTimeBar => 'This is the empty bar. A lighter bar or dumbbells are fine too.';
+
+  @override
+  String liftedSoFar(String w) {
+    return '$w so far';
+  }
+
+  @override
+  String get totalLifted => 'TOTAL LIFTED';
+
+  @override
+  String get setMoreKinds => 'More kinds';
+
+  @override
+  String setNumber(int n) {
+    return 'Set $n';
+  }
+
+  @override
+  String get setCopy => 'Copy set';
+
+  @override
+  String get trainedTitle => 'Have you trained with weights before?';
+
+  @override
+  String get trainedSub => 'We ask once, to pick the right start for you.';
+
+  @override
+  String get trainedNever => 'Never';
+
+  @override
+  String get trainedNeverSub => 'Start with a few easy moves';
+
+  @override
+  String get trainedBit => 'A bit';
+
+  @override
+  String get trainedBitSub => 'I know some of the moves';
+
+  @override
+  String get trainedRegular => 'Regularly';
+
+  @override
+  String get trainedRegularSub => 'I know my way around a gym';
+
+  @override
+  String get firstPlanTitle => 'Your first workouts';
+
+  @override
+  String firstPlanBody(int n) {
+    return '$n easy moves for the whole body. You need no equipment. Go slowly and rest as long as you like.';
+  }
+
+  @override
+  String firstPlanDone(int n) {
+    return 'Workout $n of 3 to get started';
+  }
+
+  @override
+  String get firstPlanNormal => 'Show the normal suggestions';
+
+  @override
+  String get medalToast => 'New medal';
+
+  @override
+  String medalToastMany(int n) {
+    return '$n new medals';
+  }
+
+  @override
+  String get medalToastSee => 'See';
+
+  @override
+  String get bestLiftWhat =>
+      'The most you could probably lift one time (also called 1RM), worked out from your sets.';
+
+  @override
   String get discard => 'Weggooien';
 
   @override
@@ -4872,6 +5015,88 @@ class AppLocalizationsNl extends AppLocalizations {
   String get nutritionYesterday => 'Gisteren';
 
   @override
+  String get foodAskTitle => 'Tell us a little about you and get your own number';
+
+  @override
+  String get foodAskBody => 'A few short questions. Until then you simply see what you ate.';
+
+  @override
+  String get foodOwnNumber => 'I know my number';
+
+  @override
+  String get foodOwnNumberHint => 'Type the calories you want to aim for';
+
+  @override
+  String foodPlanLine(String goal, String energy) {
+    return '$goal, $energy';
+  }
+
+  @override
+  String get foodMore => 'More about this food';
+
+  @override
+  String get foodAdded => 'Added. Anything else?';
+
+  @override
+  String foodRemoveAdded(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String foodUseAmount(String unit) {
+    return 'Enter $unit instead';
+  }
+
+  @override
+  String get unitGrams => 'grams';
+
+  @override
+  String get epYouNew => 'A little about you';
+
+  @override
+  String get foodUsePortions => 'Count portions instead';
+
+  @override
+  String foodOffStyle(String style) {
+    return 'Not in your eating style ($style)';
+  }
+
+  @override
+  String get highTitle => 'That looks high. Is it right?';
+
+  @override
+  String get lowTitle => 'That looks low. Is it right?';
+
+  @override
+  String typedRange(String low, String high) {
+    return 'Please type a number from $low to $high';
+  }
+
+  @override
+  String get typeNumber => 'Type the number';
+
+  @override
+  String waterAdded(String amount) {
+    return '$amount of water added';
+  }
+
+  @override
+  String get waterHold => 'Hold for other amounts';
+
+  @override
+  String waterOneMore(String amount) {
+    return 'Adds $amount';
+  }
+
+  @override
+  String get epFillIn => 'Fill in the open lines';
+
+  @override
+  String epFoodsPick(int goal) {
+    return 'Pick two or three of these. You need about $goal g of protein a day.';
+  }
+
+  @override
   String get nutritionGoals => 'Dagdoelen';
 
   @override
@@ -5602,11 +5827,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get epFoodsTitle => 'Protein ideas';
-
-  @override
-  String epFoodsSum(int all, int goal) {
-    return 'Together about $all g of your $goal g';
-  }
 
   @override
   String get epFoodsAbout => 'Portions are a guide.';
@@ -7571,6 +7791,129 @@ class AppLocalizationsNl extends AppLocalizations {
   String get motAskTitle => 'Want a nudge now and then?';
 
   @override
+  String get a11yPrevExercise => 'Previous exercise';
+
+  @override
+  String get a11yNextExercise => 'Next exercise';
+
+  @override
+  String a11yHowTo(String name) {
+    return 'How to do $name';
+  }
+
+  @override
+  String a11ySet(int n) {
+    return 'Set $n';
+  }
+
+  @override
+  String get a11yClearSearch => 'Clear search';
+
+  @override
+  String get a11yResetPicks => 'Undo my changes';
+
+  @override
+  String get a11yNewExercise => 'Make your own exercise';
+
+  @override
+  String get pickPush => 'Chest and arms (push)';
+
+  @override
+  String get pickPull => 'Back and arms (pull)';
+
+  @override
+  String get widgetsPicture => 'A picture of the widgets. Add them from your phone\'s home screen.';
+
+  @override
+  String get ideasLater => 'Train for a few weeks and ideas show up here.';
+
+  @override
+  String strengthBest(String weight, String value) {
+    return 'Best in 90 days: $weight, $value× your bodyweight';
+  }
+
+  @override
+  String weekLastDays(Object days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String get expertsTitle => 'For experts';
+
+  @override
+  String get startGoalTitle => 'What would you like most?';
+
+  @override
+  String get startGoalWhy => 'We use this to suggest where to begin. You can still do everything else.';
+
+  @override
+  String get startLose => 'Lose fat';
+
+  @override
+  String get startStrong => 'Get stronger';
+
+  @override
+  String get startRun => 'Run';
+
+  @override
+  String get startHealthy => 'Stay healthy';
+
+  @override
+  String get startTrack => 'Just track';
+
+  @override
+  String get startSexNo => 'Prefer not to say';
+
+  @override
+  String get startAdd => 'Add';
+
+  @override
+  String get startNext => 'Where to begin';
+
+  @override
+  String get startPlanTitle => 'My plan';
+
+  @override
+  String get startPlanHint => 'Food and calories for your goal';
+
+  @override
+  String get startRunTitle => 'Go for a run or walk';
+
+  @override
+  String get startRunHint => 'Track it with GPS';
+
+  @override
+  String get startReadyTitle => 'Ready-made plan';
+
+  @override
+  String get startReadyHint => 'Pick a week that is already made';
+
+  @override
+  String get weekOpen => 'Set up your week';
+
+  @override
+  String get weekNotSet => 'Nothing set yet';
+
+  @override
+  String get weekUseNewTitle => 'Use the new plan for your week?';
+
+  @override
+  String get weekUseNewBody =>
+      'Your week will follow the new plan and the old one is switched off. Days you changed by hand from today on are cleared.';
+
+  @override
+  String get weekUseNew => 'Use it';
+
+  @override
+  String get weekKeepOld => 'Keep mine';
+
+  @override
+  String get weekMuscles => 'Muscles or a sport';
+
+  @override
+  String get weekStartFrom => 'Start from a ready week';
+
+  @override
   String get motAskBody => 'One short, kind message. Never at night.';
 
   @override
@@ -7747,11 +8090,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get nextAmrap => 'laatste set: zoveel als je kunt';
-
-  @override
-  String fillDay(String amount) {
-    return 'Vul je dag aan · $amount';
-  }
 
   @override
   String leftAfterKcal(String kcal) {
@@ -10680,7 +11018,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String helpStreakA(String section, String row) {
-    return 'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › $section › $row so only your weekly goal counts.';
+    return 'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or set Settings › $section › $row to weeks or your weekly goal.';
   }
 
   @override
@@ -12911,6 +13249,511 @@ class AppLocalizationsNl extends AppLocalizations {
   String get runLogged => 'Activity saved';
 
   @override
+  String get rpTitle => 'Running plan';
+
+  @override
+  String get rpHint => 'From your first run to a marathon';
+
+  @override
+  String get rpAsk => 'What are you running for?';
+
+  @override
+  String get rpGoal5k => 'Run 5 km without stopping';
+
+  @override
+  String get rpGoal5kHint => 'For beginners. 9 weeks, 3 runs a week, walking breaks that slowly disappear.';
+
+  @override
+  String rpGoalWeeks(int weeks) {
+    return '$weeks weeks, 3 to 5 runs a week';
+  }
+
+  @override
+  String get rpHalf => 'Half marathon';
+
+  @override
+  String get rpMarathon => 'Marathon';
+
+  @override
+  String get rpPerWeek => 'Runs a week';
+
+  @override
+  String get rpRaceDate => 'Race date';
+
+  @override
+  String get rpRaceNone => 'No date yet';
+
+  @override
+  String get rpDays => 'Your days';
+
+  @override
+  String get rpDaysHint =>
+      'Pick the days that suit you. A rest day between a faster run and a long run helps.';
+
+  @override
+  String rpBaseAsk(String distance) {
+    return 'Have you run $distance or more in one go in the last month?';
+  }
+
+  @override
+  String get rpYes => 'Yes';
+
+  @override
+  String get rpNotYet => 'Not yet';
+
+  @override
+  String rpBaseMissing(String goal) {
+    return 'Then build up first. $goal is a good next step, and you can come back to this one after.';
+  }
+
+  @override
+  String rpChooseGoal(String goal) {
+    return 'Choose: $goal';
+  }
+
+  @override
+  String rpStartsOn(String date) {
+    return 'There is plenty of time. The plan starts on $date. Until then, keep running easy.';
+  }
+
+  @override
+  String rpStartsLate(int weeks, int week) {
+    return 'Your race is $weeks weeks away, so you join the plan at week $week.';
+  }
+
+  @override
+  String rpBigStep(int minutes) {
+    return 'Your first long run would be about $minutes min, a big step from your longest run lately. A shorter goal or a later race is safer.';
+  }
+
+  @override
+  String rpTooShort(int weeks, String date) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: '$weeks weeks', one: 'One week');
+    return '$_temp0 is too short to get ready safely. A full plan fits a race from $date, or pick a shorter goal.';
+  }
+
+  @override
+  String rpPreview(int runs, int first, int peak) {
+    return 'First week: $runs runs, the longest $first min. At the peak, the long run is $peak min.';
+  }
+
+  @override
+  String get rpPreview5k =>
+      'You start with 1 minute of running and 90 seconds of walking, 8 times. In week 9 you run 30 minutes in one go, which is close to 5 km for many people.';
+
+  @override
+  String get rpStart => 'Start this plan';
+
+  @override
+  String get rpStartAnyway => 'Start anyway';
+
+  @override
+  String get rpCalm =>
+      'New to exercise, pregnant, or living with a heart condition? Check with your doctor before you start.';
+
+  @override
+  String rpWeekOf(int week, int weeks) {
+    return 'Week $week of $weeks';
+  }
+
+  @override
+  String rpNotStarted(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get rpFinished => 'You finished the plan';
+
+  @override
+  String get rpFinishedBody => 'Take a few easy days, then choose what comes next.';
+
+  @override
+  String rpToday(String run) {
+    return 'Today: $run';
+  }
+
+  @override
+  String rpNext(String day, String run) {
+    return 'Next: $day, $run';
+  }
+
+  @override
+  String get rpNoneToday => 'No run today';
+
+  @override
+  String get rpThisWeek => 'This week';
+
+  @override
+  String rpDoneOf(int done, int runs) {
+    return '$done of $runs runs';
+  }
+
+  @override
+  String rpMinutesOf(int done, int planned) {
+    return '$done of $planned min';
+  }
+
+  @override
+  String get rpAllWeeks => 'Week by week';
+
+  @override
+  String get rpPlanned => 'Planned';
+
+  @override
+  String get rpDone => 'Done';
+
+  @override
+  String rpStepDone(int week) {
+    return 'Week $week done';
+  }
+
+  @override
+  String get rpStepDoneBody =>
+      'Three runs. If they felt fine, move on. If not, one more week like this is a good choice too.';
+
+  @override
+  String rpStepNext(int week) {
+    return 'Go to week $week';
+  }
+
+  @override
+  String get rpStepRepeat => 'Repeat this week';
+
+  @override
+  String get rpStepLast => 'You can run 30 minutes without stopping';
+
+  @override
+  String get rpStepLastBody =>
+      'That is a real milestone. Keep running three times a week and add a few minutes until you reach 5 km, or start the 10 km plan.';
+
+  @override
+  String rpSwitchTitle(int week) {
+    return 'Go to week $week?';
+  }
+
+  @override
+  String get rpSwitchBody => 'The runs of the week you are in start counting again.';
+
+  @override
+  String get rpSwitch => 'Go';
+
+  @override
+  String get rpChangeDays => 'Change days';
+
+  @override
+  String get rpChange => 'Choose another plan';
+
+  @override
+  String get rpEnd => 'End this plan';
+
+  @override
+  String get rpEndBody => 'Your runs stay. Only the planned ones go away.';
+
+  @override
+  String get rpSick => 'Mark a sick day in the calendar and the plan makes room for it.';
+
+  @override
+  String get rpKindEasy => 'Easy run';
+
+  @override
+  String get rpKindLong => 'Long run';
+
+  @override
+  String get rpKindFast => 'Faster run';
+
+  @override
+  String get rpKindSteady => 'Steady run';
+
+  @override
+  String get rpKindRecovery => 'Slow recovery run';
+
+  @override
+  String get rpKindRace => 'Race day';
+
+  @override
+  String get rpKindWalkRun => 'Run and walk';
+
+  @override
+  String get rpKindRun => 'Run';
+
+  @override
+  String get rpEasyHint => 'Slow enough to chat the whole way.';
+
+  @override
+  String rpFastSteps(int reps, String push, String easy) {
+    return '$reps x $push fast, $easy easy between';
+  }
+
+  @override
+  String rpSteadySteps(int reps, String push) {
+    return '$reps x $push brisk but under control';
+  }
+
+  @override
+  String rpWalkSteps(int reps, String push, String easy) {
+    return '$reps x $push running, $easy walking between';
+  }
+
+  @override
+  String rpRunSteps(String time) {
+    return '$time running, with a walk before and after';
+  }
+
+  @override
+  String rpRunMinutes(String run, int minutes) {
+    return '$run, $minutes min';
+  }
+
+  @override
+  String get rpTodayPlan => 'Today\'s planned run';
+
+  @override
+  String rpRunRep(int rep, int reps) {
+    return 'Run $rep of $reps';
+  }
+
+  @override
+  String get rpRun => 'Run';
+
+  @override
+  String get rpWalk => 'Walk';
+
+  @override
+  String get rpRunDone => 'That was today\'s run';
+
+  @override
+  String get rpRunDoneSpoken => 'That was today\'s run. Well done.';
+
+  @override
+  String rpSpokenStep(String step, String size) {
+    return '$step. $size.';
+  }
+
+  @override
+  String rpCap(String longest, String cap) {
+    return 'Your longest run lately is $longest. Today, stay under $cap.';
+  }
+
+  @override
+  String rpCapPassed(String cap) {
+    return 'You are past $cap. That is a good place to stop today.';
+  }
+
+  @override
+  String get rpJumped => 'Your last run was longer than usual. Take it easy.';
+
+  @override
+  String get grTitle => 'Goal race';
+
+  @override
+  String get grAdd => 'Add a goal race';
+
+  @override
+  String get grAddHint => 'A date to look forward to';
+
+  @override
+  String get grName => 'Name, for example City 10K';
+
+  @override
+  String get grDistance => 'Distance';
+
+  @override
+  String get grOther => 'Other';
+
+  @override
+  String get grDate => 'Date';
+
+  @override
+  String get grGoal => 'Goal time';
+
+  @override
+  String get grGoalNone => 'Optional';
+
+  @override
+  String get grGoalHint => 'Hours and minutes, like 1:55. For under an hour, 0:52.';
+
+  @override
+  String grGoalLine(String time) {
+    return 'Goal $time';
+  }
+
+  @override
+  String grIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: 'In $days days', one: 'Tomorrow');
+    return '$_temp0';
+  }
+
+  @override
+  String get grToday => 'You have done the work. Enjoy it.';
+
+  @override
+  String grTodayTitle(String race) {
+    return '$race is today';
+  }
+
+  @override
+  String get grHide => 'Hide this card';
+
+  @override
+  String get grDelete => 'Delete this race';
+
+  @override
+  String grResult(String time, String distance) {
+    return '$time for $distance';
+  }
+
+  @override
+  String get grPast => 'Past races';
+
+  @override
+  String get grNoResult => 'No run saved that day';
+
+  @override
+  String grWas(String race) {
+    return 'Goal race: $race';
+  }
+
+  @override
+  String get rfHard => 'How hard was it?';
+
+  @override
+  String get rfHardHint => 'It makes your training load more accurate.';
+
+  @override
+  String get rfLaps => 'Interval results';
+
+  @override
+  String get rfLapsAverage => 'Average';
+
+  @override
+  String get rfLapsAverageWalk => 'Average run';
+
+  @override
+  String get beTitle => 'Fastest times';
+
+  @override
+  String get beHint => 'The fastest stretch inside any run, with stops counted.';
+
+  @override
+  String beAbout(String time) {
+    return 'about $time';
+  }
+
+  @override
+  String get beAboutNote => 'Times marked about come from older or imported runs with fewer points.';
+
+  @override
+  String get beCheck => 'To check';
+
+  @override
+  String beCheckBody(String time, String distance) {
+    return '$time for $distance is much faster than before. GPS can jump. Is it right?';
+  }
+
+  @override
+  String get beKeep => 'Looks right';
+
+  @override
+  String get beLeave => 'Leave it out';
+
+  @override
+  String beLeftOut(String distance) {
+    return '$distance is left out of your fastest times.';
+  }
+
+  @override
+  String get beBack => 'Count it again';
+
+  @override
+  String get tpTitle => 'Your training paces';
+
+  @override
+  String tpFrom(String distance, String time, String date) {
+    return 'From $distance in $time on $date. These are estimates.';
+  }
+
+  @override
+  String get tpEasy => 'Easy';
+
+  @override
+  String get tpEasyHint => 'Most of your running';
+
+  @override
+  String get tpThreshold => 'Comfortably hard';
+
+  @override
+  String get tpThresholdHint => 'Blocks of 8 to 10 min';
+
+  @override
+  String get tpInterval => 'Fast repeats';
+
+  @override
+  String get tpIntervalHint => '3 to 5 min at a time';
+
+  @override
+  String get tpRaces => 'Likely race times';
+
+  @override
+  String get tpRacesHint => 'An estimate, if you train for the distance.';
+
+  @override
+  String tpRange(String low, String high) {
+    return '$low to $high';
+  }
+
+  @override
+  String get shTitle => 'Shoes';
+
+  @override
+  String get shHint => 'See how far each pair has gone';
+
+  @override
+  String get shAdd => 'Add a pair';
+
+  @override
+  String get shName => 'Name, for example blue trainers';
+
+  @override
+  String get shFor => 'Use for';
+
+  @override
+  String get shMain => 'Pick this pair by itself';
+
+  @override
+  String get shRemind => 'Tell me at a distance';
+
+  @override
+  String get shRetire => 'Retire this pair';
+
+  @override
+  String get shRetireHint => 'Its runs and distance stay';
+
+  @override
+  String get shUnretire => 'Use this pair again';
+
+  @override
+  String get shRetired => 'Retired';
+
+  @override
+  String get shDelete => 'Delete this pair';
+
+  @override
+  String shWorn(String name, String distance) {
+    return '$name has done $distance. You asked to be told.';
+  }
+
+  @override
+  String get shNone => 'No shoes';
+
+  @override
+  String get shWhich => 'Which shoes?';
+
+  @override
+  String shWorks(String name, String distance) {
+    return '$name, $distance';
+  }
+
+  @override
   String get runPhoto => 'Photo';
 
   @override
@@ -12989,6 +13832,343 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get wellMood => 'Mood';
+
+  @override
+  String get goalsFromToday => 'From today. Earlier days keep their goal.';
+
+  @override
+  String get insTitle => 'What we noticed';
+
+  @override
+  String insAll(int n) {
+    return 'See all $n';
+  }
+
+  @override
+  String get insDismiss => 'Hide for 2 weeks';
+
+  @override
+  String get insHidden => 'Hidden for 2 weeks';
+
+  @override
+  String get insEmpty => 'Nothing to point out right now.';
+
+  @override
+  String insBestTitle(String name) {
+    return 'New best: $name';
+  }
+
+  @override
+  String insBestBody(String now, String before) {
+    return '$now estimated max, up from $before.';
+  }
+
+  @override
+  String get insBestNext => 'Nice work. Keep the same plan next week.';
+
+  @override
+  String get insTrainTitle => 'You eat less on training days';
+
+  @override
+  String insTrainBody(String on, String off) {
+    return '$on on training days, $off on other days.';
+  }
+
+  @override
+  String get insTrainNext => 'Try adding a snack before or after you train.';
+
+  @override
+  String get insProteinTitle => 'Protein is below your goal';
+
+  @override
+  String insProteinBody(int got, int goal, int gap) {
+    return 'About $got g a day, goal $goal g. Gap $gap g.';
+  }
+
+  @override
+  String get insFoodAnything => 'Try adding two eggs or a bowl of curd.';
+
+  @override
+  String get insFoodVegetarian => 'Try adding a bowl of curd or 100 g of paneer.';
+
+  @override
+  String get insFoodEggs => 'Try adding two boiled eggs.';
+
+  @override
+  String get insFoodVegan => 'Try adding a bowl of dal or 100 g of tofu.';
+
+  @override
+  String get insFoodJain => 'Try adding a bowl of curd or moong dal.';
+
+  @override
+  String insStallTitle(String name) {
+    return '$name has been steady';
+  }
+
+  @override
+  String insStallBody(int n, String best) {
+    return 'No new best in $n sessions. Best $best.';
+  }
+
+  @override
+  String get insStallNext => 'Take 10% off the weight and build back up.';
+
+  @override
+  String get insVolumeTitle => 'Fewer sets lately';
+
+  @override
+  String insVolumeBody(String list) {
+    return 'Sets per week: $list.';
+  }
+
+  @override
+  String get insVolumeNext => 'Pick one short workout this week.';
+
+  @override
+  String get insWeekendTitle => 'Weekends look different';
+
+  @override
+  String insWeekendBody(String end, String week) {
+    return '$end on weekend days, $week on weekdays.';
+  }
+
+  @override
+  String get insWeekendNext => 'Plan one weekend meal ahead if you like.';
+
+  @override
+  String get insLogTitle => 'A few days are missing';
+
+  @override
+  String insLogBody(int n) {
+    return 'You logged food on $n of the last 14 days.';
+  }
+
+  @override
+  String get insLogNext => 'One quick entry today is enough.';
+
+  @override
+  String remMinutes(int m) {
+    return '${m}m';
+  }
+
+  @override
+  String get waterRemRow => 'Remind me to drink';
+
+  @override
+  String get waterRemWhy => 'About 2 hours after your last glass, 8 am to 10 pm.';
+
+  @override
+  String get waterRemQuiet => 'Quiet while you are fasting.';
+
+  @override
+  String get waterRemTitle => 'Time for some water';
+
+  @override
+  String waterRemAmount(String a, String b) {
+    return '$a of $b ml.';
+  }
+
+  @override
+  String waterRemAmountOz(String a, String b) {
+    return '$a of $b fl oz.';
+  }
+
+  @override
+  String waterRemBody(String amount, String ago) {
+    return '$amount Last glass $ago ago';
+  }
+
+  @override
+  String get waterRemLater => 'In 1 hour';
+
+  @override
+  String get waterRemChannel => 'Water reminder';
+
+  @override
+  String get waterRemChannelWhy => 'A quiet nudge to drink water';
+
+  @override
+  String get waterUndoLast => 'Undo last glass';
+
+  @override
+  String get bedRemRow => 'Bedtime reminder';
+
+  @override
+  String bedRemWhy(String time) {
+    return 'Suggested $time, from your usual wake time and sleep goal.';
+  }
+
+  @override
+  String get bedRemAt => 'Remind me at';
+
+  @override
+  String get bedRemSuggested => 'Use suggested';
+
+  @override
+  String get bedRemTitle => 'Time to wind down';
+
+  @override
+  String bedRemBody(String time) {
+    return 'Sleep now to wake around $time';
+  }
+
+  @override
+  String get bedRemLater => 'In 15 min';
+
+  @override
+  String get bedRemChannel => 'Bedtime reminder';
+
+  @override
+  String get bedRemChannelWhy => 'A nudge when it is time for bed';
+
+  @override
+  String get glanceAverage => 'Average';
+
+  @override
+  String get glanceMissed => 'Sleep missed this week';
+
+  @override
+  String get glanceBedtime => 'Usual bedtime';
+
+  @override
+  String get glanceRegular => 'How regular';
+
+  @override
+  String get glanceVery => 'Very regular';
+
+  @override
+  String get glanceFairly => 'Fairly regular';
+
+  @override
+  String get glanceVaries => 'Varies';
+
+  @override
+  String get glanceHow => 'How this is worked out';
+
+  @override
+  String get glanceHowBody =>
+      'Average and missed sleep use the last 7 days that have sleep. Missed is what was under your goal, added up. Usual bedtime is the average time you went to bed, so nights around midnight count correctly. How regular looks at the night furthest from it: within 30 minutes is very regular, within 75 is fairly regular. Bedtime and regularity need 3 nights.';
+
+  @override
+  String get sleepTagWoke => 'Woke up often';
+
+  @override
+  String get sleepTagNightmares => 'Nightmares';
+
+  @override
+  String get sleepTagSnoring => 'Snoring';
+
+  @override
+  String get sleepTagScreen => 'Late screen';
+
+  @override
+  String get sleepTagMeal => 'Late meal';
+
+  @override
+  String get sleepTagAlcohol => 'Alcohol';
+
+  @override
+  String get sleepTagAdd => 'Add your own';
+
+  @override
+  String get shopTitle => 'Shopping list';
+
+  @override
+  String get shopFromPlan => 'From your plan';
+
+  @override
+  String get shopMine => 'My list';
+
+  @override
+  String get shopPlanEmpty => 'Set a meal plan for a day of the week and its food shows here.';
+
+  @override
+  String get shopMineEmpty => 'Add one item, or paste many lines.';
+
+  @override
+  String get shopAddHint => 'Add item';
+
+  @override
+  String get shopAdd => 'Add';
+
+  @override
+  String get shopClear => 'Clear ticked';
+
+  @override
+  String get shopCleared => 'Ticked items cleared';
+
+  @override
+  String get shopShare => 'Share list';
+
+  @override
+  String get shopOther => 'Other';
+
+  @override
+  String shopTimes(String n) {
+    return 'x$n';
+  }
+
+  @override
+  String wrongUnit(String value) {
+    return 'Did you mean $value?';
+  }
+
+  @override
+  String wrongUnitYes(String value) {
+    return 'Yes, $value';
+  }
+
+  @override
+  String wrongUnitNo(String value) {
+    return 'No, $value';
+  }
+
+  @override
+  String wrongJump(String now, String last) {
+    return '$now is far from your last weigh-in of $last.';
+  }
+
+  @override
+  String get wrongJumpTitle => 'Check this weight';
+
+  @override
+  String get wrongFix => 'Fix it';
+
+  @override
+  String get wrongKeep => 'It is right';
+
+  @override
+  String get memoTitle => 'Photo, note and time';
+
+  @override
+  String get memoCamera => 'Camera';
+
+  @override
+  String get memoGallery => 'Gallery';
+
+  @override
+  String get memoNoteHint => 'Note about this meal';
+
+  @override
+  String get memoTime => 'Time';
+
+  @override
+  String get memoNoTime => 'Not set';
+
+  @override
+  String get memoRemovePhoto => 'Remove photo';
+
+  @override
+  String get memoDelete => 'Remove all';
+
+  @override
+  String get memoLogged => 'Logged';
+
+  @override
+  String get memoRemoved => 'Removed';
+
+  @override
+  String get memoPhotoLabel => 'Meal photo';
 
   @override
   String get wellLogSleep => 'Log last night';
@@ -13383,10 +14563,10 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get setPush => 'Push';
+  String get setPush => 'Chest and arms';
 
   @override
-  String get setPull => 'Pull';
+  String get setPull => 'Back and arms';
 
   @override
   String get setLegs => 'Legs';
@@ -13407,11 +14587,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get setCore => 'Core';
 
   @override
-  String get splitTitle => 'My weekly split';
+  String get splitTitle => 'My week';
 
   @override
-  String get splitHint =>
-      'Pick a split to start from, then change any day. You can always train something else on the day.';
+  String get splitHint => 'Tap a day to change it. You can always train something else on the day.';
 
   @override
   String get splitAuto => 'Suggest for me';
@@ -13458,7 +14637,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get splitAutoDay => 'Suggested on the day';
 
   @override
-  String get splitRoutineNote => 'If a day has a routine in your weekly plan, the routine is shown first.';
+  String get splitRoutineNote => 'If a day has a routine, the routine is shown first.';
 
   @override
   String get splitRestHint => 'Nothing planned. Recovery counts too.';
@@ -13475,7 +14654,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get splitReplaceTitle => 'Replace your own mix?';
 
   @override
-  String get splitReplaceBody => 'The week you put together will be replaced by this split.';
+  String get splitReplaceBody => 'The week you put together will be replaced by this one.';
 
   @override
   String get splitReplace => 'Replace';
@@ -14257,6 +15436,454 @@ class AppLocalizationsNl extends AppLocalizations {
   String get calPlanned => 'planned';
 
   @override
+  String get streakSetting => 'Streak';
+
+  @override
+  String get streakKindWeeks => 'Weeks';
+
+  @override
+  String get streakKindDays => 'Days in a row';
+
+  @override
+  String get streakKindGoal => 'Days, by weekly goal';
+
+  @override
+  String get streakKindHint => 'Weeks forgive a missed day. Medals keep counting days as before.';
+
+  @override
+  String get restPassSetting => 'Rest passes';
+
+  @override
+  String get restPassGentle => 'Gentle';
+
+  @override
+  String get restPassGentleDetail => 'Keep at most 1';
+
+  @override
+  String get restPassGenerous => 'Generous';
+
+  @override
+  String get restPassGenerousDetail => 'Keep at most 2';
+
+  @override
+  String get restPassNone => 'None';
+
+  @override
+  String get restPassNoneDetail => 'A missed week ends the streak';
+
+  @override
+  String get restPassHint =>
+      'Every 4th week you train earns a pass. It covers a week you miss. A change counts from this week.';
+
+  @override
+  String weekStreakN(int n) {
+    return '$n-week streak';
+  }
+
+  @override
+  String weeksUnit(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'weeks', one: 'week');
+    return '$_temp0';
+  }
+
+  @override
+  String get weekStreakCaps => 'WEEK STREAK';
+
+  @override
+  String get streakSheetTitle => 'Your streak';
+
+  @override
+  String get streakCurrent => 'Now';
+
+  @override
+  String get streakBest => 'Best';
+
+  @override
+  String get streakPasses => 'Passes left';
+
+  @override
+  String get streakLast12 => 'Last 12 weeks';
+
+  @override
+  String get streakTapWeek => 'Tap a dot to see that week.';
+
+  @override
+  String streakLeftWeek(int n, int goal) {
+    return '$n of $goal left this week';
+  }
+
+  @override
+  String get streakWeekDone => 'All done this week. Nice.';
+
+  @override
+  String streakWeekLine(String date, String what) {
+    return 'Week of $date. $what';
+  }
+
+  @override
+  String streakDotTrained(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You trained on $n days',
+      one: 'You trained on 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get streakDotPass => 'No workout, so a rest pass covered it';
+
+  @override
+  String get streakDotExcused => 'A sick, travel or injury week, so it cost no pass';
+
+  @override
+  String get streakDotMissed => 'No workout this week';
+
+  @override
+  String get streakDotOpen => 'This week is still open';
+
+  @override
+  String get streakDotBefore => 'Before your first workout';
+
+  @override
+  String get streakHow => 'A week counts when you log at least one workout or sport.';
+
+  @override
+  String helpStreakWeeksA(String section, String row) {
+    return 'Your streak counts weeks with at least one workout or sport. A rest pass covers a missed week. You can change this in Settings › $section › $row.';
+  }
+
+  @override
+  String get challengesTitle => 'Challenges';
+
+  @override
+  String get chMonth => 'This month';
+
+  @override
+  String get chOwn => 'My own';
+
+  @override
+  String get chDone => 'Finished';
+
+  @override
+  String get chEnded => 'Period ended';
+
+  @override
+  String get chFirstWorkout => 'Your first goals for the month appear after your first workout.';
+
+  @override
+  String get chGold => 'Gold month';
+
+  @override
+  String get chGoldBody => 'All three goals reached. Well done.';
+
+  @override
+  String chGoalsDone(int n) {
+    return '$n of 3 goals';
+  }
+
+  @override
+  String chProgress(String done, String target) {
+    return '$done of $target';
+  }
+
+  @override
+  String chDaysLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days left', one: '1 day left');
+    return '$_temp0';
+  }
+
+  @override
+  String chGoalWorkouts(int n) {
+    return 'Do $n workouts';
+  }
+
+  @override
+  String get chGoalWeeks => 'Train every week';
+
+  @override
+  String chGoalVolume(String what) {
+    return 'Lift $what in total';
+  }
+
+  @override
+  String chGoalRecords(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Set $n records',
+      one: 'Set 1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chGoalMinutes(int n) {
+    return 'Be active for $n minutes';
+  }
+
+  @override
+  String chGoalKm(String what) {
+    return 'Cover $what';
+  }
+
+  @override
+  String chGoalNewEx(int n) {
+    return 'Try $n new exercises';
+  }
+
+  @override
+  String get chGoalMuscles => 'Train every muscle group once';
+
+  @override
+  String chGoalWeighIns(int n) {
+    return 'Weigh in on $n days';
+  }
+
+  @override
+  String get chGoalNewSport => 'Try a sport you have not done';
+
+  @override
+  String get chNew => 'New challenge';
+
+  @override
+  String get chPick => 'Pick an idea';
+
+  @override
+  String get chMakeOwn => 'Make your own';
+
+  @override
+  String get chFull => 'You have 3 running. Finish or remove one first.';
+
+  @override
+  String get chEmpty => 'Nothing running. Pick a small one.';
+
+  @override
+  String get chName => 'Name';
+
+  @override
+  String get chWhat => 'What to count';
+
+  @override
+  String get chTarget => 'Target';
+
+  @override
+  String get chLength => 'How long';
+
+  @override
+  String chDaysN(int n) {
+    return '$n days';
+  }
+
+  @override
+  String get chStart => 'Start';
+
+  @override
+  String get chRemove => 'Remove';
+
+  @override
+  String get chRemoved => 'Challenge removed';
+
+  @override
+  String get foodTooMuch => 'Too much for one entry. Please check the number.';
+
+  @override
+  String get chMoveDone => 'Move to finished';
+
+  @override
+  String get chPlusOne => 'Add 1';
+
+  @override
+  String get chUndoOne => 'Undo';
+
+  @override
+  String get chPast => 'Finished challenges';
+
+  @override
+  String get chShare => 'Share';
+
+  @override
+  String chShareText(String name, String result) {
+    return '$name: $result on StrideLift';
+  }
+
+  @override
+  String get chHide => 'Hide for this month';
+
+  @override
+  String get chMetricWorkouts => 'Workouts';
+
+  @override
+  String get chMetricMinutes => 'Active minutes';
+
+  @override
+  String get chMetricKm => 'Distance';
+
+  @override
+  String get chMetricSteps => 'Steps';
+
+  @override
+  String get chMetricWater => 'Water';
+
+  @override
+  String get chMetricSleep => 'Nights of 7 hours';
+
+  @override
+  String get chMetricFood => 'Days with food logged';
+
+  @override
+  String get chMetricMood => 'Days with mood logged';
+
+  @override
+  String get chMetricHabit => 'My own habit';
+
+  @override
+  String get chIdea1 => 'Three workouts this week';
+
+  @override
+  String get chIdea2 => 'Twelve workouts in a month';
+
+  @override
+  String get chIdea3 => 'Six workouts in two weeks';
+
+  @override
+  String get chIdea4 => 'Twenty workouts in a month';
+
+  @override
+  String get chIdea5 => '100 active minutes';
+
+  @override
+  String get chIdea6 => '150 active minutes in a week';
+
+  @override
+  String get chIdea7 => '300 minutes in two weeks';
+
+  @override
+  String get chIdea8 => '600 minutes in a month';
+
+  @override
+  String get chIdea9 => 'A 10 km week';
+
+  @override
+  String get chIdea10 => '25 km in two weeks';
+
+  @override
+  String get chIdea11 => '50 km in a month';
+
+  @override
+  String get chIdea12 => '35,000 steps in a week';
+
+  @override
+  String get chIdea13 => '70,000 steps in two weeks';
+
+  @override
+  String get chIdea14 => '150,000 steps in a month';
+
+  @override
+  String get chIdea15 => '10 litres of water in a week';
+
+  @override
+  String get chIdea16 => '25 litres of water in two weeks';
+
+  @override
+  String get chIdea17 => 'Five good nights';
+
+  @override
+  String get chIdea18 => 'Ten good nights';
+
+  @override
+  String get chIdea19 => 'Twenty good nights';
+
+  @override
+  String get chIdea20 => 'Log food on 5 days';
+
+  @override
+  String get chIdea21 => 'Log food on 20 days';
+
+  @override
+  String get chIdea22 => 'Note your mood on 5 days';
+
+  @override
+  String get chIdea23 => 'Two weeks of mood notes';
+
+  @override
+  String get chIdea24 => 'Stretch ten times';
+
+  @override
+  String get chIdea25 => 'Take the stairs 20 times';
+
+  @override
+  String get chIdea26 => 'Fresh air five times';
+
+  @override
+  String get wkTitle => 'Your week';
+
+  @override
+  String wkCard(String what) {
+    return 'Your week: $what';
+  }
+
+  @override
+  String wkWorkouts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '1 workout');
+    return '$_temp0';
+  }
+
+  @override
+  String wkRecords(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n records', one: '1 record');
+    return '$_temp0';
+  }
+
+  @override
+  String wkMonthCard(String month) {
+    return 'Your $month is ready';
+  }
+
+  @override
+  String get wkStatWorkouts => 'Workouts';
+
+  @override
+  String get wkTime => 'Time';
+
+  @override
+  String wkVsBefore(String change) {
+    return '$change than the week before';
+  }
+
+  @override
+  String wkMore(String t) {
+    return '$t more';
+  }
+
+  @override
+  String wkLess(String t) {
+    return '$t less';
+  }
+
+  @override
+  String get wkSame => 'Same time as the week before';
+
+  @override
+  String get wkMuscles => 'Top muscles';
+
+  @override
+  String get wkRuns => 'Runs';
+
+  @override
+  String get wkLongest => 'Longest session';
+
+  @override
+  String get wkRecordsLabel => 'Records';
+
+  @override
+  String get wkSleep => 'Average sleep';
+
+  @override
+  String get wkPlanned => 'Planned this week';
+
+  @override
   String get mobWarm => 'Warm up';
 
   @override
@@ -14362,6 +15989,172 @@ class AppLocalizationsNl extends AppLocalizations {
   String trainLogging(String day) {
     return 'Logging for $day';
   }
+
+  @override
+  String get planTimeLabel => 'How much time do you have?';
+
+  @override
+  String planTimeChoice(int n) {
+    return '$n min';
+  }
+
+  @override
+  String planTired(String muscle) {
+    return '$muscle is still recovering, so it sits this one out.';
+  }
+
+  @override
+  String get planTiredAnyway => 'Add it anyway';
+
+  @override
+  String get planGoEasy => 'Everything here is still recovering. Go easy today.';
+
+  @override
+  String get planShuffle => 'Shuffle';
+
+  @override
+  String planSwap(String name) {
+    return 'Swap $name';
+  }
+
+  @override
+  String get planNoSwap => 'Nothing else to swap to for this muscle';
+
+  @override
+  String get recHeaviest => 'Heaviest yet';
+
+  @override
+  String get recLeastHelp => 'Least help yet';
+
+  @override
+  String get recRepsAtWeight => 'Most reps at this weight';
+
+  @override
+  String get recBestMax => 'Best estimated max';
+
+  @override
+  String get recBiggestSet => 'Biggest set yet';
+
+  @override
+  String recWeightForReps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reps', one: '$n rep');
+    return 'Heaviest for $_temp0';
+  }
+
+  @override
+  String get recMostReps => 'Most reps yet';
+
+  @override
+  String get recLongest => 'Longest yet';
+
+  @override
+  String get recFarthest => 'Farthest yet';
+
+  @override
+  String recClose(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more reps', one: '$n more rep');
+    return '$_temp0 would be a record at this weight';
+  }
+
+  @override
+  String get trendUpSet => 'Better than last time';
+
+  @override
+  String get trendSameSet => 'Same as last time';
+
+  @override
+  String get trendDownSet => 'Below last time';
+
+  @override
+  String get setHintsSetting => 'Records and arrows';
+
+  @override
+  String get setHintsHint => 'Says which record a set is and compares it with last time';
+
+  @override
+  String get leftTitle => 'Not done last time';
+
+  @override
+  String leftBody(String names) {
+    return 'You did not get to $names. Start with those?';
+  }
+
+  @override
+  String get leftFirst => 'Start with those';
+
+  @override
+  String get leftPlan => 'Just today\'s plan';
+
+  @override
+  String get idleChannel => 'Still training?';
+
+  @override
+  String get idleChannelWhy => 'Asks when a workout has been quiet for a while';
+
+  @override
+  String get idleTitle => 'Still training?';
+
+  @override
+  String idleBody(int n) {
+    return 'Nothing ticked for $n minutes. Without an answer the workout is saved up to your last set.';
+  }
+
+  @override
+  String get idleKeep => 'Keep going';
+
+  @override
+  String get idleFinish => 'Finish';
+
+  @override
+  String get idleSavedTitle => 'Workout saved';
+
+  @override
+  String idleSavedBody(String time) {
+    return 'It ended with your last set at $time. You can open it and keep going.';
+  }
+
+  @override
+  String idleSavedCard(String time) {
+    return 'It was quiet for a while, so this ended with your last set at $time. Not done yet? Tap Keep training below.';
+  }
+
+  @override
+  String get idleSetting => 'Ask if I am still training';
+
+  @override
+  String get idleSettingHint =>
+      'After quiet minutes. Without an answer the workout is saved up to your last set.';
+
+  @override
+  String idleAfter(int n) {
+    return 'After $n minutes';
+  }
+
+  @override
+  String get youtubeForm => 'Watch the form on YouTube';
+
+  @override
+  String get youtubeFormHint => 'Opens a YouTube search';
+
+  @override
+  String get workoutDeleted => 'Workout deleted';
+
+  @override
+  String get strengthTitle => 'Strength level';
+
+  @override
+  String get strengthNovice => 'Novice';
+
+  @override
+  String strengthNext(String level, String weight) {
+    return '$level from about $weight estimated max';
+  }
+
+  @override
+  String get strengthTop => 'The top level here. Nice and steady from now on.';
+
+  @override
+  String get strengthRough => 'A rough guide, not a grade.';
 
   @override
   String get stravaUpload => 'Open Strava upload page';
@@ -14510,7 +16303,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tipSplitTitle => 'Plan your week';
 
   @override
-  String get tipSplitBody => 'Pick a split, then tap any day to change its muscles, cardio or sport.';
+  String get tipSplitBody => 'Tap any day in My week to change its muscles, cardio or sport.';
 
   @override
   String get tipExercisesTitle => 'Not sure how to do one?';
@@ -14579,6 +16372,42 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get tipHealthBody =>
       'Bring in steps, sleep and workouts from Samsung Health and others. Open Run & sports to connect.';
+
+  @override
+  String get tipFirstTitle => 'New to training?';
+
+  @override
+  String get tipFirstBody => 'Press Start and answer \"Never\". You get five easy moves and light weights.';
+
+  @override
+  String get tipThaliTitle => 'Log a whole thali at once';
+
+  @override
+  String get tipThaliBody => 'Search a food, count pieces or katoris, then keep adding until you press Done.';
+
+  @override
+  String get tipWeekTitle => 'One page for your week';
+
+  @override
+  String get tipWeekBody => 'My week shows what each day holds. Tap a day to change it.';
+
+  @override
+  String get tipRunPlanTitle => 'From couch to 5 km and beyond';
+
+  @override
+  String get tipRunPlanBody => 'Pick a running plan and your runs appear on Home, next to your workouts.';
+
+  @override
+  String get tipChallengeTitle => 'Small challenges';
+
+  @override
+  String get tipChallengeBody => 'Three goals a month that fit you, or make your own.';
+
+  @override
+  String get tipTimeTitle => 'Short on time?';
+
+  @override
+  String get tipTimeBody => 'Choose 20, 40 or 60 minutes and get a workout that fits.';
 
   @override
   String get startMusclesPast => 'What did you train?';

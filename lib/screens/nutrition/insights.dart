@@ -59,10 +59,11 @@ part of '../nutrition_screen.dart';
   };
 }
 
-class _InsightCard extends StatelessWidget {
-  const _InsightCard(this.all);
+class InsightCard extends StatelessWidget {
+  const InsightCard(this.all, {super.key, this.training = false});
 
   final List<Insight> all;
+  final bool training;
 
   @override
   Widget build(BuildContext context) {
@@ -72,10 +73,10 @@ class _InsightCard extends StatelessWidget {
       button: true,
       label: '${t.insTitle}. ${first.title}. ${first.body}',
       excludeSemantics: true,
-      onTap: () => showInsightsSheet(context),
+      onTap: () => showInsightsSheet(context, training: training),
       child: Pressable(
         scale: 0.98,
-        onTap: () => showInsightsSheet(context),
+        onTap: () => showInsightsSheet(context, training: training),
         child: SoftCard(
           radius: 16,
           padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
@@ -107,9 +108,9 @@ class _InsightCard extends StatelessWidget {
   }
 }
 
-Future<void> showInsightsSheet(BuildContext context) => _sheet<void>(context, (context) {
+Future<void> showInsightsSheet(BuildContext context, {bool training = false}) => _sheet<void>(context, (context) {
       final gc = context.gc;
-      final all = fit.insights;
+      final all = fit.insightsAbout(training: training);
       return _sheetFrame(context, [
         SheetTitle(t.insTitle),
         const SizedBox(height: 14),

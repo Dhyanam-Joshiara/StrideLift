@@ -581,16 +581,20 @@ class _SearchInput extends StatelessWidget {
           valueListenable: controller,
           builder: (context, v, _) => v.text.isEmpty
               ? const SizedBox(width: 10)
-              : GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    controller.clear();
-                    onChanged('');
-                  },
-                  child: SizedBox(
-                    width: 38,
-                    height: 48,
-                    child: Icon(PhosphorIconsBold.xCircle, size: 18, color: gc.textTertiary),
+              : Semantics(
+                  button: true,
+                  label: t.a11yClearSearch,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      controller.clear();
+                      onChanged('');
+                    },
+                    child: SizedBox(
+                      width: 38,
+                      height: 48,
+                      child: Icon(PhosphorIconsBold.xCircle, size: 18, color: gc.textTertiary),
+                    ),
                   ),
                 ),
         ),

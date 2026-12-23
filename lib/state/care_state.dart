@@ -298,6 +298,11 @@ mixin CareState on EnergyPlanState, WellnessState {
     );
   }
 
+  List<Insight> insightsAbout({required bool training}) => [
+        for (final i in insights)
+          if (i.kind.training == training) i,
+      ];
+
   void dismissInsight(String key) {
     final today = todayDate();
     dismissedInsights

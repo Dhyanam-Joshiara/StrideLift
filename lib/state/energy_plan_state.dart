@@ -41,17 +41,28 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     notifyListeners();
   }
 
-  Map<String, dynamic>? energyPlanJson() => energyPlan == null && !planCardHidden
+  PlanDraft? planDraft;
+
+  void keepPlanDraft(PlanDraft? draft) {
+    planDraft = draft;
+    _persist();
+  }
+
+  Map<String, dynamic>? energyPlanJson() => energyPlan == null && !planCardHidden && planDraft == null
       ? null
       : {
           if (planCardHidden) 'hidden': true,
           'plan': ?energyPlan?.toJson(),
+          'draft': ?planDraft?.toJson(),
         };
 
   void loadEnergyPlan(Object? raw) {
     energyPlan = raw is Map ? FoodPlan.fromJson(raw['plan']) : null;
     planCardHidden = raw is Map && raw['hidden'] == true;
+    planDraft = raw is Map ? PlanDraft.fromJson(raw['draft']) : null;
   }
+
+  bool get weightKnown => bodyKnown || bodyweight.isNotEmpty;
 
   void saveFirstWeight([double? kg]) {
     final v = kg ?? profile.weightKg;
@@ -241,6 +252,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
 
   void deleteEnergyPlan() {
     energyPlan = null;
+    planDraft = null;
     planCardHidden = true;
     _planSaved();
   }

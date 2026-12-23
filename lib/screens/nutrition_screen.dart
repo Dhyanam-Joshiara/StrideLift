@@ -207,7 +207,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
       if (on(Tracker.supplements)) _SupplementsCard(),
     ];
     final planned = on(Tracker.plans) ? fit.planOn(fit.nutritionDay) : null;
-    final noticed = fit.nutritionOnToday ? fit.insights : const <Insight>[];
+    final noticed = fit.nutritionOnToday ? fit.insightsAbout(training: false) : const <Insight>[];
     final todayPlan = planned != null && planned.items.isNotEmpty ? planned : null;
     final detail = <Widget>[
       if (on(Tracker.animal) || on(Tracker.fiber) || on(Tracker.sugarSodium) || on(Tracker.minerals)) _DetailGrid(),
@@ -258,7 +258,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
       final tiles = <(int, Widget)>[
         (0, stack([
           if (on(Tracker.calories) || on(Tracker.protein) || on(Tracker.carbs) || on(Tracker.fat)) _HeroCard(),
-          if (noticed.isNotEmpty) _InsightCard(noticed),
+          if (noticed.isNotEmpty) InsightCard(noticed),
           const _SearchBar(),
           if (on(Tracker.foods)) _FoodShelf(),
         ])),
@@ -326,7 +326,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
               const SizedBox(height: 12),
               _HeroCard(),
             ],
-            if (noticed.isNotEmpty) ...[const SizedBox(height: 12), _InsightCard(noticed)],
+            if (noticed.isNotEmpty) ...[const SizedBox(height: 12), InsightCard(noticed)],
             const SizedBox(height: 12),
             const _SearchBar(),
             if (on(Tracker.foods)) ...[
@@ -712,7 +712,10 @@ Widget _macroSummary(BuildContext context, Macros m) {
   final gc = context.gc;
   Widget cell(String label, String value, Color color) => Expanded(
         child: Column(children: [
-          Text(value, style: AppTheme.f(17, weight: FontWeight.w800, color: color)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, maxLines: 1, style: AppTheme.f(17, weight: FontWeight.w800, color: color)),
+          ),
           const SizedBox(height: 2),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 3),
@@ -740,6 +743,11 @@ Widget _macroSummary(BuildContext context, Macros m) {
 
 Future<bool> _sureAmount(BuildContext context, {double grams = 0, bool liquid = false, required double kcal}) async {
   if (kcal <= 2500 && grams <= (liquid ? 3000 : 1500)) return true;
+  if (kcal > 10000 || grams > 6000) {
+    HapticFeedback.heavyImpact();
+    showNotchToast(context, t.foodTooMuch, icon: PhosphorIconsRegular.warningCircle, accent: context.gc.danger);
+    return false;
+  }
   return looksRight(context,
       title: t.highTitle, body: [if (grams > 0) _amount(grams, liquid), _energy(kcal)].join(', '));
 }

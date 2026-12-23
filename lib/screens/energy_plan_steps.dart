@@ -59,6 +59,7 @@ class _PlanStepsState extends State<PlanSteps> {
   void initState() {
     super.initState();
     fit.planBack = _back;
+    _resume();
   }
 
   @override
@@ -115,6 +116,7 @@ class _PlanStepsState extends State<PlanSteps> {
     final i = _steps.indexOf(_step);
     if (i <= 0) {
       if (fit.energyPlan == null) return false;
+      fit.keepPlanDraft(null);
       widget.onLeave();
       return true;
     }
@@ -122,9 +124,34 @@ class _PlanStepsState extends State<PlanSteps> {
     return true;
   }
 
+  void _resume() {
+    final d = fit.planDraft;
+    if (d == null || d.goal == null) return;
+    _goal = d.goal;
+    _move = d.move ?? _move;
+    _train = d.train;
+    _years = d.years;
+    _style = d.style ?? _style;
+    _target = d.target ?? _target;
+    for (final step in _steps) {
+      _step = step;
+      if (step.name == d.step || step == PlanStep.health || !_ready) return;
+    }
+  }
+
   void _show(PlanStep step) {
     if (_scroll.hasClients) _scroll.jumpTo(0);
     setState(() => _step = step);
+    fit.keepPlanDraft(PlanDraft(
+      step: step.name,
+      at: DateTime.now(),
+      goal: _goal,
+      move: _move,
+      train: _train,
+      years: _years,
+      style: _style,
+      target: _target,
+    ));
   }
 
   bool get _ready => switch (_step) {
@@ -158,6 +185,7 @@ class _PlanStepsState extends State<PlanSteps> {
 
   void _use() {
     final input = _input;
+    fit.planDraft = null;
     fit.useEnergyPlan(input,
         option: input.habitsOnly ? null : _chosen(input),
         hideNumbers: input.habitsOnly && (_hide ?? input.safety.has(HealthFact.eating)));

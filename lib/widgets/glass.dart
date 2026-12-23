@@ -339,14 +339,12 @@ class _EdgeBlurState extends State<EdgeBlur> {
         height: widget.height,
         child: Stack(
           children: [
-            if (!blurEffects)
-              const SizedBox.shrink()
-            else if (program != null)
+            if (blurEffects && program != null)
               for (final f in _layers(program, edgeBlurRaster.value ?? MediaQuery.devicePixelRatioOf(context)))
                 Positioned.fill(
                   child: ClipRect(child: BackdropFilter(filter: f, child: const SizedBox.expand())),
                 )
-            else
+            else if (blurEffects)
               ..._strips(),
             Positioned.fill(
               child: DecoratedBox(

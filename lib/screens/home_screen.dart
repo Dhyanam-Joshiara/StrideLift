@@ -444,7 +444,7 @@ class HomeScreen extends StatelessWidget {
         ? t.restDayShort
         : isRoutine
             ? fit.routineTitle(routine)
-            : focus.title;
+            : sentenceCase(focus.title);
 
     final card = ClipRRect(
       borderRadius: BorderRadius.circular(16),

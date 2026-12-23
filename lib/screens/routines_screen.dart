@@ -528,10 +528,11 @@ class RoutinesScreen extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: () async {
         bool? schedule;
-        if (fit.splitId.isNotEmpty && template.days.any((d) => d.weekday != null)) {
+        if ((fit.splitId.isNotEmpty || fit.routinesRunWeek) && template.days.any((d) => d.weekday != null)) {
           schedule = await confirmNewWeek(sheet);
           if (!sheet.mounted) return;
           if (schedule) {
+            fit.clearHandDates();
             fit.stopSplit();
             fit.stopRoutineWeek();
           }
