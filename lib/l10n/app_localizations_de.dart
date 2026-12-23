@@ -2689,6 +2689,673 @@ class AppLocalizationsDe extends AppLocalizations {
   String get awardWinterLine => 'Five workouts between 20 December and 6 January. Only while winter lasts.';
 
   @override
+  String get awardFirstRunName => 'First steps out';
+
+  @override
+  String get awardFirstRunLine => 'Log your first run.';
+
+  @override
+  String get awardFirstSportName => 'Game on';
+
+  @override
+  String get awardFirstSportLine => 'Log your first sport, swim or ride.';
+
+  @override
+  String get awardWeekGoal1Name => 'Goal week';
+
+  @override
+  String get awardWeekGoal1Line => 'Reach your weekly goal once.';
+
+  @override
+  String get awardWeekGoal4Name => 'Four good weeks';
+
+  @override
+  String get awardWeekGoal4Line => 'Reach your weekly goal in 4 weeks.';
+
+  @override
+  String get awardWeekGoal12Name => 'Season of effort';
+
+  @override
+  String get awardWeekGoal12Line => 'Reach your weekly goal in 12 weeks.';
+
+  @override
+  String get awardWeekGoal52Name => 'A year of goals';
+
+  @override
+  String get awardWeekGoal52Line => 'Reach your weekly goal in 52 weeks.';
+
+  @override
+  String get awardRestWeek1Name => 'Well balanced';
+
+  @override
+  String get awardRestWeek1Line => 'A week with your goal reached and at least one rest day.';
+
+  @override
+  String get awardRestWeek12Name => 'Rest is training';
+
+  @override
+  String get awardRestWeek12Line => '12 weeks with your goal reached and at least one rest day.';
+
+  @override
+  String get awardRecords10Name => 'Stronger again';
+
+  @override
+  String get awardRecords10Line => 'Beat your own records 10 times.';
+
+  @override
+  String get awardRecords50Name => 'On the rise';
+
+  @override
+  String get awardRecords50Line => 'Beat your own records 50 times.';
+
+  @override
+  String get awardRuns10Name => 'Regular runner';
+
+  @override
+  String get awardRuns10Line => 'Log 10 runs.';
+
+  @override
+  String get awardRuns50Name => 'Road friend';
+
+  @override
+  String get awardRuns50Line => 'Log 50 runs.';
+
+  @override
+  String get awardCardio10hName => 'Big engine';
+
+  @override
+  String get awardCardio10hLine => 'Spend 10 hours on cardio and sports.';
+
+  @override
+  String get awardBadminton10Name => 'Smash regular';
+
+  @override
+  String get awardBadminton10Line => 'Play badminton 10 times.';
+
+  @override
+  String get awardFootball10Name => 'Team player';
+
+  @override
+  String get awardFootball10Line => 'Play football 10 times.';
+
+  @override
+  String get awardSwim10Name => 'Water lover';
+
+  @override
+  String get awardSwim10Line => 'Swim 10 times.';
+
+  @override
+  String get awardRide10Name => 'On two wheels';
+
+  @override
+  String get awardRide10Line => 'Go cycling 10 times.';
+
+  @override
+  String get awardWalk10Name => 'Happy walker';
+
+  @override
+  String get awardWalk10Line => 'Walk or hike 10 times.';
+
+  @override
+  String get awardSports3Name => 'Mix it up';
+
+  @override
+  String get awardSports3Line => 'Try 3 different sports. Running, walking and cycling count.';
+
+  @override
+  String get awardSports5Name => 'All rounder';
+
+  @override
+  String get awardSports5Line => 'Try 5 different sports.';
+
+  @override
+  String get awardSports10Name => 'Play everything';
+
+  @override
+  String get awardSports10Line => 'Try 10 different sports.';
+
+  @override
+  String get awardWater7Name => 'Sip by sip';
+
+  @override
+  String get awardWater7Line => 'Log water on 7 days.';
+
+  @override
+  String get awardProtein7Name => 'Protein week';
+
+  @override
+  String get awardProtein7Line => 'Reach your protein target on 7 days.';
+
+  @override
+  String get awardProtein30Name => 'Well fuelled';
+
+  @override
+  String get awardProtein30Line => 'Reach your protein target on 30 days.';
+
+  @override
+  String get awardFood365Name => 'Food diary';
+
+  @override
+  String get awardFood365Line => 'Log your food on 365 days.';
+
+  @override
+  String get awardSleep7Name => 'Sleep notes';
+
+  @override
+  String get awardSleep7Line => 'Log 7 nights of sleep.';
+
+  @override
+  String get awardSleep30Name => 'Night keeper';
+
+  @override
+  String get awardSleep30Line => 'Log 30 nights of sleep.';
+
+  @override
+  String get awardRested7Name => 'Rested';
+
+  @override
+  String get awardRested7Line => 'Sleep 7 hours or more on 7 nights.';
+
+  @override
+  String get awardRested30Name => 'Deeply rested';
+
+  @override
+  String get awardRested30Line => 'Sleep 7 hours or more on 30 nights.';
+
+  @override
+  String get awardMood1Name => 'Check in';
+
+  @override
+  String get awardMood1Line => 'Note how you feel for the first time.';
+
+  @override
+  String get awardMood7Name => 'Listening in';
+
+  @override
+  String get awardMood7Line => 'Note your mood on 7 days.';
+
+  @override
+  String get awardMood30Name => 'Self aware';
+
+  @override
+  String get awardMood30Line => 'Note your mood on 30 days.';
+
+  @override
+  String get awardRecovery1Name => 'Take a breath';
+
+  @override
+  String get awardRecovery1Line => 'Log a sauna, cold or breathing session.';
+
+  @override
+  String get awardRecovery25Name => 'Recovery habit';
+
+  @override
+  String get awardRecovery25Line => 'Log 25 recovery sessions.';
+
+  @override
+  String get awardSauna10Name => 'Warm regular';
+
+  @override
+  String get awardSauna10Line => 'Log 10 sauna sessions.';
+
+  @override
+  String get awardCold10Name => 'Cool head';
+
+  @override
+  String get awardCold10Line => 'Log 10 cold sessions.';
+
+  @override
+  String get awardBreath10Name => 'Calm lungs';
+
+  @override
+  String get awardBreath10Line => 'Log 10 breathing sessions.';
+
+  @override
+  String get awardWeigh1Name => 'Starting point';
+
+  @override
+  String get awardWeigh1Line => 'Log your weight for the first time.';
+
+  @override
+  String get awardWeighWeeks12Name => 'Keeping track';
+
+  @override
+  String get awardWeighWeeks12Line => 'Log your weight in 12 different weeks.';
+
+  @override
+  String get awardMeasure5Name => 'By the tape';
+
+  @override
+  String get awardMeasure5Line => 'Take body measurements on 5 days.';
+
+  @override
+  String get awardPhoto1Name => 'First picture';
+
+  @override
+  String get awardPhoto1Line => 'Add your first progress photo.';
+
+  @override
+  String get awardPhoto6Name => 'Photo journey';
+
+  @override
+  String get awardPhoto6Line => 'Add progress photos in 6 different months.';
+
+  @override
+  String get awardExercises25Name => 'Curious';
+
+  @override
+  String get awardExercises25Line => 'Try 25 different exercises.';
+
+  @override
+  String get awardMuscles8Name => 'Wide reach';
+
+  @override
+  String get awardMuscles8Line => 'Train 8 muscle groups in one week.';
+
+  @override
+  String get awardMusclesAllName => 'Head to toe';
+
+  @override
+  String get awardMusclesAllLine => 'Train all 14 muscle groups in one week.';
+
+  @override
+  String get awardSplitWeekName => 'As planned';
+
+  @override
+  String get awardSplitWeekLine => 'Train on every day of your plan for a full week.';
+
+  @override
+  String get awardSplitMonthName => 'Stuck to it';
+
+  @override
+  String get awardSplitMonthLine => 'Follow your plan for 4 weeks in a row.';
+
+  @override
+  String get awardPlaces2Name => 'New ground';
+
+  @override
+  String get awardPlaces2Line => 'Save 2 places where you train.';
+
+  @override
+  String get awardNewYearName => 'Fresh start';
+
+  @override
+  String get awardNewYearLine => 'Work out on 1 January.';
+
+  @override
+  String get awardBirthdayName => 'Birthday strong';
+
+  @override
+  String get awardBirthdayLine => 'Work out on your birthday.';
+
+  @override
+  String get awardWeekend10Name => 'Weekend mover';
+
+  @override
+  String get awardWeekend10Line => 'Work out 10 times on a weekend.';
+
+  @override
+  String get awardComebackName => 'Welcome back';
+
+  @override
+  String get awardComebackLine => 'Return after a break of two weeks or more.';
+
+  @override
+  String get awardNightOwlName => 'Evening regular';
+
+  @override
+  String get awardNightOwlLine => 'Start 10 workouts between 8 and 11 in the evening.';
+
+  @override
+  String get awardFive40Name => '5K under 40';
+
+  @override
+  String get awardFive40Line => 'Run 5 km in under 40 minutes.';
+
+  @override
+  String get awardFive35Name => '5K under 35';
+
+  @override
+  String get awardFive35Line => 'Run 5 km in under 35 minutes.';
+
+  @override
+  String get awardFive30Name => '5K under 30';
+
+  @override
+  String get awardFive30Line => 'Run 5 km in under 30 minutes.';
+
+  @override
+  String get awardFive25Name => '5K under 25';
+
+  @override
+  String get awardFive25Line => 'Run 5 km in under 25 minutes.';
+
+  @override
+  String get awardLong5Name => 'Five in one go';
+
+  @override
+  String get awardLong5Line => 'Cover 5 km in a single run.';
+
+  @override
+  String get awardLong10Name => 'Ten in one go';
+
+  @override
+  String get awardLong10Line => 'Cover 10 km in a single run.';
+
+  @override
+  String get awardLong15Name => 'Long hauler';
+
+  @override
+  String get awardLong15Line => 'Cover 15 km in a single run.';
+
+  @override
+  String get medalCatStart => 'Getting started';
+
+  @override
+  String get medalCatConsistency => 'Consistency';
+
+  @override
+  String get medalCatStrength => 'Strength';
+
+  @override
+  String get medalCatCardio => 'Running and cardio';
+
+  @override
+  String get medalCatSports => 'Sports';
+
+  @override
+  String get medalCatFood => 'Food and water';
+
+  @override
+  String get medalCatSleep => 'Sleep';
+
+  @override
+  String get medalCatMind => 'Mind and mood';
+
+  @override
+  String get medalCatRecovery => 'Recovery';
+
+  @override
+  String get medalCatBody => 'Body tracking';
+
+  @override
+  String get medalCatExplorer => 'Explorer';
+
+  @override
+  String get medalCatSpecial => 'Special days';
+
+  @override
+  String get medalCatBests => 'Personal bests';
+
+  @override
+  String get medalsNext => 'Next up';
+
+  @override
+  String get medalsAll => 'All';
+
+  @override
+  String medalsOf(int won, int total) {
+    return '$won of $total';
+  }
+
+  @override
+  String medalsSummaryTitle(int n) {
+    return '$n new medals';
+  }
+
+  @override
+  String get medalsSummaryLine => 'All that effort added up. Here is what you earned.';
+
+  @override
+  String medalsSummaryMore(int n) {
+    return 'and $n more';
+  }
+
+  @override
+  String get medalsSummarySee => 'See my medals';
+
+  @override
+  String medalMoreWorkouts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more workouts',
+      one: '1 more workout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more days', one: '1 more day');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreStreakDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more days in your streak',
+      one: '1 more day in your streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreSets(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more sets', one: '1 more set');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more hours', one: '1 more hour');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreKm(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more km', one: '1 more km');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreRecords(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more records to beat',
+      one: '1 more record to beat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreRuns(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more runs', one: '1 more run');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreSessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more sessions',
+      one: '1 more session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreGames(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more games', one: '1 more game');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreSwims(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more swims', one: '1 more swim');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreRides(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more rides', one: '1 more ride');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreWalks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more walks', one: '1 more walk');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreSports(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more sports to try',
+      one: '1 more sport to try',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more weeks', one: '1 more week');
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreNights(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more nights',
+      one: '1 more night',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreMuscles(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more muscle groups in one week',
+      one: '1 more muscle group in one week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreExercises(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new exercises to try',
+      one: '1 new exercise to try',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMorePlaces(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more places',
+      one: '1 more place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more months',
+      one: '1 more month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreFoodDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more days of food logged',
+      one: '1 more day of food logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreWaterDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more days of water logged',
+      one: '1 more day of water logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreProteinDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more days on your protein target',
+      one: '1 more day on your protein target',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreMoodDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more days of mood notes',
+      one: '1 more day of mood notes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreRestWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more balanced weeks',
+      one: '1 more balanced week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreGoalWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more weeks on your goal',
+      one: '1 more week on your goal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalMoreLifted(String amount) {
+    return '$amount more to lift';
+  }
+
+  @override
   String get festiveSetting => 'Christmas';
 
   @override
@@ -3606,6 +4273,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wähle ein Training für Strava. Du bekommst eine .fit-Datei: Lade sie im Browser auf strava.com/upload/select hoch, dann erscheint sie als Krafttraining mit deinen Sätzen.';
 
   @override
+  String shareTo(String app) {
+    return 'Share to $app';
+  }
+
+  @override
+  String get shareMore => 'More';
+
+  @override
   String get stravaEmpty => 'Noch keine Trainings zum Exportieren.';
 
   @override
@@ -4356,6 +5031,625 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goalsFromProfileHint =>
       'Kalorien aus deinem Profil, 1,8 g Protein und 35 ml Wasser pro kg Körpergewicht.';
+
+  @override
+  String get epTitle => 'My plan';
+
+  @override
+  String get epCardTitle => 'Make a plan for your goal';
+
+  @override
+  String get epCardBody => 'A few questions, then daily calories and protein that fit you.';
+
+  @override
+  String get epCardStart => 'Start';
+
+  @override
+  String get epCardHide => 'Hide this card';
+
+  @override
+  String get epCardReview => 'Your plan has a suggestion';
+
+  @override
+  String get epCardReviewBody => 'A small change to your daily target. Take a look when you like.';
+
+  @override
+  String get epRowNone => 'Answer a few questions and get your numbers';
+
+  @override
+  String get epRowHabits => 'Habits first, no strict numbers';
+
+  @override
+  String get epOnboarding => 'Finish and make my food plan';
+
+  @override
+  String epStep(int n, int all) {
+    return 'Step $n of $all';
+  }
+
+  @override
+  String get epNext => 'Next';
+
+  @override
+  String get epSeePlan => 'See my plan';
+
+  @override
+  String get epGoalQ => 'What would you like most?';
+
+  @override
+  String get epGoalWhy => 'You can change this any time.';
+
+  @override
+  String get epGoalLose => 'Lose fat';
+
+  @override
+  String get epGoalLoseHint => 'Slowly, while keeping your strength';
+
+  @override
+  String get epGoalMuscle => 'Build muscle';
+
+  @override
+  String get epGoalMuscleHint => 'A little more food, enough protein and training';
+
+  @override
+  String get epGoalGain => 'Gain weight';
+
+  @override
+  String get epGoalGainHint => 'A steady climb with enough food';
+
+  @override
+  String get epGoalRecomp => 'Lose fat and build muscle';
+
+  @override
+  String get epGoalRecompHint => 'Weight stays close to now while your body changes';
+
+  @override
+  String get epGoalHealthy => 'Stay healthy';
+
+  @override
+  String get epGoalHealthyHint => 'Keep your weight and eat well';
+
+  @override
+  String get epYouQ => 'Is this right?';
+
+  @override
+  String get epYouWhy => 'These set how much energy your body uses. Tap a line to change it.';
+
+  @override
+  String get epBodyFat => 'Body fat';
+
+  @override
+  String get epBodyFatNone => 'Not sure';
+
+  @override
+  String get epBodyFatHint => 'Only if you have measured it. It makes the estimate closer.';
+
+  @override
+  String get epBodyFatClear => 'I don\'t know';
+
+  @override
+  String get epMoveQ => 'How do you spend most days?';
+
+  @override
+  String get epMoveWhy => 'Leave training out. We ask about that next.';
+
+  @override
+  String get epMoveSitting => 'Mostly sitting';
+
+  @override
+  String get epMoveSittingHint => 'Desk work, study, driving';
+
+  @override
+  String get epMoveLight => 'Some walking';
+
+  @override
+  String get epMoveLightHint => 'Errands, housework, a walk most days';
+
+  @override
+  String get epMoveFeet => 'On my feet';
+
+  @override
+  String get epMoveFeetHint => 'Teaching, shop work, nursing';
+
+  @override
+  String get epMoveHeavy => 'Hard physical work';
+
+  @override
+  String get epMoveHeavyHint => 'Farm, building site, loading';
+
+  @override
+  String get epTrainQ => 'How often do you train?';
+
+  @override
+  String get epTrainWhy => 'Count what you really do in most weeks.';
+
+  @override
+  String get epTrainLog => 'Filled in from your last four weeks.';
+
+  @override
+  String epTrainTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times a week',
+      one: 'Once a week',
+      zero: 'No training yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get epYearsQ => 'How long have you lifted weights?';
+
+  @override
+  String get epYearsWhy => 'Muscle comes faster in the beginning, so the plan fits that.';
+
+  @override
+  String get epYearsFresh => 'Less than 6 months';
+
+  @override
+  String get epYearsSome => '6 months to 3 years';
+
+  @override
+  String get epYearsLong => 'More than 3 years';
+
+  @override
+  String get epTargetQ => 'Is there a weight you have in mind?';
+
+  @override
+  String get epTargetWhy => 'It is fine to leave this open.';
+
+  @override
+  String get epTargetNone => 'No target, just start';
+
+  @override
+  String get epTargetPick => 'Pick a weight';
+
+  @override
+  String epTargetLow(String kg) {
+    return '$kg is the lowest target here for your height.';
+  }
+
+  @override
+  String get epTargetNoRoom =>
+      'You are already near the low end for your height, so the plan will keep your weight steady.';
+
+  @override
+  String get epStyleQ => 'What do you eat?';
+
+  @override
+  String get epStyleWhy => 'So the food ideas suit you.';
+
+  @override
+  String get epStyleAnything => 'Anything';
+
+  @override
+  String get epStyleVegetarian => 'Vegetarian';
+
+  @override
+  String get epStyleEggs => 'Eggs, but no meat';
+
+  @override
+  String get epStyleVegan => 'Vegan';
+
+  @override
+  String get epStyleJain => 'Jain';
+
+  @override
+  String get epHealthQ => 'Does any of this fit you?';
+
+  @override
+  String get epHealthWhy =>
+      'It keeps the plan safe. Your answer stays on this phone, is not in backups, and you can delete it.';
+
+  @override
+  String get epFactPregnant => 'Pregnant or breastfeeding';
+
+  @override
+  String get epFactEating => 'An eating disorder, now or in the past';
+
+  @override
+  String get epFactDiabetes => 'Diabetes';
+
+  @override
+  String get epFactKidney => 'Kidney disease';
+
+  @override
+  String get epFactHeart => 'Heart disease';
+
+  @override
+  String get epFactNone => 'None of these';
+
+  @override
+  String get epFactUnsaid => 'Prefer not to say';
+
+  @override
+  String get epPickOne => 'Pick one to go on';
+
+  @override
+  String get epResultQ => 'Your plan';
+
+  @override
+  String epUses(String energy) {
+    return 'Your body uses about $energy a day.';
+  }
+
+  @override
+  String epUsesHow(String rest, String move, String train) {
+    return 'At rest about $rest. Your days add $move, and training adds $train when spread over the week.';
+  }
+
+  @override
+  String get epUsesFat => 'Worked out with your body fat.';
+
+  @override
+  String get epPaceGentle => 'Gentle';
+
+  @override
+  String get epPaceSteady => 'Steady';
+
+  @override
+  String get epPaceFaster => 'Faster';
+
+  @override
+  String get epHold => 'Keep steady';
+
+  @override
+  String get epBest => 'Suggested';
+
+  @override
+  String epPerDay(String energy) {
+    return '$energy a day';
+  }
+
+  @override
+  String epWeeklyLoss(String kg) {
+    return 'About $kg less a week';
+  }
+
+  @override
+  String epWeeklyGain(String kg) {
+    return 'About $kg more a week';
+  }
+
+  @override
+  String get epWeeklySame => 'Weight stays about the same';
+
+  @override
+  String epReach(String kg, String from, String to) {
+    return '$kg around $from to $to';
+  }
+
+  @override
+  String epReachLong(String kg, int n) {
+    return '$kg takes more than $n months';
+  }
+
+  @override
+  String epReachOpen(String kg, String from) {
+    return '$kg from $from, maybe later';
+  }
+
+  @override
+  String get epWhyBestLose => 'Steady is easier to keep up than fast, and it protects your muscle.';
+
+  @override
+  String get epWhyBestGentle => 'A small change suits you best right now, and small changes last.';
+
+  @override
+  String get epWhyBestGain => 'Enough extra to grow, not so much that most of it becomes fat.';
+
+  @override
+  String get epWhyBestRecomp => 'A touch under what you use, with plenty of protein.';
+
+  @override
+  String get epWhyBestHold => 'Eating about what you use keeps your weight where it is.';
+
+  @override
+  String get epAdjust => 'Your day in numbers';
+
+  @override
+  String get epAdjustHint => 'Change anything you like. We stay inside safe limits.';
+
+  @override
+  String epWhyKcalLess(String energy) {
+    return '$energy less than your body uses.';
+  }
+
+  @override
+  String epWhyKcalMore(String energy) {
+    return '$energy more than your body uses.';
+  }
+
+  @override
+  String get epWhyKcalSame => 'About what your body uses.';
+
+  @override
+  String epWhyProtein(String g) {
+    return '$g g per kg of body weight. It keeps you full and looks after your muscle.';
+  }
+
+  @override
+  String epWhyProteinRef(String g, String kg) {
+    return '$g g per kg, counted on $kg, because extra body fat needs little protein.';
+  }
+
+  @override
+  String get epWhyProteinKidney => 'Kept low because of your kidneys. Your doctor\'s number comes first.';
+
+  @override
+  String get epWhyFat => 'Your body needs some fat for hormones and vitamins.';
+
+  @override
+  String get epWhyCarbs => 'The rest of your energy, and fuel for training.';
+
+  @override
+  String get epWhyFiber => 'About 14 g for every 1,000 kcal. Good for digestion and feeling full.';
+
+  @override
+  String get epWhyWater => 'About 35 ml per kg. Drink more when it is hot or you sweat.';
+
+  @override
+  String get epWaterAsk => 'Ask your doctor how much to drink. We leave your water goal as it is.';
+
+  @override
+  String get epEstimate =>
+      'This is an estimate, not medical advice. Real needs can differ by 10 percent or more, so the plan checks itself against your weight.';
+
+  @override
+  String get epBurnedOff =>
+      'Training is already counted in these numbers, so adding burned calories will be switched off.';
+
+  @override
+  String get epRestOff => 'One target for every day replaces your separate rest day goals.';
+
+  @override
+  String get epUse => 'Use this plan';
+
+  @override
+  String get epUsed => 'Your plan is set';
+
+  @override
+  String get epNoteMinor =>
+      'You are still growing, so there are no calorie cuts here. Good habits do more for you. If weight is on your mind, a parent and a doctor can help.';
+
+  @override
+  String get epNotePregnant =>
+      'Your body needs extra energy and care now, so there are no calorie cuts here. Your doctor or midwife can tell you what fits.';
+
+  @override
+  String get epNoteEating =>
+      'Thank you for telling us. Counting can be hard after an eating disorder, so this plan has habits and no numbers. A doctor or dietitian you trust is the best guide.';
+
+  @override
+  String get epNoteUnderweight =>
+      'Your weight is on the low side for your height, so this plan does not cut calories. Gaining a little may help you feel stronger. A doctor or dietitian can check with you.';
+
+  @override
+  String get epNoteUnsaid =>
+      'You chose not to answer the health question, so this plan does not cut calories. You can answer any time to see more.';
+
+  @override
+  String get epNoteDiabetes =>
+      'Food changes can change your blood sugar and how your medicine works. Please talk with your doctor before you start.';
+
+  @override
+  String get epNoteKidney =>
+      'Protein, salt and drinks matter with kidney disease. Please go by your doctor or dietitian before these numbers.';
+
+  @override
+  String get epNoteHeart =>
+      'Please show this plan to your doctor before you start, also for how much to drink and how hard to train.';
+
+  @override
+  String get epNoteOlder =>
+      'After 65, keeping muscle matters most. Eat protein at each meal, train your strength, and talk with your doctor before losing weight.';
+
+  @override
+  String get epNoteLowRoom =>
+      'You are already near the low end for your height, so this plan keeps your weight steady.';
+
+  @override
+  String epNoteAtFloor(String energy) {
+    return 'We do not go below $energy a day. Walking more is a kinder way to speed up than eating less.';
+  }
+
+  @override
+  String epNoteTargetRaised(String kg) {
+    return 'Your target was moved to $kg, the lowest one here for your height.';
+  }
+
+  @override
+  String get epNoteNeedsTraining =>
+      'Muscle needs a reason to grow. Two or three strength days a week make this work.';
+
+  @override
+  String get epNoteLongRoad =>
+      'This is a long road, and that is fine. Think in steps of a few months and take breaks at a steady weight.';
+
+  @override
+  String get epNoteRecompSlow => 'The scale may hardly move. Watch your waist, your photos and your lifts.';
+
+  @override
+  String get epHabitsTitle => 'Habits first';
+
+  @override
+  String get epHabitsBody => 'No strict numbers. Pick one or two and let them grow.';
+
+  @override
+  String get epHabitMeals => 'Eat at regular times, about three meals and a snack';
+
+  @override
+  String get epHabitProtein => 'Have some protein at each meal';
+
+  @override
+  String get epHabitPlants => 'Add a fruit or a vegetable to every meal';
+
+  @override
+  String get epHabitMove => 'Move in a way you enjoy on most days';
+
+  @override
+  String get epHabitSleep => 'Sleep enough and drink when you are thirsty';
+
+  @override
+  String get epHideNumbers => 'Hide calories and weight on Food';
+
+  @override
+  String get epHideNumbersHint => 'You can bring them back with the sliders button on Food.';
+
+  @override
+  String get epToday => 'Your target today';
+
+  @override
+  String epEditedNote(String energy) {
+    return 'You changed the numbers by hand. The plan says $energy.';
+  }
+
+  @override
+  String get epUsePlanNumbers => 'Use the plan\'s numbers';
+
+  @override
+  String get epWhyTitle => 'Why these numbers';
+
+  @override
+  String get epBurnedOn =>
+      'Adding burned calories is on. Training is already in your target, so it counts twice.';
+
+  @override
+  String get epBurnedFix => 'Turn it off';
+
+  @override
+  String get epBurnedHint => 'Your plan already includes training, so leave this off.';
+
+  @override
+  String get epTrainingIn =>
+      'Training is already counted and spread over the week, so you do not need to add it.';
+
+  @override
+  String get epTrendTitle => 'Expected and real weight';
+
+  @override
+  String get epExpected => 'Expected';
+
+  @override
+  String get epActual => 'You';
+
+  @override
+  String get epTrendEmpty => 'Weigh in two or three times a week. After two weeks you can see how it goes.';
+
+  @override
+  String get epWeighIn => 'Add weight';
+
+  @override
+  String get epCheckTitle => 'How it is going';
+
+  @override
+  String epCheckEarly(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Give it $n more days before judging. Weight jumps around from day to day.',
+      one: 'Give it one more day before judging.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get epCheckNeed => 'To compare, we need at least four weigh-ins over ten days or more.';
+
+  @override
+  String get epCheckOn => 'You are moving about as planned. Keep going like this.';
+
+  @override
+  String epCheckPace(String expected, String actual) {
+    return 'Expected $expected a week, real $actual a week.';
+  }
+
+  @override
+  String epCheckLess(String energy) {
+    return 'Your body seems to use a bit less than we guessed. We suggest $energy a day from now on.';
+  }
+
+  @override
+  String epCheckMore(String energy) {
+    return 'Your body seems to use a bit more than we guessed. We suggest $energy a day from now on.';
+  }
+
+  @override
+  String get epCheckNoLogs => 'There are few food logs, so this goes by weight alone.';
+
+  @override
+  String epCheckGap(String logged, String target) {
+    return 'You logged about $logged a day and the target is $target. The numbers may be fine as they are, so we would not change them yet.';
+  }
+
+  @override
+  String get epCheckFloor =>
+      'Progress is slower than planned, and eating less would go under the safe limit. A few more walks, or a week or two at a steady weight, are better next steps.';
+
+  @override
+  String epCheckLow(String energy) {
+    return 'Your target is below what we would suggest for you now. $energy a day would keep your weight steady.';
+  }
+
+  @override
+  String get epCheckReached =>
+      'You reached the weight you had in mind. A plan that keeps it steady is a good next step.';
+
+  @override
+  String get epCheckHabits => 'Nothing to measure here. How you feel is a good sign too.';
+
+  @override
+  String get epAccept => 'Change it';
+
+  @override
+  String get epNotNow => 'Not now';
+
+  @override
+  String get epNextPlan => 'Make the next plan';
+
+  @override
+  String get epAccepted => 'Target changed';
+
+  @override
+  String get epFoodsTitle => 'Protein ideas';
+
+  @override
+  String epFoodsSum(int all, int goal) {
+    return 'Together about $all g of your $goal g';
+  }
+
+  @override
+  String get epFoodsAbout => 'Portions are a guide.';
+
+  @override
+  String get epFoodsJain => 'Cook without onion, garlic and other roots.';
+
+  @override
+  String epFoodLine(String amount, String energy) {
+    return '$amount, $energy';
+  }
+
+  @override
+  String get epChange => 'Change my answers';
+
+  @override
+  String get epForget => 'Delete my health answers';
+
+  @override
+  String get epForgetHint => 'They are only on this phone';
+
+  @override
+  String get epForgetBody => 'The app will not suggest eating less until you answer again.';
+
+  @override
+  String get epForgot => 'Health answers deleted';
+
+  @override
+  String get epDelete => 'Delete this plan';
+
+  @override
+  String get epDeleteBody => 'Your food goals stay as they are until you change them.';
 
   @override
   String get kcalEaten => 'Gegessen';
@@ -5648,6 +6942,656 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notifTrainAgainBody => 'Du hast heute noch Zeit zu trainieren.';
 
   @override
+  String get motTitleTrain1 => 'Time to move a little';
+
+  @override
+  String get motTitleTrain2 => 'Your body likes this';
+
+  @override
+  String get motTitleTrain3 => 'A small start counts';
+
+  @override
+  String get motTitleTrain4 => 'Move at your pace';
+
+  @override
+  String get motTitleTrain5 => 'Ready when you are';
+
+  @override
+  String get motTitleTrain6 => 'One session, one step';
+
+  @override
+  String get motTitleFood1 => 'A sip and a bite';
+
+  @override
+  String get motTitleFood2 => 'Fuel for your day';
+
+  @override
+  String get motTitleFood3 => 'Kitchen check';
+
+  @override
+  String get motTitleFood4 => 'Water break';
+
+  @override
+  String get motTitleFood5 => 'Eat well, feel steady';
+
+  @override
+  String get motTitleSleep1 => 'Rest is part of it';
+
+  @override
+  String get motTitleSleep2 => 'Wind down tonight';
+
+  @override
+  String get motTitleSleep3 => 'Easy does it';
+
+  @override
+  String get motTitleSleep4 => 'Recovery matters';
+
+  @override
+  String get motTitleSleep5 => 'Be kind to yourself';
+
+  @override
+  String get motTitleWins1 => 'Small wins add up';
+
+  @override
+  String get motTitleWins2 => 'Look how far you are';
+
+  @override
+  String get motTitleWins3 => 'Quiet progress';
+
+  @override
+  String get motTitleWins4 => 'Notice the good';
+
+  @override
+  String get motTitleWins5 => 'Keep the thread';
+
+  @override
+  String get motTrain1 => 'Ten minutes is a real workout. Start there.';
+
+  @override
+  String get motTrain2 => 'Strength grows one set at a time.';
+
+  @override
+  String get motTrain3 => 'Pick one exercise you enjoy and begin.';
+
+  @override
+  String get motTrain4 => 'A short walk still counts as showing up.';
+
+  @override
+  String get motTrain5 => 'Warm up first. The rest gets easier.';
+
+  @override
+  String get motTrain6 => 'Today’s effort is a gift to next month you.';
+
+  @override
+  String get motTrain7 => 'Go light if you need to. Just go.';
+
+  @override
+  String get motTrain8 => 'Shoes on is often the hardest step.';
+
+  @override
+  String get motTrain9 => 'You do not need perfect. You need started.';
+
+  @override
+  String get motTrain10 => 'Try one extra rep with good form, or don’t. Both are fine.';
+
+  @override
+  String get motTrain11 => 'Stairs, squats, a stroll. It all moves you forward.';
+
+  @override
+  String get motTrain12 => 'Slow reps, steady breath, good work.';
+
+  @override
+  String get motTrain13 => 'Your plan is a guide, not a test.';
+
+  @override
+  String get motTrain14 => 'A few push-ups between tasks can lift the day.';
+
+  @override
+  String get motTrain15 => 'Put on one good song and move until it ends.';
+
+  @override
+  String get motTrain16 => 'Good form beats heavy weight every time.';
+
+  @override
+  String get motTrain17 => 'Stretch your legs. They carry you everywhere.';
+
+  @override
+  String get motTrain18 => 'Invite a friend. Moving together feels lighter.';
+
+  @override
+  String get motTrain19 => 'New here or not, every session teaches you something.';
+
+  @override
+  String get motTrain20 => 'Stand up, roll your shoulders, take a breath.';
+
+  @override
+  String get motTrain21 => 'Small effort, done often, goes a long way.';
+
+  @override
+  String get motTrain22 => 'Choose the easy version and finish with a smile.';
+
+  @override
+  String get motTrain23 => 'Move today in a way that feels good.';
+
+  @override
+  String get motTrain24 => 'Show up gently.';
+
+  @override
+  String get motTrain25 => 'One set is enough to begin.';
+
+  @override
+  String get motTrain26 => 'Your pace is the right pace.';
+
+  @override
+  String get motTrain27 => 'Start small, stay steady.';
+
+  @override
+  String get motTrain28 => 'Move a little, feel a little better.';
+
+  @override
+  String get motTrain29 => 'Begin with the warm-up.';
+
+  @override
+  String get motTrain30 => 'Fresh air and a short walk.';
+
+  @override
+  String get motFood1 => 'A glass of water now is an easy win.';
+
+  @override
+  String get motFood2 => 'Keep a bottle where you can see it.';
+
+  @override
+  String get motFood3 => 'Add something colourful to your next plate.';
+
+  @override
+  String get motFood4 => 'Dal, eggs, curd, paneer or beans can help your protein.';
+
+  @override
+  String get motFood5 => 'Sit down for one meal today and enjoy it.';
+
+  @override
+  String get motFood6 => 'A handful of nuts or fruit makes a handy snack.';
+
+  @override
+  String get motFood7 => 'Home food counts. Log it and learn from it.';
+
+  @override
+  String get motFood8 => 'Logging one meal is a fine place to start.';
+
+  @override
+  String get motFood9 => 'Eat enough to feel strong for your day.';
+
+  @override
+  String get motFood10 => 'Seasonal fruit is a sweet, simple choice.';
+
+  @override
+  String get motFood11 => 'Planning tomorrow’s lunch can make the day calmer.';
+
+  @override
+  String get motFood12 => 'Chai time? Have some water alongside.';
+
+  @override
+  String get motFood13 => 'Vegetables first is a small, friendly habit.';
+
+  @override
+  String get motFood14 => 'Slow down and taste your food today.';
+
+  @override
+  String get motFood15 => 'Warm day outside? Sip more often.';
+
+  @override
+  String get motFood16 => 'Food is fuel and joy. Make room for both.';
+
+  @override
+  String get motFood17 => 'A steady breakfast can steady the morning.';
+
+  @override
+  String get motFood18 => 'Try one new healthy dish this week.';
+
+  @override
+  String get motFood19 => 'Drink a glass of water.';
+
+  @override
+  String get motFood20 => 'Add one more vegetable today.';
+
+  @override
+  String get motFood21 => 'Fill your bottle now.';
+
+  @override
+  String get motFood22 => 'Enjoy your next meal slowly.';
+
+  @override
+  String get motFood23 => 'Fruit makes a friendly snack.';
+
+  @override
+  String get motFood24 => 'Water first, then carry on.';
+
+  @override
+  String get motSleep1 => 'Put the phone down a little earlier tonight.';
+
+  @override
+  String get motSleep2 => 'A regular bedtime makes mornings kinder.';
+
+  @override
+  String get motSleep3 => 'Dim the lights and let the day settle.';
+
+  @override
+  String get motSleep4 => 'Three slow breaths. That is a fine reset.';
+
+  @override
+  String get motSleep5 => 'Muscles grow stronger while you rest.';
+
+  @override
+  String get motSleep6 => 'Sleep is training too. Give it some room.';
+
+  @override
+  String get motSleep7 => 'A gentle stretch before bed feels lovely.';
+
+  @override
+  String get motSleep8 => 'Note how you slept. Patterns show up over time.';
+
+  @override
+  String get motSleep9 => 'Busy week? Protect one quiet half hour.';
+
+  @override
+  String get motSleep10 => 'Rest days are how good weeks are built.';
+
+  @override
+  String get motSleep11 => 'Read a page instead of one more scroll.';
+
+  @override
+  String get motSleep12 => 'A calm evening sets up a good tomorrow.';
+
+  @override
+  String get motSleep13 => 'Step outside for a minute of daylight.';
+
+  @override
+  String get motSleep14 => 'If you are tired, slower is smart.';
+
+  @override
+  String get motSleep15 => 'Tidy tomorrow’s bag now and sleep easier.';
+
+  @override
+  String get motSleep16 => 'How are you feeling? Take a second to check.';
+
+  @override
+  String get motSleep17 => 'Breathe out, longer than you breathe in.';
+
+  @override
+  String get motSleep18 => 'Rest without earning it first.';
+
+  @override
+  String get motSleep19 => 'Make tonight a quiet one.';
+
+  @override
+  String get motSleep20 => 'Unclench your jaw and relax.';
+
+  @override
+  String get motSleep21 => 'Take one slow, deep breath.';
+
+  @override
+  String get motSleep22 => 'Stretch gently before bed.';
+
+  @override
+  String get motSleep23 => 'Early night? Sounds lovely.';
+
+  @override
+  String get motSleep24 => 'You are allowed to slow down.';
+
+  @override
+  String get motWins1 => 'Write down one thing that went well today.';
+
+  @override
+  String get motWins2 => 'Progress hides in ordinary days.';
+
+  @override
+  String get motWins3 => 'Look back a month. Some things got easier.';
+
+  @override
+  String get motWins4 => 'Every log helps you see the bigger picture.';
+
+  @override
+  String get motWins5 => 'You opened the door to this. That matters.';
+
+  @override
+  String get motWins6 => 'A habit is built from very small repeats.';
+
+  @override
+  String get motWins7 => 'Check your history. Your effort is all there.';
+
+  @override
+  String get motWins8 => 'Compare yourself only with you.';
+
+  @override
+  String get motWins9 => 'Some days are for building, some for keeping.';
+
+  @override
+  String get motWins10 => 'Celebrate the tiny things. They stack up.';
+
+  @override
+  String get motWins11 => 'Set one kind goal for this week.';
+
+  @override
+  String get motWins12 => 'Snap a note of how you feel. Later you will like it.';
+
+  @override
+  String get motWins13 => 'Consistency can be quiet and still be strong.';
+
+  @override
+  String get motWins14 => 'What felt good last time? Do a bit of that.';
+
+  @override
+  String get motWins15 => 'A fresh week or a fresh hour, both work.';
+
+  @override
+  String get motWins16 => 'Healthy living is a long, friendly road.';
+
+  @override
+  String get motWins17 => 'Little by little adds up.';
+
+  @override
+  String get motWins18 => 'Thank your body for today.';
+
+  @override
+  String get motWins19 => 'Today is a good day to begin.';
+
+  @override
+  String get motWins20 => 'Keep going, gently.';
+
+  @override
+  String get motWins21 => 'One good choice is enough.';
+
+  @override
+  String get motWins22 => 'Notice one thing you did well.';
+
+  @override
+  String get motWins23 => 'Your effort counts here.';
+
+  @override
+  String get motWins24 => 'Be proud of small steps.';
+
+  @override
+  String get motHeadStreak => 'Your streak is alive';
+
+  @override
+  String motStreak1(String a) {
+    return '$a days in a row of showing up. One session adds another.';
+  }
+
+  @override
+  String motStreak2(String a) {
+    return 'You are on a $a day streak. A short one still counts.';
+  }
+
+  @override
+  String motStreak3(String a) {
+    return '$a day streak so far. Keep it rolling, at your pace.';
+  }
+
+  @override
+  String get motHeadOneLeft => 'One to go this week';
+
+  @override
+  String get motOneLeft1 => 'One more workout reaches this week’s goal.';
+
+  @override
+  String get motOneLeft2 => 'Your weekly goal is one session away. Nice.';
+
+  @override
+  String get motOneLeft3 => 'Just one left this week. A short session does it.';
+
+  @override
+  String get motHeadMedal => 'A medal is close';
+
+  @override
+  String motMedal1(String a) {
+    return 'You are close to the $a medal.';
+  }
+
+  @override
+  String motMedal2(String a) {
+    return 'The $a medal is within reach.';
+  }
+
+  @override
+  String motMedal3(String a) {
+    return 'Not far now from $a. Lovely work getting here.';
+  }
+
+  @override
+  String get motHeadRecord => 'New best this week';
+
+  @override
+  String motRecord1(String a) {
+    return 'You set a new best on $a. That was you.';
+  }
+
+  @override
+  String motRecord2(String a) {
+    return '$a: a personal best lately. Enjoy that.';
+  }
+
+  @override
+  String motRecord3(String a) {
+    return 'Your work on $a paid off with a new best.';
+  }
+
+  @override
+  String get motHeadRun => 'Your longest yet';
+
+  @override
+  String motRun1(String a) {
+    return '$a is your longest run so far. Well done.';
+  }
+
+  @override
+  String motRun2(String a) {
+    return 'You reached $a on a recent run. Easy days build the next one.';
+  }
+
+  @override
+  String get motHeadFoodWeek => 'A full week logged';
+
+  @override
+  String get motFoodWeek1 => 'You logged food a whole week running. That is care.';
+
+  @override
+  String get motFoodWeek2 => 'Seven days of food notes. Now you can spot patterns.';
+
+  @override
+  String get motHeadLastWeek => 'Last week was real';
+
+  @override
+  String motLastWeek1(String a) {
+    return 'You trained $a times last week. Build from there.';
+  }
+
+  @override
+  String motLastWeek2(String a) {
+    return '$a workouts last week. That effort is yours.';
+  }
+
+  @override
+  String get motHeadBack => 'Good to see you';
+
+  @override
+  String get motBack1 => 'Welcome back whenever you like. Start light today.';
+
+  @override
+  String get motBack2 => 'A break is normal. One easy session is a fine restart.';
+
+  @override
+  String get motBack3 => 'No catching up needed. Just begin where you are.';
+
+  @override
+  String get motBack4 => 'Your history is safe here. Ease in with something short.';
+
+  @override
+  String get motBack5 => 'Fresh start, any day. A walk is a lovely first step.';
+
+  @override
+  String get motHeadRestDay => 'Rest day, well planned';
+
+  @override
+  String get motRestDay1 => 'Today is for recovery. Enjoy it fully.';
+
+  @override
+  String get motRestDay2 => 'Resting on purpose is good training sense.';
+
+  @override
+  String get motRestDay3 => 'Feet up is part of the plan today.';
+
+  @override
+  String get motRestDay4 => 'A planned rest helps you come back fresh.';
+
+  @override
+  String get motRestDay5 => 'Nice work making room to recover.';
+
+  @override
+  String get motHeadShortSleep => 'Go gently today';
+
+  @override
+  String get motShortSleep1 => 'Short night? An easy day still counts.';
+
+  @override
+  String get motShortSleep2 => 'You slept a little less. Be soft with yourself.';
+
+  @override
+  String get motShortSleep3 => 'Tired is okay. Water, light movement, early bed.';
+
+  @override
+  String get motShortSleep4 => 'Keep it gentle today and rest when you can.';
+
+  @override
+  String get motHeadDidToday => 'Lovely work today';
+
+  @override
+  String get motDidToday1 => 'You showed up today. Let that feel good.';
+
+  @override
+  String get motDidToday2 => 'Workout done. Now water, food and rest.';
+
+  @override
+  String get motDidToday3 => 'That session is in the book. Nicely done.';
+
+  @override
+  String get motDidToday4 => 'You did your part today. Enjoy your evening.';
+
+  @override
+  String get motHeadFarewell => 'We are here when you are';
+
+  @override
+  String get motFarewell1 => 'No rush. Your log is ready whenever you want it.';
+
+  @override
+  String get motFarewell2 => 'Take the time you need. See you when it suits you.';
+
+  @override
+  String get motFarewell3 => 'We will be quiet now. Come back any time.';
+
+  @override
+  String get motSetting => 'Motivation';
+
+  @override
+  String get motSettingHint => 'Short, kind nudges at the pace you choose.';
+
+  @override
+  String get motOn => 'Send nudges';
+
+  @override
+  String get motOff => 'Off';
+
+  @override
+  String get motHowOften => 'How often';
+
+  @override
+  String get motDaily => 'Every day';
+
+  @override
+  String get motTwo => 'Every 2 days';
+
+  @override
+  String get motTwice => 'Twice a week';
+
+  @override
+  String get motWeekly => 'Once a week';
+
+  @override
+  String get motTime => 'Time';
+
+  @override
+  String get motTimeAuto => 'Automatic';
+
+  @override
+  String get motTimeHint => 'Between 8:00 and 21:00. Quiet at night, always.';
+
+  @override
+  String get motTopics => 'Topics';
+
+  @override
+  String get motTopicTrain => 'Training';
+
+  @override
+  String get motTopicFood => 'Food and water';
+
+  @override
+  String get motTopicSleep => 'Sleep and recovery';
+
+  @override
+  String get motTopicWins => 'Small wins';
+
+  @override
+  String get motDayLine => 'Line of the day';
+
+  @override
+  String get motDayLineHint => 'One quiet line under the date on Home.';
+
+  @override
+  String motNextToday(String time) {
+    return 'Next: today $time';
+  }
+
+  @override
+  String motNextTomorrow(String time) {
+    return 'Next: tomorrow $time';
+  }
+
+  @override
+  String motNextOn(String day, String time) {
+    return 'Next: $day $time';
+  }
+
+  @override
+  String get motNextNone => 'Nothing planned in the next two weeks.';
+
+  @override
+  String get motShowNow => 'Show me one now';
+
+  @override
+  String get motShown => 'Sent. Check your notifications.';
+
+  @override
+  String get motBlocked => 'Notifications are off for StrideLift. Turn them on in your phone settings.';
+
+  @override
+  String get motBlockedShort => 'Notifications are off';
+
+  @override
+  String get motAskTitle => 'Want a nudge now and then?';
+
+  @override
+  String get motAskBody => 'One short, kind message. Never at night.';
+
+  @override
+  String get motAskNo => 'No thanks';
+
+  @override
+  String get motChannel => 'Motivation';
+
+  @override
+  String get motChannelWhy => 'Kind nudges at the pace you chose.';
+
+  @override
   String nextDeload(int n) {
     return 'leichter: $n Trainings in Folge ohne alle Wdh.';
   }
@@ -5961,6 +7905,201 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get healthTitle => 'Gesundheit';
+
+  @override
+  String get connectHealthTitle => 'Connect health apps';
+
+  @override
+  String get connectHealthHint => 'Samsung Health, Google Fit and others';
+
+  @override
+  String get connectIntro =>
+      'Other apps can share steps, sleep, heart rate, weight and workouts with StrideLift through Health Connect, which is part of Android.';
+
+  @override
+  String get connectReady => 'Health Connect is ready';
+
+  @override
+  String get connectNoneAllowed => 'Nothing is allowed yet. Turn on what you want below.';
+
+  @override
+  String connectAllowed(String list) {
+    return 'Allowed: $list';
+  }
+
+  @override
+  String get connectOldTitle => 'Needs Android 14 or newer';
+
+  @override
+  String get connectOldBody =>
+      'StrideLift can use Health Connect only on Android 14 and newer. On this phone other health apps cannot share with it yet. Everything you log here still works.';
+
+  @override
+  String get connectMissingTitle => 'Health Connect is not available';
+
+  @override
+  String get connectMissingBody => 'Check for a system update on your phone, then come back here.';
+
+  @override
+  String get connectSettings => 'Open settings';
+
+  @override
+  String get connectNoSettings => 'Could not open it. Search for Health Connect in your phone settings.';
+
+  @override
+  String get connectApps => 'Health apps';
+
+  @override
+  String get connectNoApps =>
+      'We did not find a known health app. Any app that shares with Health Connect works.';
+
+  @override
+  String get connectInstalled => 'Installed';
+
+  @override
+  String get connectNotInstalled => 'Not installed';
+
+  @override
+  String connectOpenStep(String app) {
+    return 'Open $app.';
+  }
+
+  @override
+  String connectOpen(String app) {
+    return 'Open $app';
+  }
+
+  @override
+  String get connectSamsungStep => 'Go to Settings, then Health Connect.';
+
+  @override
+  String get connectFitStep => 'Open your profile, tap the settings gear and turn on Health Connect sync.';
+
+  @override
+  String get connectMotoStep =>
+      'Moto Watch: look for Health Connect in its settings. If it is not there, it cannot share yet.';
+
+  @override
+  String connectOtherStep(String app) {
+    return '$app: look for Health Connect in its settings. If it is not there, it cannot share yet.';
+  }
+
+  @override
+  String get connectAllowStep => 'Allow what you want to share, then come back and tap Check now.';
+
+  @override
+  String get connectSamsungNote =>
+      'Steps sometimes do not arrive. If so, check that Steps is allowed, then open Samsung Health once and check again.';
+
+  @override
+  String get connectWhat => 'What comes in and goes out';
+
+  @override
+  String get connectWhatSteps => 'Steps';
+
+  @override
+  String get connectWhatHeart => 'Heart rate';
+
+  @override
+  String get connectWhatSleep => 'Sleep';
+
+  @override
+  String get connectWhatWeight => 'Weight';
+
+  @override
+  String get connectWhatImport => 'Import workouts';
+
+  @override
+  String get connectWhatSend => 'Send workouts';
+
+  @override
+  String get connectStepsHint => 'Your daily step count';
+
+  @override
+  String get connectHeartHint => 'Daily heart rate and heart rate during workouts';
+
+  @override
+  String get connectSleepHint => 'How long you slept';
+
+  @override
+  String get connectWeightHint => 'Weigh-ins from your scale or other apps';
+
+  @override
+  String get connectImportHint => 'Workouts from a watch or another app. Ones you already have are skipped.';
+
+  @override
+  String get connectSendHint => 'Your StrideLift workouts, so other apps can see them';
+
+  @override
+  String get connectCheck => 'Check now';
+
+  @override
+  String get connectChecking => 'Checking';
+
+  @override
+  String get connectNothing =>
+      'Nothing arrived yet. Check that the other app shares with Health Connect and that a switch above is on.';
+
+  @override
+  String connectArrived(String list) {
+    return 'Arrived in the last 7 days: $list.';
+  }
+
+  @override
+  String connectSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days of steps',
+      one: '1 day of steps',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String connectWorkouts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '1 workout');
+    return '$_temp0';
+  }
+
+  @override
+  String connectHeart(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days of heart rate',
+      one: '1 day of heart rate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String connectSleep(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nights of sleep',
+      one: '1 night of sleep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String connectWeighIns(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n weigh-ins', one: '1 weigh-in');
+    return '$_temp0';
+  }
+
+  @override
+  String connectAdded(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new workouts were added.',
+      one: '1 new workout was added.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get healthSetting => 'Gesundheitsdaten';
@@ -10795,6 +12934,48 @@ class AppLocalizationsDe extends AppLocalizations {
   String get runLogged => 'Activity saved';
 
   @override
+  String get runPhoto => 'Photo';
+
+  @override
+  String get runPhotoTake => 'Take a photo';
+
+  @override
+  String runPhotoCount(int n) {
+    return 'Take a photo. $n taken so far';
+  }
+
+  @override
+  String get runPhotoFailed => 'The photo was not saved. Your run is still recording.';
+
+  @override
+  String runDiscardPhotos(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You took $n photos on this run. What should happen to them?',
+      one: 'You took 1 photo on this run. What should happen to it?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runKeepPhotos => 'Discard run, keep photos';
+
+  @override
+  String get runDeletePhotos => 'Discard run and delete photos';
+
+  @override
+  String get photosAll => 'All';
+
+  @override
+  String get photosRuns => 'Runs';
+
+  @override
+  String stickerSessionPhoto(int n) {
+    return 'Use photo $n as background';
+  }
+
+  @override
   String runKmSpoken(int km, String time) {
     String _temp0 = intl.Intl.pluralLogic(km, locale: localeName, other: '$km Kilometer', one: '1 Kilometer');
     return '$_temp0. Der letzte in $time.';
@@ -11385,6 +13566,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get updateAutoHint => 'Asks GitHub for the newest version. Nothing about you is sent.';
 
   @override
+  String get updateNotNow => 'Later';
+
+  @override
+  String get updateHide => 'Hide this card';
+
+  @override
+  String get updateAutoOpen => 'Check for new versions';
+
+  @override
   String updateFound(String version) {
     return 'Version $version is ready';
   }
@@ -11547,6 +13737,523 @@ class AppLocalizationsDe extends AppLocalizations {
   String get navFood => 'Food';
 
   @override
+  String get socFriends => 'Friends';
+
+  @override
+  String get socJoinTitle => 'Train with friends';
+
+  @override
+  String get socJoinLead =>
+      'Compare weeks, cheer each other on and chat. It is optional. Only friends you accept and members of groups you join can see your numbers.';
+
+  @override
+  String get socSharedTitle => 'Friends can see';
+
+  @override
+  String get socSharedBody =>
+      'Your name and colour, when your numbers last changed, and the numbers you leave on here. Anyone who has your code can see your name.';
+
+  @override
+  String get socNeverTitle => 'Never shared';
+
+  @override
+  String get socNeverBody => 'Weight, food, sleep, mood, location, routes, photos and your email.';
+
+  @override
+  String get socWhereBody =>
+      'Shared numbers and messages are stored online with Google Firebase. Google sign-in uses your email only to find your account again. The person who runs StrideLift could read messages, for example when something is reported.';
+
+  @override
+  String get socNameLabel => 'Your name for friends';
+
+  @override
+  String get socNameHint => 'First name or nickname';
+
+  @override
+  String get socColorLabel => 'Your colour';
+
+  @override
+  String socColorNumber(int n) {
+    return 'Colour $n';
+  }
+
+  @override
+  String get socAge => 'I am 13 or older';
+
+  @override
+  String get socAccept => 'I accept the community rules';
+
+  @override
+  String get socRules => 'Community rules';
+
+  @override
+  String get socRule1 => 'Be kind. No insults, threats or hate.';
+
+  @override
+  String get socRule2 => 'No sexual content.';
+
+  @override
+  String get socRule3 => 'No spam, ads or selling.';
+
+  @override
+  String get socRule4 => 'Keep private details private, yours and those of others.';
+
+  @override
+  String get socRule5 => 'Report what breaks the rules. Accounts can be removed.';
+
+  @override
+  String get socContinue => 'Continue with Google';
+
+  @override
+  String get socSignInAgain => 'Sign in again to see your friends.';
+
+  @override
+  String get socSignIn => 'Sign in';
+
+  @override
+  String get socGone => 'This account was deleted. Nothing of it is left online.';
+
+  @override
+  String get socLeavingBody => 'Deleting your account did not finish. Try again when you are online.';
+
+  @override
+  String get socTryAgain => 'Try again';
+
+  @override
+  String get socMetricWorkouts => 'Workouts';
+
+  @override
+  String get socMetricMinutes => 'Minutes';
+
+  @override
+  String get socMetricKm => 'Km run';
+
+  @override
+  String get socMetricStreak => 'Streak';
+
+  @override
+  String get socMetricMedals => 'Medals';
+
+  @override
+  String get socThisWeek => 'This week';
+
+  @override
+  String get socWeekHint => 'Monday to Sunday';
+
+  @override
+  String get socYou => 'You';
+
+  @override
+  String get socSomeone => 'Someone';
+
+  @override
+  String get socNotShared => 'Not shared';
+
+  @override
+  String get socEmptyTitle => 'Better together';
+
+  @override
+  String get socEmptyBody => 'Add a friend with their code, or send them yours.';
+
+  @override
+  String get socAdd => 'Add a friend';
+
+  @override
+  String get socYourCode => 'Your code';
+
+  @override
+  String get socCodeHint => 'Give this code only to people you know. They still need your yes.';
+
+  @override
+  String get socCopy => 'Copy code';
+
+  @override
+  String get socCopied => 'Code copied';
+
+  @override
+  String get socShare => 'Share';
+
+  @override
+  String socInvite(String code, String url) {
+    return 'Train with me on StrideLift. Open Friends in the app, tap Add a friend and type my code $code. Get the app: $url';
+  }
+
+  @override
+  String socGroupInvite(String group, String code, String url) {
+    return 'Join my group $group on StrideLift. Open Friends in the app, tap Join with a code and type $code. Get the app: $url';
+  }
+
+  @override
+  String get socTheirCode => 'Code from a friend';
+
+  @override
+  String get socSendRequest => 'Send request';
+
+  @override
+  String get socAsked => 'Request sent. You are friends once they accept.';
+
+  @override
+  String socNowFriends(String name) {
+    return 'You and $name are friends now.';
+  }
+
+  @override
+  String get socWantsIn => 'wants to be friends';
+
+  @override
+  String get socAcceptYes => 'Accept';
+
+  @override
+  String get socDecline => 'Decline';
+
+  @override
+  String get socWaiting => 'Waiting for an answer';
+
+  @override
+  String get socTakeBack => 'Take back request';
+
+  @override
+  String get socMessage => 'Message';
+
+  @override
+  String socMessagesNew(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new messages',
+      one: '1 new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get socCheer => 'Cheer';
+
+  @override
+  String get socCheerSent => 'Cheer sent';
+
+  @override
+  String get socCheer1 => 'Great work this week';
+
+  @override
+  String get socCheer2 => 'You are on a roll, keep going';
+
+  @override
+  String get socCheer3 => 'Every bit counts. Well done';
+
+  @override
+  String get socCheer4 => 'Shall we train together soon?';
+
+  @override
+  String get socMore => 'More';
+
+  @override
+  String get socRemove => 'Remove friend';
+
+  @override
+  String socRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get socRemoveBody =>
+      'You stop seeing each other\'s numbers, and your chat is deleted for both of you. They are not told.';
+
+  @override
+  String get socBlock => 'Block';
+
+  @override
+  String socBlockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get socBlockBody =>
+      'They cannot write to you or send requests, and your chat is deleted for both of you. In a shared group you will not see their messages, but they can still see your group numbers.';
+
+  @override
+  String get socBlockDone => 'Blocked';
+
+  @override
+  String get socUnblock => 'Unblock';
+
+  @override
+  String get socBlockedPeople => 'Blocked people';
+
+  @override
+  String get socReport => 'Report';
+
+  @override
+  String get socReportTitle => 'What is wrong?';
+
+  @override
+  String get socReportBody => 'Your report and this message go to the person who runs StrideLift.';
+
+  @override
+  String get socReportSpam => 'Spam or ads';
+
+  @override
+  String get socReportMean => 'Insults or bullying';
+
+  @override
+  String get socReportName => 'Bad name or pretending to be someone';
+
+  @override
+  String get socReportUnsafe => 'Someone may be in danger';
+
+  @override
+  String get socReportOther => 'Something else';
+
+  @override
+  String get socReportSent => 'Report sent. You can also block them.';
+
+  @override
+  String get socReportKnown => 'You already reported this, or the account is gone.';
+
+  @override
+  String get socGroups => 'Groups';
+
+  @override
+  String get socGroupNew => 'New group';
+
+  @override
+  String get socGroupJoin => 'Join with a code';
+
+  @override
+  String get socGroupName => 'Name of the group';
+
+  @override
+  String socGroupMembers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n members', one: '1 member');
+    return '$_temp0';
+  }
+
+  @override
+  String get socGroupShareNote =>
+      'Anyone with the group code can join. Members see your name and the numbers you share.';
+
+  @override
+  String get socGroupCode => 'Group code';
+
+  @override
+  String get socGroupRename => 'Rename group';
+
+  @override
+  String get socGroupLeave => 'Leave group';
+
+  @override
+  String socGroupLeaveTitle(String name) {
+    return 'Leave $name?';
+  }
+
+  @override
+  String get socGroupLeaveBody => 'Your messages in this group are deleted too.';
+
+  @override
+  String get socGroupLeaveOwner =>
+      'Your messages in this group are deleted too, and the longest member takes over.';
+
+  @override
+  String get socGroupDelete => 'Delete group';
+
+  @override
+  String socGroupDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get socGroupDeleteBody => 'The group and its chat are deleted for everyone.';
+
+  @override
+  String get socGroupKick => 'Remove from group';
+
+  @override
+  String get socGroupKickBody =>
+      'Their messages here are deleted and the group gets a new code, so the old one stops working.';
+
+  @override
+  String get socGroupOwner => 'Owner';
+
+  @override
+  String get socGroupChat => 'Group chat';
+
+  @override
+  String get socChallenge => 'Challenge';
+
+  @override
+  String get socChallengeNew => 'Start a challenge';
+
+  @override
+  String get socChallengeEnd => 'End challenge';
+
+  @override
+  String get socChallengeEndBody => 'The scores of this challenge are cleared for everyone.';
+
+  @override
+  String get socChallengeReplace => 'Start a new one';
+
+  @override
+  String socChallengeReach(String goal) {
+    return 'Reach $goal';
+  }
+
+  @override
+  String socChallengeMost(String metric) {
+    return 'Most: $metric';
+  }
+
+  @override
+  String socChallengeUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
+  String socChallengeOver(String day) {
+    return 'Ended $day';
+  }
+
+  @override
+  String get socChallengeKindReach => 'Reach a target';
+
+  @override
+  String get socChallengeKindMost => 'Do the most';
+
+  @override
+  String get socChallengeTarget => 'Target for each person';
+
+  @override
+  String socChallengeWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n weeks', one: '1 week');
+    return '$_temp0';
+  }
+
+  @override
+  String get socChallengeStart => 'Start';
+
+  @override
+  String socNumWorkouts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '1 workout');
+    return '$_temp0';
+  }
+
+  @override
+  String socNumMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
+  String socNumKm(String n) {
+    return '$n km';
+  }
+
+  @override
+  String socNumDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get socChatHint => 'Write a message';
+
+  @override
+  String get socSend => 'Send';
+
+  @override
+  String get socChatEmpty => 'Say hello. A few kind words go a long way.';
+
+  @override
+  String get socChatNote => 'New messages arrive while the app is open.';
+
+  @override
+  String get socChatEnded => 'This chat has ended.';
+
+  @override
+  String get socChatEarlier => 'Earlier messages';
+
+  @override
+  String get socChatFailed => 'Not sent. Tap to try again.';
+
+  @override
+  String get socChatSending => 'Sending';
+
+  @override
+  String get socChatDelete => 'Delete message';
+
+  @override
+  String get socChatCopy => 'Copy text';
+
+  @override
+  String get socFormer => 'Former member';
+
+  @override
+  String get socSettings => 'Friends settings';
+
+  @override
+  String get socShareWith => 'Share with friends and groups';
+
+  @override
+  String get socProfile => 'Name and colour';
+
+  @override
+  String get socCodeNew => 'Get a new code';
+
+  @override
+  String get socCodeNewBody => 'The old code stops working. Your friends stay.';
+
+  @override
+  String get socSignOut => 'Sign out';
+
+  @override
+  String get socSignOutBody => 'Your friends stay. Sign in again to come back.';
+
+  @override
+  String get socDelete => 'Delete my account';
+
+  @override
+  String get socDeleteTitle => 'Delete your friends account?';
+
+  @override
+  String get socDeleteBody =>
+      'This removes your name, numbers, messages, friends and groups from the internet, for good. Reports you sent are kept. Your workouts stay on this phone.';
+
+  @override
+  String get socDeleted => 'Your account is deleted.';
+
+  @override
+  String get socErrOffline => 'No connection. Try again when you are online.';
+
+  @override
+  String get socErrBusy => 'Friends is very busy today. Please try again later.';
+
+  @override
+  String get socErrSetup =>
+      'Friends is not set up correctly yet. Please tell the person who runs StrideLift.';
+
+  @override
+  String get socErrCode => 'No one uses this code. Please check it.';
+
+  @override
+  String get socErrOwnCode => 'That is your own code.';
+
+  @override
+  String get socErrAlready => 'You already have this one.';
+
+  @override
+  String get socErrFull => 'This group is full or closed, or the code has changed.';
+
+  @override
+  String get socErrMany => 'You have reached the limit.';
+
+  @override
+  String get socErrDenied => 'That did not work. It may have changed in the meantime.';
+
+  @override
+  String get socErrAccount => 'Please choose the Google account you joined with.';
+
+  @override
+  String get socErrFailed => 'Something went wrong. Please try again.';
+
+  @override
   String get homeMore => 'More';
 
   @override
@@ -11705,6 +14412,191 @@ class AppLocalizationsDe extends AppLocalizations {
   String helpStravaA(String section, String row) {
     return 'Yes, by file: Settings › $section › “$row”. Strava has no free automatic link for small apps, so you upload the file on its website.';
   }
+
+  @override
+  String get tipsTitle => 'Tips and tour';
+
+  @override
+  String get tipsSearch => 'Search tips';
+
+  @override
+  String get tipsNone => 'No tip matches that.';
+
+  @override
+  String get tipsTourAgain => 'Show the tour again';
+
+  @override
+  String get tipsClose => 'Close tip';
+
+  @override
+  String get tipsNext => 'Next';
+
+  @override
+  String get tipsSkip => 'Skip';
+
+  @override
+  String get tipsGotIt => 'Got it';
+
+  @override
+  String tipsStep(int at, int total) {
+    return '$at of $total';
+  }
+
+  @override
+  String get tipsNewTitle => 'What\'s new';
+
+  @override
+  String get tipsNewSub => 'Tap one to try it.';
+
+  @override
+  String get tipsTopicStart => 'Getting started';
+
+  @override
+  String get tipsTopicTrain => 'Training';
+
+  @override
+  String get tipsTopicFood => 'Food';
+
+  @override
+  String get tipsTopicBody => 'Progress and wellbeing';
+
+  @override
+  String get tipsTopicMore => 'More';
+
+  @override
+  String get helpTipsQ => 'Can I see the tips and tour again?';
+
+  @override
+  String get helpTipsA => 'Yes. Tips and tour lists every tip and can replay the first tour.';
+
+  @override
+  String get tipCalendarTitle => 'Your week';
+
+  @override
+  String get tipCalendarBody => 'See what you did each day. Tap any date to look back or add something.';
+
+  @override
+  String get tipTodayTitle => 'Today\'s plan';
+
+  @override
+  String get tipTodayBody => 'Start today\'s workout here. You can also change it to something else.';
+
+  @override
+  String get tipLogTitle => 'Log in one tap';
+
+  @override
+  String get tipLogBody => 'Add food, water, sleep, mood or weight from these tiles.';
+
+  @override
+  String get tipAddTitle => 'The + button';
+
+  @override
+  String get tipAddBody => 'Start a workout or a run, or log something for yesterday or another day.';
+
+  @override
+  String get tipFoodTabTitle => 'Food';
+
+  @override
+  String get tipFoodTabBody => 'Add your meals and see your total for the day.';
+
+  @override
+  String get tipFoodTitle => 'Log food by name';
+
+  @override
+  String get tipFoodBody => 'Type what you ate to search by name. Many Indian foods are built in.';
+
+  @override
+  String get tipProgressTitle => 'Look back any time';
+
+  @override
+  String get tipProgressBody =>
+      'Your workouts add up here. Check this page weekly to see how far you have come.';
+
+  @override
+  String get tipRunTitle => 'With or without GPS';
+
+  @override
+  String get tipRunBody => 'Press start outdoors to track distance and pace, or log a sport by hand.';
+
+  @override
+  String get tipRoutinesTitle => 'Save your workout';
+
+  @override
+  String get tipRoutinesBody => 'Put your usual exercises in a routine and start it in one tap.';
+
+  @override
+  String get tipSplitTitle => 'Plan your week';
+
+  @override
+  String get tipSplitBody => 'Pick a split, then tap any day to change its muscles, cardio or sport.';
+
+  @override
+  String get tipExercisesTitle => 'Not sure how to do one?';
+
+  @override
+  String get tipExercisesBody => 'Open any exercise to see the steps and the muscles it works.';
+
+  @override
+  String get tipSleepTitle => 'Sleep and mood';
+
+  @override
+  String get tipSleepBody => 'Log last night and how you feel. After a few days you will see patterns.';
+
+  @override
+  String get tipPastTitle => 'Log any day';
+
+  @override
+  String get tipPastBody => 'Forgot something? Tap +, then Yesterday or Other day.';
+
+  @override
+  String get tipMoveTitle => 'Did a different workout?';
+
+  @override
+  String get tipMoveBody => 'Log it, then use Move on today\'s card to keep the planned one for a free day.';
+
+  @override
+  String get tipWarmTitle => 'Warm up and cool down';
+
+  @override
+  String get tipWarmBody => 'The buttons on today\'s card guide you through both, step by step.';
+
+  @override
+  String get tipFriendsTitle => 'Train with friends';
+
+  @override
+  String get tipFriendsBody => 'Add friends with a code, compare your week and cheer each other on.';
+
+  @override
+  String get tipPlanTitle => 'Calories made for you';
+
+  @override
+  String get tipPlanBody => 'Answer a few questions and get a daily target that fits your goal.';
+
+  @override
+  String get tipNudgeTitle => 'A nudge when you want one';
+
+  @override
+  String get tipNudgeBody => 'Choose how often you get a kind message. Settings, then Alerts.';
+
+  @override
+  String get tipRunPhotoTitle => 'Photos on the run';
+
+  @override
+  String get tipRunPhotoBody =>
+      'Tap the camera while you record. The photos stay with that run and in your profile.';
+
+  @override
+  String get tipMedalsTitle => '60 new medals';
+
+  @override
+  String get tipMedalsBody => 'See which three you are closest to.';
+
+  @override
+  String get tipHealthTitle => 'Connect your health apps';
+
+  @override
+  String get tipHealthBody =>
+      'Bring in steps, sleep and workouts from Samsung Health and others. Open Run & sports to connect.';
 
   @override
   String get startMusclesPast => 'What did you train?';
