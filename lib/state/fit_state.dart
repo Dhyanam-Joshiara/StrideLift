@@ -24,6 +24,7 @@ import '../models/week_streak.dart';
 import '../models/circuit.dart';
 import '../models/day_clock.dart';
 import '../models/measure.dart';
+import '../models/next_set_advice.dart';
 import '../models/note.dart';
 import '../models/nutrition.dart';
 import '../models/insights.dart';
@@ -87,6 +88,7 @@ part 'measures_state.dart';
 part 'moments_state.dart';
 part 'motivation_state.dart';
 part 'notes_state.dart';
+part 'next_set_state.dart';
 part 'nutrition_state.dart';
 part 'places_state.dart';
 part 'recovery_state.dart';
@@ -105,7 +107,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, TrainingState, WorkoutState, MotivationState, ChallengeState, CareState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, TrainingState, WorkoutState, MotivationState, ChallengeState, CareState, NextSetState {
   FitState() {
     setLoad = loadOf;
   }

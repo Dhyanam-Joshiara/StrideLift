@@ -16,6 +16,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
 
   int planMinutes = 40;
   bool setHints = true;
+  bool weightHints = true;
   int idleMinutes = 45;
   final Map<String, ({DateTime at, List<String> slots})> leftovers = {};
 
@@ -43,6 +44,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   Map<String, dynamic> trainingJson() => {
         'min': planMinutes,
         'hints': setHints,
+        if (!weightHints) 'weightHints': false,
         'idle': idleMinutes,
         if (trained != null) 'trained': trained,
         if (leftovers.isNotEmpty)
@@ -55,6 +57,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     final j = raw is Map ? raw : const {};
     planMinutes = planChoices.contains(j['min']) ? j['min'] as int : 40;
     setHints = j['hints'] != false;
+    weightHints = j['weightHints'] != false;
     idleMinutes = idleChoices.contains(j['idle']) ? j['idle'] as int : 45;
     trained = trainedAnswers.contains(j['trained']) ? j['trained'] as String : null;
     leftovers.clear();
@@ -79,6 +82,12 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
 
   void toggleSetHints() {
     setHints = !setHints;
+    _persist();
+    notifyListeners();
+  }
+
+  void toggleWeightHints() {
+    weightHints = !weightHints;
     _persist();
     notifyListeners();
   }

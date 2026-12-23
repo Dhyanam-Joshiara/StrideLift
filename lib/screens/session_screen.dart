@@ -36,6 +36,7 @@ import '../widgets/timer_panel.dart' show clockLabel;
 import '../widgets/track_lanes.dart';
 import '../widgets/mobility_sheet.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/weight_hint.dart';
 import '../widgets/workout_notes.dart';
 import 'exercises_screen.dart';
 import 'tool_detail_screen.dart';
@@ -292,7 +293,8 @@ class SessionScreen extends StatelessWidget {
     final warmUp = warm && !locked;
     final coach = ex != null && _coaches(ex);
     final rows = math.min(3, ex?.sets.length ?? 0) * (tight ? 52.0 : 60.0);
-    final free = room - 236 - 72 * scale - rows - (warmUp && !tight ? 64 : 0) - (coach ? 52 * scale : 0);
+    final hint = ex != null && !locked && _hints(exIdx);
+    final free = room - 236 - 72 * scale - rows - (warmUp && !tight ? 64 : 0) - (coach ? 52 * scale : 0) - (hint ? 150 * scale : 0);
     final demo = ex == null
         ? 'off'
         : fit.demoSize == 'large' && free < 100
@@ -341,7 +343,11 @@ class SessionScreen extends StatelessWidget {
               else
                 _exerciseTitle(gc, ex, tight),
               const SizedBox(height: 4),
-              _exerciseExtras(context, gc, ex, locked, tight),
+              _exerciseExtras(context, gc, ex, locked, tight, hint),
+              if (hint) ...[
+                const SizedBox(height: 12),
+                WeightHintCard(exIdx, key: ValueKey('hint-${ex.id}')),
+              ],
               if (demo == 'large') ...[
                 const SizedBox(height: 12),
                 picture(free.clamp(100, 170)),
@@ -627,6 +633,11 @@ class SessionScreen extends StatelessWidget {
           ),
           if (coach)
             Padding(padding: const EdgeInsets.fromLTRB(8, 8, 8, 0), child: _firstTimeLine(gc, ex)),
+          if (!locked && _hintSpot(s) == i && _hints(i))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
+              child: WeightHintCard(i, key: ValueKey('hint-${ex.id}'), flat: true),
+            ),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
@@ -1151,7 +1162,14 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  Widget _exerciseExtras(BuildContext context, GymColors gc, SessionExercise? ex, bool locked, bool tight) {
+  bool _hints(int exIdx) => !fit.idleAsking && fit.leftoverAsk.isEmpty && WeightHintCard.shows(exIdx);
+
+  int _hintSpot(WorkoutSession s) {
+    final here = s.currentIndex.clamp(0, math.max(0, s.exercises.length - 1)).toInt();
+    return s.exercises.isEmpty || s.exercises[here].hasUndone ? here : fit.pendingAfter(here) ?? here;
+  }
+
+  Widget _exerciseExtras(BuildContext context, GymColors gc, SessionExercise? ex, bool locked, bool tight, bool hint) {
     final def = ex == null ? null : fit.exerciseById(ex.id);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1188,7 +1206,7 @@ class SessionScreen extends StatelessWidget {
           const SizedBox(height: 8),
           LastSetNotes(exerciseId: ex.id, nth: fit.nthInSession(ex)),
         ],
-        if (ex != null && fit.lastSummaryFor(ex.id, fit.nthInSession(ex)) != null) ...[
+        if (ex != null && !(hint && fit.hintFor(fit.session!.currentIndex) != null) && fit.lastSummaryFor(ex.id, fit.nthInSession(ex)) != null) ...[
           const SizedBox(height: 10),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -1205,7 +1223,7 @@ class SessionScreen extends StatelessWidget {
               Icon(PhosphorIconsRegular.caretRight, size: 11, color: gc.textTertiary),
             ]),
           ),
-          if (fit.nextTargetLabel(ex.id) != null) _nextRow(gc, ex.id),
+          if (!fit.hintSpeaksFor(ex.id) && fit.nextTargetLabel(ex.id) != null) _nextRow(gc, ex.id),
         ],
       ],
     );

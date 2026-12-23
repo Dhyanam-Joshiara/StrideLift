@@ -127,6 +127,10 @@ class WorkoutSession {
   DateTime? askedAt;
   bool autoEnded = false;
   List<String> leftFrom = const [];
+  int? energy;
+  bool energySkipped = false;
+  final Set<String> hintsDone = {};
+  final Set<String> hintsUsed = {};
 
   int? get restRemaining {
     final frozen = restFrozen;
@@ -164,6 +168,10 @@ class WorkoutSession {
         if (quietFrom != null) 'qf': quietFrom!.toIso8601String(),
         if (askedAt != null) 'qa': askedAt!.toIso8601String(),
         if (leftFrom.isNotEmpty) 'lf': leftFrom,
+        if (energy != null) 'en': energy,
+        if (energySkipped) 'es': true,
+        if (hintsDone.isNotEmpty) 'hd': hintsDone.toList(),
+        if (hintsUsed.isNotEmpty) 'hu': hintsUsed.toList(),
       };
 
   factory WorkoutSession.fromJson(Map<String, dynamic> j) => WorkoutSession()
@@ -187,5 +195,9 @@ class WorkoutSession {
     ..lastDoneElapsed = (j['le'] as num?)?.toInt()
     ..quietFrom = DateTime.tryParse((j['qf'] as String?) ?? '')
     ..askedAt = DateTime.tryParse((j['qa'] as String?) ?? '')
-    ..leftFrom = ((j['lf'] as List?) ?? const []).whereType<String>().toList();
+    ..leftFrom = ((j['lf'] as List?) ?? const []).whereType<String>().toList()
+    ..energy = (j['en'] as num?)?.toInt().clamp(1, 5)
+    ..energySkipped = j['es'] == true
+    ..hintsDone.addAll(((j['hd'] as List?) ?? const []).whereType<String>())
+    ..hintsUsed.addAll(((j['hu'] as List?) ?? const []).whereType<String>());
 }

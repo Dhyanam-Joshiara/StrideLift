@@ -2787,6 +2787,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         entry.stars = rated.stars;
         entry.strain = rated.strain;
       }
+      entry.energy ??= s.energy;
       _checkInBefore = null;
       sessions.add(entry);
       sessions.sort((a, b) => a.date.compareTo(b.date));
