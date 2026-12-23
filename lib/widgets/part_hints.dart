@@ -196,11 +196,14 @@ class _PartPick extends StatelessWidget {
             child: Container(
               constraints: const BoxConstraints(minHeight: 44, minWidth: 64, maxWidth: 110),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              alignment: Alignment.center,
               decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(12)),
-              child: Text(action,
-                  textAlign: TextAlign.center,
-                  style: AppTheme.f(13, weight: FontWeight.w800, color: gc.onEmber, height: 1.2)),
+              child: Center(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: Text(action,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(13, weight: FontWeight.w800, color: gc.onEmber, height: 1.2)),
+              ),
             ),
           ),
         ),

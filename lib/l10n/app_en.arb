@@ -664,7 +664,7 @@
   "partNextTitle": "Next time",
   "partNextBody": "The {missing} got little work in the last 7 days. Add one next time?",
   "@partNextBody": {"placeholders": {"missing": {"type": "String"}}},
-  "partNextAdd": "Add next time",
+  "partNextAdd": "Add",
   "partNextSaved": "{name} will be in your next {muscle} workout. You can take it out there.",
   "@partNextSaved": {"placeholders": {"name": {"type": "String"}, "muscle": {"type": "String"}}},
   "partUndo": "Undo",
