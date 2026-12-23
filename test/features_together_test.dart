@@ -242,4 +242,15 @@ void main() {
     expect(find.byType(AwardSummary), findsNothing);
     await close(tester);
   });
+
+  test('no food nudges while fasting for Ramadan', () {
+    fit.nudgeTopics
+      ..clear()
+      ..add(NudgeTopic.food);
+    final now = DateTime(2026, 3, 4, 7);
+    expect(planNudges(snapshotOf(fit, now)).where((n) => n.kind == NudgeKind.general), isNotEmpty);
+    fit.ramadan = true;
+    expect(planNudges(snapshotOf(fit, now)).where((n) => n.kind == NudgeKind.general), isEmpty);
+    fit.ramadan = false;
+  });
 }
