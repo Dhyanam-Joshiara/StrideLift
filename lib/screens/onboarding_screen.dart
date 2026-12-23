@@ -16,6 +16,7 @@ import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
 import '../services/guide.dart';
 import '../services/local_store.dart';
+import '../services/own_backup.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -27,6 +28,7 @@ import '../widgets/body_map.dart';
 import '../widgets/entrance.dart';
 import '../widgets/keyboard_guard.dart';
 import '../widgets/more_below.dart';
+import '../widgets/own_backup_sheet.dart' show bringBackFromFile;
 import '../widgets/photo_source_sheet.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/speed_panel.dart';
@@ -628,6 +630,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ? _promise(gc, PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
                           : _promise(gc, PhosphorIconsRegular.shieldCheck, t.fullyOffline, t.fullyOfflineWhy),
                       _promise(gc, PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
+                      if (OwnBackup.instance.supported) _usedBefore(gc),
                     ]),
                   ),
                 ),
@@ -677,7 +680,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5)),
                 ),
               ),
-              const SizedBox(height: 22),
+              if (OwnBackup.instance.supported)
+                _in(3, Align(alignment: AlignmentDirectional.centerStart, child: _usedBefore(gc)))
+              else
+                const SizedBox(height: 22),
               _in(
                 4,
                 _group(gc, [
@@ -705,6 +711,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       )),
     );
   }
+
+  Widget _usedBefore(GymColors gc) =>
+      Transform.translate(
+        offset: const Offset(-8, 0),
+        child: LinkButton(t.bkUsedBefore, onTap: () => bringBackFromFile(context)),
+      );
 
   Widget _promise(GymColors gc, IconData icon, String title, String why) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

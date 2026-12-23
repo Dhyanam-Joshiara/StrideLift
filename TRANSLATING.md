@@ -4,6 +4,11 @@ All the app's text lives in one file per language, inside
 [`lib/l10n`](lib/l10n). English is [`app_en.arb`](lib/l10n/app_en.arb) and the
 rest follow the same name: `app_es.arb`, `app_de.arb`, `app_ja.arb`…
 
+**For now the app shows English only.** All language files stay. The switch is
+`kEnglishOnly` in [`lib/language_config.dart`](lib/language_config.dart): set it
+to `false` and the languages, their settings and the Android texts in
+`android/app/src/main/res-languages` are back.
+
 ## Fix or finish a language
 
 1. Open your language's file, for example `lib/l10n/app_fr.arb`.

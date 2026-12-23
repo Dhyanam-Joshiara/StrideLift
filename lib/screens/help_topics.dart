@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../l10n/l10n.dart';
 import '../services/nfc_tags.dart';
+import '../services/own_backup.dart';
 import '../state/fit_state.dart';
 import '../widgets/ui_kit.dart';
 import 'settings_screen.dart';
@@ -51,7 +52,11 @@ List<HelpTopic> helpTopics() {
     HelpTopic('dayOff', t.helpDayOffQ, t.helpDayOffA, go: fit.goHome),
     HelpTopic('lb', t.helpLbQ, t.helpLbA(t.exerciseUnitSwitch('lb'))),
     HelpTopic('import', t.helpImportQ, t.helpImportA(s('data'), t.importFromApp), section: 'data', row: t.importFromApp),
-    HelpTopic('phone', t.helpPhoneQ, t.helpPhoneA(s('data'), t.importBackup), section: 'data', row: t.exportBackup),
+    if (OwnBackup.instance.supported) ...[
+      HelpTopic('phone', t.helpPhoneQ, t.bkHelpPhoneA(s('data'), t.bkUsedBefore), section: 'data', row: t.bkTitle),
+      HelpTopic('gone', t.bkHelpGoneQ, t.bkHelpGoneA(t.bkUsedBefore), section: 'data', row: t.bkTitle),
+    ] else
+      HelpTopic('phone', t.helpPhoneQ, t.helpPhoneA(s('data'), t.importBackup), section: 'data', row: t.exportBackup),
     HelpTopic('slow', t.helpSlowQ, t.helpSlowA(s('general'), t.perfSetting, t.perfLite),
         section: 'general', row: t.perfSetting),
     HelpTopic(

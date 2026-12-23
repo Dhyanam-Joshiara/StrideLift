@@ -4,10 +4,12 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../services/app_updater.dart';
 import '../services/guide.dart';
+import '../services/own_backup.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'challenge_text.dart';
+import 'liquid_notch.dart' show showNotchToast;
 import 'motivation_sheet.dart' show nudgeAskDue;
 import 'ui_kit.dart';
 
@@ -20,17 +22,42 @@ class HomeMotivationCards extends StatelessWidget {
   Widget build(BuildContext context) {
     final u = updater ?? AppUpdater.instance;
     return ListenableBuilder(
-      listenable: Listenable.merge([fit, u, Guide.instance]),
+      listenable: Listenable.merge([fit, u, Guide.instance, OwnBackup.instance]),
       builder: (context, _) {
         final waiting = !fit.onboarded ||
             nudgeAskDue ||
             u.offer ||
             (Guide.instance.active && Guide.instance.hintFor('home') != null);
         if (waiting) return const SizedBox.shrink();
-        final card = _challenge(context);
+        final card = _backup(context) ?? _challenge(context);
         return card == null ? const SizedBox.shrink() : Padding(padding: const EdgeInsets.only(bottom: 14), child: card);
       },
     );
+  }
+
+  Widget? _backup(BuildContext context) {
+    final b = OwnBackup.instance;
+    if (b.askDue) {
+      return _card(context,
+          icon: PhosphorIconsRegular.shieldCheck,
+          title: t.bkAskHome,
+          closeLabel: t.motAskNo,
+          onClose: b.declineAsk,
+          onTap: () async {
+            final host = Navigator.of(context).context;
+            if (!await b.askAccess() && host.mounted) showNotchToast(host, t.bkDenied, subtitle: t.bkDeniedHint);
+          });
+    }
+    if (!b.staleDue) return null;
+    return _card(context,
+        icon: PhosphorIconsRegular.shieldCheck,
+        title: b.lastAt == null ? t.bkStaleHomeNever : t.bkStaleHome(t.dayAndMonth(b.lastAt!)),
+        closeLabel: t.tipsClose,
+        onClose: b.closeStale,
+        onTap: () {
+          b.closeStale();
+          fit.pushRoute('preferences/data');
+        });
   }
 
   Widget? _challenge(BuildContext context) {

@@ -23,6 +23,7 @@ import 'services/local_store.dart';
 import 'services/media_store.dart';
 import 'services/app_icon.dart';
 import 'services/nfc_tags.dart';
+import 'services/own_backup.dart';
 import 'services/graphics_mode.dart';
 import 'services/heart_rate.dart';
 import 'services/rest_alarm.dart';
@@ -82,6 +83,7 @@ Future<void> main() async {
   NutritionWidgets.watch(HomeWidgetBridge.update);
   AutoBackup.instance.init();
   DriveBackup.instance.init();
+  await OwnBackup.instance.init();
   Guide.instance.init();
   ProgressReports.instance.init();
   Social.instance.init();

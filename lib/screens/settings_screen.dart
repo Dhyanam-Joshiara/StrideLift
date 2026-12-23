@@ -16,6 +16,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../brand.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
+import '../language_config.dart';
 import '../models/profile.dart';
 import '../services/route_import.dart';
 import '../widgets/activity_guide.dart';
@@ -25,6 +26,7 @@ import '../services/graphics_mode.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
 import '../services/drive_backup.dart';
+import '../services/own_backup.dart';
 import '../services/backup_zip.dart';
 import '../services/fit_file.dart';
 import '../services/gpx_file.dart';
@@ -53,6 +55,7 @@ import '../widgets/quick_tiles_sheet.dart';
 import '../widgets/watch_sheet.dart';
 import '../widgets/auto_backup_sheet.dart';
 import '../widgets/drive_backup_sheet.dart';
+import '../widgets/own_backup_sheet.dart';
 import '../widgets/body_rulers.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
@@ -169,7 +172,7 @@ class SettingsScreen extends StatelessWidget {
                     fit.setThemePref,
                     hint: t.themeAutoHint,
                   ),
-                  GestureDetector(
+                  if (!englishOnly) GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _editLanguage(context),
                     child: _prefRow(
@@ -632,7 +635,7 @@ class SettingsScreen extends StatelessWidget {
                         hint: t.voiceSettingHint,
                         badge: BetaTag(t.sectionBeta, small: true)),
                   ),
-                  if (fit.voiceCoach)
+                  if (fit.voiceCoach && !englishOnly)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => _editVoiceLanguage(context),
@@ -1099,8 +1102,13 @@ class SettingsScreen extends StatelessWidget {
               if (fit.routesOn) (PhosphorIconsRegular.mapTrifold, t.importRoute, () => importRoutes(context)),
               (PhosphorIconsRegular.fileCsv, t.exportCsv, () => _exportCsv(context)),
               (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
-              (PhosphorIconsRegular.fileZip, t.exportBackup, () => _exportBackup(context)),
-              (PhosphorIconsRegular.downloadSimple, t.importBackup, () => _importBackup(context)),
+              if (OwnBackup.instance.supported)
+                (PhosphorIconsRegular.shieldCheck, t.bkTitle,
+                    () => showOwnBackupSheet(context, onShare: () => _exportBackup(context)))
+              else ...[
+                (PhosphorIconsRegular.fileZip, t.exportBackup, () => _exportBackup(context)),
+                (PhosphorIconsRegular.downloadSimple, t.importBackup, () => _importBackup(context)),
+              ],
               if (DriveBackup.instance.supported)
                 (PhosphorIconsRegular.cloudArrowUp, t.driveTitle, () => showDriveBackupSheet(context)),
               if (AutoBackup.instance.supported)
@@ -1109,7 +1117,7 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.export, t.stravaRow, () => showStravaSheet(context)),
               (PhosphorIconsRegular.barbell, t.clearWorkouts, () => _clearWorkouts(context)),
               (PhosphorIconsRegular.trash, t.resetData, () => _resetAll(context)),
-          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (DriveBackup.instance.supported ? 1 : 0) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
+          ], danger: (AutoBackup.instance.supported ? 6 : 5) - (OwnBackup.instance.supported ? 1 : 0) + (DriveBackup.instance.supported ? 1 : 0) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
         ];
       default:
         return [
@@ -1170,7 +1178,7 @@ class SettingsScreen extends StatelessWidget {
     return [
       _Category('general', PhosphorIconsRegular.slidersHorizontal, _sectionTitle('general'), [
         (t.theme, PhosphorIconsRegular.moon),
-        (t.languageLabel, PhosphorIconsRegular.translate),
+        if (!englishOnly) (t.languageLabel, PhosphorIconsRegular.translate),
         (t.unitsLabel, PhosphorIconsRegular.scales),
         (t.weekStartSetting, PhosphorIconsRegular.calendarBlank),
         (t.dayStartSetting, PhosphorIconsRegular.moonStars),
@@ -1254,8 +1262,11 @@ class SettingsScreen extends StatelessWidget {
       _Category('data', PhosphorIconsRegular.database, _sectionTitle('data'), [
         (t.exportCsv, PhosphorIconsRegular.fileCsv),
         (t.reportTitle, PhosphorIconsRegular.fileText),
-        (t.exportBackup, PhosphorIconsRegular.fileZip),
-        (t.importBackup, PhosphorIconsRegular.downloadSimple),
+        if (OwnBackup.instance.supported) (t.bkTitle, PhosphorIconsRegular.shieldCheck)
+        else ...[
+          (t.exportBackup, PhosphorIconsRegular.fileZip),
+          (t.importBackup, PhosphorIconsRegular.downloadSimple),
+        ],
         if (DriveBackup.instance.supported) (t.driveTitle, PhosphorIconsRegular.cloudArrowUp),
         (t.autoBackup, PhosphorIconsRegular.clockCounterClockwise),
         if (WatchLink.instance.available) (t.watchRow, PhosphorIconsRegular.watch),
@@ -1661,11 +1672,12 @@ class SettingsScreen extends StatelessWidget {
     final ok = await askConfirm(
       context,
       title: t.resetTitle,
-      body: t.resetBody,
+      body: OwnBackup.instance.supported ? '${t.resetBody} ${t.bkResetNote}' : t.resetBody,
       confirmLabel: t.resetConfirm,
     );
     if (!ok) return;
     fit.resetAllData();
+    if (OwnBackup.instance.supported) unawaited(OwnBackup.instance.forget());
     final sync = AutoBackup.instance;
     if (sync.mode == AutoBackupMode.sync) sync.setMode(AutoBackupMode.off);
     sync.forgetHistory();

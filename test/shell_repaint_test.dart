@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/language_config.dart';
 import 'package:gymmane/widgets/glass.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -10,6 +11,7 @@ import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  englishOnlyForTests = false;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() async {

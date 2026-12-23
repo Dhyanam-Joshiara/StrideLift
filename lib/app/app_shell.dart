@@ -23,7 +23,6 @@ import '../screens/measures_screen.dart';
 import '../screens/note_edit_screen.dart';
 import '../screens/notes_screen.dart';
 import '../screens/nutrition_screen.dart';
-import '../screens/onboarding_screen.dart';
 import '../screens/places_screen.dart';
 import '../screens/plan_import_sheet.dart';
 import '../screens/progress_screen.dart';
@@ -51,6 +50,7 @@ import '../screens/timeline_screen.dart';
 import '../screens/tool_detail_screen.dart';
 import '../screens/tools_screen.dart';
 import '../screens/train_screen.dart';
+import '../screens/welcome_back_screen.dart';
 import '../screens/wellness_screen.dart';
 import '../screens/workout_view_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
@@ -63,6 +63,7 @@ import '../widgets/tour_target.dart';
 import '../services/auto_backup.dart';
 import '../services/run_tracker.dart';
 import '../services/drive_backup.dart';
+import '../services/own_backup.dart';
 import '../services/device_kind.dart';
 import '../services/health_steps.dart';
 import '../services/idle_check.dart';
@@ -562,6 +563,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       Motivation.instance.sync();
       AutoBackup.instance.onLeave();
       DriveBackup.instance.onLeave();
+      OwnBackup.instance.onLeave();
     }
     if (state == AppLifecycleState.resumed) {
       AutoBackup.instance.onBack();
@@ -587,7 +589,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       animation: fit,
       builder: (context, _) {
         if (!fit.onboarded) {
-          return const OnboardingScreen();
+          return const FirstPage();
         }
         final wide = DesktopScope.wideFor(MediaQuery.sizeOf(context).width);
         final parked = fit.sessionParked && fit.showNav && !wide;

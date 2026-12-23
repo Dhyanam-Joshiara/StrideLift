@@ -14,10 +14,14 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+val englishOnly = rootProject.file("../lib/language_config.dart").readText().contains("kEnglishOnly = true")
+
 android {
     namespace = "com.gymmane.app"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
+
+    if (!englishOnly) sourceSets.getByName("main").res.srcDir("src/main/res-languages")
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

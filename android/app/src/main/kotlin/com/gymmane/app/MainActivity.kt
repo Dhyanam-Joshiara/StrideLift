@@ -234,6 +234,7 @@ class MainActivity : FlutterActivity() {
         HealthBridge.attach(this, MethodChannel(messenger, HealthBridge.CHANNEL))
         LibrePodsBridge.attach(this, MethodChannel(messenger, LibrePodsBridge.CHANNEL))
         BackupBridge.attach(this, MethodChannel(messenger, BackupBridge.CHANNEL))
+        OwnBackupBridge.attach(this, MethodChannel(messenger, OwnBackupBridge.CHANNEL))
         SoundBridge.attach(this, MethodChannel(messenger, SoundBridge.CHANNEL))
         AppIconBridge.attach(this, MethodChannel(messenger, AppIconBridge.CHANNEL))
         NfcBridge.attach(this, MethodChannel(messenger, NfcBridge.CHANNEL))
@@ -355,12 +356,14 @@ class MainActivity : FlutterActivity() {
             return
         }
         if (BackupBridge.onActivityResult(this, requestCode, resultCode, data)) return
+        if (OwnBackupBridge.onActivityResult(this, requestCode, resultCode, data)) return
         if (StrapBridge.onActivityResult(requestCode, resultCode, data)) return
         super.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         if (HealthBridge.onPermissionResult(requestCode, grantResults)) return
+        if (OwnBackupBridge.onPermissionResult(requestCode, grantResults)) return
         if (WatchLinkBridge.onPermissionResult(requestCode, grantResults)) return
         if (HeartBridge.onPermissionResult(requestCode, grantResults)) return
         if (StrapBridge.onPermissionResult(requestCode, grantResults)) return
