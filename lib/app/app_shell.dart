@@ -56,6 +56,7 @@ import '../screens/workout_view_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
 import '../services/app_updater.dart';
 import '../services/guide.dart';
+import '../services/progress_reports.dart';
 import '../widgets/guide_host.dart';
 import '../widgets/tip_cards.dart';
 import '../widgets/tour_target.dart';
@@ -475,6 +476,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   bool get _partyBlocked =>
       _noParty.contains(fit.route) ||
       Guide.instance.dueOnRoute(fit.route) ||
+      (fit.route == 'home' && ProgressReports.instance.due != null) ||
       Guide.instance.closeTour != null ||
       glassOpen.value > 0 ||
       sheetRecede.value > 0.01 ||

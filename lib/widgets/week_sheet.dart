@@ -121,15 +121,16 @@ String weekShareText(WeekSummary w) => [
       for (final r in weekRows(w)) '${r.$1}: ${r.$2}',
     ].join('\n');
 
-Future<void> showWeekSheet(BuildContext context) {
-  final week = weekSummary(shiftDays(fit.weekStartDate, -7));
+Future<void> showWeekSheet(BuildContext context, {DateTime? from, VoidCallback? onShare}) {
+  final last = shiftDays(fit.weekStartDate, -7);
+  final week = weekSummary(from ?? last);
   return showAppSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (sheet) {
       final gc = sheet.gc;
-      final planned = weekPlanned();
+      final planned = week.from == last ? weekPlanned() : const <(String, String)>[];
       return AppSheet(children: [
         SheetTitle(t.wkTitle, subtitle: '${t.shortDate(week.from)} - ${t.shortDate(shiftDays(week.from, 6))}'),
         const SizedBox(height: 18),
@@ -143,7 +144,7 @@ Future<void> showWeekSheet(BuildContext context) {
         const SizedBox(height: 18),
         PrimaryButton(
           label: t.chShare,
-          onTap: () => unawaited(SharePlus.instance.share(ShareParams(text: weekShareText(week)))),
+          onTap: onShare ?? () => unawaited(SharePlus.instance.share(ShareParams(text: weekShareText(week)))),
         ),
       ]);
     },

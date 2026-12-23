@@ -12,6 +12,8 @@ import '../models/exercise.dart' show exerciseName;
 import '../models/workout.dart';
 import '../services/food_library.dart' show foldText;
 import '../services/media_store.dart';
+import '../services/progress_reports.dart';
+import '../widgets/progress_report_view.dart';
 import '../state/fit_state.dart';
 import '../widgets/weight_check.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
@@ -84,6 +86,7 @@ class ProgressScreen extends StatelessWidget {
       TourTarget('progress-body', child: _MuscleMapCard()),
       if (fit.sessions.isNotEmpty) MuscleRadarCard(),
       ..._blocks(context, gc, bw, split, prs),
+      ?_reports(),
       if (fit.sessions.isNotEmpty && _missing.isNotEmpty) _setupCard(context, gc),
     ];
     if (DesktopScope.of(context)) {
@@ -144,6 +147,7 @@ class ProgressScreen extends StatelessWidget {
               const SizedBox(height: 12),
               block,
             ],
+            if (_reports() case final reports?) ...[const SizedBox(height: 12), reports],
             if (fit.sessions.isNotEmpty && _missing.isNotEmpty) ...[
               const SizedBox(height: 12),
               _setupCard(context, gc),
@@ -152,6 +156,11 @@ class ProgressScreen extends StatelessWidget {
       ),
       ),
     );
+  }
+
+  Widget? _reports() {
+    final periods = ProgressReports.instance.periods();
+    return periods.isEmpty ? null : TourTarget('progress-reports', child: MyReportsCard(periods));
   }
 
   Widget _headerActions(BuildContext context, GymColors gc) {

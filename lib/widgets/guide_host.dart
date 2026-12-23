@@ -6,9 +6,11 @@ import '../catalog/tips.dart';
 import '../models/nutrition.dart' show Tracker;
 import '../services/app_updater.dart';
 import '../services/guide.dart';
+import '../services/progress_reports.dart';
 import '../services/run_tracker.dart';
 import '../state/fit_state.dart';
 import 'glass.dart';
+import 'progress_report_view.dart';
 import 'tip_cards.dart';
 import 'tour_layer.dart';
 import 'tour_target.dart';
@@ -31,6 +33,7 @@ class GuideHost extends StatefulWidget {
 class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
   final _guide = Guide.instance;
   final _updater = AppUpdater.instance;
+  final _reports = ProgressReports.instance;
   Timer? _wait;
   Timer? _rest;
   DateTime? _left;
@@ -51,6 +54,7 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
     fit.addListener(_changed);
     _guide.addListener(_changed);
     _updater.addListener(_changed);
+    _reports.addListener(_changed);
     RunTracker.instance.addListener(_changed);
     glassShown.addListener(_later);
     glassOpen.addListener(_later);
@@ -66,6 +70,7 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
     fit.removeListener(_changed);
     _guide.removeListener(_changed);
     _updater.removeListener(_changed);
+    _reports.removeListener(_changed);
     RunTracker.instance.removeListener(_changed);
     glassShown.removeListener(_later);
     glassOpen.removeListener(_later);
@@ -112,9 +117,14 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
 
   bool _tourHere(String? place) => place != null && _guide.due(place);
 
+  bool _reportHere(String? place) => place == 'home' && _reports.due != null;
+
   bool get _pending {
     final place = _place;
-    return _tourHere(place) || (place != 'add' && _popHere) || (place == 'home' && _armed && _guide.newsDue);
+    return _tourHere(place) ||
+        (place != 'add' && _popHere) ||
+        (place == 'home' && _armed && _guide.newsDue) ||
+        _reportHere(place);
   }
 
   bool get _blocked {
@@ -124,7 +134,7 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
         widget.held ||
         _rest != null ||
         (life != null && life != AppLifecycleState.resumed) ||
-        (fit.partyDue && !(_place == 'home' && _guide.tourDue)) ||
+        (fit.partyDue && !_tourHere(_place) && !_reportHere(_place)) ||
         (!sheet && (glassOpen.value > 0 || sheetRecede.value > 0.01 || !(ModalRoute.of(context)?.isCurrent ?? true))) ||
         View.of(context).viewInsets.bottom > 0;
   }
@@ -171,13 +181,16 @@ class _GuideHostState extends State<GuideHost> with WidgetsBindingObserver {
       _armed = false;
       _guide.markNews();
       unawaited(showNewsSheet(context, news).then((_) => _changed()));
+    } else if (_reportHere(place)) {
+      final period = _reports.take();
+      if (period != null) unawaited(openProgressReport(context, period).then((_) => _changed()));
     }
   }
 
   bool _present(String id) => switch (id) {
         'food-water' => fit.trackerOn(Tracker.water),
         'progress-records' => fit.personalRecords.isNotEmpty,
-        'progress-reports' => false,
+        'progress-reports' => _reports.periods().isNotEmpty,
         'profile-medals' => fit.gamification,
         _ => true,
       };
