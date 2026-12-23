@@ -289,7 +289,7 @@ void main() {
       await tester.pumpWidget(const GymManeApp());
       await settle();
       expect(find.text(dayLineFor(todayDate())), findsOneWidget);
-      await tester.ensureVisible(find.text(t.motAskTitle));
+      await tester.scrollUntilVisible(find.text(t.motAskTitle), 160, scrollable: find.byType(Scrollable).first);
       await settle();
 
       await tap(find.text(t.motDaily));
