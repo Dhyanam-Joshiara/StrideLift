@@ -52,7 +52,7 @@ void main() {
       fit.sessions.add(lifted(DateTime.now(), push));
       final did = fit.workOf(fit.sessionsOn(todayDate()));
       expect(did.muscles, unorderedEquals(['chest', 'shoulders', 'triceps']));
-      expect(didTitle(did), 'Push');
+      expect(didTitle(did), 'Chest and arms');
       expect(fit.todaySplit, legsShoulders);
     });
 
@@ -266,7 +266,7 @@ void main() {
       await tap(find.widgetWithText(PickChip, t.nutritionYesterday));
       await tap(find.text(t.logTitle));
       expect(find.text(t.longDate(day(-1))), findsOneWidget);
-      await tap(find.widgetWithText(PickChip, 'Push'));
+      await tap(find.widgetWithText(PickChip, t.setPush));
       expect(fit.logDay, day(-1));
       expect(find.text(t.trainLogging(t.longDate(day(-1)))), findsOneWidget);
       fit.closeTrain();
@@ -275,7 +275,7 @@ void main() {
       fit.sessions.add(lifted(DateTime.now(), push));
       fit.goHome();
       await settle();
-      expect(find.text('Push'), findsOneWidget);
+      expect(find.text('Chest and arms'), findsOneWidget);
       await tap(find.text(t.heroMove('Legs + Shoulders', t.weekdayShort(day(1).weekday))));
       expect(fit.splitOn(day(1)), legsShoulders);
 

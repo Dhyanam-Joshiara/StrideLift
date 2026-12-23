@@ -1216,12 +1216,15 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                 ],
                 const SizedBox(height: 16),
                 Center(
-                  child: SegToggle([
-                    SegOption(t.days30, _days == 30, () => setState(() => _days = 30)),
-                    SegOption(t.days90, _days == 90, () => setState(() => _days = 90)),
-                    SegOption(t.days365, _days == 365, () => setState(() => _days = 365)),
-                    SegOption(t.daysAll, _days == 0, () => setState(() => _days = 0)),
-                  ]),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: SegToggle([
+                      SegOption(t.days30, _days == 30, () => setState(() => _days = 30)),
+                      SegOption(t.days90, _days == 90, () => setState(() => _days = 90)),
+                      SegOption(t.days365, _days == 365, () => setState(() => _days = 365)),
+                      SegOption(t.daysAll, _days == 0, () => setState(() => _days = 0)),
+                    ]),
+                  ),
                 ),
                 const SizedBox(height: 16),
                 if (shown.length >= 2)
@@ -1512,7 +1515,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     final sets = week ? fit.muscleSetsThisWeek : fit.muscleSetsOver(_days);
     final heat = week ? fit.muscleHeatThisWeek : fit.muscleHeatOver(_days);
     final focus = _focus;
-    final behind = week ? fit.neglectedThisWeek : fit.neglectedMuscles(_days);
+    final behind = !fit.enoughForIdeas ? const <String>[] : week ? fit.neglectedThisWeek : fit.neglectedMuscles(_days);
 
     return SoftCard(
       radius: 16,
@@ -2128,17 +2131,20 @@ class _StrengthCard extends StatelessWidget {
     ];
   }
 
+  String _best(double ratio) => t.strengthBest(
+      fit.weightLabel(ratio * (fit.latestBodyweight?.kg ?? fit.profile.weightKg)), decimalText(ratio.toStringAsFixed(2)));
+
   Widget _relative(GymColors gc, ({double ratio, int level, double toNext}) rel) {
     return Semantics(
-      label: '${t.timesBodyweight(decimalText(rel.ratio.toStringAsFixed(2)))} · ${strengthLevelName(rel.level)}',
+      label: '${_best(rel.ratio)} · ${strengthLevelName(rel.level)}',
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(children: [
             Expanded(
-              child: Text(t.timesBodyweight(decimalText(rel.ratio.toStringAsFixed(2))),
-                  maxLines: 1,
+              child: Text(_best(rel.ratio),
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
             ),

@@ -10,7 +10,6 @@ import '../models/wellness.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../widgets/check_in.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
@@ -253,7 +252,7 @@ class WellnessScreen extends StatelessWidget {
               Text(
                   [
                     '${at(e.bed)} – ${at(e.wake)}',
-                    if (e.quality != null) checkInWord(e.quality!),
+                    if (e.quality != null) moodWord(e.quality!),
                     ...e.tags.map(sleepTagName),
                   ].join(' · '),
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
@@ -642,13 +641,9 @@ class _SleepSheetState extends State<SleepSheet> {
             style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text)),
       ),
       const SizedBox(height: 14),
-      CheckInRow(
-        icon: PhosphorIconsRegular.star,
-        label: t.wellQuality,
-        value: _quality,
-        color: gc.sage,
-        onPick: (v) => setState(() => _quality = v),
-      ),
+      Text(t.wellQuality, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
+      const SizedBox(height: 8),
+      MoodPicker(value: _quality, onPick: (v) => setState(() => _quality = v == _quality ? null : v)),
       const SizedBox(height: 14),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final tag in {...kSleepTags, ...fit.ownSleepTags, ..._tags})

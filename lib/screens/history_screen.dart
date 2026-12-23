@@ -29,6 +29,7 @@ class HistoryScreen extends StatelessWidget {
       once: false,
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
+        excludeFromSemantics: true,
         onHorizontalDragEnd: (d) {
           final v = d.primaryVelocity ?? 0;
           if (v.abs() < 300) return;

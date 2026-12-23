@@ -426,6 +426,7 @@ class _MedalSpinState extends State<_ArtSpin> with SingleTickerProviderStateMixi
     final shader = _shader;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: true,
       onTap: _flip,
       onPanStart: (_) {
         _wake();

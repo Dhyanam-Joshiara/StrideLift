@@ -94,7 +94,7 @@ void main() {
   });
 
   test('titles stay short', () {
-    expect(musclesTitle(['triceps', 'chest', 'shoulders']), 'Push');
+    expect(musclesTitle(['triceps', 'chest', 'shoulders']), 'Chest and arms');
     expect(musclesTitle(['chest', 'triceps']), 'Chest + Triceps');
     expect(musclesTitle(['chest', 'triceps', 'calves']), 'Chest, Triceps +1');
     expect(splitDayTitle(SplitDay.rest), 'Rest day');
@@ -150,6 +150,8 @@ void main() {
       expect(tester.takeException(), isNull);
 
       fit.goSplit();
+      await settle();
+      await tester.ensureVisible(find.text('Push, pull, legs twice'));
       await settle();
       await tester.tap(find.text('Push, pull, legs twice'));
       await settle();

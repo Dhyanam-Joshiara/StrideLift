@@ -57,7 +57,7 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
     final picked = _picked;
     final behind = [
       for (final id in [..._axes]..sort((a, b) => sets[a]!.compareTo(sets[b]!)))
-        if (top > 0 && sets[id]! < top * 0.5) id,
+        if (fit.enoughForIdeas && top > 0 && sets[id]! < top * 0.5) id,
     ].take(3).toList();
 
     return SoftCard(
@@ -111,7 +111,9 @@ class _MuscleRadarCardState extends State<MuscleRadarCard> {
                   ? '${t.muscle(picked)} · ${t.setCount(sets[picked]!.round())}'
                   : top <= 0
                       ? t.radarEmpty
-                      : behind.isEmpty
+                      : !fit.enoughForIdeas
+                          ? t.ideasLater
+                          : behind.isEmpty
                           ? t.radarBalanced
                           : t.radarFocus(behind.map(t.muscle).join(', ')),
               textAlign: TextAlign.center,

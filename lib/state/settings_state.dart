@@ -45,7 +45,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   bool levelHints = true;
   bool toastSound = true;
   bool restGlow = false;
-  bool festiveOn = true;
+  bool festiveOn = false;
   bool librePodsHrm = false;
   bool streakByGoal = false;
   String autoProgress = 'off';

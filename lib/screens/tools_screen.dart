@@ -14,6 +14,8 @@ import '../widgets/ui_kit.dart';
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
 
+  static const _experts = ['rpe', 'wilks', 'ffmi'];
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
@@ -44,8 +46,23 @@ class ToolsScreen extends StatelessWidget {
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
                 mainAxisExtent: 128 + 24 * scale,
-                children: [for (final tool in kToolMeta) _card(gc, tool, scale)],
+                children: [for (final tool in kToolMeta) if (!_experts.contains(tool.id)) _card(gc, tool, scale)],
               ),
+            if (!wide) ...[
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 4, top: 26, bottom: 12),
+                child: Text(t.expertsTitle, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary)),
+              ),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                mainAxisExtent: 128 + 24 * scale,
+                children: [for (final tool in kToolMeta) if (_experts.contains(tool.id)) _card(gc, tool, scale)],
+              ),
+            ],
           ],
         ),
       ),
@@ -59,9 +76,10 @@ class ToolsScreen extends StatelessWidget {
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (final (i, g) in [
-              (t.kindStrength, const ['rm', 'plate', 'warmup', 'rpe', 'dots', 'wilks']),
-              (t.toolGroupBody, const ['bmi', 'bf', 'ffmi']),
+              (t.kindStrength, const ['rm', 'plate', 'warmup', 'dots']),
+              (t.toolGroupBody, const ['bmi', 'bf']),
               (t.nutrition, const ['cal', 'protein', 'water']),
+              (t.expertsTitle, _experts),
             ].indexed) ...[
               if (i > 0) const SizedBox(height: 26),
               Padding(

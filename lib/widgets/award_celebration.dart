@@ -174,8 +174,10 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
                                       child: const SizedBox.expand(),
                                     ),
                                   ),
-                                  MedalSpin(
-                                      id: widget.id, size: medal, spinIn: true, faceFront: true),
+                                  Semantics(
+                                      image: true,
+                                      label: awardName(widget.id),
+                                      child: MedalSpin(id: widget.id, size: medal, spinIn: true, faceFront: true)),
                                 ],
                               ),
                             ),

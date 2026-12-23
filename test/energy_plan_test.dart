@@ -607,12 +607,12 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(const GymManeApp());
       await settle(tester);
-      expect(find.text(t.epOnboarding), findsNothing);
+      expect(find.text(t.startPlanTitle), findsNothing);
       tester.state<ScrollableState>(find.byType(Scrollable).first).position;
       final pages = tester.widget<PageView>(find.byType(PageView)).controller!;
-      pages.jumpToPage(6);
+      pages.jumpToPage(7);
       await settle(tester);
-      await press(tester, t.epOnboarding);
+      await press(tester, t.startPlanTitle);
       expect(fit.onboarded, isTrue);
       expect(fit.route, 'plan');
       await close(tester);

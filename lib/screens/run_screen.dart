@@ -26,6 +26,7 @@ import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart' show routeClock, routeLineColor;
 import '../widgets/mobility_sheet.dart';
+import '../widgets/more_below.dart';
 import '../widgets/ui_kit.dart';
 import 'connect_health_screen.dart';
 import 'form_screen.dart' show formZoneText;
@@ -232,11 +233,11 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   Widget _ready(GymColors gc) => LayoutBuilder(
-        builder: (context, box) => SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: box.maxHeight),
-            child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        builder: (context, box) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(
+            child: MoreBelow(
+              child: SingleChildScrollView(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Row(children: [
                   for (final (i, a) in RunActivity.values.indexed) ...[
                     if (i > 0) const SizedBox(width: 10),
@@ -269,16 +270,18 @@ class _RunScreenState extends State<RunScreen> {
                   ),
                 ),
               ]),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 24),
-                child: Column(children: [
-                  if (_problem != null) ...[_problemCard(gc, _problem!), const SizedBox(height: 20)],
-                  _round(gc, label: t.runStart, icon: PhosphorIconsFill.play, size: 104, onTap: _start),
-                ]),
               ),
-            ]),
+            ),
           ),
-        ),
+          if (_problem != null) ...[const SizedBox(height: 8), _problemCard(gc, _problem!)],
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Center(
+              child: _round(gc,
+                  label: t.runStart, icon: PhosphorIconsFill.play, size: box.maxHeight < 620 ? 84 : 104, onTap: _start),
+            ),
+          ),
+        ]),
       );
 
   Widget _link(GymColors gc, IconData icon, String title, String detail, VoidCallback onTap) => Semantics(

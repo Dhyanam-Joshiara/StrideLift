@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
@@ -1024,7 +1023,7 @@ class _Sticker extends StatelessWidget {
 
   String get _dateLine {
     final d = session.date;
-    return '${t.longDate(d)} · ${DateFormat.Hm(intlLocale).format(d)}';
+    return '${t.longDate(d)} · ${t.clockTime(d)}';
   }
 
   String get _duration => durationClock(session.durationSec);

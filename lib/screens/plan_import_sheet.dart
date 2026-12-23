@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../services/plan_share.dart';
 import '../state/fit_state.dart';
+import 'split_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
@@ -103,8 +104,17 @@ class _PlanImportSheetState extends State<_PlanImportSheet> {
     _parse();
   }
 
-  void _apply({bool copies = false}) {
-    final result = fit.applyPlan(_plans, schedule: _schedule, copies: copies);
+  Future<void> _apply({bool copies = false}) async {
+    var schedule = _schedule;
+    if (schedule && fit.splitId.isNotEmpty) {
+      schedule = await confirmNewWeek(context);
+      if (!mounted) return;
+      if (schedule) {
+        fit.stopSplit();
+        fit.stopRoutineWeek();
+      }
+    }
+    final result = fit.applyPlan(_plans, schedule: schedule, copies: copies);
     final gc = context.gc;
     final changed = result.routines > 0 || result.notesAdded > 0;
     showNotchToast(

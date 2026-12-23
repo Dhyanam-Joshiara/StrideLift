@@ -16,6 +16,7 @@ void main() {
     await Store.instance.init();
     fit.resetAllData();
     fit.onboarded = true;
+    fit.festiveOn = true;
     seasonNow = () => DateTime(2026, 12, 12);
     final c = SnowLayerState.controller;
     c.flakes.clear();

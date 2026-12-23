@@ -239,10 +239,10 @@ class _TrainScreenState extends State<TrainScreen> {
       children: [
         Row(
           children: [
-            GestureDetector(
+            Semantics(button: true, label: MaterialLocalizations.of(context).backButtonTooltip, child: GestureDetector(
               onTap: fit.trainBack,
               child: SvgPathIcon(Ic.chevronLeft, size: 20, color: gc.textSecondary),
-            ),
+            )),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -468,19 +468,19 @@ class _TrainScreenState extends State<TrainScreen> {
                 ),
               ),
               if (hasQuery)
-                GestureDetector(
+                Semantics(button: true, label: t.a11yClearSearch, child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: _clearSearch,
                   child: Padding(
                     padding: const EdgeInsetsDirectional.only(start: 6),
                     child: SvgPathIcon(Ic.closeThin, size: 14, color: gc.textSecondary),
                   ),
-                ),
+                )),
             ]),
           ),
         ),
         const SizedBox(width: 10),
-        GestureDetector(
+        Semantics(button: true, label: t.a11yResetPicks, child: GestureDetector(
           onTap: () => setState(() => fit.toggleResetPicks()),
           child: Container(
             width: 48,
@@ -498,9 +498,9 @@ class _TrainScreenState extends State<TrainScreen> {
               color: fit.sessionPicks.isNotEmpty ? gc.ember : gc.textTertiary,
             ),
           ),
-        ),
+        )),
         const SizedBox(width: 10),
-        GestureDetector(
+        Semantics(button: true, label: t.a11yNewExercise, child: GestureDetector(
           onTap: () => showCreateExerciseSheet(context, initialName: _q, onCreated: (id) {
             fit.togglePick(id);
             _clearSearch();
@@ -514,7 +514,7 @@ class _TrainScreenState extends State<TrainScreen> {
             ),
             child: Icon(PhosphorIconsRegular.plus, size: 20, color: gc.ember),
           ),
-        ),
+        )),
       ],
     );
   }
@@ -573,10 +573,10 @@ class _TrainScreenState extends State<TrainScreen> {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(children: [
-          GestureDetector(
+          Semantics(button: true, label: t.a11yHowTo(exerciseName(ex)), child: GestureDetector(
             onTap: () => showExercisePreview(context, ex, suggestions: true),
             child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 12)),
-          ),
+          )),
           const SizedBox(width: 14),
           Expanded(
             child: Column(

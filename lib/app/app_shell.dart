@@ -632,9 +632,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                   start: wide ? DesktopScope.sidebarWidth : 0,
                   end: 0,
                   top: 0,
-                  child: _blurTop.contains(fit.route)
-                      ? _CollapsedBar(progress: _collapse, title: _compactTitle())
-                      : const SizedBox.shrink(),
+                  child: ListenableBuilder(
+                    listenable: Guide.instance,
+                    builder: (context, _) => _blurTop.contains(fit.route) &&
+                            !(Guide.instance.active && Guide.instance.hintFor(fit.route) != null)
+                        ? _CollapsedBar(progress: _collapse, title: _compactTitle())
+                        : const SizedBox.shrink(),
+                  ),
                 ),
                 if (fit.showNav && !wide)
                   Positioned(
@@ -957,7 +961,11 @@ class _CollapsedBar extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [bg.withValues(alpha: 0.9), bg.withValues(alpha: 0.82), bg.withValues(alpha: 0)],
+              colors: [
+                bg.withValues(alpha: blurEffects ? 0.9 : 1),
+                bg.withValues(alpha: blurEffects ? 0.82 : 0.98),
+                bg.withValues(alpha: 0),
+              ],
               stops: [0, (top + 50) / height, 1],
             ),
           ),
@@ -1294,11 +1302,28 @@ class _NavBarState extends State<_NavBar> {
               tween: Tween(begin: selected ? 1 : 0, end: selected ? 1 : 0),
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeOut,
-              builder: (context, v, _) => Stack(
-                alignment: Alignment.center,
+              builder: (context, v, _) => Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 24, color: gc.text)),
-                  Opacity(opacity: v, child: Icon(iconFill, size: 24, color: gc.text)),
+                  Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 23, color: gc.text)),
+                      Opacity(opacity: v, child: Icon(iconFill, size: 23, color: gc.text)),
+                    ],
+                  ),
+                  const SizedBox(height: 3),
+                  ExcludeSemantics(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(titleCase(label),
+                          maxLines: 1,
+                          style: AppTheme.f(11,
+                                  weight: selected ? FontWeight.w800 : FontWeight.w600,
+                                  color: selected ? gc.text : gc.textSecondary)
+                              .copyWith(decoration: TextDecoration.none)),
+                    ),
+                  ),
                 ],
               ),
             ),

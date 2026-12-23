@@ -210,11 +210,11 @@ class SessionScreen extends StatelessWidget {
                       width: 104,
                       child: _guard(
                         locked,
-                        GestureDetector(
+                        Semantics(button: true, label: t.a11yHowTo(exerciseName(def)), child: GestureDetector(
                           onTap: () => showExercisePreview(context, def, details: true),
                           child: ExerciseMedia(
                               ex: def, height: 104, radius: 14, live: true, loops: loops),
-                        ),
+                        )),
                       ),
                     ),
                   ],
@@ -225,10 +225,10 @@ class SessionScreen extends StatelessWidget {
                 const SizedBox(height: 14),
                 _guard(
                   locked,
-                  GestureDetector(
+                  Semantics(button: true, label: t.a11yHowTo(exerciseName(def)), child: GestureDetector(
                     onTap: () => showExercisePreview(context, def, details: true),
                     child: ExerciseMedia(ex: def, height: 170, live: true, loops: loops),
-                  ),
+                  )),
                 ),
               ],
             ],
@@ -319,11 +319,12 @@ class SessionScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Row(children: [
-          _circleBtn(gc, Ic.chevronLeft, fit.prevExercise, enabled: !locked && exIdx > 0),
+          _circleBtn(gc, Ic.chevronLeft, fit.prevExercise, label: t.a11yPrevExercise, enabled: !locked && exIdx > 0),
           const SizedBox(width: 10),
           Expanded(child: _mainAction(gc, ex, exIdx, s.exercises.length, locked)),
           const SizedBox(width: 10),
           _circleBtn(gc, Ic.chevronRightBold, fit.nextExercise,
+              label: t.a11yNextExercise,
               enabled: !locked && exIdx < s.exercises.length - 1),
         ]),
         const SizedBox(height: 10),
@@ -1769,7 +1770,7 @@ class SessionScreen extends StatelessWidget {
       {bool list = false, LoggedSet? prev}) {
     final mode = fit.modeOf(fit.session?.exercises[exIdx].id ?? '');
     return Builder(
-      builder: (ctx) => GestureDetector(
+      builder: (ctx) => Semantics(container: true, label: t.a11ySet(j + 1), child: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onLongPress: locked
             ? null
@@ -1778,7 +1779,7 @@ class SessionScreen extends StatelessWidget {
                 _kindSheet(ctx, exIdx, j, st.kind);
               },
         child: _setRowBody(gc, exIdx, j, st, repsOnly, locked, mode, list: list, prev: prev),
-      ),
+      )),
     );
   }
 
@@ -2418,9 +2419,10 @@ class SessionScreen extends StatelessWidget {
         ),
       );
 
-  Widget _circleBtn(GymColors gc, List<IconPath> icon, VoidCallback onTap, {bool enabled = true}) {
+  Widget _circleBtn(GymColors gc, List<IconPath> icon, VoidCallback onTap, {required String label, bool enabled = true}) {
     return Semantics(
       button: true,
+      label: label,
       enabled: enabled,
       child: GestureDetector(
         onTap: enabled ? onTap : null,

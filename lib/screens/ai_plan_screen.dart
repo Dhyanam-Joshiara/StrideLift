@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../services/plan_share.dart';
 import '../state/fit_state.dart';
+import 'split_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/liquid_notch.dart';
@@ -242,7 +243,7 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
     setState(() => _answer.text = text);
   }
 
-  void _import() {
+  Future<void> _import() async {
     final raw = _answer.text;
     if (raw.trim().isEmpty) return;
     FocusScope.of(context).unfocus();
@@ -257,7 +258,16 @@ class _AiPlanScreenState extends State<AiPlanScreen> {
       });
       return;
     }
-    final outcome = fit.applyPlan(plans, schedule: fit.weeklyPlan.isEmpty);
+    var schedule = fit.weeklyPlan.isEmpty && fit.splitId.isEmpty;
+    if (fit.splitId.isNotEmpty && plans.any((p) => p.days.isNotEmpty)) {
+      schedule = await confirmNewWeek(context);
+      if (!mounted) return;
+      if (schedule) {
+        fit.stopSplit();
+        fit.stopRoutineWeek();
+      }
+    }
+    final outcome = fit.applyPlan(plans, schedule: schedule);
     setState(() {
       _unreadable = false;
       _added = outcome.added;

@@ -34,6 +34,9 @@ class AppTheme {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       dividerColor: gc.border,
+      datePickerTheme: const DatePickerThemeData(
+        headerHeadlineStyle: TextStyle(fontFamily: sans, fontFamilyFallback: fallback, fontSize: 24, fontWeight: FontWeight.w700),
+      ),
       timePickerTheme: TimePickerThemeData(
         backgroundColor: gc.bgRaised,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
