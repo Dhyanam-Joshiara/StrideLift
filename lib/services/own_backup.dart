@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:archive/archive.dart' show getCrc32;
 import 'package:flutter/foundation.dart';
@@ -79,6 +78,7 @@ class OwnBackup extends ChangeNotifier {
   bool _afterWorkout = false;
   bool _listening = false;
   Timer? _soon;
+  Timer? _start;
 
   bool get supported => testing || (!kIsWeb && Platform.isAndroid);
 
@@ -115,7 +115,8 @@ class OwnBackup extends ChangeNotifier {
     if (!_listening) fit.addListener(_onFit);
     _listening = true;
     unawaited(refreshAccess());
-    Timer(const Duration(seconds: 9), onLeave);
+    _start?.cancel();
+    _start = Timer(const Duration(seconds: 9), onLeave);
   }
 
   void load() {
@@ -414,9 +415,9 @@ class OwnBackup extends ChangeNotifier {
 
   Future<BackupInfo> inspect(String path) => _inspect(path);
 
-  static Future<BackupInfo> _inspect(String path) => Isolate.run(() => readBackupInfo(path));
+  static Future<BackupInfo> _inspect(String path) => compute(readBackupInfo, path);
 
-  static Future<Packed> _pack(PackJob job) => Isolate.run(() => packBackup(job));
+  static Future<Packed> _pack(PackJob job) => compute(packBackup, job);
 
   Future<void> startNew() async {
     try {
@@ -596,6 +597,7 @@ class OwnBackup extends ChangeNotifier {
   @override
   void dispose() {
     _soon?.cancel();
+    _start?.cancel();
     if (_listening) fit.removeListener(_onFit);
     super.dispose();
   }
