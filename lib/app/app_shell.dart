@@ -35,6 +35,9 @@ import '../screens/run_screen.dart';
 import '../screens/session_screen.dart';
 import '../screens/tips_screen.dart';
 import '../screens/split_screen.dart';
+import '../screens/social/friends_screen.dart';
+import '../screens/social/social_chat_screen.dart';
+import '../screens/social/social_group_screen.dart';
 import '../screens/start_sheet.dart';
 import '../widgets/log_sheet.dart';
 import '../screens/awards_screen.dart';
@@ -64,6 +67,7 @@ import '../services/nutrition_widgets.dart';
 import '../services/local_store.dart';
 import '../services/motivation.dart';
 import '../services/server/server_link.dart';
+import '../services/social/social.dart';
 import '../services/supplement_reminder.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -488,6 +492,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     }
     if (state == AppLifecycleState.resumed) {
       AutoBackup.instance.onBack();
+      Social.instance.onBack();
       unawaited(AppUpdater.instance.onBack());
       fit.rollNutritionDay();
       NutritionWidgets.takePending();
@@ -851,6 +856,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const HealthScreen();
       case 'tips':
         return const TipsScreen();
+      case 'friends':
+        return const FriendsScreen();
+      case 'friend-chat':
+        return const SocialChatScreen();
+      case 'friend-group':
+        return const SocialGroupScreen();
       case 'note-edit':
         return NoteEditScreen(key: ValueKey(fit.editingNoteId ?? 'new'));
       case 'home':
