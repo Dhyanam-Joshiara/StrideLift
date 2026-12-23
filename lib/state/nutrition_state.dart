@@ -24,6 +24,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   NutritionGoals nutritionGoals = const NutritionGoals();
   bool nutritionGoalsSet = false;
   NutritionGoals? restGoals;
+  final List<GoalRecord> goalHistory = [];
+  final List<MealMemo> mealMemos = [];
   bool addBurned = false;
   bool nutritionBeta = true;
   bool useKj = false;
@@ -87,9 +89,44 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     );
   }
 
+  static bool _sameDaily(NutritionGoals? a, NutritionGoals? b) =>
+      a?.kcal == b?.kcal && a?.protein == b?.protein && a?.carbs == b?.carbs && a?.fat == b?.fat;
+
+  void keepGoalHistory(void Function() change) {
+    final was = activeGoals, wasRest = restGoals;
+    change();
+    final now = activeGoals, nowRest = restGoals;
+    if (_sameDaily(was, now) && _sameDaily(wasRest, nowRest)) return;
+    final today = todayDate();
+    if (goalHistory.isEmpty) {
+      var first = today;
+      for (final e in foodLog) {
+        final d = _dayKey(e.at);
+        if (d.isBefore(first)) first = d;
+      }
+      goalHistory.add(GoalRecord(first, was, wasRest));
+    }
+    goalHistory
+      ..removeWhere((g) => !g.from.isBefore(today))
+      ..add(GoalRecord(today, now, nowRest));
+  }
+
+  GoalRecord? _pastGoals(DateTime day) {
+    if (goalHistory.isEmpty) return null;
+    final key = _dayKey(day);
+    if (!key.isBefore(goalHistory.last.from)) return null;
+    var found = goalHistory.first;
+    for (final g in goalHistory) {
+      if (!g.from.isAfter(key)) found = g;
+    }
+    return found;
+  }
+
   void setNutritionGoals(NutritionGoals g) {
-    nutritionGoals = g;
-    nutritionGoalsSet = true;
+    keepGoalHistory(() {
+      nutritionGoals = g;
+      nutritionGoalsSet = true;
+    });
     _persist();
     notifyListeners();
   }
@@ -97,7 +134,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   void useSuggestedGoals() => setNutritionGoals(suggestedGoals);
 
   void setRestGoals(NutritionGoals? g) {
-    restGoals = g;
+    keepGoalHistory(() => restGoals = g);
     _persist();
     notifyListeners();
   }
@@ -117,9 +154,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   NutritionGoals goalsFor(DateTime day) {
-    final rest = restGoals;
-    if (rest == null || isTrainingDay(day)) return activeGoals;
-    final a = activeGoals;
+    final live = activeGoals;
+    final past = _pastGoals(day);
+    final a = past == null
+        ? live
+        : live.copyWith(kcal: past.goals.kcal, protein: past.goals.protein, carbs: past.goals.carbs, fat: past.goals.fat);
+    final rest = past == null ? restGoals : past.rest;
+    if (rest == null || isTrainingDay(day)) return a;
     return rest.copyWith(
         waterMl: a.waterMl,
         glassMl: a.glassMl,
@@ -494,6 +535,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       if (!p.items.any((e) => e.meal == m)) continue;
       mealPlans[k] = p.copyWith(items: [for (final e in p.items) e.meal == m ? e.copyWith(meal: into) : e]);
     }
+    for (final memo in [...mealMemos]) {
+      if (memo.meal == m) _moveMemo(memo.day, m, into);
+    }
     _persist();
     notifyListeners();
     return true;
@@ -623,6 +667,65 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       if (f.photo.isNotEmpty && f.photo == FoodLibrary.byId(libraryId)?.item(appLanguage).photo) return f;
     }
     return null;
+  }
+
+  MealMemo? memoOn(DateTime day, Meal meal) {
+    final key = _dayKey(day);
+    for (final m in mealMemos) {
+      if (m.day == key && m.meal == meal) return m;
+    }
+    return null;
+  }
+
+  bool hasMealPhoto(DateTime day) {
+    final key = _dayKey(day);
+    return mealMemos.any((m) => m.day == key && m.photo.isNotEmpty);
+  }
+
+  Set<DateTime> get foodLoggedDays => {
+        for (final e in foodLog) _dayKey(e.at),
+        for (final m in mealMemos) if (m.photo.isNotEmpty) m.day,
+      };
+
+  void saveMemo(DateTime day, Meal meal, {String photo = '', String note = '', int? minute}) {
+    final key = _dayKey(day);
+    final old = memoOn(key, meal);
+    final memo = MealMemo(day: key, meal: meal, photo: photo, note: note.trim(), minute: minute);
+    mealMemos.removeWhere((m) => m.day == key && m.meal == meal);
+    if (!memo.isEmpty) mealMemos.add(memo);
+    if (old != null && old.photo.isNotEmpty && old.photo != photo) MediaStore.delete(old.photo);
+    _persist();
+    notifyListeners();
+  }
+
+  Future<({MealMemo memo, Uint8List? bytes})?> removeMemo(DateTime day, Meal meal) async {
+    final old = memoOn(day, meal);
+    if (old == null) return null;
+    mealMemos.remove(old);
+    _persist();
+    notifyListeners();
+    Uint8List? bytes;
+    if (old.photo.isNotEmpty) {
+      bytes = await MediaStore.readBytes(old.photo);
+      await MediaStore.delete(old.photo);
+    }
+    return (memo: old, bytes: bytes);
+  }
+
+  Future<void> restoreMemo(({MealMemo memo, Uint8List? bytes}) gone) async {
+    final m = gone.memo;
+    if (memoOn(m.day, m.meal) != null) return;
+    final bytes = gone.bytes;
+    if (bytes != null) await MediaStore.saveNamed(m.photo, bytes);
+    mealMemos.add(m);
+    _persist();
+    notifyListeners();
+  }
+
+  void _moveMemo(DateTime day, Meal from, Meal to) {
+    final memo = memoOn(day, from);
+    if (memo == null || memoOn(day, to) != null) return;
+    mealMemos[mealMemos.indexOf(memo)] = memo.copyWith(meal: to);
   }
 
   FoodEntry? removeEntry(String id) {
@@ -1341,6 +1444,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   Set<String> moveMeal(Meal from, Meal to) {
     if (from == to) return const {};
+    if (memoOn(nutritionDay, from) != null) {
+      _moveMemo(nutritionDay, from, to);
+      _persist();
+      notifyListeners();
+    }
     return moveEntries({for (final e in entriesOn(nutritionDay)) if (e.meal == from) e.id}, to);
   }
 
@@ -2287,6 +2395,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         'goals': nutritionGoals.toJson(),
         'goalsSet': nutritionGoalsSet,
         if (restGoals != null) 'rest': restGoals!.toJson(),
+        if (goalHistory.isNotEmpty) 'goalLog': [for (final g in goalHistory) g.toJson()],
+        if (mealMemos.isNotEmpty) 'memos': [for (final m in mealMemos) m.toJson()],
         if (addBurned) 'burned': true,
         if (!nutritionBeta) 'betaOff': true,
         if (useKj) 'kj': true,
@@ -2367,6 +2477,16 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     nutritionGoalsSet = j?['goalsSet'] as bool? ?? false;
     final rest = j?['rest'];
     restGoals = rest is Map ? NutritionGoals.fromJson(rest.cast<String, dynamic>()) : null;
+    goalHistory
+      ..clear()
+      ..addAll(list('goalLog').map(GoalRecord.fromJson).nonNulls)
+      ..sort((a, b) => a.from.compareTo(b.from));
+    mealMemos
+      ..clear()
+      ..addAll(list('memos').map(MealMemo.fromJson).nonNulls.map((m) {
+        if (restored == null || m.photo.isEmpty) return m;
+        return m.copyWith(photo: restored[m.photo] ?? '');
+      }).where((m) => !m.isEmpty));
     addBurned = j?['burned'] as bool? ?? false;
     nutritionBeta = !(j?['betaOff'] as bool? ?? false);
     useKj = j?['kj'] as bool? ?? false;

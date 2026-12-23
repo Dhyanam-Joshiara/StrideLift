@@ -349,7 +349,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
             child: _kicker(gc, text.toUpperCase()),
           );
       return _sheetFrame(context, [
-        SheetTitle(t.nutritionGoals),
+        SheetTitle(t.nutritionGoals, subtitle: t.goalsFromToday),
         const SizedBox(height: 14),
         OptionGroup([
           OptionItem(t.epTitle,

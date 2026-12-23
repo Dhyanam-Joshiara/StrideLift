@@ -315,7 +315,7 @@ class _MealTabsState extends State<_MealTabs> {
     final meals = fit.mealsShown;
     final meal = fit.openMeal;
     _reveal(meal);
-    int count(Meal m) => entries.where((e) => e.meal == m).length;
+    int count(Meal m) => entries.where((e) => e.meal == m).length + (fit.memoOn(fit.nutritionDay, m) == null ? 0 : 1);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SingleChildScrollView(
         controller: _scroll,
@@ -381,6 +381,8 @@ class _MealCard extends StatelessWidget {
     ];
     final total = shown.fold(Macros.zero, (s, e) => s + e.total);
     final plate = compact ? 76.0 : 112.0;
+    final memo = fit.memoOn(fit.nutritionDay, meal);
+    final photoOnly = shown.isEmpty && (memo?.photo.isNotEmpty ?? false);
     return SoftCard(
       radius: 16,
       padding: const EdgeInsets.fromLTRB(16, 16, 12, 16),
@@ -402,7 +404,13 @@ class _MealCard extends StatelessWidget {
             scale: 0.96,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
-              child: shown.isEmpty
+              child: photoOnly
+                  ? SizedBox(
+                      key: ValueKey(memo!.photo),
+                      width: plate,
+                      height: plate,
+                      child: _memoImage(memo.photo, plate))
+                  : shown.isEmpty
                   ? SizedBox(
                       key: const ValueKey('empty'),
                       width: plate,
@@ -421,13 +429,19 @@ class _MealCard extends StatelessWidget {
           )),
           SizedBox(width: compact ? 12 : 16),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+            child: photoOnly
+                ? FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(t.memoLogged,
+                        style: AppTheme.f(compact ? 18 : 22, weight: FontWeight.w800, color: gc.text)))
+                : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
                 RollingText('${fit.energyOf(total.kcal)}',
                     style: AppTheme.f(compact ? 24 : 30, weight: FontWeight.w800, color: gc.text, height: 1.2)),
                 const SizedBox(width: 5),
                 Text(fit.energyUnit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-              ])),
+              ]))),
               const SizedBox(height: 4),
               Text(
                 shown.isEmpty ? t.nothingLogged : t.recipeItems(shown.length),
@@ -454,7 +468,8 @@ class _MealCard extends StatelessWidget {
                 label: t.mealOptions),
           ),
         ]),
-        if (shown.isEmpty && fit.trackerOn(Tracker.plans) && (fit.planOn(fit.nutritionDay)?.itemsOf(meal).isNotEmpty ?? false))
+        if (memo != null) ...[const SizedBox(height: 12), _MemoRow(memo, photo: !photoOnly)],
+        if (shown.isEmpty && !photoOnly && fit.trackerOn(Tracker.plans) && (fit.planOn(fit.nutritionDay)?.itemsOf(meal).isNotEmpty ?? false))
           _PlannedMeal(plan: fit.planOn(fit.nutritionDay)!, meal: meal),
         if (shown.isNotEmpty) ...[
           const SizedBox(height: 14),
@@ -471,6 +486,13 @@ class _MealCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
+          RoundAction(
+            label: t.memoTitle,
+            size: compact ? 44 : 50,
+            onTap: () => showMemoSheet(context, meal),
+            child: Icon(PhosphorIconsBold.camera, size: 19, color: gc.textSecondary),
+          ),
+          const SizedBox(width: 8),
           RoundAction(
             label: t.quickAdd,
             size: compact ? 44 : 50,
@@ -623,21 +645,28 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
               ),
           ]),
         ],
-        if (shown.isNotEmpty) ...[
+        if (shown.isNotEmpty || fit.memoOn(fit.nutritionDay, meal) != null) ...[
           const SizedBox(height: 14),
           Center(
-            child: LinkButton(t.mealClear, onTap: () {
+            child: LinkButton(t.mealClear, onTap: () async {
+                final day = fit.nutritionDay;
+                final navigator = Navigator.of(context);
+                final host = navigator.context;
                 final gone = fit.clearMeal(meal);
-                Navigator.of(context).pop();
-                if (gone.isEmpty) return;
+                navigator.pop();
+                final memo = await fit.removeMemo(day, meal);
+                if ((gone.isEmpty && memo == null) || !host.mounted) return;
                 showNotchToast(
-                  context,
+                  host,
                   t.mealCleared,
                   subtitle: mealName(meal),
                   icon: PhosphorIconsRegular.trash,
                   accent: gc.danger,
                   action: t.undo,
-                  onTap: () => fit.restoreEntries(gone),
+                  onTap: () {
+                    fit.restoreEntries(gone);
+                    if (memo != null) fit.restoreMemo(memo);
+                  },
                 );
               }, color: gc.danger),
           ),

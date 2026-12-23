@@ -12,6 +12,7 @@ import '../models/recovery.dart';
 import 'headphones.dart';
 import 'motivation.dart';
 import 'supplement_reminder.dart';
+import 'well_reminders.dart';
 import 'host.dart';
 
 class RestAlarm {
@@ -137,8 +138,9 @@ class RestAlarm {
         onDidReceiveNotificationResponse: (r) {
           SupplementReminder.instance.tapped(r.payload);
           Motivation.instance.tapped(r.payload);
+          WellReminders.instance.tapped(r);
         },
-        onDidReceiveBackgroundNotificationResponse: supplementActionInBackground,
+        onDidReceiveBackgroundNotificationResponse: reminderActionInBackground,
       );
       _ready = true;
     } catch (e) {

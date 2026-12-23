@@ -322,14 +322,15 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
       _remember('awardWater', () => {for (final w in waterLog) _dayKey(w.at)}.length, waterLog.length);
 
   int get _proteinDays => _remember('awardProtein', () {
-        final goal = activeGoals.protein;
-        if (goal <= 0) return 0;
         final per = <DateTime, double>{};
         for (final e in foodLog) {
           final day = _dayKey(e.at);
           per[day] = (per[day] ?? 0) + e.total.protein;
         }
-        return per.values.where((g) => g >= goal * 0.9).length;
+        return per.entries.where((e) {
+          final goal = goalsFor(e.key).protein;
+          return goal > 0 && e.value >= goal * 0.9;
+        }).length;
       }, foodLog.length);
 
   ({int logged, int rested}) get _nights {

@@ -786,6 +786,61 @@ class NutritionGoals {
   }
 }
 
+class GoalRecord {
+  const GoalRecord(this.from, this.goals, [this.rest]);
+
+  final DateTime from;
+  final NutritionGoals goals;
+  final NutritionGoals? rest;
+
+  Map<String, dynamic> toJson() => {'d': from.toIso8601String(), 'g': goals.toJson(), 'r': ?rest?.toJson()};
+
+  static GoalRecord? fromJson(Map<String, dynamic> j) {
+    final from = DateTime.tryParse(j['d'] as String? ?? '');
+    final g = j['g'], r = j['r'];
+    if (from == null || g is! Map) return null;
+    return GoalRecord(DateTime(from.year, from.month, from.day), NutritionGoals.fromJson(g.cast<String, dynamic>()),
+        r is Map ? NutritionGoals.fromJson(r.cast<String, dynamic>()) : null);
+  }
+}
+
+class MealMemo {
+  const MealMemo({required this.day, required this.meal, this.photo = '', this.note = '', this.minute});
+
+  final DateTime day;
+  final Meal meal;
+  final String photo;
+  final String note;
+  final int? minute;
+
+  bool get isEmpty => photo.isEmpty && note.isEmpty && minute == null;
+
+  MealMemo copyWith({Meal? meal, String? photo}) =>
+      MealMemo(day: day, meal: meal ?? this.meal, photo: photo ?? this.photo, note: note, minute: minute);
+
+  Map<String, dynamic> toJson() => {
+        'd': day.toIso8601String(),
+        'ml': meal.id,
+        if (photo.isNotEmpty) 'ph': photo,
+        if (note.isNotEmpty) 'n': note,
+        'at': ?minute,
+      };
+
+  static MealMemo? fromJson(Map<String, dynamic> j) {
+    final day = DateTime.tryParse(j['d'] as String? ?? '');
+    final meal = j['ml'];
+    if (day == null || meal is! String) return null;
+    final memo = MealMemo(
+      day: DateTime(day.year, day.month, day.day),
+      meal: Meal(meal),
+      photo: j['ph'] is String ? j['ph'] as String : '',
+      note: j['n'] is String ? j['n'] as String : '',
+      minute: (j['at'] as num?)?.toInt().clamp(0, 24 * 60 - 1),
+    );
+    return memo.isEmpty ? null : memo;
+  }
+}
+
 class Batch {
   const Batch({
     required this.id,

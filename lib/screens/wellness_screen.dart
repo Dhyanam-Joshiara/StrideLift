@@ -5,11 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/well_times.dart';
 import '../models/wellness.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/check_in.dart';
+import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
@@ -48,6 +50,16 @@ String moodTagName(String id) => switch (id) {
       'sore' => t.moodTagSore,
       'anxious' => t.moodTagAnxious,
       _ => t.moodTagUnwell,
+    };
+
+String sleepTagName(String id) => switch (id) {
+      'woke' => t.sleepTagWoke,
+      'nightmares' => t.sleepTagNightmares,
+      'snoring' => t.sleepTagSnoring,
+      'screen' => t.sleepTagScreen,
+      'meal' => t.sleepTagMeal,
+      'alcohol' => t.sleepTagAlcohol,
+      _ => id,
     };
 
 String hoursText(double hours) {
@@ -112,7 +124,7 @@ class WellnessScreen extends StatelessWidget {
     final hours = fit.sleepHoursOn(today);
     final heading = AppTheme.f(17, weight: FontWeight.w800, color: gc.text);
     final recent = fit.sleepLog.reversed.take(30).toList();
-    final average = fit.averageSleep(7);
+    final glance = fit.sleepSummary;
     return SafeArea(
       bottom: false,
       child: RiseScope(
@@ -151,15 +163,12 @@ class WellnessScreen extends StatelessWidget {
                     style: hours == null
                         ? AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)
                         : AppTheme.f(34, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-                if (hours != null && average != null) ...[
-                  const SizedBox(height: 4),
-                  Text('${t.wellAverage}: ${hoursText(average)}',
-                      style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
-                ],
                 const SizedBox(height: 16),
                 PrimaryButton(
                     label: sleep == null ? t.wellLogSleep : t.wellEditSleep,
                     onTap: () => showSleepSheet(context, entry: sleep)),
+                const SizedBox(height: 14),
+                const _BedReminder(),
               ]),
             ),
             const SizedBox(height: 12),
@@ -169,6 +178,7 @@ class WellnessScreen extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text(t.wellLast14, style: heading),
                 const SizedBox(height: 16),
+                if (glance != null) ...[_Glance(glance), const SizedBox(height: 18)],
                 if (fit.sleepLog.isEmpty && fit.moods.isEmpty && fit.sleepHoursOn(todayDate()) == null)
                   Text(t.wellEmpty,
                       style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45))
@@ -244,6 +254,7 @@ class WellnessScreen extends StatelessWidget {
                   [
                     '${at(e.bed)} – ${at(e.wake)}',
                     if (e.quality != null) checkInWord(e.quality!),
+                    ...e.tags.map(sleepTagName),
                   ].join(' · '),
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
             ]),
@@ -300,6 +311,138 @@ class _MoodNoteState extends State<_MoodNote> {
         if (now != null) fit.saveMood(now.value, date: now.date, note: v);
       },
     );
+  }
+}
+
+class _Glance extends StatelessWidget {
+  const _Glance(this.data);
+
+  final SleepGlance data;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final bed = data.bedtime;
+    Widget cell(String label, String value) => MergeSemantics(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(value, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
+            const SizedBox(height: 2),
+            Text(label, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+          ]),
+        );
+    final cells = [
+      cell(t.glanceAverage, hoursText(data.average)),
+      cell(t.glanceMissed, hoursText(data.missed)),
+      if (bed != null) cell(t.glanceBedtime, TimeOfDay(hour: bed ~/ 60, minute: bed % 60).format(context)),
+      if (data.regularity case final r?)
+        cell(
+            t.glanceRegular,
+            switch (r) {
+              Regularity.very => t.glanceVery,
+              Regularity.fairly => t.glanceFairly,
+              Regularity.varies => t.glanceVaries,
+            }),
+    ];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (var i = 0; i < cells.length; i += 2) ...[
+        if (i > 0) const SizedBox(height: 12),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: cells[i]),
+          const SizedBox(width: 12),
+          Expanded(child: cells[i + 1]),
+        ]),
+      ],
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Semantics(
+          button: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => showAppSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (_) => AppSheet(children: [
+                SheetTitle(t.glanceHow),
+                const SizedBox(height: 14),
+                Text(t.glanceHowBody,
+                    style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5)),
+              ]),
+            ),
+            child: SizedBox(
+              height: 44,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(PhosphorIconsRegular.info, size: 16, color: gc.textSecondary),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(t.glanceHow, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary)),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    ]);
+  }
+}
+
+class _BedReminder extends StatelessWidget {
+  const _BedReminder();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    String clock(int m) => TimeOfDay(hour: m ~/ 60, minute: m % 60).format(context);
+    final at = fit.bedMinute;
+    final suggested = suggestedBedMinute(fit.usualWake, fit.sleepGoalMin);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Semantics(
+        button: true,
+        toggled: fit.bedReminderOn,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => fit.setBedReminder(!fit.bedReminderOn),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(children: [
+              Expanded(child: Text(t.bedRemRow, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text))),
+              TinySwitch(on: fit.bedReminderOn),
+            ]),
+          ),
+        ),
+      ),
+      if (fit.bedReminderOn) ...[
+        Semantics(
+          button: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () async {
+              final picked =
+                  await showTimePicker(context: context, initialTime: TimeOfDay(hour: at ~/ 60, minute: at % 60));
+              if (picked != null) fit.setBedReminderTime(picked.hour * 60 + picked.minute);
+            },
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Row(children: [
+                Expanded(
+                    child: Text(t.bedRemAt, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary))),
+                Text(clock(at), style: AppTheme.f(15, weight: FontWeight.w800, color: gc.accent)),
+              ]),
+            ),
+          ),
+        ),
+        Text(t.bedRemWhy(clock(suggested)),
+            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+        if (fit.bedReminderMin != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: LinkButton(t.bedRemSuggested, onTap: () => fit.setBedReminderTime(null)),
+            ),
+          ),
+      ],
+    ]);
   }
 }
 
@@ -386,6 +529,36 @@ class _SleepSheetState extends State<SleepSheet> {
   late TimeOfDay _wake;
   late int? _quality = widget.entry?.quality;
   late final _note = TextEditingController(text: widget.entry?.note ?? '');
+  late final Set<String> _tags = {...?widget.entry?.tags};
+
+  Future<void> _addTag() async {
+    final name = await askText(context, title: t.sleepTagAdd);
+    if (name == null || !mounted) return;
+    final tag = fit.addSleepTag(name);
+    if (tag.isNotEmpty) setState(() => _tags.add(tag));
+  }
+
+  Widget _chip(GymColors gc, String label, bool on, VoidCallback onTap) => Semantics(
+        button: true,
+        selected: on,
+        child: Pressable(
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap();
+          },
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(color: on ? gc.accentSoft : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Flexible(
+                child: Text(label,
+                    style: AppTheme.f(13, weight: FontWeight.w700, color: on ? gc.accent : gc.textSecondary)),
+              ),
+            ]),
+          ),
+        ),
+      );
 
   @override
   void initState() {
@@ -417,7 +590,8 @@ class _SleepSheetState extends State<SleepSheet> {
   }
 
   void _save() {
-    final ok = fit.saveSleep(bed: _bedAt, wake: _wakeAt, quality: _quality, note: _note.text, replacing: widget.entry);
+    final ok = fit.saveSleep(
+        bed: _bedAt, wake: _wakeAt, quality: _quality, note: _note.text, tags: [..._tags], replacing: widget.entry);
     if (!ok) {
       showNotchToast(context, t.wellSleepBad, icon: PhosphorIconsRegular.warningCircle, accent: context.gc.warn);
       return;
@@ -475,7 +649,14 @@ class _SleepSheetState extends State<SleepSheet> {
         color: gc.sage,
         onPick: (v) => setState(() => _quality = v),
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 14),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final tag in {...kSleepTags, ...fit.ownSleepTags, ..._tags})
+          _chip(gc, sleepTagName(tag), _tags.contains(tag),
+              () => setState(() => _tags.contains(tag) ? _tags.remove(tag) : _tags.add(tag))),
+        _chip(gc, '+ ${t.sleepTagAdd}', false, _addTag),
+      ]),
+      const SizedBox(height: 14),
       TextField(
         controller: _note,
         maxLength: 280,

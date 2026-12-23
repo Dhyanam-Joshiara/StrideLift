@@ -7,6 +7,7 @@ import '../models/energy_plan.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/weight_check.dart';
 import '../widgets/body_rulers.dart';
 import '../widgets/plan_parts.dart';
 import '../widgets/ruler_picker.dart';
@@ -358,7 +359,9 @@ class _PlanStepsState extends State<PlanSteps> {
         step: step,
         unit: fit.units,
         hint: low == null ? null : t.epTargetLow(fit.weightLabel(low)));
-    return v == null ? null : fit.fromDisplayWeight(v);
+    if (v == null) return null;
+    final picked = fit.fromDisplayWeight(v);
+    return low == null && mounted ? checkedWeight(context, picked) : picked;
   }
 
   List<Widget> _you(GymColors gc) {

@@ -70,6 +70,7 @@ import '../services/motivation.dart';
 import '../services/server/server_link.dart';
 import '../services/social/social.dart';
 import '../services/supplement_reminder.dart';
+import '../services/well_reminders.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -155,6 +156,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     SupplementReminder.instance.onOpen = _openSupplements;
     SupplementReminder.instance.listenTaken(fit.takeSupplementsOn);
     Motivation.instance.onOpen = _openFromNudge;
+    fit.wireWellReminders();
+    WellReminders.instance.onLogSleep = _logSleep;
     if (kIsWeb) {
       ServerLink.instance.onRemote = _remoteChanged;
       ServerLink.instance.start();
@@ -172,12 +175,20 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       final launched = await SupplementReminder.instance.launchIds();
       if (launched != null) _openSupplements(launched);
       await SupplementReminder.instance.takePending();
+      await fit.wellRemindersOnOpen();
+      if (await WellReminders.instance.launchedToLogSleep()) _logSleep();
       final nudged = await Motivation.instance.launchPage();
       if (nudged != null) _openFromNudge(nudged);
       if (await HealthSteps.takeUsage()) _showStepsInfo();
       await fit.readDisplay();
       await _offerLiteMode();
     });
+  }
+
+  void _logSleep() {
+    if (!mounted || !fit.onboarded || fit.isSessionActive) return;
+    if (fit.route != 'wellness') fit.goWellness();
+    showSleepSheet(context);
   }
 
   void _openFromWidget(String route) {
@@ -515,6 +526,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       fit.rollNutritionDay();
       NutritionWidgets.takePending();
       SupplementReminder.instance.takePending();
+      fit.wellRemindersOnOpen();
       fit.refreshAlarmPermission();
       fit.syncRest();
       fit.refreshWidgets();

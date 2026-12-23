@@ -75,8 +75,8 @@ class CheckInRow extends StatelessWidget {
       Row(children: [
         Icon(icon, size: 15, color: v == null ? gc.textSecondary : color),
         const SizedBox(width: 7),
-        Text(label, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
-        const Spacer(),
+        Expanded(child: Text(label, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text))),
+        const SizedBox(width: 8),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
           child: Text(v == null ? t.checkInSkip : words(v),

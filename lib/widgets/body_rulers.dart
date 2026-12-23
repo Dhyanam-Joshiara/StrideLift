@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import 'ruler_picker.dart';
+import 'weight_check.dart';
 
 Future<void> editAge(BuildContext context) async {
   final now = DateTime.now();
@@ -59,5 +60,7 @@ Future<void> editBodyWeight(BuildContext context) async {
       step: fit.isLb ? 1 : 0.5,
       majorEvery: 10,
       unit: fit.units);
-  if (v != null) fit.updateProfile(weightDelta: fit.fromDisplayWeight(v) - kg);
+  if (v == null || !context.mounted) return;
+  final next = await checkedWeight(context, fit.fromDisplayWeight(v));
+  if (next != null) fit.updateProfile(weightDelta: next - kg);
 }
