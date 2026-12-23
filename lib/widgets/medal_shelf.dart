@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../catalog/awards.dart';
@@ -101,6 +103,7 @@ Future<void> showMedalSheet(BuildContext context, AwardId id) {
   fit.markAwardsSeen();
   return showAppSheet<void>(
     context: context,
+    isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (_) => _MedalSheet(id: id),
   );
@@ -120,11 +123,13 @@ class _MedalSheet extends StatelessWidget {
     return Container(
       padding: sheetPad(context),
       decoration: sheetDecoration(gc),
-      child: Column(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
+      child: SingleChildScrollView(
+        child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const SheetHandle(margin: EdgeInsets.only(bottom: 22)),
-          MedalSpin(id: id, size: 236, locked: !won),
+          MedalSpin(id: id, size: math.min(236, MediaQuery.sizeOf(context).height * 0.3), locked: !won),
           const SizedBox(height: 8),
           Text(t.awardSpinHint,
               style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
@@ -145,6 +150,7 @@ class _MedalSheet extends StatelessWidget {
           else
             _progress(gc),
         ],
+        ),
       ),
     );
   }

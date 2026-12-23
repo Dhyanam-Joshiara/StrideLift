@@ -78,8 +78,10 @@ void main() {
     fit.sessions.add(LoggedSession(DateTime.now(), 1200, [
       LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(10, 60)]),
     ]));
+    fit.awards['firstStep'] = DateTime.now();
+    fit.awardsSeen.add('firstStep');
     fit.refreshAwards();
-    expect(fit.pendingAwards.length, greaterThan(1));
+    expect(fit.pendingAwards.length, 2);
 
     await tester.pump(const Duration(milliseconds: 4500));
     expect(find.byType(AwardCelebration), findsOneWidget);

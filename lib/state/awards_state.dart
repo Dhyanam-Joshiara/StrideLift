@@ -42,6 +42,82 @@ enum AwardId {
   exercises75,
   sets10000,
   winter,
+  firstRun,
+  firstSport,
+  weekGoal1,
+  weekGoal4,
+  weekGoal12,
+  weekGoal52,
+  restWeek1,
+  restWeek12,
+  records10,
+  records50,
+  runs10,
+  runs50,
+  cardio10h,
+  badminton10,
+  football10,
+  swim10,
+  ride10,
+  walk10,
+  sports3,
+  sports5,
+  sports10,
+  water7,
+  protein7,
+  protein30,
+  food365,
+  sleep7,
+  sleep30,
+  rested7,
+  rested30,
+  mood1,
+  mood7,
+  mood30,
+  recovery1,
+  recovery25,
+  sauna10,
+  cold10,
+  breath10,
+  weigh1,
+  weighWeeks12,
+  measure5,
+  photo1,
+  photo6,
+  exercises25,
+  muscles8,
+  musclesAll,
+  splitWeek,
+  splitMonth,
+  places2,
+  newYear,
+  birthday,
+  weekend10,
+  comeback,
+  nightOwl,
+  five40,
+  five35,
+  five30,
+  five25,
+  long5,
+  long10,
+  long15,
+}
+
+class _AwardTally {
+  final Map<String, int> sports = {};
+  int sportTimes = 0;
+  int runs = 0;
+  int cardioSec = 0;
+  int weekMuscles = 0;
+  int goalWeeks = 0;
+  int restWeeks = 0;
+  int weekend = 0;
+  int evening = 0;
+  int newYear = 0;
+  int birthday = 0;
+  double longestKm = 0;
+  double best5k = double.infinity;
 }
 
 DateTime Function() seasonNow = DateTime.now;
@@ -58,7 +134,7 @@ int? winterSeasonOf(DateTime d) => d.month == 12 && d.day >= 20
         ? d.year - 1
         : null;
 
-mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
+mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoveryState, HealthState, ActivityState, WellnessState, NutritionState {
   final Map<String, DateTime> awards = {};
   final List<AwardId> pendingAwards = [];
   final Set<String> awardsSeen = {};
@@ -105,6 +181,66 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
         AwardId.exercises75 => 75,
         AwardId.sets10000 => 10000,
         AwardId.winter => 5,
+        AwardId.firstRun => 1,
+        AwardId.firstSport => 1,
+        AwardId.weekGoal1 => 1,
+        AwardId.weekGoal4 => 4,
+        AwardId.weekGoal12 => 12,
+        AwardId.weekGoal52 => 52,
+        AwardId.restWeek1 => 1,
+        AwardId.restWeek12 => 12,
+        AwardId.records10 => 10,
+        AwardId.records50 => 50,
+        AwardId.runs10 => 10,
+        AwardId.runs50 => 50,
+        AwardId.cardio10h => 10,
+        AwardId.badminton10 => 10,
+        AwardId.football10 => 10,
+        AwardId.swim10 => 10,
+        AwardId.ride10 => 10,
+        AwardId.walk10 => 10,
+        AwardId.sports3 => 3,
+        AwardId.sports5 => 5,
+        AwardId.sports10 => 10,
+        AwardId.water7 => 7,
+        AwardId.protein7 => 7,
+        AwardId.protein30 => 30,
+        AwardId.food365 => 365,
+        AwardId.sleep7 => 7,
+        AwardId.sleep30 => 30,
+        AwardId.rested7 => 7,
+        AwardId.rested30 => 30,
+        AwardId.mood1 => 1,
+        AwardId.mood7 => 7,
+        AwardId.mood30 => 30,
+        AwardId.recovery1 => 1,
+        AwardId.recovery25 => 25,
+        AwardId.sauna10 => 10,
+        AwardId.cold10 => 10,
+        AwardId.breath10 => 10,
+        AwardId.weigh1 => 1,
+        AwardId.weighWeeks12 => 12,
+        AwardId.measure5 => 5,
+        AwardId.photo1 => 1,
+        AwardId.photo6 => 6,
+        AwardId.exercises25 => 25,
+        AwardId.muscles8 => 8,
+        AwardId.musclesAll => 14,
+        AwardId.splitWeek => 1,
+        AwardId.splitMonth => 4,
+        AwardId.places2 => 2,
+        AwardId.newYear => 1,
+        AwardId.birthday => 1,
+        AwardId.weekend10 => 10,
+        AwardId.comeback => 1,
+        AwardId.nightOwl => 10,
+        AwardId.five40 => 1,
+        AwardId.five35 => 1,
+        AwardId.five30 => 1,
+        AwardId.five25 => 1,
+        AwardId.long5 => 5,
+        AwardId.long10 => 10,
+        AwardId.long15 => 15,
       };
 
   int awardValue(AwardId id) => switch (id) {
@@ -136,11 +272,198 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
         AwardId.earlyBird => _earlySessions,
         AwardId.exercises75 => _distinctExercises,
         AwardId.winter => _winterBest,
+        AwardId.firstRun || AwardId.runs10 || AwardId.runs50 => _tally.runs,
+        AwardId.firstSport => _tally.sportTimes,
+        AwardId.weekGoal1 || AwardId.weekGoal4 || AwardId.weekGoal12 || AwardId.weekGoal52 => _tally.goalWeeks,
+        AwardId.restWeek1 || AwardId.restWeek12 => _tally.restWeeks,
+        AwardId.records10 || AwardId.records50 => _recordsBeaten,
+        AwardId.cardio10h => _tally.cardioSec ~/ 3600,
+        AwardId.badminton10 => _tally.sports['badminton'] ?? 0,
+        AwardId.football10 => _tally.sports['football'] ?? 0,
+        AwardId.swim10 => _tally.sports['swim'] ?? 0,
+        AwardId.ride10 => _tally.sports['ride'] ?? 0,
+        AwardId.walk10 => _tally.sports['walk'] ?? 0,
+        AwardId.sports3 || AwardId.sports5 || AwardId.sports10 => _tally.sports.length,
+        AwardId.water7 => _waterDays,
+        AwardId.protein7 || AwardId.protein30 => _proteinDays,
+        AwardId.food365 => _foodDays,
+        AwardId.sleep7 || AwardId.sleep30 => _nights.logged,
+        AwardId.rested7 || AwardId.rested30 => _nights.rested,
+        AwardId.mood1 || AwardId.mood7 || AwardId.mood30 => _moodDays,
+        AwardId.recovery1 || AwardId.recovery25 => recovery.length,
+        AwardId.sauna10 => recovery.where((e) => e.heatSec > 0).length,
+        AwardId.cold10 => recovery.where((e) => e.coldTotalSec > 0).length,
+        AwardId.breath10 => recovery.where((e) => e.kind == 'breath').length,
+        AwardId.weigh1 => bodyweight.length,
+        AwardId.weighWeeks12 => _weighWeeks,
+        AwardId.measure5 => _measureDays,
+        AwardId.photo1 => shots.where((e) => !e.isEmpty).length,
+        AwardId.photo6 => _photoMonths,
+        AwardId.exercises25 => _distinctExercises,
+        AwardId.muscles8 || AwardId.musclesAll => _tally.weekMuscles,
+        AwardId.splitWeek || AwardId.splitMonth => _planWeeks,
+        AwardId.places2 => places.length,
+        AwardId.newYear => _tally.newYear,
+        AwardId.birthday => _tally.birthday,
+        AwardId.weekend10 => _tally.weekend,
+        AwardId.comeback => _comeback,
+        AwardId.nightOwl => _tally.evening,
+        AwardId.five40 => _tally.best5k < 40 * 60 ? 1 : 0,
+        AwardId.five35 => _tally.best5k < 35 * 60 ? 1 : 0,
+        AwardId.five30 => _tally.best5k < 30 * 60 ? 1 : 0,
+        AwardId.five25 => _tally.best5k < 25 * 60 ? 1 : 0,
+        AwardId.long5 || AwardId.long10 || AwardId.long15 => (_tally.longestKm + 0.001).floor(),
       };
 
-  int get _foodDays => {for (final e in foodLog) _dayKey(e.at)}.length;
+  int get _foodDays =>
+      _remember('awardFood', () => {for (final e in foodLog) _dayKey(e.at)}.length, foodLog.length);
 
-  int get _waterDays => {for (final w in waterLog) _dayKey(w.at)}.length;
+  int get _waterDays =>
+      _remember('awardWater', () => {for (final w in waterLog) _dayKey(w.at)}.length, waterLog.length);
+
+  int get _proteinDays => _remember('awardProtein', () {
+        final goal = activeGoals.protein;
+        if (goal <= 0) return 0;
+        final per = <DateTime, double>{};
+        for (final e in foodLog) {
+          final day = _dayKey(e.at);
+          per[day] = (per[day] ?? 0) + e.total.protein;
+        }
+        return per.values.where((g) => g >= goal * 0.9).length;
+      }, foodLog.length);
+
+  ({int logged, int rested}) get _nights {
+    final health = healthByDay[HealthMetric.sleep] ?? const <String, List<double>>{};
+    return _remember('awardNights', () {
+      final per = <String, double>{
+        for (final e in health.entries)
+          if (e.value.isNotEmpty) e.key: e.value.first,
+        for (final e in sleepLog) HealthMetrics.dayKey(e.day): e.hours,
+      };
+      return (logged: per.length, rested: per.values.where((h) => h >= 7).length);
+    }, (sleepLog.length, health.length, sleepLog.isEmpty ? 0 : identityHashCode(sleepLog.last)));
+  }
+
+  int get _moodDays => _remember('awardMood', () => {for (final m in moods) m.day}.length, moods.length);
+
+  int get _weighWeeks => _remember(
+      'awardWeigh', () => {for (final b in bodyweight) weekStartOf(b.date)}.length, (bodyweight.length, weekStartDay));
+
+  int get _measureDays =>
+      _remember('awardMeasure', () => {for (final m in measures) _dayKey(m.date)}.length, measures.length);
+
+  int get _photoMonths => _remember(
+      'awardPhoto',
+      () => {
+            for (final e in shots)
+              if (!e.isEmpty) (e.date.year, e.date.month),
+          }.length,
+      shots.length);
+
+  Set<DateTime> get _activeDays => {..._sessionDays.keys, ..._checkinDays};
+
+  int get _comeback => _remember('awardComeback', () {
+        final days = _activeDays.toList()..sort();
+        for (var i = 1; i < days.length; i++) {
+          if (days[i].difference(days[i - 1]).inHours >= 14 * 24 - 2) return 1;
+        }
+        return 0;
+      });
+
+  int get _planWeeks {
+    final planned = {...splitWeek.keys, if (!rotating) ...weeklyPlan.keys};
+    return _remember('awardPlan', () {
+      if (planned.length < 2) return 0;
+      final days = _activeDays;
+      final weeks = {for (final d in days) weekStartOf(d)}.toList()..sort();
+      var best = 0, run = 0;
+      DateTime? last;
+      for (final start in weeks) {
+        final done = planned.every((w) => days.contains(shiftDays(start, (w - start.weekday + 7) % 7)));
+        run = !done ? 0 : (last != null && shiftDays(last, 7) == start ? run + 1 : 1);
+        last = start;
+        best = math.max(best, run);
+      }
+      return best;
+    }, (Object.hashAllUnordered(planned), weekStartDay));
+  }
+
+  _AwardTally get _tally {
+    final born = profile.birthday;
+    final today = todayDate();
+    return _remember('awardTally', () => _countSessions(born), (born, weekStartDay, weeklyTarget, today));
+  }
+
+  _AwardTally _countSessions(DateTime? born) {
+    final out = _AwardTally();
+    final kinds = <String, ({String? sport, bool run, bool cardio, bool muscles})>{};
+    final muscles = <DateTime, Set<String>>{};
+    final known = {for (final m in kMuscles) m.id};
+    for (final s in sessions) {
+      final at = s.day;
+      final played = <String>{};
+      var runKm = 0.0;
+      var ran = false;
+      for (final e in s.exercises) {
+        final kind = kinds[e.id] ??= _kindFor(e.id);
+        if (kind.sport != null) played.add(kind.sport!);
+        if (kind.run) {
+          ran = true;
+          for (final x in e.sets) {
+            final km = x.km ?? 0;
+            final sec = x.sec ?? 0;
+            runKm += km;
+            if (km >= 5 && sec > 0 && sec / km >= 150) out.best5k = math.min(out.best5k, sec * 5 / km);
+          }
+        }
+        if (kind.cardio) {
+          for (final x in e.sets) {
+            out.cardioSec += x.sec ?? 0;
+          }
+        }
+        if (kind.muscles && known.contains(e.primary) && e.sets.any((x) => x.counts)) {
+          (muscles[weekStartOf(at)] ??= {}).add(e.primary);
+        }
+      }
+      if (ran) out.runs++;
+      out.longestKm = math.max(out.longestKm, runKm);
+      for (final sport in played) {
+        out.sports[sport] = (out.sports[sport] ?? 0) + 1;
+      }
+      if (played.any((p) => p != 'run' && p != 'walk')) out.sportTimes++;
+      if (at.month == 1 && at.day == 1) out.newYear = 1;
+      if (born != null && at.month == born.month && at.day == born.day) out.birthday = 1;
+      if (at.weekday == DateTime.saturday || at.weekday == DateTime.sunday) out.weekend++;
+      if (at.hour >= 20 && at.hour < 23) out.evening++;
+    }
+    for (final set in muscles.values) {
+      out.weekMuscles = math.max(out.weekMuscles, set.length);
+    }
+    final weeks = <DateTime, int>{};
+    for (final d in _activeDays) {
+      final week = weekStartOf(d);
+      weeks[week] = (weeks[week] ?? 0) + 1;
+    }
+    final target = math.min(weeklyTarget, 7);
+    final current = weekStartDate;
+    for (final e in weeks.entries) {
+      if (e.value >= target) out.goalWeeks++;
+      if (e.key.isBefore(current) && e.value >= math.min(target, 6) && e.value <= 6) out.restWeeks++;
+    }
+    return out;
+  }
+
+  ({String? sport, bool run, bool cardio, bool muscles}) _kindFor(String id) {
+    final ex = exerciseById(id);
+    final sport = switch (id) {
+      'outdoor-run' || 'running' => 'run',
+      'swim' || 'swimming' => 'swim',
+      'cycling' || 'outdoor-cycling' => 'ride',
+      'walking' || 'outdoor-walk' || 'hiking' || 'outdoor-hike' => 'walk',
+      _ => ex != null && kindOf(ex) == 'sport' ? id : null,
+    };
+    return (sport: sport, run: sport == 'run', cardio: sport != null || isCardio(id), muscles: countsForMuscles(id));
+  }
 
   double get _totalKm => _remember('awardKm', () {
         var km = 0.0;
@@ -196,7 +519,29 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
 
   bool get festiveSeason => festiveSeasonOf(seasonNow()) != null;
 
-  bool awardShown(AwardId id) => id != AwardId.winter || hasAward(id) || winterSeason;
+  bool awardShown(AwardId id) =>
+      hasAward(id) ||
+      switch (id) {
+        AwardId.winter => winterSeason,
+        AwardId.birthday => profile.birthday != null,
+        _ => true,
+      };
+
+  static const _notAimedFor = {AwardId.comeback, AwardId.newYear, AwardId.birthday, AwardId.nightOwl, AwardId.winter};
+
+  List<AwardId> closestAwards([int count = 3]) {
+    final open = [
+      for (final id in AwardId.values)
+        if (!hasAward(id) && !_notAimedFor.contains(id))
+          (id: id, part: awardProgress(id), left: awardGoal(id) - awardValue(id)),
+    ]..sort((a, b) {
+        final part = b.part.compareTo(a.part);
+        if (part != 0) return part;
+        final left = a.left.compareTo(b.left);
+        return left != 0 ? left : a.id.index.compareTo(b.id.index);
+      });
+    return [for (final e in open.take(count)) e.id];
+  }
 
   int get _winterBest => _remember('awardWinter', () {
         final per = <int, int>{};
@@ -213,16 +558,27 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
             if (e.workingSets.isNotEmpty) e.id,
       }.length);
 
-  int _seenFood = -1;
-  int _seenWater = -1;
+  Object? _seenLogs;
 
   @override
   void notifyListeners() {
     super.notifyListeners();
-    if (_loading || (foodLog.length == _seenFood && waterLog.length == _seenWater)) return;
-    final first = _seenFood < 0;
-    _seenFood = foodLog.length;
-    _seenWater = waterLog.length;
+    if (_loading) return;
+    final logs = (
+      foodLog.length,
+      waterLog.length,
+      sleepLog.length,
+      moods.length,
+      recovery.length,
+      bodyweight.length,
+      measures.length,
+      shots.length,
+      places.length,
+      splitWeek.length,
+    );
+    if (logs == _seenLogs) return;
+    final first = _seenLogs == null;
+    _seenLogs = logs;
     if (!first) refreshAwards();
   }
 
@@ -290,6 +646,15 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
   void celebrationShown() {
     if (pendingAwards.isEmpty) return;
     awardsSeen.add(pendingAwards.removeAt(0).name);
+    _persist();
+    notifyListeners();
+  }
+
+  void celebrationsShown(Iterable<AwardId> ids) {
+    for (final id in ids) {
+      pendingAwards.remove(id);
+      awardsSeen.add(id.name);
+    }
     _persist();
     notifyListeners();
   }

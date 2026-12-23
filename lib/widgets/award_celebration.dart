@@ -268,6 +268,105 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
   }
 }
 
+class AwardSummary extends StatefulWidget {
+  const AwardSummary({super.key, required this.ids, required this.onClose, required this.onSeeAll});
+
+  final List<AwardId> ids;
+  final VoidCallback onClose;
+  final VoidCallback onSeeAll;
+
+  @override
+  State<AwardSummary> createState() => _AwardSummaryState();
+}
+
+class _AwardSummaryState extends State<AwardSummary> {
+  static const _shown = 6;
+
+  @override
+  void initState() {
+    super.initState();
+    Medal.paused = true;
+    HapticFeedback.mediumImpact();
+  }
+
+  @override
+  void dispose() {
+    Medal.paused = false;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final ids = widget.ids.take(_shown).toList();
+    return Material(
+      color: gc.pageBg,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
+          child: Column(children: [
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(t.medalsSummaryTitle(widget.ids.length),
+                        textAlign: TextAlign.center,
+                        style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text)),
+                    const SizedBox(height: 10),
+                    Text(t.medalsSummaryLine,
+                        textAlign: TextAlign.center,
+                        style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                    const SizedBox(height: 24),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 12,
+                      runSpacing: 16,
+                      children: [
+                        for (final id in ids)
+                          SizedBox(
+                            width: 84,
+                            child: Column(mainAxisSize: MainAxisSize.min, children: [
+                              Medal(id: id, size: 76),
+                              const SizedBox(height: 6),
+                              Text(awardName(id),
+                                  maxLines: 2,
+                                  textAlign: TextAlign.center,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTheme.f(11,
+                                      weight: FontWeight.w700, color: gc.textSecondary, height: 1.2)),
+                            ]),
+                          ),
+                      ],
+                    ),
+                    if (widget.ids.length > ids.length) ...[
+                      const SizedBox(height: 14),
+                      Text(t.medalsSummaryMore(widget.ids.length - ids.length),
+                          style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                    ],
+                  ]),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            PrimaryButton(label: t.awardNice, onTap: widget.onClose),
+            const SizedBox(height: 4),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onSeeAll,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                child: Text(t.medalsSummarySee,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary)),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
 class _SaveCard extends StatelessWidget {
   const _SaveCard({required this.id, required this.gc, required this.bits});
 

@@ -13,6 +13,7 @@ import '../catalog/medal_look.dart';
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_theme.dart';
+import 'painted_medal.dart';
 
 const double _restTilt = 0.13;
 
@@ -32,7 +33,7 @@ class Medal extends StatelessWidget {
     _warm = true;
     final w = (size * MediaQuery.devicePixelRatioOf(context)).round();
     final config = createLocalImageConfiguration(context);
-    final paths = [for (final id in AwardId.values) fit.hasAward(id) ? medalAsset(id) : medalOffAsset(id)];
+    final paths = [for (final id in kAwardArt) fit.hasAward(id) ? medalAsset(id) : medalOffAsset(id)];
     Future<void> load(String path) {
       final done = Completer<void>();
       final stream = ResizeImage(AssetImage(path), width: w).resolve(config);
@@ -60,6 +61,7 @@ class Medal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!hasMedalArt(id)) return PaintedMedal(look: medalLook(id), size: size, locked: locked);
     return Image.asset(
       locked ? medalOffAsset(id) : medalAsset(id),
       width: size,
@@ -109,7 +111,7 @@ Future<ui.Image> _backImage(String? handle, String title, String? date) {
     if (handle != null) (paint('@$handle', px * 0.055, FontWeight.w600, 0.5), px * 0.055),
     (paint(title.toUpperCase(), px * 0.072, FontWeight.w700, 1.6), px * 0.05),
     if (date != null) (paint(date, px * 0.062, FontWeight.w600, 0.2), px * 0.075),
-    (paint('GYMMANE', px * 0.046, FontWeight.w700, 3.2), 0),
+    (paint('STRIDELIFT', px * 0.046, FontWeight.w700, 3.2), 0),
   ];
 
   var total = 0.0;
@@ -160,6 +162,7 @@ _SpinParts? _cached(AwardId id) {
 }
 
 Future<_SpinParts?> _fetch(AwardId id) {
+  if (!hasMedalArt(id)) return Future.value(null);
   final have = _cached(id);
   if (have != null) return Future.value(have);
   return _loading[id] ??= _partsFor(id).then<_SpinParts?>((parts) {
@@ -173,11 +176,11 @@ Future<_SpinParts?> _fetch(AwardId id) {
 }
 
 void warmMedalSpins(List<AwardId> ids) {
-  if (_shelfWarm || ids.isEmpty) return;
+  if (_shelfWarm || !ids.any(hasMedalArt)) return;
   _shelfWarm = true;
   if (_underTest) return;
   Future<void>.delayed(const Duration(milliseconds: 1200), () async {
-    for (final id in ids.take(_keep)) {
+    for (final id in ids.where(hasMedalArt).take(_keep)) {
       await _fetch(id);
     }
   });
@@ -237,7 +240,7 @@ Future<void> _warmPipeline(_SpinParts parts) async {
 
 Future<void> prepareMedalSpin(AwardId id) => _fetch(id);
 
-class MedalSpin extends StatefulWidget {
+class MedalSpin extends StatelessWidget {
   const MedalSpin({
     super.key,
     required this.id,
@@ -254,10 +257,46 @@ class MedalSpin extends StatefulWidget {
   final bool faceFront;
 
   @override
-  State<MedalSpin> createState() => _MedalSpinState();
+  Widget build(BuildContext context) {
+    if (hasMedalArt(id)) {
+      return _ArtSpin(id: id, size: size, locked: locked, spinIn: spinIn, faceFront: faceFront);
+    }
+    final at = fit.awardWonAt(id);
+    return PaintedMedalSpin(
+      look: medalLook(id),
+      size: size,
+      locked: locked,
+      spinIn: spinIn,
+      back: [
+        awardName(id),
+        if (at != null) t.shortDateYear(at),
+        if (fit.hasOwnIdentity) '@${fit.profileHandle}',
+        'STRIDELIFT',
+      ],
+    );
+  }
 }
 
-class _MedalSpinState extends State<MedalSpin> with SingleTickerProviderStateMixin {
+class _ArtSpin extends StatefulWidget {
+  const _ArtSpin({
+    required this.id,
+    required this.size,
+    this.locked = false,
+    this.spinIn = false,
+    this.faceFront = false,
+  });
+
+  final AwardId id;
+  final double size;
+  final bool locked;
+  final bool spinIn;
+  final bool faceFront;
+
+  @override
+  State<_ArtSpin> createState() => _MedalSpinState();
+}
+
+class _MedalSpinState extends State<_ArtSpin> with SingleTickerProviderStateMixin {
   final _pose = _Pose();
   late final Ticker _ticker = createTicker(_tick);
   _SpinParts? _parts;

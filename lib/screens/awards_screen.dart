@@ -22,17 +22,22 @@ class AwardsScreen extends StatefulWidget {
 
 class _AwardsScreenState extends State<AwardsScreen> {
   bool _picking = false;
+  AwardCategory? _only;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final shown = [
-      if (fit.winterSeason) AwardId.winter,
-      ...AwardId.values.where((a) => fit.awardShown(a) && !(fit.winterSeason && a == AwardId.winter)),
-    ];
-    final won = shown.where(fit.hasAward).toList();
-    final left = shown.where((a) => !fit.hasAward(a)).toList();
-    final total = shown.length;
+    final groups = {
+      for (final MapEntry(:key, :value) in kAwardGroups.entries)
+        key: [
+          if (key == AwardCategory.special && fit.winterSeason) AwardId.winter,
+          for (final id in value)
+            if (fit.awardShown(id) && !(fit.winterSeason && id == AwardId.winter)) id,
+        ],
+    };
+    final shown = groups.values.expand((ids) => ids).toList();
+    final won = shown.where(fit.hasAward).length;
+    final next = _only == null && !_picking ? fit.closestAwards() : const <AwardId>[];
 
     return RiseScope(
       id: 'awards',
@@ -42,7 +47,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
         eyebrow: _picking ? t.awardsPickHint : t.profile,
         onBack: fit.backFromAwards,
         actions: [
-          if (won.isNotEmpty)
+          if (won > 0)
             RoundAction(
               label: t.awardsPick,
               filled: _picking,
@@ -55,22 +60,112 @@ class _AwardsScreenState extends State<AwardsScreen> {
             ),
         ],
         slivers: [
-          SliverToBoxAdapter(child: Rise(index: 0, child: _summary(gc, won.length, total))),
-          if (won.isNotEmpty) ...[
+          SliverToBoxAdapter(child: Rise(index: 0, child: _summary(gc, won, shown.length))),
+          if (next.isNotEmpty) ...[
             const SliverToBoxAdapter(child: SizedBox(height: 26)),
-            SliverToBoxAdapter(child: Rise(index: 1, child: _section(gc, t.awardsEarned, won.length))),
-            const SliverToBoxAdapter(child: SizedBox(height: 10)),
-            _grid(context, won, 2),
+            SliverToBoxAdapter(child: Rise(index: 1, child: _next(context, next))),
           ],
-          if (left.isNotEmpty) ...[
-            const SliverToBoxAdapter(child: SizedBox(height: 26)),
-            SliverToBoxAdapter(child: Rise(index: 3, child: _section(gc, t.awardsLocked, left.length))),
-            const SliverToBoxAdapter(child: SizedBox(height: 10)),
-            _grid(context, left, 4),
-          ],
+          const SliverToBoxAdapter(child: SizedBox(height: 18)),
+          SliverToBoxAdapter(child: Rise(index: 2, child: _filters(gc))),
+          for (final MapEntry(:key, value: ids) in groups.entries)
+            if (ids.isNotEmpty && (_only == null || _only == key)) ...[
+              const SliverToBoxAdapter(child: SizedBox(height: 18)),
+              SliverToBoxAdapter(
+                child: _section(gc, awardCategoryName(key),
+                    t.medalsOf(ids.where(fit.hasAward).length, ids.length)),
+              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 10)),
+              _grid(context, ids),
+            ],
         ],
       ),
     );
+  }
+
+  Widget _filters(GymColors gc) {
+    Widget chip(AwardCategory? c, String label) {
+      final on = _only == c;
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: 8),
+        child: Semantics(
+          button: true,
+          selected: on,
+          child: Pressable(
+            onTap: () {
+              HapticFeedback.selectionClick();
+              setState(() => _only = c);
+            },
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: on ? gc.text : gc.bgRaised,
+                borderRadius: BorderRadius.circular(100),
+              ),
+              child: Text(label,
+                  style: AppTheme.f(12.5, weight: FontWeight.w700, color: on ? gc.bg : gc.textSecondary)),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      key: const PageStorageKey('h-awards_filter'),
+      scrollDirection: Axis.horizontal,
+      child: IntrinsicHeight(
+        child: Row(children: [
+          chip(null, t.medalsAll),
+          for (final c in AwardCategory.values) chip(c, awardCategoryName(c)),
+        ]),
+      ),
+    );
+  }
+
+  Widget _next(BuildContext context, List<AwardId> ids) {
+    final gc = context.gc;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _section(gc, t.medalsNext, ''),
+      const SizedBox(height: 10),
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+        child: Column(children: [
+          for (final id in ids)
+            Pressable(
+              onTap: () => showMedalSheet(context, id),
+              scale: 0.98,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(children: [
+                  Medal(id: id, size: 48, locked: true),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(awardName(id), style: AppTheme.f(13.5, color: gc.text)),
+                      const SizedBox(height: 2),
+                      Text(medalMissing(id),
+                          style: AppTheme.f(11.5,
+                              weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                      const SizedBox(height: 7),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(100),
+                        child: LinearProgressIndicator(
+                          value: fit.awardProgress(id),
+                          minHeight: 4,
+                          backgroundColor: gc.text.withValues(alpha: 0.07),
+                          valueColor: AlwaysStoppedAnimation<Color>(gc.accent),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ]),
+              ),
+            ),
+        ]),
+      ),
+    ]);
   }
 
   Widget _summary(GymColors gc, int won, int total) {
@@ -89,7 +184,8 @@ class _AwardsScreenState extends State<AwardsScreen> {
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Ltr(child: Row(
+                Ltr(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
@@ -98,7 +194,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
                     const SizedBox(width: 5),
                     Text('/ $total', style: AppTheme.f(16, weight: FontWeight.w800, color: gc.textTertiary)),
                   ],
-                )),
+                ))),
                 const SizedBox(height: 3),
                 Text(t.awardsEarned.toUpperCase(),
                     style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
@@ -139,30 +235,30 @@ class _AwardsScreenState extends State<AwardsScreen> {
     );
   }
 
-  Widget _section(GymColors gc, String label, int count) {
+  Widget _section(GymColors gc, String label, String count) {
     final style = AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4);
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 4),
+      padding: const EdgeInsetsDirectional.only(start: 4, end: 4),
       child: Row(
         children: [
-          Text(label.toUpperCase(), style: style),
+          Expanded(child: Text(label.toUpperCase(), style: style)),
           const SizedBox(width: 8),
-          Text('$count', style: style.copyWith(color: gc.textSecondary)),
+          Text(count, style: style.copyWith(color: gc.textSecondary, letterSpacing: 0.4)),
         ],
       ),
     );
   }
 
-  Widget _grid(BuildContext context, List<AwardId> ids, int rise) {
+  Widget _grid(BuildContext context, List<AwardId> ids) {
     return SliverGrid.builder(
       itemCount: ids.length,
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 200,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        mainAxisExtent: 124 + 44 * MediaQuery.textScalerOf(context).scale(10) / 10,
+        maxCrossAxisExtent: 150,
+        mainAxisSpacing: 8,
+        crossAxisSpacing: 8,
+        mainAxisExtent: 98 + 48 * MediaQuery.textScalerOf(context).scale(10) / 10,
       ),
-      itemBuilder: (_, i) => Rise(index: rise, child: _card(context, ids[i])),
+      itemBuilder: (_, i) => _card(context, ids[i]),
     );
   }
 
@@ -189,7 +285,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
         opacity: _picking && !won ? 0.35 : 1,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: gc.bgRaised,
             borderRadius: BorderRadius.circular(16),
@@ -201,21 +297,22 @@ class _AwardsScreenState extends State<AwardsScreen> {
                 child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Medal(id: id, size: 74, locked: !won),
-                  const SizedBox(height: 10),
+                  Medal(id: id, size: 68, locked: !won),
+                  const SizedBox(height: 8),
                   Text(
                     awardName(id),
-                    maxLines: 1,
+                    maxLines: 2,
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(14, color: won ? gc.text : gc.textSecondary),
+                    style: AppTheme.f(12.5, color: won ? gc.text : gc.textSecondary, height: 1.15),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     won && at != null
                         ? t.shortDateYear(at)
                         : '${medalShort(fit.awardValue(id))} / ${medalShort(fit.awardGoal(id))}',
-                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary),
+                    maxLines: 1,
+                    style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
                   ),
                 ],
               ),

@@ -109,6 +109,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   bool _sideways = false;
   bool _forward = true;
   AwardId? _celebrating;
+  List<AwardId>? _summary;
   bool _celebratedOne = false;
   Timer? _awardWait;
   String? _incoming;
@@ -421,7 +422,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       final next = fit.nextCelebration;
       _awardWait = null;
       if (!mounted || next == null || _noParty.contains(fit.route)) return;
-      setState(() => _celebrating = next);
+      setState(() {
+        _celebrating = next;
+        _summary = fit.pendingAwards.length > 2 ? List.of(fit.pendingAwards) : null;
+      });
     });
   }
 
@@ -429,6 +433,16 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     setState(() => _celebrating = null);
     _celebratedOne = true;
     fit.celebrationShown();
+  }
+
+  void _closeSummary() {
+    final ids = _summary ?? const <AwardId>[];
+    setState(() {
+      _celebrating = null;
+      _summary = null;
+    });
+    _celebratedOne = true;
+    fit.celebrationsShown(ids);
   }
 
   @override
@@ -595,11 +609,20 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                   ),
                 if (!_noParty.contains(fit.route) && _celebrating != null)
                   Positioned.fill(
-                    child: AwardCelebration(
-                      key: ValueKey(_celebrating),
-                      id: _celebrating!,
-                      onClose: _closeCelebration,
-                    ),
+                    child: _summary != null
+                        ? AwardSummary(
+                            ids: _summary!,
+                            onClose: _closeSummary,
+                            onSeeAll: () {
+                              _closeSummary();
+                              if (fit.route != 'awards') fit.goAwards();
+                            },
+                          )
+                        : AwardCelebration(
+                            key: ValueKey(_celebrating),
+                            id: _celebrating!,
+                            onClose: _closeCelebration,
+                          ),
                   ),
               ],
               ),
