@@ -19,14 +19,14 @@ The one place that says where StrideLift stands: what we are building, what was 
 |---|---|---|
 | 1 | A guide tour for Food, the + button, Progress and Profile, like the one on Home | Built. Waiting for the full test |
 | 2 | More ingredients: masalas, salt, green chili, spice powders | Built: 41 new ones, one tap to add. Waiting for the full test |
-| 3 | Lower the weight inside the same set (10 kg x 8, then 8 kg x 4) | In progress |
+| 3 | Lower the weight inside the same set (10 kg x 8, then 8 kg x 4) | Built. Waiting for the full test |
 | 4 | Body drawings in the middle and symmetric. Check the same everywhere else | In progress |
 | 5 | Share picture where every muscle group has its own colour | In progress |
 | 6 | Suggest an exercise for the part of a muscle that was missed, such as the back of the shoulder | In progress |
 | 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months ([how](REPORTS.md)) | Built. The 6 to 12 month report gets a better design |
-| 8 | Hints for the next weight, based on last time, energy, sleep and rest | In progress |
+| 8 | Hints for the next weight, based on last time, energy, sleep and rest ([the rules](WEIGHT_HINTS.md)) | Built. Waiting for the full test |
 | 9 | Data must survive uninstalling: automatic backups and an easy way back | In progress |
-| 10 | Beginners are not offered a 20 kg barbell bench press | In progress |
+| 10 | Beginners are not offered a 20 kg barbell bench press | Built. Waiting for the full test |
 | 11 | Hide the other languages, delete nothing | In progress |
 | 12 | Afterwards: a full test as a new user, reported before anything is changed | Waiting for 1 to 11 |
 | 13 | A list of good features from other open source apps | Ready, see [ideas](#ideas-waiting-for-a-decision) |
@@ -43,6 +43,10 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | Date | Decision | Why |
 |---|---|---|
+| 23 Dec 2026 | After 3 x 12 at 12.5 kg the hint says 15 kg for about 5 reps, not 1 | 12 reps at 12.5 kg is about as hard as 5 reps at 15 kg |
+| 23 Dec 2026 | A person who switched on a progression rule keeps that rule. The hint speaks only on tired days | Two different targets would confuse |
+| 23 Dec 2026 | The hint never adds weight after a sick day, an injury, a pain note, or with a heart condition or pregnancy | Safety first |
+| 23 Dec 2026 | Lighter parts belong to one set and count as one set | That is how people count them |
 | 23 Dec 2026 | Only one report at a time, and none when there is too little data | A window without news is only noise |
 | 23 Dec 2026 | Shared report pictures leave out body weight and sleep | They are private, and sharing is quick |
 | 23 Dec 2026 | Each tour also runs once for people who already use the app, with "Skip all tours" | Otherwise nobody with the app would ever see them |
@@ -73,6 +77,8 @@ Found, but not decided or not solved yet.
 | O5 | Check | Calorie values for kabaddi and kho kho are estimates from similar sports. The official table does not list them | 1.7.0 |
 | O6 | Limit | Totals for running shoes start at 0. Earlier kilometres cannot be entered | 1.7.0 |
 | O8 | Limit | Some spice values are estimates: mixes are calculated from typical recipes, and a few values come from product labels or a related spice. Sources are in `tools/indian_foods/spices_sources.tsv` | 1.8.0 |
+| O10 | Decision | Ready-made routines still contain barbell lifts for beginners. Only the app's own suggestions avoid them | 1.8.0 |
+| O11 | Limit | The studies behind the weight hints were read as summaries only. The full texts could not be opened | 1.8.0 |
 | O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |
 
