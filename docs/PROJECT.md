@@ -23,7 +23,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 | 4 | Body drawings in the middle and symmetric. Check the same everywhere else | In progress |
 | 5 | Share picture where every muscle group has its own colour | In progress |
 | 6 | Suggest an exercise for the part of a muscle that was missed, such as the back of the shoulder | In progress |
-| 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months ([how](REPORTS.md)) | Built. The 6 to 12 month report gets a better design |
+| 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months ([how](REPORTS.md)) | Built. Waiting for the full test |
 | 8 | Hints for the next weight, based on last time, energy, sleep and rest ([the rules](WEIGHT_HINTS.md)) | Built. Waiting for the full test |
 | 9 | Data must survive uninstalling: automatic backups and an easy way back | In progress |
 | 10 | Beginners are not offered a 20 kg barbell bench press | Built. Waiting for the full test |
