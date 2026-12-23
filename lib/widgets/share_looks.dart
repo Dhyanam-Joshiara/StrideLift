@@ -149,7 +149,7 @@ class ShareFacts {
     if (sets.isEmpty) return '';
     final top = sets.reduce((a, b) => a.weight * (a.reps + 1) >= b.weight * (b.reps + 1) ? a : b);
     if (top.weight > 0 && top.reps > 0 && (top.km ?? 0) <= 0) return ltr('${fit.weightLabel(top.weight)} × ${top.reps}');
-    return fit.loggedSetLabel(top);
+    return fit.loggedSetLabel(top.main);
   }
 
   static List<double> _resample(List<double> at, List<double> values, int n) {
@@ -363,7 +363,7 @@ class ShareLook extends StatelessWidget {
 
   Widget _liftSets() {
     final lifts = facts.lifts.take(5).toList();
-    double load(LoggedSet x) => x.weight > 0 ? x.weight * math.max(x.reps, 1) : (x.reps > 0 ? x.reps.toDouble() : (x.sec ?? 0) / 10);
+    double load(LoggedSet x) => x.weight > 0 ? x.weight * math.max(x.reps, 1) + x.parts.fold(0.0, (kg, p) => kg + p.weight * p.reps) : (x.reps > 0 ? x.reps.toDouble() : (x.sec ?? 0) / 10);
     final count = shareStep(at, 0.12, 0.9, Curves.easeOutCubic);
     final head = shareStep(at, 0, 0.22);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [

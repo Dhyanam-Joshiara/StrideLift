@@ -360,7 +360,7 @@ class WorkoutHistoryCard extends StatelessWidget {
         ],
         if (top != null) ...[
           const SizedBox(width: 8),
-          Text(fit.loggedSetLabel(top), style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary)),
+          Text(fit.loggedSetLabel(fit.bestPiece(e.id, top)), style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary)),
         ],
       ]),
     );

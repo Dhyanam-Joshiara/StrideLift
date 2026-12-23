@@ -24,9 +24,22 @@ final Set<String> pairedDumbbells = {};
 
 double Function(String id, double weight, DateTime day)? setLoad;
 
+typedef SetPart = ({int reps, double weight});
+
+const kMostParts = 6;
+
+List<SetPart> setPartsFrom(Object? raw) => [
+      if (raw is List)
+        for (final p in raw.take(kMostParts))
+          if (p is Map && p['r'] is num && p['w'] is num && (p['r'] as num).isFinite && (p['w'] as num).isFinite)
+            (reps: (p['r'] as num).toInt().clamp(0, 999), weight: (p['w'] as num).toDouble().clamp(0, 1000).toDouble()),
+    ];
+
+List<Map<String, dynamic>> setPartsJson(List<SetPart> parts) => [for (final p in parts) {'r': p.reps, 'w': p.weight}];
+
 class LoggedSet {
   LoggedSet(this.reps, this.weight,
-      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.note = '', this.left, this.right});
+      {this.kind = SetKind.normal, this.rpe, this.sec, this.km, this.note = '', this.left, this.right, this.parts = const []});
   final int reps;
   final int? left;
   final int? right;
@@ -36,13 +49,40 @@ class LoggedSet {
   final double? rpe;
   final int? sec;
   final double? km;
+  final List<SetPart> parts;
+
+  LoggedSet copyWith({int? reps, double? weight, SetKind? kind, int? sec, double? km, int? left, int? right, List<SetPart>? parts}) =>
+      LoggedSet(reps ?? this.reps, weight ?? this.weight,
+          kind: kind ?? this.kind,
+          rpe: rpe,
+          sec: sec ?? this.sec,
+          km: km ?? this.km,
+          note: note,
+          left: left ?? this.left,
+          right: right ?? this.right,
+          parts: parts ?? this.parts);
+
+  LoggedSet get main => parts.isEmpty ? this : copyWith(parts: const []);
+
+  List<LoggedSet> get pieces => parts.isEmpty
+      ? [this]
+      : [
+          main,
+          for (final p in parts)
+            LoggedSet(p.reps, p.weight, kind: kind, left: sided ? p.reps : null, right: sided ? p.reps : null),
+        ];
+
+  int get allReps => pieces.fold(0, (n, p) => n + (p.sided ? p.left! + p.right! : p.reps));
 
   bool get counts => kind != SetKind.warmup;
   bool get sided => left != null && right != null;
   double? get rir => rpe == null ? null : 10 - rpe!;
-  double get volume => counts ? (sided ? left! + right! : reps) * weight : 0;
+  double get volume => counts
+      ? pieces.fold(0.0, (kg, p) => kg + (p.sided ? p.left! + p.right! : p.reps) * p.weight)
+      : 0;
 
   double get oneRm {
+    if (parts.isNotEmpty) return pieces.fold(0.0, (top, p) => p.oneRm > top ? p.oneRm : top);
     if (!counts || reps <= 0) return 0;
     final pct = rpePercent(reps, rpe);
     return pct == null ? weight * (1 + reps / 30) : weight / pct;
@@ -58,6 +98,7 @@ class LoggedSet {
         if (sec != null) 't': sec,
         if (km != null) 'km': km,
         if (note.isNotEmpty) 'n': note,
+        if (parts.isNotEmpty) 'pt': setPartsJson(parts),
       };
   factory LoggedSet.fromJson(Map<String, dynamic> j) => LoggedSet(
         (j['r'] as num).toInt(),
@@ -69,6 +110,7 @@ class LoggedSet {
         note: j['n'] as String? ?? '',
         left: (j['rl'] as num?)?.toInt(),
         right: (j['rr'] as num?)?.toInt(),
+        parts: setPartsFrom(j['pt']),
       );
 }
 
@@ -108,7 +150,7 @@ class LoggedExercise {
     final load = setLoad;
     final day = on ?? DateTime.now();
     final paired = pairedDumbbells.contains(id);
-    return workingSets.fold(0.0, (s, x) {
+    return workingSets.expand((x) => x.pieces).fold(0.0, (s, x) {
       final reps = x.sided ? x.left! + x.right! : x.reps;
       if (reps <= 0) return s;
       final kg = load == null ? x.weight : load(id, x.weight, day);

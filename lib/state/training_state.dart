@@ -143,7 +143,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   int setSeconds(String id, SessionSet st) {
     final sec = st.sec ?? 0;
     if (sec > 0) return sec * (isEachSide(id) ? 2 : 1);
-    return math.max(35, (st.reps + (st.repsR ?? 0)) * 4);
+    return math.max(35, st.logged.allReps * 4);
   }
 
   int exerciseSeconds(String id, List<SessionSet> sets, int rest) {
@@ -380,13 +380,16 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   RecordWord? recordWordFor(String id, LoggedSet st, Iterable<LoggedSet> earlier) {
     final before = _bestBefore(id);
     if (before == null || !st.counts) return null;
+    st = st.main;
     var best = before;
     for (final x in earlier) {
       if (x.counts) best = _raise(id, x, best);
     }
     if (!_beats(id, st, best)) return null;
     if ((st.km ?? 0) > 0) return RecordWord.farthest;
-    final all = [for (final h in exerciseHistory(id)) ...h.ex.workingSets, ...earlier.where((x) => x.counts)];
+    final all = [
+      for (final x in [for (final h in exerciseHistory(id)) ...h.ex.workingSets, ...earlier.where((x) => x.counts)]) ...x.pieces,
+    ];
     if (isAssisted(id)) {
       final least = all.where((x) => x.reps > 0).fold(double.infinity, (m, x) => math.min(m, x.weight));
       return st.weight < least - 1e-9 ? RecordWord.leastHelp : RecordWord.bestMax;
@@ -404,6 +407,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     if (modeOf(id).isNotEmpty || isAssisted(id) || !st.counts || st.sided || st.reps <= 0 || st.weight <= 0) return null;
     final had = _bestBefore(id);
     if (had == null) return null;
+    st = st.main;
     var best = had;
     for (final x in earlier) {
       if (x.counts) best = _raise(id, x, best);
@@ -457,7 +461,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
         }
       }
       if (near == null) continue;
-      for (final st in h.ex.workingSets) {
+      for (final st in h.ex.workingSets.expand((x) => x.pieces)) {
         if (st.reps <= 0 || st.reps > 12 || st.oneRm <= 0) continue;
         if (best == null || st.oneRm / near.kg > best.max / best.body) best = (max: st.oneRm, body: near.kg);
       }

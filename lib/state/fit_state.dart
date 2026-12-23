@@ -1742,7 +1742,7 @@ class FitState extends FitCore
         final primary =
             match?.primary ?? (kFilterMuscles.contains(hint) ? hint : guessMuscle(pe.name) ?? 'other');
         exs.add(LoggedExercise(id, match?.name ?? pe.name, primary,
-            [for (final s in pe.sets) LoggedSet(s.reps, _importedLoad(match?.id, s), rpe: s.rpe, note: s.note, sec: s.sec, km: s.km)]));
+            [for (final s in pe.sets) LoggedSet(s.reps, _importedLoad(match?.id, s), rpe: s.rpe, note: s.note, sec: s.sec, km: s.km, parts: s.parts)]));
       }
       if (exs.isEmpty) continue;
       final end = ps.atEnd ? ps.date : ps.date.add(Duration(seconds: ps.durationSec));

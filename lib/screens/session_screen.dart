@@ -378,6 +378,7 @@ class SessionScreen extends StatelessWidget {
                 ],
                 if (!repsOnly && mode.isEmpty && ex != null) _guard(locked, _plateRow(context, gc, ex)),
                 const SizedBox(height: 6),
+                if (ex != null && _lighterAt(ex) != null) _guard(locked, _lighterAction(gc, exIdx, _lighterAt(ex)!)),
                 _guard(
                   locked,
                   Padding(
@@ -639,24 +640,32 @@ class SessionScreen extends StatelessWidget {
             locked,
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Pressable(
-                scale: 0.98,
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  fit.addSet(i);
-                },
-                child: Container(
-                  height: 38,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(t.addSet,
-                        maxLines: 1,
-                        style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary, letterSpacing: 0.4)),
+              child: Row(children: [
+                Expanded(
+                  child: Pressable(
+                    scale: 0.98,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      fit.addSet(i);
+                    },
+                    child: Container(
+                      height: 44,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(t.addSet,
+                            maxLines: 1,
+                            style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary, letterSpacing: 0.4)),
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                if (_lighterAt(ex) case final at?) ...[
+                  const SizedBox(width: 8),
+                  Expanded(child: _lighterAction(gc, i, at, list: true)),
+                ],
+              ]),
             ),
           ),
         ],
@@ -1924,8 +1933,162 @@ class SessionScreen extends StatelessWidget {
                 HapticFeedback.mediumImpact();
                 _kindSheet(ctx, exIdx, j, st.kind);
               },
-        child: _setRowBody(gc, exIdx, j, st, repsOnly, locked, mode, list: list, tight: tight, prev: prev),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _setRowBody(gc, exIdx, j, st, repsOnly, locked, mode, list: list, tight: tight, prev: prev),
+          for (var p = 0; p < st.parts.length; p++) _partRow(ctx, gc, exIdx, j, p, st, locked, mode, list: list),
+        ]),
       )),
+    );
+  }
+
+  int? _lighterAt(SessionExercise ex) {
+    final open = ex.sets.indexWhere((x) => !x.done);
+    final at = open < 0 ? ex.sets.length - 1 : open;
+    return at >= 0 && fit.canGoLighter(ex.id, ex.sets[at]) ? at : null;
+  }
+
+  static String lighterWord(String id, bool again) => fit.isAssisted(id)
+      ? (again ? t.moreHelpAgain : t.moreHelpPart)
+      : (again ? t.wentLighterAgain : t.wentLighter);
+
+  static String lighterInSet(String id, int n) => fit.isAssisted(id) ? t.moreHelpInSet(n) : t.wentLighterInSet(n);
+
+  Widget _lighterAction(GymColors gc, int exIdx, int j, {bool list = false}) {
+    final label = lighterInSet(fit.session!.exercises[exIdx].id, j + 1);
+    final color = list ? gc.textSecondary : gc.accent;
+    return Semantics(
+      button: true,
+      label: label,
+      hint: t.wentLighterInfo,
+      excludeSemantics: true,
+      child: Pressable(
+        scale: 0.98,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          fit.goLighter(exIdx, j);
+        },
+        child: Container(
+          height: 44,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: list ? gc.bgRaised2 : Colors.transparent, borderRadius: BorderRadius.circular(12)),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(PhosphorIconsBold.arrowBendDownRight, size: 13, color: color),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(list ? 12 : 13, weight: FontWeight.w700, color: color, height: 1.1)),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _partRow(BuildContext context, GymColors gc, int exIdx, int j, int p, SessionSet st, bool locked, String mode,
+      {bool list = false}) {
+    final part = st.parts[p];
+    final id = fit.session!.exercises[exIdx].id;
+    final gap = _showsEffort(mode) ? _tightGap : _gap;
+    Widget step(String value, VoidCallback dec, VoidCallback inc, double minW, void Function(BuildContext) edit) =>
+        list ? _pillCell(gc, value, dec, inc, minW, onEdit: edit) : _miniStepper(gc, value, dec, inc, minW, onEdit: edit);
+    return Semantics(
+      container: true,
+      label: t.partGroup(j + 1, p + 1),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 2),
+        padding: EdgeInsets.symmetric(horizontal: list ? 8 : _rowPad),
+        decoration: BoxDecoration(color: st.done ? gc.sageSoft : Colors.transparent, borderRadius: BorderRadius.circular(12)),
+        child: Row(children: [
+          SizedBox(
+            width: _numCol,
+            child: list
+                ? Icon(PhosphorIconsBold.arrowBendDownRight, size: 12, color: gc.textTertiary)
+                : FitText(t.partThen, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+          ),
+          if (list) ...[
+            SizedBox(width: gap),
+            Expanded(
+              flex: _prevFlex,
+              child: Center(child: FitText(t.partThen, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary))),
+            ),
+          ],
+          SizedBox(width: gap),
+          Expanded(
+            flex: (list ? _cellFlex : 1) * (st.repsR != null ? 2 : 1),
+            child: step(
+              '${part.reps}',
+              () => fit.setPart(exIdx, j, p, reps: part.reps - 1),
+              () => fit.setPart(exIdx, j, p, reps: part.reps + 1),
+              22,
+              (context) => _ruler(
+                context,
+                title: st.repsR != null ? t.partEachSide : t.repsTitle,
+                value: part.reps.toDouble(),
+                max: 100,
+                step: 1,
+                majorEvery: 5,
+                typeFirst: true,
+                onSave: (v) => fit.setPart(exIdx, j, p, reps: v.round()),
+              ),
+            ),
+          ),
+          SizedBox(width: gap),
+          Expanded(
+            flex: list ? _cellFlex : 1,
+            child: step(
+              fit.weightValueFor(id, part.weight),
+              () => fit.bumpPartWeight(exIdx, j, p, -1),
+              () => fit.bumpPartWeight(exIdx, j, p, 1),
+              26,
+              (context) => _ruler(
+                context,
+                title: t.weightTitle(fit.unitsFor(id).toUpperCase()),
+                value: fit.toShownFor(id, part.weight),
+                max: fit.isLbFor(id) ? 1540 : 700,
+                step: fit.rulerStepFor(id),
+                majorEvery: 10,
+                unit: fit.unitsFor(id),
+                typedDecimals: true,
+                typeFirst: true,
+                onSave: (v) => fit.setPart(exIdx, j, p, kg: fit.fromShownFor(id, v)),
+              ),
+            ),
+          ),
+          if (_showsEffort(mode)) ...[
+            SizedBox(width: gap),
+            const SizedBox(width: _effortCol),
+          ],
+          SizedBox(width: gap),
+          Semantics(
+            button: true,
+            label: t.removePart,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: locked
+                  ? null
+                  : () {
+                      final undo = fit.removePart(exIdx, j, p);
+                      if (undo == null) return;
+                      HapticFeedback.selectionClick();
+                      showNotchToast(context, t.partRemoved,
+                          icon: PhosphorIconsFill.trash,
+                          accent: gc.danger,
+                          action: t.undo,
+                          onTap: undo,
+                          duration: const Duration(milliseconds: 3200));
+                    },
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: Icon(PhosphorIconsRegular.x, size: 15, color: gc.textTertiary),
+              ),
+            ),
+          ),
+        ]),
+      ),
     );
   }
 
@@ -2295,6 +2458,12 @@ class SessionScreen extends StatelessWidget {
                       subtitle: switch (fit.session?.exercises[exIdx]) { final e? => t.catalogName(e.id, e.name), _ => null }),
                   const SizedBox(height: 14),
                   OptionGroup([
+                    if (live != null && fit.canGoLighter(fit.session!.exercises[exIdx].id, live))
+                      OptionItem(lighterWord(fit.session!.exercises[exIdx].id, live.parts.isNotEmpty),
+                          icon: PhosphorIconsRegular.arrowBendDownRight, detail: t.wentLighterInfo, onTap: () {
+                        Navigator.of(sheet).pop();
+                        fit.goLighter(exIdx, j);
+                      }),
                     OptionItem(t.deleteSet, icon: PhosphorIconsRegular.trash, danger: true, onTap: () {
                       Navigator.of(sheet).pop();
                       _deleteSet(context, exIdx, j);
@@ -3148,7 +3317,7 @@ class SessionScreen extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Ltr(
-                child: Text(fit.loggedSetLabel(st, id: e.id),
+                child: Text(fit.loggedSetLabel(fit.bestPiece(e.id, st), id: e.id),
                     style: AppTheme.f(13, weight: FontWeight.w700, color: gc.accent)),
               ),
             ]),

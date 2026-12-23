@@ -1339,7 +1339,7 @@ class WearSession extends StatelessWidget {
   }
 
   Widget _setRow(GymColors gc, int exIdx, int j, SessionSet st, bool repsOnly, bool current) {
-    final load = st.sec != null || st.km != null
+    final load = st.sec != null || st.km != null || st.parts.isNotEmpty
         ? fit.loggedSetLabel(st.logged)
         : repsOnly
             ? '${st.reps}'

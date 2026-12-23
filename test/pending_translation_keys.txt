@@ -2124,3 +2124,16 @@ tipTimeTitle
 tipTimeBody
 chRemoved
 foodTooMuch
+setThen
+wentLighter
+wentLighterAgain
+wentLighterInfo
+moreHelpPart
+moreHelpAgain
+partThen
+partRemoved
+removePart
+partEachSide
+partGroup
+wentLighterInSet
+moreHelpInSet

@@ -59,7 +59,7 @@ Uint8List workoutFit(LoggedSession session, {bool pounds = false}) {
   final offset = session.date.timeZoneOffset.inSeconds;
   final sets = [
     for (final e in session.exercises)
-      for (final st in e.workingSets) (e, st),
+      for (final st in e.workingSets.expand((x) => x.pieces)) (e, st),
   ];
   final slot = sets.isEmpty ? duration : duration ~/ sets.length;
 
