@@ -70,6 +70,7 @@ mixin _Chats on _SocialCore, _People, _Groups {
   }
 
   void _keepRoom(ChatRoom r) {
+    if (_rooms[r.id] != r) return;
     final sent = r.messages.where((m) => m.state == SendState.sent).toList();
     Store.instance.setNote('socialChat_${r.id}',
         jsonEncode([for (final m in sent.skip(math.max(0, sent.length - _kept))) m.toJson()]));

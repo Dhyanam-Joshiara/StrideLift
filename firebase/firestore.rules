@@ -62,6 +62,10 @@ service cloud.firestore {
       return s is string && s.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$');
     }
 
+    function dayAt(s) {
+      return timestamp.date(int(s[0:4]), int(s[5:7]), int(s[8:10]));
+    }
+
     function goodColor(n) {
       return n is int && n >= 0 && n <= 7;
     }
@@ -219,7 +223,8 @@ service cloud.firestore {
       allow list: if mine() && request.query.limit <= 100;
       allow create: if signedIn() && asks();
       allow update: if mine() && (accepts() || ends() || counts());
-      allow delete: if mine() && resource.data.state in ['asked', 'off'];
+      allow delete: if signedIn() && me() in id.split('_')
+        && (resource == null || (mine() && resource.data.state in ['asked', 'off']));
 
       match /messages/{mid} {
         function sent() {
@@ -231,10 +236,14 @@ service cloud.firestore {
             && after[before.users[0] == me() ? 'm0' : 'm1'] == mid;
         }
 
+        function orphan() {
+          return me() in id.split('_') && !exists(linkAt(id));
+        }
+
         allow get: if signedIn() && me() in get(linkAt(id)).data.users;
-        allow list: if signedIn() && me() in get(linkAt(id)).data.users && request.query.limit <= 50;
+        allow list: if signedIn() && (orphan() || me() in get(linkAt(id)).data.users) && request.query.limit <= 50;
         allow create: if signedIn() && goodId(mid) && goodMessage(request.resource.data) && sent();
-        allow delete: if signedIn() && (resource.data.from == me()
+        allow delete: if signedIn() && (resource.data.from == me() || orphan()
           || (me() in get(linkAt(id)).data.users && get(linkAt(id)).data.state == 'off'));
       }
     }
@@ -291,7 +300,10 @@ service cloud.firestore {
           && c.kind in ['target', 'most']
           && c.target is int && c.target >= 0 && c.target <= 100000
           && (c.kind == 'most' || c.target > 0)
-          && goodDay(c.start) && goodDay(c.end) && c.start <= c.end);
+          && goodDay(c.start) && goodDay(c.end) && c.start <= c.end
+          && dayAt(c.start) >= request.time - duration.value(2, 'd')
+          && dayAt(c.start) <= request.time + duration.value(1, 'd')
+          && dayAt(c.end) <= dayAt(c.start) + duration.value(60, 'd'));
       }
 
       function opens() {
@@ -317,9 +329,11 @@ service cloud.firestore {
           && goodCode(d.code)
           && getAfter(groupCodeAt(d.code)).data.gid == gid
           && getAfter(groupCodeAt(d.code)).data.name == d.name
-          && goodChallenge(d.challenge)
-          && (d.owner == me() || (existsAfter(memberAt(gid, d.owner)) && d.count == resource.data.count))
-          && (d.count == resource.data.count ? !changed().hasAny(['gone']) : dropsOne() && d.gone != me());
+          && (!changed().hasAny(['challenge']) || goodChallenge(d.challenge))
+          && (d.owner == me() || existsAfter(memberAt(gid, d.owner)))
+          && (d.count == resource.data.count
+            ? !changed().hasAny(['gone'])
+            : dropsOne() && (d.gone == me()) == (d.owner != me()));
       }
 
       function dropsOne() {
@@ -418,9 +432,9 @@ service cloud.firestore {
         allow update: if signedIn() && me() == uid && valid() && (refreshes() || counts());
         allow delete: if signedIn()
           && (me() == uid || get(groupAt(gid)).data.owner == me())
-          && (get(groupAt(gid)).data.state == 'off'
+          && (!exists(groupAt(gid)) || (get(groupAt(gid)).data.state == 'off'
             ? (uid != get(groupAt(gid)).data.owner || !existsAfter(groupAt(gid)))
-            : counted());
+            : counted()));
       }
 
       match /messages/{mid} {
@@ -433,7 +447,8 @@ service cloud.firestore {
         }
 
         allow get: if signedIn() && exists(memberAt(gid, me()));
-        allow list: if signedIn() && exists(memberAt(gid, me())) && request.query.limit <= 50;
+        allow list: if signedIn() && (exists(memberAt(gid, me())) || resource.data.from == me())
+          && request.query.limit <= 50;
         allow create: if signedIn() && goodId(mid) && goodMessage(request.resource.data) && sent();
         allow delete: if signedIn() && (resource.data.from == me() || get(groupAt(gid)).data.owner == me());
       }

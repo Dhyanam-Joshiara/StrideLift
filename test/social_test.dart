@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -36,6 +37,7 @@ class FakeCloud {
   String refreshFault = '';
   int refreshed = 0;
   Set<String> closed = {};
+  Future<void> Function(String call)? before;
 
   http.Client get client => MockClient(_answer);
 
@@ -53,6 +55,7 @@ class FakeCloud {
   Future<http.Response> _answer(http.Request r) async {
     final path = Uri.decodeComponent(r.url.path);
     calls.add('${r.method} $path');
+    await before?.call('$path ${r.body}');
     if (offline) throw http.ClientException('no route');
     if (path.endsWith('accounts:signInWithIdp')) {
       return _json({'localId': 'me', 'idToken': 'id0', 'refreshToken': 'r0', 'expiresIn': '3600'});
@@ -676,6 +679,185 @@ void main() {
       fit.resetAllData();
       expect(s.joined, isFalse);
       expect(Store.instance.note('social'), isNot(contains('"key":"r')));
+    });
+  });
+
+  group('safety', () {
+    const chat = 'socialChat_me_zed';
+
+    Future<Social> withChat() async {
+      cloud.friend('zed', 'Zed', n: 1, at: DateTime.now().toUtc());
+      cloud.message('links/me_zed', 'a', 'zed', 'secret words', DateTime.now().toUtc());
+      final s = await joined();
+      final room = s.room('me_zed', isGroup: false);
+      await s.openChat(room);
+      expect(Store.instance.note(chat), contains('secret words'));
+      return s;
+    }
+
+    test('a friendship ended by the other side removes the chat here and online', () async {
+      final s = await withChat();
+      final room = s.openRoom!;
+      cloud.docs.remove('links/me_zed');
+      await s.refresh(force: true);
+      s.closeChat(room);
+      expect(s.friends, isEmpty);
+      expect(room.ended, isTrue);
+      expect(Store.instance.note(chat), isEmpty);
+      expect(cloud.docs.keys.where((k) => k.startsWith('links/')), isEmpty);
+    });
+
+    test('signing out with a chat open leaves no words, names or tokens', () async {
+      final s = await withChat();
+      final room = s.openRoom!;
+      await s.signOut();
+      s.closeChat(room);
+      final left = [for (final k in ['social', 'socialCache', chat]) Store.instance.note(k)].join();
+      for (final word in ['secret words', 'Zed', 'zed', 'r0', '"me"']) {
+        expect(left, isNot(contains(word)));
+      }
+    });
+
+    test('work still running at sign-out writes nothing back', () async {
+      cloud.docs['codes/ZZZZZZZ2'] = {'uid': 'zed', 'name': 'Zed', 'color': 1};
+      final s = await joined();
+      final gate = Completer<void>();
+      cloud.before = (call) => call.contains('links/me_zed') ? gate.future : Future.value();
+      final asking = s.ask('ZZZZZZZ2');
+      source.done = 6;
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await s.signOut();
+      gate.complete();
+      await asking;
+      expect(s.friends, isEmpty);
+      expect('${Store.instance.note('socialCache')}${Store.instance.note('social')}', isNot(contains('zed')));
+    });
+
+    test('a number switched off during an upload stays off', () async {
+      final s = await joined();
+      final gate = Completer<void>();
+      var held = false;
+      cloud.before = (call) {
+        if (held || !call.contains(':commit')) return Future.value();
+        held = true;
+        return gate.future;
+      };
+      source.done = 7;
+      final sending = s.upload(force: true);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      final switching = s.setShared('workouts', false);
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      gate.complete();
+      await sending;
+      expect(await switching, isNull);
+      expect(cloud.docs['users/me']!.containsKey('workouts'), isFalse);
+    });
+
+    test('blocking works when the friendship changed in the meantime', () async {
+      cloud.friend('zed', 'Zed');
+      final s = await joined();
+      cloud.docs.remove('links/me_zed');
+      expect(await s.block('zed', 'Zed'), isNull);
+      expect(cloud.docs.containsKey('blocks/me_zed'), isTrue);
+      expect(s.isBlocked('zed'), isTrue);
+      cloud.friend('yan', 'Yan', state: 'asked', by: 'yan');
+      await s.refresh(force: true);
+      cloud.docs['links/me_yan']!['state'] = 'on';
+      cloud.docs['blocks/me_yan'] = {'by': 'me', 'who': 'yan', 'name': 'Yan'};
+      expect(await s.block('yan', 'Yan'), isNull);
+      cloud.docs.remove('blocks/me_zed');
+      expect(await s.unblock('zed'), isNull);
+      expect(s.isBlocked('zed'), isFalse);
+    });
+
+    test('after being removed from a group, own messages there are deleted', () async {
+      final s = await joined();
+      cloud.groupOf('g1', 'Crew', 'zed', {'me': {'name': 'Me'}, 'zed': {'name': 'Zed'}});
+      cloud.docs['private/me']!['groups'] = ['g1'];
+      cloud.message('groups/g1', 'a', 'me', 'mine', cloud.now);
+      cloud.message('groups/g1', 'b', 'zed', 'theirs', cloud.now);
+      await s.refresh(force: true);
+      cloud
+        ..docs.remove('groups/g1/members/me')
+        ..docs.remove('groups/g1');
+      await s.refresh(force: true);
+      expect(cloud.docs.keys.where((k) => k.contains('messages')), ['groups/g1/messages/b']);
+    });
+
+    test('handing over and leaving is one step, and is tried again when it is disturbed', () async {
+      final s = await joined();
+      cloud.groupOf('g1', 'Crew', 'zed', {'me': {'name': 'Me'}, 'zed': {'name': 'Zed', 'joined': cloud.now}});
+      cloud.docs['private/me']!['groups'] = ['g1'];
+      await s.refresh(force: true);
+      var disturbed = 0;
+      cloud.before = (call) async {
+        final leaving = call.contains(':commit') && call.contains('"gone"');
+        if (leaving && disturbed++ == 0) {
+          cloud.docs['groups/g1']!['owner'] = 'me';
+          cloud.closed = {'groups/g1'};
+        } else {
+          cloud.closed = {};
+        }
+      };
+      expect(await s.leaveGroup(s.groups.single), isNull);
+      expect(disturbed, 2);
+      expect(cloud.docs['groups/g1']!['owner'], 'zed');
+      expect(cloud.docs['groups/g1']!['count'], 1);
+      expect(cloud.docs.containsKey('groups/g1/members/me'), isFalse);
+      final last = cloud.commits.lastWhere((w) => jsonEncode(w).contains('"gone"'));
+      expect(jsonEncode(last), allOf(contains('"owner"'), contains('members/me')));
+    });
+
+    test('a challenge of many years is ignored instead of freezing the app', () {
+      final raw = {'id': 'c', 'metric': 'km', 'kind': 'most', 'target': 0, 'start': '2000-01-01'};
+      expect(GroupChallenge.read({...raw, 'end': '2099-12-31'}), isNull);
+      expect(GroupChallenge.read({...raw, 'end': '2000-02-25'}), isNotNull);
+      expect(GroupChallenge.read({...raw, 'end': 5}), isNull);
+    });
+
+    test('names that show nothing or change direction are cleaned', () {
+      expect(tidyName('\u3164\u2800'), '');
+      expect(tidyName('\u200d\u200c\ufe0f'), '');
+      expect(tidyName('\u061cAnn\u202egnp'), 'Anngnp');
+      expect(tidyName('बॉब क्ष्म'), 'बॉब क्ष्म');
+    });
+
+    test('odd documents never throw', () async {
+      const odd = [null, true, -5, 1e300, 9007199254740993, 'x\u0000\u202e', <Object?>[], <String, Object?>{'a': 1}];
+      for (final v in odd) {
+        final all = {
+          for (final k in ['name', 'color', 'week', 'workouts', 'minutes', 'km', 'streak', 'medals', 'updated', 'chal', 'score',
+              'state', 'owner', 'code', 'count', 'n', 't', 'challenge', 'by', 'fromName', 'fromColor', 'n0', 'n1', 't0', 't1',
+              'from', 'text', 'kind', 'at'])
+            k: v
+        };
+        final card = SocialCard.read(all);
+        for (final m in SocialMetric.values) {
+          card.value(m);
+        }
+        jsonEncode(SocialGroup.read('g', all).toJson());
+        jsonEncode(GroupMember.read('u', all).toJson());
+        jsonEncode(ChatMessage.read('m', all).toJson());
+        Friend.read('me', 'l', {...all, 'users': v});
+        jsonEncode(Friend.read('me', 'me_zed', {...all, 'users': ['me', 'zed']})!.toJson());
+        GroupChallenge.read({'id': v, 'metric': v, 'kind': v, 'target': v, 'start': v, 'end': v});
+      }
+    });
+
+    test('sign-in tokens are cut out of error texts', () {
+      final (_, text) = socialFault(http.Response(
+          jsonEncode({'error': {'message': 'INVALID_IDP_RESPONSE : Unable to parse id_token: eyJhbGci.eyJzdWIi.c2ln-_x end'}}), 400));
+      expect(text, contains('INVALID_IDP_RESPONSE'));
+      expect(text, contains('*** end'));
+      expect(text, isNot(contains('eyJ')));
+    });
+
+    test('a backup holds no token, chat or friend', () async {
+      await withChat();
+      final backup = fit.exportJson();
+      for (final word in ['secret words', 'Zed', '"r0"', 'me_zed', 'social']) {
+        expect(backup, isNot(contains(word)));
+      }
     });
   });
 

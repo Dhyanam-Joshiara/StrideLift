@@ -13,7 +13,7 @@ mixin _People on _SocialCore {
 
   Future<void> _readGroups();
 
-  void _applyLinks(List<SocialDoc> docs) {
+  List<String> _applyLinks(List<SocialDoc> docs) {
     final old = {for (final f in friends) f.uid: f};
     final next = <Friend>[];
     for (final d in docs) {
@@ -33,7 +33,14 @@ mixin _People on _SocialCore {
     }
     next.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
     friends = next;
+    if (docs.length >= 100) return const [];
+    final there = {for (final d in docs) d.id};
+    final ended = [for (final f in old.values) if (f.on && !next.any((n) => n.link == f.link)) f.link];
+    ended.forEach(_forgetRoom);
+    return [for (final id in ended) if (!there.contains(id)) id];
   }
+
+  Future<void> _sweepChat(String id) => _ignore(_SocialCore._gone, () => _deleteAll('links/$id/messages'));
 
   Future<void>? _refreshing;
 
@@ -60,7 +67,7 @@ mixin _People on _SocialCore {
       if (_seenBaseline) await _readBlocked();
       final docs = await _db.query('links', where: [('users', 'ARRAY_CONTAINS', who)], limit: 100);
       if (uid != who) return;
-      _applyLinks(docs);
+      final vanished = _applyLinks(docs);
       _checkedAt = _clock();
       notifyListeners();
       await _readCards(force);
@@ -71,6 +78,9 @@ mixin _People on _SocialCore {
       _changed();
       for (final d in docs) {
         if (d.data['state'] == 'off') await _ignore(_SocialCore._gone, () => _cleanLink(d.id));
+      }
+      for (final id in vanished) {
+        await _sweepChat(id);
       }
       await upload();
     } on SocialError catch (e) {
@@ -205,12 +215,25 @@ mixin _People on _SocialCore {
   Future<SocialError?> block(String who, String label) => act('friend/$who', () async {
         final f = friend(who);
         final tag = tidyName(label).isEmpty ? '?' : tidyName(label);
-        await _db.commit([
-          if (f != null && f.on) SocialWrite.patch('links/${f.link}', const {'state': 'off'}),
-          if (f != null && !f.on) SocialWrite.delete('links/${f.link}'),
-          if (!isBlocked(who))
-            SocialWrite.create('blocks/${uid}_$who', {'by': uid, 'who': who, 'name': tag}, stamps: const ['at']),
-        ]);
+        final link = pairId(uid, who);
+        var there = isBlocked(who);
+        for (var left = 3;; left--) {
+          try {
+            await _db.commit([
+              if (friend(who)?.on ?? false)
+                SocialWrite.patch('links/$link', const {'state': 'off'})
+              else
+                SocialWrite.delete('links/$link'),
+              if (!there)
+                SocialWrite.create('blocks/${uid}_$who', {'by': uid, 'who': who, 'name': tag}, stamps: const ['at']),
+            ]);
+            break;
+          } on SocialError catch (e) {
+            if (left <= 1 || !_SocialCore._gone.contains(e.problem)) rethrow;
+            await _refresh(true);
+            await _ignore(_SocialCore._gone, () async => there = await _db.get('blocks/${uid}_$who') != null);
+          }
+        }
         blocked = [...blocked.where((b) => b.uid != who), (uid: who, name: tag)];
         if (f != null) {
           _forgetRoom(f.link);
@@ -221,7 +244,7 @@ mixin _People on _SocialCore {
       });
 
   Future<SocialError?> unblock(String who) => act('friend/$who', () async {
-        await _db.commit([SocialWrite.delete('blocks/${uid}_$who')]);
+        await _ignore(_SocialCore._gone, () => _db.commit([SocialWrite.delete('blocks/${uid}_$who')]));
         blocked = blocked.where((b) => b.uid != who).toList();
         _changed();
       });
@@ -266,6 +289,9 @@ mixin _People on _SocialCore {
                 await _cleanLink(d.id);
               });
             }
+          }
+          for (final f in [...friends]) {
+            await _sweepChat(f.link);
           }
           _groupIds = [for (final g in (mine.data['groups'] as List?) ?? const []) '$g'];
           for (final g in [..._groupIds]) {

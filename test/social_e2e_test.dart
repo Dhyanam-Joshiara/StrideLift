@@ -217,4 +217,38 @@ Future<void> main() async {
     expect(left.body, isNot(contains(oldAnn)));
     await Future<void>.delayed(const Duration(seconds: 1));
   }, skip: ready ? false : 'needs the Firebase emulators, see docs/FRIENDS_SETUP.md', timeout: const Timeout(Duration(minutes: 2)));
+
+  test('someone who deletes a group and a friendship by hand cannot stop you from leaving', () async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    final run = DateTime.now().microsecondsSinceEpoch;
+    final ann = _person('mean$run', _Numbers());
+    final bob = _person('calm$run', _Numbers());
+    final base = 'http://127.0.0.1:$_storePort/v1/projects/demo-stridelift/databases/(default)/documents';
+    const god = {'Authorization': 'Bearer owner'};
+    void ok(SocialError? e) => expect(e, isNull);
+
+    ok(await ann.join(as: 'Ann', color: 1, share: {...kSocialShares}));
+    ok(await bob.join(as: 'Bob', color: 1, share: {...kSocialShares}));
+    await ann.refresh(force: true);
+    await bob.refresh(force: true);
+    ok(await ann.ask(bob.code));
+    await bob.refresh(force: true);
+    ok(await bob.accept(bob.incoming.single));
+    ok(await ann.createGroup('Trap'));
+    final g = ann.groups.single;
+    ok(await bob.joinGroup(g.code));
+    final link = bob.accepted.single.link;
+    ok(await bob.cheer(bob.room(link, isGroup: false), 'private words'));
+    ok(await bob.cheer(bob.room(g.id, isGroup: true), 'group words'));
+    for (final path in ['groups/${g.id}', 'gcodes/${g.code}', 'links/$link']) {
+      expect((await http.delete(Uri.parse('$base/$path'), headers: god)).statusCode, 200);
+    }
+    ok(await bob.deleteAccount());
+    for (final path in ['groups/${g.id}/members', 'groups/${g.id}/messages', 'links/$link/messages']) {
+      final left = await http.get(Uri.parse('$base/$path'), headers: god);
+      expect(left.body, isNot(contains(path == 'groups/${g.id}/members' ? 'Bob' : 'words')));
+    }
+    await Future<void>.delayed(const Duration(seconds: 1));
+  }, skip: ready ? false : 'needs the Firebase emulators, see docs/FRIENDS_SETUP.md', timeout: const Timeout(Duration(minutes: 1)));
 }

@@ -17,6 +17,7 @@ const GC = 'GGGGGGG2';
 const now = serverTimestamp;
 const mid = (n) => `m${n}`.padEnd(20, 'x');
 const pair = (a, b) => (a < b ? `${a}_${b}` : `${b}_${a}`);
+const today = (shift) => new Date(Date.now() + shift * 864e5).toISOString().slice(0, 10);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const as = (uid, provider = 'google.com') =>
@@ -436,7 +437,7 @@ describe('groups', () => {
   test('only the owner renames, sets a challenge or closes', async () => {
     await open('ann');
     await enter('bob');
-    const challenge = { id: 'c'.repeat(20), metric: 'km', kind: 'target', target: 20, start: '2026-12-21', end: '2027-01-03' };
+    const challenge = { id: 'c'.repeat(20), metric: 'km', kind: 'target', target: 20, start: today(0), end: today(13) };
     const rename = (uid) => {
       const db = as(uid);
       const b = writeBatch(db);
@@ -448,7 +449,7 @@ describe('groups', () => {
     await assertSucceeds(rename('ann'));
     await assertFails(updateDoc(doc(as('bob'), 'groups', G), { challenge }));
     await assertSucceeds(updateDoc(doc(as('ann'), 'groups', G), { challenge }));
-    for (const bad of [{ end: '2026-12-01' }, { metric: 'weight' }, { target: 0 }, { target: -4 }, { start: 'soon' }, { extra: 1 }]) {
+    for (const bad of [{ end: today(-1) }, { metric: 'weight' }, { target: 0 }, { target: -4 }, { start: 'soon' }, { extra: 1 }]) {
       await assertFails(updateDoc(doc(as('ann'), 'groups', G), { challenge: { ...challenge, ...bad } }));
     }
     await assertSucceeds(updateDoc(doc(as('ann'), 'groups', G), { challenge: null }));
@@ -602,5 +603,156 @@ describe('leaving for good', () => {
     for (const [c, id] of [['codes', codes.bob], ['users', 'bob'], ['private', 'bob']]) {
       await assertFails(deleteDoc(doc(as('ann'), c, id)));
     }
+  });
+});
+
+describe('attacks', () => {
+  const day = today;
+  const contest = (extra = {}) =>
+    ({ id: 'c'.repeat(20), metric: 'km', kind: 'most', target: 0, start: day(0), end: day(13), ...extra });
+  const batch = (uid, fill) => {
+    const db = as(uid);
+    const b = writeBatch(db);
+    fill(b, (...path) => doc(db, ...path));
+    return b.commit();
+  };
+  const dropGroup = (uid) => batch(uid, (b, at) => {
+    b.delete(at('groups', G, 'members', uid));
+    b.delete(at('gcodes', GC));
+    b.delete(at('groups', G));
+  });
+
+  test('a group deleted around a member does not trap that member', async () => {
+    await open('ann');
+    await enter('bob');
+    await shout('bob', 1);
+    await updateDoc(doc(as('ann'), 'groups', G), { state: 'off' });
+    await dropGroup('ann');
+    await assertFails(deleteDoc(doc(as('cat'), 'groups', G, 'members', 'bob')));
+    await assertSucceeds(deleteDoc(doc(as('bob'), 'groups', G, 'members', 'bob')));
+  });
+  test('people who were removed can still find and delete their own words, nothing else', async () => {
+    await open('ann');
+    await enter('bob');
+    await shout('bob', 1);
+    await shout('ann', 2);
+    await leave('ann', { who: 'bob' });
+    const box = collection(as('bob'), 'groups', G, 'messages');
+    await assertSucceeds(getDocs(query(box, where('from', '==', 'bob'), limit(50))));
+    await assertFails(getDocs(query(box, where('from', '==', 'ann'), limit(50))));
+    await assertFails(getDocs(query(box, limit(50))));
+    await assertFails(deleteDoc(doc(box, mid(2))));
+    await assertSucceeds(deleteDoc(doc(box, mid(1))));
+  });
+  test('a link deleted around the chat leaves the chat deletable by both, and only by them', async () => {
+    await friends('ann', 'bob');
+    await say('ann', 'bob', 1);
+    await say('bob', 'ann', 2);
+    await updateDoc(doc(as('bob'), 'links', 'ann_bob'), { state: 'off' });
+    await deleteDoc(doc(as('bob'), 'links', 'ann_bob'));
+    const box = (uid) => collection(as(uid), 'links', 'ann_bob', 'messages');
+    await assertFails(getDocs(query(box('cat'), limit(50))));
+    await assertFails(getDocs(query(box('cat'), where('from', '==', 'ann'), limit(50))));
+    await assertFails(deleteDoc(doc(box('cat'), mid(1))));
+    await assertSucceeds(getDocs(query(box('ann'), limit(50))));
+    await assertSucceeds(deleteDoc(doc(box('ann'), mid(1))));
+    await assertSucceeds(deleteDoc(doc(box('ann'), mid(2))));
+    await assertFails(say('bob', 'ann', 3, { skipLink: true }));
+  });
+  test('an owner can hand over and leave in one step, so nobody can hand it back in between', async () => {
+    await open('ann');
+    await enter('bob');
+    const go = (owner) => leave('ann', { group: { owner } });
+    await assertFails(go('cat'));
+    await assertFails(go('ann'));
+    await assertFails(leave('bob', { group: { owner: 'bob' } }));
+    await assertFails(leave('ann', { who: 'bob', group: { owner: 'bob' } }));
+    await assertSucceeds(go('bob'));
+    await assertFails(getDoc(doc(as('ann'), 'groups', G)));
+    await assertSucceeds(updateDoc(doc(as('bob'), 'groups', G), { state: 'off' }));
+  });
+  test('a challenge cannot dig in the past or run for years', async () => {
+    await open('ann');
+    const set = (extra) => updateDoc(doc(as('ann'), 'groups', G), { challenge: contest(extra) });
+    await assertFails(set({ start: day(-30), end: day(-30) }));
+    await assertFails(set({ start: day(-3) }));
+    await assertFails(set({ end: day(90) }));
+    await assertFails(set({ end: '2099-12-31' }));
+    await assertFails(set({ start: day(400), end: day(401) }));
+    await assertFails(set({ end: '2026-19-39' }));
+    await assertSucceeds(set({ start: day(-1) }));
+    await assertSucceeds(set({ start: day(1), end: day(28) }));
+  });
+  test('an old challenge does not stop the owner from renaming or removing', async () => {
+    await open('ann');
+    await enter('bob');
+    await god((db) => updateDoc(doc(db, 'groups', G), { challenge: contest({ start: '2026-01-01', end: '2026-01-14' }) }));
+    await assertSucceeds(batch('ann', (b, at) => {
+      b.update(at('groups', G), { name: 'New' });
+      b.update(at('gcodes', GC), { name: 'New' });
+    }));
+    await assertSucceeds(leave('ann', { who: 'bob' }));
+  });
+  test('blocking works even when the other side has just removed the link', async () => {
+    await assertSucceeds(block('ann', 'bob', { drop: true }));
+    await assertFails(ask('bob', 'ann'));
+  });
+  test('two writes to one document in a commit do not get around the counters', async () => {
+    await open('ann');
+    await friends('ann', 'cat');
+    await assertFails(batch('bob', (b, at) => {
+      b.update(at('private', 'bob'), { groups: [G] });
+      b.set(at('groups', G, 'members', 'bob'), { name: 'bob', color: 1, code: GC, joined: now(), updated: now() });
+      b.update(at('groups', G), { count: increment(1) });
+      b.update(at('groups', G), { count: increment(1) });
+    }));
+    await assertFails(batch('ann', (b, at) => {
+      for (const n of [1, 2]) {
+        b.set(at('links', 'ann_cat', 'messages', mid(n)), { from: 'ann', text: 'x', kind: 'text', at: now() });
+        b.update(at('links', 'ann_cat'), { n0: increment(1), t0: now(), m0: mid(n) });
+      }
+    }));
+    await assertFails(batch('ann', (b, at) => {
+      b.set(at('links', 'ann_bob'), { users: ['ann', 'bob'], by: 'ann', state: 'asked', code: codes.bob, fromName: 'ann',
+        fromColor: 1, made: now(), n0: 0, n1: 0 });
+      b.update(at('links', 'ann_bob'), { state: 'on', since: now() });
+    }));
+  });
+  test('leaving and joining in one commit changes nothing', async () => {
+    await open('ann');
+    await enter('bob');
+    const card = { name: 'bob', color: 1, code: GC, joined: now(), updated: now() };
+    await assertFails(batch('bob', (b, at) => {
+      b.delete(at('groups', G, 'members', 'bob'));
+      b.set(at('groups', G, 'members', 'bob'), card);
+      b.update(at('groups', G), { count: increment(1) });
+    }));
+    await assertFails(batch('bob', (b, at) => {
+      b.update(at('groups', G), { count: increment(-1), gone: 'bob' });
+    }));
+    await assertFails(batch('ann', (b, at) => {
+      b.delete(at('groups', G, 'members', 'bob'));
+      b.update(at('groups', G), { count: increment(-2), gone: 'bob' });
+    }));
+  });
+  test('nobody opens a group over an existing one or takes its code', async () => {
+    await open('ann');
+    await assertFails(open('bob', { code: 'HHHHHHH2' }));
+    await assertFails(open('bob', { gid: 'h'.repeat(20) }));
+    await assertFails(batch('bob', (b, at) => b.set(at('codes', GC), { uid: 'bob', name: 'bob', color: 1 })));
+  });
+  test('odd types and huge values are refused everywhere', async () => {
+    await friends('ann', 'bob');
+    await open('ann');
+    const big = 'x'.repeat(200000);
+    for (const bad of [{ name: { a: 1 } }, { name: big }, { color: 1.5 }, { color: '1' }, { km: 1e300 }, { km: '5' },
+      { streak: Number.MAX_SAFE_INTEGER }, { week: big }, { week: ['2026-W01'] }, { medals: null }]) {
+      await assertFails(updateDoc(doc(as('ann'), 'users', 'ann'), { ...bad, updated: now() }));
+      await assertFails(updateDoc(doc(as('ann'), 'groups', G, 'members', 'ann'), { ...bad, updated: now() }));
+    }
+    for (const text of [big, ['a'], { a: 1 }, null, 7]) await assertFails(say('ann', 'bob', 1, { text }));
+    await assertFails(updateDoc(doc(as('ann'), 'groups', G, 'members', 'ann'), { score: 1e300, updated: now() }));
+    await assertFails(updateDoc(doc(as('ann'), 'groups', G, 'members', 'ann'), { chal: big, updated: now() }));
+    await assertFails(batch('ann', (b, at) => b.update(at('private', 'ann'), { groups: [big] })));
   });
 });
