@@ -28,8 +28,45 @@ The one place that says where StrideLift stands: what we are building, what was 
 | 9 | Data must survive uninstalling: automatic backups and an easy way back ([how](BACKUPS.md)) | Built. Needs a check on a real phone |
 | 10 | Beginners are not offered a 20 kg barbell bench press | Built. Waiting for the full test |
 | 11 | Hide the other languages, delete nothing | Built: one switch, `kEnglishOnly` in `lib/language_config.dart` |
-| 12 | Afterwards: a full test as a new user, reported before anything is changed | Next |
+| 12 | Afterwards: a full test as a new user, reported before anything is changed | Done. See [the findings](#findings-of-the-new-user-test-of-180) |
 | 13 | A list of good features from other open source apps | Ready, see [ideas](#ideas-waiting-for-a-decision) |
+
+## Findings of the new user test of 1.8.0
+
+Two testers, four imaginary people, 23 December 2026. No crash. **None of these is changed yet: the owner picks.**
+
+| # | What | How bad |
+|---|---|---|
+| F1 | After a note about pain the hint says "The same again is a good plan today", with "1 more rep would be a record" below it | High |
+| F2 | People who told My plan about an eating disorder and hid calories still see them on meal cards, the food window, Home and saved meals. A running fast goes on | High |
+| F3 | "Clear meal" deletes at once and the Undo message never appears. The same code pattern is in seven places | High |
+| F4 | The first share picture cuts the time: "45:00" becomes "45:0" | High |
+| F5 | Logging a past workout: "All sets done" on the first exercise ticks every exercise. At Finish the big button saves sets that were not done | High |
+| F6 | The page of a finished workout shows old numbers after a change, and still shows a deleted workout | High |
+| F7 | "Slept well" after a night rated Awful, because only the hours count | High |
+| F8 | "rice" shows raw rice first and cooked rice near the end. "cooked rice" finds nothing | High |
+| F9 | An own dish is logged as one row per ingredient, and nobody asks how many servings it makes | Medium |
+| F10 | Short messages are cut: "Turn them on in Se..." | Medium |
+| F11 | A wrong backup file shows a green tick and no reason | Medium |
+| F12 | After a failed try of 2 reps the hint says "about 5 reps" and "aim for one more" | Medium |
+| F13 | "Weeks in a row" is 3 in the report and 12 on Home. One easy week gives "The last weeks were quieter" | Medium |
+| F14 | After ticking a set the rest timer covers "Went lighter", and the button already means the next set | Medium |
+| F15 | The advice card on Home does not follow a new mood until the app is reloaded | Medium |
+| F16 | A beginner's Home card says "Chest and arms", but Start opens the whole-body workout | Medium |
+| F17 | The running plan ticks Thursday's run after a run on Wednesday | Medium |
+| F18 | A ready-made plan makes two routines with the same name, and is added without a look inside | Medium |
+| F19 | A half-written note is lost when going back | Medium |
+| F20 | On the first exercise the cards push the sets off the screen | Medium |
+| F21 | One tap on salt adds a whole teaspoon. Oil has no teaspoon | Medium |
+| F22 | Missing foods: lauki, karela, turai, arbi, kathal, methi leaves, coconut water, tea leaves, achar. "capsicum" finds nothing | Medium |
+| F23 | Weekly, monthly and 3 month reports have no close button | Low |
+| F24 | "Large" text is only 12 percent larger | Medium |
+| F25 | After skipping the start, the profile page shows Male, 28, 175 cm, 75 kg as if they were real | Medium |
+| F26 | The length of a run can be changed only in steps of 5 minutes | Medium |
+| F27 | "3 new medals. All that effort added up" right after the first start | Low |
+| F28 | Screen readers: muscles on the drawing cannot be chosen, and some switches and buttons have no name | Medium |
+| F29 | About 25 confusing words, with better ones | Low |
+| F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
 ## Version 1.9.0: picked, starts after 1.8.0
 
