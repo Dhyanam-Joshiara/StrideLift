@@ -65,6 +65,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final fav = fit.favorites[ex.id] ?? false;
     final steps = fit.activeExerciseSteps(ex);
     final pr = fit.exerciseRecord(ex.id);
+    final guess = pr != null && pr.kind == PrKind.weight && !fit.isAssisted(ex.id);
     final oneRm = fit.oneRmSeries(ex.id);
     final bestReps = fit.bestRepsSeries(ex.id);
     final history = fit.exerciseHistory(ex.id);
@@ -258,19 +259,29 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  Flexible(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: Text(fit.recordDetail(pr),
-                          maxLines: 1,
-                          style: AppTheme.f(12,
-                              weight: FontWeight.w500, color: gc.textSecondary)),
+                  if (!guess) ...[
+                    const SizedBox(width: 10),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Text(fit.recordDetail(pr),
+                            maxLines: 1,
+                            style: AppTheme.f(12,
+                                weight: FontWeight.w500, color: gc.textSecondary)),
+                      ),
                     ),
-                  ),
+                  ],
                 ],
               ),
+              if (guess) ...[
+                const SizedBox(height: 10),
+                Text(fit.recordDetail(pr),
+                    style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text, height: 1.3)),
+                const SizedBox(height: 3),
+                Text(t.bestLiftWhat,
+                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35)),
+              ],
               if (fit.strengthToWeight(ex.id, pr) case final ratio?) ...[
                 const SizedBox(height: 10),
                 Text(t.bodyweightRatio(fmt(ratio)),
@@ -826,7 +837,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 Text(fit.weightLabel(fit.headlineWeight(e)),
                     style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 3),
-                Text(t.volumeSuffix(fit.volumeLabel(e.volume)),
+                Text(t.volumeSuffix(fit.liftedLabel(e.volume)),
                     style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ],
             ],

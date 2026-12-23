@@ -619,7 +619,7 @@ class _RecapScreenState extends State<RecapScreen> {
       _line(gc, t.recapAvg(_recap.avgMinutes), color: gc.text),
       if (longest != null && longest.durationSec > 0) ...[
         const SizedBox(height: 4),
-        _line(gc, t.recapLongest('${longest.durationSec ~/ 60} min', t.shortDate(longest.dayKey)), delay: 1100),
+        _line(gc, t.recapLongest('${fit.minutesOf(longest.durationSec)} min', t.shortDate(longest.dayKey)), delay: 1100),
       ],
       const SizedBox(height: 30),
     ]);
@@ -697,7 +697,7 @@ class _RecapScreenState extends State<RecapScreen> {
       Row(children: [
         _chip(gc, _Count(s.volume, style: _num(34, gc.text), delay: 350, format: fit.volumeValue),
             '${t.statLifted} · ${fit.volumeUnit}', 350),
-        _chip(gc, _Count((s.durationSec ~/ 60).toDouble(), style: _num(34, gc.text), delay: 500), '${t.duration} · min',
+        _chip(gc, _Count(fit.minutesOf(s.durationSec).toDouble(), style: _num(34, gc.text), delay: 500), '${t.duration} · min',
             500),
         _chip(gc, _Count(s.setCount.toDouble(), style: _num(34, gc.text), delay: 650), t.setsCaps, 650),
       ]),

@@ -444,7 +444,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     final title = sessionTitle(s);
     final out = [
       ?title,
-      s.durationSec > 0 ? '${t.longDate(s.dayKey)} · ${s.durationSec ~/ 60} min' : t.longDate(s.dayKey),
+      s.durationSec > 0 ? '${t.longDate(s.dayKey)} · ${minutesOf(s.durationSec)} min' : t.longDate(s.dayKey),
     ];
     var reps = 0;
     for (final e in s.exercises) {
@@ -1616,6 +1616,23 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     if (sets.isEmpty) return null;
     final work = sets.where((s) => s.kind != SetKind.warmup).toList();
     return setsSummary(work.isEmpty ? sets : work);
+  }
+
+  String? lastWordsFor(String id, [int nth = 0]) {
+    final all = lastSetsFor(id, nth);
+    final sets = all.any((s) => s.counts) ? all.where((s) => s.counts).toList() : all;
+    if (sets.isEmpty) return null;
+    if (sets.any((s) => s.weight <= 0 || s.reps <= 0 || s.sided || s.rpe != null)) return setsSummary(sets);
+    final out = <String>[];
+    for (var i = 0; i < sets.length;) {
+      final kg = sets[i].weight;
+      final reps = <int>[];
+      while (i < sets.length && sets[i].weight == kg) {
+        reps.add(sets[i++].reps);
+      }
+      out.add(ltr('${weightValueFor(id, kg)} ${unitsFor(id)} × ${reps.join(', ')}'));
+    }
+    return out.join(' · ');
   }
 
   String setsSummary(List<LoggedSet> sets) =>

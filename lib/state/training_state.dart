@@ -19,6 +19,18 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   int idleMinutes = 45;
   final Map<String, ({DateTime at, List<String> slots})> leftovers = {};
 
+  static const trainedAnswers = ['never', 'bit', 'regular'];
+  static const firstWorkouts = 3;
+  static const firstMoves = [
+    ['assisted-squat', 'narrow-stance-squat'],
+    ['wall-push-up', 'incline-push-up', 'knee-push-up'],
+    ['glute-bridge', 'clamshell'],
+    ['prone-t-raise', 'superman'],
+    ['bird-dog', 'dead-bug', 'plank-hold'],
+  ];
+
+  String? trained;
+
   final Map<String, PickPlan> pickPlans = {};
   final Set<String> _keptTired = {};
   List<String> tiredMuscles = const [];
@@ -32,6 +44,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
         'min': planMinutes,
         'hints': setHints,
         'idle': idleMinutes,
+        if (trained != null) 'trained': trained,
         if (leftovers.isNotEmpty)
           'left': {
             for (final e in leftovers.entries) e.key: {'at': e.value.at.toIso8601String(), 's': e.value.slots},
@@ -43,6 +56,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     planMinutes = planChoices.contains(j['min']) ? j['min'] as int : 40;
     setHints = j['hints'] != false;
     idleMinutes = idleChoices.contains(j['idle']) ? j['idle'] as int : 45;
+    trained = trainedAnswers.contains(j['trained']) ? j['trained'] as String : null;
     leftovers.clear();
     if (j['left'] case final Map left) {
       for (final MapEntry(:key, :value) in left.entries) {
@@ -74,6 +88,56 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     idleMinutes = minutes;
     persistNow();
     notifyListeners();
+  }
+
+  int get liftCount => _remember(
+      'liftCount',
+      () => sessions.where((s) => s.exercises.any((e) => !isCardio(e.id) && countsForMuscles(e.id))).length);
+
+  bool get asksTrained => trained == null && liftCount < firstWorkouts;
+
+  bool get firstWorkoutDue => trained == 'never' && liftCount < firstWorkouts;
+
+  int get trainedLevel => switch (trained) {
+        'never' => liftCount < firstWorkouts ? 0 : 1,
+        'bit' => 1,
+        'regular' => 2,
+        _ => liftCount < firstWorkouts ? 0 : (liftCount < 20 ? 1 : 2),
+      };
+
+  bool neverDone(String id) => modeOf(id).isEmpty && !isRepsOnly(id) && !_known(id);
+
+  double starterWeight(String id) {
+    final e = exerciseById(id);
+    if (e == null || isRepsOnly(id)) return 0;
+    final move = movementOf(e);
+    final bar = fromDisplayWeight(barFor(id));
+    final shown = starterLoad(
+      movement: move.id,
+      compound: move.compound,
+      equipment: e.equipment,
+      male: bodyKnown && profile.sex != 'female',
+      level: trainedLevel,
+      step: weightStepFor(id),
+      bar: bar,
+      perKg: toShownFor(id, 1),
+      helps: isAssisted(id),
+    );
+    if (e.equipment == 'Barbell' && !isAssisted(id)) return _round3(bar);
+    final kg = _round3(fromShownFor(id, shown));
+    return shown > 0 && stackFor(id) != null ? floorToStack(id, kg) : kg;
+  }
+
+  List<String> _firstPicks() {
+    pickPlans.clear();
+    final out = <String>[];
+    for (final choices in firstMoves) {
+      final e = choices.map(exerciseById).whereType<Exercise>().where((e) => !isArchived(e.id) && fitsHere(e)).firstOrNull;
+      if (e == null) continue;
+      out.add(e.id);
+      pickPlans[e.id] = isTimed(e.id) ? (sets: 2, reps: 0, sec: 20, rest: 60) : (sets: 2, reps: 8, sec: null, rest: 60);
+    }
+    return out;
   }
 
   int setSeconds(String id, SessionSet st) {

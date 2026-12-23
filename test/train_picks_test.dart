@@ -5,6 +5,8 @@ import 'package:gymmane/state/fit_state.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 void main() {
+  setUp(() => fit.trained = 'regular');
+
   testWidgets('TrainScreen step 2 displays reset picks button and toggles selection', (tester) async {
     fit.onboarded = true;
     fit.selectedMuscles.clear();

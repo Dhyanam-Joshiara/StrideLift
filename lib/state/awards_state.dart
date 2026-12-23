@@ -246,7 +246,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
   int awardValue(AwardId id) => switch (id) {
         AwardId.firstStep => onboarded ? 1 : 0,
         AwardId.firstRoutine => routines.length,
-        AwardId.firstRecord => personalRecords.length,
+        AwardId.firstRecord => _beatOlderDay ? 1 : 0,
         AwardId.streak3 ||
         AwardId.streak7 ||
         AwardId.streak30 ||
@@ -507,6 +507,34 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
         return n;
       });
 
+  bool get _beatOlderDay => _remember('awardFirstRecord', () {
+        final kinds = {for (final r in personalRecords) r.id: r.kind};
+        final older = <String, double>{};
+        final today = <String, double>{};
+        DateTime? day;
+        for (final s in sessions) {
+          if (s.dayKey != day) {
+            for (final e in today.entries) {
+              older[e.key] = math.max(older[e.key] ?? 0, e.value);
+            }
+            today.clear();
+            day = s.dayKey;
+          }
+          for (final e in s.exercises) {
+            final kind = kinds[e.id];
+            if (kind == null) continue;
+            for (final x in e.workingSets) {
+              final score = kind == PrKind.weight ? liftScore(e.id, x) : kind.score(x);
+              if (score <= 0) continue;
+              final before = older[e.id];
+              if (before != null && score > before) return true;
+              today[e.id] = math.max(today[e.id] ?? 0, score);
+            }
+          }
+        }
+        return false;
+      });
+
   int get _earlySessions => _remember('awardEarly', () {
         var n = 0;
         for (final s in sessions) {
@@ -642,6 +670,15 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
     }
     _persist();
     notifyListeners();
+  }
+
+  DateTime? partyDay;
+
+  bool get partyDue => partyDay != todayDate() && pendingAwards.any((id) => id != AwardId.firstStep);
+
+  void markParty() {
+    partyDay = todayDate();
+    _persist();
   }
 
   void celebrationShown() {

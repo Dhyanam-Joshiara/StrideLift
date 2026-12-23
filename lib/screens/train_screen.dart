@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -44,7 +46,9 @@ class _TrainScreenState extends State<TrainScreen> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final review = fit.trainStep == 'review';
+    final asking = fit.askTrained;
+    final first = fit.trainKind == 'first';
+    final review = fit.trainStep == 'review' && !asking;
     return SafeArea(
       bottom: false,
       child: Column(
@@ -80,7 +84,7 @@ class _TrainScreenState extends State<TrainScreen> {
                 Positioned.fill(
                   child: SingleChildScrollView(
                     padding: EdgeInsets.fromLTRB(20, 20, 20, review ? 112 : 12),
-                    child: review ? _review(context, gc) : _select(context, gc),
+                    child: asking ? _trainedAsk(gc) : first && review ? _firstPlan(context, gc) : review ? _review(context, gc) : _select(context, gc),
                   ),
                 ),
                 if (review) ...[
@@ -91,6 +95,80 @@ class _TrainScreenState extends State<TrainScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _trainedAsk(GymColors gc) {
+    OptionItem answer(String id, String label, String detail, IconData icon) => OptionItem(label,
+        icon: icon,
+        detail: detail,
+        trailing: Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+        onTap: () => fit.answerTrained(id));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 12),
+      Text(t.trainedTitle, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+      const SizedBox(height: 8),
+      Text(t.trainedSub, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+      const SizedBox(height: 22),
+      OptionGroup([
+        answer('never', t.trainedNever, t.trainedNeverSub, PhosphorIconsRegular.plant),
+        answer('bit', t.trainedBit, t.trainedBitSub, PhosphorIconsRegular.personSimpleRun),
+        answer('regular', t.trainedRegular, t.trainedRegularSub, PhosphorIconsRegular.barbell),
+      ]),
+    ]);
+  }
+
+  Widget _firstPlan(BuildContext context, GymColors gc) {
+    final moves = [for (final id in fit.pickSeed) ?fit.exerciseById(id)];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(t.firstPlanDone(math.min(TrainingState.firstWorkouts, fit.liftCount + 1)),
+          style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
+      const SizedBox(height: 6),
+      Text(t.firstPlanTitle, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+      const SizedBox(height: 8),
+      Text(t.firstPlanBody(moves.length),
+          style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+      const SizedBox(height: 18),
+      for (final ex in moves) ...[
+        _firstMove(context, gc, ex),
+        const SizedBox(height: 10),
+      ],
+      Center(child: LinkButton(t.firstPlanNormal, onTap: fit.showNormalPlan)),
+    ]);
+  }
+
+  Widget _firstMove(BuildContext context, GymColors gc, Exercise ex) {
+    void how() => showExercisePreview(context, ex);
+    return Semantics(
+      button: true,
+      label: '${exerciseName(ex)}, ${t.howToDoIt}',
+      excludeSemantics: true,
+      child: Pressable(
+        scale: 0.98,
+        onTap: how,
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+          child: Row(children: [
+            SizedBox(width: 64, child: ExerciseMedia(ex: ex, height: 64, radius: 12, bordered: false)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(exerciseName(ex), style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text, height: 1.2)),
+                const SizedBox(height: 3),
+                Text(_pickLine(ex), style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                const SizedBox(height: 5),
+                Row(children: [
+                  Icon(PhosphorIconsRegular.personSimpleTaiChi, size: 14, color: gc.accent),
+                  const SizedBox(width: 6),
+                  Flexible(
+                      child: FitText(t.howToDoIt, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent))),
+                ]),
+              ]),
+            ),
+          ]),
+        ),
       ),
     );
   }
@@ -411,7 +489,7 @@ class _TrainScreenState extends State<TrainScreen> {
       );
 
   String _pickLine(Exercise ex) {
-    final last = fit.lastSummaryFor(ex.id);
+    final last = fit.lastWordsFor(ex.id);
     if (last != null) return last;
     final plan = fit.pickPlans[ex.id];
     if (plan == null) return muscleLabel(ex.primary);

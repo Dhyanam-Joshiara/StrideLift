@@ -195,7 +195,7 @@ class _StravaSheetState extends State<_StravaSheet> {
   }
 
   Widget _row(BuildContext context, GymColors gc, LoggedSession s) {
-    final minutes = s.durationSec ~/ 60;
+    final minutes = fit.minutesOf(s.durationSec);
     return Pressable(
       onTap: () => shareWorkoutFit(s),
       child: Container(

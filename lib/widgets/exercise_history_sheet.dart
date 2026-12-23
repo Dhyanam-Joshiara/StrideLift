@@ -283,12 +283,18 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                 ),
               if (caption != null) ...[
                 const SizedBox(width: 8),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 5),
-                  child: Text(caption, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 5),
+                    child: Text(caption,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.2)),
+                  ),
                 ),
-              ],
-              const Spacer(),
+                const SizedBox(width: 6),
+              ] else
+                const Spacer(),
               if (shownDelta.abs() >= 0.1)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 5),
@@ -332,6 +338,11 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                       style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary)),
                 ),
               ),
+            if (caption != null && !_relative) ...[
+              const SizedBox(height: 10),
+              Text(t.bestLiftWhat,
+                  style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35)),
+            ],
           ]),
         ),
       ),

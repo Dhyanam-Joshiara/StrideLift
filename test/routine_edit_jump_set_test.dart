@@ -38,7 +38,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       final r = fit.routines.single;
 
-      await tester.tap(find.bySemanticsLabel('Chain with the next one'));
+      await tester.tap(find.bySemanticsLabel('Superset with next'));
       await tester.pump(const Duration(seconds: 1));
       expect(fit.chainsToNext(r, ids[0]), isTrue);
       expect(fit.jumpsToNext(r, ids[0]), isFalse);
@@ -50,7 +50,7 @@ void main() {
       expect(find.text('JUMP SET'), findsNWidgets(2));
       expect(find.text('SUPERSET'), findsNothing);
 
-      await tester.tap(find.bySemanticsLabel('Unchain from the next one'));
+      await tester.tap(find.bySemanticsLabel('Undo superset'));
       await tester.pump(const Duration(seconds: 1));
       expect(fit.chainsToNext(r, ids[0]), isFalse);
       expect(r.jumped, isEmpty);
@@ -83,7 +83,7 @@ void main() {
           .map((w) => w.data)
           .toList();
       expect(pills, ['JUMP SET', 'SUPERSET', 'SUPERSET']);
-      expect(find.bySemanticsLabel('Unchain from the next one'), findsOneWidget);
+      expect(find.bySemanticsLabel('Undo superset'), findsOneWidget);
       expect(find.bySemanticsLabel('Make it a jump set'), findsOneWidget);
     });
   });

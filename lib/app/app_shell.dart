@@ -8,6 +8,7 @@ import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../catalog/awards.dart';
 import '../l10n/l10n.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
@@ -118,6 +119,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   static const _pillSpace = 68.0;
   static const _firstAwardWait = Duration(milliseconds: 4000);
   static const _nextAwardWait = Duration(milliseconds: 6000);
+  static const _partyRetry = Duration(milliseconds: 1500);
 
   String _lastRoute = fit.route;
   int _lastDepth = fit.routeDepth;
@@ -466,24 +468,59 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       return;
     }
     if (_celebrating != null || _awardWait != null || _noParty.contains(fit.route)) return;
-    final ready = prepareMedalSpin(fit.nextCelebration!);
-    _awardWait = Timer(_celebratedOne ? _nextAwardWait : _firstAwardWait, () async {
-      await ready.timeout(const Duration(milliseconds: 400), onTimeout: () {});
-      final next = fit.nextCelebration;
+    _waitForMedal(_celebratedOne ? _nextAwardWait : _firstAwardWait);
+  }
+
+  bool get _partyBlocked =>
+      _noParty.contains(fit.route) ||
+      (Guide.instance.active && Guide.instance.tourDue) ||
+      Guide.instance.closeTour != null ||
+      glassOpen.value > 0 ||
+      sheetRecede.value > 0.01 ||
+      !(ModalRoute.of(context)?.isCurrent ?? true) ||
+      View.of(context).viewInsets.bottom > 0;
+
+  void _waitForMedal(Duration wait) {
+    final ready = fit.partyDue ? prepareMedalSpin(_bigMedal!) : null;
+    _awardWait = Timer(wait, () async {
+      if (!mounted) return;
+      final big = fit.partyDue;
+      if (big && !_partyBlocked) await ready?.timeout(const Duration(milliseconds: 400), onTimeout: () {});
       _awardWait = null;
-      if (!mounted || next == null || _noParty.contains(fit.route)) return;
+      if (!mounted || fit.nextCelebration == null || _noParty.contains(fit.route)) return;
+      if (_partyBlocked) return _waitForMedal(_partyRetry);
+      if (!big || !fit.partyDue) return _tellMedals();
+      fit.markParty();
       setState(() {
-        _celebrating = next;
+        _celebrating = _bigMedal;
         _summary = fit.pendingAwards.length > 2 ? List.of(fit.pendingAwards) : null;
       });
     });
+  }
+
+  AwardId? get _bigMedal =>
+      fit.pendingAwards.where((id) => id != AwardId.firstStep).firstOrNull ?? fit.nextCelebration;
+
+  void _tellMedals() {
+    final ids = List.of(fit.pendingAwards);
+    if (ids.isEmpty) return;
+    showNotchToast(context, ids.length == 1 ? t.medalToast : t.medalToastMany(ids.length),
+        subtitle: ids.length == 1 ? awardName(ids.single) : null,
+        icon: PhosphorIconsFill.medal,
+        accent: context.gc.brass,
+        action: t.medalToastSee,
+        duration: const Duration(milliseconds: 4500),
+        onTap: () {
+          if (mounted && fit.route != 'awards' && !fit.isSessionActive) fit.goAwards();
+        });
+    fit.celebrationsShown(ids);
   }
 
   void _queueGold() {
     if (_celebrating != null || _goldWait != null || _noParty.contains(fit.route) || !fit.goldDue) return;
     _goldWait = Timer(_nextAwardWait, () {
       _goldWait = null;
-      if (!mounted || _noParty.contains(fit.route) || fit.nextCelebration != null || !fit.goldDue) return;
+      if (!mounted || _partyBlocked || fit.nextCelebration != null || !fit.goldDue) return;
       fit.markGold();
       final gc = context.gc;
       celebrate(context, colors: [gc.brass, gc.accent, gc.sage]);
@@ -492,9 +529,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   void _closeCelebration() {
+    final id = _celebrating;
     setState(() => _celebrating = null);
     _celebratedOne = true;
-    fit.celebrationShown();
+    if (id != null) fit.celebrationsShown([id]);
   }
 
   void _closeSummary() {
@@ -564,7 +602,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
               return;
             }
             if (fit.isSessionActive) {
-              if (await _confirmDiscard(context)) fit.discardSession();
+              final live = fit.session?.manual != true;
+              if (fit.countdownUntil != null) fit.endCountdown();
+              fit.stepOutOfSession();
+              showNotchToast(context, live ? t.keepsRunning : t.keepsPlace,
+                  subtitle: t.keepsRunningSub, icon: PhosphorIconsFill.barbell, accent: context.gc.sage, sound: false);
               return;
             }
             if (fit.isSessionComplete) {
@@ -745,14 +787,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       },
     );
   }
-
-  Future<bool> _confirmDiscard(BuildContext context) => askConfirm(
-        context,
-        title: t.discardTitle,
-        body: t.discardBody,
-        cancelLabel: t.keepTraining,
-        confirmLabel: t.discard,
-      );
 
   Widget _animatedScreen() {
     final route = fit.route;

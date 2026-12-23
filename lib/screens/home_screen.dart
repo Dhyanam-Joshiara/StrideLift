@@ -381,9 +381,9 @@ class HomeScreen extends StatelessWidget {
         ? [
             if (did.muscles.isNotEmpty && summary != null) ...[
               t.exerciseCount(summary.exercises),
-              '${summary.sets} ${t.statSets.toLowerCase()}',
+              t.setCount(summary.sets),
             ],
-            if ((summary?.durationSec ?? 0) >= 60) '${summary!.durationSec ~/ 60} min',
+            if ((summary?.durationSec ?? 0) >= 60) '${fit.minutesOf(summary!.durationSec)} min',
           ].join(' · ')
         : off
         ? t.splitRestHint
