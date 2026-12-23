@@ -42,6 +42,20 @@ mixin SplitState on FitCore {
 
   bool _routineRules(DateTime day);
 
+  void stopSplit() {
+    splitId = '';
+    splitWeek.clear();
+    clearHandDates();
+    _splitChanged();
+  }
+
+  void clearHandDates() {
+    final today = todayDate();
+    final key = today.toIso8601String().substring(0, 10);
+    splitDates.removeWhere((d, _) => !d.isBefore(today));
+    planMoves.removeWhere((d, _) => d.compareTo(key) >= 0);
+  }
+
   void useSplit(String id) {
     final preset = kSplitPresets[id];
     splitId = preset == null ? '' : id;

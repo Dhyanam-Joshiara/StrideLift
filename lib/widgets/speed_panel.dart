@@ -21,7 +21,7 @@ class SpeedPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: LayoutBuilder(builder: (context, box) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(
           flex: 11,
           child: Column(children: [
@@ -63,9 +63,11 @@ class SpeedPanel extends StatelessWidget {
             ],
           ]),
         ),
-        const SizedBox(width: 12),
-        Expanded(flex: 9, child: AspectRatio(aspectRatio: 0.56, child: _SpeedSketch(blur: blur, motion: motion))),
-      ]),
+        if (box.maxWidth >= 300) ...[
+          const SizedBox(width: 12),
+          Expanded(flex: 9, child: AspectRatio(aspectRatio: 0.56, child: _SpeedSketch(blur: blur, motion: motion))),
+        ],
+      ])),
     );
   }
 }

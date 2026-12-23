@@ -65,7 +65,6 @@ import '../widgets/photo_source_sheet.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/report_sheet.dart';
 import '../widgets/ruler_picker.dart';
-import '../widgets/settings_showcase.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
@@ -73,7 +72,6 @@ import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
 import '../widgets/widget_showcase.dart';
-import 'profile_screen.dart';
 import 'connect_health_screen.dart';
 import 'strava_sheet.dart';
 
@@ -352,8 +350,6 @@ class SettingsScreen extends StatelessWidget {
               child: _prefRow(gc, PhosphorIconsRegular.sparkle, t.aiSetting, TinySwitch(on: fit.aiOn)),
             ),
           ]),
-          const SizedBox(height: 22),
-          const LookShowcase(),
         ];
       case 'training':
         return [
@@ -876,8 +872,6 @@ class SettingsScreen extends StatelessWidget {
                   ],
 
           ]),
-          const SizedBox(height: 22),
-          const AlertsShowcase(),
         ];
       case 'home':
         return [
@@ -974,8 +968,6 @@ class SettingsScreen extends StatelessWidget {
               ]),
             ],
           ],
-          const SizedBox(height: 22),
-          const HomeExtrasShowcase(),
         ];
       case 'beta':
         return [
@@ -1073,6 +1065,9 @@ class SettingsScreen extends StatelessWidget {
           ],
           const SizedBox(height: 22),
           const WidgetShowcase(),
+          const SizedBox(height: 8),
+          Text(t.widgetsPicture,
+              textAlign: TextAlign.center, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
         ];
       case 'data':
         return [
@@ -1740,113 +1735,81 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (sheet) => Container(
-        padding: sheetPad(sheet),
-        decoration: sheetDecoration(gc),
-        child: SheetScroll(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SheetHandle(),
-              const SizedBox(height: 16),
-              SheetTitle(t.importFromApp),
+      builder: (sheet) => AppSheet(scroll: false, maxHeight: 0.9, bottom: 20, children: [
+        SheetTitle(t.importFromApp),
+        const SizedBox(height: 14),
+        Flexible(
+          child: SheetScroll(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text(t.importAppsHint,
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
               const SizedBox(height: 16),
               Text(t.importApps,
                   style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
-              const SizedBox(height: 10),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: ColoredBox(
-                  color: gc.bgRaised2,
-                  child: Column(children: [
-                    for (final (i, (name, what)) in [
-                      ('Hevy', 'workout_data.csv'),
-                      ('Strong', 'strong.csv'),
-                      ('Lyfta', 'LyftaExport.csv'),
-                      ('Fitbod', '.csv'),
-                      ('Liftosaur', '.csv'),
-                      ('JEFIT', '.csv'),
-                      ('StrongLifts', '.csv'),
-                      ('FitNotes', '.fitnotes'),
-                      ('Flex · Flexify', '.csv · .db · .zip'),
-                      ('GymKeeper', '.dbi · .zip'),
-                      ('openGym', '.json · .zip'),
-                      ('Garmin', '.fit · .zip'),
-                      ('openScale', '.csv'),
-                      if (fit.routesOn) ('GPX', 'OpenTracks · Strava · Komoot'),
-                      ('CSV', ''),
-                    ].indexed) ...[
-                      if (i > 0) Divider(height: 1, thickness: 1, indent: 16, endIndent: 16, color: gc.border.withValues(alpha: 0.6)),
-                      _appRow(gc, name, what.isEmpty ? t.importOtherCsv : what),
-                    ],
-                  ]),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(t.importAppsHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.4)),
-              const SizedBox(height: 18),
-              PrimaryButton(
-                label: t.chooseFile,
-                onTap: () {
-                  Navigator.pop(sheet);
-                  _importFromApp(context);
-                },
-              ),
-              const SizedBox(height: 10),
-              GhostButton(
-                label: t.hevyPasteRow,
-                icon: PhosphorIconsRegular.clipboardText,
-                onTap: () {
-                  Navigator.pop(sheet);
-                  showHevyPasteSheet(context, onImport: (r) => _applyImport(context, r));
-                },
-              ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
+              for (final (name, what) in [
+                ('Hevy', 'workout_data.csv'),
+                ('Strong', 'strong.csv'),
+                ('Lyfta', 'LyftaExport.csv'),
+                ('Fitbod', '.csv'),
+                ('Liftosaur', '.csv'),
+                ('JEFIT', '.csv'),
+                ('StrongLifts', '.csv'),
+                ('FitNotes', '.fitnotes'),
+                ('Flex · Flexify', '.csv · .db · .zip'),
+                ('GymKeeper', '.dbi · .zip'),
+                ('openGym', '.json · .zip'),
+                ('Garmin', '.fit · .zip'),
+                ('openScale', '.csv'),
+                if (fit.routesOn) ('GPX', 'OpenTracks · Strava · Komoot'),
+                ('CSV', ''),
+              ])
+                _appRow(gc, name, what.isEmpty ? t.importOtherCsv : what),
               if (kRepoUrl.isNotEmpty)
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
+                LinkButton(t.importAskApp, onTap: () {
                   Navigator.pop(sheet);
                   _open(context, _kFeatureUrl);
-                },
-                child: Container(
-                  height: 46,
-                  alignment: Alignment.center,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(PhosphorIconsRegular.githubLogo, size: 15, color: gc.accent),
-                      const SizedBox(width: 8),
-                      Text(t.importAskApp,
-                          style: AppTheme.f(13, weight: FontWeight.w600, color: gc.accent)),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+                }),
+            ]),
           ),
         ),
-      ),
+        const SizedBox(height: 12),
+        PrimaryButton(
+          label: t.chooseFile,
+          onTap: () {
+            Navigator.pop(sheet);
+            _importFromApp(context);
+          },
+        ),
+        const SizedBox(height: 10),
+        GhostButton(
+          label: t.hevyPasteRow,
+          icon: PhosphorIconsRegular.clipboardText,
+          onTap: () {
+            Navigator.pop(sheet);
+            showHevyPasteSheet(context, onImport: (r) => _applyImport(context, r));
+          },
+        ),
+      ]),
     );
   }
 
   Widget _appRow(GymColors gc, String name, String what) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(vertical: 5),
       child: LayoutBuilder(
         builder: (context, box) => Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ConstrainedBox(
               constraints: BoxConstraints(maxWidth: box.maxWidth * 0.6),
-              child: Text(name, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+              child: Text(name, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(what,
                   textAlign: TextAlign.right,
-                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                  style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35)),
             ),
           ],
         ),
@@ -2708,7 +2671,6 @@ class _ProfileSheetState extends State<_ProfileSheet> {
                   ),
                 ),
               ])),
-              _row(gc, t.pickBadge, _badgeDots(gc)),
             ]),
             const SizedBox(height: 12),
             _group(gc, [
@@ -2886,36 +2848,6 @@ class _ProfileSheetState extends State<_ProfileSheet> {
     final bytes = await shot.readAsBytes();
     if (!mounted) return;
     _up(() => fit.setProfilePhoto(bytes));
-  }
-
-  Widget _badgeDots(GymColors gc) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final id in kProfileBadges) ...[
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _up(() => fit.setProfileBadge(id)),
-            child: Semantics(
-              button: true,
-              selected: fit.profile.badge == id,
-              label: t.badgeName(id),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                child: Icon(
-                  PhosphorIconsFill.sealCheck,
-                  textDirection: TextDirection.ltr,
-                  size: fit.profile.badge == id ? 26 : 22,
-                  color: fit.profile.badge == id
-                      ? badgeColor(id)
-                      : badgeColor(id).withValues(alpha: 0.32),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ],
-    );
   }
 
   Widget _label(GymColors gc, String t) =>
@@ -3337,9 +3269,16 @@ class _SettingsHomeState extends State<_SettingsHome> {
             scale: _query.text.isEmpty ? 0 : 1,
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutBack,
-            child: GestureDetector(
-              onTap: () => setState(_query.clear),
-              child: Icon(PhosphorIconsRegular.xCircle, size: 20, color: gc.textSecondary),
+            child: ExcludeSemantics(
+              excluding: _query.text.isEmpty,
+              child: Semantics(
+                button: true,
+                label: t.a11yClearSearch,
+                child: GestureDetector(
+                  onTap: () => setState(_query.clear),
+                  child: Icon(PhosphorIconsRegular.xCircle, size: 20, color: gc.textSecondary),
+                ),
+              ),
             ),
           ),
         ],

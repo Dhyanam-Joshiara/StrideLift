@@ -43,6 +43,20 @@ mixin RoutinesState on FitCore, LibraryState {
     _planChanged();
   }
 
+  bool get routinesRunWeek => rotating || weeklyPlan.isNotEmpty;
+
+  void stopRoutineWeek() {
+    _storeCurrentPlan();
+    if (currentPlanId.isEmpty && weeklyPlan.isNotEmpty) {
+      savedPlans.add(_snapshot('p${DateTime.now().microsecondsSinceEpoch}-${_routineSeq++}', t.planMine));
+    }
+    currentPlanId = '';
+    weeklyPlan.clear();
+    planExtras.clear();
+    rotation = false;
+    _planChanged();
+  }
+
   void switchPlan(String id) {
     if (id == currentPlanId) return;
     final i = savedPlans.indexWhere((p) => p.id == id);

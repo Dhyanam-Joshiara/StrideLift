@@ -101,7 +101,9 @@ class PageHint extends StatelessWidget {
               child: Semantics(
                   container: true,
                   explicitChildNodes: true,
-                  child: MediaQuery.removePadding(context: context, removeTop: tip != null, child: child!))),
+                  child: ClipRect(
+                      clipBehavior: tip == null ? Clip.none : Clip.hardEdge,
+                      child: MediaQuery.removePadding(context: context, removeTop: tip != null, child: child!)))),
         ]);
       },
     );

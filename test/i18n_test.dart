@@ -366,7 +366,7 @@ void main() {
   test("the day's focus follows the language", () {
     fit.sessions.clear();
     setAppLanguage('en');
-    expect(['PUSH DAY', 'PULL DAY', 'LEG DAY'], contains(fit.suggestedFocus.title));
+    expect(['CHEST AND ARMS DAY', 'BACK AND ARMS DAY', 'LEG DAY'], contains(fit.suggestedFocus.title));
     setAppLanguage('es');
     expect(['DÍA DE EMPUJE', 'DÍA DE TIRÓN', 'DÍA DE PIERNA'], contains(fit.suggestedFocus.title));
   });

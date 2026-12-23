@@ -28,13 +28,6 @@ import 'recap_screen.dart';
 import 'settings_screen.dart';
 import 'moments_screen.dart';
 
-const List<String> kProfileBadges = ['gold', 'blue', 'green'];
-
-Color badgeColor(String id) => switch (id) {
-      'blue' => const Color(0xFF4A9EEB),
-      'green' => const Color(0xFF54B979),
-      _ => const Color(0xFFE8B84B),
-    };
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -435,7 +428,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           ),
           if (best > 0) ...[
             const SizedBox(height: 16),
-            Row(
+            Wrap(
               children: [
                 Text('${t.yearBestMonth} · ',
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
@@ -965,10 +958,6 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
               overflow: TextOverflow.ellipsis,
               style: AppTheme.f(15.5, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
         ),
-        if (p.badge.isNotEmpty) ...[
-          const SizedBox(width: 5),
-          Icon(PhosphorIconsFill.sealCheck, size: 14, color: badgeColor(p.badge), textDirection: TextDirection.ltr),
-        ],
       ],
     );
   }
@@ -986,10 +975,6 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.3)),
             ),
-            if (p.badge.isNotEmpty) ...[
-              const SizedBox(width: 7),
-              Icon(PhosphorIconsFill.sealCheck, size: 19, color: badgeColor(p.badge), textDirection: TextDirection.ltr),
-            ],
           ],
         ),
         const SizedBox(height: 2),

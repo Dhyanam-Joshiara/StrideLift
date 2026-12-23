@@ -152,7 +152,7 @@ void main() {
         expect(tester.takeException(), isNull);
       }
       await tester.ensureVisible(find.text(t.runLogSport));
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.text(t.runLogSport));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));

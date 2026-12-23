@@ -2025,6 +2025,8 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return (rated: rated, sleep: avg(sl), energy: avg(en));
   }
 
+  bool get enoughForIdeas => {for (final s in sessions) weekStartOf(s.date)}.length >= 3;
+
   ({double ratio, int level, double toNext})? relativeStrength(String id) {
     final lift = kStrengthLifts[id];
     final body = latestBodyweight?.kg ?? profile.weightKg;

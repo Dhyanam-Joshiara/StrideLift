@@ -18,6 +18,7 @@ import '../widgets/glass.dart';
 import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
 import 'log_sport_sheet.dart';
+import 'routines_screen.dart';
 import 'run_screen.dart';
 
 void startSport(BuildContext context, String id) {
@@ -106,6 +107,7 @@ class _DayPickSheetState extends State<_DayPickSheet> {
     final day = _day;
     final to = _moveTo;
     if (_weekday != null) {
+      if (fit.planIdsOn(_weekday!).isNotEmpty) fit.assignRoutineToDay(_weekday!, null);
       fit.setSplitDay(_weekday!, day);
     } else if (_move && to != null) {
       fit.swapToday(day, planTo: to);
@@ -136,7 +138,7 @@ class _DayPickSheetState extends State<_DayPickSheet> {
             _wrap([
               for (final id in kMuscleSets.keys)
                 PickChip(
-                    label: muscleSetName(id),
+                    label: id == 'push' ? t.pickPush : id == 'pull' ? t.pickPull : muscleSetName(id),
                     on: setEquals(kMuscleSets[id]!.toSet(), _muscles),
                     onTap: () => _group(id)),
             ]),
@@ -268,11 +270,19 @@ class PickChip extends StatelessWidget {
   }
 }
 
+Future<bool> confirmNewWeek(BuildContext context) => askConfirm(context,
+    title: t.weekUseNewTitle, body: t.weekUseNewBody, confirmLabel: t.weekUseNew, cancelLabel: t.weekKeepOld);
+
 class SplitScreen extends StatelessWidget {
   const SplitScreen({super.key});
 
   Future<void> _use(BuildContext context, String id) async {
-    if (id == fit.splitId) return;
+    if (fit.routinesRunWeek) {
+      if (!await confirmNewWeek(context)) return;
+      fit.clearHandDates();
+      fit.stopRoutineWeek();
+    }
+    if (!context.mounted || id == fit.splitId) return;
     if (fit.splitId == 'custom') {
       final ok = await askConfirm(context,
           title: t.splitReplaceTitle, body: t.splitReplaceBody, confirmLabel: t.splitReplace, danger: true);
@@ -295,41 +305,33 @@ class SplitScreen extends StatelessWidget {
             const SizedBox(height: 14),
             Text(t.splitHint, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
             const SizedBox(height: 16),
+            ...const RoutinesScreen().planner(context, gc),
+            if (fit.routinesRunWeek && fit.splitId.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(t.splitRoutineNote,
+                  style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+            ],
+            const SizedBox(height: 14),
+            GhostButton(label: t.routines, icon: PhosphorIconsRegular.listChecks, onTap: fit.goRoutines),
+            const SizedBox(height: 24),
+            Text(t.weekStartFrom, style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
+            const SizedBox(height: 12),
             OptionGroup([
               OptionItem(t.splitAuto,
-                  detail: t.splitAutoHint, selected: fit.splitId.isEmpty, onTap: () => unawaited(_use(context, ''))),
+                  detail: t.splitAutoHint,
+                  selected: fit.splitId.isEmpty && !fit.routinesRunWeek,
+                  onTap: () => unawaited(_use(context, ''))),
               for (final e in kSplitPresets.entries)
                 OptionItem(splitName(e.key),
                     detail: t.perWeek(e.value.length),
-                    selected: fit.splitId == e.key,
+                    selected: fit.splitId == e.key && !fit.routinesRunWeek,
                     onTap: () => unawaited(_use(context, e.key))),
-              if (fit.splitId == 'custom')
+              if (fit.splitId == 'custom' && !fit.routinesRunWeek)
                 OptionItem(t.splitCustom, detail: t.perWeek(fit.splitWeek.length), selected: true, onTap: () {}),
             ]),
-            const SizedBox(height: 24),
-            Text(t.splitDays, style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
-            const SizedBox(height: 4),
-            Text(t.splitDaysHint, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
-            const SizedBox(height: 12),
-            OptionGroup([
-              for (var i = 0; i < 7; i++) _day(context, gc, (fit.weekStartDay - 1 + i) % 7 + 1),
-            ]),
-            const SizedBox(height: 14),
-            Text(t.splitRoutineNote,
-                style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
           ]),
         ),
       ),
-    );
-  }
-
-  OptionItem _day(BuildContext context, GymColors gc, int weekday) {
-    final day = fit.splitWeek[weekday] ?? SplitDay.rest;
-    return OptionItem(
-      t.weekday(weekday),
-      detail: fit.splitId.isEmpty ? t.splitAutoDay : splitDayTitle(day),
-      trailing: Icon(PhosphorIconsRegular.pencilSimple, size: 17, color: gc.textSecondary),
-      onTap: () => showDayPickSheet(context, weekday: weekday),
     );
   }
 }

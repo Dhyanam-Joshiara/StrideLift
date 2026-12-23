@@ -355,9 +355,14 @@ class _EdgeBlurState extends State<EdgeBlur> {
                     begin: widget.top ? Alignment.topCenter : Alignment.bottomCenter,
                     end: widget.top ? Alignment.bottomCenter : Alignment.topCenter,
                     colors: [
-                      for (final a in const [0.82, 0.62, 0.38, 0.17, 0.05, 0.0]) gc.bg.withValues(alpha: a * widget.shade),
+                      for (final a in blurEffects || !widget.top
+                          ? const [0.82, 0.62, 0.38, 0.17, 0.05, 0.0]
+                          : const [1.0, 1.0, 1.0, 0.97, 0.7, 0.0])
+                        gc.bg.withValues(alpha: a * widget.shade),
                     ],
-                    stops: const [0, 0.2, 0.42, 0.64, 0.84, 1],
+                    stops: blurEffects || !widget.top
+                        ? const [0, 0.2, 0.42, 0.64, 0.84, 1]
+                        : const [0, 0.3, 0.6, 0.8, 0.9, 1],
                   ),
                 ),
               ),

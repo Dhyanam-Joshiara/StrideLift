@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
@@ -61,6 +62,26 @@ String languageNameOf(String code) => lookupAppLocalizations(localeOf(code)).lan
 
 String get intlLocale => appLanguage == 'zh_Hant' ? 'zh_TW' : appLanguage;
 
+PlatformDispatcher get _device {
+  try {
+    return WidgetsBinding.instance.platformDispatcher;
+  } catch (_) {
+    return PlatformDispatcher.instance;
+  }
+}
+
+const _englishRegions = {'AU', 'CA', 'GB', 'IE', 'IN', 'NZ', 'SG', 'US', 'ZA'};
+
+String get englishRegion {
+  final country = _device.locale.countryCode;
+  if (country == null || country == 'PH') return 'US';
+  return _englishRegions.contains(country) ? country : 'GB';
+}
+
+bool get phoneUses24h => _device.alwaysUse24HourFormat;
+
+String get dateLocale => appLanguage == 'en' ? 'en_$englishRegion' : intlLocale;
+
 String? voiceLanguage;
 AppLocalizations? _voiceText;
 String? _voiceTextCode;
@@ -102,7 +123,7 @@ DateFormat _dates(DateFormat Function(String locale) build) {
     initializeDateFormatting();
     _dateSymbolsReady = true;
   }
-  return build(intlLocale);
+  return build(dateLocale);
 }
 
 extension GymL10n on AppLocalizations {
@@ -354,7 +375,8 @@ extension GymL10n on AppLocalizations {
 
   String shortDate(DateTime d) => _dates(DateFormat.MMMd).format(d);
 
-  String clockTime(DateTime d) => _dates(DateFormat.Hm).format(d);
+  String clockTime(DateTime d) =>
+      _dates(phoneUses24h ? DateFormat.Hm : (l) => DateFormat('h:mm a', l)).format(d);
 
   String shortDateYear(DateTime d) => _dates(DateFormat.yMMMd).format(d);
 

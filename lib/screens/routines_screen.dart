@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../app/desktop.dart';
 import '../widgets/body_map.dart';
@@ -22,13 +24,22 @@ import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
 import 'circuit_screen.dart';
 import 'plan_import_sheet.dart';
+import 'split_screen.dart';
 
 class RoutinesScreen extends StatelessWidget {
   const RoutinesScreen({super.key});
 
+  static bool openTemplatesNext = false;
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    if (openTemplatesNext) {
+      openTemplatesNext = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) _openTemplates(context);
+      });
+    }
     final header = <Widget>[
       ScreenHeader(
         title: t.routines,
@@ -58,80 +69,15 @@ class RoutinesScreen extends StatelessWidget {
       ),
     ];
     final plan = <Widget>[
-      Row(children: [
-        Expanded(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            transitionBuilder: (child, a) => FadeTransition(
-              opacity: CurvedAnimation(parent: a, curve: const Interval(0.45, 1)),
-              child: child,
-            ),
-            layoutBuilder: (current, previous) =>
-                Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
-            child: Padding(
-              key: ValueKey(fit.rotation),
-              padding: const EdgeInsetsDirectional.only(start: 4),
-              child: Text((fit.rotation ? t.rotationTitle : t.weeklyPlan).toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _label(gc)),
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        SegToggle(
-          [
-            SegOption(t.planFixedWeek, !fit.rotation, () => fit.setRotation(false)),
-            SegOption(t.planRotation, fit.rotation, () => fit.setRotation(true)),
-          ],
-          hPad: 10,
-          vPad: 10,
-          fontSize: 12,
-        ),
-      ]),
-      const SizedBox(height: 10),
-      AnimatedSize(
-        duration: const Duration(milliseconds: 380),
-        curve: Curves.easeOutCubic,
-        alignment: Alignment.topCenter,
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 320),
-          switchInCurve: Curves.easeOutCubic,
-          switchOutCurve: Curves.easeInCubic,
-          layoutBuilder: (current, previous) =>
-              Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
-          transitionBuilder: (child, a) => FadeTransition(
-            opacity: CurvedAnimation(parent: a, curve: const Interval(0.45, 1)),
-            child: SlideTransition(
-              position: Tween(
-                begin: Offset(child.key == const ValueKey(true) ? 0.06 : -0.06, 0),
-                end: Offset.zero,
-              ).animate(a),
-              child: child,
-            ),
-          ),
-          child: KeyedSubtree(
-            key: ValueKey(fit.rotation),
-            child: fit.rotation
-                ? _rotationCard(context, gc)
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SoftCard(
-                        radius: 16,
-                        borderColor: Colors.transparent,
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                        child: Column(children: [for (int i = 0; i < 7; i++) _dayRow(context, gc, i)]),
-                      ),
-                      if (fit.activeRoutines.isNotEmpty) ...[
-                        const SizedBox(height: 10),
-                        _plansRow(context, gc),
-                      ],
-                    ],
-                  ),
-          ),
-        ),
+      Padding(
+        padding: const EdgeInsetsDirectional.only(start: 4),
+        child: Text(t.splitTitle.toUpperCase(), style: _label(gc)),
       ),
+      const SizedBox(height: 10),
+      OptionGroup([
+        OptionItem(t.weekOpen,
+            icon: PhosphorIconsRegular.calendarDots, detail: _weekDetail(), onTap: fit.goSplit),
+      ]),
     ];
     final mine = <Widget>[
       Padding(
@@ -248,6 +194,80 @@ class RoutinesScreen extends StatelessWidget {
     );
   }
 
+  String _weekDetail() {
+    if (fit.rotating) return t.planRotation;
+    final days = [
+      for (var i = 0; i < 7; i++)
+        if (fit.weeklyPlan.containsKey(fit.weekdayAt(i)) || fit.splitWeek.containsKey(fit.weekdayAt(i)))
+          t.weekdayShort(fit.weekdayAt(i)),
+    ];
+    return days.isEmpty ? t.weekNotSet : days.join(', ');
+  }
+
+  List<Widget> planner(BuildContext context, GymColors gc) => [
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: SegToggle(
+          [
+            SegOption(t.planFixedWeek, !fit.rotation, () => fit.setRotation(false)),
+            SegOption(t.planRotation, fit.rotation, () => unawaited(_takeTurns(context))),
+          ],
+          hPad: 10,
+          vPad: 10,
+          fontSize: 12,
+        ),
+      ),
+      const SizedBox(height: 10),
+      AnimatedSize(
+        duration: const Duration(milliseconds: 380),
+        curve: Curves.easeOutCubic,
+        alignment: Alignment.topCenter,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 320),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          layoutBuilder: (current, previous) =>
+              Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
+          transitionBuilder: (child, a) => FadeTransition(
+            opacity: CurvedAnimation(parent: a, curve: const Interval(0.45, 1)),
+            child: SlideTransition(
+              position: Tween(
+                begin: Offset(child.key == const ValueKey(true) ? 0.06 : -0.06, 0),
+                end: Offset.zero,
+              ).animate(a),
+              child: child,
+            ),
+          ),
+          child: KeyedSubtree(
+            key: ValueKey(fit.rotation),
+            child: fit.rotation
+                ? _rotationCard(context, gc)
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (!fit.routinesRunWeek && fit.splitId.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                          child: Text(splitName(fit.splitId),
+                              style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                        ),
+                      SoftCard(
+                        radius: 16,
+                        borderColor: Colors.transparent,
+                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                        child: Column(children: [for (int i = 0; i < 7; i++) _dayRow(context, gc, i)]),
+                      ),
+                      if (fit.activeRoutines.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        _plansRow(context, gc),
+                      ],
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    ];
+
   TextStyle _label(GymColors gc) =>
       AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4);
 
@@ -308,6 +328,23 @@ class RoutinesScreen extends StatelessWidget {
     );
   }
 
+  Future<void> _takeTurns(BuildContext context) async {
+    if (fit.rotation) return;
+    if (fit.splitId.isNotEmpty) {
+      if (!await confirmNewWeek(context)) return;
+      fit.stopSplit();
+    }
+    fit.setRotation(true);
+  }
+
+  Future<void> _switchPlan(BuildContext context, SavedPlan p) async {
+    if (fit.splitId.isNotEmpty && fit.savedPlansLive.any((x) => x.id == p.id && x.week.isNotEmpty)) {
+      if (!await confirmNewWeek(context)) return;
+      fit.stopSplit();
+    }
+    fit.switchPlan(p.id);
+  }
+
   Widget _plansRow(BuildContext context, GymColors gc) {
     Widget chip(String label, bool active, VoidCallback onTap, {IconData? icon}) => GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -339,7 +376,7 @@ class RoutinesScreen extends StatelessWidget {
           chip(p.name, p.id == fit.currentPlanId, () {
             if (p.id == fit.currentPlanId) return _planMenu(context, p);
             HapticFeedback.selectionClick();
-            fit.switchPlan(p.id);
+            unawaited(_switchPlan(context, p));
           }),
           const SizedBox(width: 8),
         ],
@@ -489,8 +526,17 @@ class RoutinesScreen extends StatelessWidget {
       BuildContext context, GymColors gc, BuildContext sheet, ProgramTemplate template) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () {
-        final made = fit.applyTemplate(template);
+      onTap: () async {
+        bool? schedule;
+        if (fit.splitId.isNotEmpty && template.days.any((d) => d.weekday != null)) {
+          schedule = await confirmNewWeek(sheet);
+          if (!sheet.mounted) return;
+          if (schedule) {
+            fit.stopSplit();
+            fit.stopRoutineWeek();
+          }
+        }
+        final made = fit.applyTemplate(template, schedule: schedule);
         Navigator.pop(sheet);
         if (made == 0 || !context.mounted) return;
         showNotchToast(context, t.templateAdded(made),
@@ -960,7 +1006,9 @@ class RoutinesScreen extends StatelessWidget {
     final moved = fit.movedOn(day);
     return Pressable(
       scale: 0.98,
-      onTap: () => _pickRoutine(context, weekday, day),
+      onTap: () => fit.activeRoutines.isEmpty || (assigned.isEmpty && fit.splitId.isNotEmpty)
+          ? showDayPickSheet(context, weekday: weekday)
+          : _pickRoutine(context, weekday, day),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
         child: Row(
@@ -1224,6 +1272,10 @@ class RoutinesScreen extends StatelessWidget {
               child: OptionGroup(
                 scroll: true,
                 [
+                  OptionItem(t.weekMuscles, icon: PhosphorIconsRegular.barbell, onTap: () {
+                    Navigator.pop(sheet);
+                    showDayPickSheet(context, weekday: weekday);
+                  }),
                   OptionItem(
                     t.restDayShort,
                     icon: PhosphorIconsRegular.moonStars,
@@ -1289,7 +1341,7 @@ void showTodayPlanMenu(BuildContext context, Routine r) {
             OptionItem(fit.rotating ? t.planRotation : sentenceCase(t.weeklyPlan),
                 icon: PhosphorIconsRegular.listChecks, onTap: () {
               Navigator.pop(sheet);
-              fit.goRoutines();
+              fit.rotating ? fit.goRoutines() : fit.goSplit();
             }),
           ]),
         ],

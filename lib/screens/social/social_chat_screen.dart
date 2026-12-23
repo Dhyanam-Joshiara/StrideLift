@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
@@ -190,7 +189,7 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
         ? t.socChatFailed
         : m.state == SendState.sending
             ? t.socChatSending
-            : DateFormat.jm(intlLocale).format(m.at.toLocal());
+            : t.clockTime(m.at.toLocal());
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (newDay)
         Padding(

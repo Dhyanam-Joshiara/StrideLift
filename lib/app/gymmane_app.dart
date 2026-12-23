@@ -9,6 +9,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/keyboard_guard.dart';
 import 'app_shell.dart';
+import 'date_formats.dart';
 import 'desktop.dart';
 
 class GymManeApp extends StatefulWidget {
@@ -42,6 +43,7 @@ class _GymManeAppState extends State<GymManeApp> {
 
   @override
   Widget build(BuildContext context) {
+    final english = appLanguage == 'en';
     return MaterialApp(
         title: 'StrideLift',
         debugShowCheckedModeBanner: false,
@@ -49,10 +51,11 @@ class _GymManeAppState extends State<GymManeApp> {
         theme: AppTheme.light,
         darkTheme: _look.$3 ? AppTheme.amoled : AppTheme.dark,
         themeMode: _look.$1,
-        locale: _look.$2,
-        supportedLocales: AppLocalizations.supportedLocales,
+        locale: english ? pickerLocale : _look.$2,
+        supportedLocales: [...AppLocalizations.supportedLocales, if (english) pickerLocale],
         localizationsDelegates: const [
           AppLocalizations.delegate,
+          EnglishDatesDelegate(),
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,

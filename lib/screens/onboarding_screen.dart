@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -14,6 +15,7 @@ import '../l10n/l10n.dart';
 import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
 import '../services/guide.dart';
+import '../services/local_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -24,10 +26,13 @@ import '../widgets/body_rulers.dart';
 import '../widgets/body_map.dart';
 import '../widgets/entrance.dart';
 import '../widgets/keyboard_guard.dart';
+import '../widgets/more_below.dart';
 import '../widgets/photo_source_sheet.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/speed_panel.dart';
 import '../widgets/ui_kit.dart';
+import 'routines_screen.dart';
+import 'split_screen.dart' show PickChip;
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -37,12 +42,19 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  final _page = PageController();
-  late final TextEditingController _name = TextEditingController();
+  static const _note = 'onboarding';
+
+  late final PageController _page;
+  late final TextEditingController _name;
   final _at = ValueNotifier<int>(0);
+  String _goal = '';
+  String _sex = '';
+  DateTime? _born;
+  double? _height;
+  double? _weight;
 
   int get _index => _at.value;
-  int get _last => _slow ? 7 : 6;
+  int get _last => _slow ? 8 : 7;
   final Map<String, Set<String>> _places = {};
   final _frames = <FrameTiming>[];
   bool _slow = false;
@@ -54,7 +66,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
-    if (fit.lowEndAsked || !fit.blurOn) return;
+    var at = 0;
+    var name = '';
+    try {
+      final j = jsonDecode(Store.instance.note(_note) ?? '') as Map<String, dynamic>;
+      at = (j['at'] as num?)?.toInt() ?? 0;
+      name = j['name'] as String? ?? '';
+      _goal = j['goal'] as String? ?? '';
+      _sex = j['sex'] as String? ?? '';
+      _born = DateTime.tryParse(j['born'] as String? ?? '');
+      _height = (j['h'] as num?)?.toDouble();
+      _weight = (j['w'] as num?)?.toDouble();
+      _slow = j['slow'] == true;
+      _blur = j['blur'] == true;
+      _motion = j['motion'] == true;
+      for (final e in ((j['places'] as Map?) ?? const {}).entries) {
+        _places['${e.key}'] = {for (final g in e.value as List) '$g'};
+      }
+    } catch (_) {}
+    _at.value = at.clamp(0, _last);
+    _page = PageController(initialPage: _at.value);
+    _name = TextEditingController(text: name)..addListener(_keep);
+    if (_at.value > 0 || fit.lowEndAsked || !fit.blurOn) return;
     DeviceKind.isLowEnd().then((low) {
       if (low) _markSlow();
     });
@@ -76,8 +109,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     SchedulerBinding.instance.removeTimingsCallback(_timings);
   }
 
+  void _keep() {
+    if (_finishing) return;
+    Store.instance.setNote(
+        _note,
+        jsonEncode({
+          'at': _index,
+          'name': _name.text,
+          'goal': _goal,
+          'sex': _sex,
+          if (_born != null) 'born': _born!.toIso8601String(),
+          'h': ?_height,
+          'w': ?_weight,
+          if (_slow) 'slow': true,
+          if (_blur) 'blur': true,
+          if (_motion) 'motion': true,
+          'places': {for (final e in _places.entries) e.key: e.value.toList()},
+        }));
+  }
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _keep();
+  }
+
   void _markSlow() {
-    if (!mounted || _slow) return;
+    if (!mounted || _slow || _index > 0) return;
     _stopProbe();
     setState(() => _slow = true);
   }
@@ -99,13 +157,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _onPage(int i) {
     FocusManager.instance.primaryFocus?.unfocus();
     _at.value = i;
+    if (i > 0) _stopProbe();
+    _keep();
   }
 
   bool _finishing = false;
 
-  Future<void> _finishWithPlan() async {
+  Future<void> _finishTo(VoidCallback go) async {
     await _finish();
-    fit.goPlan();
+    go();
+  }
+
+  void _saveFacts() {
+    if (_sex == 'male' || _sex == 'female') fit.updateProfile(sex: _sex);
+    if (_born != null) fit.updateProfile(birthday: _born);
+    if (_height case final cm?) fit.updateProfile(heightDelta: cm - fit.profile.heightCm);
+    if (_weight case final kg?) {
+      fit.updateProfile(weightDelta: kg - fit.profile.weightKg);
+      if (fit.bodyweight.isEmpty) fit.addBodyweight(kg);
+    }
   }
 
   Future<void> _finish() async {
@@ -120,6 +190,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
     final typed = _name.text.trim();
     if (typed.isNotEmpty) fit.updateProfile(name: typed);
+    _saveFacts();
     String? first;
     for (final preset in kPlacePresets) {
       final gear = _places[preset];
@@ -135,6 +206,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       fit.markLowEndAsked();
     }
     Guide.instance.welcome();
+    Store.instance.setNote(_note, '');
     fit.completeOnboarding();
   }
 
@@ -219,13 +291,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               children: [
                 for (final page in [
                   _welcome(gc),
+                  _wantStep(gc),
                   _nameStep(gc),
                   _photoStep(gc),
                   _unitsStep(gc),
                   _bodyStep(gc),
                   _goalStep(gc),
-                  _placeStep(gc),
                   if (_slow) _speedStep(gc),
+                  _placeStep(gc),
                 ])
                   RepaintBoundary(child: page),
               ],
@@ -290,13 +363,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _finish,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-              child: Text(t.skip2,
-                  style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary)),
+          Semantics(
+            button: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _finish,
+              child: Container(
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Text(t.skip2,
+                    style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary)),
+              ),
             ),
           ),
         ],
@@ -308,7 +386,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final next = PrimaryButton(
       label: _index == _last
           ? t.welcomeStart
-          : _index == 2 && fit.profile.photo.isEmpty
+          : _index == 3 && fit.profile.photo.isEmpty
               ? t.onbPhotoLater
               : t.next,
       onTap: () => _index == _last ? _finish() : _go(_index + 1),
@@ -336,7 +414,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                     ),
             ),
-            child: GestureDetector(
+            child: Semantics(
+              button: true,
+              label: titleCase(t.back),
+              child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _index > 0 ? _go(_index - 1) : null,
               child: Container(
@@ -347,13 +428,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Icon(PhosphorIconsBold.arrowLeft, size: 18, color: gc.textSecondary),
               ),
             ),
+            ),
           ),
           if (_wide) ...[const Spacer(), SizedBox(width: 240, child: next)] else Expanded(child: next),
         ],
       ),
     );
-    if (_index != _last) return bar;
-    return Column(mainAxisSize: MainAxisSize.min, children: [LinkButton(t.epOnboarding, onTap: _finishWithPlan), bar]);
+    return bar;
   }
 
   Widget _step(
@@ -363,10 +444,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     required String why,
     required Widget child,
     Widget Function(double height)? hero,
+    bool decorative = false,
   }) {
     if (_wide) return _split(gc, step: step, title: title, why: why, child: child, hero: hero);
     return LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
+      builder: (context, box) => MoreBelow(child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: box.maxHeight - 40),
@@ -374,7 +456,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (hero != null) ...[
+              if (hero != null && !(decorative && box.maxHeight < 540)) ...[
                 () {
                   final h = (box.maxHeight * 0.3).clamp(120.0, 250.0);
                   return _in(0, SizedBox(height: h, child: Center(child: hero(h))));
@@ -405,7 +487,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -556,7 +638,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
     }
     return LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
+      builder: (context, box) => MoreBelow(child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: box.maxHeight - 40),
@@ -620,7 +702,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -648,7 +730,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _nameStep(GymColors gc) {
     return _step(
       gc,
-      step: 1,
+      step: 2,
+      decorative: true,
       title: t.onbNameTitle,
       why: t.onbNameWhy,
       hero: (h) => ValueListenableBuilder<TextEditingValue>(
@@ -702,7 +785,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   textInputAction: TextInputAction.done,
                   style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text),
                   cursorColor: gc.accent,
-                  onSubmitted: (_) => _go(2),
+                  onSubmitted: (_) => _go(3),
                   decoration: InputDecoration(
                     hintText: t.onbNameHint,
                     hintStyle: AppTheme.f(17, weight: FontWeight.w600, color: gc.textTertiary),
@@ -721,7 +804,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _photoStep(GymColors gc) {
     return _step(
       gc,
-      step: 2,
+      step: 3,
       title: t.onbPhotoTitle,
       why: t.onbPhotoWhy,
       hero: (h) => _photo(gc, size: h * 0.72),
@@ -730,15 +813,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _bodyStep(GymColors gc) {
-    final p = fit.profile;
     return _step(
       gc,
-      step: 4,
+      step: 5,
+      decorative: true,
       title: t.onbBodyTitle,
       why: t.onbBodyWhy,
       hero: (h) {
         const view = Rect.fromLTRB(-4, -2, 234, 466);
-        final art = bodyArtFor(p.sex);
+        final art = bodyArtFor(_sex == 'female' ? 'female' : 'male');
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 360),
           switchInCurve: Curves.easeOutCubic,
@@ -763,19 +846,114 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         );
       },
       child: _group(gc, [
-        _bodyRow(
-          gc,
-          PhosphorIconsRegular.genderIntersex,
-          t.sexLabel,
-          SegToggle([
-            SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
-            SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              _rowIcon(gc, PhosphorIconsRegular.genderIntersex),
+              Text(sentenceCase(t.sexLabel), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
+            ]),
+            const SizedBox(height: 10),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final (id, label) in [
+                ('male', sentenceCase(t.male)),
+                ('female', sentenceCase(t.female)),
+                ('none', t.startSexNo),
+              ])
+                PickChip(label: label, on: _sex == id, onTap: () => setState(() => _sex = _sex == id ? '' : id)),
+            ]),
           ]),
         ),
-        _valueRow(gc, PhosphorIconsRegular.cake, t.ageLabel, '${p.age}', editAge),
-        _valueRow(gc, PhosphorIconsRegular.ruler, t.heightLabel, fit.heightLabel(p.heightCm), editHeight),
-        _valueRow(gc, PhosphorIconsRegular.scales, t.weightLabel, fit.weightLabel(p.weightKg), editBodyWeight),
+        _valueRow(gc, PhosphorIconsRegular.cake, t.ageLabel, _born == null ? null : '${_ageOf(_born!)}', () async {
+          final picked = await askBirthday(context, _born ?? DateTime(DateTime.now().year - 25));
+          if (picked != null && mounted) setState(() => _born = picked);
+        }),
+        _valueRow(gc, PhosphorIconsRegular.ruler, t.heightLabel, _height == null ? null : fit.heightLabel(_height!),
+            () async {
+          final picked = await askHeight(context, _height ?? 165);
+          if (picked != null && mounted) setState(() => _height = picked);
+        }),
+        _valueRow(gc, PhosphorIconsRegular.scales, t.weightLabel, _weight == null ? null : fit.weightLabel(_weight!),
+            () async {
+          final picked = await askBodyWeight(context, _weight ?? 65);
+          if (picked != null && mounted) setState(() => _weight = picked);
+        }),
       ]),
+    );
+  }
+
+  int _ageOf(DateTime born) {
+    final now = DateTime.now();
+    final before = now.month < born.month || (now.month == born.month && now.day < born.day);
+    return now.year - born.year - (before ? 1 : 0);
+  }
+
+  Widget _wantStep(GymColors gc) => _step(
+        gc,
+        step: 1,
+        title: t.startGoalTitle,
+        why: t.startGoalWhy,
+        child: OptionGroup([
+          for (final (id, label, icon) in [
+            ('lose', t.startLose, PhosphorIconsRegular.scales),
+            ('strong', t.startStrong, PhosphorIconsRegular.barbell),
+            ('run', t.startRun, PhosphorIconsRegular.sneakerMove),
+            ('healthy', t.startHealthy, PhosphorIconsRegular.heartbeat),
+            ('track', t.startTrack, PhosphorIconsRegular.notePencil),
+          ])
+            OptionItem(label, icon: icon, selected: _goal == id, onTap: () => setState(() => _goal = id)),
+        ]),
+      );
+
+  List<Widget> _suggestions() {
+    if (_goal == 'track') return const [];
+    final items = {
+      'plan': OptionItem(t.startPlanTitle,
+          detail: t.startPlanHint, icon: PhosphorIconsRegular.forkKnife, onTap: () => _finishTo(fit.goPlan)),
+      'run': OptionItem(t.startRunTitle,
+          detail: t.startRunHint, icon: PhosphorIconsRegular.sneakerMove, onTap: () => _finishTo(fit.goRun)),
+      'ready': OptionItem(t.startReadyTitle, detail: t.startReadyHint, icon: PhosphorIconsRegular.stack,
+          onTap: () {
+        RoutinesScreen.openTemplatesNext = true;
+        _finishTo(fit.goRoutines);
+      }),
+    };
+    final order = switch (_goal) {
+      'strong' => ['ready', 'plan', 'run'],
+      'run' => ['run', 'plan', 'ready'],
+      'healthy' => ['ready', 'run', 'plan'],
+      _ => ['plan', 'ready', 'run'],
+    };
+    return [
+      const SizedBox(height: 22),
+      Padding(padding: const EdgeInsetsDirectional.only(start: 4), child: _label(context.gc, t.startNext)),
+      const SizedBox(height: 10),
+      OptionGroup([for (final id in order) items[id]!]),
+    ];
+  }
+
+  Widget _valueRow(GymColors gc, IconData icon, String label, String? value, Future<void> Function() edit) {
+    return Semantics(
+      button: true,
+      label: sentenceCase(label),
+      value: value ?? t.startAdd,
+      excludeSemantics: true,
+      onTap: edit,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: edit,
+        child: _bodyRow(
+          gc,
+          icon,
+          label,
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Text(value ?? t.startAdd,
+                style: AppTheme.f(15.5, weight: FontWeight.w700, color: value == null ? gc.accent : gc.text)),
+            const SizedBox(width: 8),
+            Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
+          ]),
+        ),
+      ),
     );
   }
 
@@ -797,34 +975,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       );
 
-  Widget _valueRow(GymColors gc, IconData icon, String label, String value,
-      Future<void> Function(BuildContext) edit) {
-    return Semantics(
-      button: true,
-      label: sentenceCase(label),
-      value: value,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => edit(context).then((_) => _up(() {})),
-        child: _bodyRow(
-          gc,
-          icon,
-          label,
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(value, style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text)),
-            const SizedBox(width: 8),
-            Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
-          ]),
-        ),
-      ),
-    );
-  }
-
   Widget _goalStep(GymColors gc) {
     final goal = fit.profile.weeklyGoal;
     return _step(
       gc,
-      step: 5,
+      step: 6,
+      decorative: true,
       title: t.onbGoalTitle,
       why: t.onbGoalWhy,
       hero: (h) => SizedBox(
@@ -900,7 +1056,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _unitsStep(GymColors gc) {
     return _step(
       gc,
-      step: 3,
+      step: 4,
+      decorative: true,
       title: t.onbUnitsTitle,
       why: t.onbUnitsWhy,
       hero: (h) {
@@ -950,7 +1107,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
-          height: 118,
+          constraints: const BoxConstraints(minHeight: 118),
           padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
           decoration: BoxDecoration(
             color: gc.bgRaised,
@@ -970,7 +1127,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ],
               ),
-              const Spacer(),
+              const SizedBox(height: 16),
               Text(u, style: AppTheme.f(30, weight: FontWeight.w800, color: on ? gc.ember : gc.text, height: 1)),
               const SizedBox(height: 6),
               Text(sample, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
@@ -1003,7 +1160,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _placeStep(GymColors gc) {
     return _step(
       gc,
-      step: 6,
+      step: _last,
+      decorative: true,
       title: t.onbPlaceTitle,
       why: t.onbPlaceWhy,
       hero: (h) {
@@ -1087,6 +1245,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
           ),
+          ..._suggestions(),
         ],
       ),
     );

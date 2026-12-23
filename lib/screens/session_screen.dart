@@ -302,9 +302,13 @@ class SessionScreen extends StatelessWidget {
     final warmRow = warmUp ? MobilityRow(_work(s), warm: true) : null;
     Widget picture(double height) => _guard(
           locked,
-          GestureDetector(
-            onTap: () => showExercisePreview(context, def, details: true),
-            child: ExerciseMedia(ex: def, height: height, radius: 14, live: true, loops: loops),
+          Semantics(
+            button: true,
+            label: t.a11yHowTo(exerciseName(def)),
+            child: GestureDetector(
+              onTap: () => showExercisePreview(context, def, details: true),
+              child: ExerciseMedia(ex: def, height: height, radius: 14, live: true, loops: loops),
+            ),
           ),
         );
     return Column(
@@ -1912,7 +1916,7 @@ class SessionScreen extends StatelessWidget {
       {bool list = false, bool tight = false, LoggedSet? prev}) {
     final mode = fit.modeOf(fit.session?.exercises[exIdx].id ?? '');
     return Builder(
-      builder: (ctx) => GestureDetector(
+      builder: (ctx) => Semantics(container: true, label: t.a11ySet(j + 1), child: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onLongPress: locked
             ? null
@@ -1921,7 +1925,7 @@ class SessionScreen extends StatelessWidget {
                 _kindSheet(ctx, exIdx, j, st.kind);
               },
         child: _setRowBody(gc, exIdx, j, st, repsOnly, locked, mode, list: list, tight: tight, prev: prev),
-      ),
+      )),
     );
   }
 
@@ -2484,8 +2488,8 @@ class SessionScreen extends StatelessWidget {
   Widget _circleBtn(GymColors gc, List<IconPath> icon, String label, VoidCallback onTap, {bool enabled = true}) {
     return Semantics(
       button: true,
-      enabled: enabled,
       label: titleCase(label),
+      enabled: enabled,
       child: GestureDetector(
         onTap: enabled ? onTap : null,
         child: Container(

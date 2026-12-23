@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
@@ -59,7 +58,7 @@ void showDriveBackupSheet(BuildContext context, {DriveBackup? backup}) {
     if (b.busy) return;
     final ok = await askConfirm(sheet,
         title: t.driveRestoreTitle,
-        body: t.driveRestoreBody(DateFormat.yMMMd(intlLocale).add_Hm().format(f.at)),
+        body: t.driveRestoreBody('${t.shortDateYear(f.at)}, ${t.clockTime(f.at)}'),
         confirmLabel: t.driveRestore,
         danger: fit.hasRecords);
     if (!ok) return;
@@ -73,7 +72,7 @@ void showDriveBackupSheet(BuildContext context, {DriveBackup? backup}) {
     final bad = b.problem;
     if (bad != null) return driveProblemText(bad);
     final at = b.lastAt;
-    return at == null ? t.driveNever : t.driveLast(DateFormat.MMMd(intlLocale).add_Hm().format(at));
+    return at == null ? t.driveNever : t.driveLast('${t.shortDate(at)}, ${t.clockTime(at)}');
   }
 
   showAppSheet<void>(
@@ -123,7 +122,7 @@ void showDriveBackupSheet(BuildContext context, {DriveBackup? backup}) {
                         ),
                         OptionGroup([
                           for (final f in files)
-                            OptionItem(DateFormat.yMMMd(intlLocale).add_Hm().format(f.at),
+                            OptionItem('${t.shortDateYear(f.at)}, ${t.clockTime(f.at)}',
                                 icon: PhosphorIconsRegular.fileZip,
                                 detail: '${b.isOwn(f) ? t.driveThisPhone : t.driveOtherPhone} · ${driveFileSize(f.bytes)}',
                                 trailing: Text(t.driveRestore,

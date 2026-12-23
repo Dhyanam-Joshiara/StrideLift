@@ -377,7 +377,7 @@ class FitState extends FitCore
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
     restGlow = data['restGlow'] == true;
-    festiveOn = data['festiveOff'] != true;
+    festiveOn = data['festive'] as bool? ?? (data['onboarded'] == true && data['festiveOff'] != true);
     librePodsHrm = data['librePodsHrm'] == true;
     streakByGoal = data['streakGoal'] == true;
     loadStreak(data);
@@ -712,7 +712,7 @@ class FitState extends FitCore
         'levelHints': levelHints,
         'toastSound': toastSound,
         if (restGlow) 'restGlow': true,
-        if (!festiveOn) 'festiveOff': true,
+        'festive': festiveOn,
         if (librePodsHrm) 'librePodsHrm': true,
         if (streakByGoal) 'streakGoal': true,
         ...streakJson(),
@@ -1037,7 +1037,7 @@ class FitState extends FitCore
     levelHints = true;
     toastSound = true;
     restGlow = false;
-    festiveOn = true;
+    festiveOn = false;
     librePodsHrm = false;
     streakByGoal = false;
     resetStreak();
@@ -1069,6 +1069,7 @@ class FitState extends FitCore
     onboarded = false;
     bodyKnown = false;
     Guide.instance.reset();
+    Store.instance.setNote('onboarding', '');
     strengthExerciseId = null;
     _photoBytes = null;
     _photoCacheKey = null;
@@ -1346,8 +1347,8 @@ class FitState extends FitCore
 
   Exercise? matchExerciseByName(String name) => matchExercise(name, allExercises);
 
-  int applyTemplate(ProgramTemplate template) {
-    final planWasEmpty = weeklyPlan.isEmpty;
+  int applyTemplate(ProgramTemplate template, {bool? schedule}) {
+    final planWasEmpty = schedule ?? (weeklyPlan.isEmpty && splitId.isEmpty);
     var made = 0;
     final sameDay = <String, String>{};
     for (final day in template.days) {
