@@ -17,13 +17,13 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | # | Wish | Status |
 |---|---|---|
-| 1 | A guide tour for Food, the + button, Progress and Profile, like the one on Home | In progress |
+| 1 | A guide tour for Food, the + button, Progress and Profile, like the one on Home | Built. Waiting for the full test |
 | 2 | More ingredients: masalas, salt, green chili, spice powders | Built: 41 new ones, one tap to add. Waiting for the full test |
 | 3 | Lower the weight inside the same set (10 kg x 8, then 8 kg x 4) | In progress |
 | 4 | Body drawings in the middle and symmetric. Check the same everywhere else | In progress |
 | 5 | Share picture where every muscle group has its own colour | In progress |
 | 6 | Suggest an exercise for the part of a muscle that was missed, such as the back of the shoulder | In progress |
-| 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months | In progress |
+| 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months ([how](REPORTS.md)) | Built. The 6 to 12 month report gets a better design |
 | 8 | Hints for the next weight, based on last time, energy, sleep and rest | In progress |
 | 9 | Data must survive uninstalling: automatic backups and an easy way back | In progress |
 | 10 | Beginners are not offered a 20 kg barbell bench press | In progress |
@@ -43,6 +43,9 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | Date | Decision | Why |
 |---|---|---|
+| 23 Dec 2026 | Only one report at a time, and none when there is too little data | A window without news is only noise |
+| 23 Dec 2026 | Shared report pictures leave out body weight and sleep | They are private, and sharing is quick |
+| 23 Dec 2026 | Each tour also runs once for people who already use the app, with "Skip all tours" | Otherwise nobody with the app would ever see them |
 | 23 Dec 2026 | After 1.8.0: one-line meals, auto-pause and a built-in barcode scanner | Picked by the owner from the list of ideas |
 | 23 Dec 2026 | Three quiet layers of backup: a file in `Documents/StrideLift`, Android's own backup, and "Keep app data" when uninstalling | A person lost everything by reinstalling. None of the three needs any setup |
 | 23 Dec 2026 | The app always asks before it restores something | Bringing back the wrong data is as bad as losing it |
