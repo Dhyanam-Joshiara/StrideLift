@@ -9,6 +9,12 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../brand.dart';
+import '../models/exercise.dart' show exerciseName;
+import '../models/energy_plan.dart' show EatStyle;
+import '../models/insights.dart';
+import '../models/shopping.dart';
+import '../widgets/local_image.dart';
+import 'package:share_plus/share_plus.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/nutrition.dart';
@@ -49,6 +55,9 @@ part 'nutrition/plans.dart';
 part 'nutrition/ai.dart';
 part 'nutrition/fasting.dart';
 part 'nutrition/supp_progress.dart';
+part 'nutrition/insights.dart';
+part 'nutrition/shopping.dart';
+part 'nutrition/memo.dart';
 
 String mealInSentence(Meal m) {
   final name = mealName(m);
@@ -197,6 +206,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
       if (on(Tracker.supplements)) _SupplementsCard(),
     ];
     final planned = on(Tracker.plans) ? fit.planOn(fit.nutritionDay) : null;
+    final noticed = fit.nutritionOnToday ? fit.insights : const <Insight>[];
     final todayPlan = planned != null && planned.items.isNotEmpty ? planned : null;
     final detail = <Widget>[
       if (on(Tracker.animal) || on(Tracker.fiber) || on(Tracker.sugarSodium) || on(Tracker.minerals)) _DetailGrid(),
@@ -247,6 +257,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
       final tiles = <(int, Widget)>[
         (0, stack([
           if (on(Tracker.calories) || on(Tracker.protein) || on(Tracker.carbs) || on(Tracker.fat)) _HeroCard(),
+          if (noticed.isNotEmpty) _InsightCard(noticed),
           const _SearchBar(),
           if (on(Tracker.foods)) _FoodShelf(),
         ])),
@@ -314,6 +325,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
               const SizedBox(height: 12),
               _HeroCard(),
             ],
+            if (noticed.isNotEmpty) ...[const SizedBox(height: 12), _InsightCard(noticed)],
             const SizedBox(height: 12),
             const _SearchBar(),
             if (on(Tracker.foods)) ...[

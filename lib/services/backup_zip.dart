@@ -93,6 +93,7 @@ Future<Uint8List> buildBackupZip({Map<String, dynamic>? ledger}) async {
     for (final f in fit.foods) (f.photo, f.name),
     for (final s in fit.supplements) (s.photo, s.name),
     for (final r in fit.recipes) (r.photo, r.name),
+    for (final m in fit.mealMemos) (m.photo, 'meal'),
   ]) {
     if (photo.isEmpty || isAssetPhoto(photo) || foodMedia.containsKey(photo)) continue;
     final bytes = await MediaStore.readBytes(photo);

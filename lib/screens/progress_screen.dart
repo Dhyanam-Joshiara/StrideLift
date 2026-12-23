@@ -13,6 +13,7 @@ import '../models/workout.dart';
 import '../services/food_library.dart' show foldText;
 import '../services/media_store.dart';
 import '../state/fit_state.dart';
+import '../widgets/weight_check.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -2949,9 +2950,10 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
           const SizedBox(height: 16),
           PrimaryButton(
             label: t.save,
-            onTap: () {
-              fit.addBodyweight(fit.fromDisplayWeight(_shown),
-                  note: _note.text, at: widget.day == null ? null : atClock(widget.day!, 8, 0));
+            onTap: () async {
+              final kg = await checkedWeight(context, fit.fromDisplayWeight(_shown), weighIn: true);
+              if (kg == null || !context.mounted) return;
+              fit.addBodyweight(kg, note: _note.text, at: widget.day == null ? null : atClock(widget.day!, 8, 0));
               Navigator.of(context).pop();
             },
           ),

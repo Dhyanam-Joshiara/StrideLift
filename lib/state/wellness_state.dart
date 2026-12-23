@@ -8,6 +8,7 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   final List<SleepEntry> sleepLog = [];
   final List<MoodEntry> moods = [];
   int sleepGoalMin = 8 * 60;
+  final List<String> ownSleepTags = [];
   int _wellnessSeq = 0;
 
   void goWellness() => pushRoute('wellness');
@@ -23,11 +24,15 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
       ..clear()
       ..addAll(rows('mood').map(MoodEntry.fromJson).nonNulls)
       ..sort((a, b) => a.date.compareTo(b.date));
+    ownSleepTags
+      ..clear()
+      ..addAll((j?['tags'] is List ? j!['tags'] as List : const []).whereType<String>());
     sleepGoalMin = ((j?['goal'] as num?)?.toInt() ?? 8 * 60).clamp(4 * 60, 12 * 60);
   }
 
   Map<String, dynamic> wellnessJson() => {
         if (sleepGoalMin != 8 * 60) 'goal': sleepGoalMin,
+        if (ownSleepTags.isNotEmpty) 'tags': [...ownSleepTags],
         if (sleepLog.isNotEmpty) 'sleep': [for (final e in sleepLog) e.toJson()],
         if (moods.isNotEmpty) 'mood': [for (final e in moods) e.toJson()],
       };
@@ -43,7 +48,31 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   double? sleepHoursOn(DateTime day) =>
       sleepOn(day)?.hours ?? healthByDay[HealthMetric.sleep]?[HealthMetrics.dayKey(day)]?.firstOrNull;
 
-  bool saveSleep({required DateTime bed, required DateTime wake, int? quality, String note = '', SleepEntry? replacing}) {
+  String addSleepTag(String name) {
+    final clean = name.trim();
+    final tag = clean.length > 24 ? clean.substring(0, 24) : clean;
+    if (tag.isEmpty) return '';
+    for (final x in [...kSleepTags, ...ownSleepTags]) {
+      if (x.toLowerCase() == tag.toLowerCase()) return x;
+    }
+    ownSleepTags.add(tag);
+    _wellnessChanged();
+    return tag;
+  }
+
+  void removeSleepTag(String tag) {
+    ownSleepTags.remove(tag);
+    _wellnessChanged();
+  }
+
+  SleepGlance? get sleepSummary {
+    final today = todayDate();
+    final hours = [for (var i = 0; i < 7; i++) ?sleepHoursOn(shiftDays(today, -i))];
+    final from = shiftDays(today, -6);
+    return sleepGlance(hours: hours, beds: [for (final e in sleepLog) if (!e.day.isBefore(from) && !e.day.isAfter(today)) e.bed], goalMin: sleepGoalMin);
+  }
+
+  bool saveSleep({required DateTime bed, required DateTime wake, int? quality, String note = '', List<String>? tags, SleepEntry? replacing}) {
     final minutes = wake.difference(bed).inMinutes;
     if (minutes <= 0 || minutes > 24 * 60) return false;
     final entry = SleepEntry(
@@ -52,6 +81,7 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
       wake: wake,
       quality: quality,
       note: note.trim(),
+      tags: tags ?? replacing?.tags ?? const [],
     );
     sleepLog
       ..removeWhere((e) => e.id == entry.id || e.day == entry.day)

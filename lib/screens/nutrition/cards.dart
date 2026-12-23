@@ -26,7 +26,7 @@ class _HeroCard extends StatelessWidget {
         );
     Widget macro(IconData icon, String label, double value, int goal, Color color) => Expanded(
           child: Column(children: [
-            Ltr(child: Row(
+            FittedBox(fit: BoxFit.scaleDown, child: Ltr(child: Row(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
@@ -34,7 +34,7 @@ class _HeroCard extends StatelessWidget {
                 RollingText('${value.round()}', style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
                 Text('/${goal}g', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               ],
-            )),
+            ))),
             const SizedBox(height: 7),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -802,8 +802,33 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
                   ])),
                 ),
               ),
+            if (sips.isNotEmpty)
+              Center(
+                child: LinkButton(t.waterUndoLast, color: gc.textSecondary, onTap: () {
+                  HapticFeedback.selectionClick();
+                  fit.undoWater();
+                }),
+              ),
             const SizedBox(height: 16),
             ToolGroup(_waterRows(context)),
+            if (fit.waterReminderOffered) ...[
+              const SizedBox(height: 10),
+              Semantics(
+                button: true,
+                toggled: fit.waterReminderOn,
+                child: Pressable(
+                  scale: 0.98,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    fit.setWaterReminder(!fit.waterReminderOn);
+                  },
+                  child: ToolRow(label: t.waterRemRow, control: TinySwitch(on: fit.waterReminderOn)),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(fit.waterReminderOn && fit.waterSilent ? t.waterRemQuiet : t.waterRemWhy,
+                  style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+            ],
           ]);
         },
       );

@@ -98,6 +98,8 @@ class _PlansSection extends StatelessWidget {
             ],
           ]),
         ),
+      const SizedBox(height: 12),
+      GhostButton(label: t.shopTitle, icon: PhosphorIconsBold.shoppingCart, onTap: () => showShoppingSheet(context)),
     ]);
   }
 

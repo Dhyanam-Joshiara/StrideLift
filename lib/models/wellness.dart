@@ -1,15 +1,18 @@
 import 'day_clock.dart';
 
+const kSleepTags = ['woke', 'nightmares', 'snoring', 'screen', 'meal', 'alcohol'];
+
 const kMoodTags = ['energised', 'calm', 'focused', 'stressed', 'tired', 'sore', 'anxious', 'unwell'];
 
 class SleepEntry {
-  const SleepEntry({required this.id, required this.bed, required this.wake, this.quality, this.note = ''});
+  const SleepEntry({required this.id, required this.bed, required this.wake, this.quality, this.note = '', this.tags = const []});
 
   final String id;
   final DateTime bed;
   final DateTime wake;
   final int? quality;
   final String note;
+  final List<String> tags;
 
   int get minutes => wake.difference(bed).inMinutes;
   double get hours => minutes / 60;
@@ -21,6 +24,7 @@ class SleepEntry {
         'w': wake.toIso8601String(),
         if (quality != null) 'q': quality,
         if (note.isNotEmpty) 'n': note,
+        if (tags.isNotEmpty) 't': tags,
       };
 
   static SleepEntry? fromJson(Map<String, dynamic> j) {
@@ -35,6 +39,7 @@ class SleepEntry {
       wake: wake,
       quality: (j['q'] as num?)?.toInt().clamp(1, 5),
       note: j['n'] is String ? j['n'] as String : '',
+      tags: [...(j['t'] is List ? j['t'] as List : const []).whereType<String>()],
     );
   }
 }

@@ -23,6 +23,10 @@ import '../models/day_clock.dart';
 import '../models/measure.dart';
 import '../models/note.dart';
 import '../models/nutrition.dart';
+import '../models/insights.dart';
+import '../models/shopping.dart';
+import '../models/well_times.dart';
+import '../services/well_reminders.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/progression.dart';
@@ -61,6 +65,7 @@ export '../models/day_clock.dart';
 
 part 'activity_state.dart';
 part 'awards_state.dart';
+part 'care_state.dart';
 part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
 part 'energy_plan_state.dart';
@@ -87,7 +92,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, WorkoutState, MotivationState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, WorkoutState, MotivationState, CareState {
   FitState() {
     setLoad = loadOf;
   }
@@ -106,7 +111,7 @@ class FitState extends FitCore
     }
   }
 
-  static const _soundChannels = ['motivation', 'train_reminder', 'supplement_reminder', 'fasting', 'progress_photo', 'measures'];
+  static const _soundChannels = ['motivation', 'train_reminder', 'supplement_reminder', 'fasting', 'progress_photo', 'measures', 'water_reminder', 'bed_reminder'];
 
   Future<void> setNotifSound(SoundGroup g, String uri, {String name = ''}) async {
     if (uri.isEmpty) {
@@ -126,7 +131,10 @@ class FitState extends FitCore
       NotifSound.channelOf('measures', SoundGroup.other),
       'fasting_live',
       NotifSound.channelOf('motivation', SoundGroup.other),
+      NotifSound.channelOf('water_reminder', SoundGroup.food),
+      NotifSound.channelOf('bed_reminder', SoundGroup.other),
     });
+    syncWellReminders(force: true);
     switch (g) {
       case SoundGroup.train:
         syncTrainReminder();
@@ -233,6 +241,7 @@ class FitState extends FitCore
       loadMotivation(data['motivation']);
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
+      loadCare(data['care']);
       runPlan = IntervalPlan.fromJson(data['runPlan']);
       loadSplit(data['split']);
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
@@ -813,6 +822,7 @@ class FitState extends FitCore
         'steps': stepsJson(),
         'recovery': recoveryJson(),
         'wellness': wellnessJson(),
+        'care': careJson(),
         'split': ?splitJson(),
         if (runPlan != null) 'runPlan': runPlan!.toJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
@@ -900,6 +910,7 @@ class FitState extends FitCore
     loadSteps(null);
     loadRecovery(null);
     loadWellness(null);
+    loadCare(null);
     runPlan = null;
     loadSplit(null);
     recoveryLive = null;
@@ -1145,6 +1156,7 @@ class FitState extends FitCore
     if (map.containsKey('motivation')) loadMotivation(map['motivation']);
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
+    loadCare(map['care']);
     runPlan = IntervalPlan.fromJson(map['runPlan']);
     loadSplit(map['split']);
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());

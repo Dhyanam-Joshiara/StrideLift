@@ -139,46 +139,48 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
       };
 
   void useEnergyPlan(EnergyInput input, {PlanOption? option, bool hideNumbers = false}) {
-    final now = DateTime.now();
-    final last = latestBodyweight;
-    if (last == null || (last.kg - input.weightKg).abs() >= 0.05) addBodyweight(input.weightKg);
-    final fat = input.bodyFat;
-    if (fat != null && fat != knownBodyFat) addMeasure('bodyfat', fat);
-    setPlanSafety(input.safety);
-    profile.activity = _activityFor(input.maintenance / input.resting);
-    _seedCalculatorsFromProfile();
-    addBurned = false;
-    restGoals = null;
-    final habits = input.habitsOnly || option == null;
-    final keep = (math.max(input.maintenance, input.floor) / 10).ceil() * 10;
-    final kcal = habits ? math.max(keep, nutritionGoalsSet ? nutritionGoals.kcal : 0) : option.kcal;
-    final macros = habits ? input.macrosFor(kcal) : option.macros;
-    energyPlan = FoodPlan(
-      goal: input.safeGoal,
-      style: input.style,
-      move: input.move,
-      years: input.years,
-      sessions: input.sessions,
-      pace: habits ? PlanPace.gentle : option.pace,
-      maintenance: input.maintenance,
-      kcal: kcal,
-      protein: macros.protein,
-      carbs: macros.carbs,
-      fat: macros.fat,
-      fiber: macros.fiber,
-      water: input.waterMl ?? 0,
-      weeklyKg: habits ? 0 : option.weeklyKg,
-      startKg: input.weightKg,
-      from: now,
-      changed: now,
-      habits: habits,
-      targetKg: habits ? null : input.safeTarget,
-    );
-    weightGoalKg = habits ? 0 : _round3(input.safeTarget ?? 0);
-    weightAim = habits ? '' : _aimOf(input.safeGoal);
-    if (hideNumbers) trackers.removeAll(const {Tracker.calories, Tracker.weight, Tracker.week});
-    nutritionGoals = _planGoals(energyPlan!);
-    nutritionGoalsSet = true;
+    keepGoalHistory(() {
+      final now = DateTime.now();
+      final last = latestBodyweight;
+      if (last == null || (last.kg - input.weightKg).abs() >= 0.05) addBodyweight(input.weightKg);
+      final fat = input.bodyFat;
+      if (fat != null && fat != knownBodyFat) addMeasure('bodyfat', fat);
+      setPlanSafety(input.safety);
+      profile.activity = _activityFor(input.maintenance / input.resting);
+      _seedCalculatorsFromProfile();
+      addBurned = false;
+      restGoals = null;
+      final habits = input.habitsOnly || option == null;
+      final keep = (math.max(input.maintenance, input.floor) / 10).ceil() * 10;
+      final kcal = habits ? math.max(keep, nutritionGoalsSet ? nutritionGoals.kcal : 0) : option.kcal;
+      final macros = habits ? input.macrosFor(kcal) : option.macros;
+      energyPlan = FoodPlan(
+        goal: input.safeGoal,
+        style: input.style,
+        move: input.move,
+        years: input.years,
+        sessions: input.sessions,
+        pace: habits ? PlanPace.gentle : option.pace,
+        maintenance: input.maintenance,
+        kcal: kcal,
+        protein: macros.protein,
+        carbs: macros.carbs,
+        fat: macros.fat,
+        fiber: macros.fiber,
+        water: input.waterMl ?? 0,
+        weeklyKg: habits ? 0 : option.weeklyKg,
+        startKg: input.weightKg,
+        from: now,
+        changed: now,
+        habits: habits,
+        targetKg: habits ? null : input.safeTarget,
+      );
+      weightGoalKg = habits ? 0 : _round3(input.safeTarget ?? 0);
+      weightAim = habits ? '' : _aimOf(input.safeGoal);
+      if (hideNumbers) trackers.removeAll(const {Tracker.calories, Tracker.weight, Tracker.week});
+      nutritionGoals = _planGoals(energyPlan!);
+      nutritionGoalsSet = true;
+    });
     _planSaved();
   }
 
@@ -278,8 +280,10 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
       weightGoalKg = 0;
     }
     final split = restGoals != null;
-    nutritionGoals = g.copyWith(kcal: review.kcal, carbs: carbs);
-    nutritionGoalsSet = true;
+    keepGoalHistory(() {
+      nutritionGoals = g.copyWith(kcal: review.kcal, carbs: carbs);
+      nutritionGoalsSet = true;
+    });
     split ? splitRestGoals(true) : _planSaved();
   }
 
