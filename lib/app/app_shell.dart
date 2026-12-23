@@ -56,6 +56,7 @@ import '../services/incoming_share.dart';
 import '../services/meal_ai.dart';
 import '../services/nutrition_widgets.dart';
 import '../services/local_store.dart';
+import '../services/motivation.dart';
 import '../services/server/server_link.dart';
 import '../services/supplement_reminder.dart';
 import '../state/fit_state.dart';
@@ -139,6 +140,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     NutritionWidgets.listenOpen(_openFromWidget);
     SupplementReminder.instance.onOpen = _openSupplements;
     SupplementReminder.instance.listenTaken(fit.takeSupplementsOn);
+    Motivation.instance.onOpen = _openFromNudge;
     if (kIsWeb) {
       ServerLink.instance.onRemote = _remoteChanged;
       ServerLink.instance.start();
@@ -156,6 +158,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       final launched = await SupplementReminder.instance.launchIds();
       if (launched != null) _openSupplements(launched);
       await SupplementReminder.instance.takePending();
+      final nudged = await Motivation.instance.launchPage();
+      if (nudged != null) _openFromNudge(nudged);
       if (await HealthSteps.takeUsage()) _showStepsInfo();
       await fit.readDisplay();
       await _offerLiteMode();
@@ -203,6 +207,22 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   void _openSupplements(List<String> ids) {
     if (!mounted || !fit.onboarded || fit.isSessionActive) return;
     fit.openSupplements(ids);
+  }
+
+  void _openFromNudge(String page) {
+    if (!mounted || !fit.onboarded || fit.isSessionActive) return;
+    switch (page) {
+      case 'nutrition' when fit.nutritionBeta:
+        if (fit.route != 'nutrition') fit.goNutrition();
+      case 'wellness':
+        if (fit.route != 'wellness') fit.goWellness();
+      case 'progress':
+        fit.goProgress();
+      case 'awards' when fit.gamification:
+        if (fit.route != 'awards') fit.goAwards();
+      default:
+        fit.goHome();
+    }
   }
 
   void _showStepsInfo() {
@@ -442,6 +462,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       fit.persistNow();
     }
     if (state == AppLifecycleState.paused) {
+      Motivation.instance.sync();
       AutoBackup.instance.onLeave();
       DriveBackup.instance.onLeave();
     }
@@ -456,6 +477,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       fit.refreshWidgets();
       fit.refreshSteps();
       fit.refreshHealth();
+      Motivation.instance.sync();
     }
   }
 

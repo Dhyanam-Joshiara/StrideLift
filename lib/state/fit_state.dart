@@ -42,6 +42,7 @@ import '../services/health_steps.dart';
 import '../services/local_store.dart';
 import '../services/media_store.dart';
 import '../services/merged_ids.dart';
+import '../services/motivation.dart';
 import '../services/notif_sound.dart';
 import '../services/progress_reminder.dart';
 import '../services/plan_share.dart';
@@ -64,6 +65,7 @@ part 'health_state.dart';
 part 'library_state.dart';
 part 'measures_state.dart';
 part 'moments_state.dart';
+part 'motivation_state.dart';
 part 'notes_state.dart';
 part 'nutrition_state.dart';
 part 'places_state.dart';
@@ -80,7 +82,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, ActivityState, WellnessState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, MotivationState {
   FitState() {
     setLoad = loadOf;
   }
@@ -99,7 +101,7 @@ class FitState extends FitCore
     }
   }
 
-  static const _soundChannels = ['train_reminder', 'supplement_reminder', 'fasting', 'progress_photo', 'measures'];
+  static const _soundChannels = ['motivation', 'train_reminder', 'supplement_reminder', 'fasting', 'progress_photo', 'measures'];
 
   Future<void> setNotifSound(SoundGroup g, String uri, {String name = ''}) async {
     if (uri.isEmpty) {
@@ -118,6 +120,7 @@ class FitState extends FitCore
       NotifSound.channelOf('progress_photo', SoundGroup.other),
       NotifSound.channelOf('measures', SoundGroup.other),
       'fasting_live',
+      NotifSound.channelOf('motivation', SoundGroup.other),
     });
     switch (g) {
       case SoundGroup.train:
@@ -128,6 +131,7 @@ class FitState extends FitCore
       case SoundGroup.other:
         syncPhotoReminder();
         syncMeasureReminder();
+        Motivation.instance.sync();
     }
   }
 
@@ -220,6 +224,7 @@ class FitState extends FitCore
       bodyTimeline = data['bodyTl'] as bool? ?? false;
       loadNutrition((data['nutrition'] as Map?)?.cast<String, dynamic>());
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
+      loadMotivation(data['motivation']);
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
       runPlan = IntervalPlan.fromJson(data['runPlan']);
@@ -736,6 +741,7 @@ class FitState extends FitCore
         'exSecondary': secondaryOverride,
         'trainAt': trainReminderMin,
         'trainSmart': smartReminder,
+        'motivation': motivationJson(),
         if (trainAgainMin > 0) 'trainAgain': trainAgainMin,
         'alarmAskedAt': alarmAskedAt,
         'onboarded': onboarded,
@@ -1002,6 +1008,8 @@ class FitState extends FitCore
     smartReminder = false;
     trainAgainMin = 0;
     TrainReminder.instance.cancel();
+    loadMotivation(null);
+    Motivation.instance.forget();
     onboarded = false;
     strengthExerciseId = null;
     _photoBytes = null;
@@ -1121,6 +1129,7 @@ class FitState extends FitCore
     bodyTimeline = map['bodyTl'] as bool? ?? bodyTimeline;
     loadNutrition((map['nutrition'] as Map?)?.cast<String, dynamic>(), restored: restoredFoods);
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
+    if (map.containsKey('motivation')) loadMotivation(map['motivation']);
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
     runPlan = IntervalPlan.fromJson(map['runPlan']);
@@ -1178,6 +1187,7 @@ class FitState extends FitCore
 
   @override
   void syncTrainReminder() {
+    Motivation.instance.sync();
     if (trainReminderMin == null) {
       TrainReminder.instance.cancel();
       return;

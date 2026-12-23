@@ -26,6 +26,7 @@ import '../widgets/charts.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/log_sheet.dart';
 import '../widgets/mobility_sheet.dart';
+import '../widgets/motivation_sheet.dart';
 import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/update_sheet.dart';
@@ -56,6 +57,7 @@ class HomeScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 116),
         children: riseAll([
             _topBar(gc),
+            const DayLine(),
             const SizedBox(height: 20),
             const UpdateCard(),
             const LiveRunCard(),
@@ -96,7 +98,9 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Rise(index: 0, child: _topBar(gc)),
+            const DayLine(),
             const SizedBox(height: 26),
+            if (nudgeAskDue) ...[const NudgeAskCard(), const SizedBox(height: 22)],
             CardFlow(minColumn: 340, gap: 22, children: [
               for (var i = 0; i < risen.length; i++) wraps[i](risen[i]),
             ]),
@@ -135,6 +139,7 @@ class HomeScreen extends StatelessWidget {
       if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true)
         ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9)),
       if (fit.photoDue) _away(_photoNudge(gc)),
+      if (nudgeAskDue) const NudgeAskCard(),
     ];
     final calendarFirst = fit.homeOrderShown.first == 'weekdays';
     final parts = <Widget>[
