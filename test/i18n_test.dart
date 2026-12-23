@@ -48,7 +48,7 @@ void main() {
     }
   });
 
-  test('detail strings fall back to English outside en/es and existing locale strings are retained', () {
+  test('detail strings fall back to English where untranslated and existing locale strings are retained', () {
     setAppLanguage('en');
     final english = (
       t.detailTargets,
@@ -56,7 +56,7 @@ void main() {
       t.detailSearchTargets,
       t.detailDuplicateName('Grip', '2'),
     );
-    for (final code in appLanguages.where((c) => c != 'es')) {
+    for (final code in appLanguages.where((c) => c != 'es' && c != 'hi')) {
       setAppLanguage(code);
       expect(
         (t.detailTargets, t.detailTargetDeltoidLateral, t.detailSearchTargets, t.detailDuplicateName('Grip', '2')),
