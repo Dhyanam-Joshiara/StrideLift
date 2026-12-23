@@ -23,7 +23,7 @@ String updateSize(int bytes) => '${(bytes / (1024 * 1024)).round()} MB';
 
 void showUpdateSheet(BuildContext context, {AppUpdater? updater}) {
   final u = updater ?? AppUpdater.instance;
-  if (u.update == null) unawaited(u.check());
+  u.update == null ? unawaited(u.check()) : u.markOffered();
   showAppSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -73,6 +73,10 @@ class _UpdateSheet extends StatelessWidget {
           ]),
         ),
       ],
+      if (u.stage == UpdateStage.ready) ...[
+        const SizedBox(height: 18),
+        Text(t.updateReady, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+      ],
       const SizedBox(height: 22),
       switch (u.stage) {
         UpdateStage.downloading => _progress(gc),
@@ -90,13 +94,13 @@ class _UpdateSheet extends StatelessWidget {
             : PrimaryButton(
                 label: u.stage == UpdateStage.failed ? t.updateRetry : t.updateNow, onTap: () => unawaited(u.start())),
       },
-      if (found != null && u.stage == UpdateStage.available) ...[
+      if (found != null && !u.working) ...[
         const SizedBox(height: 10),
         GhostButton(
-            label: t.updateLater,
+            label: t.updateNotNow,
             icon: PhosphorIconsRegular.clock,
             onTap: () {
-              u.skip();
+              u.markOffered();
               Navigator.of(context).pop();
             }),
       ],
@@ -144,7 +148,7 @@ class UpdateCard extends StatelessWidget {
               onTap: () => showUpdateSheet(context, updater: u),
               child: SoftCard(
                 borderColor: gc.ember,
-                padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+                padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
                 child: Row(children: [
                   Icon(PhosphorIconsFill.downloadSimple, size: 22, color: gc.ember),
                   const SizedBox(width: 14),
@@ -162,7 +166,24 @@ class UpdateCard extends StatelessWidget {
                           style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
                     ]),
                   ),
-                  Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
+                  if (u.stage == UpdateStage.available || u.stage == UpdateStage.failed)
+                    Semantics(
+                      container: true,
+                      button: true,
+                      label: t.updateHide,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: u.skip,
+                        child: SizedBox.square(
+                          dimension: 48,
+                          child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary),
+                        ),
+                      ),
+                    )
+                  else
+                    SizedBox.square(
+                        dimension: 48,
+                        child: Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary)),
                 ]),
               ),
             ),
@@ -192,7 +213,7 @@ class UpdateSettings extends StatelessWidget {
                     icon: PhosphorIconsRegular.downloadSimple,
                     detail: t.updateYouHave(kAppVersion),
                     onTap: () => showUpdateSheet(context, updater: u)),
-                OptionItem(t.updateAuto,
+                OptionItem(t.updateAutoOpen,
                     icon: PhosphorIconsRegular.arrowsClockwise,
                     detail: t.updateAutoHint,
                     trailing: TinySwitch(on: u.automatic),

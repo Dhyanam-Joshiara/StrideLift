@@ -7,6 +7,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'app/gymmane_app.dart';
 import 'services/alarm_store.dart';
 import 'services/app_updater.dart';
+import 'services/guide.dart';
 import 'services/auto_backup.dart';
 import 'services/drive_backup.dart';
 import 'services/device_kind.dart';
@@ -76,6 +77,7 @@ Future<void> main() async {
   NutritionWidgets.watch(HomeWidgetBridge.update);
   AutoBackup.instance.init();
   DriveBackup.instance.init();
+  Guide.instance.init();
   unawaited(AppUpdater.instance.init());
   unawaited(WatchPhone.init());
   unawaited(QuickTiles.init());

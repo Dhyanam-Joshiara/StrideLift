@@ -57,6 +57,10 @@ class AboutScreen extends StatelessWidget {
         _hero(gc),
         const SizedBox(height: 12),
         const UpdateSettings(),
+        OptionGroup([
+          OptionItem(t.tipsTitle, icon: PhosphorIconsRegular.lightbulb, onTap: () => fit.pushRoute('tips')),
+        ]),
+        const SizedBox(height: 22),
         for (final (icon, title, why) in [
           (PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
           kIsWeb

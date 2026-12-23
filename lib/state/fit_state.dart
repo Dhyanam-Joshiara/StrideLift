@@ -32,6 +32,7 @@ import '../models/route_track.dart';
 import '../models/split.dart';
 import '../models/wellness.dart';
 import '../models/workout.dart';
+import '../services/guide.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
 import '../services/device_kind.dart';
@@ -1003,6 +1004,7 @@ class FitState extends FitCore
     trainAgainMin = 0;
     TrainReminder.instance.cancel();
     onboarded = false;
+    Guide.instance.reset();
     strengthExerciseId = null;
     _photoBytes = null;
     _photoCacheKey = null;

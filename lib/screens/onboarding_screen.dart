@@ -13,6 +13,7 @@ import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
+import '../services/guide.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -128,6 +129,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       fit.setCalmMotion(!_motion);
       fit.markLowEndAsked();
     }
+    Guide.instance.welcome();
     fit.completeOnboarding();
   }
 

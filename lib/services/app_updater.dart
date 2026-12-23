@@ -68,7 +68,7 @@ class AppUpdater extends ChangeNotifier {
 
   static const _channel = MethodChannel('gymmane/update');
   static const _note = 'appUpdate';
-  static const _every = Duration(hours: 20);
+  static const _every = Duration(hours: 1);
   static const _stall = Duration(seconds: 40);
 
   final http.Client _http;
@@ -85,6 +85,7 @@ class AppUpdater extends ChangeNotifier {
   String _abi = '';
   String _skipped = '';
   String _found = '';
+  String _offered = '';
   DateTime? _checkedAt;
   File? _file;
   bool _waitingForPermission = false;
@@ -93,6 +94,13 @@ class AppUpdater extends ChangeNotifier {
   static Future<Directory> _cache() async => Directory('${(await getTemporaryDirectory()).path}/updates');
 
   bool get offer => update != null && update!.version != _skipped && stage != UpdateStage.checking;
+
+  bool get popDue =>
+      supported &&
+      automatic &&
+      offer &&
+      (stage == UpdateStage.available || stage == UpdateStage.ready) &&
+      update!.version != _offered;
 
   bool get working => stage == UpdateStage.checking || stage == UpdateStage.downloading;
 
@@ -108,7 +116,7 @@ class AppUpdater extends ChangeNotifier {
     if (!supported) return;
     _load();
     notifyListeners();
-    Timer(const Duration(seconds: 6), () => unawaited(checkIfDue()));
+    Timer(const Duration(seconds: 3), () => unawaited(checkIfDue()));
   }
 
   void _load() {
@@ -117,6 +125,7 @@ class AppUpdater extends ChangeNotifier {
       automatic = j['auto'] as bool? ?? true;
       _skipped = j['skip'] as String? ?? '';
       _found = j['found'] as String? ?? '';
+      _offered = j['pop'] as String? ?? '';
       final at = (j['at'] as num?)?.toInt();
       _checkedAt = at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
     } catch (_) {}
@@ -128,6 +137,7 @@ class AppUpdater extends ChangeNotifier {
         'auto': automatic,
         if (_skipped.isNotEmpty) 'skip': _skipped,
         if (_found.isNotEmpty) 'found': _found,
+        if (_offered.isNotEmpty) 'pop': _offered,
         if (_checkedAt != null) 'at': _checkedAt!.millisecondsSinceEpoch,
       }));
 
@@ -141,6 +151,13 @@ class AppUpdater extends ChangeNotifier {
     _skipped = update?.version ?? '';
     _save();
     notifyListeners();
+  }
+
+  void markOffered() {
+    final version = update?.version;
+    if (version == null || version == _offered) return;
+    _offered = version;
+    _save();
   }
 
   Future<void> checkIfDue() async {
@@ -171,8 +188,12 @@ class AppUpdater extends ChangeNotifier {
         _set(UpdateStage.current);
       } else {
         update = found;
-        if (!quiet) _skipped = '';
-        _set(UpdateStage.available);
+        if (!quiet) {
+          _skipped = '';
+          _offered = found.version;
+        }
+        _file = await _kept(found);
+        _set(_file == null ? UpdateStage.available : UpdateStage.ready);
       }
       _save();
     } catch (e) {
@@ -189,7 +210,7 @@ class AppUpdater extends ChangeNotifier {
     _set(UpdateStage.downloading);
     try {
       final dir = await _folder();
-      final file = File('${dir.path}/StrideLift-${u.version}.apk');
+      final file = _apk(dir, u);
       if (!(await file.exists() && await _hash(file) == u.sha256)) {
         await _clean();
         await dir.create(recursive: true);
@@ -214,6 +235,17 @@ class AppUpdater extends ChangeNotifier {
       return _fail(UpdateProblem.offline);
     }
     await install();
+  }
+
+  File _apk(Directory dir, AppUpdate u) => File('${dir.path}/StrideLift-${u.version}.apk');
+
+  Future<File?> _kept(AppUpdate u) async {
+    try {
+      final file = _apk(await _folder(), u);
+      return await file.exists() && await _hash(file) == u.sha256 ? file : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<bool> _download(AppUpdate u, File part) async {
