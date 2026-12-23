@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart' show appLanguage;
 import 'app_colors.dart';
 
 class AppTheme {
@@ -57,6 +58,10 @@ class AppTheme {
     );
   }
 
+  static const _joined = {'hi', 'bn', 'ar', 'fa', 'ur'};
+
+  static double? spacing(double? wanted) => _joined.contains(appLanguage) ? null : wanted;
+
   static TextStyle d(
     double size, {
     FontWeight weight = FontWeight.w700,
@@ -70,7 +75,7 @@ class AppTheme {
         fontSize: size,
         fontWeight: weight,
         color: color,
-        letterSpacing: letterSpacing,
+        letterSpacing: spacing(letterSpacing),
         height: height,
       );
 
@@ -87,7 +92,7 @@ class AppTheme {
         fontSize: size,
         fontWeight: weight,
         color: color,
-        letterSpacing: letterSpacing,
+        letterSpacing: spacing(letterSpacing),
         height: height,
       );
 
@@ -104,7 +109,7 @@ class AppTheme {
         fontSize: size,
         fontWeight: weight,
         color: color,
-        letterSpacing: letterSpacing,
+        letterSpacing: spacing(letterSpacing),
         height: height,
       );
 }

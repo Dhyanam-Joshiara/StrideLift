@@ -5,10 +5,21 @@ import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_colors.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('letters that belong together are not pulled apart', () {
+    addTearDown(() => setAppLanguage('en'));
+    setAppLanguage('en');
+    expect(AppTheme.f(12, letterSpacing: 1.4).letterSpacing, 1.4);
+    for (final code in ['hi', 'bn', 'ar', 'fa', 'ur']) {
+      setAppLanguage(code);
+      expect(AppTheme.f(12, letterSpacing: 1.4).letterSpacing, isNull, reason: code);
+    }
+  });
 
   group('light theme belongs to the same family as dark', () {
     setUp(() async {
