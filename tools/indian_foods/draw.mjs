@@ -1,4 +1,4 @@
-// Draws assets/food/<slug>.webp for every dish in recipes.py. Needs Node with Playwright, and Python with Pillow.
+// Draws assets/food/<slug>.webp for every dish in recipes.py, or with `spices` for every food in spices.py. Needs Node with Playwright, and Python with Pillow.
 import { createRequire } from 'module';
 import { execSync } from 'child_process';
 import fs from 'fs';
@@ -12,7 +12,10 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(execSync('npm root -g').toString().trim(), 'playwright'));
 
 const text = fs.readFileSync(path.join(here, 'recipes.py'), 'utf8').split('"""')[3];
-const dishes = text.trim().split('\n').map((l) => l.split(' | ')).map((c) => ({ slug: c[0].trim(), art: c[6].trim() }));
+const recipes = text.trim().split('\n').map((l) => l.split(' | ')).map((c) => ({ slug: c[0].trim(), art: c[6].trim() }));
+const basics = [...fs.readFileSync(path.join(here, 'spices.py'), 'utf8').split('\nFOODS = {')[1].split('\n}\n')[0]
+  .matchAll(/^ {4}'([a-z-]+)': \(.*'([a-z]+:[0-9a-f]{6}(?::[a-z])?)', '/gm)].map((m) => ({ slug: m[1], art: m[2] }));
+const dishes = process.argv[2] === 'spices' ? basics : recipes;
 
 let seed = 1;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -27,6 +30,25 @@ const blob = (x, y, r, wob, n = 14) => {
 const scatter = (n, R, fn) => [...Array(n)].map(() => { const a = rnd() * 6.283, q = R * Math.sqrt(rnd()); return fn(160 + q * Math.cos(a), 160 + q * Math.sin(a)); }).join('');
 const leaf = (x, y, f, s = 1) => `<path transform="translate(${x} ${y}) rotate(${rnd() * 360}) scale(${s})" d="M-9 0Q0-8 9 0Q0 8-9 0Z" fill="${f}"/>`;
 const steel = `<radialGradient id="st" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#eef2f7"/><stop offset=".7" stop-color="#b9c3d1"/><stop offset="1" stop-color="#8b97a8"/></radialGradient>`;
+const dish = (inside) => `<ellipse cx="160" cy="176" rx="142" ry="136" fill="#b9b1a4"/><circle cx="160" cy="162" r="140" fill="#f6f2ea"/><circle cx="160" cy="164" r="116" fill="#d9d2c6"/><circle cx="160" cy="170" r="108" fill="#ebe6dc"/>` + inside;
+const stick = `<g transform="rotate(-38 232 226)"><rect x="186" y="214" width="96" height="24" rx="8" fill="#9a5b2c" stroke="#6d3c18" stroke-width="4"/><path d="M194 224h80" stroke="#c98a52" stroke-width="5" stroke-linecap="round"/></g>`;
+const pepper = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#3b2b22" stroke="#1f140e" stroke-width="3"/><circle cx="${x - 4}" cy="${y - 4}" r="3.5" fill="#8a7568"/>`;
+const pod = (x, y, r, f) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="30" ry="16" fill="${f}" stroke="#3f4d22" stroke-width="3"/><path d="M-26 0H26" stroke="#3f4d22" stroke-width="3"/></g>`;
+const redPod = `<g transform="translate(226 232) rotate(-34)"><path d="M-62 4C-30-22 24-20 54-4Q62 6 50 12C18 24-30 24-62 4Z" fill="#b0261c" stroke="#70140e" stroke-width="4"/><path d="M52 0q18-2 24-16" stroke="#6f7f35" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
+const bay = (x, y, r, f) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-48 0Q0-34 50 0Q0 34-48 0Z" fill="${f}" stroke="#35521f" stroke-width="4"/><path d="M-48 0H44" stroke="#c4d89a" stroke-width="3"/></g>`;
+const anise = `<g transform="translate(232 228)">${[...Array(8)].map((_, i) => `<path transform="rotate(${i * 45})" d="M-9-3Q-10-32 0-46Q10-32 9-3Z" fill="#8a4a26" stroke="#512a12" stroke-width="3"/>`).join('')}<circle r="9" fill="#6b3819"/></g>`;
+const garnish = {
+  a: stick + pepper(78, 236) + pepper(108, 252),
+  b: anise + bay(92, 236, 28, '#6f8a3a'),
+  c: redPod,
+  d: redPod + pod(92, 238, 30, '#8fae62'),
+  e: bay(226, 238, -34, '#4d8a38') + bay(184, 258, -4, '#5f9c46'),
+  f: pod(224, 236, -32, '#8fae62') + pod(182, 260, -8, '#a2bf74') + stick.replace('rotate(-38 232 226)', 'rotate(34 90 232) translate(-142 6)'),
+  g: redPod + bay(92, 236, 30, '#4d8a38'),
+  h: stick + redPod.replace('226 232', '92 232').replace('rotate(-34)', 'rotate(34)'),
+  i: pepper(226, 232) + pepper(200, 252) + pepper(244, 204) + pod(92, 238, 30, '#8fae62'),
+  j: anise + pod(92, 238, 30, '#8fae62'),
+};
 const katori = (inside) => c(160, 164, 138, 'url(#st)') + c(160, 164, 121, '#7f8b9c') + inside;
 const chunk = (x, y, f) => `<rect x="${x - 15}" y="${y - 13}" width="30" height="26" rx="6" transform="rotate(${rnd() * 90} ${x} ${y})" fill="${dark(f, 0.18)}"/><rect x="${x - 14}" y="${y - 15}" width="28" height="24" rx="6" transform="rotate(${rnd() * 90} ${x} ${y})" fill="#${f}"/>`;
 const ring = (n, R, fn) => [...Array(n)].map((_, i) => { const a = (i / n) * 6.283 + 0.6; return fn(160 + R * Math.cos(a), 160 + R * Math.sin(a), a); }).join('');
@@ -87,6 +109,53 @@ const draw = {
   jalebi(col) { const sp = (x, y, k) => { let d = ''; for (let i = 0; i <= 130; i++) { const a = i / 130 * 6.283 * 3.1 + k, r = 10 + i / 130 * 64; d += (i ? 'L' : 'M') + (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1); } return `<path d="${d}" stroke="${dark(col, 0.28)}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#${col}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#ffd58a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`; }; return sp(108, 112, 0) + sp(212, 206, 2); },
   cup(col) { return `<path d="M232 122H262Q296 122 296 160T256 206H222" fill="none" stroke="#e6ebf3" stroke-width="20"/><path d="M44 96H248L230 250Q226 284 192 284H100Q66 284 62 250Z" fill="#f7f9fc"/><path d="M44 96H248L245 122H47Z" fill="#dfe5ee"/><ellipse cx="146" cy="98" rx="102" ry="28" fill="#e6ebf3"/><ellipse cx="146" cy="100" rx="90" ry="22" fill="#${col}"/><ellipse cx="126" cy="96" rx="40" ry="8" fill="${light(col, 0.35)}"/>`; },
   glass(col) { return `<path d="M76 24H244L224 278Q222 298 200 298H120Q98 298 96 278Z" fill="#d7e3f1" opacity=".75"/><path d="M84 74H236L220 272Q218 288 200 288H120Q102 288 100 272Z" fill="#${col}"/><ellipse cx="160" cy="74" rx="76" ry="16" fill="${light(col, 0.55)}"/><path d="M106 104L118 258" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".6"/>` + `<path d="M150 66q14-26 34-10q-10 18-34 10Z" fill="#4d9a3c"/>`; },
+  powder(col, tag) {
+    const mound = 'M62 176Q84 138 118 112Q158 66 196 108Q238 138 258 176Q236 218 160 222Q84 218 62 176Z';
+    return dish(`<path d="${mound}" fill="#${col}" stroke="${dark(col, 0.18)}" stroke-width="3"/><path d="M92 164Q118 124 158 100" stroke="${light(col, 0.3)}" stroke-width="14" stroke-linecap="round" fill="none" opacity=".75"/>` +
+      scatter(90, 62, (x, y) => c(x, y + 6, 1.6 + rnd() * 2.6, rnd() > 0.5 ? dark(col, 0.22) : light(col, 0.22), 'opacity=".75"')) + (tag ? garnish[tag] : ''));
+  },
+  salt(col) {
+    return draw.powder(col) + scatter(26, 58, (x, y) => `<rect x="${x - 6}" y="${y - 2}" width="${8 + rnd() * 8}" height="${8 + rnd() * 6}" rx="2" transform="rotate(${rnd() * 90} ${x} ${y})" fill="${light(col, 0.45)}" stroke="${dark(col, 0.2)}" stroke-width="1.5"/>`);
+  },
+  seeds(col, shape) {
+    const one = (x, y) => {
+      const turn = `transform="rotate(${rnd() * 180} ${x} ${y})"`, edge = `stroke="${dark(col, 0.35)}" stroke-width="1.6"`, f = rnd() > 0.5 ? '#' + col : light(col, 0.14);
+      if (shape === 'l') return `<ellipse cx="${x}" cy="${y}" rx="13" ry="4.6" fill="${f}" ${edge} ${turn}/>`;
+      if (shape === 'a') return `<rect x="${x - 8}" y="${y - 6.5}" width="16" height="13" rx="4" fill="${f}" ${edge} ${turn}/>`;
+      return c(x, y, 7.5, f, edge) + c(x - 2, y - 2.5, 2, '#fff', 'opacity=".45"');
+    };
+    return dish(c(160, 164, 104, dark(col, 0.28), 'opacity=".45"') + scatter(shape === 'r' ? 230 : 210, 100, one));
+  },
+  paste(col) {
+    return dish(c(160, 164, 100, '#' + col) + `<path d="M108 178q4-58 62-58t50 40q-8 34-42 28t-18-30q12-18 30-6" stroke="${dark(col, 0.2)}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M98 138q20-42 66-44" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".55"/>` + scatter(30, 82, (x, y) => c(x, y, 2.4, dark(col, 0.25), 'opacity=".55"')));
+  },
+  chili(col) {
+    const pod = 'M-112 10C-60-34 40-34 92-10Q112 0 92 12C40 34-50 40-112 10Z';
+    return [[146, 104, -22], [164, 172, 12], [142, 238, -10]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="${pod}" transform="translate(3 9)" fill="${dark(col, 0.4)}"/><path d="${pod}" fill="#${col}"/><path d="M-70-8Q0-24 66-8" stroke="${light(col, 0.4)}" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M88-12q18 2 18 12t-18 12Z" fill="#6f7f35"/><path d="M102 0q24-2 32-22" stroke="#6f7f35" stroke-width="10" stroke-linecap="round" fill="none"/></g>`).join('');
+  },
+  pods(col) {
+    return [[104, 106, -35], [216, 122, 28], [112, 218, 24], [218, 224, -40]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-62 0Q-30-42 14-36Q52-28 66 0Q52 28 14 36Q-30 42-62 0Z" transform="translate(3 8)" fill="${dark(col, 0.4)}"/><path d="M-62 0Q-30-42 14-36Q52-28 66 0Q52 28 14 36Q-30 42-62 0Z" fill="#${col}" stroke="${dark(col, 0.2)}" stroke-width="3"/><path d="M-56 0Q0-24 60 0M-56 0Q0 24 60 0M-56 0H60" stroke="${dark(col, 0.25)}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-30-18Q0-30 30-20" stroke="${light(col, 0.45)}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/></g>`).join('');
+  },
+  star(col) {
+    const flower = (x, y, k, r) => `<g transform="translate(${x} ${y}) scale(${k}) rotate(${r})">` + [...Array(8)].map((_, i) => `<g transform="rotate(${i * 45})"><path d="M-22-8Q-30-70 0-112Q30-70 22-8Z" fill="#${col}" stroke="${dark(col, 0.35)}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="0" cy="-52" rx="9" ry="22" fill="${light(col, 0.4)}"/><ellipse cx="0" cy="-54" rx="6" ry="13" fill="${dark(col, 0.3)}"/></g>`).join('') + c(0, 0, 22, dark(col, 0.2)) + '</g>';
+    return flower(132, 138, 1, 8) + flower(232, 232, 0.66, 28);
+  },
+  sprig(col) {
+    const blade = (x, y, r, k) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M0 0Q22-30 70-22Q96-10 108 0Q80 26 42 24Q14 18 0 0Z" fill="${rnd() > 0.5 ? '#' + col : light(col, 0.12)}" stroke="${dark(col, 0.25)}" stroke-width="3"/><path d="M6 0Q52-4 98 0" stroke="${light(col, 0.45)}" stroke-width="3" fill="none"/></g>`;
+    return `<g transform="translate(20 34) scale(.88)"><path d="M60 296Q150 210 222 52" stroke="#5c7a2a" stroke-width="10" fill="none" stroke-linecap="round"/>` +
+      [[98, 260, -8, 1.1], [92, 262, -130, 0.95], [138, 216, 4, 1.15], [134, 216, -138, 1.05], [172, 164, 8, 1.05], [170, 166, -144, 1.05], [200, 112, -2, 0.95], [199, 112, -140, 0.95], [221, 56, -62, 0.9]].map((p) => blade(...p)).join('') + '</g>';
+  },
+  tamarind(col) {
+    const pod = 'M-100 30C-112 4-84-8-62-2C-52-34-16-36 4-22C22-48 66-40 74-14C104-16 112 18 88 30C66 40 56 20 36 30C14 52-16 40-24 28C-44 44-64 24-78 40Q-92 46-100 30Z';
+    return [[160, 112, -20, 1.15], [164, 214, 14, 1.2]].map(([x, y, r, k]) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="${pod}" transform="translate(3 8)" fill="${dark(col, 0.45)}"/><path d="${pod}" fill="#${col}" stroke="${dark(col, 0.25)}" stroke-width="3"/><path d="M-78 8Q-50 2-40-16M-14-12Q16-28 30-26M46-24Q62-22 68-4" stroke="${light(col, 0.35)}" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>` + [...Array(14)].map(() => c(rnd() * 150 - 75, rnd() * 36 - 10, 3, dark(col, 0.35), 'opacity=".5"')).join('') + '</g>').join('');
+  },
+  blocks(col) {
+    return [[110, 196], [214, 204], [160, 116]].map(([x, y]) => `<path d="M${x - 52} ${y - 14}L${x - 30} ${y - 46}H${x + 34}L${x + 52} ${y - 14}L${x + 40} ${y + 46}H${x - 40}Z" fill="${dark(col, 0.18)}" stroke="${dark(col, 0.3)}" stroke-width="3" stroke-linejoin="round"/><path d="M${x - 52} ${y - 14}L${x - 30} ${y - 46}H${x + 34}L${x + 52} ${y - 14}Z" fill="${light(col, 0.28)}"/>` + [...Array(9)].map(() => c(x + rnd() * 70 - 35, y + rnd() * 46 - 6, 2 + rnd() * 3, light(col, 0.3), 'opacity=".55"')).join('')).join('');
+  },
+  oil(col) {
+    const body = 'M128 82H192V108C192 128 236 138 236 180V272Q236 298 210 298H110Q84 298 84 272V180C84 138 128 128 128 108Z';
+    return `<rect x="132" y="30" width="56" height="38" rx="8" fill="#8a5a34"/><rect x="122" y="62" width="76" height="24" rx="8" fill="#dfe5ee"/><path d="${body}" fill="#d7e3f1" opacity=".8"/><path d="M96 176Q160 160 224 176V270Q224 286 208 286H112Q96 286 96 270Z" fill="#${col}"/><ellipse cx="160" cy="176" rx="63" ry="10" fill="${light(col, 0.45)}"/><path d="M108 190V262" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".6"/>`;
+  },
   thali(col, bun) { return c(160, 164, 146, 'url(#st)') + c(160, 164, 132, '#cfd7e2') + c(112, 184, 74, '#7f8b9c') + c(112, 184, 66, '#' + col) + scatter(1, 1, () => '') + [...Array(8)].map(() => leaf(112 + rnd() * 80 - 40, 184 + rnd() * 80 - 40, '#4d9a3c')).join('') + `<rect x="98" y="168" width="28" height="22" rx="4" fill="#ffe9a3"/>` + [[206, 104], [232, 186]].map(([x, y]) => `<rect x="${x - 42}" y="${y - 32}" width="84" height="74" rx="22" fill="${dark(bun, 0.25)}"/><rect x="${x - 42}" y="${y - 40}" width="84" height="74" rx="22" fill="#${bun}"/><ellipse cx="${x - 8}" cy="${y - 20}" rx="24" ry="10" fill="#fff" opacity=".35"/>`).join(''); },
 };
 

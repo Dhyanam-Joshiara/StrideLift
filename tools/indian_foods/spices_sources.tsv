@@ -1,0 +1,42 @@
+id	name	source
+a:green-chili	Green Chili	USDA SR28 11670 PEPPERS,HOT CHILI,GRN,RAW
+a:curry-leaves	Curry Leaves	IFCT 2017 curry leaves, as quoted by nnwa.in and cowberry.com; sodium not listed
+a:ginger-garlic-paste	Ginger Garlic Paste	Calculated from a typical recipe: ginger-root:50 garlic:50 = 100 g
+a:tamarind	Tamarind	USDA SR28 09322 TAMARINDS,RAW
+a:mustard-seeds	Mustard Seeds	USDA SR28 02024 SPICES,MUSTARD SD,GROUND
+a:coriander-powder	Coriander Powder	USDA SR28 02013 CORIANDER SEED
+a:green-cardamom	Green Cardamom	USDA SR28 02006 SPICES,CARDAMOM
+a:black-cardamom	Black Cardamom	USDA SR28 02006 SPICES,CARDAMOM (stand-in: values for cardamom)
+a:star-anise	Star Anise	USDA SR28 02002 ANISE SEED (stand-in: values for anise seed)
+a:fennel-seeds	Fennel Seeds	USDA SR28 02018 FENNEL SEED
+a:fenugreek-seeds	Fenugreek Seeds	USDA SR28 02019 FENUGREEK SEED
+a:ajwain	Ajwain	IFCT 2017 ajowan seeds, as quoted by nnwa.in
+a:dry-red-chili	Dry Red Chili	USDA SR28 11962 PEPPERS,HOT CHILE,SUN-DRIED
+a:poppy-seeds	Poppy Seeds	USDA SR28 02033 POPPY SEED
+a:garam-masala	Garam Masala	Calculated from a typical recipe: coriander-powder:30 cumin:20 black-pepper:15 green-cardamom:12 cinnamon:10 whole-cloves:8 bay-leaf:3 ground-nutmeg:2 = 100 g
+a:kashmiri-chili-powder	Kashmiri Chili Powder	USDA SR28 02028 PAPRIKA (stand-in: values for paprika)
+a:amchur	Amchur (Dry Mango Powder)	Pack label of MDH and TRS amchur, as listed by worldfoodshop.com; fibre and sodium not listed
+a:hing	Hing (Asafoetida)	IFCT 2017 asafoetida, as quoted by clinicwala.com and nnwa.in; sodium not listed
+a:black-salt	Black Salt	Pack label of kala namak sold by sabziwala.se: 36250 mg sodium per 100 g
+a:chaat-masala	Chaat Masala	Calculated from a typical recipe: cumin:30 coriander-powder:20 amchur:20 black-salt:18 black-pepper:6 cayenne-pepper:4 salt:2 = 100 g
+a:sambar-powder	Sambar Powder	Calculated from a typical recipe: coriander-powder:40 cayenne-pepper:20 chana-dal:12 toor-dal:8 cumin:8 fenugreek-seeds:5 black-pepper:4 turmeric:2 hing:1 = 100 g
+a:rasam-powder	Rasam Powder	Calculated from a typical recipe: coriander-powder:38 cayenne-pepper:18 black-pepper:16 cumin:16 toor-dal:8 turmeric:3 hing:1 = 100 g
+a:pav-bhaji-masala	Pav Bhaji Masala	Calculated from a typical recipe: coriander-powder:30 cumin:18 cayenne-pepper:18 fennel-seeds:8 amchur:8 black-pepper:6 cinnamon:4 whole-cloves:3 green-cardamom:2 turmeric:3 = 100 g
+a:chole-masala	Chole Masala	Calculated from a typical recipe: coriander-powder:30 cumin:18 amchur:14 cayenne-pepper:10 black-salt:8 salt:6 black-pepper:6 cinnamon:4 whole-cloves:2 black-cardamom:2 = 100 g
+a:biryani-masala	Biryani Masala	Calculated from a typical recipe: coriander-powder:30 cumin:18 cayenne-pepper:14 fennel-seeds:10 black-pepper:8 green-cardamom:6 cinnamon:6 whole-cloves:4 bay-leaf:2 ground-nutmeg:2 = 100 g
+a:meat-masala	Meat Masala	Calculated from a typical recipe: coriander-powder:35 cayenne-pepper:18 cumin:15 black-pepper:8 turmeric:6 salt:8 cinnamon:4 black-cardamom:3 whole-cloves:3 = 100 g
+a:tandoori-masala	Tandoori Masala	Calculated from a typical recipe: cayenne-pepper:25 coriander-powder:20 cumin:15 garlic-powder:10 ground-ginger:10 salt:10 amchur:6 black-pepper:4 = 100 g
+a:all-purpose-masala	All Purpose Curry Masala	Calculated from a typical recipe: coriander-powder:38 cumin:15 cayenne-pepper:12 turmeric:8 salt:8 fennel-seeds:7 amchur:6 black-pepper:3 cinnamon:3 = 100 g
+a:pani-puri-masala	Pani Puri Masala	Calculated from a typical recipe: cumin:30 amchur:25 black-salt:22 fresh-mint:8 salt:5 black-pepper:5 cayenne-pepper:5 = 100 g
+a:tea-masala	Tea Masala	Calculated from a typical recipe: ground-ginger:40 green-cardamom:30 black-pepper:15 cinnamon:10 whole-cloves:5 = 100 g
+a:jaggery	Jaggery	IFCT 2017 I001 jaggery, cane, as quoted by nnwa.in and beyourowncoach.in; sodium not listed
+a:rice-flour	Rice Flour	USDA SR28 20061 RICE FLR,WHITE,UNENR
+a:flattened-rice	Poha (Dry Flattened Rice)	IFCT 2017 A011 rice flakes, as quoted by nnwa.in and nyus.in; sodium not listed
+a:mustard-oil	Mustard Oil	USDA SR28 04583 OIL,MUSTARD
+a:groundnut-oil	Groundnut Oil	USDA SR28 04042 OIL,PNUT,SALAD OR COOKING
+a:toor-dal	Raw Toor Dal	USDA SR28 16101 PIGEON PEAS (RED GM),MATURE SEEDS,RAW
+a:moong-dal	Raw Moong Dal	USDA SR28 16080 MUNG BNS,MATURE SEEDS,RAW
+a:urad-dal	Raw Urad Dal	USDA SR28 16083 MUNGO BNS,MATURE SEEDS,RAW
+a:red-masoor-dal	Raw Masoor Dal	USDA SR28 16144 LENTILS,PINK OR RED,RAW
+a:chana-dal	Raw Chana Dal	IFCT 2017 B001 Bengal gram dal, as quoted by organicmandya.com and nyus.in; sodium not listed
+a:khoya	Khoya (Mawa)	Calculated from a typical recipe: whole-milk:500 = 100 g

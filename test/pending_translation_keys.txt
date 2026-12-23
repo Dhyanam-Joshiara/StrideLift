@@ -2124,3 +2124,7 @@ tipTimeTitle
 tipTimeBody
 chRemoved
 foodTooMuch
+portionPinch
+portionHandful
+spicesBasics
+spicesHint

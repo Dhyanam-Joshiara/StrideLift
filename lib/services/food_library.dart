@@ -15,6 +15,7 @@ class LibraryFood {
     this.cat,
     this.approx = false,
     this.cookedYield = 0,
+    this.also = const [],
   });
 
   final String id;
@@ -26,6 +27,7 @@ class LibraryFood {
   final FoodCat? cat;
   final bool approx;
   final double cookedYield;
+  final List<String> also;
 
   String get slug => id.substring(kLibraryPrefix.length);
 
@@ -172,6 +174,7 @@ class FoodLibrary {
         cat: cats[cell(c, 'cat')],
         approx: cell(c, 'ax').isNotEmpty,
         cookedYield: n(c, 'cy'),
+        also: [for (final w in cell(c, 'also').split(',')) if (w.trim().isNotEmpty) w.trim()],
       );
       foods.add(f);
       _byId[f.id] = f;
@@ -188,10 +191,19 @@ class FoodLibrary {
   static List<LibraryFood> search(String query, String lang, {FoodCat? cat, int limit = 60}) {
     final q = foldText(query.trim());
     if (q.isEmpty) return cat == null ? const [] : inCat(cat).take(limit).toList();
-    final entries = _index[lang] ??= [for (final f in foods) _Entry.of(f.names, lang)];
-    return [
-      for (final i in _ranked(q, entries, (i) => cat == null || foods[i].cat == cat).take(limit)) foods[i],
-    ];
+    final entries = _index[lang] ??= [for (final f in foods) _Entry.of(f.names, lang, f.also)];
+    var hits = _ranked(q, entries, (i) => cat == null || foods[i].cat == cat);
+    final dishEnd = hits.lastIndexWhere((i) => foods[i].cat == FoodCat.indian);
+    if (cat == null && dishEnd > 0) {
+      bool later(int i) => foods[i].cat == FoodCat.spice && !entries[i].names.contains(q);
+      final head = hits.sublist(0, dishEnd + 1);
+      hits = [
+        ...head.where((i) => !later(i)),
+        ...head.where(later),
+        ...hits.sublist(dishEnd + 1),
+      ];
+    }
+    return [for (final i in hits.take(limit)) foods[i]];
   }
 
   static List<int> _ranked(String q, List<_Entry> entries, bool Function(int i) wanted) {
@@ -227,7 +239,7 @@ List<T> rankNames<T>(String query, List<T> all, String Function(T) name) {
 class _Entry {
   const _Entry(this.names, this.words, this.length);
 
-  factory _Entry.of(Map<String, String> all, String lang) {
+  factory _Entry.of(Map<String, String> all, String lang, [List<String> also = const []]) {
     final own = foldText(all[lang] ?? all[lang.split('_').first] ?? all['en'] ?? '');
     final whole = {own, foldText(all['en'] ?? ''), foldText(all['hi'] ?? '')}..remove('');
     final names = {
@@ -236,6 +248,7 @@ class _Entry {
         if (n.contains('('))
           for (final part in n.split(RegExp(r'[()]')))
             if (part.trim().isNotEmpty) part.trim(),
+      for (final n in also) foldText(n),
     };
     return _Entry([...names], [for (final n in names) splitWords(n)], own.length);
   }
@@ -303,7 +316,7 @@ const _rootExtra = {
   'onion', 'red-onion', 'spring-onion', 'green-onion', 'shallot', 'leek', 'garlic', 'garlic-powder', 'onion-powder', //
   'potato', 'sweet-potato', 'frozen-fries', 'carrot', 'beet', 'turnip', 'parsnip', 'breakfast-radish', 'ginger-root',
   'ground-ginger', 'yuca', 'white-mushroom', 'portabella-mushroom', 'shiitake-mushroom', 'oyster-mushroom',
-  'fresh-porcini', 'honey', 'garlic-naan', 'aloo-paratha', 'aloo-sabzi', 'aloo-gobi', 'aloo-matar', 'batata-vada',
+  'fresh-porcini', 'ginger-garlic-paste', 'tandoori-masala', 'honey', 'garlic-naan', 'aloo-paratha', 'aloo-sabzi', 'aloo-gobi', 'aloo-matar', 'batata-vada',
   'vada-pav', 'pav-bhaji', 'samosa', 'onion-pakora', 'masala-dosa', 'commercial-hummus', 'gnocchi', 'kimchi',
 };
 final _meatName = RegExp(r'(^|-)(chicken|mutton|fish|beef|pork|lamb|ham|bacon|prawn)(-|$)');
