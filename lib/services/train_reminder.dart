@@ -58,11 +58,13 @@ class TrainReminder {
     bool skipToday = false,
     int againMinutes = 0,
     bool Function(DateTime day)? restOn,
+    bool Function(DateTime day)? trainOn,
   }) =>
-      _serial(() => _schedule(minuteOfDay, weekdays, skipToday, againMinutes, restOn));
+      _serial(() => _schedule(minuteOfDay, weekdays, skipToday, againMinutes, restOn, trainOn));
 
   Future<void> _schedule(
-      int minuteOfDay, Set<int> weekdays, bool skipToday, int againMinutes, bool Function(DateTime day)? restOn) async {
+      int minuteOfDay, Set<int> weekdays, bool skipToday, int againMinutes, bool Function(DateTime day)? restOn,
+      bool Function(DateTime day)? trainOn) async {
     if (!enabled) return;
     await _cancel();
     final mode = await reminderMode(_plugin);
@@ -76,7 +78,7 @@ class TrainReminder {
           ? day.add(Duration(minutes: againMinutes))
           : null;
       if (!day.isAfter(now) && !(again?.isAfter(now) ?? false)) continue;
-      if (weekdays.isNotEmpty && !weekdays.contains(key.weekday)) continue;
+      if (weekdays.isNotEmpty && !weekdays.contains(key.weekday) && !(trainOn?.call(key) ?? false)) continue;
       if (restOn?.call(key) ?? false) continue;
       final midnight = DateTime(key.year, key.month, key.day + 1, dayCutoffHour);
       try {

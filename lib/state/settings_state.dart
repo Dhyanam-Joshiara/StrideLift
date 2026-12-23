@@ -2,7 +2,8 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['coach', 'weekdays', 'wellness', 'run', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes'];
+const List<String> kHomeBlocks = ['weekdays', 'log', 'coach', 'steps', 'folders', 'week', 'routines', 'recommended'];
+const int kHomeLayout = 2;
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';
@@ -36,9 +37,9 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   String bgPattern = 'dots';
   double bgDim = 0.55;
   bool showFocus = true;
-  bool showRecommended = true;
-  bool showWeekStats = true;
-  bool showRoutineRow = true;
+  bool showRecommended = false;
+  bool showWeekStats = false;
+  bool showRoutineRow = false;
   List<String> homeOrder = List.of(kHomeBlocks);
   List<String> customGear = [];
   bool levelHints = true;

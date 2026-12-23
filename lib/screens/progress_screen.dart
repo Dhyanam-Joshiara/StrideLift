@@ -39,6 +39,10 @@ import 'session_photos.dart';
 import 'share_sheet.dart';
 import 'sticker_screen.dart';
 import 'start_sheet.dart';
+import 'split_screen.dart' show showDayPickSheet;
+import '../widgets/calendar_card.dart';
+import '../widgets/day_off_sheet.dart';
+import '../widgets/log_sheet.dart';
 import 'trend_screen.dart';
 import '../widgets/muscle_goals_sheet.dart';
 
@@ -204,7 +208,7 @@ class ProgressScreen extends StatelessWidget {
               child: FitText(label.toUpperCase(),
                   style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
             ),
-            ?badge,
+            if (badge != null) ...[const SizedBox(width: 6), badge],
           ]),
           const SizedBox(height: 10),
           FittedBox(
@@ -345,12 +349,7 @@ class ProgressScreen extends StatelessWidget {
               onTapDay: (i) => _showDay(context, i),
             )
           else
-            Heatmap(
-              levels: fit.heatmapWeeks,
-              firstDay: fit.heatmapWeekDate(0),
-              labels: fit.heatmapLabels,
-              onTapDay: (i) => _showDay(context, i),
-            ),
+            const CalendarView(),
           const SizedBox(height: 14),
           Row(children: [
             Icon(PhosphorIconsFill.fire, size: 14, color: gc.accent),
@@ -927,13 +926,13 @@ class ProgressScreen extends StatelessWidget {
   void _logBodyweight(BuildContext context) => showLogBodyweightSheet(context);
 }
 
-void showLogBodyweightSheet(BuildContext context) {
+void showLogBodyweightSheet(BuildContext context, {DateTime? day}) {
   final start = fit.latestBodyweight?.kg ?? fit.profile.weightKg;
   showAppSheet(
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,
-    builder: (_) => _LogBodyweightSheet(start: start),
+    builder: (_) => _LogBodyweightSheet(start: start, day: day),
   );
 }
 
@@ -2438,9 +2437,9 @@ class _DaySheet extends StatelessWidget {
             Text(t.longDate(date),
                 style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
             const SizedBox(height: 14),
-            if (s == null)
-              Text(t.restDay, style: AppTheme.s(14, color: gc.textSecondary))
-            else ...[
+            if (s == null) ...[
+              Text(_quietDay(), style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
+            ] else ...[
               Row(children: [
                 Expanded(child: _stat(gc, t.exercisesCaps, '${s.exercises}')),
                 const SizedBox(width: 10),
@@ -2469,15 +2468,29 @@ class _DaySheet extends StatelessWidget {
                 const SizedBox(height: 6),
               ],
             ],
-            if (!fit.isSessionActive && !_isFuture) ...[
-              const SizedBox(height: 14),
-              GhostButton(
-                label: t.logWorkoutAction,
-                icon: PhosphorIconsRegular.plus,
-                onTap: () {
-                  Navigator.of(context).pop();
-                  showStartSheet(context, day: date);
-                },
+            const SizedBox(height: 16),
+            if (_isFuture) ...[
+              PrimaryButton(
+                  label: t.dayChangePlan, onTap: () => _leave(context, () => showDayPickSheet(context, date: date))),
+            ] else ...[
+              if (!fit.isSessionActive) ...[
+                if (s == null)
+                  PrimaryButton(
+                      label: t.logTitle, onTap: () => _leave(context, () => showStartSheet(context, day: date)))
+                else
+                  GhostButton(
+                    label: t.dayLogAnother,
+                    icon: PhosphorIconsRegular.plus,
+                    onTap: () => _leave(context, () => showStartSheet(context, day: date)),
+                  ),
+                const SizedBox(height: 14),
+              ],
+              TileGrid(logTiles(context, date, inSheet: true), color: gc.bgRaised2),
+            ],
+            if (s == null) ...[
+              const SizedBox(height: 10),
+              Center(
+                child: LinkButton(t.dayMark, onTap: () => _leave(context, () => showDayOffSheet(context, date))),
               ),
             ],
           ],
@@ -2486,8 +2499,19 @@ class _DaySheet extends StatelessWidget {
     );
   }
 
-  bool get _isFuture {
-    return dayOf(date).isAfter(todayDate());
+  bool get _isFuture => dayOf(date).isAfter(todayDate());
+
+  void _leave(BuildContext context, VoidCallback then) {
+    Navigator.of(context).pop();
+    then();
+  }
+
+  String _quietDay() {
+    final off = fit.dayOffOn(date);
+    if (off != null) return dayOffLabel(off);
+    if (fit.isCheckedIn(date)) return t.dayOffTrained;
+    final plan = dayOf(date).isBefore(todayDate()) ? '' : planTitleOn(date);
+    return plan.isEmpty ? t.dayNothing : t.dayPlanned(plan);
   }
 
   Widget _sessionHeader(BuildContext context, GymColors gc, LoggedSession s) {
@@ -2579,6 +2603,11 @@ class _DaySheet extends StatelessWidget {
             if (!fit.isSessionActive)
               OptionItem(t.continueWorkout,
                   icon: PhosphorIconsRegular.play, onTap: () => go(sheet, () => _confirmResume(context, s))),
+            if (!fit.isSessionActive)
+              OptionItem(t.repeatWorkout, icon: PhosphorIconsRegular.repeat, onTap: () => go(sheet, () {
+                Navigator.of(context).maybePop();
+                fit.repeatSession(s);
+              })),
             OptionItem(t.stickerOpen,
                 icon: PhosphorIconsRegular.imageSquare,
                 onTap: () => go(sheet, () => showStickerEditor(context, s, prs: fit.recordsIn(s)))),
@@ -2835,8 +2864,9 @@ class _DaySheet extends StatelessWidget {
 }
 
 class _LogBodyweightSheet extends StatefulWidget {
-  const _LogBodyweightSheet({required this.start});
+  const _LogBodyweightSheet({required this.start, this.day});
   final double start;
+  final DateTime? day;
   @override
   State<_LogBodyweightSheet> createState() => _LogBodyweightSheetState();
 }
@@ -2865,7 +2895,7 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
           Text(t.logBodyweight,
               style: AppTheme.d(14, weight: FontWeight.w600, color: gc.text, letterSpacing: 2)),
           const SizedBox(height: 4),
-          Text(t.trackWeight, style: AppTheme.s(13, color: gc.textSecondary)),
+          Text(widget.day == null ? t.trackWeight : t.longDate(widget.day!), style: AppTheme.s(13, color: gc.textSecondary)),
           const SizedBox(height: 18),
           Ltr(child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -2920,7 +2950,8 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
           PrimaryButton(
             label: t.save,
             onTap: () {
-              fit.addBodyweight(fit.fromDisplayWeight(_shown), note: _note.text);
+              fit.addBodyweight(fit.fromDisplayWeight(_shown),
+                  note: _note.text, at: widget.day == null ? null : atClock(widget.day!, 8, 0));
               Navigator.of(context).pop();
             },
           ),

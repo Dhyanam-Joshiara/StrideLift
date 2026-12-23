@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.5.0
+
+Easier for a new user: fewer things on screen, real dates, and everything you log within one tap.
+
+**Home and navigation**
+
+1. Home shows the week, today's workout and six tiles (food, water, sleep, mood, weight, run or sport) without scrolling. Each tile shows today's value.
+2. Food has its own tab.
+3. The middle button is now **+**. It adds anything, for today, yesterday or any other day.
+4. Week totals, routine folders, recommended exercises and the second activity chart are off by default. Everything else sits in one tidy "More" grid. Settings can bring the cards back.
+
+**Calendar**
+
+5. Every calendar shows dates. Home has a week that opens into the whole month, and Progress shows a month instead of unmarked squares.
+6. Trained days are filled, planned days have a dot, today has a ring. Swipe or use the arrows to go back.
+7. Tap any date to see it, log a workout, food, sleep, mood or weight for it, or change its plan.
+
+**Your workout, your way**
+
+8. Did something else than planned? The day is recorded as what you did, and one tap moves the planned workout to your next free day.
+9. The plan of any single date can be changed without touching the weekly split.
+10. Home says "Done today" with what you trained, also when you follow a split. Before, it kept asking you to start.
+11. Titles are readable: "Legs + Shoulders" instead of "Shoulders, Quads +3".
+12. Suggested exercises start with common lifts, spread over all muscles of the day. Beginners no longer get a handstand push-up.
+13. Start goes straight to the exercise list, one screen fewer.
+14. An old workout can be done again from its menu.
+
+**Warm-up and cool-down**
+
+15. A guided warm-up made for the muscles or sport of the day, with a timer, pictures and side changes.
+16. Cool-down stretches for what you really trained, offered when you finish.
+
+**Strava**
+
+17. Runs, walks, hikes and rides are exported with their route. The Strava upload page opens from the app.
+
+**Smaller things**
+
+18. The advice card is two lines instead of a block, and disappears once you have trained.
+19. Three new answers in Help: past workouts, changed plans, Strava.
+20. Adding an old weight no longer changes your current weight.
+21. A workout moved to a rest day gets its reminder, and the home screen widget and Routines page show changed days.
+22. If you use weekly routines, doing something else is noticed too, and the missed routine can move to a free day.
+
 ## 1.4.0
 
 A review of the whole app: every page opened at three phone sizes, in light and dark, with large text and in another language, plus a second look at all recent code.

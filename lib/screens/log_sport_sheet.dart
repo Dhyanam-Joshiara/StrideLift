@@ -34,17 +34,18 @@ IconData loggableSportIcon(String id) => switch (id) {
 
 const _withDistance = {'outdoor-run', 'outdoor-walk', 'outdoor-hike', 'outdoor-cycling', 'swim', 'skiing'};
 
-void showLogSportSheet(BuildContext context, {String? sport}) => showAppSheet<void>(
+void showLogSportSheet(BuildContext context, {String? sport, DateTime? day}) => showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => LogSportSheet(sport: sport),
+      builder: (_) => LogSportSheet(sport: sport, day: day),
     );
 
 class LogSportSheet extends StatefulWidget {
-  const LogSportSheet({super.key, this.sport});
+  const LogSportSheet({super.key, this.sport, this.day});
 
   final String? sport;
+  final DateTime? day;
 
   @override
   State<LogSportSheet> createState() => _LogSportSheetState();
@@ -54,7 +55,10 @@ class _LogSportSheetState extends State<LogSportSheet> {
   final _distance = TextEditingController();
   late String _id = widget.sport ?? 'football';
   int _minutes = 60;
-  DateTime _end = DateTime.now();
+  late DateTime _end = switch (widget.day) {
+    final day? when day != todayDate() => atClock(day, 19, 0),
+    _ => DateTime.now(),
+  };
 
   @override
   void dispose() {
@@ -70,7 +74,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
   Future<void> _pickEnd() async {
     final now = DateTime.now();
     final day = await showDatePicker(
-        context: context, initialDate: _end, firstDate: DateTime(now.year - 5), lastDate: now);
+        context: context, initialDate: _end, firstDate: DateTime(now.year - 10), lastDate: now);
     if (day == null || !mounted) return;
     final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(_end));
     if (time == null || !mounted) return;

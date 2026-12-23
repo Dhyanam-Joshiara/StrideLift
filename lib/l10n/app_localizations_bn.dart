@@ -11451,4 +11451,201 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get changeCover => 'Change the cover picture';
+
+  @override
+  String get addTitle => 'Add';
+
+  @override
+  String addFor(String day) {
+    return 'Add for $day';
+  }
+
+  @override
+  String get addOtherDay => 'Other day';
+
+  @override
+  String addStart(String name) {
+    return 'Start $name';
+  }
+
+  @override
+  String get addOtherWorkout => 'Do a different workout';
+
+  @override
+  String get addAlreadyDone => 'I already trained, just log it';
+
+  @override
+  String get logRunSport => 'Run or sport';
+
+  @override
+  String get logMoodPast => 'How did you feel?';
+
+  @override
+  String get logMoodMore => 'Sleep and mood history';
+
+  @override
+  String get navFood => 'Food';
+
+  @override
+  String get homeMore => 'More';
+
+  @override
+  String get homeCardLog => 'Quick log';
+
+  @override
+  String get calShowMonth => 'Show the whole month';
+
+  @override
+  String get calShowWeek => 'Show one week';
+
+  @override
+  String get calPrevWeek => 'Previous week';
+
+  @override
+  String get calNextWeek => 'Next week';
+
+  @override
+  String get calPlanned => 'planned';
+
+  @override
+  String get mobWarm => 'Warm up';
+
+  @override
+  String get mobCool => 'Cool down';
+
+  @override
+  String mobFor(String work) {
+    return 'For $work';
+  }
+
+  @override
+  String mobMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String mobSeconds(int n) {
+    return '$n seconds';
+  }
+
+  @override
+  String mobEachSide(int n) {
+    return '$n seconds each side';
+  }
+
+  @override
+  String mobStart(int n) {
+    return 'Start, $n min';
+  }
+
+  @override
+  String mobStep(int i, int n) {
+    return '$i of $n';
+  }
+
+  @override
+  String get mobSideOne => 'First side';
+
+  @override
+  String get mobSideTwo => 'Now the other side';
+
+  @override
+  String get mobPause => 'Pause';
+
+  @override
+  String get mobResume => 'Continue';
+
+  @override
+  String get mobNext => 'Next';
+
+  @override
+  String get mobFinish => 'Finish';
+
+  @override
+  String get mobWarmDone => 'You are warm';
+
+  @override
+  String get mobWarmDoneHint => 'Start your first exercise with a lighter set.';
+
+  @override
+  String get mobCoolDone => 'Well done';
+
+  @override
+  String get mobCoolDoneHint => 'Drink some water and give those muscles a rest.';
+
+  @override
+  String get heroDone => 'Done today';
+
+  @override
+  String heroMove(String work, String day) {
+    return 'Move $work to $day';
+  }
+
+  @override
+  String heroMoved(String work, String day) {
+    return '$work is now on $day';
+  }
+
+  @override
+  String get dayNothing => 'Nothing logged on this day.';
+
+  @override
+  String dayPlanned(String plan) {
+    return 'Planned: $plan';
+  }
+
+  @override
+  String get dayChangePlan => 'Change the plan';
+
+  @override
+  String get dayLogAnother => 'Log another workout';
+
+  @override
+  String get dayMark => 'Mark as trained, rest or sick';
+
+  @override
+  String get repeatWorkout => 'Do this workout again';
+
+  @override
+  String get startMuscles => 'What are you training?';
+
+  @override
+  String trainLogging(String day) {
+    return 'Logging for $day';
+  }
+
+  @override
+  String get stravaUpload => 'Open Strava upload page';
+
+  @override
+  String get stravaHow =>
+      '1. Tap a workout below and save the file.\n2. Open the upload page and choose that file.\nRuns take their route along, lifting takes its sets.';
+
+  @override
+  String get heatRangeMonth => 'Month';
+
+  @override
+  String get helpPastQ => 'How do I log yesterday\'s workout?';
+
+  @override
+  String get helpPastA =>
+      'Tap + at the bottom, then Yesterday or Other day. You can also tap any date on the Home calendar. Food, sleep, mood and weight work the same way.';
+
+  @override
+  String get helpOtherQ => 'I did a different workout than planned. What now?';
+
+  @override
+  String get helpOtherA =>
+      'Just log what you did. Home shows the real workout, and offers to move the planned one to your next free day.';
+
+  @override
+  String get helpStravaQ => 'Can I send workouts to Strava?';
+
+  @override
+  String helpStravaA(String section, String row) {
+    return 'Yes, by file: Settings › $section › “$row”. Strava has no free automatic link for small apps, so you upload the file on its website.';
+  }
+
+  @override
+  String get startMusclesPast => 'What did you train?';
 }

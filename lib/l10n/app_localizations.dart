@@ -14897,7 +14897,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpDayOffA.
   ///
   /// In en, this message translates to:
-  /// **'On Home, long press the day in your week. Your streak and the reminder leave it alone.'**
+  /// **'On Home, press and hold the day on the calendar. Your streak and the reminder leave it alone.'**
   String get helpDayOffA;
 
   /// No description provided for @helpImportQ.
@@ -20299,6 +20299,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change the cover picture'**
   String get changeCover;
+
+  /// No description provided for @addTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addTitle;
+
+  /// No description provided for @addFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add for {day}'**
+  String addFor(String day);
+
+  /// No description provided for @addOtherDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Other day'**
+  String get addOtherDay;
+
+  /// No description provided for @addStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {name}'**
+  String addStart(String name);
+
+  /// No description provided for @addOtherWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Do a different workout'**
+  String get addOtherWorkout;
+
+  /// No description provided for @addAlreadyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'I already trained, just log it'**
+  String get addAlreadyDone;
+
+  /// No description provided for @logRunSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Run or sport'**
+  String get logRunSport;
+
+  /// No description provided for @logMoodPast.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you feel?'**
+  String get logMoodPast;
+
+  /// No description provided for @logMoodMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep and mood history'**
+  String get logMoodMore;
+
+  /// No description provided for @navFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get navFood;
+
+  /// No description provided for @homeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get homeMore;
+
+  /// No description provided for @homeCardLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick log'**
+  String get homeCardLog;
+
+  /// No description provided for @calShowMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole month'**
+  String get calShowMonth;
+
+  /// No description provided for @calShowWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Show one week'**
+  String get calShowWeek;
+
+  /// No description provided for @calPrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get calPrevWeek;
+
+  /// No description provided for @calNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get calNextWeek;
+
+  /// No description provided for @calPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'planned'**
+  String get calPlanned;
+
+  /// No description provided for @mobWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm up'**
+  String get mobWarm;
+
+  /// No description provided for @mobCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool down'**
+  String get mobCool;
+
+  /// No description provided for @mobFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {work}'**
+  String mobFor(String work);
+
+  /// No description provided for @mobMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String mobMinutes(int n);
+
+  /// No description provided for @mobSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} seconds'**
+  String mobSeconds(int n);
+
+  /// No description provided for @mobEachSide.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} seconds each side'**
+  String mobEachSide(int n);
+
+  /// No description provided for @mobStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start, {n} min'**
+  String mobStart(int n);
+
+  /// No description provided for @mobStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{i} of {n}'**
+  String mobStep(int i, int n);
+
+  /// No description provided for @mobSideOne.
+  ///
+  /// In en, this message translates to:
+  /// **'First side'**
+  String get mobSideOne;
+
+  /// No description provided for @mobSideTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Now the other side'**
+  String get mobSideTwo;
+
+  /// No description provided for @mobPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get mobPause;
+
+  /// No description provided for @mobResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get mobResume;
+
+  /// No description provided for @mobNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get mobNext;
+
+  /// No description provided for @mobFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get mobFinish;
+
+  /// No description provided for @mobWarmDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You are warm'**
+  String get mobWarmDone;
+
+  /// No description provided for @mobWarmDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your first exercise with a lighter set.'**
+  String get mobWarmDoneHint;
+
+  /// No description provided for @mobCoolDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done'**
+  String get mobCoolDone;
+
+  /// No description provided for @mobCoolDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink some water and give those muscles a rest.'**
+  String get mobCoolDoneHint;
+
+  /// No description provided for @heroDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get heroDone;
+
+  /// No description provided for @heroMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {work} to {day}'**
+  String heroMove(String work, String day);
+
+  /// No description provided for @heroMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{work} is now on {day}'**
+  String heroMoved(String work, String day);
+
+  /// No description provided for @dayNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged on this day.'**
+  String get dayNothing;
+
+  /// No description provided for @dayPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned: {plan}'**
+  String dayPlanned(String plan);
+
+  /// No description provided for @dayChangePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the plan'**
+  String get dayChangePlan;
+
+  /// No description provided for @dayLogAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Log another workout'**
+  String get dayLogAnother;
+
+  /// No description provided for @dayMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as trained, rest or sick'**
+  String get dayMark;
+
+  /// No description provided for @repeatWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Do this workout again'**
+  String get repeatWorkout;
+
+  /// No description provided for @startMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you training?'**
+  String get startMuscles;
+
+  /// No description provided for @trainLogging.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging for {day}'**
+  String trainLogging(String day);
+
+  /// No description provided for @stravaUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Strava upload page'**
+  String get stravaUpload;
+
+  /// No description provided for @stravaHow.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Tap a workout below and save the file.\n2. Open the upload page and choose that file.\nRuns take their route along, lifting takes its sets.'**
+  String get stravaHow;
+
+  /// No description provided for @heatRangeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get heatRangeMonth;
+
+  /// No description provided for @helpPastQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I log yesterday\'s workout?'**
+  String get helpPastQ;
+
+  /// No description provided for @helpPastA.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + at the bottom, then Yesterday or Other day. You can also tap any date on the Home calendar. Food, sleep, mood and weight work the same way.'**
+  String get helpPastA;
+
+  /// No description provided for @helpOtherQ.
+  ///
+  /// In en, this message translates to:
+  /// **'I did a different workout than planned. What now?'**
+  String get helpOtherQ;
+
+  /// No description provided for @helpOtherA.
+  ///
+  /// In en, this message translates to:
+  /// **'Just log what you did. Home shows the real workout, and offers to move the planned one to your next free day.'**
+  String get helpOtherA;
+
+  /// No description provided for @helpStravaQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I send workouts to Strava?'**
+  String get helpStravaQ;
+
+  /// No description provided for @helpStravaA.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, by file: Settings › {section} › “{row}”. Strava has no free automatic link for small apps, so you upload the file on its website.'**
+  String helpStravaA(String section, String row);
+
+  /// No description provided for @startMusclesPast.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you train?'**
+  String get startMusclesPast;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

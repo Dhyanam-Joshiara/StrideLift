@@ -97,14 +97,16 @@ void main() {
 
     group('#175 ajustes de inicio', () {
       test('las dos tarjetas se pueden quitar y se recuerdan', () async {
-        expect(fit.showWeekStats, isTrue);
-        expect(fit.showRoutineRow, isTrue);
+        expect(fit.showWeekStats, isFalse);
+        expect(fit.showRoutineRow, isFalse);
         fit.toggleWeekStats();
         fit.toggleRoutineRow();
         fit.persistNow();
         fit.loadFromStore();
-        expect(fit.showWeekStats, isFalse);
-        expect(fit.showRoutineRow, isFalse);
+        expect(fit.showWeekStats, isTrue);
+        expect(fit.showRoutineRow, isTrue);
+        fit.toggleWeekStats();
+        fit.toggleRoutineRow();
       });
 
       test('las series de la tarjeta semanal son las de la semana', () {

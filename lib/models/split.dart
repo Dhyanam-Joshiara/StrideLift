@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'exercise.dart';
 
 class SplitDay {
@@ -10,6 +12,15 @@ class SplitDay {
   static final _known = {for (final m in kMuscles) m.id};
 
   bool get isRest => muscles.isEmpty && sports.isEmpty;
+
+  bool sameWork(SplitDay other) {
+    if (this == other) return true;
+    if (muscles.isEmpty || other.muscles.isEmpty) {
+      return muscles.isEmpty && other.muscles.isEmpty && sports.any(other.sports.contains);
+    }
+    final both = muscles.where(other.muscles.contains).length;
+    return both * 2 >= math.max(muscles.length, other.muscles.length);
+  }
 
   Map<String, dynamic> toJson() => {
         if (muscles.isNotEmpty) 'm': muscles,

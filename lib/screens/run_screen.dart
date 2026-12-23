@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/split.dart';
 import '../models/interval_plan.dart';
 import '../models/route_track.dart';
 import '../services/run_source.dart';
@@ -19,6 +20,7 @@ import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart' show routeClock, routeLineColor;
+import '../widgets/mobility_sheet.dart';
 import '../widgets/ui_kit.dart';
 import 'form_screen.dart' show formZoneText;
 import 'interval_sheet.dart';
@@ -199,6 +201,8 @@ class _RunScreenState extends State<RunScreen> {
                         _link(gc, PhosphorIconsRegular.timer, t.intTitle,
                             _plan == null ? t.intFree : '${intervalName(_plan!)}, ${intervalSummary(_plan!)}',
                             () => showIntervalSheet(context)),
+                      _link(gc, mobilityIcon(true), t.mobWarm, t.mobFor(runActivityName(_picked)),
+                          () => showMobilitySheet(context, SplitDay(sports: [_picked.exerciseId]), warm: true)),
                       _link(gc, PhosphorIconsRegular.chartLineUp, t.formTitle, formZoneText(fit.trainingForm?.zone ?? FormZone.learning).$1,
                           fit.goForm),
                       _link(gc, PhosphorIconsRegular.soccerBall, t.runLogSport, t.runLogHint,

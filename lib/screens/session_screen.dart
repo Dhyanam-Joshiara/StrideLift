@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/split.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
 import '../models/workout.dart';
@@ -30,6 +31,7 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/track_lanes.dart';
+import '../widgets/mobility_sheet.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/workout_notes.dart';
 import 'exercises_screen.dart';
@@ -72,6 +74,13 @@ class SessionScreen extends StatelessWidget {
       ),
     );
   }
+
+  static bool _fresh(WorkoutSession s) => !s.manual && !s.exercises.any((e) => e.sets.any((x) => x.done));
+
+  static SplitDay _work(WorkoutSession s) => SplitDay(
+        muscles: {for (final e in s.exercises) if (fit.countsForMuscles(e.id)) e.primary}.toList(),
+        sports: {for (final e in s.exercises) if (!fit.countsForMuscles(e.id)) e.id}.toList(),
+      );
 
   Widget _deloadNote(GymColors gc) {
     final auto = fit.session?.lightened ?? false;
@@ -118,6 +127,10 @@ class SessionScreen extends StatelessWidget {
         const SizedBox(height: 14),
         _progressStrip(context, gc, s, locked),
         const SizedBox(height: 16),
+        if (!(fit.sessionLocked && !s.manual) && _fresh(s)) ...[
+          MobilityRow(_work(s), warm: true),
+          const SizedBox(height: 14),
+        ],
         if (s.deload) ...[
           _deloadNote(gc),
           const SizedBox(height: 14),
@@ -328,6 +341,10 @@ class SessionScreen extends StatelessWidget {
       children: [
         _listStats(gc, s),
         const SizedBox(height: 16),
+        if (!(fit.sessionLocked && !s.manual) && _fresh(s)) ...[
+          MobilityRow(_work(s), warm: true),
+          const SizedBox(height: 14),
+        ],
         if (s.deload) ...[
           _deloadNote(gc),
           const SizedBox(height: 12),
@@ -2398,6 +2415,10 @@ class SessionScreen extends StatelessWidget {
             if (fit.filedSession case final filed?) ...[
               const SizedBox(height: 10),
               Rise(index: 3, child: SessionPhotos(filed)),
+            ],
+            if (fit.filedSession case final filed? when fit.session?.manual != true) ...[
+              const SizedBox(height: 10),
+              Rise(index: 3, child: MobilityRow(fit.workOf([filed]), warm: false)),
             ],
             if (next != null) ...[
               const SizedBox(height: 18),

@@ -34,6 +34,7 @@ import '../screens/run_screen.dart';
 import '../screens/session_screen.dart';
 import '../screens/split_screen.dart';
 import '../screens/start_sheet.dart';
+import '../widgets/log_sheet.dart';
 import '../screens/awards_screen.dart';
 import '../screens/moments_screen.dart';
 import '../screens/profile_screen.dart';
@@ -722,7 +723,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'awards' => t.awardsTitle,
         'about' => t.about,
         'health' => t.healthTitle,
-        'nutrition' => t.nutrition,
+        'nutrition' => t.navFood,
         'recovery' => t.recoveryTitle,
         'routes' => t.routesBeta,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
@@ -1009,7 +1010,7 @@ class _NavBarState extends State<_NavBar> {
   static const height = 68.0;
   static const _iw = 58.0;
   static const _fabW = 48.0;
-  static const _routes = ['home', 'progress', 'exercises', 'settings'];
+  static List<String> get _routes => ['home', fit.nutritionBeta ? 'nutrition' : 'exercises', 'progress', 'settings'];
 
   double? _dragX;
   int? _hover;
@@ -1019,8 +1020,7 @@ class _NavBarState extends State<_NavBar> {
 
   int get _selectedIndex {
     if (_hover != null) return _hover!;
-    final i = _routes.indexOf(fit.route);
-    return i < 0 ? 0 : i;
+    return math.max(0, _routes.indexOf(fit.route));
   }
 
   double _slotX(int i) => switch (i) {
@@ -1030,7 +1030,9 @@ class _NavBarState extends State<_NavBar> {
         _ => 3 * _iw + 4 * _gap + _fabW,
       };
 
-  void _go(int i) => [fit.goHome, fit.goProgress, fit.goExercises, fit.goSettings][i]();
+  void _go(int i) => [fit.goHome, _second, fit.goProgress, fit.goSettings][i]();
+
+  void _second() => fit.nutritionBeta ? fit.goNutritionTab() : fit.goExercises();
 
   int _nearest(double x) {
     var best = 0;
@@ -1129,11 +1131,12 @@ class _NavBarState extends State<_NavBar> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       _item(context, 0, PhosphorIconsRegular.house, PhosphorIconsFill.house, t.home, fit.goHome),
-                      _item(context, 1, PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp, t.progress,
-                          fit.goProgress),
+                      fit.nutritionBeta
+                          ? _item(context, 1, PhosphorIconsRegular.forkKnife, PhosphorIconsFill.forkKnife, t.navFood, _second)
+                          : _item(context, 1, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises, _second),
                       _fab(context),
-                      _item(context, 2, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises,
-                          fit.goExercises),
+                      _item(context, 2, PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp, t.progress,
+                          fit.goProgress),
                       _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
                           fit.goSettings),
                     ],
@@ -1196,16 +1199,14 @@ class _NavBarState extends State<_NavBar> {
     );
   }
 
-  void _play(BuildContext context) => playWorkout(context);
-
   Widget _fab(BuildContext context) {
     final gc = context.gc;
     return Semantics(
       button: true,
-      label: t.startWorkout,
+      label: fit.sessionParked ? t.keepTraining : t.addTitle,
       child: GestureDetector(
-      onTap: () => _play(context),
-      onLongPress: () => showStartSheet(context),
+      onTap: () => fit.sessionParked ? playWorkout(context) : showAddSheet(context),
+      onLongPress: () => playWorkout(context),
       child: Container(
         width: _fabW,
         height: _fabW,
@@ -1213,7 +1214,7 @@ class _NavBarState extends State<_NavBar> {
           color: gc.ember,
           borderRadius: BorderRadius.circular(14),
         ),
-        child: Icon(PhosphorIconsFill.play, size: 21, color: gc.onEmber),
+        child: Icon(fit.sessionParked ? PhosphorIconsFill.play : PhosphorIconsBold.plus, size: 22, color: gc.onEmber),
       ),
     ));
   }
@@ -1391,7 +1392,7 @@ class _Sidebar extends StatelessWidget {
         'routines' => titleCase(t.routines),
         'notes' => titleCase(t.journal),
         'tools' => titleCase(t.tools),
-        'nutrition' => sentenceCase(t.nutrition),
+        'nutrition' => t.navFood,
         'recovery' => sentenceCase(t.recoveryTitle),
         'routes' => sentenceCase(t.routesBeta),
         _ => titleCase(t.settings),

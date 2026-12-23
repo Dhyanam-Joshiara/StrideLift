@@ -955,7 +955,7 @@ class RoutinesScreen extends StatelessWidget {
   Widget _dayRow(BuildContext context, GymColors gc, int i) {
     final weekday = fit.weekdayAt(i);
     final day = fit.dateForWeekday(i);
-    final assigned = fit.routinesOn(day);
+    final assigned = fit.dayPickOn(day) == null ? fit.routinesOn(day) : const <Routine>[];
     final isToday = todayDate().weekday == weekday;
     final moved = fit.movedOn(day);
     return Pressable(

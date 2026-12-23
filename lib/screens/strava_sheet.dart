@@ -1,11 +1,14 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../services/fit_export.dart';
+import '../services/gpx_file.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -74,8 +77,14 @@ class _StravaSheetState extends State<_StravaSheet> {
               ),
             ]),
             const SizedBox(height: 8),
-            Text(t.stravaIntro,
+            Text(t.stravaHow,
                 style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+            const SizedBox(height: 14),
+            GhostButton(
+              label: t.stravaUpload,
+              icon: PhosphorIconsRegular.arrowSquareOut,
+              onTap: () => launchUrl(Uri.parse('https://www.strava.com/upload/select'), mode: LaunchMode.externalApplication),
+            ),
             const SizedBox(height: 16),
             if (_byDay.isEmpty)
               Padding(
@@ -200,7 +209,7 @@ class _StravaSheetState extends State<_StravaSheet> {
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
               const SizedBox(height: 3),
-              Text('${t.setCount(s.setCount)}${minutes > 0 ? ' · $minutes min' : ''}',
+              Text('${s.route == null ? t.setCount(s.setCount) : fit.sessionHeading(s)}${minutes > 0 ? ' · $minutes min' : ''}',
                   style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
             ]),
           ),
@@ -221,6 +230,11 @@ Future<void> shareWorkoutFit(LoggedSession s) async {
   try {
     final d = s.date;
     final stamp = '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    final gpx = gpxOf(s);
+    if (gpx != null) {
+      await shareFile('StrideLift $stamp.gpx', utf8.encode(gpx), mime: 'application/gpx+xml', text: t.exportForStravaHint);
+      return;
+    }
     await shareFile('StrideLift $stamp.fit', Uint8List.fromList(workoutFit(s, pounds: fit.isLb)),
         mime: 'application/vnd.ant.fit', text: t.exportForStravaHint);
   } catch (_) {}

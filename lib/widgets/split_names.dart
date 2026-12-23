@@ -33,6 +33,10 @@ String musclesTitle(List<String> muscles) {
   for (final e in kMuscleSets.entries) {
     if (setEquals(e.value.toSet(), muscles.toSet())) return muscleSetName(e.key);
   }
+  for (final e in kMuscleSets.entries) {
+    final extra = muscles.where((m) => !e.value.contains(m)).toList();
+    if (extra.length <= 2 && e.value.every(muscles.contains)) return [muscleSetName(e.key), ...extra.map(t.muscle)].join(' + ');
+  }
   final names = muscles.map(t.muscle).toList();
   return names.length <= 2 ? names.join(' + ') : t.splitMore(names.take(2).join(', '), names.length - 2);
 }
@@ -43,3 +47,14 @@ String splitDayTitle(SplitDay d) => d.isRest
         if (d.muscles.isNotEmpty) musclesTitle(d.muscles),
         ...d.sports.map(sportName),
       ].join(', ');
+
+String didTitle(SplitDay done) {
+  final m = done.muscles;
+  final set = m.length < 3
+      ? null
+      : kMuscleSets.entries.where((e) => m.every(e.value.contains)).map((e) => muscleSetName(e.key)).firstOrNull;
+  return [
+    if (m.isNotEmpty) set ?? musclesTitle(m),
+    ...done.sports.map(sportName),
+  ].join(' + ');
+}

@@ -8569,3 +8569,17 @@ const Map<String, String> kExerciseModes = {
   'tuck-human-flag': 'time',
   'human-flag-hold': 'time',
 };
+
+const List<String> kStaples = [
+  'EIeI8Vf', 'ns0SIbU', 'SpYC0Kp', 'WbNq5Xu', 'pec-deck', '0CXGHya', 'I4hDWkc', //
+  '3d7wHyd', 'DsgkuIt', 'myfUsKf', '67n3r98', 'machine-lateral-raise',
+  'wide-grip-lat-pulldown', 'fUBheHs', 'one-arm-dumbbell-row', 'eZyBC3j', 'face-pull', '7I6LNUG',
+  'NJzBsGJ', 'dG7tG5y',
+  'qXTaZnJ', '7zdxRTl', 'leg-extension', 'yn8yg1r', 'RRWFUcw',
+  'seated-leg-curl', 'C5jncD2', 'hip-thrust', 'dumbbell-hip-thrust', 'glute-bridge',
+  'ykUOVze', 'bJYHBIN', 'ktsFQAZ',
+  'NbVPDMW', 'slDvUAU', 'G08RZcQ', '25GPyDY',
+  'rope-tricep-pushdown', '2IxROQ1', '3ZflifB', 'RrLske5',
+  '82LxxkW', 'LsZkfU6',
+  'plank-hold', 'WW95auq', 'uWpxD4v', 'TFqbd8t', 'IpONWYv', 'side-plank-hold', '8urJS9b', 'superman',
+];

@@ -6,7 +6,7 @@ One file per page. A page reads from `fit`, shows it, and calls a method when so
 
 | File | What it does |
 |---|---|
-| `home_screen.dart` | Today: the main card, coach, week, sleep, runs, food and routines. |
+| `home_screen.dart` | Today: calendar, main card, logging tiles, coach line and the More grid. |
 | `split_screen.dart` | The "What are you training today?" sheet and the weekly split editor. |
 | `start_sheet.dart` | The sheet behind the start button. |
 | `train_screen.dart` | Choosing muscles on the body map, then exercises. |

@@ -1,13 +1,18 @@
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/split.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
+import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
+import 'log_sport_sheet.dart';
+import 'split_screen.dart' show PickChip;
 
 void showStartSheet(BuildContext context, {DateTime? day}) {
   showAppSheet<void>(
@@ -27,6 +32,7 @@ class StartSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final planned = fit.routinesOn(day ?? todayDate()).where((r) => r.exerciseIds.isNotEmpty).toList();
+    final split = fit.splitOn(day ?? todayDate());
     final others = [
       for (final group in fit.routineGroups) ...fit.routinesInGroup(group),
       ...fit.routinesInGroup(''),
@@ -60,6 +66,13 @@ class StartSheet extends StatelessWidget {
                     _plannedCard(context, gc, r),
                     const SizedBox(height: 10),
                   ],
+                  _label(gc, day == null ? t.startMuscles : t.startMusclesPast),
+                  Wrap(spacing: 8, runSpacing: 8, children: [
+                    if (split != null && split.muscles.isNotEmpty && !kMuscleSets.values.any((m) => setEquals(m.toSet(), split.muscles.toSet())))
+                      _pick(context, musclesTitle(split.muscles), split.muscles),
+                    for (final e in kMuscleSets.entries) _pick(context, muscleSetName(e.key), e.value),
+                  ]),
+                  const SizedBox(height: 18),
                   if (others.isNotEmpty) ...[
                     _label(gc, t.yourRoutines),
                     for (final r in others) ...[
@@ -68,12 +81,15 @@ class StartSheet extends StatelessWidget {
                     ],
                     const SizedBox(height: 6),
                   ],
-                  if (planned.isNotEmpty || others.isNotEmpty) _label(gc, t.orStartFrom),
+                  _label(gc, t.orStartFrom),
                   _option(context, gc, PhosphorIconsRegular.listPlus, t.pickExercisesOption,
                       () => fit.startPicking(on: day)),
                   const SizedBox(height: 8),
                   _option(context, gc, PhosphorIconsRegular.person, t.chooseFocusOption,
                       () => fit.startWorkout(null, day)),
+                  const SizedBox(height: 8),
+                  _option(context, gc, PhosphorIconsRegular.personSimpleRun, t.logRunSport,
+                      () => day == null ? fit.goRun() : showLogSportSheet(context, day: day)),
                   if (day == null) ...[
                     const SizedBox(height: 8),
                     _option(context, gc, PhosphorIconsRegular.calendarDots, t.splitTitle, fit.goSplit),
@@ -86,6 +102,9 @@ class StartSheet extends StatelessWidget {
       ),
     );
   }
+
+  Widget _pick(BuildContext context, String label, List<String> muscles) => PickChip(
+      label: label, on: false, onTap: () => _go(context, () => fit.startMuscles(muscles, on: day)));
 
   String _detail(Routine r) {
     final ago = fit.daysSinceDone(r.id);

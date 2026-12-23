@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:archive/archive.dart';
 
 import '../models/route_track.dart';
+import '../models/workout.dart';
 import 'workout_import.dart';
 
 bool looksLikeGpx(List<int> bytes) {
@@ -109,4 +110,35 @@ String gpxActivity(String? type, double km, int seconds) {
   if (kmh >= 15) return 'Outdoor Cycling';
   if (kmh > 0 && kmh < 6.5) return 'Walking';
   return 'Outdoor Run';
+}
+
+const _gpxTypes = {
+  'outdoor-run': 'running',
+  'outdoor-walk': 'walking',
+  'outdoor-hike': 'hiking',
+  'outdoor-cycling': 'cycling',
+};
+
+String? gpxOf(LoggedSession session) {
+  final track = session.route;
+  if (track == null || track.points.length < 2) return null;
+  final points = track.points;
+  final span = track.hasTime ? points.last.t! - points.first.t! : 0;
+  final total = session.durationSec;
+  String at(int i) {
+    final sec = span > 0 ? points[i].t! - points.first.t! : (total * i / (points.length - 1)).round();
+    return session.day.add(Duration(seconds: sec)).toUtc().toIso8601String();
+  }
+
+  final type = _gpxTypes[session.exercises.firstOrNull?.id];
+  final out = StringBuffer()
+    ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
+    ..writeln('<gpx version="1.1" creator="StrideLift" xmlns="http://www.topografix.com/GPX/1/1">')
+    ..writeln('<trk>${type == null ? '' : '<type>$type</type>'}<trkseg>');
+  for (final (i, p) in points.indexed) {
+    final ele = p.ele == null ? '' : '<ele>${p.ele!.toStringAsFixed(1)}</ele>';
+    out.writeln('<trkpt lat="${p.lat.toStringAsFixed(6)}" lon="${p.lon.toStringAsFixed(6)}">$ele<time>${at(i)}</time></trkpt>');
+  }
+  out.writeln('</trkseg></trk></gpx>');
+  return out.toString();
 }

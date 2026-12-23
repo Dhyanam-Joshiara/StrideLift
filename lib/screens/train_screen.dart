@@ -58,6 +58,20 @@ class _TrainScreenState extends State<TrainScreen> {
               ],
             ),
           ),
+          if (fit.logDay case final day?)
+            Container(
+              margin: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+              decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(12)),
+              child: Row(children: [
+                Icon(PhosphorIconsRegular.calendarCheck, size: 18, color: gc.accent),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(t.trainLogging(t.longDate(day)),
+                      style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                ),
+              ]),
+            ),
           Expanded(
             child: Stack(
               children: [

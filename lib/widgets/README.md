@@ -22,9 +22,12 @@ Pieces used by more than one page. Look here before making a new one, especially
 | File | What it does |
 |---|---|
 | `split_names.dart` | Names for splits, muscle groups and days. |
-| `today_cards.dart` | Coach, sleep and mood, and run cards. |
+| `today_cards.dart` | The coach line and the card of a run in progress. |
+| `log_sheet.dart` | The + sheet, and the tiles that log food, water, sleep, mood, weight and sports for any day. |
+| `calendar_card.dart` | The calendar with dates, as one week or a month. |
+| `mobility_sheet.dart` | Guided warm-up and cool-down with a timer. |
 | `steps_card.dart`, `health_cards.dart` | Steps and Health Connect values. |
-| `home_folder.dart` | Folders for tools, notes, food and routines. |
+| `home_folder.dart` | The folder look used on the food page. |
 | `home_cards_panel.dart` | Choosing and ordering the home cards. |
 | `check_in.dart` | How ready you feel before training. |
 | `day_off_sheet.dart` | Marking a day off. |

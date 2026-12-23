@@ -104,25 +104,20 @@ class HomeCardsPanel extends StatelessWidget {
 
 String _blockLabel(String id) => switch (id) {
       'coach' => t.coachTitle,
-      'wellness' => t.wellTitle,
-      'run' => t.runTitle,
+      'log' => t.homeCardLog,
       'weekdays' => t.homeOrderWeekdays,
       'steps' => t.homeCardSteps,
       'week' => t.homeCardWeek,
       'routines' => t.homeCardRoutines,
-      'activity' => titleCase(t.activityLabel),
       'recommended' => t.homeCardRecommended,
-      'folders' => t.homeOrderFolders,
-      'recovery' => titleCase(t.recoveryTitle),
-      'routes' => titleCase(t.routesBeta),
-      _ => titleCase(t.nutrition),
+      _ => t.homeMore,
     };
 
 void _showOrderSheet(BuildContext context) {
   final gc = context.gc;
   var order = [
     for (final id in fit.homeOrderShown)
-      if ((id != 'nutrition' || fit.nutritionBeta) && (id != 'recovery' || fit.recoveryOn) && (id != 'routes' || fit.routesOn) && (id != 'steps' || (fit.stepsOn && fit.stepsAvailable))) id,
+      if (id != 'steps' || (fit.stepsOn && fit.stepsAvailable)) id,
   ];
   showAppSheet<void>(
     context: context,
@@ -280,27 +275,6 @@ class _HomeSketch extends StatelessWidget {
         ]),
       ),
       (
-        true,
-        _box(40,
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              for (var r = 0; r < 3; r++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 1.5),
-                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    for (var c = 0; c < 9; c++)
-                      Container(
-                        width: 7,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: (r + c) % 3 == 0 ? gc.accent.withValues(alpha: 0.4 + c * 0.06) : gc.bgRaised2,
-                          borderRadius: BorderRadius.circular(1.5),
-                        ),
-                      ),
-                  ]),
-                ),
-            ])),
-      ),
-      (
         fit.showRecommended,
         Row(children: [
           for (var i = 0; i < 3; i++) ...[
@@ -323,62 +297,29 @@ class _HomeSketch extends StatelessWidget {
           ],
         ]),
       ),
-      'nutrition': (
-        fit.nutritionBeta,
-        _box(32,
-            pad: const EdgeInsets.fromLTRB(9, 7, 9, 7),
-            child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _bar(30, 6, gc.text.withValues(alpha: 0.6)),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(3),
-                child: SizedBox(
-                  height: 4,
-                  child: Row(children: [
-                    Expanded(flex: 5, child: ColoredBox(color: gc.sage)),
-                    const SizedBox(width: 2),
-                    Expanded(flex: 3, child: ColoredBox(color: gc.accent)),
-                    const SizedBox(width: 2),
-                    Expanded(flex: 2, child: ColoredBox(color: gc.text.withValues(alpha: 0.35))),
-                  ]),
-                ),
-              ),
-            ])),
-      ),
-    };
-    extra['recovery'] = (
-      fit.recoveryOn,
-      _box(30,
-          pad: const EdgeInsets.fromLTRB(9, 7, 9, 7),
-          child: Row(children: [
-            _bar(26, 6, gc.text.withValues(alpha: 0.6)),
-            const Spacer(),
-            for (final c in [gc.accent, gc.info, gc.text.withValues(alpha: 0.35)]) ...[
-              const SizedBox(width: 3),
-              Container(width: 7, height: 7, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
-            ],
-          ])),
-    );
-    extra['routes'] = (
-      fit.routesOn,
-      _box(30,
-          pad: const EdgeInsets.fromLTRB(9, 7, 9, 7),
-          child: Row(children: [
-            _bar(22, 6, gc.text.withValues(alpha: 0.6)),
-            const Spacer(),
-            SizedBox(
-              width: 22,
-              height: 14,
-              child: CustomPaint(painter: _SquigglePainter(gc.text.withValues(alpha: 0.55))),
+      'log': (
+        true,
+        Column(children: [
+          for (var r = 0; r < 2; r++)
+            Padding(
+              padding: EdgeInsets.only(top: r * 5),
+              child: Row(children: [
+                for (var i = 0; i < 3; i++) ...[
+                  if (i > 0) const SizedBox(width: 5),
+                  Expanded(child: _box(22)),
+                ],
+              ]),
             ),
-          ])),
-    );
+        ]),
+      ),
+      'coach': (true, _box(24, child: Align(alignment: Alignment.centerLeft, child: _bar(60, 6, soft)))),
+    };
     final byId = <String, (bool, Widget)>{
       'weekdays': blocks[1],
       'steps': blocks[2],
       'week': blocks[3],
       'routines': blocks[4],
-      'activity': blocks[5],
-      'recommended': blocks[6],
+      'recommended': blocks[5],
       ...extra,
     };
     final shown = [
@@ -429,29 +370,4 @@ class _HomeSketch extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SquigglePainter extends CustomPainter {
-  _SquigglePainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(1, size.height - 2)
-      ..cubicTo(size.width * 0.3, size.height * 0.2, size.width * 0.5, size.height, size.width * 0.7, size.height * 0.45)
-      ..cubicTo(size.width * 0.82, size.height * 0.1, size.width * 0.9, size.height * 0.2, size.width - 1, 2);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..strokeCap = StrokeCap.round
-        ..color = color,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_SquigglePainter old) => old.color != color;
 }

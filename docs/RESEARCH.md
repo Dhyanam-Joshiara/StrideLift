@@ -7,15 +7,15 @@ Checked in December 2026. A licence decides what we may do: StrideLift is GPL-3.
 | Project | Licence | What we took |
 |---|---|---|
 | [GymMane](https://github.com/InlitX/GymMane) | GPL-3.0 with an attribution term | The base of the app |
-| [health-app](https://github.com/shivamjaiswal011/health-app) | MIT | The method for working out Indian dishes from recipes, and about 25 starting recipes |
+| [health-app](https://github.com/shivamjaiswal011/health-app) | MIT | The method for working out Indian dishes from recipes, and about 25 starting recipes. The idea of a food tab and tappable tiles on the home page |
 
 ## Ideas only, no code
 
 | Project | Licence | Idea |
 |---|---|---|
 | [openathlete](https://github.com/openathleteorg/openathlete) | AGPL-3.0 | Training load |
-| [Leafit](https://github.com/So1uv/Leafit) | GPL-3.0 | Guided intervals |
-| [openGym](https://github.com/DuarteSantos8/openGym) | AGPL-3.0 | Choosing between splits. Its exercise animations have a separate licence and must not be used |
+| [Leafit](https://github.com/So1uv/Leafit) | GPL-3.0 | Guided intervals, and a home page with few blocks |
+| [openGym](https://github.com/DuarteSantos8/openGym) | AGPL-3.0 | Choosing between splits, logging a past workout, calendars with dates, changing the plan of one date, repeating a workout. Its exercise animations have a separate licence and must not be used |
 | [Plate](https://github.com/acara-app/plate) | O'Saasy, not open source in the usual sense | Food, sleep and mood in one place |
 
 ## Good candidates for later
@@ -35,3 +35,13 @@ Checked in December 2026. A licence decides what we may do: StrideLift is GPL-3.
 | [x-diet-z](https://github.com/mohitkrnwd02-png/x-diet-z) | Built on the same official tables, and its AI needs a paid key |
 | Split planners found by search | No licence. Ours was written from scratch |
 | [TrackNetV3](https://github.com/qaz812345/TrackNetV3) and similar badminton projects | They analyse match videos on a powerful computer, not on a phone |
+
+## Strava
+
+Looked into in December 2026. An automatic link is possible but does not fit a free app without a server:
+
+- Strava's sign-in needs a secret key at every login. Inside an app that anyone can download, that key is not secret, so it needs a server. openGym and openathlete both keep it on one.
+- According to several developer sites, the developer needs a paid Strava subscription since June 2026, and a new app may connect one athlete, or ten without a review. We could not open Strava's own pages to confirm this.
+- Strava writes to Health Connect, but we found no sign that it reads workouts from it.
+
+So StrideLift exports a file that Strava accepts: GPX with the route for runs and rides, FIT with the sets for lifting.

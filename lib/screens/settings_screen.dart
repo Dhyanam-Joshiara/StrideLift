@@ -231,13 +231,14 @@ class SettingsScreen extends StatelessWidget {
                     PhosphorIconsRegular.calendarDots,
                     t.heatRangeSetting,
                     [
-                      ('weeks', t.heatRangeWeeks, PhosphorIconsRegular.squaresFour),
+                      ('weeks', t.heatRangeMonth, PhosphorIconsRegular.calendarBlank),
                       ('year', t.heatRangeYear, PhosphorIconsRegular.calendarDots),
                     ],
                     () => fit.heatmapRange,
                     fit.setHeatmapRange,
                     hint: t.heatRangeHint,
                   ),
+                  if (fit.heatmapYear)
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleHeatmapLabels,

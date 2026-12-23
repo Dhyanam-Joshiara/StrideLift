@@ -45,9 +45,11 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return sorted.map((e) => e.kg).toList();
   }
 
-  void addBodyweight(double kg, {String note = ''}) {
-    bodyweight.add(BodyweightEntry(DateTime.now(), _round3(kg), note: note.trim()));
-    profile.weightKg = _round3(kg);
+  void addBodyweight(double kg, {String note = '', DateTime? at}) {
+    final when = at ?? DateTime.now();
+    final newest = !(latestBodyweight?.date.isAfter(when) ?? false);
+    bodyweight.add(BodyweightEntry(when, _round3(kg), note: note.trim()));
+    if (newest) profile.weightKg = _round3(kg);
     _seedCalculatorsFromProfile();
     _persist();
     notifyListeners();
@@ -2161,6 +2163,29 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   List<int> heatmapWeeksFor(int weeks) {
     final tail = 6 - todayIndex;
     return [...heatmapLevelsFor(weeks * 7 - tail), for (var i = 0; i < tail; i++) -1];
+  }
+
+  int dayLevel(DateTime day) {
+    final ago = daysBetween(day, todayDate());
+    if (ago < 0) return 0;
+    final levels = heatmapLevelsFor(heatmapYearWeeks * 7);
+    return ago < levels.length ? levels[levels.length - 1 - ago] : 0;
+  }
+
+  SplitDay workOf(Iterable<LoggedSession> list) {
+    final sets = <String, int>{};
+    final sports = <String>{};
+    for (final e in list.expand((s) => s.exercises)) {
+      if (_lifts(e)) {
+        sets[e.primary] = (sets[e.primary] ?? 0) + e.workingSets.length;
+      } else if (exerciseById(e.id)?.kind != 'stretch' && !kStretchIds.contains(e.id)) {
+        sports.add(e.id);
+      }
+    }
+    return SplitDay(
+      muscles: [for (final m in kMuscles) if ((sets[m.id] ?? 0) > 0) m.id],
+      sports: sports.toList(),
+    );
   }
 
   List<int> get heatmapWeeks => heatmapWeeksFor(kHeatmapDays ~/ 7);

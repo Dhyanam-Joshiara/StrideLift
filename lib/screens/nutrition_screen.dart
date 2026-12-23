@@ -204,11 +204,19 @@ class _NutritionScreenState extends State<NutritionScreen> {
       if (on(Tracker.week)) _WeekTile(),
       if (on(Tracker.weight)) _WeightTile(),
     ];
-    final header = ScreenHeader(
-      title: t.nutrition,
-      subtitle: _dayLabel,
-      onBack: fit.backFromNutrition,
-      actions: [
+    final header = Row(children: [
+      Expanded(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(_dayLabel, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(t.navFood,
+                maxLines: 1,
+                style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+          ),
+        ]),
+      ),
         RoundAction(
           label: t.nutritionCopyDay,
           onTap: () => _copyDay(context),
@@ -226,8 +234,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
           onTap: () => showGoalsSheet(context),
           child: Icon(PhosphorIconsRegular.target, size: 17, color: gc.textSecondary),
         ),
-      ],
-    );
+    ]);
     if (DesktopScope.of(context)) {
       Widget stack(List<Widget> ws, {double gap = 12}) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -294,7 +301,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
       child: ListView(
         clipBehavior: Clip.none,
         cacheExtent: 600,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 116),
         children: [
           for (final w in <Widget>[
             header,

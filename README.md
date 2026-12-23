@@ -14,7 +14,9 @@ A free Android app that keeps lifting, running, food, sleep and mood in one plac
 - **Other sports**, logged with time and distance, with calories estimated from your weight
 - **Sleep and mood** logs with trends
 - **Today's coach**: suggests train, go easy or rest from your sleep, mood, recent training and running load, and says why
-- **Your own split**: two muscles a day, push pull legs, upper lower, full body or your own mix with runs and badminton. Any day can be changed on the day
+- **Your own split**: two muscles a day, push pull legs, upper lower, full body or your own mix with runs and badminton. Any day can be changed on the day, and a missed workout moves to the next free day
+- **Log anything for any day**: one + button for workouts, food, water, sleep, mood and weight, today or in the past
+- **Warm-up and cool-down** matched to the muscles you train
 - **112 Indian foods** with katori and per-piece portions, from roti and dal to dosa and jalebi, with Hindi names
 - **Google Drive backup** to your own account, in a folder only this app can open
 

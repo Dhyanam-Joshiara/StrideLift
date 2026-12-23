@@ -16,7 +16,7 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 |---|---|
 | `workout_state.dart` | The live workout: sets, rest, supersets, warm-ups, filing the session. |
 | `routines_state.dart` | Routines, weekly plan and rotations. |
-| `split_state.dart` | The weekly split and the pick for today. |
+| `split_state.dart` | The weekly split and plans for single dates. |
 | `library_state.dart` | Search, favourites, custom exercises, archived exercises. |
 | `circuit_state.dart` | Saved circuits. |
 | `places_state.dart` | Gyms and their equipment. |

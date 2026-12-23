@@ -363,17 +363,18 @@ class WellnessChart extends StatelessWidget {
   }
 }
 
-void showSleepSheet(BuildContext context, {SleepEntry? entry}) => showAppSheet<void>(
+void showSleepSheet(BuildContext context, {SleepEntry? entry, DateTime? day}) => showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => SleepSheet(entry: entry),
+      builder: (_) => SleepSheet(entry: entry, day: day),
     );
 
 class SleepSheet extends StatefulWidget {
-  const SleepSheet({super.key, this.entry});
+  const SleepSheet({super.key, this.entry, this.day});
 
   final SleepEntry? entry;
+  final DateTime? day;
 
   @override
   State<SleepSheet> createState() => _SleepSheetState();
@@ -390,7 +391,7 @@ class _SleepSheetState extends State<SleepSheet> {
   void initState() {
     super.initState();
     final last = widget.entry ?? fit.sleepLog.lastOrNull;
-    _day = widget.entry?.day ?? todayDate();
+    _day = widget.entry?.day ?? widget.day ?? todayDate();
     _bed = last == null ? const TimeOfDay(hour: 23, minute: 0) : TimeOfDay.fromDateTime(last.bed);
     _wake = last == null ? const TimeOfDay(hour: 7, minute: 0) : TimeOfDay.fromDateTime(last.wake);
   }

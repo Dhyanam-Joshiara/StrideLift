@@ -37,11 +37,14 @@ String helpPlain(String s) => s
     .replaceAll(RegExp('[úùüû]'), 'u')
     .replaceAll(RegExp('[¿?¡!.,:;«»“”"()]'), ' ');
 
-const kHelpCommon = ['superset', 'range', 'dayOff', 'lb', 'rest', 'import', 'phone', 'homeOrder', 'custom', 'steps', 'slow'];
+const kHelpCommon = ['past', 'otherWorkout', 'superset', 'range', 'dayOff', 'lb', 'rest', 'import', 'phone', 'homeOrder', 'custom', 'steps', 'slow'];
 
 List<HelpTopic> helpTopics() {
   String s(String id) => SettingsScreen.sectionTitleOf(id);
   return [
+    HelpTopic('past', t.helpPastQ, t.helpPastA, go: fit.goHome),
+    HelpTopic('otherWorkout', t.helpOtherQ, t.helpOtherA, go: fit.goHome),
+    HelpTopic('strava', t.helpStravaQ, t.helpStravaA(s('data'), t.stravaRow), section: 'data', row: t.stravaRow),
     HelpTopic('superset', t.helpSupersetQ, t.helpSupersetA, go: fit.goRoutines),
     HelpTopic('range', t.helpRangeQ, t.helpRangeA, go: fit.goRoutines),
     HelpTopic('dayOff', t.helpDayOffQ, t.helpDayOffA, go: fit.goHome),

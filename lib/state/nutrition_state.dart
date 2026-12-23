@@ -2060,6 +2060,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     });
   }
 
+  void goNutritionTab() {
+    _routeStack.clear();
+    if (route == 'nutrition') return setNutritionDay(todayDate());
+    goNutrition();
+    _routeStack.clear();
+  }
+
   void backFromNutrition() => popRoute();
 
   static const fastPresets = [12, 14, 16, 18, 20, 23];

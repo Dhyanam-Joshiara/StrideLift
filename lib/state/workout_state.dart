@@ -32,6 +32,22 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   void startFocusWorkout() => startWorkout(suggestedFocus.muscles);
 
+  void startMuscles(List<String> muscles, {DateTime? on}) {
+    if (_backToParked()) return;
+    startWorkout(muscles, on);
+    trainContinue();
+  }
+
+  void repeatSession(LoggedSession old, {DateTime? on}) {
+    if (_backToParked()) return;
+    final sets = <String, int>{};
+    for (final e in old.exercises) {
+      if (exerciseById(e.id) != null) sets.putIfAbsent(e.id, () => math.max(1, e.workingSets.length));
+    }
+    if (sets.isEmpty) return;
+    _beginSession([for (final id in sets.keys) exerciseById(id)!], plan: sets, on: on);
+  }
+
   void startPicking({DateTime? on}) {
     if (_backToParked()) return;
     logDay = on;
@@ -153,21 +169,35 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     int rank(Exercise e) {
       if (favorites[e.id] == true) return 0;
       if (exerciseHistory(e.id).isNotEmpty) return 1;
-      return 2;
+      final staple = kStaples.indexOf(e.id);
+      if (staple >= 0) return 2 + staple;
+      return e.difficulty == 'Advanced' || kindOf(e) != 'strength' ? 9001 : 9000;
+    }
+
+    final place = {for (final (i, e) in pool.indexed) e: i};
+    int order(Exercise a, Exercise b) {
+      final by = rank(a).compareTo(rank(b));
+      return by != 0 ? by : place[a]!.compareTo(place[b]!);
     }
 
     final picks = <Exercise>[];
 
-    for (final m in muscles) {
-      final forMuscle = pool.where((e) => e.primary == m && !picks.contains(e)).toList()
-        ..sort((a, b) => rank(a).compareTo(rank(b)));
-      if (forMuscle.isNotEmpty) picks.add(forMuscle.first);
+    final byMuscle = {
+      for (final m in muscles)
+        m: pool.where((e) => e.primary == m).toList()..sort(order),
+    };
+    for (var round = 0; round < _pickTarget; round++) {
+      for (final m in muscles) {
+        final list = byMuscle[m]!;
+        final wanted = round == 0 || picks.length < _pickTarget;
+        if (wanted && round < list.length) picks.add(list[round]);
+      }
     }
     int aim(Exercise e) => muscles.contains(e.primary) ? 0 : 1;
     final rest = pool.where((e) => !picks.contains(e)).toList()
       ..sort((a, b) {
         final byAim = aim(a).compareTo(aim(b));
-        return byAim != 0 ? byAim : rank(a).compareTo(rank(b));
+        return byAim != 0 ? byAim : order(a, b);
       });
     for (final e in rest) {
       if (picks.length >= _pickTarget) break;
@@ -813,7 +843,9 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       DateTime? on}) {
     final s = WorkoutSession()..routineId = routineId;
     if (on != null) {
-      s.loggedAt = DateTime(on.year, on.month, on.day, 12);
+      final noon = DateTime(on.year, on.month, on.day, 12);
+      final latest = DateTime.now().subtract(const Duration(hours: 1));
+      s.loggedAt = noon.isAfter(latest) && dayOf(latest) == dayOf(on) ? latest : noon;
       s.manual = true;
     }
     logDay = null;

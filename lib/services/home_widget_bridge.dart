@@ -115,7 +115,7 @@ class HomeWidgetBridge {
               ? null
               : fit.routineTitle(todayPlan);
       final tomorrow = shiftDays(todayDate(), 1);
-      final nextRoutine = fit.routineOn(tomorrow);
+      final nextRoutine = fit.dayPickOn(tomorrow) == null ? fit.routineOn(tomorrow) : null;
       final nextPlan = !fit.trainsOn(tomorrow)
           ? null
           : nextRoutine != null

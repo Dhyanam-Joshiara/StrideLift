@@ -12,6 +12,7 @@ Plain classes that describe one thing, with `toJson` and `fromJson`. No screens,
 | `progression.dart` | Rules for when to add reps or weight. |
 | `circuit.dart` | Timed circuits made of steps. |
 | `phase_clock.dart` | Counts through timed phases without drifting. |
+| `mobility.dart` | Which warm-up moves and stretches belong to which muscle or sport. |
 | `split.dart` | `SplitDay` (muscles and sports for one day), the quick muscle groups and the ready-made weekly splits. |
 
 ## Running and routes

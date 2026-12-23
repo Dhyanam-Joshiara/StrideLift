@@ -3,26 +3,35 @@ part of 'fit_state.dart';
 mixin SplitState on FitCore {
   String splitId = '';
   final Map<int, SplitDay> splitWeek = {};
-  DateTime? _pickedOn;
-  SplitDay? _picked;
+  final Map<DateTime, SplitDay> splitDates = {};
+
+  static const _keepDates = 14;
 
   void goSplit() => pushRoute('split');
 
-  SplitDay? get dayPick => _pickedOn == todayDate() ? _picked : null;
+  SplitDay? get dayPick => dayPickOn(todayDate());
 
-  SplitDay? get todaySplit => dayPick ?? (splitId.isEmpty ? null : splitWeek[todayDate().weekday] ?? SplitDay.rest);
+  SplitDay? dayPickOn(DateTime day) => splitDates[dayOf(day)];
 
-  SplitDay? splitOn(DateTime day) => daysBetween(day, todayDate()) == 0
-      ? todaySplit
-      : splitId.isEmpty
-          ? null
-          : splitWeek[day.weekday] ?? SplitDay.rest;
+  SplitDay? get todaySplit => splitOn(todayDate());
 
-  void pickToday(SplitDay? day) {
-    _picked = day;
-    _pickedOn = day == null ? null : todayDate();
+  SplitDay? weekPlanOn(DateTime day) => splitId.isEmpty ? null : splitWeek[day.weekday] ?? SplitDay.rest;
+
+  SplitDay? splitOn(DateTime day) => splitDates[dayOf(day)] ?? weekPlanOn(day);
+
+  void pickToday(SplitDay? day) => pickDay(todayDate(), day);
+
+  void pickDay(DateTime date, SplitDay? day) {
+    _setDate(date, day);
     _splitChanged();
   }
+
+  void _setDate(DateTime date, SplitDay? day) {
+    final key = dayOf(date);
+    day == null || (day == weekPlanOn(key) && !_routineRules(key)) ? splitDates.remove(key) : splitDates[key] = day;
+  }
+
+  bool _routineRules(DateTime day);
 
   void useSplit(String id) {
     final preset = kSplitPresets[id];
@@ -50,19 +59,25 @@ mixin SplitState on FitCore {
     notifyListeners();
   }
 
-  Map<String, dynamic>? splitJson() => splitId.isEmpty && dayPick == null
-      ? null
-      : {
-          'id': splitId,
-          if (splitWeek.isNotEmpty) 'w': splitWeek.map((k, v) => MapEntry('$k', v.toJson())),
-          if (dayPick != null) ...{'on': _pickedOn!.toIso8601String(), 'day': _picked!.toJson()},
-        };
+  Map<String, dynamic>? splitJson() {
+    final from = shiftDays(todayDate(), -_keepDates);
+    final dates = {
+      for (final e in splitDates.entries)
+        if (!e.key.isBefore(from)) e.key.toIso8601String().substring(0, 10): e.value.toJson(),
+    };
+    return splitId.isEmpty && dates.isEmpty
+        ? null
+        : {
+            'id': splitId,
+            if (splitWeek.isNotEmpty) 'w': splitWeek.map((k, v) => MapEntry('$k', v.toJson())),
+            if (dates.isNotEmpty) 'dates': dates,
+          };
+  }
 
   void loadSplit(Object? raw) {
     splitId = '';
     splitWeek.clear();
-    _picked = null;
-    _pickedOn = null;
+    splitDates.clear();
     if (raw is! Map) return;
     final week = raw['w'];
     if (week is Map) {
@@ -74,10 +89,13 @@ mixin SplitState on FitCore {
     }
     final id = raw['id'];
     if (splitWeek.isNotEmpty) splitId = id is String && kSplitPresets.containsKey(id) ? id : 'custom';
-    final on = DateTime.tryParse('${raw['on']}');
-    if (on != null && raw['day'] is Map) {
-      _pickedOn = DateTime(on.year, on.month, on.day);
-      _picked = SplitDay.fromJson(raw['day']);
+    void read(Object? on, Object? day) {
+      final date = DateTime.tryParse('$on');
+      if (date != null && day is Map) splitDates[dayOf(date)] = SplitDay.fromJson(day);
     }
+
+    read(raw['on'], raw['day']);
+    final dates = raw['dates'];
+    if (dates is Map) dates.forEach(read);
   }
 }

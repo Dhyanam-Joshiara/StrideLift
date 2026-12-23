@@ -12,6 +12,7 @@ import '../services/run_tracker.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/calendar_card.dart' show planTitleOn;
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import '../widgets/split_names.dart';
@@ -27,22 +28,23 @@ void startSport(BuildContext context, String id) {
 }
 
 void startSplitDay(BuildContext context, SplitDay day) {
-  if (day.muscles.isNotEmpty) return fit.startWorkout(day.muscles);
+  if (day.muscles.isNotEmpty) return fit.startMuscles(day.muscles);
   if (day.sports.isNotEmpty) return startSport(context, day.sports.first);
   showDayPickSheet(context);
 }
 
-void showDayPickSheet(BuildContext context, {int? weekday}) => showAppSheet<void>(
+void showDayPickSheet(BuildContext context, {int? weekday, DateTime? date}) => showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _DayPickSheet(weekday: weekday),
+      builder: (_) => _DayPickSheet(weekday: weekday, date: date),
     );
 
 class _DayPickSheet extends StatefulWidget {
-  const _DayPickSheet({this.weekday});
+  const _DayPickSheet({this.weekday, this.date});
 
   final int? weekday;
+  final DateTime? date;
 
   @override
   State<_DayPickSheet> createState() => _DayPickSheetState();
@@ -56,13 +58,25 @@ class _DayPickSheetState extends State<_DayPickSheet> {
   late final Set<String> _muscles;
   late final Set<String> _sports;
   bool _allSports = false;
+  bool _move = false;
+  late final SplitDay? _plan = _weekday == null ? fit.workPlannedOn(_date) : null;
+  late final String _planTitle = _weekday == null ? planTitleOn(_date) : '';
 
   int? get _weekday => widget.weekday;
+
+  DateTime get _date => widget.date ?? todayDate();
+
+  bool get _today => _weekday == null && _date == todayDate();
+
+  DateTime? get _moveTo {
+    final plan = _plan;
+    return _today && plan != null && !_day.isRest ? fit.moveTarget(plan, _day) : null;
+  }
 
   @override
   void initState() {
     super.initState();
-    final now = _weekday == null ? fit.todaySplit : fit.splitWeek[_weekday];
+    final now = _weekday == null ? _plan : fit.splitWeek[_weekday];
     _muscles = {...?now?.muscles};
     _sports = {...?now?.sports};
     _allSports = _sports.any((s) => !_common.contains(s));
@@ -90,7 +104,14 @@ class _DayPickSheetState extends State<_DayPickSheet> {
 
   void _save() {
     final day = _day;
-    _weekday == null ? fit.pickToday(day) : fit.setSplitDay(_weekday!, day);
+    final to = _moveTo;
+    if (_weekday != null) {
+      fit.setSplitDay(_weekday!, day);
+    } else if (_move && to != null) {
+      fit.swapToday(day, planTo: to);
+    } else {
+      fit.pickDay(_date, day);
+    }
     Navigator.of(context).pop();
   }
 
@@ -103,9 +124,10 @@ class _DayPickSheetState extends State<_DayPickSheet> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final day = _day;
-    final today = _weekday == null;
+    final today = _today;
+    final moveTo = _moveTo;
     return AppSheet(scroll: false, maxHeight: 0.92, children: [
-      SheetTitle(today ? t.pickTitle : t.weekday(_weekday!), subtitle: t.pickHint),
+      SheetTitle(today ? t.pickTitle : _weekday != null ? t.weekday(_weekday!) : t.longDate(_date), subtitle: t.pickHint),
       const SizedBox(height: 14),
       Flexible(
         child: SingleChildScrollView(
@@ -149,9 +171,13 @@ class _DayPickSheetState extends State<_DayPickSheet> {
                     icon: PhosphorIconsRegular.calendarDots,
                     detail: splitName(fit.splitId),
                     onTap: () => _leave(fit.goSplit)),
-                if (fit.dayPick != null)
-                  OptionItem(t.pickBack,
-                      icon: PhosphorIconsRegular.arrowCounterClockwise, onTap: () => _leave(() => fit.pickToday(null))),
+              ]),
+            ],
+            if (_weekday == null && fit.dayPickOn(_date) != null) ...[
+              const SizedBox(height: 10),
+              OptionGroup([
+                OptionItem(t.pickBack,
+                    icon: PhosphorIconsRegular.arrowCounterClockwise, onTap: () => _leave(() => fit.pickDay(_date, null))),
               ]),
             ],
             const SizedBox(height: 12),
@@ -167,6 +193,29 @@ class _DayPickSheetState extends State<_DayPickSheet> {
             textAlign: TextAlign.center,
             style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
       ),
+      if (moveTo != null) ...[
+        const SizedBox(height: 10),
+        Semantics(
+          toggled: _move,
+          child: Pressable(
+            scale: 0.98,
+            onTap: () => setState(() => _move = !_move),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 10, 8),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
+              child: Row(children: [
+                Expanded(
+                  child: Text(t.heroMove(_planTitle, t.weekday(moveTo.weekday)),
+                      style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                ),
+                const SizedBox(width: 10),
+                TinySwitch(on: _move),
+              ]),
+            ),
+          ),
+        ),
+      ],
       const SizedBox(height: 10),
       PrimaryButton(
           label: day.isRest

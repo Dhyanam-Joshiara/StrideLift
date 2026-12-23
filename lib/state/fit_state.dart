@@ -330,10 +330,11 @@ class FitState extends FitCore
     _builtInExercises = null;
     bgDim = (data['bgDim'] as num?)?.toDouble() ?? 0.55;
     showFocus = data['showFocus'] as bool? ?? true;
-    showRecommended = data['showRecs'] as bool? ?? true;
-    showWeekStats = data['showWeek'] as bool? ?? true;
-    showRoutineRow = data['showRoutineRow'] as bool? ?? true;
-    homeOrder = [...((data['homeOrder'] as List?) ?? const []).whereType<String>()];
+    final current = data['homeLayout'] == kHomeLayout;
+    showRecommended = current && data['showRecs'] == true;
+    showWeekStats = current && data['showWeek'] == true;
+    showRoutineRow = current && data['showRoutineRow'] == true;
+    homeOrder = [if (current) ...((data['homeOrder'] as List?) ?? const []).whereType<String>()];
     customGear = [...((data['customGear'] as List?) ?? const []).whereType<String>()];
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
@@ -661,6 +662,7 @@ class FitState extends FitCore
         'heatTone': heatTone,
         'exPins': exPins,
         'bgDim': bgDim,
+        'homeLayout': kHomeLayout,
         'showFocus': showFocus,
         'showRecs': showRecommended,
         'showWeek': showWeekStats,
@@ -962,15 +964,15 @@ class FitState extends FitCore
     selectedMuscles.clear();
     profile = Profile();
     showFocus = true;
-    showRecommended = true;
+    showRecommended = false;
     textSize = 'normal';
     calmMotion = false;
     fineOn = false;
     fineEffects = false;
     if (!highRefresh) DeviceKind.setHighRefresh(true);
     highRefresh = true;
-    showWeekStats = true;
-    showRoutineRow = true;
+    showWeekStats = false;
+    showRoutineRow = false;
     homeOrder = List.of(kHomeBlocks);
     customGear = [];
     levelHints = true;
@@ -1185,13 +1187,68 @@ class FitState extends FitCore
       weekdays: reminderWeekdays,
       skipToday: trainedToday,
       againMinutes: trainAgainMin,
-      restOn: (day) => daysOff.containsKey(dayIdOf(day)) || (rotating && rotationRestOn(day)) || ((dayPick?.isRest ?? false) && daysBetween(day, todayDate()) == 0),
+      restOn: (day) => daysOff.containsKey(dayIdOf(day)) || (rotating && rotationRestOn(day)) || (dayPickOn(day)?.isRest ?? false) || (movedOn(day) && !trainsOn(day)),
+      trainOn: (day) => (dayPickOn(day) != null || movedOn(day)) && trainsOn(day),
     );
   }
 
   SplitDay? get activeSplit => dayPick ?? (todayRoutine == null && !rotating ? todaySplit : null);
 
-  bool trainsOn(DateTime day) => routineOn(day) != null || (!rotating && !(splitOn(day)?.isRest ?? true));
+  @override
+  bool _routineRules(DateTime day) => rotating || routinesOn(day).isNotEmpty;
+
+  SplitDay workPlannedOn(DateTime day) {
+    final pick = dayPickOn(day);
+    if (pick != null) return pick;
+    if (!_routineRules(day)) return weekPlanOn(day) ?? SplitDay.rest;
+    final all = [for (final r in routinesOn(day)) for (final s in routineSlots(r)) s.ex];
+    return SplitDay(
+      muscles: {for (final e in all) if (countsForMuscles(e.id)) e.primary}.toList(),
+      sports: {for (final e in all) if (isCardio(e.id) || kindOf(e) == 'sport') e.id}.toList(),
+    );
+  }
+
+  DateTime? moveTarget(SplitDay plan, SplitDay instead) {
+    if (rotating || plan.isRest || plan.sameWork(instead)) return null;
+    final today = todayDate();
+    final routines = dayPick == null && routinesOn(today).isNotEmpty;
+    return [for (var i = 1; i <= 6; i++) shiftDays(today, i)].where((d) {
+      if (dayOffOn(d) != null) return false;
+      return !trainsOn(d) || (!routines && routinesOn(d).isEmpty && workPlannedOn(d).sameWork(instead));
+    }).firstOrNull;
+  }
+
+  void swapToday(SplitDay instead, {DateTime? planTo}) {
+    final today = todayDate();
+    final plan = workPlannedOn(today);
+    final routines = dayPick == null && !rotating ? [...pendingPlanOn(today)] : const <Routine>[];
+    if (planTo != null) {
+      for (final r in routines) {
+        moveRoutineDay(r.id, today, planTo);
+      }
+      if (routines.isEmpty && !plan.isRest) _setDate(planTo, plan);
+    }
+    _setDate(today, instead);
+    _splitChanged();
+  }
+
+  List<Routine> pendingPlanOn(DateTime day) {
+    final done = {for (final s in sessionsOn(day)) s.routineId};
+    return [for (final r in routinesOn(day)) if (!done.contains(r.id)) r];
+  }
+
+  bool didOtherThanPlanned(SplitDay did) {
+    final today = todayDate();
+    if (did.muscles.isEmpty || dayPick != null) return false;
+    final routines = routinesOn(today);
+    return routines.isNotEmpty && pendingPlanOn(today).length == routines.length && !did.sameWork(workPlannedOn(today));
+  }
+
+  bool trainsOn(DateTime day) {
+    final pick = dayPickOn(day);
+    if (pick != null) return !pick.isRest;
+    return routineOn(day) != null || (!rotating && !(splitOn(day)?.isRest ?? true));
+  }
 
   @override
   void _planChanged() {
