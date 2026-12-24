@@ -3582,7 +3582,9 @@ class _BalanceCardState extends State<_BalanceCard> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final data = fit.structuralBalance;
     if (data == null) return const SizedBox.shrink();

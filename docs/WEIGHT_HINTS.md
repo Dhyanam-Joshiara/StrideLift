@@ -52,6 +52,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 | Looked at | One point | Two points |
 |---|---|---|
 | Sleep, average of the last 2 nights | 1 hour or more below your usual | 2 hours or more below your usual, or under 5 hours |
+| Last night rated Bad or Awful, whatever the hours | yes, unless the hours already count | |
 | Energy today (five faces, one tap), otherwise mood today, otherwise yesterday | Low | Awful (today only) |
 | "Tired" or "sore" chosen with your mood | yes | |
 | Recovery of the muscle | below 40 percent | below 20 percent |
@@ -62,6 +63,8 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 - **0 points:** the normal rules above.
 - **1 point:** same as last time.
 - **2 or more:** one step lighter. If one step is more than 15 percent, the weight stays and each set gets 2 reps less.
+
+**A night is more than its hours.** A night you rated Bad or Awful is a bad night, and the card never calls such sleep fine. The advice card on Home follows the same rule: "Slept well" needs 7 hours or more, a rating of Okay or better, and no "Woke up often" or "Nightmares". Without a rating only the hours are said, for example "7h 50m of sleep".
 
 **Your usual sleep** is the middle value of the nights 3 to 30 days ago, if at least 5 are known. Until then 7 hours is used, and the card says so.
 

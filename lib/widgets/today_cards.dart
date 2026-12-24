@@ -3,6 +3,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../screens/run_screen.dart';
+import '../screens/wellness_screen.dart' show hoursText;
 import '../services/run_tracker.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -14,7 +15,10 @@ import 'ui_kit.dart';
 
 String coachReasonText(CoachReason r) => switch (r) {
       CoachReason.shortSleep => t.coachShortSleep,
+      CoachReason.badNight => t.coachBadNight,
       CoachReason.goodSleep => t.coachGoodSleep,
+      CoachReason.sleptFor => t.coachSleptFor(_slept()),
+      CoachReason.sleptBroken => t.coachSleptBroken(_slept()),
       CoachReason.lowMood => t.coachLowMood,
       CoachReason.tiredMuscles => t.coachTiredMuscles,
       CoachReason.freshMuscles => t.coachFreshMuscles,
@@ -26,11 +30,15 @@ String coachReasonText(CoachReason r) => switch (r) {
       CoachReason.hardWeek => t.coachHardWeek,
     };
 
+String _slept() => hoursText(fit.sleepHoursOn(todayDate()) ?? 0);
+
 class CoachCard extends StatelessWidget {
   const CoachCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final coach = fit.coach;
     if (coach == null) return const SizedBox.shrink();

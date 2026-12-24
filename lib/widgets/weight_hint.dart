@@ -5,7 +5,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/next_set_advice.dart';
-import '../screens/wellness_screen.dart' show MoodPicker, hoursText;
+import '../screens/wellness_screen.dart' show MoodPicker, hoursText, sleepWord;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -64,6 +64,7 @@ String hintFactText(String id, NextSetAdvice a, AdviceFact f) {
             ? t.factSleptLessAvg(slept, usual)
             : t.factSleptLess(slept, usual),
     AdviceFactKind.sleptFine => t.factSleptFine(slept),
+    AdviceFactKind.badNight => t.factBadNight(sleepWord(f.a.round())),
     AdviceFactKind.lowEnergy => t.factLowEnergy,
     AdviceFactKind.goodEnergy => t.factGoodEnergy,
     AdviceFactKind.lowMood => t.factLowMood,

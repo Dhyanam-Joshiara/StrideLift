@@ -24,6 +24,8 @@ String moodWord(int v) => switch (v) {
       _ => t.wellMood5,
     };
 
+String sleepWord(int v) => v == 2 ? t.sleepRatedBad : moodWord(v);
+
 IconData moodIcon(int v, {bool fill = false}) => switch (v) {
       1 => fill ? PhosphorIconsFill.smileyXEyes : PhosphorIconsRegular.smileyXEyes,
       2 => fill ? PhosphorIconsFill.smileySad : PhosphorIconsRegular.smileySad,
@@ -67,10 +69,11 @@ String hoursText(double hours) {
 }
 
 class MoodPicker extends StatelessWidget {
-  const MoodPicker({super.key, required this.value, required this.onPick});
+  const MoodPicker({super.key, required this.value, required this.onPick, this.word = moodWord});
 
   final int? value;
   final ValueChanged<int> onPick;
+  final String Function(int v) word;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +84,7 @@ class MoodPicker extends StatelessWidget {
           child: Semantics(
             button: true,
             selected: value == i,
-            label: moodWord(i),
+            label: word(i),
             child: Pressable(
               scale: 0.88,
               onTap: () {
@@ -96,7 +99,7 @@ class MoodPicker extends StatelessWidget {
                   ExcludeSemantics(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text(moodWord(i),
+                      child: Text(word(i),
                           maxLines: 1,
                           style: AppTheme.f(11.5,
                               weight: FontWeight.w700, color: value == i ? gc.text : gc.textSecondary)),
@@ -252,7 +255,7 @@ class WellnessScreen extends StatelessWidget {
               Text(
                   [
                     '${at(e.bed)} – ${at(e.wake)}',
-                    if (e.quality != null) moodWord(e.quality!),
+                    if (e.quality != null) sleepWord(e.quality!),
                     ...e.tags.map(sleepTagName),
                   ].join(' · '),
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
@@ -389,7 +392,9 @@ class _BedReminder extends StatelessWidget {
   const _BedReminder();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     String clock(int m) => TimeOfDay(hour: m ~/ 60, minute: m % 60).format(context);
     final at = fit.bedMinute;
@@ -451,7 +456,9 @@ class WellnessChart extends StatelessWidget {
   final int days;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final now = todayDate();
     final all = [for (var i = days - 1; i >= 0; i--) shiftDays(now, -i)];
@@ -643,7 +650,7 @@ class _SleepSheetState extends State<SleepSheet> {
       const SizedBox(height: 14),
       Text(t.wellQuality, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
       const SizedBox(height: 8),
-      MoodPicker(value: _quality, onPick: (v) => setState(() => _quality = v == _quality ? null : v)),
+      MoodPicker(word: sleepWord, value: _quality, onPick: (v) => setState(() => _quality = v == _quality ? null : v)),
       const SizedBox(height: 14),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final tag in {...kSleepTags, ...fit.ownSleepTags, ..._tags})
