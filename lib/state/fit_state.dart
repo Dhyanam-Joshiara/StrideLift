@@ -15,6 +15,7 @@ import '../catalog/exercise_catalog.dart';
 import '../catalog/movements.dart';
 import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
+import '../models/evening.dart';
 import '../models/exercise.dart';
 import '../models/food_pack.dart';
 import '../models/gym_pass.dart';
@@ -1397,6 +1398,7 @@ class FitState extends FitCore
     return routines.isNotEmpty && pendingPlanOn(today).length == routines.length && !did.sameWork(workPlannedOn(today));
   }
 
+  @override
   bool trainsOn(DateTime day) {
     final pick = dayPickOn(day);
     if (pick != null) return !pick.isRest;

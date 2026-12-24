@@ -60,6 +60,8 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 | "Tired", "Sore", "Pain" or "Slept badly" chosen with your mood ("Slept badly" only if no night is logged, so a night never counts twice) | yes | |
 | Recovery of the muscle. If you said how it feels, your answer counts ([how](RECOVERY.md)) | below 40 percent, or "Sore" | below 20 percent, or "Very sore" |
 | Run or sport in the last days, for leg exercises. Not used if you said how the muscle feels | a lot | |
+| Hard training days in a row (lifting, runs, harder sports) | | 6 or more |
+| Much more training than usual in the last days | yes, unless the row already counts | |
 | Body weight, last 3 weeks | falling 1 percent a week or more | |
 | Food yesterday, against your goal | 50 to 70 percent | |
 
@@ -67,7 +69,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 - **1 point:** same as last time.
 - **2 or more:** one step lighter. If one step is more than 15 percent, the weight stays and each set gets 2 reps fewer.
 
-**A night is more than its hours.** A night you rated Bad or Awful is a bad night, and the card never calls such sleep fine. The advice card on Home follows the same rule: "Slept well" needs 7 hours or more, a rating of Okay or better, and no "Woke up often" or "Nightmares". Without a rating only the hours are said, for example "7h 50m of sleep".
+**A night is more than its hours.** A night you rated Bad or Awful is a bad night, and the card never calls such sleep fine. The [ready score](READY.md) on Home uses the same points, so the two never disagree. It follows the same rule for words: "Slept well" needs 7 hours or more, a rating of Okay or better, and no "Woke up often" or "Nightmares". Without a rating only the hours are said, for example "7h 50m of sleep".
 
 **Your usual sleep** is the middle value of the nights 3 to 30 days ago, if at least 5 are known. Until then 7 hours is used, and the card says so.
 

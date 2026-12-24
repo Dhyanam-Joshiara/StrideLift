@@ -5,6 +5,7 @@ mixin ReadyState on NextSetState, CycleState, EveningState {
 
   SplitDay? get activeSplit;
 
+  @override
   SplitDay workPlannedOn(DateTime day);
 
   DateTime? moveTarget(SplitDay plan, SplitDay instead);

@@ -152,7 +152,7 @@ void main() {
       expect(fit.patternNight, 8);
       final p = fit.patterns.firstWhere((p) => p.kind == PatternKind.sleepLift);
       expect(p.result.gap, SideGap.more);
-      expect(patternText(p), matches(r'^After 8h 0m of sleep or more you lift [5-8] % more$'));
+      expect(patternText(p), matches(r'^After 8h 0m of sleep or more you lift [5-8]% more$'));
     });
 
     test('someone who does not is told that it is the same', () {

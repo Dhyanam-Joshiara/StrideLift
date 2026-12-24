@@ -13,6 +13,7 @@ import '../l10n/l10n.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
 import '../screens/cycle_screen.dart';
+import '../screens/evening_screen.dart';
 import '../screens/compare_screen.dart';
 import '../screens/exercise_detail_screen.dart';
 import '../screens/exercises_screen.dart';
@@ -77,6 +78,7 @@ import '../services/motivation.dart';
 import '../services/server/server_link.dart';
 import '../services/social/social.dart';
 import '../services/supplement_reminder.dart';
+import '../services/evening_reminder.dart';
 import '../services/well_reminders.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -166,6 +168,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     Motivation.instance.onOpen = _openFromNudge;
     fit.wireWellReminders();
     WellReminders.instance.onLogSleep = _logSleep;
+    EveningReminder.instance.onOpen = _openEvening;
     IdleCheck.instance.listen(fit.answerIdle);
     if (kIsWeb) {
       ServerLink.instance.onRemote = _remoteChanged;
@@ -186,6 +189,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       await SupplementReminder.instance.takePending();
       await fit.wellRemindersOnOpen();
       if (await WellReminders.instance.launchedToLogSleep()) _logSleep();
+      if (await EveningReminder.instance.launched()) _openEvening();
       await fit.checkIdle();
       final nudged = await Motivation.instance.launchPage();
       if (nudged != null) _openFromNudge(nudged);
@@ -199,6 +203,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     if (!mounted || !fit.onboarded || fit.isSessionActive) return;
     if (fit.route != 'wellness') fit.goWellness();
     showSleepSheet(context);
+  }
+
+  void _openEvening() {
+    if (!mounted || !fit.onboarded || fit.isSessionActive) return;
+    if (fit.route != 'evening') fit.goEvening();
   }
 
   void _openFromWidget(String route) {
@@ -939,6 +948,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const EnergyPlanScreen();
       case 'wellness':
         return const WellnessScreen();
+      case 'evening':
+        return const EveningScreen();
       case 'cycle':
         return const CycleScreen();
       case 'lifestyle' when !fit.knownUnderAge:

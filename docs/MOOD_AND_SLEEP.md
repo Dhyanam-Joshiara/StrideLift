@@ -45,7 +45,7 @@ Every answer from earlier versions still exists and is shown in old entries. An 
 |---|---|
 | Tired, Sore, Pain, Slept badly (mood) | Count as "tired" for the [next weight](WEIGHT_HINTS.md). "Slept badly" counts only when no night is logged, so one bad night is not counted twice |
 | Unwell (mood) | Counts as a sick day for the next weight |
-| Woke up often, Nightmares, Mosquitoes, Child was awake (sleep) | The advice card does not say "Slept well" for that night |
+| Woke up often, Nightmares, Mosquitoes, Child was awake (sleep) | The [ready score](READY.md) does not say "Slept well" for that night |
 | Alcohol (sleep) | Fills in the evening before in [Lifestyle](LIFESTYLE.md), if you use it |
 | Energised, Proud, Had fun, Slept well, Relaxed | Grouped as "good" in the code. Nothing uses this yet |
 

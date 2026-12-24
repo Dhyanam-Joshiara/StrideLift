@@ -43,6 +43,7 @@ The page compares the night and the mood after days with a Yes and after days wi
 
 - It speaks only after **8 days on each side** for which the next night or mood is known.
 - Sleep differs when the gap is at least 20 minutes, mood when it is at least 0.4 of a step. The gap must also be at least twice its standard error, a usual measure for how much an average jumps around by chance.
+- The comparing is shared with [What works for you](READY.md#what-works-for-you), in `lib/models/two_sides.dart`.
 - Four answers are possible: less, more, about the same, or "went up and down too much to say".
 - Both averages and the number of days stand below, and "Something else can be the reason."
 - Masturbation is only noted. It is never compared, and the app says nowhere that it helps or harms.
