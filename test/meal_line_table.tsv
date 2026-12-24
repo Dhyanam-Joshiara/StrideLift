@@ -1,0 +1,147 @@
+2 roti, 1 katori dal, curd	roti*2; plain-dal*1; dahi*1
+2 roti 1 dal 1 curd	roti*2; plain-dal*1; dahi*1
+roti 2	roti*2
+roti 2 dal 1	roti*2; plain-dal*1
+2x roti	roti*2
+roti x2	roti*2
+two rotis	roti*2
+do roti aur ek katori dal	roti*2; plain-dal*1
+teen idli	idli*3
+ek banana	banana*1
+a banana	banana*1
+an apple	apple*1
+half plate rice	steamed-rice*0.75
+aadha katori dal	plain-dal*0.5
+dedh roti	roti*1.5
+1/2 cup curd	dahi*0.5
+½ katori sabji mix	?
+1 1/2 katori dal	plain-dal*1.5
+1½ roti	roti*1.5
+2.5 idli	idli*2.5
+one and a half roti	roti*1.5
+half a banana	banana*0.5
+200g paneer	paneer=200
+200 g paneer	paneer=200
+200 gm paneer	paneer=200
+paneer 200 gram	paneer=200
+0.5 kg chicken breast	cooked-chicken-breast=500
+200 ml milk	whole-milk=200
+1 l water	water=1000
+1.5 litre water	water=1500
+250ml toned milk	toned-milk=250
+1 glass milk	whole-milk*1
+2 cups chai	masala-chai*2
+1 cup coffee	filter-coffee*1
+1 bowl poha	poha*1
+1 plate idli	idli*3
+2 plate poha	poha*3
+1 spoon ghee	ghee*1
+2 tsp sugar	sugar*2
+1 tbsp peanut butter	peanut-butter*1
+2 chammach chini	sugar*2
+1 handful almonds	almonds*1
+ek mutthi peanuts	peanuts*1
+1 pinch salt	salt*1
+1 scoop vanilla ice cream	vanilla-ice-cream*1
+2 slices bread	bread*2
+1 piece gulab jamun	gulab-jamun*1
+2 pcs samosa	samosa*2
+3 small idli	idli*2.25
+1 large banana	banana*1.5
+1 medium apple	apple*1
+10 almonds	almonds*10
+5 cashews	cashew*5
+dal tadka	dal-tadka*1
+2 aloo paratha	aloo-paratha*2
+aloo paratha with curd	d:paratha-dahi*1
+dal chawal	d:dal-chawal*1
+rajma chawal 1 plate	d:rajma-chawal*1
+chole bhature	d:chole-bhature*1
+roti with ghee	roti-ghee*1
+2 roti with ghee	roti-ghee*2
+chai without sugar	chai-no-sugar*1
+coffee with milk	d:coffee-milk*1
+masala dosa	masala-dosa*1
+2 plain dosa and sambar	plain-dosa*2; sambar*1
+idli sambar	d:idli-sambar*1
+4 idli sambar	d:idli-sambar*4
+4 idli and sambar	idli*4; sambar*1
+poha and chai	poha*1; masala-chai*1
+roti and sabzi	d:roti-sabzi*1
+2 roti and sabzi	roti*2; aloo-sabzi*1
+paneer butter masala and 2 naan	paneer-butter-masala*1; naan*2
+egg bhurji with 2 pav	egg-bhurji*1; dinner-roll*2
+2 boiled eggs	boiled-egg*2
+3 eggs	boiled-egg*3
+anda 2	boiled-egg*2
+egg white 4	egg-white*4
+oats with milk and banana	cooked-oats*1; whole-milk*1; banana*1
+peanut butter toast	peanut-butter*1; toast*1
+2 toast peanut butter	toast*2; peanut-butter*1
+rice dal roti	steamed-rice*1; plain-dal*1; roti*1
+poha chai banana	poha*1; masala-chai*1; banana*1
+two roti one bowl dal and curd	roti*2; plain-dal*1; dahi*1
+i had two roti one katori dal and some salad	roti*2; plain-dal*1; d:mixed-salad*1
+I ate a bowl of rice and fish curry for lunch	@lunch steamed-rice*1; @lunch fish-curry*1
+for dinner 2 roti and palak paneer	@dinner roti*2; @dinner palak-paneer*1
+breakfast: poha, chai	@breakfast poha*1; @breakfast masala-chai*1
+lunch - 3 roti, rajma	@lunch roti*3; @lunch rajma*1
+poha for breakfast, 2 roti for dinner	@breakfast poha*1; @dinner roti*2
+breakfast upma dinner khichdi	@breakfast upma*1; @dinner khichdi*1
+evening snack samosa	@snacks samosa*1
+snacks: 1 samosa and chai	@snacks samosa*1; @snacks masala-chai*1
+nashte me 2 idli	@breakfast idli*2
+2 daal chaawal	d:dal-chawal*2
+chapati 3 sabji	roti*3; aloo-sabzi*1
+pakoda 4	onion-pakora*4
+pani puri 6	pani-puri*6
+golgappe 8	pani-puri*8
+parantha and dahee	paratha*1; dahi*1
+idly vada	idli*1; medu-vada*1
+panner bhurji	paneer-bhurji*1
+chiken briyani	chicken-biryani*1
+sambhar rice	sambar*1; steamed-rice*1
+chowmein	?
+vegetable biryani with raita	veg-biryani*1; raita*1
+chicken curry rice	chicken-curry*1; steamed-rice*1
+butter chicken 1 bowl with 2 butter naan	butter-chicken*1; butter-naan*2
+kheer 1 katori	kheer*1
+2 ladoo	besan-ladoo*2
+jalebi 100g	jalebi=100
+nimbu pani	nimbu-pani*1
+1 glass lassi	sweet-lassi*1
+mango lassi 1 glass	mango-lassi*1
+buttermilk 2 glass	chaas*2
+sprouts salad	sprouts-salad*1
+100g chicken, 1 bowl rice, salad	cooked-chicken-breast=100; steamed-rice*1; d:mixed-salad*1
+chicken breast 200g + brown rice 150g + broccoli	cooked-chicken-breast=200; steamed-brown-rice=150; broccoli*1
+4 egg whites & 2 whole eggs	egg-white*4; boiled-egg*2
+whey protein 1 scoop	?
+black coffee	espresso*1
+green tea	green-tea*1
+2 marie biscuit	?
+maggi 1 bowl	ramen-noodles*1
+mess food	?
+veg thali	d:veg-thali*1
+2 methi thepla with achar	methi-thepla*2; lemon-pickle*1
+curd rice and pickle	curd-rice*1; lemon-pickle*1
+3 puri aloo sabzi halwa	puri*3; aloo-sabzi*1; sooji-halwa*1
+dhokla 4 with green chutney	dhokla*4; mint-chutney*1
+besan chilla 2, mint chutney 1 spoon	besan-chilla*2; mint-chutney*1
+2-3 roti	roti*3
+roti, 2	roti*2
+2% milk	2-milk*1
+ROTI, DAL!!	roti*1; plain-dal*1
+2 roti 🍛 1 dal 😋	roti*2; plain-dal*1
+🔥🔥🔥	
+asdfgh qwerty	?
+kuch bhi	?
+123	
+,,, ;;; ...	
+2 रोटी, 1 कटोरी दाल	roti*2; plain-dal*1
+दो रोटी और दही	roti*2; dahi*1
+bhindi sabzi and 2 roti	bhindi-masala*1; roti*2
+gobhi ki sabji	aloo-gobi*1
+subah 2 idli	@breakfast idli*2
+dahi vada	?
+raat ko dal chawal khaya	@dinner d:dal-chawal*1

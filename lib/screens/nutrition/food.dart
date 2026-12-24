@@ -58,6 +58,7 @@ class _AddFoodSheet extends StatefulWidget {
 class _AddFoodSheetState extends State<_AddFoodSheet> {
   final _query = TextEditingController();
   final _focus = FocusNode();
+  final _line = _LineFinder();
   FoodCat? _cat;
   String? _group;
   bool _dishes = false;
@@ -102,6 +103,23 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       fit.removeEntry(id);
     }
     setState(() => _added.removeAt(i));
+  }
+
+  Future<void> _checkLine(String text) async {
+    _focus.unfocus();
+    final logged = await showMealLineSheet(context, text, widget.meal);
+    if (logged == null || logged.isEmpty || !mounted) return;
+    for (final (e, amount) in logged) {
+      _keepGoing(e.name, amount, [e]);
+    }
+    final ids = {for (final (e, _) in logged) e.id};
+    showNotchToast(context, t.mealLineLogged(logged.length),
+        icon: PhosphorIconsFill.forkKnife, accent: context.gc.accent, action: t.undo, onTap: () {
+      for (final id in ids) {
+        fit.removeEntry(id);
+      }
+      if (mounted) setState(() => _added.removeWhere((a) => a.ids.any(ids.contains)));
+    });
   }
 
   Future<void> _open(FoodItem f, {bool more = false}) async {
@@ -421,7 +439,8 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
         for (final r in fitDishes) _recipeRow(r),
       ],
     ];
-    final nothing = browsing && recipes.isEmpty && dishes.isEmpty && mine.isEmpty && found.isEmpty;
+    final line = picking || _cat != null || _dishes || grouped ? null : _line.read(q);
+    final nothing = line == null && browsing && recipes.isEmpty && dishes.isEmpty && mine.isEmpty && found.isEmpty;
     return _sheetSlivers(
       heightFactor: 0.92,
       controller: _scroll,
@@ -431,11 +450,14 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       const SizedBox(height: 14),
       Row(children: [
         Expanded(
-          child: _SearchInput(
+          child: _LineHints(
             controller: _query,
-            focus: _focus,
-            hint: t.searchFoodsHint,
-            onChanged: (_) => setState(() {}),
+            builder: (hint) => _SearchInput(
+              controller: _query,
+              focus: _focus,
+              hint: hint,
+              onChanged: (_) => setState(() {}),
+            ),
           ),
         ),
         const SizedBox(width: 8),
@@ -446,6 +468,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
           child: Icon(PhosphorIconsBold.plus, size: 19, color: gc.text),
         ),
       ]),
+      if (line != null) ...[const SizedBox(height: 14), _LineRow(line: line, onTap: () => _checkLine(q))],
       if (_added.isNotEmpty) ...[const SizedBox(height: 14), _addedCard(gc)],
       if (q.isEmpty || _cat != null || _dishes || grouped) ...[const SizedBox(height: 14), _cats(gc)],
       if (fit.aiOn && fit.showEnergy && q.isEmpty && _cat == null && !grouped && !_dishes) ...[
@@ -533,7 +556,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
             ],
           ]),
         ),
-      if (q.isNotEmpty && !nothing)
+      if (q.isNotEmpty && !nothing && line == null)
         Padding(
           padding: const EdgeInsets.only(top: 14),
           child: Center(child: LinkButton(t.createFoodNamed(q), onTap: () => _create(q))),
@@ -556,7 +579,7 @@ class _SearchInput extends StatelessWidget {
   const _SearchInput({required this.controller, required this.focus, required this.hint, required this.onChanged});
 
   final TextEditingController controller;
-  final FocusNode focus;
+  final FocusNode? focus;
   final String hint;
   final ValueChanged<String> onChanged;
 
@@ -564,9 +587,9 @@ class _SearchInput extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return Container(
-      height: 48,
+      constraints: const BoxConstraints(minHeight: 48),
       padding: const EdgeInsets.only(left: 16, right: 6),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(24)),
       child: Row(children: [
         Icon(PhosphorIconsBold.magnifyingGlass, size: 16, color: gc.textSecondary),
         const SizedBox(width: 10),
@@ -576,6 +599,9 @@ class _SearchInput extends StatelessWidget {
             focusNode: focus,
             onChanged: onChanged,
             textInputAction: TextInputAction.search,
+            keyboardType: TextInputType.text,
+            minLines: 1,
+            maxLines: 3,
             style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text),
             cursorColor: gc.accent,
             decoration: InputDecoration(
