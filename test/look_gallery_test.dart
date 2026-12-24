@@ -12,11 +12,17 @@ import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/theme/ground_tone.dart';
 import 'package:gymmane/widgets/look/bib_card.dart';
 import 'package:gymmane/widgets/look/big_clock.dart';
+import 'package:gymmane/widgets/look/big_face.dart';
 import 'package:gymmane/widgets/look/ground.dart';
 import 'package:gymmane/widgets/look/lanes.dart';
+import 'package:gymmane/widgets/look/laps.dart';
 import 'package:gymmane/widgets/look/line_track.dart';
+import 'package:gymmane/widgets/look/loads.dart';
 import 'package:gymmane/widgets/look/look_icon.dart';
 import 'package:gymmane/widgets/look/look_kit.dart';
+import 'package:gymmane/widgets/look/run_line_chart.dart';
+import 'package:gymmane/widgets/look/sign_card.dart';
+import 'package:gymmane/widgets/look/thali.dart';
 import 'package:gymmane/widgets/look/week_lines.dart';
 
 Future<void> loadLookFonts() async {
@@ -60,6 +66,37 @@ BibCard _bib({int? number = 38, String title = 'Chest and arms', bool quiet = fa
 Widget _apart(List<Widget> children) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [for (final c in children) Padding(padding: const EdgeInsets.only(bottom: 14), child: c)]);
+
+const _months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+String _clock(double sec) => '${sec ~/ 60}:${(sec % 60).round().toString().padLeft(2, '0')}';
+
+String _kg(double kg) => '${kg.toStringAsFixed(kg == kg.roundToDouble() ? 0 : 1)} kg';
+
+ChartLine _five([List<double?> v = const [2110, 2060, 2020, 1970, 1935, 1865]]) =>
+    ChartLine(values: v, write: _clock, name: '5 km, faster is higher', icon: LookIcons.stopwatch, lowIsGood: true);
+
+ChartLine _bench([List<double?> v = const [58, 60, 60, 61.7, 63.3, 66.7]]) =>
+    ChartLine(values: v, write: _kg, name: 'Bench press', kind: LineKind.lift, icon: LookIcons.barbell);
+
+ThaliFood _dish(String slug, [ThaliKind kind = ThaliKind.bowl]) =>
+    ThaliFood(id: slug, name: slug, image: AssetImage('assets/food/$slug.webp'), kind: kind);
+
+final _dishes = [
+  _dish('roti', ThaliKind.bread),
+  _dish('dal-tadka'),
+  _dish('dahi'),
+  _dish('palak-paneer'),
+  _dish('steamed-rice'),
+  _dish('banana', ThaliKind.piece),
+  _dish('rajma'),
+  _dish('poha'),
+  _dish('apple', ThaliKind.piece),
+  _dish('aloo-gobi'),
+];
+
+Widget _on(GroundTone tone, Widget child) => ColoredBox(
+    color: tone.color, child: Padding(padding: const EdgeInsets.all(16), child: DefaultTextStyle.merge(style: TextStyle(color: tone.text), child: child)));
 
 final Map<String, WidgetBuilder> lookGallery = {
   'ground': (context) => _apart([
@@ -190,6 +227,73 @@ final Map<String, WidgetBuilder> lookGallery = {
         ),
       ),
 
+  'chart': (context) => _apart([
+        _on(
+          GroundTone.track,
+          RunLineChart(
+            labels: _months,
+            lines: [_five()],
+            said: 'Best 5 km from 35:10 in July to 31:05 in December',
+            tone: GroundTone.track,
+            goal: const ChartGoal(value: 1740, title: 'Goal 29:00', detail: 'in 4 to 8 weeks', onTap: _tap),
+          ),
+        ),
+        _on(
+          GroundTone.track,
+          RunLineChart(
+            labels: _months,
+            lines: [_five(const [null, null, null, null, null, 1865])],
+            said: 'One run of 5 km, 31:05',
+            single: 'Your line starts here',
+            tone: GroundTone.track,
+          ),
+        ),
+        RunLineChart(labels: _months, lines: [_bench(const [66, null, null, 61, 62, 59])], said: 'Bench press with a gap'),
+        RunLineChart(labels: _months, lines: [_five(), _bench()], said: '5 km and bench press'),
+      ]),
+  'sign': (context) => _apart([
+        SignCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Next stop, 5 pm', style: AppTheme.f(15)),
+            DisplayScale(child: Text('Banana', style: AppTheme.f(30, weight: FontWeight.w800))),
+            Text('107 kcal, light before a run', style: AppTheme.f(15, weight: FontWeight.w600)),
+          ]),
+        ),
+      ]),
+  'thali': (context) => _on(
+        GroundTone.leaf,
+        _apart([
+          for (final n in [0, 1, 2, 3, 4, 5, 6, 10])
+            Thali(foods: _dishes.take(n).toList(), onAdd: _tap, addSaid: 'Add', onFood: (_) {}),
+          Thali(foods: _dishes.take(3).toList(), pale: true, onAdd: _tap, addSaid: 'Add'),
+          Thali(foods: [
+            _dishes[0],
+            _dishes[1],
+            const ThaliFood(id: 'own', name: 'My own dish'),
+            _dish('almond-milk', ThaliKind.beside),
+          ], onAdd: _tap, addSaid: 'Add'),
+        ]),
+      ),
+  'faces': (context) => _apart([
+        for (var v = 1; v <= 5; v++)
+          _on(GroundTone.mood(v), Center(child: BigFace(v))),
+        _on(GroundTone.track, const Center(child: BigFace(null, color: Colors.white))),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          for (var v = 1; v <= 5; v++) BigFace.disc(v, chosen: v == 4, size: v == 4 ? 56 : 50),
+        ]),
+      ]),
+  'laps': (context) => _apart(const [
+        Laps(weeks: 11, share: 0.6, title: '11 weeks in a row', summary: 'this week 3 of 4', onTap: _tap),
+        Laps(weeks: 0, share: 0.25, title: 'Your first week', summary: '1 of 4', foot: 'Three more close the lap.'),
+        Laps(weeks: 43, share: 1, title: '43 weeks in a row', summary: 'this week 4 of 4'),
+      ]),
+  'loads': (context) => _apart(const [
+        Loads(kg: 60, amount: '60 kg', span: 'in 30 days'),
+        Loads(kg: 300, amount: '300 kg', span: 'in 30 days'),
+        Loads(kg: 900, amount: '900 kg', span: 'in 30 days'),
+        Loads(kg: 5300, amount: '5.3 tonnes', span: 'in 30 days'),
+        Loads(kg: 48400, amount: '48.4 tonnes', span: 'in 30 days'),
+      ]),
   'line-run': (context) => LineTrack(
         ghost: const LineGhost('T'),
         now: ValueNotifier(const LineNow(at: 0.4, time: '2:26', below: '6:05 per km, faster', good: true, ghost: -0.08)),
