@@ -33,7 +33,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 ## Findings of the new user test of 1.8.0
 
-Two testers, four imaginary people, 23 December 2026. No crash. **None of these is changed yet: the owner picks.**
+Two testers, four imaginary people, 23 December 2026. No crash. **The owner picked all of them on 24 December. They are being fixed now.**
 
 | # | What | How bad |
 |---|---|---|
@@ -66,6 +66,8 @@ Two testers, four imaginary people, 23 December 2026. No crash. **None of these 
 | F27 | "3 new medals. All that effort added up" right after the first start | Low |
 | F28 | Screen readers: muscles on the drawing cannot be chosen, and some switches and buttons have no name | Medium |
 | F29 | About 25 confusing words, with better ones | Low |
+| F31 | "4 times a week" is already selected when a new person sets the weekly goal (was O3) | Low |
+| F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
 ## Version 1.9.0: picked, starts after 1.8.0
@@ -80,6 +82,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **None of these 
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | All 32 findings are fixed before 1.8.0 is published | Picked by the owner |
 | 23 Dec 2026 | Only one hint at a time in a workout: first the weight, then the missing part | Two cards at once are too much between sets |
 | 23 Dec 2026 | A part trained in the last 7 days is not called missing. Three times "Not now" means two quiet weeks | Helpful, not nagging |
 | 23 Dec 2026 | Automatic backups are on from the start, with a switch to turn them off | People who lose data never set anything up before |
@@ -114,12 +117,10 @@ Found, but not decided or not solved yet.
 |---|---|---|---|
 | O1 | Check | GPS runs, reminders, the rest alarm, the camera and Health Connect were never tested on a real phone by us. We only have automated tests and a browser | 1.0.0 |
 | O2 | Check | The strength card on Progress was not seen by the tester | 1.7.0 |
-| O3 | Change | "4 times a week" is already selected when a new person sets the weekly goal | 1.7.0 |
 | O4 | Decision | Friends, groups and chat are written but switched off. They need a free Firebase project ([how](FRIENDS_SETUP.md)) and a minimum age | 1.6.0 |
 | O5 | Check | Calorie values for kabaddi and kho kho are estimates from similar sports. The official table does not list them | 1.7.0 |
 | O6 | Limit | Totals for running shoes start at 0. Earlier kilometres cannot be entered | 1.7.0 |
 | O8 | Limit | Some spice values are estimates: mixes are calculated from typical recipes, and a few values come from product labels or a related spice. Sources are in `tools/indian_foods/spices_sources.tsv` | 1.8.0 |
-| O10 | Decision | Ready-made routines still contain barbell lifts for beginners. Only the app's own suggestions avoid them | 1.8.0 |
 | O12 | Check | Backups on a real phone: does Android bring the copy back after reinstalling from a file, does "Keep app data" show on Samsung, does the file picker open in the right folder, and Android 7 to 9 | 1.8.0 |
 | O13 | Limit | Backup files have no password. Anyone who can open the phone's files can read them | 1.8.0 |
 | O14 | Change | Rack Pull is listed under the front of the thigh and Step-down under the calf. Both look wrong | 1.8.0 |
