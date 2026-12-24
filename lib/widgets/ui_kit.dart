@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'rolling_text.dart';
+import 'look/look_icon.dart';
 import 'svg_icon.dart';
 
 const kSheetRadius = 28.0;
@@ -1374,8 +1375,10 @@ class Pill extends StatelessWidget {
     this.vPad = 8,
     this.fontSize = 13,
     this.icon,
+    this.look,
     this.onLongPress,
   });
+  final LookIconData? look;
   final String label;
   final Color bg;
   final Color fg;
@@ -1397,15 +1400,18 @@ class Pill extends StatelessWidget {
       scale: 0.94,
       child: Container(
         constraints: const BoxConstraints(minHeight: 40),
-        padding: EdgeInsetsDirectional.fromSTEB(icon == null ? hPad : hPad - 3, vPad, hPad, vPad),
+        padding: EdgeInsetsDirectional.fromSTEB(icon == null && look == null ? hPad : hPad - 3, vPad, hPad, vPad),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(100)),
         child: Align(
           widthFactor: 1,
           heightFactor: 1,
-          child: icon == null
+          child: icon == null && look == null
               ? text
               : Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(icon, size: fontSize - 1, color: fg.withValues(alpha: 0.75)),
+                  if (look case final look?)
+                    LookIcon(look, size: 20, color: fg, accent: fg)
+                  else
+                    Icon(icon, size: fontSize - 1, color: fg.withValues(alpha: 0.75)),
                   const SizedBox(width: 5),
                   text,
                 ]),

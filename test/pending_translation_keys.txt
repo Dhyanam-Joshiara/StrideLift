@@ -3112,6 +3112,9 @@ rivalSaidLevel
 rcStation
 rcFaster5k
 rcMixName
+lookDone
+lookNow
+lookOpen
 evTitle
 evRow
 evNotToday
@@ -3356,3 +3359,6 @@ lvSwitch
 lvSwitchHint
 misWalkAny
 misMore
+loadsAutos
+loadsRice
+loadsEach

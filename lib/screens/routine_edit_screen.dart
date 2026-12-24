@@ -17,6 +17,7 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/glass.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/look/look_icon.dart';
 import '../widgets/part_hints.dart';
 import '../widgets/progression_sheet.dart';
 import '../widgets/set_kind.dart';
@@ -359,10 +360,11 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   }
 
   Widget _filterChips(GymColors gc) {
-    Widget chip(String label, bool active, VoidCallback onTap) => Padding(
+    Widget chip(String label, bool active, VoidCallback onTap, {LookIconData? look}) => Padding(
           padding: const EdgeInsetsDirectional.only(end: 8),
           child: Pill(
             label: label,
+            look: look,
             bg: active ? gc.ember : gc.bgRaised2,
             fg: active ? gc.onEmber : gc.textSecondary,
             onTap: onTap,
@@ -388,7 +390,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         if (fit.customExercises.isNotEmpty || fit.exMineOnly)
           chip(t.mineOnly, fit.exMineOnly, fit.toggleMineFilter),
         for (final id in kFilterMuscles)
-          chip(muscleLabel(id), fit.exMuscleFilter == id, () => fit.setMuscleFilter(id)),
+          chip(muscleLabel(id), fit.exMuscleFilter == id, () => fit.setMuscleFilter(id), look: muscleLook(id)),
       ]),
     );
   }

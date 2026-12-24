@@ -1,0 +1,212 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
+import '../../theme/ground_tone.dart';
+import '../ui_kit.dart' show Pressable;
+import 'look_icon.dart';
+import 'look_kit.dart';
+
+class Ground extends StatefulWidget {
+  const Ground({
+    super.key,
+    required this.tone,
+    required this.top,
+    required this.sheet,
+    this.bridge,
+    this.lift = 68,
+    this.pinned,
+    this.scrolls = true,
+    this.controller,
+    this.bar,
+    this.sheetPadding,
+    this.inset = true,
+  });
+
+  final GroundTone tone;
+  final Widget top;
+  final Widget sheet;
+  final Widget? bridge;
+  final double lift;
+  final String? pinned;
+  final bool scrolls;
+  final ScrollController? controller;
+  final Widget? bar;
+  final EdgeInsetsGeometry? sheetPadding;
+  final bool inset;
+
+  @override
+  State<Ground> createState() => _GroundState();
+}
+
+class _GroundState extends State<Ground> {
+  static const _round = BorderRadius.vertical(top: Radius.circular(28));
+
+  final _head = GlobalKey();
+  final _past = ValueNotifier(false);
+
+  @override
+  void dispose() {
+    _past.dispose();
+    super.dispose();
+  }
+
+  bool _moved(ScrollNotification n) {
+    if (n.depth == 0 && n.metrics.axis == Axis.vertical) {
+      final head = _head.currentContext?.size?.height ?? 0;
+      _past.value = n.metrics.pixels > head - MediaQuery.paddingOf(context).top - 44;
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final tone = widget.tone;
+    final side = lookSide(context);
+    final still = lookStill(context);
+    final duration = Duration(milliseconds: still ? 0 : 220);
+    final safe = widget.inset ? MediaQuery.paddingOf(context).top : 0.0;
+    final head = AnimatedContainer(
+      key: _head,
+      duration: duration,
+      color: tone.color,
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(side, safe + 12, side, 16),
+      child: DefaultTextStyle.merge(style: TextStyle(color: tone.text), child: widget.top),
+    );
+    final bridge = widget.bridge;
+    final padding = widget.sheetPadding ?? EdgeInsets.fromLTRB(side, bridge == null ? 18 : 12, side, 24);
+    final sheet = bridge == null
+        ? AnimatedContainer(
+            duration: duration,
+            color: tone.color,
+            child: Container(
+              width: double.infinity,
+              padding: padding,
+              decoration: BoxDecoration(color: gc.bg, borderRadius: _round),
+              child: widget.sheet,
+            ),
+          )
+        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Stack(children: [
+              Positioned.fill(child: AnimatedContainer(duration: duration, color: tone.color)),
+              Positioned.fill(
+                top: widget.lift,
+                child: DecoratedBox(decoration: BoxDecoration(color: gc.bg, borderRadius: _round)),
+              ),
+              Padding(padding: EdgeInsets.symmetric(horizontal: side), child: bridge),
+            ]),
+            Padding(padding: padding, child: widget.sheet),
+          ]);
+    final pinned = widget.pinned;
+    final page = widget.scrolls
+        ? Stack(children: [
+            NotificationListener<ScrollNotification>(
+              onNotification: _moved,
+              child: SingleChildScrollView(
+                controller: widget.controller,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]),
+              ),
+            ),
+            if (pinned != null)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: _past,
+                  builder: (context, past, _) => IgnorePointer(
+                    child: ExcludeSemantics(
+                      child: AnimatedOpacity(
+                        opacity: past ? 1 : 0,
+                        duration: Duration(milliseconds: still ? 0 : 160),
+                        child: Container(
+                          color: tone.color,
+                          padding: EdgeInsets.fromLTRB(side, safe + 11, side, 11),
+                          child: Text(pinned,
+                              textAlign: TextAlign.center,
+                              style: AppTheme.f(17, weight: FontWeight.w700, color: tone.text, height: 1.25)),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ])
+        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, Expanded(child: sheet)]);
+    final bar = widget.bar;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: tone.color.computeLuminance() > 0.3 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+      child: ColoredBox(
+        color: gc.bg,
+        child: bar == null
+            ? page
+            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: page), GroundBar(child: bar)]),
+      ),
+    );
+  }
+}
+
+class GroundBar extends StatelessWidget {
+  const GroundBar({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final side = lookSide(context);
+    return Container(
+      padding: EdgeInsets.fromLTRB(side, 10, side, 12 + MediaQuery.paddingOf(context).bottom),
+      decoration: BoxDecoration(color: gc.barBg, border: Border(top: BorderSide(color: gc.border))),
+      child: child,
+    );
+  }
+}
+
+class GroundButton extends StatelessWidget {
+  const GroundButton({super.key, required this.tone, required this.label, required this.onTap, this.icon, this.look, this.text});
+
+  final GroundTone tone;
+  final String label;
+  final VoidCallback? onTap;
+  final IconData? icon;
+  final LookIconData? look;
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) {
+    final word = text;
+    final sign = look != null
+        ? LookIcon(look!, size: 21, color: tone.text, accent: tone.text == kInk ? kInk : kBib)
+        : icon != null
+            ? Icon(icon, size: 21, color: tone.text)
+            : null;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Pressable(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          padding: EdgeInsets.symmetric(horizontal: word == null ? 0 : 14, vertical: word == null ? 0 : 6),
+          decoration: BoxDecoration(color: tone.deep, borderRadius: BorderRadius.circular(22)),
+          child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+            ?sign,
+            if (sign != null && word != null) const SizedBox(width: 7),
+            if (word != null)
+              Flexible(
+                child: Text(word,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(15, weight: FontWeight.w700, color: tone.text)),
+              ),
+          ]),
+        ),
+      ),
+    );
+  }
+}

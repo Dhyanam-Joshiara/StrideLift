@@ -96,6 +96,7 @@ import '../widgets/steps_card.dart';
 import '../widgets/glass.dart';
 import '../widgets/health_cards.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/look/look_icon.dart';
 import '../widgets/start_countdown.dart';
 import '../widgets/ui_kit.dart';
 import 'desktop.dart';
@@ -1321,15 +1322,15 @@ class _NavBarState extends State<_NavBar> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _item(context, 0, PhosphorIconsRegular.house, PhosphorIconsFill.house, t.home, fit.goHome),
+                      _item(context, 0, LookIcons.home, t.home, fit.goHome),
                       fit.nutritionBeta
                           ? TourTarget('food',
-                              child: _item(context, 1, PhosphorIconsRegular.forkKnife, PhosphorIconsFill.forkKnife, t.navFood, _second))
-                          : _item(context, 1, PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell, t.exercises, _second),
+                              child: _item(context, 1, LookIcons.bowl, t.navFood, _second))
+                          : _item(context, 1, LookIcons.barbell, t.exercises, _second),
                       TourTarget('add', child: _fab(context)),
-                      _item(context, 2, PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp, t.progress,
+                      _item(context, 2, LookIcons.progress, t.progress,
                           fit.goProgress),
-                      _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
+                      _item(context, 3, null, t.profile.toUpperCase(),
                           fit.goSettings,
                           photo: fit.profilePhoto),
                     ],
@@ -1342,7 +1343,7 @@ class _NavBarState extends State<_NavBar> {
       );
   }
 
-  Widget _item(BuildContext context, int index, IconData icon, IconData iconFill, String label, VoidCallback onTap,
+  Widget _item(BuildContext context, int index, LookIconData? look, String label, VoidCallback onTap,
       {Uint8List? photo}) {
     final gc = context.gc;
     final selected = _selectedIndex == index;
@@ -1384,12 +1385,17 @@ class _NavBarState extends State<_NavBar> {
                 children: [
                   if (photo != null)
                     _TabPhoto(bytes: photo, on: v)
+                  else if (look != null)
+                    LookIcon(look,
+                        size: 23,
+                        color: Color.lerp(gc.textSecondary, gc.text, v),
+                        accent: Color.lerp(gc.textSecondary, gc.ember, v))
                   else
                     Stack(
                       alignment: Alignment.center,
                       children: [
-                        Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 23, color: gc.text)),
-                        Opacity(opacity: v, child: Icon(iconFill, size: 23, color: gc.text)),
+                        Opacity(opacity: 0.7 * (1 - v), child: Icon(PhosphorIconsRegular.userCircle, size: 23, color: gc.text)),
+                        Opacity(opacity: v, child: Icon(PhosphorIconsFill.userCircle, size: 23, color: gc.text)),
                       ],
                     ),
                   const SizedBox(height: 3),

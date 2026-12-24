@@ -13,6 +13,7 @@ import '../theme/app_theme.dart';
 import '../widgets/exercise_art.dart' show sportIcon;
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/look/look_icon.dart';
 import '../widgets/ui_kit.dart';
 
 final List<String> kLoggableSports = [
@@ -155,7 +156,10 @@ class _LogSportSheetState extends State<LogSportSheet> {
                 decoration: BoxDecoration(
                     color: id == _id ? gc.ember : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(loggableSportIcon(id), size: 17, color: id == _id ? gc.onEmber : gc.text),
+                  if (sportLook(id) case final look?)
+                    LookIcon(look, size: 20, accent: id == _id ? gc.onEmber : null, color: id == _id ? gc.onEmber : null)
+                  else
+                    Icon(loggableSportIcon(id), size: 20, color: id == _id ? gc.onEmber : gc.text),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(t.catalogName(id, fit.exerciseById(id)?.name ?? id),
