@@ -4,6 +4,16 @@ const kTrack = Color(0xFF1B49D8);
 const kBib = Color(0xFFFFC933);
 const kInk = Color(0xFF0B1220);
 const kLaneLine = Color(0x47FFFFFF);
+const kTrackDeep = Color(0xFF0F2F96);
+const kTrackSoft = Color(0xFFDCE5FF);
+const kTartan = Color(0xFFA93A1E);
+const kTartanDeep = Color(0xFF7F2A14);
+const kTartanSoft = Color(0xFFFFE1D8);
+const kLeaf = Color(0xFF0B5F43);
+const kLeafDeep = Color(0xFF07432F);
+const kLeafSoft = Color(0xFFCFEFE2);
+const kBibDeep = Color(0xFFE3AE16);
+const kBibSoft = Color(0xFF3B2E00);
 
 @immutable
 class GymColors extends ThemeExtension<GymColors> {
@@ -230,4 +240,17 @@ class GymColors extends ThemeExtension<GymColors> {
 
 extension GymColorsX on BuildContext {
   GymColors get gc => Theme.of(this).extension<GymColors>()!;
+}
+
+extension LookColors on GymColors {
+  bool get bright => bg.computeLuminance() > 0.4;
+  Color get go => kBib;
+  Color get onGo => kInk;
+  Color get liftLine => accent;
+  Color get liftOpen => bright ? const Color(0xFFC5D3F3) : bgRaised2;
+  Color get runLine => kBib;
+  Color get runOpen => bright ? const Color(0xFFFFFFFF) : bgRaised2;
+  Color? get runEdge => bright ? kInk : null;
+  Color get iconSolid => bright ? kTrack : kBib;
+  Color get barBg => bright ? const Color(0xFFFFFFFF) : (bg == const Color(0xFF000000) ? const Color(0xFF0B111C) : const Color(0xFF101A2B));
 }
