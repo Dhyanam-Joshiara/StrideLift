@@ -84,7 +84,7 @@ Asked for on 24 December 2026.
 | 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear ([all answers](MOOD_AND_SLEEP.md)) | Built, waiting for the full test |
 | 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming ([how](RECOVERY.md)) | Built, waiting for the full test |
 | 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
-| 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time are built ([how](GOALS.md)). Missions and levels are built too ([how](MISSIONS.md)). Ready score, patterns and evening minute are being built |
+| 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time are built ([how](GOALS.md)). Missions and levels are built too ([how](MISSIONS.md)). Ready score, what works for you and evening minute are built ([how](READY.md)). All seven wait for the new look and the full test |
 | 10 | A better design | Picked: a mix of the best pieces. Home: race number (C), week as lines (E), what is next (B). Workout: big rest clock (B), lanes (C). Run: a line with a stop for every kilometre (E). Food: thali (C), same again (B), fuel stops (E). Progress: a sentence (B), line charts with running first (E), auto-rickshaws and laps (C). Sleep and mood: the big face (C) with red to green. 39 own icons everywhere. Being built |
 | 11 | Straighten the yellow race card on Home. A few more screens for the final design | Done: the card is straight, 12 more screens are drawn (24 in all) |
 | 12 | Training programmes for 5 km, 10 km, half marathon, marathon, Hyrox and Ironman | 5 km to marathon exist since 1.7.0, but were hard to find. All get one place, Hyrox and long triathlons are being built |
@@ -121,6 +121,7 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | One night under 5 hours is enough for "go lighter", in the ready score and in the weight hints | The average of two nights hid it |
 | 24 Dec 2026 | Levels count showing up, not weight. Nobody starts below the level they had before | Beginners can win too, and nothing is ever taken away |
 | 24 Dec 2026 | The mix design is approved. The race card on Home stands straight | Picked by the owner |
 | 24 Dec 2026 | Hyrox and Ironman are named only to say which race a programme prepares for, without logos, and with "not connected with" | They are trademarks of others |
@@ -194,7 +195,7 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
-| O39 | Picked | The 473 exercise drawings show men. Three samples with a woman are being drawn, then the owner decides about the 50 most used | 1.10.0 |
+| O39 | Decision | Three exercise drawings with a woman are done (lateral raise, squat, incline bench press) and look as good as the originals. 470 still show a man. Draw the 50 most used next? | 1.10.0 |
 | O40 | Change | The same part is called "Top of the back" in one place and "Upper back" in another | 1.10.0 |
 | O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |

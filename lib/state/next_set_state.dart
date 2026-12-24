@@ -90,6 +90,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     final days = [for (var i = 0; i <= 7; i++) dayOffOn(shiftDays(today, -i))];
     return Readiness(
       sleep: [?_nightOn(today), ?_nightOn(yesterday)],
+      lastNight: _nightOn(today),
       usualSleep: _usualSleep,
       roughNight: switch (sleepOn(today)) { final n? when n.rough => n.quality, _ => null },
       energy: usesYesterday ? switch (energyOn(yesterday)) { final e? => soft(e), null => null } : now,

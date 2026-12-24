@@ -75,6 +75,7 @@ const kHardRowDays = 6;
 class Readiness {
   const Readiness({
     this.sleep = const [],
+    this.lastNight,
     this.usualSleep,
     this.roughNight,
     this.energy,
@@ -93,6 +94,7 @@ class Readiness {
   });
 
   final List<double> sleep;
+  final double? lastNight;
   final double? usualSleep;
   final int? roughNight;
   final int? energy;
@@ -113,6 +115,8 @@ class Readiness {
 
   double get sleepNeed => usualSleep ?? kUsualSleepFallback;
 
+  bool get barelySlept => switch (lastNight) { final h? => h < kVeryShortSleep && h <= sleepNeed - kShortSleepBy / 2, _ => false };
+
   bool get holdsBack => sick || injured || steadyPlan;
 
   List<Unknown> get unknown => [
@@ -123,9 +127,9 @@ class Readiness {
       ];
 
   List<({int points, AdviceFact fact})> get tiring {
-    final hours = slept;
+    final hours = barelySlept ? lastNight : slept;
     final out = <({int points, AdviceFact fact})>[
-      if (hours != null && (hours <= sleepNeed - kVeryShortSleepBy || hours < kVeryShortSleep))
+      if (hours != null && (barelySlept || hours <= sleepNeed - kVeryShortSleepBy || hours < kVeryShortSleep))
         (points: 2, fact: _fact(AdviceFactKind.sleptLess, hours, sleepNeed))
       else if (hours != null && hours <= sleepNeed - kShortSleepBy)
         (points: 1, fact: _fact(AdviceFactKind.sleptLess, hours, sleepNeed))
@@ -150,7 +154,7 @@ class Readiness {
   }
 
   List<AdviceFact> get fine => [
-        if (slept case final h? when roughNight == null && h > sleepNeed - kShortSleepBy && h >= kVeryShortSleep)
+        if (slept case final h? when roughNight == null && !barelySlept && h > sleepNeed - kShortSleepBy && h >= kVeryShortSleep)
           _fact(AdviceFactKind.sleptFine, h, sleepNeed),
         if (energy case final e? when e >= 4) _fact(AdviceFactKind.goodEnergy, e),
         if (energy == null)

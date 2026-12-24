@@ -54,7 +54,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 
 | Looked at | One point | Two points |
 |---|---|---|
-| Sleep, average of the last 2 nights | 1 hour or more below your usual | 2 hours or more below your usual, or under 5 hours |
+| Sleep, average of the last 2 nights | 1 hour or more below your usual | 2 hours or more below your usual, or under 5 hours. Also when only last night was under 5 hours and at least half an hour below your usual |
 | Last night rated Bad or Awful, whatever the hours | yes, unless the hours already count | |
 | Energy today (five faces, one tap), otherwise mood today, otherwise yesterday | Low | Awful (today only) |
 | "Tired", "Sore", "Pain" or "Slept badly" chosen with your mood ("Slept badly" only if no night is logged, so a night never counts twice) | yes | |

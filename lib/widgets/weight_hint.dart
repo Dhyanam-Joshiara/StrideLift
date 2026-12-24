@@ -81,7 +81,7 @@ String hintFactText(String id, NextSetAdvice a, AdviceFact f) {
     AdviceFactKind.noStep => t.factNoStep,
     AdviceFactKind.sleptLess => !fit.knowsUsualSleep
         ? t.factSleptLessNoUsual(slept)
-        : fit.nightsKnown > 1
+        : fit.nightsKnown > 1 && f.a != fit.sleepHoursOn(todayDate())
             ? t.factSleptLessAvg(slept, usual)
             : t.factSleptLess(slept, usual),
     AdviceFactKind.sleptFine => t.factSleptFine(slept),
