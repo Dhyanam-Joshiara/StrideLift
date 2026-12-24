@@ -126,6 +126,12 @@ class RunTracker extends ChangeNotifier {
 
   double get km => meters / 1000;
 
+  int unitSec({required bool miles, int every = 1}) {
+    final splits = miles ? miSplits : kmSplits;
+    final part = splits.skip(splits.length - splits.length % every).fold(0, (a, b) => a + b);
+    return math.max(0, _elapsedMs - (miles ? _mileAtMs : _splitAtMs)) ~/ 1000 + part;
+  }
+
   bool get rivalWaits {
     final last = _lastFixAt;
     if (phase != RunPhase.running || autoPaused) return samples.isEmpty;
