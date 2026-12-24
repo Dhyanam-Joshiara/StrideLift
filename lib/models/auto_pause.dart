@@ -56,7 +56,8 @@ class AutoPause {
   static const stillSec = 9;
   static const maxGapSec = 5;
   static const keepSec = 90;
-  static const _windows = [9, 12, 16, 22, 30, 40, 50, 60];
+  static const slowCircle = 5.0;
+  static const _windows = [12, 16, 22, 30, 40, 50, 60];
 
   bool stopped = false;
   bool _held = false;
@@ -186,15 +187,18 @@ class AutoPause {
 
   AutoChange? _stopByPlace() {
     var tried = -1;
+    final slowPace = rules.stopSpeed < 0.5;
     for (final window in _windows) {
+      if (slowPace && window < _windows.last) continue;
       final from = _from(window);
       if (from < 0) return null;
       if (from == tried) continue;
       tried = from;
       final fit = _fit(from);
-      if (fit.speed + fit.error >= rules.stopSpeed) continue;
+      if (fit.speed + 2 * fit.error >= rules.stopSpeed) continue;
       final away = [for (var i = from; i < _points.length; i++) _away(i, fit.x, fit.y)]..sort();
-      final radius = math.max(4.0, away[away.length ~/ 2] * 2.2);
+      if (slowPace && away[away.length * 9 ~/ 10] > slowCircle) continue;
+      final radius = math.max(4.0, away[away.length ~/ 2] * 1.5);
       var first = _points.length - 1;
       var misses = 0;
       for (var i = _points.length - 1; i >= 0 && misses < 3; i--) {
@@ -230,10 +234,10 @@ class AutoPause {
 
   void _settle(int i) {
     _still++;
-    final w = 1 / math.min(_still, 60);
+    final w = 1 / math.min(_still, _still <= 30 ? 30 : 300);
     _ax += (_points[i].x - _ax) * w;
     _ay += (_points[i].y - _ay) * w;
-    if (_still > 1) _spread += (_away(i, _ax, _ay) - _spread) / math.min(_still - 1, 60);
+    if (_still > 1 && _still <= 30) _spread += (_away(i, _ax, _ay) - _spread) / math.min(_still - 1, 60);
   }
 
   bool _lastAll(int count, bool Function(int i) test) {
@@ -246,11 +250,12 @@ class AutoPause {
 
   AutoChange? _checkGo(bool gap) {
     final end = _points.length - 1;
-    final far = math.max(7.0, _spread * 2.5) * (_hasSpeed ? 2 : 1);
+    final reach = math.min(25.0, math.max(7.0, _spread * 2.5));
+    final far = reach * (_hasSpeed ? 2 : 1);
     final fast = _hasSpeed && _lastAll(rules.goFixes, (i) => (_points[i].fix.speed ?? 0) >= rules.goSpeed);
     final away = _lastAll(3, (i) => _away(i, _ax, _ay) > far);
     if (!fast && !away) {
-      if (_away(end, _ax, _ay) <= math.max(7.0, _spread * 2.5) && (_points[end].fix.speed ?? 0) < rules.goSpeed) {
+      if (_away(end, _ax, _ay) <= (_still < 30 ? reach : reach / 2) && (_points[end].fix.speed ?? 0) < rules.goSpeed) {
         _settle(end);
       }
       return null;
