@@ -18,6 +18,7 @@ import '../screens/exercises_screen.dart';
 import '../screens/gym_pass_screen.dart';
 import '../screens/energy_plan_screen.dart';
 import '../screens/history_screen.dart';
+import '../screens/lifestyle_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/measures_screen.dart';
 import '../screens/note_edit_screen.dart';
@@ -937,6 +938,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const EnergyPlanScreen();
       case 'wellness':
         return const WellnessScreen();
+      case 'lifestyle' when !fit.knownUnderAge:
+        return const LifestyleScreen();
       case 'health':
         return const HealthScreen();
       case 'tips':

@@ -57,7 +57,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 | Sleep, average of the last 2 nights | 1 hour or more below your usual | 2 hours or more below your usual, or under 5 hours |
 | Last night rated Bad or Awful, whatever the hours | yes, unless the hours already count | |
 | Energy today (five faces, one tap), otherwise mood today, otherwise yesterday | Low | Awful (today only) |
-| "Tired" or "sore" chosen with your mood | yes | |
+| "Tired", "Sore", "Pain" or "Slept badly" chosen with your mood ("Slept badly" only if no night is logged, so a night never counts twice) | yes | |
 | Recovery of the muscle | below 40 percent | below 20 percent |
 | Run or sport in the last days, for leg exercises | a lot | |
 | Body weight, last 3 weeks | falling 1 percent a week or more | |
@@ -87,7 +87,7 @@ It is rounded to a weight you can load and never goes below the empty bar. If no
 
 ## When it never adds weight
 
-- A sick day in the last 3 days, or an injury day in the last 8 days, today included.
+- A sick day in the last 3 days, or an injury day in the last 8 days, today included. "Unwell" chosen with today's mood counts as a sick day.
 - You told My plan about a heart condition or a pregnancy.
 - You wrote about pain (see below).
 

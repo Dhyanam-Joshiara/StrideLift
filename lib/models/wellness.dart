@@ -1,12 +1,71 @@
 import 'day_clock.dart';
 
-const kSleepTags = ['woke', 'nightmares', 'snoring', 'screen', 'meal', 'alcohol'];
+const kSleepSteps = <int, List<String>>{
+  1: ['woke', 'slowSleep', 'nightmares', 'stress', 'hot', 'noise', 'toilet', 'mosquito', 'alcohol'],
+  2: ['woke', 'slowSleep', 'hot', 'noise', 'stress', 'screen', 'meal', 'lateCoffee', 'alcohol'],
+  3: ['through', 'rested', 'quietRoom', 'woke', 'slowSleep', 'screen', 'lateCoffee', 'stress', 'alcohol'],
+  4: ['fellAsleep', 'through', 'rested', 'quietRoom', 'coolRoom', 'usualTime', 'calmMind'],
+  5: ['fellAsleep', 'rested', 'through', 'quietRoom', 'coolRoom', 'calmMind', 'earlyNight', 'activeDay'],
+};
 
-const kBrokenSleepTags = ['woke', 'nightmares'];
+const kMoodSteps = <int, List<String>>{
+  1: ['sad', 'stressed', 'anxious', 'lonely', 'tired', 'argument', 'unwell', 'pain', 'money'],
+  2: ['tired', 'stressed', 'anxious', 'sore', 'badSleep', 'work', 'argument', 'lonely', 'money'],
+  3: ['calm', 'gotDone', 'company', 'busy', 'tired', 'stressed', 'bored', 'sore'],
+  4: ['calm', 'focused', 'energised', 'gotDone', 'company', 'workout', 'rested', 'outside'],
+  5: ['energised', 'proud', 'company', 'workout', 'relaxed', 'fun', 'rested', 'thankful'],
+};
+
+final List<String> kSleepTags = {
+  'woke', 'nightmares', 'snoring', 'screen', 'meal', 'alcohol',
+  for (final step in kSleepSteps.values) ...step,
+  'unwellNight', 'childAwake',
+}.toList();
+
+final List<String> kMoodTags = {
+  'energised', 'calm', 'focused', 'stressed', 'tired', 'sore', 'anxious', 'unwell',
+  for (final step in kMoodSteps.values) ...step,
+  'goodNews', 'angry',
+}.toList();
+
+const kBrokenSleepTags = ['woke', 'nightmares', 'mosquito', 'childAwake'];
+const kTiredMoodTags = ['tired', 'sore', 'badSleep', 'pain'];
+const kSickMoodTags = ['unwell'];
+const kGoodMoodTags = ['energised', 'proud', 'fun', 'rested', 'relaxed'];
+
+const kOwnTag = 'own:';
+const kOwnTagLength = 24;
+
+bool isOwnMoodTag(String tag) => tag.startsWith(kOwnTag) && tag.length > kOwnTag.length;
+
+const _oldSleepTags = ['woke', 'nightmares', 'snoring', 'screen', 'meal', 'alcohol'];
+
+String tagWord(String text) {
+  final clean = text.replaceAll(RegExp(r'\s+'), ' ').trim();
+  return clean.length > kOwnTagLength ? clean.substring(0, kOwnTagLength).trim() : clean;
+}
+
+String? oldSleepTagLike(String word) => _oldSleepTags.where((x) => x == word.toLowerCase()).firstOrNull;
+
+({List<String> kept, List<String> dropped}) tagsForStep(List<String> tags, int step, {required bool sleep}) {
+  final here = (sleep ? kSleepSteps : kMoodSteps)[step] ?? const [];
+  final known = sleep ? kSleepTags : kMoodTags;
+  bool stays(String x) => here.contains(x) || !known.contains(x);
+  return (kept: [for (final x in tags) if (stays(x)) x], dropped: [for (final x in tags) if (!stays(x)) x]);
+}
+
+const kHeavyDays = 5;
+
+bool manyHeavyDays(List<MoodEntry> moods, DateTime today) {
+  final from = DateTime(today.year, today.month, today.day - 9);
+  final last = [for (final m in moods) if (!m.day.isBefore(from) && !m.day.isAfter(today)) m]
+    ..sort((a, b) => a.date.compareTo(b.date));
+  if (last.length < kHeavyDays) return false;
+  final end = last.sublist(last.length - kHeavyDays);
+  return !end.last.day.isBefore(DateTime(today.year, today.month, today.day - 1)) && end.every((m) => m.value == 1);
+}
 
 bool badNight(int? quality) => quality != null && quality <= 2;
-
-const kMoodTags = ['energised', 'calm', 'focused', 'stressed', 'tired', 'sore', 'anxious', 'unwell'];
 
 class SleepEntry {
   const SleepEntry({required this.id, required this.bed, required this.wake, this.quality, this.note = '', this.tags = const []});
@@ -61,6 +120,10 @@ class MoodEntry {
   final String note;
 
   DateTime get day => dayOf(date);
+  bool get feltTired => tags.any(kTiredMoodTags.contains);
+  bool get feltTiredAwake => tags.any((x) => x != 'badSleep' && kTiredMoodTags.contains(x));
+  bool get feltSick => tags.any(kSickMoodTags.contains);
+  bool get feltGood => tags.any(kGoodMoodTags.contains) && !feltTired && !feltSick;
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -80,7 +143,7 @@ class MoodEntry {
       value: value.toInt().clamp(1, 5),
       tags: [
         for (final x in (j['t'] is List ? j['t'] as List : const []))
-          if (kMoodTags.contains(x)) x as String,
+          if (x is String && (kMoodTags.contains(x) || isOwnMoodTag(x))) x,
       ],
       note: j['n'] is String ? j['n'] as String : '',
     );
