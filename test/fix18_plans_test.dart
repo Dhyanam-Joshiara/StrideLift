@@ -75,9 +75,17 @@ void main() {
       expect(find.textContaining('Barbell'), findsWidgets);
       expect(tester.takeException(), isNull);
       await press(tester, find.text(t.planAdd));
+      expect(find.text(t.easyPlanTitle), findsOneWidget, reason: 'a new person is asked about barbells');
+      expect(fit.routines.length, 1);
+      await press(tester, find.text(t.easyPlanYes));
       if (find.text(t.weekUseNew).evaluate().isNotEmpty) await press(tester, find.text(t.weekUseNew));
       expect(fit.routines.length, 3);
       expect(fit.weeklyPlan.length, 3);
+      for (final r in fit.routines.skip(1)) {
+        for (final id in r.exerciseIds) {
+          expect(fit.exerciseById(id)!.equipment, isNot('Barbell'));
+        }
+      }
       await tester.tap(find.text(t.undo));
       await settle(tester);
       expect([for (final r in fit.routines) r.name], ['My own']);

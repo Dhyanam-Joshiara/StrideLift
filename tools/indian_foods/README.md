@@ -6,6 +6,8 @@ Adds rotis, rice, dals, sabzis, paneer, chicken, South Indian food, snacks, drin
 |---|---|
 | `recipes.py` | The recipes. **Edit this one** |
 | `build.py` | Works out the values and writes them to `assets/data/foods.tsv` |
+| `spices.py` | Spices, masalas, vegetables, pickles and other basics, with their portions and search words |
+| `spices_sources.tsv` | Where each of those values comes from, and which ones are weak |
 | `draw.mjs` | Draws a picture per dish into `assets/food/` |
 
 ```
