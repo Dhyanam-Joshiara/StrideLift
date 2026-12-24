@@ -60,7 +60,7 @@ Future<Uint8List> buildPlanPdf(List<Routine> routines, {bool week = false, DateT
       final slug = fit.exerciseById(slotExercise(id))?.art ?? '';
       if (slug.isEmpty || arts.containsKey(slug)) continue;
       try {
-        arts[slug] = await loadExerciseArt(slug, still: true);
+        arts[slug] = await loadExerciseArt(artFor(slug, fit.figure), still: true);
       } catch (_) {}
     }
   }
