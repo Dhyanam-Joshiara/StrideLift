@@ -49,6 +49,10 @@ enum Amino { his, ile, leu, lys, saa, aaa, thr, trp, val }
 
 const kAminoNeed = [15.0, 30.0, 59.0, 45.0, 22.0, 38.0, 23.0, 6.0, 39.0];
 
+const kNumberKeys = ['k', 'p', 'c', 'f', 'fi', 'su', 'na', 'sa'];
+
+String gapText(String shown, num value, bool gap) => !gap ? shown : (value <= 0 ? '?' : '$shown+');
+
 class Macros {
   const Macros({
     this.kcal = 0,
@@ -68,6 +72,7 @@ class Macros {
     this.potassium = 0,
     this.aminoProtein = 0,
     this.amino = const [],
+    this.missing = const {},
   });
 
   final double kcal;
@@ -87,6 +92,7 @@ class Macros {
   final double potassium;
   final double aminoProtein;
   final List<double> amino;
+  final Set<String> missing;
 
   static const zero = Macros();
 
@@ -114,6 +120,7 @@ class Macros {
         potassium: potassium + o.potassium,
         aminoProtein: aminoProtein + o.aminoProtein,
         amino: _addAmino(amino, o.amino),
+        missing: o.missing.isEmpty ? missing : {...missing, ...o.missing},
       );
 
   Macros operator *(double k) => Macros(
@@ -134,7 +141,39 @@ class Macros {
         potassium: potassium * k,
         aminoProtein: aminoProtein * k,
         amino: [for (final a in amino) a * k],
+        missing: missing,
       );
+
+  bool knows(String key) => !missing.contains(key);
+
+  double valueOf(String key) => switch (key) {
+        'k' => kcal,
+        'p' => protein,
+        'c' => carbs,
+        'f' => fat,
+        'fi' => fiber,
+        'su' => sugar,
+        'na' => sodium,
+        _ => sat,
+      };
+
+  Macros lacking(Set<String> keys) =>
+      keys.isEmpty && missing.isEmpty ? this : Macros.fromJson({...toJson()..remove('mi'), 'mi': keys.toList()});
+
+  Macros filledFrom(Macros o) {
+    final add = {for (final k in missing) if (o.knows(k)) k};
+    if (add.isEmpty) return this;
+    final j = toJson(), from = o.toJson();
+    for (final k in add) {
+      if (from.containsKey(k)) j[k] = from[k];
+    }
+    return Macros.fromJson({...j, 'mi': [for (final k in missing) if (!add.contains(k)) k]});
+  }
+
+  bool sameNumbers(Macros o) =>
+      missing.length == o.missing.length &&
+      missing.containsAll(o.missing) &&
+      kNumberKeys.every((k) => (valueOf(k) - o.valueOf(k)).abs() <= math.max(0.06, o.valueOf(k) * 0.002));
 
   bool get isEmpty => kcal <= 0 && protein <= 0 && carbs <= 0 && fat <= 0;
 
@@ -185,6 +224,7 @@ class Macros {
           'ap': aminoProtein,
           'aa': [for (final a in amino) (a * 1000).round() / 1000],
         },
+        if (missing.isNotEmpty) 'mi': missing.toList(),
       };
 
   factory Macros.fromJson(Map<String, dynamic>? j) {
@@ -208,6 +248,7 @@ class Macros {
       potassium: _num(j?['ka']),
       aminoProtein: ok ? _num(j?['ap']) : 0,
       amino: ok ? aa : const [],
+      missing: {if (j?['mi'] case final List m) for (final k in m) if (kNumberKeys.contains(k)) k as String},
     );
   }
 }
@@ -295,7 +336,6 @@ class FoodItem {
     this.water = 0,
     this.group = '',
     this.code = '',
-    this.missing = const {},
     this.portions = const [],
     this.odd = false,
   });
@@ -315,11 +355,12 @@ class FoodItem {
   final FoodCat? cat;
   final String group;
   final String code;
-  final Set<String> missing;
   final List<FoodPortion> portions;
   final bool odd;
 
   bool get isLibrary => id.startsWith(kLibraryPrefix);
+
+  Set<String> get missing => macros.missing;
 
   bool get isPack => id.startsWith(kPackPrefix);
 
@@ -339,7 +380,6 @@ class FoodItem {
     int? water,
     String? group,
     String? code,
-    Set<String>? missing,
     List<FoodPortion>? portions,
   }) =>
       FoodItem(
@@ -358,7 +398,6 @@ class FoodItem {
         water: water ?? this.water,
         group: group ?? this.group,
         code: code ?? this.code,
-        missing: missing ?? this.missing,
         portions: portions ?? this.portions,
         odd: odd,
       );
@@ -375,7 +414,6 @@ class FoodItem {
         if (water > 0) 'w': water,
         if (group.isNotEmpty) 'uc': group,
         if (code.isNotEmpty) 'bc': code,
-        if (missing.isNotEmpty) 'mi': missing.toList(),
         if (portions.isNotEmpty) 'pt': [for (final p in portions) p.toJson()],
         if (odd) 'od': true,
         'm': macros.toJson(),
@@ -394,7 +432,6 @@ class FoodItem {
         water: _waterMl(j['w']),
         group: j['uc'] as String? ?? '',
         code: j['bc'] is String ? j['bc'] as String : '',
-        missing: {if (j['mi'] case final List m) ...m.whereType<String>()},
         portions: [if (j['pt'] case final List all) for (final p in all) ?FoodPortion.fromJson(p)],
         odd: j['od'] == true,
       );
@@ -448,7 +485,7 @@ class FoodEntry {
 
   double get shownGrams => cooked > 0 ? totalGrams * cooked : totalGrams;
 
-  FoodEntry copyWith({String? id, DateTime? at, double? servings, Meal? meal, String? name, Macros? per, String? foodId}) => FoodEntry(
+  FoodEntry copyWith({String? id, DateTime? at, double? servings, Meal? meal, String? name, Macros? per, String? foodId, List<FoodEntry>? parts}) => FoodEntry(
         id: id ?? this.id,
         at: at ?? this.at,
         meal: meal ?? this.meal,
@@ -460,7 +497,7 @@ class FoodEntry {
         cooked: cooked,
         per: per ?? this.per,
         water: water,
-        parts: parts,
+        parts: parts ?? this.parts,
       );
 
   Map<String, dynamic> toJson() => {

@@ -478,7 +478,7 @@ class _MealCard extends StatelessWidget {
                 : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
                 if (fit.showEnergy) ...[
-                  RollingText('${fit.energyOf(total.kcal)}',
+                  RollingText(gapText('${fit.energyOf(total.kcal)}', total.kcal, !total.knows('k')),
                       style: AppTheme.f(compact ? 24 : 30, weight: FontWeight.w800, color: gc.text, height: 1.2)),
                   const SizedBox(width: 5),
                   Text(fit.energyUnit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
@@ -498,11 +498,11 @@ class _MealCard extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  _MacroPill(t.proteinLetter, total.protein, gc.protein),
+                  _MacroPill(t.proteinLetter, fit.gramsOf(total, 'p'), gc.protein),
                   const SizedBox(width: 6),
-                  _MacroPill(t.carbsLetter, total.carbs, gc.carbs),
+                  _MacroPill(t.carbsLetter, fit.gramsOf(total, 'c'), gc.carbs),
                   const SizedBox(width: 6),
-                  _MacroPill(t.fatLetter, total.fat, gc.fat),
+                  _MacroPill(t.fatLetter, fit.gramsOf(total, 'f'), gc.fat),
                 ]),
               ),
             ]),
@@ -725,11 +725,11 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
 String _detailOf(List<String> parts) => parts.where((x) => x.isNotEmpty).join(' · ');
 
 String _mealDetail(Iterable<FoodEntry> items) => fit.showEnergy
-    ? _energy(items.fold(0.0, (s, e) => s + e.total.kcal))
+    ? fit.energyOfMacros(items.fold(Macros.zero, (s, e) => s + e.total))
     : t.recipeItems(items.length);
 
 String _dishDetail(Recipe r) => _detailOf([
-      _energy(r.perServing.kcal),
+      fit.energyOfMacros(r.perServing),
       if (r.servings > 1 && fit.showEnergy) t.perServingShort,
       t.recipeItems(r.items.length),
     ]);
@@ -740,7 +740,7 @@ Future<void> _editPart(BuildContext context, FoodEntry e, Meal meal, ValueChange
     if (v != null && v > 0) onDone(e.copyWith(servings: v.clamp(0.1, 40).toDouble()));
     return;
   }
-  final food = fit.foodById(e.foodId);
+  final food = fit.currentFood(e.foodId);
   if (food == null) return;
   await showLogFoodSheet(context, food, meal, initial: e, onPick: (n) => onDone(n.copyWith(id: e.id)));
 }
@@ -795,6 +795,10 @@ class _RecipeSheetState extends State<_RecipeSheet> {
   void _set(List<FoodEntry> items) {
     setState(() => _items = items);
     if (_own) fit.updateRecipe(widget.recipe.id, items);
+  }
+
+  void _refresh(Set<String> ids, FoodItem now, List<FoodItem> before) {
+    if (mounted) _set(fit.withNumbers(_items, ids, now, before));
   }
 
   void _edit(int i) => _editPart(context, _items[i], _meal, (n) {
@@ -870,6 +874,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
       ),
       const SizedBox(height: 14),
       _macroSummary(context, one * _factor),
+      _GapNote(items, onFilled: _refresh),
       _SodiumNote(one),
       const SizedBox(height: 12),
       _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)),
@@ -1009,7 +1014,7 @@ class _MacroPill extends StatelessWidget {
   const _MacroPill(this.letter, this.value, this.color);
 
   final String letter;
-  final double value;
+  final String value;
   final Color color;
 
   @override
@@ -1027,7 +1032,7 @@ class _MacroPill extends StatelessWidget {
           child: Text(letter, style: AppTheme.f(8.5, weight: FontWeight.w900, color: color)),
         ),
         const SizedBox(width: 4),
-        Text('${value.round()}g', style: AppTheme.f(11, weight: FontWeight.w700, color: gc.text)),
+        Text('${value}g', style: AppTheme.f(11, weight: FontWeight.w700, color: gc.text)),
       ]),
     );
   }
@@ -1099,13 +1104,13 @@ class _EntryRow extends StatelessWidget {
                 Text.rich(
                   TextSpan(children: [
                     if (line.isNotEmpty) TextSpan(text: '$line  '),
-                    for (final (letter, value, color) in [
-                      (t.proteinLetter, total.protein, gc.protein),
-                      (t.carbsLetter, total.carbs, gc.carbs),
-                      (t.fatLetter, total.fat, gc.fat),
+                    for (final (letter, key, color) in [
+                      (t.proteinLetter, 'p', gc.protein),
+                      (t.carbsLetter, 'c', gc.carbs),
+                      (t.fatLetter, 'f', gc.fat),
                     ]) ...[
                       TextSpan(text: '$letter ', style: TextStyle(color: color, fontWeight: FontWeight.w800)),
-                      TextSpan(text: '${value.round()}  '),
+                      TextSpan(text: '${fit.gramsOf(total, key)}  '),
                     ],
                   ]),
                   maxLines: 1,
@@ -1116,7 +1121,7 @@ class _EntryRow extends StatelessWidget {
             ),
             if (fit.showEnergy) ...[
               const SizedBox(width: 8),
-              Text(_energy(total.kcal), style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
+              Text(fit.energyOfMacros(total), style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
             ],
           ]),
         ),
@@ -1306,6 +1311,10 @@ class _DishEditorState extends State<_DishEditor> {
     });
   }
 
+  void _refresh(Set<String> ids, FoodItem now, List<FoodItem> before) {
+    if (mounted) _set(fit.withNumbers(_items, ids, now, before));
+  }
+
   void _set(List<FoodEntry> items) => setState(() {
         _items = items;
         _dirty = true;
@@ -1413,6 +1422,7 @@ class _DishEditorState extends State<_DishEditor> {
                 const SizedBox(height: 14),
                 if (_servings > 1) ...[_kicker(gc, t.perServing), const SizedBox(height: 8)],
                 _macroSummary(context, one),
+                _GapNote(_items, onFilled: _refresh),
                 _SodiumNote(one),
                 const SizedBox(height: 16),
                 _kicker(gc,

@@ -9,7 +9,7 @@ import '../models/food_pack.dart';
 import '../models/nutrition.dart';
 import '../state/fit_state.dart';
 
-enum PackFind { found, noNumbers, unknown, offline, slow, busy, damaged }
+enum PackFind { found, noNumbers, unknown, offline, slow, busy, many, damaged }
 
 typedef PackResult = ({PackFind find, FoodItem? food});
 
@@ -64,7 +64,7 @@ class PackLookup {
 
   Future<PackResult> ask(String code) async {
     PackResult just(PackFind find) => (find: find, food: null);
-    if (!_mayAsk()) return just(PackFind.busy);
+    if (!_mayAsk()) return just(PackFind.many);
     final http.Response answer;
     try {
       answer = await _http.get(address(code), headers: kIsWeb ? null : const {'User-Agent': agent}).timeout(patience);
@@ -97,9 +97,9 @@ class PackLookup {
         fit.keepPack(r.food!);
         fit.dropWaitingCode(code);
       case PackFind.noNumbers || PackFind.unknown:
-        fit.dropWaitingCode(code);
-      case PackFind.offline || PackFind.slow || PackFind.busy || PackFind.damaged:
-        fit.waitForCode(code);
+        fit.waitForCode(code, why: WaitingCode.unknownWhy);
+      case PackFind.offline || PackFind.slow || PackFind.busy || PackFind.many || PackFind.damaged:
+        fit.waitForCode(code, why: r.find.name);
     }
     return r;
   }
@@ -121,8 +121,9 @@ class PackLookup {
         if (r.find == PackFind.found) {
           fit.keepPack(r.food!);
         } else if (r.find == PackFind.unknown || r.find == PackFind.noNumbers) {
-          fit.waitForCode(code, unknown: true);
+          fit.waitForCode(code, why: WaitingCode.unknownWhy);
         } else {
+          fit.waitForCode(code, why: r.find.name);
           break;
         }
       }

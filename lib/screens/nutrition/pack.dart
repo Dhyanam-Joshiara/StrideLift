@@ -331,6 +331,7 @@ class _PackSearchState extends State<_PackSearch> {
       PackFind.offline => (PhosphorIconsRegular.wifiSlash, t.packOffline, t.packLaterBody),
       PackFind.slow => (PhosphorIconsRegular.hourglassMedium, t.packSlow, t.packLaterBody),
       PackFind.busy => (PhosphorIconsRegular.hourglassMedium, t.packBusy, t.packLaterBody),
+      PackFind.many => (PhosphorIconsRegular.hourglassMedium, t.packMany, t.packLaterBody),
       PackFind.damaged => (PhosphorIconsRegular.warningCircle, t.packDamaged, t.packLaterBody),
       _ => (PhosphorIconsRegular.package, t.packUnknown, t.packUnknownBody),
     };
@@ -359,7 +360,7 @@ class _PackSearchState extends State<_PackSearch> {
     }
     final (icon, title, body) = _words;
     final asking = _result == null && !fit.packLookupAsked;
-    final again = const {PackFind.offline, PackFind.slow, PackFind.busy, PackFind.damaged}.contains(_result?.find);
+    final again = const {PackFind.offline, PackFind.slow, PackFind.busy, PackFind.many, PackFind.damaged}.contains(_result?.find);
     return _sheetFrame(context, [
       _packMark(gc, icon),
       const SizedBox(height: 14),
@@ -385,6 +386,22 @@ class _PackSearchState extends State<_PackSearch> {
   }
 }
 
+String _waitText(String why) => switch (why) {
+      WaitingCode.unknownWhy => t.packWaitUnknown,
+      'offline' => t.packWaitOffline,
+      'slow' => t.packWaitSlow,
+      'busy' => t.packWaitBusy,
+      'many' => t.packWaitMany,
+      'damaged' => t.packWaitDamaged,
+      _ => t.packWaiting,
+    };
+
+String _waitDay(DateTime at) {
+  final day = dayOf(at), today = todayDate();
+  if (day == today) return t.nutritionToday;
+  return day == shiftDays(today, -1) ? t.nutritionYesterday : t.shortDate(day);
+}
+
 class _WaitingPacks extends StatelessWidget {
   const _WaitingPacks({required this.onOpen});
 
@@ -405,8 +422,9 @@ class _WaitingPacks extends StatelessWidget {
               child: Pressable(
                 scale: 0.98,
                 onTap: () => onOpen(w.code),
-                child: ConstrainedBox(
+                child: Container(
                   constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.symmetric(vertical: 5),
                   child: Row(children: [
                     Icon(PhosphorIconsRegular.barcode, size: 20, color: gc.textSecondary),
                     const SizedBox(width: 12),
@@ -417,11 +435,10 @@ class _WaitingPacks extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
                         Text(
-                            fit.foodByCode(w.code) != null
-                                ? t.packWaitFound
-                                : w.unknown
-                                    ? t.packWaitUnknown
-                                    : t.packWaiting,
+                            _detailOf([
+                              if (w.at case final at?) _waitDay(at),
+                              fit.foodByCode(w.code) != null ? t.packWaitFound : _waitText(w.why),
+                            ]),
                             style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
                       ]),
                     ),
@@ -444,15 +461,20 @@ class _WaitingPacks extends StatelessWidget {
   }
 }
 
-String packUnitText(String unit, double n) {
-  final count = quarterText(n);
+String packUnitText(FoodPortion portion, double n, {bool liquid = false}) {
+  final unit = portion.name, count = quarterText(n), many = n > 1;
   if (unit == kPackUnit) {
     if (n == 0.5) return t.packHalf;
-    if (n == 1) return t.packWhole;
+    return n == 1 ? t.packWhole : '$count ${t.packUnitPack.toLowerCase()}${many ? 's' : ''}';
+  }
+  if (unit == kSingleUnit) return '$count ${t.packUnitSingle.toLowerCase()}${many ? 's' : ''}';
+  if (unit == kServingUnit) {
+    if (portion.grams > 0) return _amount(portion.grams * n, liquid);
+    return '$count ${t.packUnitPortion.toLowerCase()}${many ? 's' : ''}';
   }
   final piece = piecesOf(unit, n);
   if (piece != null) return '$count $piece';
-  return t.packTimes(count, packUnitName(unit).toLowerCase());
+  return n == 1 ? (RegExp(r'\d').hasMatch(unit) ? unit : '1 $unit') : t.packTimes(count, unit);
 }
 
 String packUnitName(String unit) => switch (unit) {
@@ -464,12 +486,154 @@ String packUnitName(String unit) => switch (unit) {
 
 String _capital(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
-List<String> missingNames(FoodItem food) => [
-      if (fit.showEnergy && food.missing.contains('k')) t.kcalLabel.toLowerCase(),
-      if (food.missing.contains('p')) t.macroProtein.toLowerCase(),
-      if (food.missing.contains('c')) t.macroCarbs.toLowerCase(),
-      if (food.missing.contains('f')) t.macroFat.toLowerCase(),
+List<String> missingNames(Set<String> missing) => [
+      if (fit.showEnergy && missing.contains('k')) t.kcalLabel.toLowerCase(),
+      if (missing.contains('p')) t.macroProtein.toLowerCase(),
+      if (missing.contains('c')) t.macroCarbs.toLowerCase(),
+      if (missing.contains('f')) t.macroFat.toLowerCase(),
+      if (missing.contains('fi')) t.fiberLabel.toLowerCase(),
+      if (missing.contains('su')) t.sugarLabel.toLowerCase(),
+      if (missing.contains('na')) t.sodiumLabel.toLowerCase(),
+      if (missing.contains('sa')) t.fatSaturated.toLowerCase(),
     ];
+
+typedef NumbersFilled = void Function(Set<String> ids, FoodItem now, List<FoodItem> before);
+
+Future<void> offerNumbers(BuildContext context, FoodItem now, List<FoodItem> before) async {
+  final ids = {now.id, for (final f in before) f.id};
+  final count = fit.useNumbers(ids, now, before: before, dry: true);
+  if (count == 0 || !context.mounted) return;
+  final yes = await askConfirm(context,
+      title: t.packUpdateTitle, body: t.packUpdateBody(count), confirmLabel: t.packUpdateYes, cancelLabel: t.packUpdateNo);
+  if (!yes) return;
+  final back = fit.rememberNumbers();
+  fit.useNumbers(ids, now, before: before);
+  if (!context.mounted) return;
+  showNotchToast(context, t.packUpdated,
+      subtitle: now.name, icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage, action: t.undo, onTap: back);
+}
+
+List<FoodEntry> _gapFoods(Iterable<FoodEntry> entries, Set<String> keys) {
+  final seen = <String>{};
+  return [
+    for (final e in entries)
+      for (final l in e.leaves)
+        if (l.per.missing.any(keys.contains) && seen.add(l.foodId.isEmpty ? l.name : l.foodId)) l,
+  ];
+}
+
+class _GapNote extends StatelessWidget {
+  const _GapNote(this.entries, {this.keys = const {'k', 'p', 'c', 'f'}, this.onFilled, this.center = false});
+
+  final List<FoodEntry> entries;
+  final Set<String> keys;
+  final NumbersFilled? onFilled;
+  final bool center;
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = {...keys}..removeWhere((k) => k == 'k' && !fit.showEnergy);
+    final foods = shown.isEmpty ? const <FoodEntry>[] : _gapFoods(entries, shown);
+    if (foods.isEmpty) return const SizedBox.shrink();
+    final gc = context.gc;
+    final alone = entries.length == 1 && !entries.single.isDish;
+    final names = missingNames({for (final f in foods) ...f.per.missing.intersection(shown)});
+    return Semantics(
+      button: true,
+      hint: t.gapFill,
+      child: Pressable(
+        scale: 0.98,
+        onTap: () => _sheet<void>(context, (_) => _GapSheet(entries, shown, onFilled)),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: EdgeInsets.fromLTRB(center ? 8 : 4, 12, center ? 8 : 4, 0),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+                padding: const EdgeInsets.only(top: 1),
+                child: Icon(PhosphorIconsBold.question, size: 15, color: gc.textSecondary)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(text: '${alone ? t.packMissing(names.join(', ')) : t.gapNote(foods.length, names.join(', '))} '),
+                  TextSpan(text: t.gapFill.replaceAll(' ', '\u00a0'), style: TextStyle(color: gc.accent, fontWeight: FontWeight.w800)),
+                ]),
+                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _GapSheet extends StatefulWidget {
+  const _GapSheet(this.entries, this.keys, this.onFilled);
+
+  final List<FoodEntry> entries;
+  final Set<String> keys;
+  final NumbersFilled? onFilled;
+
+  @override
+  State<_GapSheet> createState() => _GapSheetState();
+}
+
+class _GapSheetState extends State<_GapSheet> {
+  late final List<FoodEntry> _foods = _gapFoods(widget.entries, widget.keys);
+
+  void _done(FoodEntry e) {
+    if (!mounted) return;
+    setState(() => _foods.remove(e));
+    if (_foods.isEmpty && (ModalRoute.isCurrentOf(context) ?? false)) Navigator.of(context).pop();
+  }
+
+  Future<void> _fill(FoodEntry e) async {
+    final food = fit.currentFood(e.foodId);
+    final code = food?.code ?? (e.foodId.startsWith(kPackPrefix) ? e.foodId.substring(kPackPrefix.length) : '');
+    final start = food ?? FoodItem(id: e.foodId, name: e.name, grams: e.grams, liquid: e.liquid, macros: e.per, code: code);
+    if (food == null && code.isEmpty) {
+      await showEntryValuesSheet(context, e, onSave: (per) {
+        final now = FoodItem(id: e.foodId, name: e.name, grams: e.grams, liquid: e.liquid, macros: per);
+        if (e.foodId.isEmpty) {
+          fit.editEntryValues(e.id, name: e.name, per: per);
+        } else {
+          fit.useNumbers({e.foodId}, now, before: [start]);
+        }
+        widget.onFilled?.call({e.foodId}, now, [start]);
+        _done(e);
+      });
+      return;
+    }
+    final before = [start, ...fit.numbersBefore(code)];
+    final FoodItem? now;
+    if (code.isEmpty) {
+      now = await showFoodEditor(context, food: food);
+    } else {
+      now = await showPackForm(context, code, from: start, fix: true);
+    }
+    if (now == null) return;
+    final ids = {now.id, for (final f in before) f.id};
+    widget.onFilled?.call(ids, now, before);
+    if (mounted) await offerNumbers(context, now, before);
+    _done(e);
+  }
+
+  @override
+  Widget build(BuildContext context) => _sheetFrame(context, [
+        SheetTitle(t.gapTitle, subtitle: t.gapHint),
+        const SizedBox(height: 16),
+        OptionGroup([
+          for (final e in _foods)
+            OptionItem(
+              e.name.isEmpty ? t.quickAdd : e.name,
+              icon: PhosphorIconsRegular.pencilSimple,
+              detail: t.gapRow(missingNames(e.per.missing.intersection(widget.keys)).join(', ')),
+              onTap: () => _fill(e),
+            ),
+        ]),
+      ]);
+}
 
 class _PackNotes extends StatelessWidget {
   const _PackNotes({required this.food, required this.onFix});
@@ -480,7 +644,7 @@ class _PackNotes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final gaps = missingNames(food);
+    final gaps = missingNames(food.missing.intersection(kPackNumbers.toSet()));
     Widget note(IconData icon, Color color, String text) => Padding(
           padding: const EdgeInsets.only(top: 10),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

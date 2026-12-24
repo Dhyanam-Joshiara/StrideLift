@@ -75,6 +75,24 @@ String? piecesOf(String piece, double n) {
   return many == null ? null : (n > 1 ? many : piece);
 }
 
+String servingText(String serving, double n) {
+  final text = serving.trim();
+  final many = n == n.roundToDouble() ? '${n.round()}' : '$n';
+  final only = _weight.firstMatch(text);
+  if (only != null && only.start == 0 && only.end == text.length) {
+    final value = _number(only.group(1))! * n;
+    return '${value == value.roundToDouble() ? value.round() : (value * 10).round() / 10} ${only.group(2)}';
+  }
+  final m = RegExp(r'^(\d{1,3})\s+([A-Za-z]+)$').firstMatch(text);
+  final piece = pieceOf(m?.group(2) ?? text);
+  if (piece != null) {
+    final count = n * (m == null ? 1 : int.parse(m.group(1)!));
+    return '${count == count.roundToDouble() ? count.round() : count} ${piecesOf(piece, count)}';
+  }
+  if (n != 1) return '$many × $text';
+  return RegExp(r'[\d\u00bc\u00bd\u00be]').hasMatch(text) ? text : '1 $text';
+}
+
 double? _number(Object? v) {
   final n = v is num ? v.toDouble() : (v is String ? double.tryParse(v.trim().replaceAll(',', '.')) : null);
   return n == null || !n.isFinite || n < 0 ? null : n;
@@ -142,8 +160,8 @@ List<FoodPortion> _portions(FoodPortion? serving, double? single, double pack, b
   ];
 }
 
-bool numbersLookOdd(Macros per100, Set<String> missing, {double alcohol = 0, double polyols = 0, bool weighed = true}) {
-  final m = per100;
+bool numbersLookOdd(Macros per100, {double alcohol = 0, double polyols = 0, bool weighed = true}) {
+  final m = per100, missing = per100.missing;
   final p = m.protein, c = m.carbs, f = m.fat;
   if (weighed) {
     if ([p, c, f, m.fiber, m.sugar, m.sat].any((v) => v > 100.5)) return true;
@@ -236,7 +254,7 @@ PackAnswer readPack(Object? json, String code) {
     }
   }
   final missing = {for (final k in [...kPackNumbers, ...kPackDetails]) if (!v.containsKey(k)) k};
-  final macros = Macros.fromJson({for (final e in v.entries) e.key: (e.value * 100).round() / 100});
+  final macros = Macros.fromJson({for (final e in v.entries) e.key: (e.value * 100).round() / 100, 'mi': missing.toList()});
   final portion = sameKind ? servingPortion(servingText, serving.value) : null;
   final food = FoodItem(
     id: '$kPackPrefix$code',
@@ -246,8 +264,7 @@ PackAnswer readPack(Object? json, String code) {
     liquid: base > 0 && liquid,
     serving: base > 0 ? '' : (servingText.length > 28 ? '' : servingText),
     macros: macros,
-    missing: missing,
-    odd: numbersLookOdd(macros, missing, alcohol: v['al'] ?? 0, polyols: v['pl'] ?? 0, weighed: base > 0),
+    odd: numbersLookOdd(macros, alcohol: v['al'] ?? 0, polyols: v['pl'] ?? 0, weighed: base > 0),
     portions: base <= 0
         ? const []
         : _portions(portion, _singleOf(quantity), pack != null && pack.liquid == liquid ? pack.value : 0, liquid),
@@ -260,15 +277,22 @@ extension on double {
 }
 
 class WaitingCode {
-  const WaitingCode(this.code, {this.unknown = false});
+  const WaitingCode(this.code, {this.why = '', this.at});
+
+  static const unknownWhy = 'unknown';
 
   final String code;
-  final bool unknown;
+  final String why;
+  final DateTime? at;
 
-  Map<String, dynamic> toJson() => {'id': code, if (unknown) 'u': true};
+  bool get unknown => why == unknownWhy;
+
+  Map<String, dynamic> toJson() => {'id': code, if (why.isNotEmpty) 'y': why, 'at': ?at?.toIso8601String()};
 
   static WaitingCode? fromJson(Map<String, dynamic> j) {
     final code = j['id'];
-    return code is String && RegExp(r'^\d{8,14}$').hasMatch(code) ? WaitingCode(code, unknown: j['u'] == true) : null;
+    if (code is! String || !RegExp(r'^\d{8,14}$').hasMatch(code)) return null;
+    return WaitingCode(code,
+        why: j['y'] is String ? j['y'] as String : (j['u'] == true ? unknownWhy : ''), at: DateTime.tryParse('${j['at']}'));
   }
 }

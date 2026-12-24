@@ -883,10 +883,12 @@ class _LeftAfter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final eaten = fit.totalOn(fit.nutritionDay);
+    if (!eaten.knows('k')) return const SizedBox.shrink();
     final left = fit.leftAfter(adding, replacing: replacing ?? Macros.zero);
     final kcal = fit.energyOf(left.kcal);
     final over = kcal < 0;
-    final protein = fit.trackerOn(Tracker.protein) && left.protein > 0.5 ? left.protein : null;
+    final protein = fit.trackerOn(Tracker.protein) && eaten.knows('p') && adding.knows('p') && left.protein > 0.5 ? left.protein : null;
     final text = over
         ? t.leftAfterOver(_energy(-left.kcal))
         : protein == null
@@ -942,13 +944,12 @@ class _QuickChip extends StatelessWidget {
 }
 
 class _ValueRows extends StatelessWidget {
-  const _ValueRows({required this.per, required this.title, this.onEdit, this.approx = false, this.missing = const {}});
+  const _ValueRows({required this.per, required this.title, this.onEdit, this.approx = false});
 
   final Macros per;
   final String title;
   final VoidCallback? onEdit;
   final bool approx;
-  final Set<String> missing;
 
   @override
   Widget build(BuildContext context) {
@@ -962,7 +963,12 @@ class _ValueRows extends StatelessWidget {
             Text(value, style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
           ]),
         );
-    String or(String key, String value) => missing.contains(key) ? t.notKnown : value;
+    final missing = per.missing;
+    String or(String key, String value) => missing.contains(key) && per.valueOf(key) <= 0
+        ? t.notKnown
+        : missing.contains(key)
+            ? value.replaceFirst(' ', '+ ')
+            : value;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
@@ -1302,9 +1308,9 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
     final kind = _table ? PortionKind.tbsp : (_food.isLibrary ? _food.portion : null);
     if (_fine && (n - kPinchShare).abs() < 0.01) return portionName(PortionKind.pinch);
     if (kind != null) return portionCount(kind, n);
-    if (_food.portions.isNotEmpty) return packUnitText(_food.portions[_unit].name, n);
-    final unit = _food.serving.trim().isEmpty ? t.servingsUnit : _food.serving.trim();
-    return '${decimalText(fmt(n))} × $unit';
+    if (_food.portions.isNotEmpty) return packUnitText(_food.portions[_unit], n, liquid: _food.liquid);
+    final unit = _food.serving.trim();
+    return unit.isEmpty ? packUnitText(const FoodPortion(kServingUnit, 0), n) : decimalText(servingText(unit, n));
   }
 
   String get _amountText {
@@ -1345,6 +1351,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
   }
 
   Future<void> _fixPack() async {
+    final before = fit.numbersBefore(_food.code);
     final fixed = await showPackForm(context, _food.code, from: _food, fix: true);
     if (fixed == null || !mounted) return;
     setState(() {
@@ -1356,6 +1363,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
       _count = 1;
       _grams = _initialGrams;
     });
+    await offerNumbers(context, fixed, before);
   }
 
   void _editValues() {
@@ -1479,7 +1487,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
     return _sheetFrame(
       context,
       [
-        _head(gc, _counting && food.byWeight ? _amount(_grams, food.liquid) : food.serving),
+        _head(gc, !_counting || food.byWeight && _amountText != _amount(_grams, food.liquid) ? (_counting ? _amount(_grams, food.liquid) : food.serving) : null),
         const SizedBox(height: 14),
         if (_counting && isSpooned(food)) ...[
           Center(
@@ -1506,7 +1514,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
           Center(child: LinkButton(_counting ? t.foodUseAmount(_amtUnit(food.liquid) == 'g' ? t.unitGrams : _amtUnit(food.liquid)) : t.foodUsePortions, onTap: _switchMode))
         else
           const SizedBox(height: 12),
-        _macroSummary(context, total, food.missing),
+        _macroSummary(context, total),
         if (food.code.isNotEmpty) _PackNotes(food: food, onFix: _fixPack),
         if (!picking && fit.showFoodGoals && fit.showEnergy && !food.missing.contains('k'))
           _LeftAfter(adding: total, replacing: widget.initial?.total),
@@ -1650,7 +1658,6 @@ class _FoodFacts extends StatelessWidget {
                 ? '${t.per100(unit)} · ${t.cookedLabel.toLowerCase()}'
                 : t.per100(unit),
         approx: f.approx,
-        missing: f.missing,
         onEdit: onEdit,
       ),
       if (sum > 0 && fit.showEnergy && !const ['p', 'c', 'f'].any(f.missing.contains)) ...[
@@ -1725,8 +1732,6 @@ class _EntrySheetState extends State<_EntrySheet> {
     final name = e.name.isEmpty ? t.quickAdd : e.name;
     final unit = _unitOf(e.liquid);
     if (e.isDish) return _dish(context, e);
-    final known = e.per.toJson().keys;
-    final gaps = {...?fit.foodById(e.foodId)?.missing}..removeAll(known);
     return _sheetFrame(context, [
       if (e.foodId.isNotEmpty)
         _FoodHero(
@@ -1768,10 +1773,10 @@ class _EntrySheetState extends State<_EntrySheet> {
           onChanged: (v) => setState(() => _servings = v),
         ),
       const SizedBox(height: 14),
-      _macroSummary(context, e.per * _servings, gaps),
+      _macroSummary(context, e.per * _servings),
+      _GapNote([e]),
       const SizedBox(height: 12),
       _ValueRows(
-        missing: gaps,
         per: e.grams > 0 ? e.per * (100 / e.grams) : e.per,
         title: e.grams > 0 ? t.per100(unit) : t.perServingShort,
         onEdit: () => showEntryValuesSheet(context, e),
@@ -1802,6 +1807,7 @@ class _EntrySheetState extends State<_EntrySheet> {
       ),
       const SizedBox(height: 14),
       _macroSummary(context, e.per * _servings),
+      _GapNote([e]),
       const SizedBox(height: 16),
       _kicker(gc, t.dishIngredients.toUpperCase()),
       const SizedBox(height: 8),
@@ -1917,7 +1923,7 @@ class _IngredientRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
             Text(
-              _detailOf([_servingLine(entry, fit.foodById(entry.foodId)), _energy(entry.total.kcal)]),
+              _detailOf([_servingLine(entry, fit.foodById(entry.foodId)), fit.energyOfMacros(entry.total)]),
               style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
             ),
           ]),
@@ -1936,13 +1942,14 @@ class _IngredientRow extends StatelessWidget {
   }
 }
 
-Future<void> showEntryValuesSheet(BuildContext context, FoodEntry entry) =>
-    _sheet<void>(context, (_) => _EntryValuesSheet(entry: entry));
+Future<void> showEntryValuesSheet(BuildContext context, FoodEntry entry, {ValueChanged<Macros>? onSave}) =>
+    _sheet<void>(context, (_) => _EntryValuesSheet(entry: entry, onSave: onSave));
 
 class _EntryValuesSheet extends StatefulWidget {
-  const _EntryValuesSheet({required this.entry});
+  const _EntryValuesSheet({required this.entry, this.onSave});
 
   final FoodEntry entry;
+  final ValueChanged<Macros>? onSave;
 
   @override
   State<_EntryValuesSheet> createState() => _EntryValuesSheetState();
@@ -1954,6 +1961,18 @@ class _EntryValuesSheetState extends State<_EntryValuesSheet> {
   late final _name = TextEditingController(text: widget.entry.name);
   late final _kcal = TextEditingController(text: _seed(fit.energyOf(_shown.kcal).toDouble()));
   late final _p = TextEditingController(text: _seed(_shown.protein));
+  late final _start = [for (final c in [_kcal, _p, _c, _f]) c.text];
+
+  Set<String> get _stillMissing {
+    final fields = {'k': _kcal, 'p': _p, 'c': _c, 'f': _f}.entries.toList();
+    final typed = {for (final (i, e) in fields.indexed) if (e.value.text.trim().isNotEmpty && e.value.text != _start[i]) e.key};
+    final whole = const {'p', 'c', 'f'}.every((k) => typed.contains(k) || widget.entry.per.knows(k));
+    return {
+      for (final k in widget.entry.per.missing)
+        if (!typed.contains(k) && !(k == 'k' && whole)) k,
+    };
+  }
+
   late final _c = TextEditingController(text: _seed(_shown.carbs));
   late final _f = TextEditingController(text: _seed(_shown.fat));
 
@@ -1974,7 +1993,7 @@ class _EntryValuesSheetState extends State<_EntryValuesSheet> {
       const SizedBox(height: 16),
       _TextInput(controller: _name, hint: t.foodNameHint, label: t.nameLabel),
       const SizedBox(height: 10),
-      _MacroInputs(kcal: _kcal, protein: _p, carbs: _c, fat: _f),
+      _MacroInputs(kcal: _kcal, protein: _p, carbs: _c, fat: _f, hint: e.per.missing.isEmpty ? '0' : '–'),
       const SizedBox(height: 10),
       Text(t.editValuesHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: context.gc.textTertiary, height: 1.4)),
       const SizedBox(height: 18),
@@ -2000,12 +2019,13 @@ class _EntryValuesSheetState extends State<_EntryValuesSheet> {
             poly: old.poly,
             aminoProtein: old.protein <= 0 ? 0 : old.aminoProtein / old.protein * m.protein,
             amino: old.protein <= 0 ? const [] : [for (final a in old.amino) a / old.protein * m.protein],
-          );
+          ).lacking(_stillMissing);
           if (next.isEmpty) {
             HapticFeedback.heavyImpact();
             return;
           }
-          fit.editEntryValues(e.id, name: _name.text, per: next);
+          final tell = widget.onSave;
+          tell == null ? fit.editEntryValues(e.id, name: _name.text, per: next) : tell(next);
           Navigator.of(context).pop();
         },
       ),

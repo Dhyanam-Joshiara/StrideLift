@@ -24,11 +24,10 @@ mixin PackState on FitCore {
     notifyListeners();
   }
 
-  void waitForCode(String code, {bool unknown = false}) {
+  void waitForCode(String code, {String why = ''}) {
     final i = waitingCodes.indexWhere((w) => w.code == code);
-    final next = WaitingCode(code, unknown: unknown);
+    final next = WaitingCode(code, why: why, at: DateTime.now());
     if (i >= 0) {
-      if (waitingCodes[i].unknown == unknown) return;
       waitingCodes[i] = next;
     } else {
       waitingCodes.insert(0, next);

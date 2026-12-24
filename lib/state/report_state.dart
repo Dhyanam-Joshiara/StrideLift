@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef ReportLift = ({String id, String name, int sessions, int sets, double volume, double best, double? change});
 typedef ReportRecord = ({String id, String name, double kg, DateTime date});
-typedef ReportFood = ({int days, double kcal, double protein, double carbs, double fat, int waterMl});
+typedef ReportFood = ({int days, double kcal, double protein, double carbs, double fat, int waterMl, Set<String> partly, Set<String> unknown});
 
 enum ReportSection { workouts, nutrition, supplements, weighIns, sessions }
 
@@ -118,22 +118,30 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
     if (nutritionBeta) {
       var n = 0;
       var water = 0;
-      var total = Macros.zero;
+      final sum = <String, double>{}, sure = <String, int>{};
       for (var d = a; !d.isAfter(b); d = shiftDays(d, 1)) {
         final list = entriesOn(d);
         if (list.isEmpty) continue;
         n++;
-        total = total + totalOn(d);
+        final total = totalOn(d);
+        for (final k in const ['k', 'p', 'c', 'f']) {
+          if (!total.knows(k)) continue;
+          sum[k] = (sum[k] ?? 0) + total.valueOf(k);
+          sure[k] = (sure[k] ?? 0) + 1;
+        }
         water += waterOn(d);
       }
+      double mean(String k) => (sure[k] ?? 0) == 0 ? 0 : sum[k]! / sure[k]!;
       if (n > 0) {
         food = (
           days: n,
-          kcal: total.kcal / n,
-          protein: total.protein / n,
-          carbs: total.carbs / n,
-          fat: total.fat / n,
+          kcal: mean('k'),
+          protein: mean('p'),
+          carbs: mean('c'),
+          fat: mean('f'),
           waterMl: water ~/ n,
+          partly: {for (final k in const ['k', 'p', 'c', 'f']) if ((sure[k] ?? 0) < n) k},
+          unknown: {for (final k in const ['k', 'p', 'c', 'f']) if ((sure[k] ?? 0) == 0) k},
         );
       }
     }
@@ -276,7 +284,9 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
   }
 
   String reportNutritionCsv(RangeReport r) {
-    final rows = StringBuffer('date,${showEnergy ? 'kcal,' : ''}protein_g,carbs_g,fat_g,fiber_g,water_ml,foods\n');
+    final columns = {if (showEnergy) 'k': 'kcal', 'p': 'protein_g', 'c': 'carbs_g', 'f': 'fat_g', 'fi': 'fiber_g'};
+    final gaps = _reportDates(r).any((d) => totalOn(d).missing.any(columns.containsKey));
+    final rows = StringBuffer('${['date', ...columns.values, 'water_ml', 'foods', if (gaps) 'at_least'].join(',')}\n');
     for (final d in _reportDates(r)) {
       final list = entriesOn(d);
       final water = waterOn(d);
@@ -285,13 +295,11 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
       String n(double v) => v.toStringAsFixed(1).replaceFirst(RegExp(r'\.0$'), '');
       rows.writeln([
         NutritionState._dk(d),
-        if (showEnergy) m.kcal.round(),
-        n(m.protein),
-        n(m.carbs),
-        n(m.fat),
-        n(m.fiber),
+        for (final k in columns.keys)
+          if (!m.knows(k) && m.valueOf(k) <= 0) '' else if (k == 'k') m.kcal.round() else n(m.valueOf(k)),
         water,
         list.length,
+        if (gaps) [for (final k in columns.keys) if (!m.knows(k)) columns[k]!].join(' '),
       ].join(','));
     }
     return rows.toString();
