@@ -242,6 +242,9 @@ class ReadyCard extends StatelessWidget {
     if (r == null) return const SizedBox.shrink();
     final ask = readyAsk(r);
     final go = readyAction(r);
+    final wide = MediaQuery.textScalerOf(context).scale(10) >= 13;
+    final why = Text(r.reasons.map(readyReasonText).join(' · '),
+        style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35));
     return SoftCard(
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
@@ -252,17 +255,18 @@ class ReadyCard extends StatelessWidget {
           child: Pressable(
             scale: 0.98,
             onTap: () => showReadySheet(context),
-            child: Row(children: [
-              ReadyRing(r),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(readyTipText(r), style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text, height: 1.25)),
-                  const SizedBox(height: 3),
-                  Text(r.reasons.map(readyReasonText).join(' · '),
-                      style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
-                ]),
-              ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                ReadyRing(r),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(readyTipText(r), style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text, height: 1.25)),
+                    if (!wide) ...[const SizedBox(height: 3), why],
+                  ]),
+                ),
+              ]),
+              if (wide) ...[const SizedBox(height: 8), why],
             ]),
           ),
         ),
@@ -423,7 +427,10 @@ Widget _part(BuildContext host, BuildContext sheet, ReadyScore r, ReadyPart p) {
           ),
           const SizedBox(width: 14),
           if (v != null)
-            Text('$v', style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text))
+            ConstrainedBox(
+              constraints: BoxConstraints(minWidth: MediaQuery.textScalerOf(sheet).scale(30)),
+              child: Text('$v', textAlign: TextAlign.end, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+            )
           else
             Text(log == null ? t.rdPartOpen : t.addTitle,
                 style: AppTheme.f(13, weight: FontWeight.w700, color: log == null ? gc.textSecondary : gc.accent)),
