@@ -187,6 +187,7 @@ Found, but not decided or not solved yet.
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
 | O39 | Decision | The 473 exercise drawings show men. A woman's version means drawing each one again by hand. Start with the 50 most used? | 1.10.0 |
 | O40 | Change | The same part is called "Top of the back" in one place and "Upper back" in another | 1.10.0 |
+| O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
 | O42 | Limit | Goal dates: with simulated people about 1 range in 4 was wrong. The app says "an estimate, not a promise" | 1.10.0 |
 | O43 | Check | On a real phone: opening the dialler with a help number, the reminders for recovery and period, the voice against the last run | 1.10.0 |

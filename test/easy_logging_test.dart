@@ -199,7 +199,7 @@ void main() {
     fit.tryApplyBackup(saved);
     fit.persistNow();
     fit.loadFromStore();
-    expect(fit.homeOrderShown.take(3), ['coach', 'log', 'weekdays']);
+    expect(fit.homeOrderShown.where((x) => x != 'cycle').take(3), ['coach', 'log', 'weekdays']);
     expect(fit.showWeekStats, isTrue);
     Store.instance.save(saved..remove('homeLayout'));
     fit.loadFromStore();

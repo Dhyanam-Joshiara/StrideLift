@@ -39,6 +39,7 @@ const Set<String> _phoneOnly = {
   'health',
   'cycle',
   'lifestyle',
+  'goalDates',
   'media',
 };
 
