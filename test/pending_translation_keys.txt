@@ -2434,3 +2434,7 @@ sportPickFirst
 lengthHours
 lengthMinutes
 lengthSeconds
+finishHeadlineFirst
+sameAsLast
+recapMonthKicker
+programAlternate

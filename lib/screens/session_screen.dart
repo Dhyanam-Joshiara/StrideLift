@@ -2772,11 +2772,11 @@ class SessionScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Rise(index: 2, child: _autoEndedNote(gc, fit.session!.lastDoneAt ?? fit.filedSession?.date ?? DateTime.now())),
             ],
-            if (vsLast != null || fit.summaryFirstTime) ...[
+            if ((vsLast != null && prs == 0) || fit.summaryFirstTime) ...[
               const SizedBox(height: 10),
               Rise(
                 index: 2,
-                child: vsLast != null ? _vsLastCard(gc, vsLast) : _firstTimeCard(gc),
+                child: vsLast != null && prs == 0 ? _vsLastCard(gc, vsLast) : _firstTimeCard(gc),
               ),
             ],
             if (prs > 0 && fit.summaryRecords.isNotEmpty) ...[
@@ -3115,7 +3115,7 @@ class SessionScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 210),
-                    child: Text(t.finishHeadline(prs: prs, streak: streak, goalHit: goalHit),
+                    child: Text(t.finishHeadline(prs: prs, streak: streak, goalHit: goalHit, first: fit.totalSessions <= 1),
                         style: AppTheme.f(28, weight: FontWeight.w800, color: Colors.white, height: 1.05)),
                   ),
                   const SizedBox(height: 8),
@@ -3181,11 +3181,12 @@ class SessionScreen extends StatelessWidget {
         SvgPathIcon(Ic.trendUp, size: 16, color: up ? gc.sage : gc.textTertiary),
         const SizedBox(width: 12),
         Expanded(
-          child: Text(t.vsLastTime,
+          child: Text(pct == 0 ? t.sameAsLast : t.vsLastTime,
               style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4)),
         ),
-        Text('${up ? '+' : ''}$pct%',
-            style: AppTheme.f(16, weight: FontWeight.w700, color: up ? gc.sage : gc.textSecondary)),
+        if (pct != 0)
+          Text('${up ? '+' : ''}$pct%',
+              style: AppTheme.f(16, weight: FontWeight.w700, color: up ? gc.sage : gc.textSecondary)),
       ]),
     );
   }

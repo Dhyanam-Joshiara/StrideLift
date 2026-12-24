@@ -106,8 +106,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   (String, String) get trainedSpan {
     final secs = sessions.fold<int>(0, (n, s) => n + s.durationSec);
     final hours = secs ~/ 3600;
-    if (hours < 48) return ('$hours', t.unitHours);
-    return ('${hours ~/ 24}', t.unitDays);
+    return (groupedInt(hours), t.unitHours);
   }
 
   (String, String) liftedSpanOf(double kg) {
@@ -1718,12 +1717,15 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return out.join(' · ');
   }
 
-  String setsSummary(List<LoggedSet> sets) =>
-      sets.map((s) => s.rpe == null ? loggedSetLabel(s) : '${loggedSetLabel(s)} ${effortTag(s.rpe!)}').join(' · ');
+  String setsSummary(List<LoggedSet> sets, {bool unit = false}) => sets.map((s) {
+        final label = loggedSetLabel(s, unit: unit);
+        return s.rpe == null ? label : '$label ${effortTag(s.rpe!)}';
+      }).join(' · ');
 
-  String loggedSetLabel(LoggedSet s, {String? id}) {
+  String loggedSetLabel(LoggedSet s, {String? id, bool unit = false}) {
     if (s.parts.isNotEmpty) {
-      return '${loggedSetLabel(s.main, id: id)}, ${t.setThen(lighterLine(s.parts, id: id, unit: false).replaceAll(' × ', '×'))}';
+      final then = lighterLine(s.parts, id: id, unit: unit);
+      return '${loggedSetLabel(s.main, id: id, unit: unit)}, ${t.setThen(unit ? then : then.replaceAll(' × ', '×'))}';
     }
     final km = s.km ?? 0;
     final sec = s.sec;
@@ -1734,7 +1736,8 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
       return s.weight > 0 ? '$w × ${durationLabel(sec)}' : durationLabel(sec);
     }
     if (s.weight <= 0) return s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps} ${t.repsCol.toLowerCase()}';
-    return s.sided ? '$w×${t.sidesReps(s.left!, s.right!)}' : '$w×${s.reps}';
+    final reps = s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps}';
+    return unit ? ltr('$w ${id == null ? units : unitsFor(id)} × $reps') : '$w×$reps';
   }
 
   String? strengthExerciseId;

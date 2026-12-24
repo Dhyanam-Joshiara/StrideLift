@@ -404,6 +404,33 @@ void main() {
       expect(fit.nextCelebration, AwardId.firstWorkout, reason: 'it is still told in a small message');
     });
   });
+
+  group('plain words', () {
+    test('small totals are said in kilos and set lines carry the unit', () {
+      expect(fit.volumeLabel(700), '700 kg');
+      expect(fit.volumeLabel(1500), '1.5 t');
+      expect(fit.loggedSetLabel(LoggedSet(12, 10), unit: true), '10 kg × 12');
+      expect(fit.loggedSetLabel(LoggedSet(12, 10)), '10×12');
+    });
+
+    test('training time is counted in hours', () {
+      for (var i = 0; i < 152; i++) {
+        fit.sessions.add(LoggedSession(shiftDays(DateTime.now(), -i), 3600, const []));
+      }
+      expect(fit.trainedSpan, ('152', t.unitHours));
+    });
+
+    test('one word for one thing, and an honest food page', () {
+      expect(t.volume, 'TOTAL LIFTED');
+      expect(t.trendVolume, 'Total lifted');
+      final about = [t.nutritionAboutSub, t.nutritionAboutWhat, t.nutritionAboutScanTitle, t.nutritionAboutScan, t.nutritionAboutBeta].join(' ');
+      for (final old in ['ever', 'gym app first', 'GitHub']) {
+        expect(about.toLowerCase().split(RegExp(r'[^a-z ]')).join(), isNot(contains(' ${old.toLowerCase()} ')));
+      }
+      expect(t.exportBackup, 'Save a backup file');
+      expect(t.finishHeadline(prs: 0, streak: 0, goalHit: false, first: true), 'Your first workout is done');
+    });
+  });
 }
 
 class _Held extends StatelessWidget {

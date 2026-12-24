@@ -641,7 +641,7 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: _stat(gc, t.volume, fit.volumeValue(fit.volumeThisWeekKg),
-                      unit: fit.volumeUnit),
+                      unit: fit.volumeUnit(fit.volumeThisWeekKg)),
                 ),
                 Expanded(child: _stat(gc, t.statSets, '${fit.weekSetCount}')),
                 Expanded(child: _stat(gc, t.prs, '${fit.prsThisWeek}')),

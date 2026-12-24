@@ -66,8 +66,8 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
 
   String _summary(List<LoggedSet> sets) => sets
       .map((s) => s.rpe == null
-          ? fit.loggedSetLabel(s, id: _id)
-          : '${fit.loggedSetLabel(s, id: _id)} ${fit.effortTag(s.rpe!)}')
+          ? fit.loggedSetLabel(s, id: _id, unit: true)
+          : '${fit.loggedSetLabel(s, id: _id, unit: true)} ${fit.effortTag(s.rpe!)}')
       .join(' · ');
 
   @override

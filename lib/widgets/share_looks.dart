@@ -1165,9 +1165,9 @@ class ShareLook extends StatelessWidget {
 
   Widget _liftGiant() {
     final count = shareStep(at, 0.04, 0.66, Curves.easeOutQuart);
-    final value = fit.volumeValue(facts.volumeValue * count);
+    final value = fit.volumeValue(facts.volumeValue * count, like: facts.volumeValue);
     final finalValue = fit.volumeValue(facts.volumeValue);
-    final unit = fit.volumeUnit.toUpperCase();
+    final unit = fit.volumeUnit(facts.volumeValue).toUpperCase();
     final foot = shareStep(at, 0.6, 0.9);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       _fade(

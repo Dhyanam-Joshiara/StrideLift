@@ -290,7 +290,7 @@ void main() {
       final text = fit.planRequestText();
       expect(text, contains(t.planNoHistory));
       expect(text, contains(t.planAskFirst));
-      expect(text, contains(t.planDays(fit.weeklyTarget)));
+      expect(text, isNot(contains(t.planDays(fit.weeklyTarget))));
     });
 
     test('con historial lleva los entrenos y las mejores series', () {

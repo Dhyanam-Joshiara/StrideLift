@@ -794,7 +794,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 children: [
                   Text(_fmtDate(h.date), style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
                   const SizedBox(height: 3),
-                  Text(fit.setsSummary(e.sets),
+                  Text(fit.setsSummary(e.sets, unit: true),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),

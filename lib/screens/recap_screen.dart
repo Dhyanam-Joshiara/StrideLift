@@ -500,7 +500,13 @@ class _RecapScreenState extends State<RecapScreen> {
         _Page.workouts => _WorkoutsPage(
             recap: _recap,
             tone: tone,
-            kicker: _kicker(_recap.year ? t.recapYearWorkoutsKicker : t.recapWorkoutsKicker, tone),
+            kicker: _kicker(
+                _recap.year
+                    ? t.recapYearWorkoutsKicker
+                    : _recap.month == DateTime(todayDate().year, todayDate().month)
+                        ? t.recapWorkoutsKicker
+                        : t.recapMonthKicker(t.monthName(_recap.month.month)),
+                tone),
             versus: _versus(gc, tone, _recap.workouts.toDouble(), _prev.workouts.toDouble(), (v) => '${v.round()}'),
             notes: [
               if (_recap.year && _recap.months.fold(0, math.max) >= 2)
@@ -633,8 +639,8 @@ class _RecapScreenState extends State<RecapScreen> {
       _kicker(t.recapVolumeKicker, tone),
       const SizedBox(height: 6),
       _bigRow([
-        _Count(_recap.volumeKg, style: _num(112, gc.text), format: fit.volumeValue, duration: 1800),
-        _unit(fit.volumeUnit, 112, tone),
+        _Count(_recap.volumeKg, style: _num(112, gc.text), format: (v) => fit.volumeValue(v, like: _recap.volumeKg), duration: 1800),
+        _unit(fit.volumeUnit(_recap.volumeKg), 112, tone),
       ]),
       const SizedBox(height: 14),
       _versus(gc, tone, _recap.volumeKg, _prev.volumeKg, fit.volumeLabel),
@@ -695,8 +701,8 @@ class _RecapScreenState extends State<RecapScreen> {
       ),
       const SizedBox(height: 26),
       Row(children: [
-        _chip(gc, _Count(s.volume, style: _num(34, gc.text), delay: 350, format: fit.volumeValue),
-            '${t.statLifted} · ${fit.volumeUnit}', 350),
+        _chip(gc, _Count(s.volume, style: _num(34, gc.text), delay: 350, format: (v) => fit.volumeValue(v, like: s.volume)),
+            '${t.statLifted} · ${fit.volumeUnit(s.volume)}', 350),
         _chip(gc, _Count(fit.minutesOf(s.durationSec).toDouble(), style: _num(34, gc.text), delay: 500), '${t.duration} · min',
             500),
         _chip(gc, _Count(s.setCount.toDouble(), style: _num(34, gc.text), delay: 650), t.setsCaps, 650),
@@ -2135,7 +2141,7 @@ class RecapCard extends StatelessWidget {
       const Spacer(),
       Row(children: [
         Expanded(child: _stat(gc, time.$1, time.$2, t.duration, size: 34)),
-        Expanded(child: _stat(gc, fit.volumeValue(recap.volumeKg), fit.volumeUnit, t.statLifted, size: 34)),
+        Expanded(child: _stat(gc, fit.volumeValue(recap.volumeKg), fit.volumeUnit(recap.volumeKg), t.statLifted, size: 34)),
         Expanded(child: _stat(gc, '${recap.sets}', '', t.setsCaps, size: 34)),
       ]),
       const SizedBox(height: 14),
@@ -2199,7 +2205,7 @@ class RecapCard extends StatelessWidget {
       const Spacer(),
       Row(children: [
         Expanded(child: _stat(gc, time.$1, time.$2, t.duration, size: 34)),
-        Expanded(child: _stat(gc, fit.volumeValue(recap.volumeKg), fit.volumeUnit, t.statLifted, size: 34)),
+        Expanded(child: _stat(gc, fit.volumeValue(recap.volumeKg), fit.volumeUnit(recap.volumeKg), t.statLifted, size: 34)),
         Expanded(
           child: _stat(gc, recap.favDay == null ? '–' : t.weekdayShort(recap.favDay!), '', t.recapFavLabel, size: 34),
         ),
@@ -2220,7 +2226,7 @@ class RecapCard extends StatelessWidget {
       const Spacer(),
       Row(children: [
         Expanded(child: _stat(gc, time.$1, time.$2, t.duration, size: 34)),
-        Expanded(child: _stat(gc, fit.volumeValue(recap.volumeKg), fit.volumeUnit, t.statLifted, size: 34)),
+        Expanded(child: _stat(gc, fit.volumeValue(recap.volumeKg), fit.volumeUnit(recap.volumeKg), t.statLifted, size: 34)),
         Expanded(
           child: _stat(gc, recap.favDay == null ? '–' : t.weekdayShort(recap.favDay!), '', t.recapFavLabel, size: 34),
         ),
@@ -2260,7 +2266,7 @@ class RecapCard extends StatelessWidget {
       Row(children: [
         if (heavy) Expanded(child: _stat(gc, '${l.sets}', '', t.setsCaps, size: 26)),
         Expanded(child: _stat(gc, '${l.times}', '', t.recapTimes, size: 26)),
-        Expanded(child: _stat(gc, fit.volumeValue(l.volumeKg), fit.volumeUnit, t.statLifted, size: 26)),
+        Expanded(child: _stat(gc, fit.volumeValue(l.volumeKg), fit.volumeUnit(l.volumeKg), t.statLifted, size: 26)),
       ]),
     ]);
   }

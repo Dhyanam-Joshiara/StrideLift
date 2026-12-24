@@ -287,7 +287,7 @@ class ProgressScreen extends StatelessWidget {
               gc,
               label: t.tileVolume30,
               value: fit.volumeValue(fit.volume30dKg),
-              unit: fit.volumeUnit,
+              unit: fit.volumeUnit(fit.volume30dKg),
               badge: change == null ? null : _delta(gc, change),
               chart: fit.sessions.isEmpty
                   ? const SizedBox(height: 40)
@@ -2801,7 +2801,7 @@ class _DaySheet extends StatelessWidget {
   }
 
   Widget _loggedRow(BuildContext context, GymColors gc, LoggedSession s, LoggedExercise e) {
-    final detail = fit.setsSummary(e.sets);
+    final detail = fit.setsSummary(e.sets, unit: true);
     final kcal = fit.cardioKcal(s, e);
     final records = fit.recordSets;
     final broke = [for (final st in e.workingSets) if (records.contains(st)) st];
