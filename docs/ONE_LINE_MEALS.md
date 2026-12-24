@@ -44,8 +44,15 @@ Spoken text from the keyboard's microphone has no commas. It still works, becaus
 
 If nothing fits, the row says **Not found** with "Search" and "New food". It is left out of the log, never guessed.
 
+**Small words and other names.** A typed word must be a whole word of the food's name, its beginning (at most two letters short), a known spelling, or one typing mistake with the same first letter. A normal food word is never "corrected" into another one.
+
+**Vegetables.** `bhindi`, `gobi`, `baingan`, `cabbage`, beans, `matar` mean the cooked dish (Bhindi Masala, Aloo Gobi and so on). Vegetables usually eaten raw (tomato, cucumber, onion, carrot, lettuce and the like, also broccoli and corn) stay plain, and so does anything you call raw, boiled, steamed or roasted. There is no dish yet for lauki, karela, methi, palak, tinda, turai, capsicum and others: next to roti, rice or paratha these say "Not found" instead of guessing the raw vegetable.
+
+**Dry or cooked.** A weight of oats, rice, pasta, dal, poha or quinoa up to 80 g is read as dry, above that as cooked. It says "Is this right?" and the other one is the first choice under "Change". "raw", "dry" or "cooked" in the text settles it. A katori or bowl is always cooked.
+
 **Amounts.**
 
+- One packet of instant noodles is 70 g.
 - A number with no unit counts natural portions (pieces, katoris, cups). From 20 upwards it is read as grams (`paneer 200`).
 - A unit that is not the food's own is turned into grams: katori or bowl 150 g, cup 150 g, glass 250 g, plate 225 g, tbsp or spoon 15 g, tsp 5 g, handful 30 g, scoop 30 g, pinch 0.5 g.
 - One plate is 3 idli, 4 puri, 6 pani puri or momos, 2 medu vada or samosa, 4 dhokla, or one and a half katori.
@@ -59,7 +66,7 @@ When you pick a different food for some words and then log, those words choose t
 
 ## Limits
 
-- It does not know foods that are not in the list or among your own (for example whey or Marie biscuits until you create them).
+- It does not know foods that are not in the list or among your own. Whey and Marie biscuit values are typical ones, brands differ.
 - `2-3 roti` is read as 3.
 - "half fry" and "half boiled" are not read as half.
 - Gluten, brand names and cooking oil you did not type are not added.

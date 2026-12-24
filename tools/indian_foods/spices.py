@@ -74,8 +74,10 @@ OTHER = {
     'label-bhujia': (572, 12.5, 42.3, 39.2, 0, 3.6, 754, "Pack label of Haldiram's Bhujia, as listed by bigbasket.com; sodium from zepto.com; fibre not listed"),
     'label-rusk': (432, 9.2, 81.3, 8, 0, 21.7, 0, 'Pack label of Britannia Toastea Premium Bake Rusk, as listed by bigbasket.com and fatsecret.co.in; fibre and sodium not listed'),
     'study-sabja': (328, 8.55, 58.3, 19.6, 28.85, 0, 0, 'Sweet basil seeds, University of Agricultural Sciences Bangalore 2023 (mail.uasbangalore.edu.in); other studies differ a lot; sodium not listed'),
+    'usda-whey': (352, 78.13, 6.25, 1.56, 3.1, 0, 0, 'USDA SR Legacy FDC 173180, Beverages, Protein powder whey based, as quoted by nutrition sites (the USDA page could not be opened); sugar, sodium and fat types not taken; scoop of 30 g is a usual size, brands differ'),
+    'label-marie': (445, 8.4, 78.9, 10.7, 0, 21.9, 320, 'Label of Britannia Marie Gold as listed on world.openfoodfacts.org product 8901063162426 and nearby packs; other listings differ, above all for sugar; fibre not listed; 6 g a biscuit is an estimate'),
 }
-SATURATED = {'label-toned-milk': 2, 'uk-bombay-mix': 4, 'label-bhujia': 12.2, 'label-rusk': 3.7}
+SATURATED = {'label-marie': 5.2, 'label-toned-milk': 2, 'uk-bombay-mix': 4, 'label-bhujia': 12.2, 'label-rusk': 3.7}
 LIQUID = {'coconut-water', 'toned-milk'}
 
 # slug: (name, category, portion, grams, source, art, search words)
@@ -153,6 +155,8 @@ FOODS = {
     'boiled-chickpeas': ('Boiled Chickpeas', 'legume', 'bowl', 150, '16057', 'beans:e3bd77', 'chickpeas,chickpea,cooked chickpeas,boiled chana,kabuli chana,chana,उबले छोले'),
     'boiled-kidney-beans': ('Boiled Kidney Beans', 'legume', 'bowl', 150, '16028', 'beans:8c2f28', 'kidney beans,kidney bean,cooked kidney beans,boiled rajma,उबला राजमा'),
     'boiled-lentils': ('Boiled Lentils', 'legume', 'bowl', 150, '16070', 'bowl:b98a4a', 'lentils,lentil,cooked lentils,boiled dal,उबली दाल'),
+    'whey-protein': ('Whey Protein Powder', 'dairy', 'scoop', 30, 'usda-whey', 'powder:e9dcc0', 'whey,whey protein,protein powder,protein shake powder'),
+    'marie-biscuit': ('Marie Biscuit', 'bakery', 'unit', 6, 'label-marie', 'rusk:e3b877', 'marie,marie biscuits,marie gold,biscuit,tea biscuit,मारी बिस्कुट'),
     'khoya': ('Khoya (Mawa)', 'dairy', 'tbsp', 15, 'mix', 'salt:f0dcae', 'mawa,khoa,खोया,मावा'),
 }
 
@@ -228,6 +232,8 @@ KNOWN = {
     'plain-dal': ('', 'dal,daal,cooked dal,yellow dal,toor dal,arhar dal', '', 0),
     'masoor-dal': ('', 'cooked masoor dal,red lentil dal', '', 0),
     'upma': ('', 'sooji upma,rava upma', '', 0),
+    'ramen-noodles': ('', 'instant noodles,maggi,maggie noodles', '', 0),
+    'whole-wheat-bread': ('', 'brown bread,atta bread,wheat bread', '', 0),
     'masala-chai': ('', 'chai,tea,milk tea', '', 0),
 }
 
@@ -240,7 +246,7 @@ UNCOOKED = {
     'rolled-oats': 'Rolled Oats', 'oats': 'Oats', 'quinoa': 'Quinoa', 'dry-couscous': 'Couscous', 'bulgur': 'Bulgur',
     'buckwheat': 'Buckwheat', 'spelt': 'Spelt', 'pasta': 'Pasta', 'spaghetti': 'Spaghetti', 'elbow-macaroni': 'Elbow Macaroni',
     'penne': 'Penne', 'fusilli': 'Fusilli', 'farfalle': 'Farfalle', 'tagliatelle': 'Tagliatelle', 'linguine': 'Linguine',
-    'rigatoni': 'Rigatoni', 'egg-noodle': 'Egg Noodles', 'ramen-noodles': 'Ramen Noodles', 'vermicelli-noodles': 'Vermicelli',
+    'rigatoni': 'Rigatoni', 'egg-noodle': 'Egg Noodles', 'ramen-noodles': 'Instant Noodles', 'vermicelli-noodles': 'Vermicelli',
     'udon-noodles': 'Udon Noodles', 'dry-japanese-soba-noodle': 'Soba Noodles', 'dry-whole-wheat-pasta': 'Whole-wheat Pasta',
     'corn-dry-gluten-free-pasta': 'Gluten-free Corn Pasta', 'potato': 'Potato', 'egg': 'Egg', 'chicken-breast': 'Chicken Breast',
     'chicken-thighs': 'Chicken Thighs', 'chicken-drumstick': 'Chicken Drumstick', 'chicken-wing': 'Chicken Wing',

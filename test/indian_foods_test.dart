@@ -12,7 +12,7 @@ void main() {
 
   test('every Indian food has a picture, a portion and sums that add up', () {
     final foods = FoodLibrary.inCat(FoodCat.indian);
-    expect(foods.length, 112);
+    expect(foods.length, 114);
     for (final f in foods) {
       final m = f.per100;
       expect(File(f.asset).existsSync(), isTrue, reason: f.id);
