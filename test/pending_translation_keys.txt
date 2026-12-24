@@ -3418,3 +3418,6 @@ hmLifeDone
 hmEasyMoves
 hmEasyBody
 hmRaceDay
+loadsAutos
+loadsRice
+loadsEach
