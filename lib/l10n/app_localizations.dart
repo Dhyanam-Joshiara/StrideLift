@@ -7613,7 +7613,7 @@ abstract class AppLocalizations {
   /// No description provided for @factFeltTired.
   ///
   /// In en, this message translates to:
-  /// **'You marked yourself as tired or sore.'**
+  /// **'You noted tired, sore, pain or a bad night.'**
   String get factFeltTired;
 
   /// No description provided for @factMuscleTired.
@@ -27134,6 +27134,444 @@ abstract class AppLocalizations {
   /// **'Sleep goal'**
   String get wellGoal;
 
+  /// No description provided for @lifeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle'**
+  String get lifeTitle;
+
+  /// No description provided for @lifeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on only what you want to note. You can log a day with one tap.'**
+  String get lifeIntro;
+
+  /// No description provided for @lifePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, reminders or AI texts.'**
+  String get lifePrivate;
+
+  /// No description provided for @lifeAgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your age first'**
+  String get lifeAgeTitle;
+
+  /// No description provided for @lifeAgeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is for people aged 18 or over.'**
+  String get lifeAgeBody;
+
+  /// No description provided for @lifeAgeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my age'**
+  String get lifeAgeAdd;
+
+  /// No description provided for @lifeAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get lifeAlcohol;
+
+  /// No description provided for @lifeCigarettes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cigarettes'**
+  String get lifeCigarettes;
+
+  /// No description provided for @lifeWeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Weed'**
+  String get lifeWeed;
+
+  /// No description provided for @lifeMasturbation.
+  ///
+  /// In en, this message translates to:
+  /// **'Masturbation'**
+  String get lifeMasturbation;
+
+  /// No description provided for @lifeYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get lifeYes;
+
+  /// No description provided for @lifeNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get lifeNo;
+
+  /// No description provided for @lifeRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove answer'**
+  String get lifeRemove;
+
+  /// No description provided for @lifeHowManyDrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinks, if you want'**
+  String get lifeHowManyDrinks;
+
+  /// No description provided for @lifeHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many, if you want'**
+  String get lifeHowMany;
+
+  /// No description provided for @lifeHowOften.
+  ///
+  /// In en, this message translates to:
+  /// **'Times, if you want'**
+  String get lifeHowOften;
+
+  /// No description provided for @lifeAddDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add. 1 drink here is about 10 g of pure alcohol.'**
+  String get lifeAddDrink;
+
+  /// No description provided for @lifeSmallPeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Small peg, 30 ml'**
+  String get lifeSmallPeg;
+
+  /// No description provided for @lifeLargePeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Large peg, 60 ml'**
+  String get lifeLargePeg;
+
+  /// No description provided for @lifeBeerCan.
+  ///
+  /// In en, this message translates to:
+  /// **'Beer, 330 ml'**
+  String get lifeBeerCan;
+
+  /// No description provided for @lifeBeerBottle.
+  ///
+  /// In en, this message translates to:
+  /// **'Beer, 650 ml'**
+  String get lifeBeerBottle;
+
+  /// No description provided for @lifeWine.
+  ///
+  /// In en, this message translates to:
+  /// **'Wine, 150 ml'**
+  String get lifeWine;
+
+  /// No description provided for @lifeFromSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken from your sleep note.'**
+  String get lifeFromSleep;
+
+  /// No description provided for @lifeWeekLine.
+  ///
+  /// In en, this message translates to:
+  /// **'This week: {parts}'**
+  String lifeWeekLine(String parts);
+
+  /// No description provided for @lifeAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'at least {what}'**
+  String lifeAtLeast(String what);
+
+  /// No description provided for @lifeDrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 drink} other{{text} drinks}}'**
+  String lifeDrinks(num count, String text);
+
+  /// No description provided for @lifeCigs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cigarette} other{{count} cigarettes}}'**
+  String lifeCigs(int count);
+
+  /// No description provided for @lifeTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time} other{{count} times}}'**
+  String lifeTimes(int count);
+
+  /// No description provided for @lifeFreeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day without} other{{count} days without}}'**
+  String lifeFreeDays(int count);
+
+  /// No description provided for @lifeOpenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day not answered} other{{count} days not answered}}'**
+  String lifeOpenDays(int count);
+
+  /// No description provided for @lifeLast14.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days: {yes} yes, {no} no, {open} not answered'**
+  String lifeLast14(int yes, int no, int open);
+
+  /// No description provided for @lifeLegendYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get lifeLegendYes;
+
+  /// No description provided for @lifeLegendNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get lifeLegendNo;
+
+  /// No description provided for @lifeLegendOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get lifeLegendOpen;
+
+  /// No description provided for @lifeAimSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set my own aim'**
+  String get lifeAimSet;
+
+  /// No description provided for @lifeAimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My aim: {what}'**
+  String lifeAimTitle(String what);
+
+  /// No description provided for @lifeAimHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you want one. You can change it any time.'**
+  String get lifeAimHint;
+
+  /// No description provided for @lifeAimNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No aim'**
+  String get lifeAimNone;
+
+  /// No description provided for @lifeAimMost.
+  ///
+  /// In en, this message translates to:
+  /// **'At most, each week'**
+  String get lifeAimMost;
+
+  /// No description provided for @lifeAimFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Days without, each week'**
+  String get lifeAimFree;
+
+  /// No description provided for @lifeAimMostOf.
+  ///
+  /// In en, this message translates to:
+  /// **'at most {what} a week'**
+  String lifeAimMostOf(String what);
+
+  /// No description provided for @lifeAimFreeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} a week'**
+  String lifeAimFreeOf(String what);
+
+  /// No description provided for @lifeAimDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'If you drink a lot every day, do not stop all at once. Ask a doctor first, so it is safe.'**
+  String get lifeAimDoctor;
+
+  /// No description provided for @lifeSaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What your notes say'**
+  String get lifeSaysTitle;
+
+  /// No description provided for @lifeSaysWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own comparison shows up here after 8 days with a yes and 8 days with a no, when you also log sleep or mood.'**
+  String get lifeSaysWait;
+
+  /// No description provided for @lifeSaysFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your own notes. Something else can be the reason.'**
+  String get lifeSaysFoot;
+
+  /// No description provided for @lifeAfterAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'After evenings with alcohol'**
+  String get lifeAfterAlcohol;
+
+  /// No description provided for @lifeAfterCigarettes.
+  ///
+  /// In en, this message translates to:
+  /// **'After days with cigarettes'**
+  String get lifeAfterCigarettes;
+
+  /// No description provided for @lifeAfterWeed.
+  ///
+  /// In en, this message translates to:
+  /// **'After days with weed'**
+  String get lifeAfterWeed;
+
+  /// No description provided for @lifeSleptLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{after} you slept {time} less.'**
+  String lifeSleptLess(String after, String time);
+
+  /// No description provided for @lifeSleptMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{after} you slept {time} more.'**
+  String lifeSleptMore(String after, String time);
+
+  /// No description provided for @lifeSleptSame.
+  ///
+  /// In en, this message translates to:
+  /// **'{after} you slept about the same.'**
+  String lifeSleptSame(String after);
+
+  /// No description provided for @lifeSleptUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'{after} your sleep went up and down too much to say.'**
+  String lifeSleptUnclear(String after);
+
+  /// No description provided for @lifeMoodLower.
+  ///
+  /// In en, this message translates to:
+  /// **'{after} your mood was lower the next day.'**
+  String lifeMoodLower(String after);
+
+  /// No description provided for @lifeMoodHigher.
+  ///
+  /// In en, this message translates to:
+  /// **'{after} your mood was better the next day.'**
+  String lifeMoodHigher(String after);
+
+  /// No description provided for @lifeMoodSame.
+  ///
+  /// In en, this message translates to:
+  /// **'{after} your mood was about the same the next day.'**
+  String lifeMoodSame(String after);
+
+  /// No description provided for @lifeMoodUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'{after} your mood went up and down too much to say.'**
+  String lifeMoodUnclear(String after);
+
+  /// No description provided for @lifeNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'{on} after {onDays} days with a yes, {off} after {offDays} days with a no.'**
+  String lifeNumbers(String on, int onDays, String off, int offDays);
+
+  /// No description provided for @lifeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} minutes'**
+  String lifeMinutes(int m);
+
+  /// No description provided for @lifeHelpLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to someone about this'**
+  String get lifeHelpLink;
+
+  /// No description provided for @lifeHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have to do this alone'**
+  String get lifeHelpTitle;
+
+  /// No description provided for @lifeHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you want to cut down or stop, a doctor can help you. Someone you trust can help too.'**
+  String get lifeHelpBody;
+
+  /// No description provided for @lifeChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'What I note'**
+  String get lifeChoose;
+
+  /// No description provided for @lifeChooseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Switching one off keeps its notes.'**
+  String get lifeChooseHint;
+
+  /// No description provided for @lifeOnHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on Home'**
+  String get lifeOnHome;
+
+  /// No description provided for @lifeOnHomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Home only says Lifestyle, nothing else.'**
+  String get lifeOnHomeHint;
+
+  /// No description provided for @lifeDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all lifestyle notes'**
+  String get lifeDelete;
+
+  /// No description provided for @lifeDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all lifestyle notes?'**
+  String get lifeDeleteTitle;
+
+  /// No description provided for @lifeDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every answer, amount and aim goes, and the page switches off. Backups you made before still have them.'**
+  String get lifeDeleteBody;
+
+  /// No description provided for @lifeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle notes deleted'**
+  String get lifeDeleted;
+
+  /// No description provided for @lifeHomeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle, today answered'**
+  String get lifeHomeDone;
+
+  /// No description provided for @helpLifeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Where can I note alcohol or smoking?'**
+  String get helpLifeQ;
+
+  /// No description provided for @helpLifeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {page} under {more} on Home and switch on what you want. It is off until then. On Home you only see the word {page}, never what you noted.'**
+  String helpLifeA(String page, String more);
+
   /// No description provided for @wellNoSleep.
   ///
   /// In en, this message translates to:
@@ -27217,6 +27655,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unwell'**
   String get moodTagUnwell;
+
+  /// No description provided for @moodAsk1.
+  ///
+  /// In en, this message translates to:
+  /// **'What is weighing on you?'**
+  String get moodAsk1;
+
+  /// No description provided for @moodAsk2.
+  ///
+  /// In en, this message translates to:
+  /// **'What pulled you down today?'**
+  String get moodAsk2;
+
+  /// No description provided for @moodAsk3.
+  ///
+  /// In en, this message translates to:
+  /// **'What was in your day?'**
+  String get moodAsk3;
+
+  /// No description provided for @moodAsk4.
+  ///
+  /// In en, this message translates to:
+  /// **'What went well today?'**
+  String get moodAsk4;
+
+  /// No description provided for @moodAsk5.
+  ///
+  /// In en, this message translates to:
+  /// **'What made it great?'**
+  String get moodAsk5;
+
+  /// No description provided for @sleepAsk0.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything about the night?'**
+  String get sleepAsk0;
+
+  /// No description provided for @sleepAsk1.
+  ///
+  /// In en, this message translates to:
+  /// **'What kept you awake?'**
+  String get sleepAsk1;
+
+  /// No description provided for @sleepAsk2.
+  ///
+  /// In en, this message translates to:
+  /// **'What got in the way?'**
+  String get sleepAsk2;
+
+  /// No description provided for @sleepAsk3.
+  ///
+  /// In en, this message translates to:
+  /// **'What was your night like?'**
+  String get sleepAsk3;
+
+  /// No description provided for @sleepAsk4.
+  ///
+  /// In en, this message translates to:
+  /// **'What went well?'**
+  String get sleepAsk4;
+
+  /// No description provided for @sleepAsk5.
+  ///
+  /// In en, this message translates to:
+  /// **'What helped you sleep so well?'**
+  String get sleepAsk5;
+
+  /// No description provided for @dayAskPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any that fit, or none.'**
+  String get dayAskPick;
+
+  /// No description provided for @moodTagSad.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get moodTagSad;
+
+  /// No description provided for @moodTagLonely.
+  ///
+  /// In en, this message translates to:
+  /// **'Lonely'**
+  String get moodTagLonely;
+
+  /// No description provided for @moodTagArgument.
+  ///
+  /// In en, this message translates to:
+  /// **'Argument'**
+  String get moodTagArgument;
+
+  /// No description provided for @moodTagPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain'**
+  String get moodTagPain;
+
+  /// No description provided for @moodTagMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money worries'**
+  String get moodTagMoney;
+
+  /// No description provided for @moodTagBadSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept badly'**
+  String get moodTagBadSleep;
+
+  /// No description provided for @moodTagWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work or studies'**
+  String get moodTagWork;
+
+  /// No description provided for @moodTagGotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Got things done'**
+  String get moodTagGotDone;
+
+  /// No description provided for @moodTagCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Good company'**
+  String get moodTagCompany;
+
+  /// No description provided for @moodTagBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy day'**
+  String get moodTagBusy;
+
+  /// No description provided for @moodTagBored.
+  ///
+  /// In en, this message translates to:
+  /// **'Bored'**
+  String get moodTagBored;
+
+  /// No description provided for @moodTagWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Good workout'**
+  String get moodTagWorkout;
+
+  /// No description provided for @moodTagRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept well'**
+  String get moodTagRested;
+
+  /// No description provided for @moodTagOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Time outside'**
+  String get moodTagOutside;
+
+  /// No description provided for @moodTagProud.
+  ///
+  /// In en, this message translates to:
+  /// **'Proud'**
+  String get moodTagProud;
+
+  /// No description provided for @moodTagRelaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get moodTagRelaxed;
+
+  /// No description provided for @moodTagFun.
+  ///
+  /// In en, this message translates to:
+  /// **'Had fun'**
+  String get moodTagFun;
+
+  /// No description provided for @moodTagThankful.
+  ///
+  /// In en, this message translates to:
+  /// **'Thankful'**
+  String get moodTagThankful;
+
+  /// No description provided for @moodTagGoodNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Good news'**
+  String get moodTagGoodNews;
+
+  /// No description provided for @moodTagAngry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry'**
+  String get moodTagAngry;
+
+  /// No description provided for @sleepTagSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Took long to fall asleep'**
+  String get sleepTagSlow;
+
+  /// No description provided for @sleepTagStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get sleepTagStress;
+
+  /// No description provided for @sleepTagHot.
+  ///
+  /// In en, this message translates to:
+  /// **'Too hot'**
+  String get sleepTagHot;
+
+  /// No description provided for @sleepTagNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise'**
+  String get sleepTagNoise;
+
+  /// No description provided for @sleepTagToilet.
+  ///
+  /// In en, this message translates to:
+  /// **'Toilet'**
+  String get sleepTagToilet;
+
+  /// No description provided for @sleepTagMosquito.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosquitoes'**
+  String get sleepTagMosquito;
+
+  /// No description provided for @sleepTagLateCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Late tea or coffee'**
+  String get sleepTagLateCoffee;
+
+  /// No description provided for @sleepTagThrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept through'**
+  String get sleepTagThrough;
+
+  /// No description provided for @sleepTagRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Woke up rested'**
+  String get sleepTagRested;
+
+  /// No description provided for @sleepTagQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet room'**
+  String get sleepTagQuiet;
+
+  /// No description provided for @sleepTagFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fell asleep fast'**
+  String get sleepTagFast;
+
+  /// No description provided for @sleepTagCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool room'**
+  String get sleepTagCool;
+
+  /// No description provided for @sleepTagUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual bedtime'**
+  String get sleepTagUsual;
+
+  /// No description provided for @sleepTagCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm mind'**
+  String get sleepTagCalm;
+
+  /// No description provided for @sleepTagEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Went to bed early'**
+  String get sleepTagEarly;
+
+  /// No description provided for @sleepTagActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active day'**
+  String get sleepTagActive;
+
+  /// No description provided for @sleepTagUnwell.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain or unwell'**
+  String get sleepTagUnwell;
+
+  /// No description provided for @sleepTagChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child was awake'**
+  String get sleepTagChild;
+
+  /// No description provided for @dayAskMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get dayAskMore;
+
+  /// No description provided for @dayAskLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get dayAskLess;
+
+  /// No description provided for @dayAskOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own word'**
+  String get dayAskOwn;
+
+  /// No description provided for @dayAskDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 answer did not fit the new face.} other{{count} answers did not fit the new face.}}'**
+  String dayAskDropped(int count);
+
+  /// No description provided for @moodKindLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Some days are heavy. Talking to someone you trust can help.'**
+  String get moodKindLine;
+
+  /// No description provided for @moodHeavyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It has been hard for a while'**
+  String get moodHeavyTitle;
+
+  /// No description provided for @moodHeavyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have to carry this alone. Please talk to someone you trust, or to a doctor.'**
+  String get moodHeavyBody;
+
+  /// No description provided for @moodHeavyClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this message'**
+  String get moodHeavyClose;
+
+  /// No description provided for @wellRecentMoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent moods'**
+  String get wellRecentMoods;
 
   /// No description provided for @coachTitle.
   ///

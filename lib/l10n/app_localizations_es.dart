@@ -4448,7 +4448,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get factGoodMood => 'You said you feel good.';
 
   @override
-  String get factFeltTired => 'You marked yourself as tired or sore.';
+  String get factFeltTired => 'You noted tired, sore, pain or a bad night.';
 
   @override
   String factMuscleTired(String muscle) {
@@ -15755,6 +15755,294 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wellGoal => 'Sleep goal';
 
   @override
+  String get lifeTitle => 'Lifestyle';
+
+  @override
+  String get lifeIntro => 'Switch on only what you want to note. You can log a day with one tap.';
+
+  @override
+  String get lifePrivate =>
+      'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, reminders or AI texts.';
+
+  @override
+  String get lifeAgeTitle => 'Add your age first';
+
+  @override
+  String get lifeAgeBody => 'This page is for people aged 18 or over.';
+
+  @override
+  String get lifeAgeAdd => 'Add my age';
+
+  @override
+  String get lifeAlcohol => 'Alcohol';
+
+  @override
+  String get lifeCigarettes => 'Cigarettes';
+
+  @override
+  String get lifeWeed => 'Weed';
+
+  @override
+  String get lifeMasturbation => 'Masturbation';
+
+  @override
+  String get lifeYes => 'Yes';
+
+  @override
+  String get lifeNo => 'No';
+
+  @override
+  String get lifeRemove => 'Remove answer';
+
+  @override
+  String get lifeHowManyDrinks => 'Drinks, if you want';
+
+  @override
+  String get lifeHowMany => 'How many, if you want';
+
+  @override
+  String get lifeHowOften => 'Times, if you want';
+
+  @override
+  String get lifeAddDrink => 'Tap to add. 1 drink here is about 10 g of pure alcohol.';
+
+  @override
+  String get lifeSmallPeg => 'Small peg, 30 ml';
+
+  @override
+  String get lifeLargePeg => 'Large peg, 60 ml';
+
+  @override
+  String get lifeBeerCan => 'Beer, 330 ml';
+
+  @override
+  String get lifeBeerBottle => 'Beer, 650 ml';
+
+  @override
+  String get lifeWine => 'Wine, 150 ml';
+
+  @override
+  String get lifeFromSleep => 'Taken from your sleep note.';
+
+  @override
+  String lifeWeekLine(String parts) {
+    return 'This week: $parts';
+  }
+
+  @override
+  String lifeAtLeast(String what) {
+    return 'at least $what';
+  }
+
+  @override
+  String lifeDrinks(num count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$text drinks', one: '1 drink');
+    return '$_temp0';
+  }
+
+  @override
+  String lifeCigs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cigarettes',
+      one: '1 cigarette',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lifeTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count times', one: '1 time');
+    return '$_temp0';
+  }
+
+  @override
+  String lifeFreeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days without',
+      one: '1 day without',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lifeOpenDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days not answered',
+      one: '1 day not answered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lifeLast14(int yes, int no, int open) {
+    return 'Last 14 days: $yes yes, $no no, $open not answered';
+  }
+
+  @override
+  String get lifeLegendYes => 'Yes';
+
+  @override
+  String get lifeLegendNo => 'No';
+
+  @override
+  String get lifeLegendOpen => 'Not answered';
+
+  @override
+  String get lifeAimSet => 'Set my own aim';
+
+  @override
+  String lifeAimTitle(String what) {
+    return 'My aim: $what';
+  }
+
+  @override
+  String get lifeAimHint => 'Only if you want one. You can change it any time.';
+
+  @override
+  String get lifeAimNone => 'No aim';
+
+  @override
+  String get lifeAimMost => 'At most, each week';
+
+  @override
+  String get lifeAimFree => 'Days without, each week';
+
+  @override
+  String lifeAimMostOf(String what) {
+    return 'at most $what a week';
+  }
+
+  @override
+  String lifeAimFreeOf(String what) {
+    return '$what a week';
+  }
+
+  @override
+  String get lifeAimDoctor =>
+      'If you drink a lot every day, do not stop all at once. Ask a doctor first, so it is safe.';
+
+  @override
+  String get lifeSaysTitle => 'What your notes say';
+
+  @override
+  String get lifeSaysWait =>
+      'Your own comparison shows up here after 8 days with a yes and 8 days with a no, when you also log sleep or mood.';
+
+  @override
+  String get lifeSaysFoot => 'Only your own notes. Something else can be the reason.';
+
+  @override
+  String get lifeAfterAlcohol => 'After evenings with alcohol';
+
+  @override
+  String get lifeAfterCigarettes => 'After days with cigarettes';
+
+  @override
+  String get lifeAfterWeed => 'After days with weed';
+
+  @override
+  String lifeSleptLess(String after, String time) {
+    return '$after you slept $time less.';
+  }
+
+  @override
+  String lifeSleptMore(String after, String time) {
+    return '$after you slept $time more.';
+  }
+
+  @override
+  String lifeSleptSame(String after) {
+    return '$after you slept about the same.';
+  }
+
+  @override
+  String lifeSleptUnclear(String after) {
+    return '$after your sleep went up and down too much to say.';
+  }
+
+  @override
+  String lifeMoodLower(String after) {
+    return '$after your mood was lower the next day.';
+  }
+
+  @override
+  String lifeMoodHigher(String after) {
+    return '$after your mood was better the next day.';
+  }
+
+  @override
+  String lifeMoodSame(String after) {
+    return '$after your mood was about the same the next day.';
+  }
+
+  @override
+  String lifeMoodUnclear(String after) {
+    return '$after your mood went up and down too much to say.';
+  }
+
+  @override
+  String lifeNumbers(String on, int onDays, String off, int offDays) {
+    return '$on after $onDays days with a yes, $off after $offDays days with a no.';
+  }
+
+  @override
+  String lifeMinutes(int m) {
+    return '$m minutes';
+  }
+
+  @override
+  String get lifeHelpLink => 'Talk to someone about this';
+
+  @override
+  String get lifeHelpTitle => 'You do not have to do this alone';
+
+  @override
+  String get lifeHelpBody =>
+      'If you want to cut down or stop, a doctor can help you. Someone you trust can help too.';
+
+  @override
+  String get lifeChoose => 'What I note';
+
+  @override
+  String get lifeChooseHint => 'Switching one off keeps its notes.';
+
+  @override
+  String get lifeOnHome => 'Show on Home';
+
+  @override
+  String get lifeOnHomeHint => 'Home only says Lifestyle, nothing else.';
+
+  @override
+  String get lifeDelete => 'Delete all lifestyle notes';
+
+  @override
+  String get lifeDeleteTitle => 'Delete all lifestyle notes?';
+
+  @override
+  String get lifeDeleteBody =>
+      'Every answer, amount and aim goes, and the page switches off. Backups you made before still have them.';
+
+  @override
+  String get lifeDeleted => 'Lifestyle notes deleted';
+
+  @override
+  String get lifeHomeDone => 'Lifestyle, today answered';
+
+  @override
+  String get helpLifeQ => 'Where can I note alcohol or smoking?';
+
+  @override
+  String helpLifeA(String page, String more) {
+    return 'Open $page under $more on Home and switch on what you want. It is off until then. On Home you only see the word $page, never what you noted.';
+  }
+
+  @override
   String get wellNoSleep => 'No sleep logged yet';
 
   @override
@@ -15797,6 +16085,192 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get moodTagUnwell => 'Unwell';
+
+  @override
+  String get moodAsk1 => 'What is weighing on you?';
+
+  @override
+  String get moodAsk2 => 'What pulled you down today?';
+
+  @override
+  String get moodAsk3 => 'What was in your day?';
+
+  @override
+  String get moodAsk4 => 'What went well today?';
+
+  @override
+  String get moodAsk5 => 'What made it great?';
+
+  @override
+  String get sleepAsk0 => 'Anything about the night?';
+
+  @override
+  String get sleepAsk1 => 'What kept you awake?';
+
+  @override
+  String get sleepAsk2 => 'What got in the way?';
+
+  @override
+  String get sleepAsk3 => 'What was your night like?';
+
+  @override
+  String get sleepAsk4 => 'What went well?';
+
+  @override
+  String get sleepAsk5 => 'What helped you sleep so well?';
+
+  @override
+  String get dayAskPick => 'Pick any that fit, or none.';
+
+  @override
+  String get moodTagSad => 'Sad';
+
+  @override
+  String get moodTagLonely => 'Lonely';
+
+  @override
+  String get moodTagArgument => 'Argument';
+
+  @override
+  String get moodTagPain => 'Pain';
+
+  @override
+  String get moodTagMoney => 'Money worries';
+
+  @override
+  String get moodTagBadSleep => 'Slept badly';
+
+  @override
+  String get moodTagWork => 'Work or studies';
+
+  @override
+  String get moodTagGotDone => 'Got things done';
+
+  @override
+  String get moodTagCompany => 'Good company';
+
+  @override
+  String get moodTagBusy => 'Busy day';
+
+  @override
+  String get moodTagBored => 'Bored';
+
+  @override
+  String get moodTagWorkout => 'Good workout';
+
+  @override
+  String get moodTagRested => 'Slept well';
+
+  @override
+  String get moodTagOutside => 'Time outside';
+
+  @override
+  String get moodTagProud => 'Proud';
+
+  @override
+  String get moodTagRelaxed => 'Relaxed';
+
+  @override
+  String get moodTagFun => 'Had fun';
+
+  @override
+  String get moodTagThankful => 'Thankful';
+
+  @override
+  String get moodTagGoodNews => 'Good news';
+
+  @override
+  String get moodTagAngry => 'Angry';
+
+  @override
+  String get sleepTagSlow => 'Took long to fall asleep';
+
+  @override
+  String get sleepTagStress => 'Stress';
+
+  @override
+  String get sleepTagHot => 'Too hot';
+
+  @override
+  String get sleepTagNoise => 'Noise';
+
+  @override
+  String get sleepTagToilet => 'Toilet';
+
+  @override
+  String get sleepTagMosquito => 'Mosquitoes';
+
+  @override
+  String get sleepTagLateCoffee => 'Late tea or coffee';
+
+  @override
+  String get sleepTagThrough => 'Slept through';
+
+  @override
+  String get sleepTagRested => 'Woke up rested';
+
+  @override
+  String get sleepTagQuiet => 'Quiet room';
+
+  @override
+  String get sleepTagFast => 'Fell asleep fast';
+
+  @override
+  String get sleepTagCool => 'Cool room';
+
+  @override
+  String get sleepTagUsual => 'Usual bedtime';
+
+  @override
+  String get sleepTagCalm => 'Calm mind';
+
+  @override
+  String get sleepTagEarly => 'Went to bed early';
+
+  @override
+  String get sleepTagActive => 'Active day';
+
+  @override
+  String get sleepTagUnwell => 'Pain or unwell';
+
+  @override
+  String get sleepTagChild => 'Child was awake';
+
+  @override
+  String get dayAskMore => 'More';
+
+  @override
+  String get dayAskLess => 'Show less';
+
+  @override
+  String get dayAskOwn => 'Your own word';
+
+  @override
+  String dayAskDropped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers did not fit the new face.',
+      one: '1 answer did not fit the new face.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moodKindLine => 'Some days are heavy. Talking to someone you trust can help.';
+
+  @override
+  String get moodHeavyTitle => 'It has been hard for a while';
+
+  @override
+  String get moodHeavyBody =>
+      'You do not have to carry this alone. Please talk to someone you trust, or to a doctor.';
+
+  @override
+  String get moodHeavyClose => 'Close this message';
+
+  @override
+  String get wellRecentMoods => 'Recent moods';
 
   @override
   String get coachTitle => 'Coach';
