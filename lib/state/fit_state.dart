@@ -19,6 +19,7 @@ import '../models/exercise.dart';
 import '../models/food_pack.dart';
 import '../models/gym_pass.dart';
 import '../models/energy_plan.dart';
+import '../models/levels.dart';
 import '../models/lifestyle.dart';
 import '../models/live_session.dart';
 import '../models/challenge.dart';
@@ -28,6 +29,7 @@ import '../models/circuit.dart';
 import '../models/cycle.dart';
 import '../models/day_clock.dart';
 import '../models/measure.dart';
+import '../models/missions.dart';
 import '../models/next_set_advice.dart';
 import '../models/note.dart';
 import '../models/meal_line.dart';
@@ -112,6 +114,7 @@ part 'next_set_state.dart';
 part 'nutrition_state.dart';
 part 'pack_state.dart';
 part 'places_state.dart';
+part 'play_state.dart';
 part 'recovery_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
@@ -130,7 +133,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState {
+    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, PlayState {
   FitState() {
     setLoad = loadOf;
   }
@@ -288,6 +291,7 @@ class FitState extends FitCore
       loadLifestyle(data['lifestyle']);
       loadCare(data['care']);
       loadCycle(data['cycle']);
+      loadPlay(data['play']);
       runPlan = IntervalPlan.fromJson(data['runPlan']);
       loadRunning(data['running']);
       loadSplit(data['split']);
@@ -892,6 +896,7 @@ class FitState extends FitCore
         'lifestyle': ?lifestyleJson(),
         'care': careJson(),
         'cycle': ?cycleJson(),
+        'play': ?playJson(),
         'split': ?splitJson(),
         'parts': ?partsJson(),
         'soreness': ?sorenessJson(),
@@ -936,6 +941,7 @@ class FitState extends FitCore
     awards.clear();
     awardsSeen.clear();
     pendingAwards.clear();
+    clearLevels();
     levelStay.clear();
     levelSeen.clear();
     levelShown.clear();
@@ -990,6 +996,7 @@ class FitState extends FitCore
     loadLifestyle(null);
     loadCare(null);
     loadCycle(null);
+    loadPlay(null);
     runPlan = null;
     loadRunning(null);
     loadSplit(null);
@@ -1254,6 +1261,7 @@ class FitState extends FitCore
     loadLifestyle(map['lifestyle']);
     loadCare(map['care']);
     loadCycle(map['cycle']);
+    loadPlay(map['play']);
     runPlan = IntervalPlan.fromJson(map['runPlan']);
     loadRunning(map['running']);
     loadSplit(map['split']);
@@ -1335,6 +1343,7 @@ class FitState extends FitCore
   @override
   bool _routineRules(DateTime day) => rotating || routinesOn(day).isNotEmpty;
 
+  @override
   SplitDay workPlannedOn(DateTime day) {
     final pick = dayPickOn(day);
     if (pick != null) return pick;
@@ -1382,6 +1391,7 @@ class FitState extends FitCore
     return routines.isNotEmpty && pendingPlanOn(today).length == routines.length && !did.sameWork(workPlannedOn(today));
   }
 
+  @override
   bool trainsOn(DateTime day) {
     final pick = dayPickOn(day);
     if (pick != null) return !pick.isRest;

@@ -8,6 +8,7 @@ import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/services/workout_import.dart';
 import 'package:gymmane/services/train_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/level_line.dart';
 import 'package:gymmane/widgets/medal_shelf.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -95,12 +96,12 @@ void main() {
 
     await show();
     expect(find.byType(MedalShelf), findsOneWidget);
-    expect(find.text(t.levelShort(fit.athleteLevel)), findsOneWidget);
+    expect(find.byType(LevelLine), findsOneWidget);
 
     fit.toggleGamification();
     await show();
     expect(find.byType(MedalShelf), findsNothing);
-    expect(find.text(t.levelShort(fit.athleteLevel)), findsNothing);
+    expect(find.byType(LevelLine), findsNothing);
     expect(find.text(t.awardsTitle), findsNothing);
 
     await tester.pumpWidget(const SizedBox());

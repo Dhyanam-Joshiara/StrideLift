@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'challenge_text.dart';
 import 'liquid_notch.dart' show showNotchToast;
+import 'mission_card.dart';
 import 'motivation_sheet.dart' show nudgeAskDue;
 import 'ui_kit.dart';
 
@@ -70,6 +71,7 @@ class HomeMotivationCards extends StatelessWidget {
           onTap: fit.goCycle);
 
   Widget? _challenge(BuildContext context) {
+    if (missionCardDue) return const MissionCard();
     if (!fit.gamification || fit.challengeCardHidden) return null;
     final plan = fit.currentPlan;
     if (plan != null && fit.goalsDone(plan) < plan.goals.length) {

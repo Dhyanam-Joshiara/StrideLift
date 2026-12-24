@@ -18,6 +18,7 @@ import '../widgets/fairy_lights.dart';
 import '../widgets/entrance.dart';
 import '../widgets/file_thumb.dart';
 import '../widgets/glass.dart';
+import '../widgets/level_line.dart';
 import '../widgets/medal_shelf.dart';
 import '../widgets/name_ticker.dart';
 import '../widgets/photo_source_sheet.dart';
@@ -176,6 +177,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                 child: _boxes(
                   context,
                   children: [
+                    if (fit.showsLevel) ...[const LevelLine(), const SizedBox(height: 18)],
                     if (fit.gamification) ...[
                       Rise(
                         index: 1,
@@ -562,7 +564,6 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
       (PhosphorIconsRegular.barbell, '${fit.totalSessions}', t.statWorkouts),
       (PhosphorIconsRegular.timer, '${fit.trainedSpan.$1} ${fit.trainedSpan.$2}', ''),
       (PhosphorIconsRegular.trendUp, '${fit.liftedSpan.$1} ${fit.liftedSpan.$2}', ''),
-      if (fit.gamification) (PhosphorIconsRegular.medal, t.levelShort(fit.athleteLevel), ''),
       if (fit.weightKnown && fit.showWeight) (PhosphorIconsRegular.scales, fit.weightLabel(fit.profile.weightKg), ''),
     ];
     return SizedBox(
