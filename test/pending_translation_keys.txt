@@ -2634,3 +2634,9 @@ packWaitUnknown
 packForget
 packSwitch
 packSwitchHint
+tipLineTitle
+tipLineBody
+tipScanTitle
+tipScanBody
+tipPauseTitle
+tipPauseBody

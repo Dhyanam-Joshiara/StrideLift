@@ -6276,5 +6276,11 @@
   "tipReportsBody": "A report comes every week and month, and after 3, 6, 9 and 12 months. All of them are here.",
   "tipSpiceTitle": "Spices in one tap",
   "tipSpiceBody": "Create your own dish and tap the spices you used. Tap again for more.",
+  "tipLineTitle": "Type the whole meal",
+  "tipLineBody": "Write or say \"2 roti, 1 katori dal, curd\" in the food search, check the list and log it.",
+  "tipScanTitle": "Scan a pack",
+  "tipScanBody": "Tap the barcode button next to the food search and hold the bars in the frame.",
+  "tipPauseTitle": "Stopping at lights?",
+  "tipPauseBody": "The clock of a run or ride pauses by itself when you stand still. Walks can do it too.",
   "startMusclesPast": "What did you train?"
 }

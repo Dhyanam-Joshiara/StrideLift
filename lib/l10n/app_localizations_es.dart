@@ -18421,5 +18421,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tipSpiceBody => 'Create your own dish and tap the spices you used. Tap again for more.';
 
   @override
+  String get tipLineTitle => 'Type the whole meal';
+
+  @override
+  String get tipLineBody =>
+      'Write or say \"2 roti, 1 katori dal, curd\" in the food search, check the list and log it.';
+
+  @override
+  String get tipScanTitle => 'Scan a pack';
+
+  @override
+  String get tipScanBody => 'Tap the barcode button next to the food search and hold the bars in the frame.';
+
+  @override
+  String get tipPauseTitle => 'Stopping at lights?';
+
+  @override
+  String get tipPauseBody =>
+      'The clock of a run or ride pauses by itself when you stand still. Walks can do it too.';
+
+  @override
   String get startMusclesPast => 'What did you train?';
 }

@@ -31784,6 +31784,42 @@ abstract class AppLocalizations {
   /// **'Create your own dish and tap the spices you used. Tap again for more.'**
   String get tipSpiceBody;
 
+  /// No description provided for @tipLineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the whole meal'**
+  String get tipLineTitle;
+
+  /// No description provided for @tipLineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write or say \"2 roti, 1 katori dal, curd\" in the food search, check the list and log it.'**
+  String get tipLineBody;
+
+  /// No description provided for @tipScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a pack'**
+  String get tipScanTitle;
+
+  /// No description provided for @tipScanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the barcode button next to the food search and hold the bars in the frame.'**
+  String get tipScanBody;
+
+  /// No description provided for @tipPauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping at lights?'**
+  String get tipPauseTitle;
+
+  /// No description provided for @tipPauseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock of a run or ride pauses by itself when you stand still. Walks can do it too.'**
+  String get tipPauseBody;
+
   /// No description provided for @startMusclesPast.
   ///
   /// In en, this message translates to:

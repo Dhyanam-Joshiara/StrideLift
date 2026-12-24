@@ -74,7 +74,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 | # | Wish | Status |
 |---|---|---|
-| 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2, [how](ONE_LINE_MEALS.md)) | Built. A few wrong matches are being fixed |
+| 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2, [how](ONE_LINE_MEALS.md)) | Built. 36 of 40 new lines were right at first try |
 | 2 | Auto-pause for walks and runs, with a switch (idea I3, [how](AUTO_PAUSE.md)) | Built. Tested with made-up tracks only, needs a real run |
 | 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4, [how](BARCODES.md)) | Built. Needs a real camera and the real food list |
 
@@ -137,6 +137,8 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
+| O32 | Decision | The food list has no cooked dish for lauki, karela, methi, palak, tinda, turai and capsicum. "2 roti lauki" says "Not found" for the lauki. Add these sabzis? | 1.9.0 |
+| O33 | Change | In a typed meal "cold coffee", "pizza slice", "protein shake" and "omelette 2 egg" are still read wrongly | 1.9.0 |
 | O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
 | O29 | Decision | Open Food Facts likes apps to give a contact email and fill in a short form about their use. Today the app sends only its name, version and public web address | 1.9.0 |
 | O30 | Limit | Android now asks for the camera permission before the first food, run or progress photo too, because the app has a camera screen of its own | 1.9.0 |
