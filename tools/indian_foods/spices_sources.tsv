@@ -31,12 +31,45 @@ a:pani-puri-masala	Pani Puri Masala	Calculated from a typical recipe: cumin:30 a
 a:tea-masala	Tea Masala	Calculated from a typical recipe: ground-ginger:40 green-cardamom:30 black-pepper:15 cinnamon:10 whole-cloves:5 = 100 g
 a:jaggery	Jaggery	IFCT 2017 I001 jaggery, cane, as quoted by nnwa.in and beyourowncoach.in; sodium not listed
 a:rice-flour	Rice Flour	USDA SR28 20061 RICE FLR,WHITE,UNENR
-a:flattened-rice	Poha (Dry Flattened Rice)	IFCT 2017 A011 rice flakes, as quoted by nnwa.in and nyus.in; sodium not listed
+a:flattened-rice	Poha (Flattened Rice), uncooked	IFCT 2017 A011 rice flakes, as quoted by nnwa.in and nyus.in; sodium not listed
 a:mustard-oil	Mustard Oil	USDA SR28 04583 OIL,MUSTARD
 a:groundnut-oil	Groundnut Oil	USDA SR28 04042 OIL,PNUT,SALAD OR COOKING
-a:toor-dal	Raw Toor Dal	USDA SR28 16101 PIGEON PEAS (RED GM),MATURE SEEDS,RAW
-a:moong-dal	Raw Moong Dal	USDA SR28 16080 MUNG BNS,MATURE SEEDS,RAW
-a:urad-dal	Raw Urad Dal	USDA SR28 16083 MUNGO BNS,MATURE SEEDS,RAW
-a:red-masoor-dal	Raw Masoor Dal	USDA SR28 16144 LENTILS,PINK OR RED,RAW
-a:chana-dal	Raw Chana Dal	IFCT 2017 B001 Bengal gram dal, as quoted by organicmandya.com and nyus.in; sodium not listed
+a:toor-dal	Toor Dal, uncooked	USDA SR28 16101 PIGEON PEAS (RED GM),MATURE SEEDS,RAW
+a:moong-dal	Moong Dal, uncooked	USDA SR28 16080 MUNG BNS,MATURE SEEDS,RAW
+a:urad-dal	Urad Dal, uncooked	USDA SR28 16083 MUNGO BNS,MATURE SEEDS,RAW
+a:red-masoor-dal	Masoor Dal, uncooked	USDA SR28 16144 LENTILS,PINK OR RED,RAW
+a:chana-dal	Chana Dal, uncooked	IFCT 2017 B001 Bengal gram dal, as quoted by organicmandya.com and nyus.in; sodium not listed
+a:bottle-gourd	Bottle Gourd (Lauki)	USDA SR28 11218 GOURD,WHITE-FLOWERED (CALABASH),RAW
+a:bitter-gourd	Bitter Gourd (Karela)	USDA SR28 11024 BALSAM-PEAR (BITTER GOURD),PODS,RAW
+a:ridge-gourd	Ridge Gourd (Turai)	USDA SR28 11220 GOURD,DISHCLOTH (TOWELGOURD),RAW
+a:tinda	Tinda (Round Gourd)	McCance and Widdowson 2021 tinda gourd raw, as quoted by patient.info; fibre from foodnutrify.com; sodium not listed
+a:pointed-gourd	Pointed Gourd (Parwal)	Pointed gourd raw, as listed by clearcals.com; sodium not listed
+a:taro-root	Taro Root (Arbi)	USDA SR28 11518 TARO,RAW
+a:jackfruit	Ripe Jackfruit	USDA SR28 09144 JACKFRUIT,RAW
+a:green-jackfruit	Green Jackfruit (Kathal)	Middle of the ranges for young jackfruit in the review PMC6339770; energy calculated; sodium not listed
+a:fenugreek-leaves	Fenugreek Leaves (Methi)	McCance and Widdowson 2021 fenugreek leaves raw, as quoted by patient.info; fibre and sodium not listed
+a:moringa-leaves	Moringa Leaves	USDA SR28 11222 DRUMSTICK LEAVES,RAW
+a:moringa-pods	Drumstick Pods (Moringa)	USDA SR28 11620 DRUMSTICK PODS,RAW
+a:coconut-water	Coconut Water	USDA SR28 12119 COCONUT H2O (LIQ FROM COCONUTS)
+a:toned-milk	Toned Milk	Pack label of Amul Taaza toned milk, as listed by amul.com and spencers.in; per 100 ml
+a:tea-leaves	Tea Leaves (Chai Patti)	What brewing takes out of the leaves: USDA SR28 14355 brewed black tea (0.3 g carbohydrate per 100 g), 15 g leaves per litre. The leaves themselves are strained
+a:mango-pickle	Mango Pickle (Achar)	McCance and Widdowson 2021 mango pickle, oily, as quoted by patient.info; fibre not listed
+a:lemon-pickle	Lemon Pickle	McCance and Widdowson 2021 lime pickle, oily, as quoted by patient.info; sodium taken from mango pickle, because the quoted 1.3 g salt cannot be right for a pickle
+a:namkeen-mix	Namkeen Mix	McCance and Widdowson 2021 Bombay mix, as quoted by patient.info
+a:bhujia	Bhujia	Pack label of Haldiram's Bhujia, as listed by bigbasket.com; sodium from zepto.com; fibre not listed
+a:rusk	Rusk	Pack label of Britannia Toastea Premium Bake Rusk, as listed by bigbasket.com and fatsecret.co.in; fibre and sodium not listed
+a:amla	Amla (Indian Gooseberry)	Amla raw, as quoted by patient.info; fibre from organicmandya.com; sodium not listed
+a:chikoo	Chikoo (Sapodilla)	USDA SR28 09313 SAPODILLA,RAW
+a:custard-apple	Custard Apple (Sitaphal)	USDA SR28 09321 SUGAR-APPLES,(SWEETSOP),RAW
+a:sabja-seeds	Sabja Seeds	Sweet basil seeds, University of Agricultural Sciences Bangalore 2023 (mail.uasbangalore.edu.in); other studies differ a lot; sodium not listed
+a:mace	Mace (Javitri)	USDA SR28 02022 MACE,GROUND
+a:boiled-egg	Boiled Egg	USDA SR28 01129 EGG,WHL,CKD,HARD-BOILED
+a:boiled-potato	Boiled Potato	USDA SR28 11367 POTATOES,BLD,CKD WO/ SKN,FLESH,WO/ SALT
+a:cooked-chicken-breast	Cooked Chicken Breast	USDA SR28 05064 CHICKEN,BROILERS OR FRYERS,BREAST,MEAT ONLY,CKD,RSTD
+a:cooked-pasta	Cooked Pasta	USDA SR28 20121 PASTA,CKD,ENR,WO/ ADDED SALT
+a:cooked-oats	Cooked Oats (Oatmeal)	USDA SR28 08121 CEREALS,OATS,REG & QUICK,UNENR,CKD W/ H2O,WO/ SALT
+a:cooked-quinoa	Cooked Quinoa	USDA SR28 20137 QUINOA,CKD
+a:boiled-chickpeas	Boiled Chickpeas	USDA SR28 16057 CHICKPEAS,MATURE SEEDS,CKD,BLD,WO/SALT
+a:boiled-kidney-beans	Boiled Kidney Beans	USDA SR28 16028 BEANS,KIDNEY,ALL TYPES,MATURE SEEDS,CKD,BLD,WO/SALT
+a:boiled-lentils	Boiled Lentils	USDA SR28 16070 LENTILS,MATURE SEEDS,CKD,BLD,WO/SALT
 a:khoya	Khoya (Mawa)	Calculated from a typical recipe: whole-milk:500 = 100 g

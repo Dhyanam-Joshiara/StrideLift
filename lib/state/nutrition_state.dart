@@ -556,7 +556,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         id: _newId('e'),
         at: _stampFor(nutritionDay),
         meal: meal ?? defaultMeal,
-        name: food.name,
+        name: cooked && food.canCook && food.name.endsWith(kUncookedEnd)
+            ? food.name.substring(0, food.name.length - kUncookedEnd.length)
+            : food.name,
         foodId: food.id,
         servings: servings <= 0 ? 1 : servings,
         grams: food.grams,

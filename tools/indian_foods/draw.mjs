@@ -1,4 +1,4 @@
-// Draws assets/food/<slug>.webp for every dish in recipes.py, or with `spices` for every food in spices.py. Needs Node with Playwright, and Python with Pillow.
+// Draws assets/food/<slug>.webp for every dish in recipes.py, or with `spices` for every food in spices.py. Slugs after that draw only those. Needs Node with Playwright, and Python with Pillow.
 import { createRequire } from 'module';
 import { execSync } from 'child_process';
 import fs from 'fs';
@@ -15,7 +15,9 @@ const text = fs.readFileSync(path.join(here, 'recipes.py'), 'utf8').split('"""')
 const recipes = text.trim().split('\n').map((l) => l.split(' | ')).map((c) => ({ slug: c[0].trim(), art: c[6].trim() }));
 const basics = [...fs.readFileSync(path.join(here, 'spices.py'), 'utf8').split('\nFOODS = {')[1].split('\n}\n')[0]
   .matchAll(/^ {4}'([a-z-]+)': \(.*'([a-z]+:[0-9a-f]{6}(?::[a-z])?)', '/gm)].map((m) => ({ slug: m[1], art: m[2] }));
-const dishes = process.argv[2] === 'spices' ? basics : recipes;
+const only = process.argv.slice(3);
+const all = process.argv[2] === 'spices' ? basics : recipes;
+const dishes = all.filter((d) => !only.length || only.includes(d.slug));
 
 let seed = 1;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -157,13 +159,93 @@ const draw = {
     return `<rect x="132" y="30" width="56" height="38" rx="8" fill="#8a5a34"/><rect x="122" y="62" width="76" height="24" rx="8" fill="#dfe5ee"/><path d="${body}" fill="#d7e3f1" opacity=".8"/><path d="M96 176Q160 160 224 176V270Q224 286 208 286H112Q96 286 96 270Z" fill="#${col}"/><ellipse cx="160" cy="176" rx="63" ry="10" fill="${light(col, 0.45)}"/><path d="M108 190V262" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".6"/>`;
   },
   thali(col, bun) { return c(160, 164, 146, 'url(#st)') + c(160, 164, 132, '#cfd7e2') + c(112, 184, 74, '#7f8b9c') + c(112, 184, 66, '#' + col) + scatter(1, 1, () => '') + [...Array(8)].map(() => leaf(112 + rnd() * 80 - 40, 184 + rnd() * 80 - 40, '#4d9a3c')).join('') + `<rect x="98" y="168" width="28" height="22" rx="4" fill="#ffe9a3"/>` + [[206, 104], [232, 186]].map(([x, y]) => `<rect x="${x - 42}" y="${y - 32}" width="84" height="74" rx="22" fill="${dark(bun, 0.25)}"/><rect x="${x - 42}" y="${y - 40}" width="84" height="74" rx="22" fill="#${bun}"/><ellipse cx="${x - 8}" cy="${y - 20}" rx="24" ry="10" fill="#fff" opacity=".35"/>`).join(''); },
+  gourd(col, shape) {
+    const d = {
+      b: 'M-128 6C-130-42-84-58-38-44C6-30 34-26 78-26Q118-24 118 0T78 28C34 30 6 40-38 52C-84 64-126 52-128 6Z',
+      k: 'M-124 4C-92-42-40-54 10-48C62-44 104-28 126 0C104 30 60 48 8 50C-44 52-94 44-124 4Z',
+      r: 'M-134 0C-120-34-70-40 0-36C64-34 116-28 132-4C118 26 62 36 0 38C-70 40-122 34-134 0Z',
+      p: 'M-112 0C-70-52 66-54 112 0C66 54-70 52-112 0Z',
+    }[shape];
+    const one = (x, y, r, k) => {
+      let more = '';
+      if (shape === 'k') more = [...Array(34)].map((_, i) => `<ellipse cx="${-96 + (i % 12) * 17 + rnd() * 6}" cy="${-26 + Math.floor(i / 12) * 24 + rnd() * 8}" rx="8" ry="6" fill="${light(col, 0.22)}" stroke="${dark(col, 0.25)}" stroke-width="2"/>`).join('');
+      if (shape === 'r') more = [-24, -8, 9, 25].map((q) => `<path d="M-122 ${q * 0.4}Q0 ${q * 1.5} 122 ${q * 0.4}" stroke="${dark(col, 0.32)}" stroke-width="6" fill="none"/>`).join('');
+      if (shape === 'p') more = [-26, -9, 9, 26].map((q) => `<path d="M-104 0Q0 ${q * 2} 104 0" stroke="${light(col, 0.45)}" stroke-width="6" fill="none"/>`).join('');
+      if (shape === 'b') more = `<path d="M-100-14Q-60-36-10-24" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none" opacity=".45"/>`;
+      return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="${d}" transform="translate(3 10)" fill="${dark(col, 0.4)}"/><path d="${d}" fill="#${col}" stroke="${dark(col, 0.25)}" stroke-width="3"/>${more}<path d="M${shape === 'b' ? 114 : shape === 'p' ? 108 : 122}-2q18-2 24-16" stroke="#6f7f35" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+    };
+    return shape === 'p' ? one(150, 92, -14, 0.92) + one(166, 168, 10, 0.92) + one(148, 242, -8, 0.92) : one(152, 112, -22, 1) + one(164, 216, -14, 1);
+  },
+  round(col) {
+    return [[108, 118], [214, 122], [160, 216]].map(([x, y]) => c(x + 3, y + 8, 60, dark(col, 0.4)) + c(x, y, 60, '#' + col, `stroke="${dark(col, 0.2)}" stroke-width="3"`) +
+      [-30, 0, 30].map((q) => `<path d="M${x} ${y - 58}Q${x + q * 2} ${y} ${x} ${y + 58}" stroke="${light(col, 0.28)}" stroke-width="4" fill="none" opacity=".7"/>`).join('') +
+      c(x, y - 50, 8, '#6f6a35') + `<ellipse cx="${x - 22}" cy="${y - 22}" rx="16" ry="11" fill="#fff" opacity=".35" transform="rotate(-30 ${x - 22} ${y - 22})"/>`).join('');
+  },
+  root(col, smooth) {
+    return [[106, 112, -26], [214, 128, 18], [150, 216, -6]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="3" cy="9" rx="64" ry="50" fill="${dark(col, 0.4)}"/><ellipse rx="64" ry="50" fill="#${col}" stroke="${dark(col, 0.2)}" stroke-width="3"/>` +
+      (smooth ? `<ellipse cx="-20" cy="-18" rx="26" ry="13" fill="#fff" opacity=".4"/>` : [-34, -14, 8, 30].map((q) => `<path d="M${q}-${44 - Math.abs(q) * 0.3}Q${q + 12} 0 ${q} ${44 - Math.abs(q) * 0.3}" stroke="${dark(col, 0.35)}" stroke-width="4" fill="none"/>`).join('')) + `</g>`).join('');
+  },
+  jack(col, green) {
+    const rind = green ? '7f9a42' : '9a8a35';
+    const d = 'M160 22C232 22 288 88 288 164S232 300 160 300S32 240 32 164S88 22 160 22Z';
+    return `<path d="${d}" transform="translate(3 8)" fill="${dark(rind, 0.4)}"/><path d="${d}" fill="#${rind}" stroke="${dark(rind, 0.3)}" stroke-width="10" stroke-dasharray="10 7"/>` +
+      `<path d="${d}" transform="translate(160 162) scale(.84) translate(-160 -162)" fill="${light(col, 0.5)}"/><rect x="146" y="74" width="28" height="176" rx="14" fill="${light(col, 0.75)}"/>` +
+      ring(9, 74, (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a * 57.3})"><ellipse rx="34" ry="20" fill="#${col}" stroke="${dark(col, 0.2)}" stroke-width="3"/><ellipse cx="4" rx="15" ry="9" fill="${green ? '#fbf6e2' : '#9a6a35'}"/></g>`);
+  },
+  sticks(col) {
+    return [[-26, 96], [-14, 150], [-32, 206], [-18, 246]].map(([r, y], i) => `<g transform="translate(160 ${y}) rotate(${r + i * 3})"><rect x="-140" y="-6" width="284" height="24" rx="12" fill="${dark(col, 0.4)}"/><rect x="-142" y="-13" width="284" height="24" rx="12" fill="${i % 2 ? '#' + col : light(col, 0.12)}"/><path d="M-132-5H132M-132 4H132" stroke="${dark(col, 0.25)}" stroke-width="3"/></g>`).join('');
+  },
+  coco(col) {
+    const d = 'M160 74C236 74 276 126 270 190C264 256 220 296 160 296S56 256 50 190C44 126 84 74 160 74Z';
+    return `<path d="${d}" transform="translate(3 8)" fill="#3f5f24"/><path d="${d}" fill="#7fae47"/><path d="M92 210q8 44 46 62" stroke="#b7d884" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="160" cy="102" rx="78" ry="34" fill="#f8f5ea"/><ellipse cx="160" cy="104" rx="58" ry="23" fill="#${col}"/><path d="M176 106L222 14" stroke="#e2574c" stroke-width="13" stroke-linecap="round"/>`;
+  },
+  pickle(col, lemon) {
+    return katori(c(160, 164, 112, '#' + col) + scatter(26, 98, (x, y) => c(x, y, 3 + rnd() * 3, rnd() > 0.5 ? '#3a2214' : '#e8c14a')) +
+      ring(6, 58, (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a * 57.3})">` + (lemon ? `<path d="M-32 8A33 33 0 0 1 32 8Z" fill="#e9b93a" stroke="${dark(col, 0.35)}" stroke-width="4"/><path d="M-22 4A22 22 0 0 1 22 4Z" fill="#f6dc8a"/>` : `<rect x="-28" y="-18" width="56" height="36" rx="9" fill="#c9862c" stroke="${dark(col, 0.4)}" stroke-width="4"/><path d="M-18 12H18" stroke="#5e7a2c" stroke-width="7" stroke-linecap="round"/>`) + `</g>`) +
+      `<path d="M84 122A92 92 0 0 1 150 74" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".45"/>`);
+  },
+  snack(col, mixed) {
+    const line = (x, y) => `<path d="M${x - 22} ${y}q11 ${-16 + rnd() * 10} 22 0t22 ${rnd() * 8}" transform="rotate(${rnd() * 180} ${x} ${y})" stroke="${rnd() > 0.5 ? '#' + col : dark(col, 0.16)}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+    return katori(c(160, 164, 112, dark(col, 0.32)) + scatter(130, 98, line) + (mixed ? scatter(15, 88, (x, y) => c(x, y, 11, '#c98a52', 'stroke="#7d4a22" stroke-width="3"')) + scatter(13, 88, (x, y) => c(x, y, 9, '#7fa045', 'stroke="#4c6a22" stroke-width="3"')) : ''));
+  },
+  rusk(col) {
+    return [[132, 132, -12], [186, 200, 9]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-108" y="-52" width="222" height="122" rx="34" fill="${dark(col, 0.42)}"/><rect x="-111" y="-62" width="222" height="122" rx="34" fill="${dark(col, 0.18)}"/><rect x="-97" y="-49" width="194" height="96" rx="24" fill="#${col}"/>` +
+      [...Array(26)].map(() => `<ellipse cx="${-82 + rnd() * 164}" cy="${-38 + rnd() * 74}" rx="${3 + rnd() * 5}" ry="${2 + rnd() * 3}" fill="${dark(col, 0.28)}" opacity=".6"/>`).join('') + `</g>`).join('');
+  },
+  scales(col) {
+    const bump = (x, y, r) => c(x + 1, y + 4, r, dark(col, 0.42)) + c(x, y, r, '#' + col, `stroke="${dark(col, 0.25)}" stroke-width="3"`) + `<ellipse cx="${x - r * 0.3}" cy="${y - r * 0.35}" rx="${r * 0.36}" ry="${r * 0.22}" fill="#fff" opacity=".35"/>`;
+    let s = c(163, 176, 122, dark(col, 0.45));
+    for (const [n, R, r] of [[15, 104, 27], [11, 70, 27], [6, 35, 26]]) s += ring(n, R, (x, y) => bump(x, y + 6, r));
+    return s + bump(160, 166, 26) + `<path d="M160 60q2-24 20-34" stroke="#6b5a2c" stroke-width="12" stroke-linecap="round" fill="none"/>`;
+  },
+  mace(col) {
+    const one = (x, y, r, k) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">` + [-64, -40, -18, 4, 26, 50].map((q, i) => `<path d="M0 60Q${q * 1.5} ${10 - i % 2 * 12} ${q} -${70 + (i % 3) * 14}Q${q * 0.4 + 14} ${-14} 0 60Z" fill="${i % 2 ? '#' + col : light(col, 0.18)}" stroke="${dark(col, 0.3)}" stroke-width="4"/>`).join('') + `</g>`;
+    return one(112, 130, -16, 1.05) + one(216, 142, 20, 0.95) + one(164, 240, 4, 0.9);
+  },
+  egg(col) {
+    const d = 'M0-84C46-84 70-26 70 12C70 54 40 80 0 80S-70 54-70 12C-70-26-46-84 0-84Z';
+    const half = `<g transform="translate(214 196) rotate(16)"><path d="${d}" transform="translate(3 9)" fill="${dark(col, 0.3)}"/><path d="${d}" fill="#fffdf6" stroke="${dark(col, 0.12)}" stroke-width="3"/>` + c(0, 16, 38, '#f3b431') + c(-10, 6, 12, '#f9d06f') + `</g>`;
+    return `<g transform="translate(116 124) rotate(-14)"><path d="${d}" transform="translate(3 9)" fill="${dark(col, 0.3)}"/><path d="${d}" fill="#${col}" stroke="${dark(col, 0.12)}" stroke-width="3"/><ellipse cx="-24" cy="-26" rx="14" ry="24" fill="#fff" opacity=".9"/></g>` + half;
+  },
+  fillet(col) {
+    const d = 'M44 190C30 128 88 66 168 58C238 52 290 92 284 152C278 214 220 262 142 262C88 262 54 236 44 190Z';
+    return `<path d="${d}" transform="translate(3 10)" fill="${dark(col, 0.42)}"/><path d="${d}" fill="#${col}" stroke="${dark(col, 0.2)}" stroke-width="4"/>` +
+      [0, 1, 2, 3].map((i) => `<path d="M${84 + i * 46} ${218 - i * 8}L${128 + i * 40} ${96 - i * 3}" stroke="${dark(col, 0.5)}" stroke-width="12" stroke-linecap="round" opacity=".75"/>`).join('') + scatter(9, 84, (x, y) => leaf(x, y, '#5a9a3c'));
+  },
+  pasta(col) {
+    const tube = (x, y) => `<g transform="translate(${x} ${y}) rotate(${rnd() * 180})"><rect x="-26" y="-10" width="52" height="22" rx="7" fill="${rnd() > 0.5 ? '#' + col : light(col, 0.18)}" stroke="${dark(col, 0.28)}" stroke-width="3"/><path d="M-16-3H16M-16 5H16" stroke="${dark(col, 0.16)}" stroke-width="2.5"/></g>`;
+    return katori(c(160, 164, 112, dark(col, 0.2)) + scatter(46, 86, tube) + scatter(6, 70, (x, y) => leaf(x, y, '#4d9a3c', 1.1)));
+  },
+  beans(col) {
+    return katori(c(160, 164, 112, dark(col, 0.35)) + scatter(70, 94, (x, y) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="12" fill="${rnd() > 0.5 ? '#' + col : light(col, 0.14)}" stroke="${dark(col, 0.32)}" stroke-width="3" transform="rotate(${rnd() * 180} ${x} ${y})"/>` + c(x - 4, y - 4, 3, '#fff', 'opacity=".5"')));
+  },
 };
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dishes-'));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 320, height: 320 } });
-for (const [i, d] of dishes.entries()) {
-  seed = 7919 * (i + 1);
+for (const d of dishes) {
+  seed = 7919 * (all.indexOf(d) + 1);
   const [kind, ...args] = d.art.split(':');
   await page.setContent(`<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><defs>${steel}</defs>${draw[kind](...args)}</svg></body>`);
   await page.screenshot({ path: path.join(tmp, d.slug + '.png'), omitBackground: true });

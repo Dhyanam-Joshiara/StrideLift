@@ -825,8 +825,8 @@ _Hit? _match(String name, String lang, List<FoodItem> own) {
   if (best != null && best.score >= 0.95) return best;
   for (final v in variants) {
     final q = _tokens(v);
-    for (final lf in FoodLibrary.search(v, lang, limit: 10)) {
-      final s = math.max(_similarity(q, lf.nameFor(lang)), _similarity(q, lf.names['en'] ?? ''));
+    for (final lf in FoodLibrary.search(v, lang, limit: 10, uncookedFirst: true)) {
+      final s = math.max(_similarity(q, lf.nameFor(lang)), _similarity(q, lf.bareName));
       if (s >= 0.34 && (best == null || s > best.score)) best = _Hit(lf, null, s);
     }
     if (best != null && best.score >= 0.95) break;

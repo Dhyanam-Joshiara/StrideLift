@@ -1,7 +1,7 @@
 part of '../nutrition_screen.dart';
 
-Future<void> showAddFoodSheet(BuildContext context, Meal meal, {ValueChanged<FoodEntry>? onPick, bool focus = false}) =>
-    _sheet<void>(context, (_) => _AddFoodSheet(meal: meal, onPick: onPick, focus: focus));
+Future<void> showAddFoodSheet(BuildContext context, Meal meal, {ValueChanged<FoodEntry>? onPick, bool focus = false, bool cooking = false}) =>
+    _sheet<void>(context, (_) => _AddFoodSheet(meal: meal, onPick: onPick, focus: focus, cooking: cooking));
 
 String catName(FoodCat c) => switch (c) {
       FoodCat.fruit => t.catFruit,
@@ -44,11 +44,12 @@ const _catSlug = {
 String catPhoto(FoodCat c) => 'asset:assets/food/${_catSlug[c]}.webp';
 
 class _AddFoodSheet extends StatefulWidget {
-  const _AddFoodSheet({required this.meal, this.onPick, this.focus = false});
+  const _AddFoodSheet({required this.meal, this.onPick, this.focus = false, this.cooking = false});
 
   final Meal meal;
   final ValueChanged<FoodEntry>? onPick;
   final bool focus;
+  final bool cooking;
 
   @override
   State<_AddFoodSheet> createState() => _AddFoodSheetState();
@@ -108,7 +109,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
     if (!mounted) return;
     final typing = _focus.hasFocus;
     final done = await showLogFoodSheet(context, f, widget.meal,
-        onPick: widget.onPick, more: more, onLogged: (e, amount) => _keepGoing(e.name, amount, [e]));
+        onPick: widget.onPick, more: more, cooking: widget.cooking, onLogged: (e, amount) => _keepGoing(e.name, amount, [e]));
     if (widget.onPick != null) return _closeIf(done);
     if (done == true && typing && mounted) _focus.requestFocus();
   }
@@ -145,7 +146,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
     if (key == _libraryKey) return _libraryHit;
     _libraryKey = key;
     return _libraryHit = [
-      for (final f in FoodLibrary.search(q, appLanguage, cat: _cat, limit: _cat != null && q.isEmpty ? 200 : 60))
+      for (final f in FoodLibrary.search(q, appLanguage, cat: _cat, limit: _cat != null && q.isEmpty ? 200 : 60, uncookedFirst: widget.cooking))
         f.item(appLanguage),
     ];
   }
@@ -529,6 +530,11 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
             ],
           ]),
         ),
+      if (q.isNotEmpty && !nothing)
+        Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: Center(child: LinkButton(t.createFoodNamed(q), onTap: () => _create(q))),
+        ),
       const SizedBox(height: 18),
       if (!picking)
         GhostButton(
@@ -724,9 +730,11 @@ class _FoodRow extends StatelessWidget {
 typedef FoodLogged = void Function(FoodEntry entry, String amount);
 
 Future<bool?> showLogFoodSheet(BuildContext context, FoodItem food, Meal meal,
-        {ValueChanged<FoodEntry>? onPick, FoodEntry? initial, FoodLogged? onLogged, bool more = false}) =>
-    _sheet<bool>(context,
-        (_) => _LogFoodSheet(food: food, meal: meal, onPick: onPick, initial: initial, onLogged: onLogged, more: more));
+        {ValueChanged<FoodEntry>? onPick, FoodEntry? initial, FoodLogged? onLogged, bool more = false, bool cooking = false}) =>
+    _sheet<bool>(
+        context,
+        (_) => _LogFoodSheet(
+            food: food, meal: meal, onPick: onPick, initial: initial, onLogged: onLogged, more: more, cooking: cooking));
 
 class _AmountDial extends StatelessWidget {
   const _AmountDial({
@@ -991,12 +999,13 @@ class _FoodHero extends StatelessWidget {
 }
 
 class _LogFoodSheet extends StatefulWidget {
-  const _LogFoodSheet({required this.food, required this.meal, this.onPick, this.initial, this.onLogged, this.more = false});
+  const _LogFoodSheet({required this.food, required this.meal, this.onPick, this.initial, this.onLogged, this.more = false, this.cooking = false});
 
   final ValueChanged<FoodEntry>? onPick;
   final FoodEntry? initial;
   final FoodLogged? onLogged;
   final bool more;
+  final bool cooking;
 
   final FoodItem food;
   final Meal meal;
@@ -1031,7 +1040,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
   late bool _counting = _startCounting;
   late bool _cooked = widget.initial != null
       ? widget.initial!.cooked > 0 && _food.canCook
-      : !_counting && _food.canCook && (_food.cat == FoodCat.grain || _food.cat == FoodCat.legume);
+      : !widget.cooking && !_counting && _food.canCook && (_food.cat == FoodCat.grain || _food.cat == FoodCat.legume);
   late double _grams = _initialGrams;
   late double _count = widget.initial?.servings ?? 1;
   late bool _more = widget.more;

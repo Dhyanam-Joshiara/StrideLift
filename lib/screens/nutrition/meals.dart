@@ -713,7 +713,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
     });
   }
 
-  void _add() => showAddFoodSheet(context, _meal, onPick: (n) {
+  void _add() => showAddFoodSheet(context, _meal, cooking: true, onPick: (n) {
         if (mounted) _set([..._items, n]);
       });
 
@@ -1252,7 +1252,7 @@ class _DishEditorState extends State<_DishEditor> {
         _dirty = true;
       });
 
-  void _add() => showAddFoodSheet(context, widget.meal, onPick: (n) {
+  void _add() => showAddFoodSheet(context, widget.meal, cooking: true, onPick: (n) {
         if (mounted) _set([..._items, n.copyWith(id: fit.newPlanItemId())]);
       });
 

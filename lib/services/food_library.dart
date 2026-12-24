@@ -5,6 +5,8 @@ import '../models/energy_plan.dart' show EatStyle;
 import '../models/nutrition.dart';
 import 'near_words.dart';
 
+const kUncookedEnd = ', uncooked';
+
 class LibraryFood {
   const LibraryFood({
     required this.id,
@@ -35,6 +37,13 @@ class LibraryFood {
   String get asset => 'assets/food/$slug.webp';
 
   String nameFor(String lang) => names[lang] ?? names[lang.split('_').first] ?? names['en'] ?? '';
+
+  bool get uncooked => (names['en'] ?? '').endsWith(kUncookedEnd);
+
+  String get bareName {
+    final name = names['en'] ?? '';
+    return uncooked ? name.substring(0, name.length - kUncookedEnd.length) : name;
+  }
 
   FoodItem item(String lang) => FoodItem(
         id: id,
@@ -194,12 +203,22 @@ class FoodLibrary {
           if (f.cat == cat) f,
       ];
 
-  static List<LibraryFood> search(String query, String lang, {FoodCat? cat, int limit = 60}) {
+  static List<LibraryFood> search(String query, String lang, {FoodCat? cat, int limit = 60, bool uncookedFirst = false}) {
     final q = foldText(query.trim());
-    if (q.isEmpty) return cat == null ? const [] : inCat(cat).take(limit).toList();
-    final entries = _index[lang] ??= [for (final f in foods) _Entry.of(f.names, lang, f.also)];
+    if (q.isEmpty) {
+      if (cat == null) return const [];
+      final all = inCat(cat);
+      if (uncookedFirst) return all.take(limit).toList();
+      return [...all.where((f) => !f.uncooked), ...all.where((f) => f.uncooked)].take(limit).toList();
+    }
+    final entries = _index[lang] ??= [
+      for (final f in foods) _Entry.of(f.names, lang, [if (f.uncooked) f.bareName, ...f.also]),
+    ];
     final others = englishOnly ? _otherNames ??= [for (final f in foods) _Entry.others(f.names)] : null;
-    var hits = _ranked(q, entries, (i) => cat == null || foods[i].cat == cat, others: others);
+    var hits = _ranked(q, entries, (i) => cat == null || foods[i].cat == cat,
+        others: others,
+        shift: (i, score) =>
+            foods[i].uncooked ? (score < _looseMatch ? _looseMatch : 500) * (uncookedFirst ? -1 : 1) : 0);
     final dishEnd = hits.lastIndexWhere((i) => foods[i].cat == FoodCat.indian);
     if (cat == null && dishEnd > 0) {
       bool later(int i) => foods[i].cat == FoodCat.spice && !entries[i].names.contains(q);
@@ -213,7 +232,10 @@ class FoodLibrary {
     return [for (final i in hits.take(limit)) foods[i]];
   }
 
-  static List<int> _ranked(String q, List<_Entry> entries, bool Function(int i) wanted, {List<_Entry>? others}) {
+  static const _looseMatch = 3000;
+
+  static List<int> _ranked(String q, List<_Entry> entries, bool Function(int i) wanted,
+      {List<_Entry>? others, int Function(int i, int score)? shift}) {
     final typed = splitWords(q);
     if (typed.isEmpty) return const [];
     final forms = [for (final w in typed) spellingsOf(w)];
@@ -224,7 +246,7 @@ class FoodLibrary {
       for (var i = 0; i < list.length; i++) {
         if (!wanted(i)) continue;
         final score = list[i].score(q, typed, forms, joined, slips);
-        if (score != null && score < within) scored.add((score, i));
+        if (score != null && score < within) scored.add((score + (shift?.call(i, score) ?? 0), i));
       }
       scored.sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
       return [for (final s in scored) s.$2];
@@ -331,7 +353,7 @@ const _dairyExtra = {
 };
 const _rootExtra = {
   'onion', 'red-onion', 'spring-onion', 'green-onion', 'shallot', 'leek', 'garlic', 'garlic-powder', 'onion-powder', //
-  'potato', 'sweet-potato', 'frozen-fries', 'carrot', 'beet', 'turnip', 'parsnip', 'breakfast-radish', 'ginger-root',
+  'potato', 'boiled-potato', 'taro-root', 'sweet-potato', 'frozen-fries', 'carrot', 'beet', 'turnip', 'parsnip', 'breakfast-radish', 'ginger-root',
   'ground-ginger', 'yuca', 'white-mushroom', 'portabella-mushroom', 'shiitake-mushroom', 'oyster-mushroom',
   'fresh-porcini', 'ginger-garlic-paste', 'tandoori-masala', 'honey', 'garlic-naan', 'aloo-paratha', 'aloo-sabzi', 'aloo-gobi', 'aloo-matar', 'batata-vada',
   'vada-pav', 'pav-bhaji', 'samosa', 'onion-pakora', 'masala-dosa', 'commercial-hummus', 'gnocchi', 'kimchi',

@@ -134,7 +134,7 @@ class _BatchEditorState extends State<_BatchEditor> {
 
   double get _raw => _items.fold(0.0, (s, e) => s + e.totalGrams);
 
-  void _add() => showAddFoodSheet(context, fit.openMeal, onPick: (e) => setState(() => _items.add(e)));
+  void _add() => showAddFoodSheet(context, fit.openMeal, cooking: true, onPick: (e) => setState(() => _items.add(e)));
 
   void _save() {
     final saved = fit.saveBatch(
