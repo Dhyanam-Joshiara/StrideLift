@@ -4,7 +4,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../screens/log_sport_sheet.dart';
-import '../screens/nutrition_screen.dart' show showWaterSheet;
+import '../screens/nutrition_screen.dart' show scanAndLog, showWaterSheet;
 import '../screens/progress_screen.dart' show showLogBodyweightSheet;
 import '../screens/split_screen.dart' show PickChip, startSplitDay;
 import '../screens/start_sheet.dart';
@@ -303,6 +303,14 @@ class _AddSheetState extends State<AddSheet> {
         ),
         const SizedBox(height: 18),
         TourTarget('add-log', child: TileGrid(logTiles(context, _day, inSheet: true), color: gc.bgRaised2)),
+        if (fit.nutritionBeta) ...[
+          const SizedBox(height: 6),
+          LinkButton(t.scannerTitle, onTap: () {
+            final outer = Navigator.of(context).context;
+            fit.setNutritionDay(_day);
+            _leave(() => scanAndLog(outer));
+          }),
+        ],
       ]),
     );
   }

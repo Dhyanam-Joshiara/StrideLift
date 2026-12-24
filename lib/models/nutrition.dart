@@ -221,6 +221,7 @@ enum PortionKind { unit, slice, scoop, tbsp, tsp, cup, glass, bowl, pinch, handf
 
 const kLibraryPrefix = 'a:';
 const kDishPrefix = 'd:';
+const kPackPrefix = 'b:';
 
 bool isAssetPhoto(String photo) => photo.startsWith('asset:');
 
@@ -262,6 +263,21 @@ class FoodGroup {
   }
 }
 
+class FoodPortion {
+  const FoodPortion(this.name, this.grams);
+
+  final String name;
+  final double grams;
+
+  Map<String, dynamic> toJson() => {'n': name, 'g': grams};
+
+  static FoodPortion? fromJson(Object? j) {
+    if (j is! Map || j['n'] is! String || j['g'] is! num) return null;
+    final grams = _num(j['g']);
+    return grams <= 0 ? null : FoodPortion(j['n'] as String, grams);
+  }
+}
+
 class FoodItem {
   const FoodItem({
     required this.id,
@@ -278,6 +294,10 @@ class FoodItem {
     this.cat,
     this.water = 0,
     this.group = '',
+    this.code = '',
+    this.missing = const {},
+    this.portions = const [],
+    this.odd = false,
   });
 
   final String id;
@@ -294,8 +314,14 @@ class FoodItem {
   final bool approx;
   final FoodCat? cat;
   final String group;
+  final String code;
+  final Set<String> missing;
+  final List<FoodPortion> portions;
+  final bool odd;
 
   bool get isLibrary => id.startsWith(kLibraryPrefix);
+
+  bool get isPack => id.startsWith(kPackPrefix);
 
   bool get byWeight => grams > 0;
 
@@ -312,6 +338,9 @@ class FoodItem {
     FoodCat? Function()? cat,
     int? water,
     String? group,
+    String? code,
+    Set<String>? missing,
+    List<FoodPortion>? portions,
   }) =>
       FoodItem(
         id: id,
@@ -328,6 +357,10 @@ class FoodItem {
         cat: cat == null ? this.cat : cat(),
         water: water ?? this.water,
         group: group ?? this.group,
+        code: code ?? this.code,
+        missing: missing ?? this.missing,
+        portions: portions ?? this.portions,
+        odd: odd,
       );
 
   Map<String, dynamic> toJson() => {
@@ -341,6 +374,10 @@ class FoodItem {
         if (cat != null) 'c': cat!.name,
         if (water > 0) 'w': water,
         if (group.isNotEmpty) 'uc': group,
+        if (code.isNotEmpty) 'bc': code,
+        if (missing.isNotEmpty) 'mi': missing.toList(),
+        if (portions.isNotEmpty) 'pt': [for (final p in portions) p.toJson()],
+        if (odd) 'od': true,
         'm': macros.toJson(),
       };
 
@@ -356,6 +393,10 @@ class FoodItem {
         cat: FoodCat.values.asNameMap()[j['c']],
         water: _waterMl(j['w']),
         group: j['uc'] as String? ?? '',
+        code: j['bc'] is String ? j['bc'] as String : '',
+        missing: {if (j['mi'] case final List m) ...m.whereType<String>()},
+        portions: [if (j['pt'] case final List all) for (final p in all) ?FoodPortion.fromJson(p)],
+        odd: j['od'] == true,
       );
 }
 

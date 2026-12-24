@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +12,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../brand.dart';
 import '../models/exercise.dart' show exerciseName;
 import '../models/energy_plan.dart' show EatStyle, FoodPlan, HealthFact;
+import '../models/barcode.dart';
+import '../models/food_pack.dart';
 import '../models/insights.dart';
 import '../models/seasoning.dart';
 import '../models/shopping.dart';
@@ -47,7 +50,8 @@ import '../widgets/weight_check.dart' show looksRight, refuseBodyWeight;
 import '../widgets/when_row.dart';
 import '../services/file_share.dart';
 import '../services/health_steps.dart';
-import '../services/community_apps.dart';
+import '../services/pack_lookup.dart';
+import '../services/pack_scanner.dart';
 import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
 
@@ -63,6 +67,7 @@ part 'nutrition/supp_progress.dart';
 part 'nutrition/insights.dart';
 part 'nutrition/shopping.dart';
 part 'nutrition/memo.dart';
+part 'nutrition/pack.dart';
 
 String mealInSentence(Meal m) {
   final name = mealName(m);
@@ -731,13 +736,18 @@ class _LiveSheetState extends State<_LiveSheet> {
   }
 }
 
-Widget _macroSummary(BuildContext context, Macros m) {
+Widget _macroSummary(BuildContext context, Macros m, [Set<String> missing = const {}]) {
   final gc = context.gc;
-  Widget cell(String label, String value, Color color) => Expanded(
+  Widget cell(String label, String key, String value, Color color) => Expanded(
         child: Column(children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(value, maxLines: 1, style: AppTheme.f(17, weight: FontWeight.w800, color: color)),
+          SizedBox(
+            height: missing.isEmpty ? null : MediaQuery.textScalerOf(context).scale(22),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: missing.contains(key)
+                  ? Text(t.notKnown, maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary))
+                  : Text(value, maxLines: 1, style: AppTheme.f(17, weight: FontWeight.w800, color: color)),
+            ),
           ),
           const SizedBox(height: 2),
           Padding(
@@ -751,10 +761,10 @@ Widget _macroSummary(BuildContext context, Macros m) {
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
     child: Column(children: [
       Row(children: [
-        if (fit.showEnergy) cell(fit.energyUnit.toUpperCase(), '${fit.energyOf(m.kcal)}', gc.text),
-        cell(t.macroProtein, '${_g(m.protein)} g', gc.protein),
-        cell(t.macroCarbs, '${_g(m.carbs)} g', gc.carbs),
-        cell(t.macroFat, '${_g(m.fat)} g', gc.fat),
+        if (fit.showEnergy) cell(fit.energyUnit.toUpperCase(), 'k', '${fit.energyOf(m.kcal)}', gc.text),
+        cell(t.macroProtein, 'p', '${_g(m.protein)} g', gc.protein),
+        cell(t.macroCarbs, 'c', '${_g(m.carbs)} g', gc.carbs),
+        cell(t.macroFat, 'f', '${_g(m.fat)} g', gc.fat),
       ]),
       if (m.hasExtras || (fit.trackerOn(Tracker.minerals) && m.hasMinerals)) ...[
         const SizedBox(height: 10),
