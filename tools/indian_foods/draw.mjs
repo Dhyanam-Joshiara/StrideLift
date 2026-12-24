@@ -199,6 +199,56 @@ const draw = {
     const d = 'M160 74C236 74 276 126 270 190C264 256 220 296 160 296S56 256 50 190C44 126 84 74 160 74Z';
     return `<path d="${d}" transform="translate(3 8)" fill="#3f5f24"/><path d="${d}" fill="#7fae47"/><path d="M92 210q8 44 46 62" stroke="#b7d884" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="160" cy="102" rx="78" ry="34" fill="#f8f5ea"/><ellipse cx="160" cy="104" rx="58" ry="23" fill="#${col}"/><path d="M176 106L222 14" stroke="#e2574c" stroke-width="13" stroke-linecap="round"/>`;
   },
+  pizza(col, veg) {
+    let s = c(164, 170, 142, '#8a5522') + c(160, 162, 142, '#d9953f') + c(160, 162, 128, '#efb865') + c(160, 162, 114, '#c0392b') + `<path d="${blob(160, 162, 102, 0.09, 18)}" fill="#${col}"/>`;
+    s += scatter(14, 84, (x, y) => c(x, y, 8 + rnd() * 9, light(col, 0.45), 'opacity=".9"')) + scatter(9, 88, (x, y) => c(x, y, 5 + rnd() * 6, '#d99a2b', 'opacity=".7"'));
+    if (veg) {
+      s += ring(6, 66, (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a * 57.3 + 20})"><path d="M-20 0C-20-24 18-24 20-2C22 20-20 24-20 0Z" fill="none" stroke="#2f8a35" stroke-width="10"/></g>`);
+      s += [[160, 108], [112, 190], [208, 190], [160, 176]].map(([x, y]) => c(x, y, 15, '#d8362a', 'stroke="#8f1c14" stroke-width="3"') + c(x - 4, y - 4, 4, '#f59a8c')).join('');
+      s += [[122, 128], [200, 132], [160, 220], [216, 160]].map(([x, y]) => c(x, y, 9, 'none', 'stroke="#2b2b2b" stroke-width="8"')).join('');
+    } else {
+      s += [[132, 112], [208, 150], [120, 190], [184, 214]].map(([x, y]) => leaf(x, y, '#3f8a34', 1.7)).join('');
+    }
+    return s + [0, 60, 120].map((a) => `<g transform="rotate(${a + 15} 160 162)"><path d="M24 162H296" stroke="#9a5a1e" stroke-width="7" stroke-linecap="round"/><path d="M40 166H280" stroke="#ffe9b0" stroke-width="2" opacity=".8"/></g>`).join('');
+  },
+  salad(col, cubed) {
+    const cube = (x, y, f, edge) => `<g transform="translate(${x} ${y}) rotate(${rnd() * 90})"><rect x="-15" y="-14" width="30" height="30" rx="5" fill="${edge}"/><rect x="-15" y="-16" width="28" height="27" rx="5" fill="${f}"/></g>`;
+    if (cubed) {
+      const kinds = [['#cfe9a6', '#4d8a38'], ['#e0432f', '#8f1c14'], ['#b96a9c', '#70305c'], ['#cfe9a6', '#4d8a38'], ['#e0432f', '#8f1c14']];
+      const spots = [...ring(11, 82, (x, y) => `${x},${y};`).split(';'), ...ring(6, 46, (x, y) => `${x},${y};`).split(';'), '160,160'].filter((v) => v).map((v) => v.split(',').map(Number));
+      return katori(c(160, 164, 112, '#' + col) + spots.map(([x, y], i) => cube(x + rnd() * 10 - 5, y + rnd() * 10 - 5, ...kinds[i % 5])).join('') +
+        [[128, 116], [206, 150], [140, 214], [180, 108], [108, 172], [190, 208]].map(([x, y]) => leaf(x, y, '#3f9a34', 1.3)).join(''));
+    }
+    const lettuce = (x, y, r) => `<path d="${blob(x, y, r, 0.32, 13)}" fill="#${col}" stroke="${dark(col, 0.25)}" stroke-width="4"/><path d="M${x - r * 0.6} ${y + r * 0.3}Q${x} ${y} ${x + r * 0.5} ${y - r * 0.4}" stroke="${light(col, 0.5)}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    const cucumber = (x, y) => c(x + 2, y + 5, 33, '#2f5a22') + c(x, y, 33, '#3f7a2e') + c(x, y, 27, '#dcf0b8') + c(x, y, 13, '#c4e096') + ring(6, 9, (a, b) => `<ellipse cx="${a - 160 + x}" cy="${b - 160 + y}" rx="2.6" ry="4" fill="#f7fbe8"/>`);
+    const tomato = (x, y) => c(x + 2, y + 5, 30, '#8f1c14') + c(x, y, 30, '#e0432f') + c(x, y, 22, '#f0705c') + [0, 120, 240].map((a) => `<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y}L${x} ${y - 22}" stroke="#e0432f" stroke-width="5"/>`).join('') + [60, 180, 300].map((a) => `<ellipse transform="rotate(${a} ${x} ${y})" cx="${x}" cy="${y - 12}" rx="4" ry="6" fill="#fbd9a0"/>`).join('');
+    const onion = (x, y) => c(x, y, 27, 'none', 'stroke="#9c4a86" stroke-width="9"') + c(x, y, 27, 'none', 'stroke="#f4e3ef" stroke-width="3"') + c(x + 3, y + 2, 13, 'none', 'stroke="#9c4a86" stroke-width="6"');
+    return dish(lettuce(108, 112, 50) + lettuce(218, 196, 52) + lettuce(108, 212, 40) + lettuce(214, 106, 40) +
+      cucumber(128, 134) + cucumber(98, 176) + cucumber(186, 214) + tomato(206, 130) + tomato(142, 204) + tomato(176, 108) + onion(160, 164) + onion(216, 170));
+  },
+  omelette(col) {
+    const d = 'M24 196C28 96 88 62 160 62S292 96 296 196Q300 226 270 228Q160 240 50 228Q20 226 24 196Z';
+    return `<g transform="rotate(-12 160 160)"><path d="${d}" transform="translate(5 22)" fill="${dark(col, 0.42)}"/><path d="${d}" transform="translate(2 12)" fill="${dark(col, 0.12)}"/><path d="${d}" fill="#${col}" stroke="${dark(col, 0.28)}" stroke-width="5"/>` +
+      `<path d="M46 214Q160 232 274 214" stroke="${dark(col, 0.35)}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M62 160C78 112 112 92 150 88" stroke="${light(col, 0.55)}" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/>` +
+      [[206, 128, 22], [116, 180, 18], [240, 186, 16]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}" fill="#c77f23" opacity=".5"/>`).join('') +
+      [[150, 130], [188, 172], [96, 148], [232, 150], [142, 196], [176, 104], [80, 196], [210, 204]].map(([x, y]) => leaf(x, y, '#3f8a34', 1.25)).join('') +
+      [[122, 122], [164, 164], [216, 176], [90, 176]].map(([x, y]) => c(x, y, 5.5, '#d8362a')).join('') + '</g>';
+  },
+  soda(col, lemon) {
+    const ice = (x, y, r) => `<rect x="${x - 23}" y="${y - 23}" width="46" height="46" rx="11" fill="#fff" opacity=".42" stroke="#fff" stroke-width="4" transform="rotate(${r} ${x} ${y})"/>`;
+    const bubble = (x, y, r) => c(x, y, r, 'none', 'stroke="#fff" stroke-width="3.5" opacity=".85"');
+    return `<path d="M76 24H244L224 278Q222 298 200 298H120Q98 298 96 278Z" fill="#d7e3f1" opacity=".75"/><path d="M84 74H236L220 272Q218 288 200 288H120Q102 288 100 272Z" fill="#${col}"/><ellipse cx="160" cy="74" rx="76" ry="16" fill="${light(col, 0.55)}"/>` +
+      ice(136, 98, -16) + ice(188, 118, 22) + ice(152, 152, 12) +
+      [[132, 206, 9], [190, 232, 7], [164, 254, 11], [196, 180, 5], [140, 246, 5], [176, 208, 4]].map((p) => bubble(...p)).join('') +
+      `<path d="M106 104L118 258" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".55"/>` +
+      (lemon ? `<g transform="translate(232 62)">` + c(0, 0, 46, '#e9b31f') + c(0, 0, 37, '#fff6c2') + [0, 60, 120, 180, 240, 300].map((a) => `<path transform="rotate(${a})" d="M0-5L-14-31Q0-37 14-31Z" fill="#f5cf35"/>`).join('') + '</g>' : '');
+  },
+  shaker(col) {
+    return `<rect x="166" y="14" width="52" height="34" rx="12" fill="#2b3446"/><rect x="80" y="40" width="160" height="50" rx="16" fill="#3b4660"/><rect x="92" y="50" width="136" height="10" rx="5" fill="#fff" opacity=".18"/>` +
+      `<path d="M84 90H236L224 278Q222 300 200 300H120Q98 300 96 278Z" fill="#d7e3f1" opacity=".85"/><path d="M90 134H230L218 274Q216 290 200 290H120Q104 290 102 274Z" fill="#${col}" stroke="${dark(col, 0.18)}" stroke-width="3"/><ellipse cx="160" cy="134" rx="70" ry="10" fill="${light(col, 0.5)}"/>` +
+      [166, 194, 222, 250].map((y, i) => `<path d="M${218 - i * 2} ${y}h-${i % 2 ? 22 : 34}" stroke="#4a5570" stroke-width="6" stroke-linecap="round"/>`).join('') +
+      `<path d="M112 108L124 268" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".65"/>`;
+  },
   pickle(col, lemon) {
     return katori(c(160, 164, 112, '#' + col) + scatter(26, 98, (x, y) => c(x, y, 3 + rnd() * 3, rnd() > 0.5 ? '#3a2214' : '#e8c14a')) +
       ring(6, 58, (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a * 57.3})">` + (lemon ? `<path d="M-32 8A33 33 0 0 1 32 8Z" fill="#e9b93a" stroke="${dark(col, 0.35)}" stroke-width="4"/><path d="M-22 4A22 22 0 0 1 22 4Z" fill="#f6dc8a"/>` : `<rect x="-28" y="-18" width="56" height="36" rx="9" fill="#c9862c" stroke="${dark(col, 0.4)}" stroke-width="4"/><path d="M-18 12H18" stroke="#5e7a2c" stroke-width="7" stroke-linecap="round"/>`) + `</g>`) +

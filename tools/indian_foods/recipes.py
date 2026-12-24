@@ -55,8 +55,8 @@ paneer-bhurji | Paneer Bhurji | पनीर भुर्जी | bowl | 120 | 3
 paneer-tikka | Paneer Tikka | पनीर टिक्का | unit | 30 | 290 | skewer:e8872e:4d8a38 | =paneer:200 plain-yogurt:50 green-bell-pepper:50 onion:40 vegetable-oil:10 salt:2.6
 soya-chunks | Soya Chunks Curry | सोया चंक्स करी | bowl | 150 | 400 | bowl:a85a2c:c99a5c,c99a5c | +soya:60 onion:50 tomato:90 vegetable-oil:13 salt:3
 sprouts-salad | Moong Sprouts Salad | अंकुरित मूंग सलाद | bowl | 120 | 220 | bowl:d3dba0:5a9a3c,c0392b | bean-sprouts:140 onion:30 tomato:40 cucumber:20 salt:1.2
-green-salad | Green Salad | हरा सलाद | bowl | 120 | 260 | bowl:cfe3a8:4d8a38,c0392b | cucumber:100 tomato:70 onion:30 carrot:40 lettuce:12 lemon-juice:8 salt:0.8
-kachumber | Kachumber Salad | कचूमर | bowl | 120 | 250 | bowl:e8d9c0:c0392b,5a9a3c | cucumber:100 tomato:80 onion:60 lemon-juice:10 salt:1
+green-salad | Green Salad | हरा सलाद | bowl | 120 | 260 | salad:7fb23e | cucumber:100 tomato:70 onion:30 carrot:40 lettuce:12 lemon-juice:8 salt:0.8
+kachumber | Kachumber Salad | कचूमर | bowl | 120 | 250 | salad:e8dcc0:k | cucumber:100 tomato:80 onion:60 lemon-juice:10 salt:1
 lauki-sabzi | Lauki Sabzi | लौकी की सब्ज़ी | bowl | 150 | 320 | bowl:bcd07a:e8efc8,c0392b | bottle-gourd:300 onion:40 tomato:50 vegetable-oil:12 salt:2.5
 karela-sabzi | Karela Sabzi | करेले की सब्ज़ी | bowl | 100 | 220 | bowl:6f7a2c:4d6a1c,c98a24 | bitter-gourd:260 onion:60 vegetable-oil:16 salt:2.5
 aloo-methi | Aloo Methi | आलू मेथी | bowl | 120 | 280 | bowl:8a8a2c:f2d488,4d6a1c | potato:200 fenugreek-leaves:120 vegetable-oil:14 salt:2.5
@@ -70,11 +70,11 @@ arbi-sabzi | Arbi Sabzi | अरबी की सब्ज़ी | bowl | 120 | 
 chana-saag | Chana Saag | चना साग | bowl | 150 | 380 | bowl:456b28:e3bd77,e3bd77 | spinach:200 boiled-chickpeas:150 onion:40 tomato:50 vegetable-oil:14 salt:3
 sarson-saag | Sarson ka Saag | सरसों का साग | bowl | 150 | 300 | bowl:4a7030:2f5520,f4ead0 | kale:220 spinach:120 onion:40 ghee:16 salt:2.5
 cold-coffee | Cold Coffee | कोल्ड कॉफ़ी | glass | 250 | 260 | glass:b98a5e | whole-milk:200 sugar:15 instant-espresso-powder:2 water:43
-protein-shake-milk | Protein Shake with Milk | प्रोटीन शेक दूध | glass | 280 | 280 | glass:e2cfa8 | whole-milk:250 whey-protein:30
-protein-shake-water | Protein Shake with Water | प्रोटीन शेक पानी | glass | 280 | 280 | glass:ece0c4 | water:250 whey-protein:30
-omelette | Omelette | ऑमलेट | unit | 110 | 110 | flat:f2c84b:2 | egg:100 onion:15 vegetable-oil:6 salt:0.8
-cheese-pizza | Cheese Pizza | चीज़ पिज़्ज़ा | slice | 95 | 95 | flat:f0c35a:2 | pizza-dough:60 tomato-sauce:15 mozzarella-cheese:28 olive-oil:2
-veg-pizza | Veg Pizza | वेज पिज़्ज़ा | slice | 110 | 110 | flat:e0a840:2 | pizza-dough:60 tomato-sauce:15 mozzarella-cheese:22 onion:10 green-bell-pepper:12 tomato:12 olive-oil:2
+protein-shake-milk | Protein Shake with Milk | प्रोटीन शेक दूध | glass | 280 | 280 | shaker:e2cfa8 | whole-milk:250 whey-protein:30
+protein-shake-water | Protein Shake with Water | प्रोटीन शेक पानी | glass | 280 | 280 | shaker:ece0c4 | water:250 whey-protein:30
+omelette | Omelette | ऑमलेट | unit | 110 | 110 | omelette:f2c43c | egg:100 onion:15 vegetable-oil:6 salt:0.8
+cheese-pizza | Cheese Pizza | चीज़ पिज़्ज़ा | slice | 95 | 95 | pizza:f7d265 | pizza-dough:60 tomato-sauce:15 mozzarella-cheese:28 olive-oil:2
+veg-pizza | Veg Pizza | वेज पिज़्ज़ा | slice | 110 | 110 | pizza:f7d265:v | pizza-dough:60 tomato-sauce:15 mozzarella-cheese:22 onion:10 green-bell-pepper:12 tomato:12 olive-oil:2
 roasted-chana | Roasted Chana | भुना चना | bowl | 30 | 100 | bowl:c99548:a8722e,a8722e | chickpeas:106 salt:0.8
 aloo-sabzi | Aloo Sabzi | आलू की सब्जी | bowl | 120 | 330 | bowl:e2a93c:f2d488,f2d488 | potato:260 onion:40 tomato:40 vegetable-oil:14 salt:2.6
 aloo-gobi | Aloo Gobi | आलू गोभी | bowl | 120 | 340 | bowl:dca63a:fbf3df,f2d488 | cauliflower:200 potato:130 onion:40 vegetable-oil:14 salt:2.6
