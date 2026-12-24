@@ -498,6 +498,29 @@ void main() {
       expect(fit.newLevel, isNull);
     });
 
+    test('nobody drops below the level they had before', () {
+      expect(welcomePoints(0, 0), 0);
+      expect(levelForPoints(60 + welcomePoints(140, 60)), 15);
+      expect(welcomePoints(20, 100000), 0);
+      expect(levelForPoints(welcomePoints(5000, 0)), kWelcomeLevelMost);
+      fit.resetAllData();
+      fit.onboarded = true;
+      final old = fit.toJson()..remove('play');
+      old['sessions'] = [
+        for (var i = 0; i < 95; i++)
+          LoggedSession(DateTime(2024, 1, 1).add(Duration(hours: i)), 1800, [
+            LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(8, 40)]),
+          ]).toJson(),
+      ];
+      expect(fit.tryApplyBackup(jsonDecode(jsonEncode(old)) as Map<String, dynamic>), isTrue);
+      expect(fit.level.level, greaterThanOrEqualTo(10));
+      expect(fit.newLevel, isNull, reason: 'no party for old workouts');
+      final again = jsonDecode(jsonEncode(fit.toJson())) as Map<String, dynamic>;
+      final before = fit.level.points;
+      expect(fit.tryApplyBackup(again), isTrue);
+      expect(fit.level.points, before, reason: 'the gift is given once');
+    });
+
     test('a new level is told once', () {
       start();
       fit.saveMood(4);

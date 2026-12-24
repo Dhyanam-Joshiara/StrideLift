@@ -8285,7 +8285,7 @@ abstract class AppLocalizations {
   /// No description provided for @gamificationSetting.
   ///
   /// In en, this message translates to:
-  /// **'Medals and levels'**
+  /// **'Medals and challenges'**
   String get gamificationSetting;
 
   /// No description provided for @repCount.
@@ -9059,7 +9059,7 @@ abstract class AppLocalizations {
   /// No description provided for @gamificationHint.
   ///
   /// In en, this message translates to:
-  /// **'Medals, level and celebration'**
+  /// **'Medals, missions, challenges, levels and celebrations'**
   String get gamificationHint;
 
   /// No description provided for @exerciseSettings.
@@ -31903,6 +31903,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide for this month'**
   String get chHide;
+
+  /// No description provided for @misMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 more} other{{n} more}}'**
+  String misMore(int n);
+
+  /// No description provided for @misWalkAny.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Take a 10 minute walk} other{Take a 10 minute walk on {n} days}}'**
+  String misWalkAny(int n);
+
+  /// No description provided for @misTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three for this week'**
+  String get misTitle;
+
+  /// No description provided for @misDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} done'**
+  String misDone(int n, int total);
+
+  /// No description provided for @misAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done. New ones on {day}.'**
+  String misAllDone(String day);
+
+  /// No description provided for @misNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New ones come on {day}. A missed one just goes away.'**
+  String misNew(String day);
+
+  /// No description provided for @misBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'What you do counts for both lists: three small things for the week, everything together for the month.'**
+  String get misBoth;
+
+  /// No description provided for @misHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for this week'**
+  String get misHide;
+
+  /// No description provided for @misHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden for this week'**
+  String get misHidden;
+
+  /// No description provided for @misHiddenWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'You find them under Challenges'**
+  String get misHiddenWhere;
+
+  /// No description provided for @misShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on Home'**
+  String get misShow;
+
+  /// No description provided for @misEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first three appear after your first entry.'**
+  String get misEmpty;
+
+  /// No description provided for @misEased.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed to easy ones. Rest comes first.'**
+  String get misEased;
+
+  /// No description provided for @misWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Not today. Rest comes first.'**
+  String get misWaits;
+
+  /// No description provided for @misSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap for another'**
+  String get misSwap;
+
+  /// No description provided for @misSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Swapped once already. New ones come next week.'**
+  String get misSwapped;
+
+  /// No description provided for @misTicks.
+  ///
+  /// In en, this message translates to:
+  /// **'It ticks by itself. If it does not happen, it just goes away.'**
+  String get misTicks;
+
+  /// No description provided for @misTier.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier, select, easy{Easy} normal{Normal} stretch{A little more} other{}}'**
+  String misTier(String tier);
+
+  /// No description provided for @misPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Do {n} sets for the {part}'**
+  String misPart(int n, String part);
+
+  /// No description provided for @misRun.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Go for 1 run} other{Run {n} times}}'**
+  String misRun(int n);
+
+  /// No description provided for @misRunMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Run {n} times, 1 more than last week'**
+  String misRunMore(int n);
+
+  /// No description provided for @misRep.
+  ///
+  /// In en, this message translates to:
+  /// **'Do 1 rep more than last time in any exercise'**
+  String get misRep;
+
+  /// No description provided for @misFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Try 1 exercise you have not done yet'**
+  String get misFresh;
+
+  /// No description provided for @misBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Do 1 workout, any size'**
+  String get misBack;
+
+  /// No description provided for @misWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Take a 10 minute walk on a day without training} other{Take a 10 minute walk on {n} days without training}}'**
+  String misWalk(int n);
+
+  /// No description provided for @misMobility.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Stretch once, 5 minutes is enough} other{Stretch on {n} days, 5 minutes is enough}}'**
+  String misMobility(int n);
+
+  /// No description provided for @misRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Keep 1 day free of training} other{Keep {n} days free of training}}'**
+  String misRest(int n);
+
+  /// No description provided for @misSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Sleep 7 hours or more on 1 night} other{Sleep 7 hours or more on {n} nights}}'**
+  String misSleep(int n);
+
+  /// No description provided for @misSleepLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down your sleep on {n} days'**
+  String misSleepLog(int n);
+
+  /// No description provided for @misMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Say how you feel on {n} days'**
+  String misMood(int n);
+
+  /// No description provided for @misSore.
+  ///
+  /// In en, this message translates to:
+  /// **'Say how your muscles feel the day after training'**
+  String get misSore;
+
+  /// No description provided for @misNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Write 1 line in your journal'**
+  String get misNote;
+
+  /// No description provided for @misProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Reach your protein goal on 1 day} other{Reach your protein goal on {n} days}}'**
+  String misProtein(int n);
+
+  /// No description provided for @misBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your breakfast on {n} days'**
+  String misBreakfast(int n);
+
+  /// No description provided for @misMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Log breakfast, lunch and dinner on 1 day} other{Log breakfast, lunch and dinner on {n} days}}'**
+  String misMeals(int n);
+
+  /// No description provided for @misWater.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Reach your water goal on 1 day} other{Reach your water goal on {n} days}}'**
+  String misWater(int n);
+
+  /// No description provided for @misWhyPart.
+  ///
+  /// In en, this message translates to:
+  /// **'It was last trained {n} days ago.'**
+  String misWhyPart(int n);
+
+  /// No description provided for @misWhyPartNew.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no exercise for it yet.'**
+  String get misWhyPartNew;
+
+  /// No description provided for @misWhyRunMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Short is fine. With all runs together stay under {km} this week.'**
+  String misWhyRunMore(String km);
+
+  /// No description provided for @misWhyRun.
+  ///
+  /// In en, this message translates to:
+  /// **'The same as last week. Easy runs count.'**
+  String get misWhyRun;
+
+  /// No description provided for @misWhyRunPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the runs of your plan.'**
+  String get misWhyRunPlan;
+
+  /// No description provided for @misWhyRep.
+  ///
+  /// In en, this message translates to:
+  /// **'The same weight and 1 more rep is enough.'**
+  String get misWhyRep;
+
+  /// No description provided for @misWhyFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'A small change. Pick one you like.'**
+  String get misWhyFresh;
+
+  /// No description provided for @misWhyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'You were away for a while. Short and easy is a good start.'**
+  String get misWhyBack;
+
+  /// No description provided for @misWhyWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy movement between workouts. Speed does not matter.'**
+  String get misWhyWalk;
+
+  /// No description provided for @misWhyMobility.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not stretched in the last 4 weeks.'**
+  String get misWhyMobility;
+
+  /// No description provided for @misWhyMobilityAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'You did it before. Any stretching counts.'**
+  String get misWhyMobilityAgain;
+
+  /// No description provided for @misWhyRest.
+  ///
+  /// In en, this message translates to:
+  /// **'You train a lot. A free day belongs to it.'**
+  String get misWhyRest;
+
+  /// No description provided for @misWhyRestCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the time your body needs.'**
+  String get misWhyRestCare;
+
+  /// No description provided for @misWhyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{You did it on 1 of the last 28 days.} other{You did it on {n} of the last 28 days.}}'**
+  String misWhyDays(int n);
+
+  /// No description provided for @misWhySleepLog.
+  ///
+  /// In en, this message translates to:
+  /// **'After some nights the app can show you patterns.'**
+  String get misWhySleepLog;
+
+  /// No description provided for @misWhyMood.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap a day. It shows you patterns later.'**
+  String get misWhyMood;
+
+  /// No description provided for @misWhySore.
+  ///
+  /// In en, this message translates to:
+  /// **'With your answer the recovery chart is not only an estimate.'**
+  String get misWhySore;
+
+  /// No description provided for @misWhyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'How it went, what worked, or anything else.'**
+  String get misWhyNote;
+
+  /// No description provided for @misWhyMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'One full day shows more than many half days.'**
+  String get misWhyMeals;
+
+  /// No description provided for @misGoPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my next workout'**
+  String get misGoPart;
+
+  /// No description provided for @misGoPartDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in your next workout'**
+  String misGoPartDone(String name);
+
+  /// No description provided for @misGoRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Open runs and walks'**
+  String get misGoRun;
+
+  /// No description provided for @misGoTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a workout'**
+  String get misGoTrain;
+
+  /// No description provided for @misGoFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'See exercises'**
+  String get misGoFresh;
+
+  /// No description provided for @misGoMobility.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch now'**
+  String get misGoMobility;
+
+  /// No description provided for @misGoWell.
+  ///
+  /// In en, this message translates to:
+  /// **'Open sleep and mood'**
+  String get misGoWell;
+
+  /// No description provided for @misGoFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Open food'**
+  String get misGoFood;
+
+  /// No description provided for @misGoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Open journal'**
+  String get misGoNote;
+
+  /// No description provided for @lvName.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, l1{First step} l2{Warmed up} l3{Finding your feet} l4{Laces tied} l5{In the rhythm} l6{Steady hands} l7{A regular} l8{Good habit} l9{Solid ground} l10{Strong start} l11{Second wind} l12{Sure step} l13{Own pace} l14{Easy miles} l15{Halfway up the hill} l16{Firm grip} l17{Long breath} l18{Well balanced} l19{Quiet power} l20{Trail finder} l21{Deep roots} l22{Good company} l23{All weather} l24{Steady climber} l25{Calm and strong} l26{Long road} l27{Old hand} l28{Clear view} l29{Nearly at the top} l30{Here to stay} other{}}'**
+  String lvName(String id);
+
+  /// No description provided for @lvUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}: {name}'**
+  String lvUp(int n, String name);
+
+  /// No description provided for @lvUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For coming back and looking after yourself'**
+  String get lvUpBody;
+
+  /// No description provided for @lvLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} points to level {level}'**
+  String lvLeft(int n, int level);
+
+  /// No description provided for @lvNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name}'**
+  String lvNext(String name);
+
+  /// No description provided for @lvTop.
+  ///
+  /// In en, this message translates to:
+  /// **'The highest level. Good that you are here.'**
+  String get lvTop;
+
+  /// No description provided for @lvPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} points'**
+  String lvPoints(String n);
+
+  /// No description provided for @lvHow.
+  ///
+  /// In en, this message translates to:
+  /// **'What gives points'**
+  String get lvHow;
+
+  /// No description provided for @lvActive.
+  ///
+  /// In en, this message translates to:
+  /// **'A workout, run or sport, any size'**
+  String get lvActive;
+
+  /// No description provided for @lvActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day'**
+  String get lvActiveHint;
+
+  /// No description provided for @lvRest.
+  ///
+  /// In en, this message translates to:
+  /// **'A rest day from your plan'**
+  String get lvRest;
+
+  /// No description provided for @lvRestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 2 a week, after training'**
+  String get lvRestHint;
+
+  /// No description provided for @lvMission.
+  ///
+  /// In en, this message translates to:
+  /// **'A mission done'**
+  String get lvMission;
+
+  /// No description provided for @lvMissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 3 a week'**
+  String get lvMissionHint;
+
+  /// No description provided for @lvGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'A week with your own goal reached'**
+  String get lvGoal;
+
+  /// No description provided for @lvGoalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week'**
+  String get lvGoalHint;
+
+  /// No description provided for @lvNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy weights, long sessions, eating less and weighing give no points. Points are never taken away.'**
+  String get lvNever;
+
+  /// No description provided for @lvDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'Medals are for single achievements. Weeks in a row show your rhythm. Levels count how often you came back.'**
+  String get lvDiff;
+
+  /// No description provided for @lvSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Points and levels'**
+  String get lvSwitch;
+
+  /// No description provided for @lvSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off hides them. Medals stay.'**
+  String get lvSwitchHint;
 
   /// No description provided for @chMetricWorkouts.
   ///

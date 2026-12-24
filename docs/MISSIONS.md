@@ -253,6 +253,10 @@ What reading all 216 missions showed and what was changed because of it:
 - "Log your breakfast on 5 days" came for someone who already did. Now a normal mission is always above the usual number.
 - The food logger was asked for protein on 6 days while logging 5. Food missions now stop at 5.
 
+## People who had a level before 1.10.0
+
+Until 1.9.0 the level was one for every 10 workouts. Nobody drops: at the first start of 1.10.0 the app compares the old level with the new one and gives the missing points once, up to level 25.
+
 ## What it cannot know
 
 - Whether a mission fits your week at work, or a holiday. Swap or ignore it.
