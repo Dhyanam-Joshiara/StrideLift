@@ -14,6 +14,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'calendar_card.dart' show planTitleOn;
+import 'day_answers.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
 import 'nutrition_art.dart' show NutritionColors;
@@ -169,25 +170,35 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
 
 void showMoodSheet(BuildContext context, DateTime day) => showAppSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (sheet) => AppSheet(children: [
-        SheetTitle(day == todayDate() ? t.wellMoodAsk : t.logMoodPast, subtitle: t.longDate(day)),
-        const SizedBox(height: 18),
-        MoodPicker(
-          value: fit.moodOn(day)?.value,
-          onPick: (v) {
-            fit.saveMood(v, date: day == todayDate() ? null : atClock(day, 20, 0));
-            Navigator.of(sheet).pop();
-          },
-        ),
-        const SizedBox(height: 10),
-        Center(
-          child: LinkButton(t.logMoodMore, onTap: () {
-            Navigator.of(sheet).pop();
-            fit.goWellness();
-          }),
-        ),
-      ]),
+      builder: (sheet) => ListenableBuilder(
+        listenable: fit,
+        builder: (sheet, _) {
+          final mood = fit.moodOn(day);
+          return AppSheet(children: [
+            SheetTitle(day == todayDate() ? t.wellMoodAsk : t.logMoodPast, subtitle: t.longDate(day)),
+            const SizedBox(height: 14),
+            DayAnswers(
+              sleep: false,
+              value: mood?.value,
+              tags: mood?.tags ?? const [],
+              onChange: (v, tags) => fit.saveMood(v!, tags: tags, date: day == todayDate() ? null : atClock(day, 20, 0)),
+            ),
+            if (mood != null) ...[
+              const SizedBox(height: 16),
+              PrimaryButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),
+            ],
+            const SizedBox(height: 4),
+            Center(
+              child: LinkButton(t.logMoodMore, onTap: () {
+                Navigator.of(sheet).pop();
+                fit.goWellness();
+              }),
+            ),
+          ]);
+        },
+      ),
     );
 
 Future<DateTime?> pickPastDay(BuildContext context, DateTime from) async {

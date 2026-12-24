@@ -9,6 +9,8 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   final List<MoodEntry> moods = [];
   int sleepGoalMin = 8 * 60;
   final List<String> ownSleepTags = [];
+  final List<String> ownMoodTags = [];
+  DateTime? _heavyClosed;
   int _wellnessSeq = 0;
 
   void goWellness() => pushRoute('wellness');
@@ -27,12 +29,18 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     ownSleepTags
       ..clear()
       ..addAll((j?['tags'] is List ? j!['tags'] as List : const []).whereType<String>());
+    ownMoodTags
+      ..clear()
+      ..addAll((j?['moodTags'] is List ? j!['moodTags'] as List : const []).whereType<String>().where(isOwnMoodTag));
+    _heavyClosed = DateTime.tryParse('${j?['calm']}');
     sleepGoalMin = ((j?['goal'] as num?)?.toInt() ?? 8 * 60).clamp(4 * 60, 12 * 60);
   }
 
   Map<String, dynamic> wellnessJson() => {
         if (sleepGoalMin != 8 * 60) 'goal': sleepGoalMin,
         if (ownSleepTags.isNotEmpty) 'tags': [...ownSleepTags],
+        if (ownMoodTags.isNotEmpty) 'moodTags': [...ownMoodTags],
+        if (_heavyClosed != null) 'calm': HealthMetrics.dayKey(_heavyClosed!),
         if (sleepLog.isNotEmpty) 'sleep': [for (final e in sleepLog) e.toJson()],
         if (moods.isNotEmpty) 'mood': [for (final e in moods) e.toJson()],
       };
@@ -49,15 +57,44 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
       sleepOn(day)?.hours ?? healthByDay[HealthMetric.sleep]?[HealthMetrics.dayKey(day)]?.firstOrNull;
 
   String addSleepTag(String name) {
-    final clean = name.trim();
-    final tag = clean.length > 24 ? clean.substring(0, 24) : clean;
+    final tag = tagWord(name);
     if (tag.isEmpty) return '';
-    for (final x in [...kSleepTags, ...ownSleepTags]) {
+    if (oldSleepTagLike(tag) case final old?) return old;
+    for (final x in ownSleepTags) {
       if (x.toLowerCase() == tag.toLowerCase()) return x;
     }
-    ownSleepTags.add(tag);
+    final own = kSleepTags.contains(tag) ? tag[0].toUpperCase() + tag.substring(1) : tag;
+    ownSleepTags.add(own);
+    _wellnessChanged();
+    return own;
+  }
+
+  String addMoodTag(String name) {
+    final word = tagWord(name);
+    if (word.isEmpty) return '';
+    final tag = '$kOwnTag$word';
+    for (final x in ownMoodTags) {
+      if (x.toLowerCase() == tag.toLowerCase()) return x;
+    }
+    ownMoodTags.add(tag);
     _wellnessChanged();
     return tag;
+  }
+
+  void removeMoodTag(String tag) {
+    ownMoodTags.remove(tag);
+    _wellnessChanged();
+  }
+
+  bool get heavyDays {
+    final closed = _heavyClosed;
+    if (closed != null && daysBetween(closed, todayDate()) < 14) return false;
+    return manyHeavyDays(moods, todayDate());
+  }
+
+  void closeHeavyDays() {
+    _heavyClosed = todayDate();
+    _wellnessChanged();
   }
 
   void removeSleepTag(String tag) {

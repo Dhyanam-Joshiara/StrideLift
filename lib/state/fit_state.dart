@@ -19,6 +19,7 @@ import '../models/exercise.dart';
 import '../models/food_pack.dart';
 import '../models/gym_pass.dart';
 import '../models/energy_plan.dart';
+import '../models/lifestyle.dart';
 import '../models/live_session.dart';
 import '../models/challenge.dart';
 import '../models/muscle_parts.dart';
@@ -92,6 +93,7 @@ part 'fit_core.dart';
 part 'gym_pass_state.dart';
 part 'health_state.dart';
 part 'library_state.dart';
+part 'lifestyle_state.dart';
 part 'meal_line_state.dart';
 part 'measures_state.dart';
 part 'moments_state.dart';
@@ -118,7 +120,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState, MealLineState, AutoPauseState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState, MealLineState, AutoPauseState {
   FitState() {
     setLoad = loadOf;
   }
@@ -270,6 +272,7 @@ class FitState extends FitCore
       loadTraining(data['training']);
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
+      loadLifestyle(data['lifestyle']);
       loadCare(data['care']);
       runPlan = IntervalPlan.fromJson(data['runPlan']);
       loadRunning(data['running']);
@@ -865,6 +868,7 @@ class FitState extends FitCore
         'steps': stepsJson(),
         'recovery': recoveryJson(),
         'wellness': wellnessJson(),
+        'lifestyle': ?lifestyleJson(),
         'care': careJson(),
         'split': ?splitJson(),
         'parts': ?partsJson(),
@@ -900,7 +904,7 @@ class FitState extends FitCore
 
   bool get hasRecords => [
         sessions, routines, customExercises, notes, bodyweight, measures, shots, moments, foodLog, foods, waterLog,
-        supplements, recovery, sleepLog, moods,
+        supplements, recovery, sleepLog, moods, for (final m in _life.values) [...m.keys],
       ].any((list) => list.isNotEmpty);
 
   void clearWorkouts() {
@@ -960,6 +964,7 @@ class FitState extends FitCore
     loadSteps(null);
     loadRecovery(null);
     loadWellness(null);
+    loadLifestyle(null);
     loadCare(null);
     runPlan = null;
     loadRunning(null);
@@ -1218,6 +1223,7 @@ class FitState extends FitCore
     if (map.containsKey('training')) loadTraining(map['training']);
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
+    loadLifestyle(map['lifestyle']);
     loadCare(map['care']);
     runPlan = IntervalPlan.fromJson(map['runPlan']);
     loadRunning(map['running']);
