@@ -6,6 +6,7 @@
 | [`DESIGN.md`](DESIGN.md) | Colours, type, shapes and the track card |
 | [`DRIVE_SETUP.md`](DRIVE_SETUP.md) | Turning on Google Drive backup, done once by the publisher |
 | [`FRIENDS_SETUP.md`](FRIENDS_SETUP.md) | Turning on friends, groups and chat with a free Firebase project |
+| [`BARCODES.md`](BARCODES.md) | Scanning food packs: what is sent, where the numbers come from |
 | [`CALORIE_PLAN.md`](CALORIE_PLAN.md) | How My plan works out calories, its safety limits and sources |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
 | [`AUTO_PAUSE.md`](AUTO_PAUSE.md) | When a run pauses by itself, with the numbers |

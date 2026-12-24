@@ -38,7 +38,6 @@ A list of ideas from other apps, and which ones were picked, is in the [project 
 
 | Project | Licence | What it could bring |
 |---|---|---|
-| [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker) | GPL-3.0, also Flutter | Barcode scanning with Open Food Facts. The best fit of all, but it needs the internet for each new product |
 | [free-exercise-db](https://github.com/yuhonas/free-exercise-db) | Unlicense | 800+ exercises with photos. We have 515, so mostly for filling gaps |
 | [Loop Habit Tracker](https://github.com/iSoron/uhabits) | GPL-3.0 | Ideas for habits and streaks |
 

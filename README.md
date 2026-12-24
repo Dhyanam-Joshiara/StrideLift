@@ -41,6 +41,7 @@ Screenshots show made-up sample data.
 
 ### Run
 - GPS tracking for runs, walks, hikes and rides: distance, pace, kilometre splits and route
+- [Automatic pause](docs/AUTO_PAUSE.md) at traffic lights
 - **Running plans** from your first 5 km to a marathon, next to your lifting
 - A goal race with a countdown, fastest times, training paces and distance per shoe
 - Guided interval plans with spoken cues
@@ -51,6 +52,8 @@ Screenshots show made-up sample data.
 ### Eat
 - Search more than 700 foods, with Indian dishes, masalas and other kitchen basics. Count pieces or katoris and log a whole thali in one go
 - Search understands daal, sabji and small typing mistakes
+- **Type or say the whole meal:** "2 roti, 1 katori dal, curd", [check the list](docs/ONE_LINE_MEALS.md) and log it
+- [Scan the barcode](docs/BARCODES.md) of packed food
 - **My plan** asks a few questions and suggests daily calories, protein, carbs, fat, fiber and water for losing fat, building muscle, gaining weight or staying healthy. It has [safety limits](docs/CALORIE_PLAN.md)
 - Water, supplements, saved meals, recipes and a shopping list
 
@@ -97,11 +100,11 @@ The download is the newest published release. If something on this page is missi
 
 **Is it really free?** Yes. There is nothing to buy.
 
-**Is my data private?** Your logs stay on your phone. There is no StrideLift account. The app uses the internet to ask GitHub for a newer version (you can switch this off), and for Google Drive backup if you turn it on, which goes to your own Drive. If backup is on in your phone's settings, Android also keeps one small encrypted copy, without photos, in your own Google account. You can switch backups off in the app. [Everything about backups](docs/BACKUPS.md).
+**Is my data private?** Your logs stay on your phone. There is no StrideLift account. The app uses the internet to ask GitHub for a newer version (you can switch this off), to look up a barcode you scan at [Open Food Facts](https://world.openfoodfacts.org) (it asks first, and sends only the number of the barcode), and for Google Drive backup if you turn it on, which goes to your own Drive. If backup is on in your phone's settings, Android also keeps one small encrypted copy, without photos, in your own Google account. You can switch backups off in the app. [Everything about backups](docs/BACKUPS.md).
 
 **What if I remove the app?** Copies stay in the folder Documents, StrideLift. After installing again, the first page helps you bring your data back.
 
-**Does it work offline?** Yes. Logging, food search, suggestions and GPS tracking need no internet.
+**Does it work offline?** Yes. Logging, food search, suggestions and GPS tracking need no internet. Only a barcode you scan for the first time is looked up online.
 
 **Does it work with Samsung Health?** It can share steps, sleep, heart rate, weight and workouts through Health Connect, which needs **Android 14 or newer**. Open Run & sports to connect. What arrives depends on what the other app shares. Some watch apps do not share with Health Connect yet.
 
@@ -117,7 +120,6 @@ The download is the newest published release. If something on this page is missi
 
 These are not promises.
 
-- Barcode scanning
 - A tested iPhone and watch version
 - Other languages. The app is in English for now, and the translations are kept in the code
 

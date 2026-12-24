@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.0
+
+Logging food takes seconds, and the clock waits for you at the traffic light.
+
+1. **Type or say the whole meal:** "2 roti, 1 katori dal, curd". The app shows a list, you check it and log everything with one tap. It understands Indian names, katori and Hindi number words, remembers what you corrected, and needs no internet. [How it works](ONE_LINE_MEALS.md)
+2. **Barcode scanner** inside the app. No second app needed. A pack found once works without internet. Missing values say "not known", odd numbers are pointed out, and you can correct them. [How it works](BARCODES.md)
+3. **Automatic pause:** runs and rides pause when you stand still and go on when you move. Walks and hikes too, if you switch it on. [How it works](AUTO_PAUSE.md)
+4. A finished run shows moving time and total time when they differ.
+
 ## 1.8.0
 
 The app now thinks along with you, and your data survives removing the app.

@@ -76,12 +76,14 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 |---|---|---|
 | 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2, [how](ONE_LINE_MEALS.md)) | Built. A few wrong matches are being fixed |
 | 2 | Auto-pause for walks and runs, with a switch (idea I3, [how](AUTO_PAUSE.md)) | Built. Tested with made-up tracks only, needs a real run |
-| 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4) | In progress |
+| 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4, [how](BARCODES.md)) | Built. Needs a real camera and the real food list |
 
 ## Decisions
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | A striped barcode must read the same twice, and beats a QR code on the same pack | Packs often carry an advertising QR code |
+| 24 Dec 2026 | Numbers a person corrected always win over the public list | They have the pack in their hand |
 | 24 Dec 2026 | In a typed meal, an unsure match is marked "Is this right?" and an unknown word is shown as not found | A guess that looks certain would spoil the diary |
 | 24 Dec 2026 | In a typed meal, a number from 20 up without a unit means grams | Nobody eats 200 pieces of paneer |
 | 24 Dec 2026 | The barcode scanner uses only free, open parts, works on phones without Google services, and sends nothing but the barcode to Open Food Facts | The app stays free, open and private |
@@ -135,6 +137,10 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
+| O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
+| O29 | Decision | Open Food Facts likes apps to give a contact email and fill in a short form about their use. Today the app sends only its name, version and public web address | 1.9.0 |
+| O30 | Limit | Android now asks for the camera permission before the first food, run or progress photo too, because the app has a camera screen of its own | 1.9.0 |
+| O31 | Change | The gym pass scanner still works from a photo only | 1.9.0 |
 | O24 | Check | Auto-pause with real GPS, and its notification, buzz and voice with the screen off | 1.9.0 |
 | O25 | Limit | Stops under 9 seconds are not noticed. Fastest times still include pauses, as before | 1.9.0 |
 | O26 | Change | The run page cuts the pace labels at 320 px, and the profile page is 2.5 px too wide with the largest text | 1.9.0 |

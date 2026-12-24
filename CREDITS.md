@@ -17,6 +17,13 @@ No code or artwork was copied from these four. [docs/RESEARCH.md](docs/RESEARCH.
 ideas came from which project, including "What we noticed" from
 [health-app](https://github.com/shivamjaiswal011/health-app).
 
+## Packed food and barcodes
+
+Packed food data comes from [Open Food Facts](https://world.openfoodfacts.org), under the
+[Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/); contents under the
+Database Contents License. Barcodes are read with ZXing core and AndroidX CameraX, both under the
+Apache License 2.0.
+
 ## Exercise illustrations
 
 The exercise art in `assets/art/` comes from
