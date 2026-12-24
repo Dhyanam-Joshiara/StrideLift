@@ -9,14 +9,11 @@ import '../models/route_track.dart' show kKmPerMile;
 import '../models/run_details.dart';
 import '../models/run_plan.dart';
 import '../models/workout.dart';
-import '../services/run_tracker.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'dialogs.dart';
 import 'glass.dart';
-import 'motivation_sheet.dart' show nudgeAskDue;
-import 'soreness_card.dart' show soreCardDue;
 import 'route_view.dart' show routeClock;
 import 'split_names.dart' show sportName;
 import 'ui_kit.dart';
@@ -114,13 +111,6 @@ class InfoLine extends StatelessWidget {
       ),
     ]);
   }
-}
-
-bool get raceCardDue {
-  final race = fit.raceCard;
-  if (race == null) return false;
-  if (race.date == todayDate()) return true;
-  return !nudgeAskDue && !fit.photoDue && !soreCardDue && !RunTracker.instance.active;
 }
 
 class RaceCard extends StatelessWidget {

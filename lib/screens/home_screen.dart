@@ -14,6 +14,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
+import '../widgets/evening_row.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
 import '../widgets/routine_folder.dart';
@@ -91,9 +92,7 @@ class HomeScreen extends StatelessWidget {
       wraps.add(wrap);
     }
     if (hero) add(_cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9), (c) => FlowSlot(child: c));
-    if (soreCardDue) add(const SorenessCard(), (c) => FlowSlot(child: c));
-    if (fit.photoDue && !soreCardDue) add(_photoNudge(gc), (c) => FlowSlot(child: c));
-    if (raceCardDue) add(const RaceCard(), (c) => FlowSlot(child: c));
+    if (_extra(gc) case final extra?) add(extra, (c) => FlowSlot(child: c));
     for (final id in fit.homeOrderShown) {
       if (blocks[id] case final b? when b.isNotEmpty) {
         add(one(b), id == 'recommended' ? (c) => FlowSlot(span: 2, child: c) : (c) => FlowSlot(child: c));
@@ -152,9 +151,7 @@ class HomeScreen extends StatelessWidget {
       if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true)
         TourTarget('today',
             child: ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9))),
-      if (soreCardDue) _away(const SorenessCard()),
-      if (fit.photoDue && !soreCardDue) _away(_photoNudge(gc)),
-      if (raceCardDue) _away(const RaceCard()),
+      if (_extra(gc) case final extra?) _away(extra),
     ];
     final calendarFirst = fit.homeOrderShown.first == 'weekdays';
     final parts = <Widget>[
@@ -719,6 +716,14 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget? _extra(GymColors gc) => switch (fit.homeExtraNow?.kind) {
+        HomeExtraKind.recovery => const SorenessCard(),
+        HomeExtraKind.evening => const EveningRow(),
+        HomeExtraKind.photo => _photoNudge(gc),
+        HomeExtraKind.raceDay || HomeExtraKind.race => const RaceCard(),
+        HomeExtraKind.level || HomeExtraKind.missions || null => null,
+      };
 
   Widget _photoNudge(GymColors gc) {
     return GestureDetector(

@@ -3109,3 +3109,8 @@ rivalSaidBehind
 rivalSaidAheadYd
 rivalSaidBehindYd
 rivalSaidLevel
+evTitle
+evRow
+evNotToday
+evNoteTitle
+evRemindHint
