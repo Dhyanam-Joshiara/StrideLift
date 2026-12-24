@@ -3396,3 +3396,6 @@ rbScreen
 rbStays
 rbVoiceHint
 rbVoiceHintMi
+loadsAutos
+loadsRice
+loadsEach
