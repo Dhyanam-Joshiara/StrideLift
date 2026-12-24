@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../catalog/body_art.dart';
 import '../catalog/body_svg.dart';
+import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import 'muscle_colors.dart';
@@ -103,10 +106,10 @@ String heatToken(Map<String, double> intensity) {
 
 class BodyMap extends StatelessWidget {
   const BodyMap(
-      {super.key, required this.selected, required this.onToggle, this.done, this.sets});
+      {super.key, required this.selected, this.onToggle, this.done, this.sets});
 
   final Set<String> selected;
-  final ValueChanged<String> onToggle;
+  final ValueChanged<String>? onToggle;
   final Map<String, double>? done;
   final Map<String, double>? sets;
 
@@ -138,6 +141,7 @@ class BodyMap extends StatelessWidget {
 
     return _BodyCanvas(
       onTap: onToggle,
+      chosen: selected,
       painter: BodyPainter(
         gc: gc,
         token: '${(selected.toList()..sort()).join(',')}|${heatToken(sets ?? const {})}|${done == null ? '' : heatToken(done!)}|${fit.heatTone}',
@@ -164,6 +168,7 @@ class BodyHeatMap extends StatelessWidget {
     final gc = context.gc;
     return _BodyCanvas(
       onTap: onTap,
+      chosen: {?focus},
       painter: BodyPainter(
         gc: gc,
         token: _token,
@@ -193,6 +198,7 @@ class BodyRecoveryMap extends StatelessWidget {
     final gc = context.gc;
     return _BodyCanvas(
       onTap: onTap,
+      chosen: {?focus},
       painter: BodyPainter(
         gc: gc,
         token: 'r${heatToken(recovery)}',
@@ -225,7 +231,9 @@ class BodyHeatArt extends StatelessWidget {
 }
 
 class _BodyCanvas extends StatelessWidget {
-  const _BodyCanvas({required this.painter, this.onTap});
+  const _BodyCanvas({required this.painter, this.onTap, this.chosen = const {}});
+
+  final Set<String> chosen;
 
   final BodyPainter painter;
   final ValueChanged<String>? onTap;
@@ -238,6 +246,7 @@ class _BodyCanvas extends StatelessWidget {
       return TapRegion(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
           onTapUp: onTap == null
               ? null
               : (d) {
@@ -246,11 +255,58 @@ class _BodyCanvas extends StatelessWidget {
             final id = muscleAt(p);
             if (id != null) onTap!(id);
           },
-          child: CustomPaint(size: Size(w, w * kBodyAspect), painter: painter),
+          child: CustomPaint(
+            size: Size(w, w * kBodyAspect),
+            painter: painter,
+            foregroundPainter: onTap == null ? null : _MuscleNodes(painter.art, chosen, onTap!),
+          ),
         ),
       );
     });
   }
+}
+
+class _MuscleNodes extends CustomPainter {
+  _MuscleNodes(this.art, this.chosen, this.onTap);
+
+  final BodyArt art;
+  final Set<String> chosen;
+  final ValueChanged<String> onTap;
+
+  @override
+  void paint(Canvas canvas, Size size) {}
+
+  @override
+  bool shouldRepaint(_MuscleNodes old) => false;
+
+  @override
+  SemanticsBuilderCallback get semanticsBuilder => (size) {
+        final scale = size.width / bodyViewW;
+        Rect widest(List<String> paths) => paths
+            .map((d) => svgPath(d).getBounds())
+            .reduce((a, b) => a.width * a.height >= b.width * b.height ? a : b);
+        final boxes = [
+          for (final e in art.fills.entries)
+            if (e.value.isNotEmpty) (id: e.key, box: widest(e.value)),
+        ]..sort((a, b) => a.box.top.compareTo(b.box.top));
+        return [
+          for (final (:id, :box) in boxes)
+            CustomPainterSemantics(
+              key: ValueKey(id),
+              rect: Rect.fromLTRB(box.left * scale, box.top * scale, box.right * scale, box.bottom * scale),
+              properties: SemanticsProperties(
+                label: t.muscle(id),
+                button: true,
+                selected: chosen.contains(id),
+                textDirection: TextDirection.ltr,
+                onTap: () => onTap(id),
+              ),
+            ),
+        ];
+      };
+
+  @override
+  bool shouldRebuildSemantics(_MuscleNodes old) => old.art != art || !setEquals(old.chosen, chosen) || old.onTap != onTap;
 }
 
 class BodyPainter extends CustomPainter {
@@ -332,6 +388,7 @@ class BodyUntrainedMap extends StatelessWidget {
     final keys = days.keys.toList()..sort();
     return _BodyCanvas(
       onTap: onTap,
+      chosen: {?focus},
       painter: BodyPainter(
         gc: gc,
         token: 'u${keys.map((k) => '$k${days[k] ?? 'n'}').join(',')}',

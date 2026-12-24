@@ -797,6 +797,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
               ),
               if (items.length > 1)
                 IconButton(
+                  tooltip: '${t.delete} ${items[i].name}',
                   onPressed: () => _set([...items]..removeAt(i)),
                   icon: Icon(PhosphorIconsBold.x, size: 15, color: gc.textTertiary),
                 )
@@ -1383,6 +1384,7 @@ class _DishEditorState extends State<_DishEditor> {
                           ]),
                         ),
                         IconButton(
+                          tooltip: '${t.delete} ${_items[i].name}',
                           onPressed: () {
                             HapticFeedback.selectionClick();
                             _set([..._items]..removeAt(i));

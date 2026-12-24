@@ -782,6 +782,7 @@ void showWeeklyGoalSheet(BuildContext context) {
             const SizedBox(height: 20),
             Center(
               child: StepperControl(
+                name: t.weeklyGoal,
                 value: t.perWeek(fit.profile.weeklyGoal),
                 minWidth: 148,
                 onDec: () => setSheet(() => fit.updateProfile(weeklyGoalDelta: -1)),

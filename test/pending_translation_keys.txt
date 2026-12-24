@@ -2439,3 +2439,15 @@ keepDrop
 keepWriting
 partThisWeek
 partLast30
+stepLess
+stepMore
+stickerLookN
+colorWhite
+colorBlack
+colorBlue
+colorYellow
+colorGreen
+colorCream
+colorOwn
+stepHours
+stepMinutes

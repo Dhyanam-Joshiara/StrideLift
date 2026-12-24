@@ -1548,6 +1548,8 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
           _header(gc),
           const SizedBox(height: 16),
           Semantics(
+            container: true,
+            explicitChildNodes: true,
             label: t.trainBody,
             child: BodyHeatMap(
               intensity: heat,

@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/nutrition_screen.dart';
+import 'package:gymmane/screens/sticker_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/award_celebration.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -135,5 +141,107 @@ void main() {
     handle.dispose();
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 10));
+  });
+
+  Future<BuildContext> host(WidgetTester tester) async {
+    tester.view
+      ..physicalSize = const Size(393, 852)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    late BuildContext context;
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: Scaffold(body: Builder(builder: (c) {
+      context = c;
+      return const SizedBox();
+    }))));
+    return context;
+  }
+
+  Future<void> leave(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 10));
+  }
+
+  testWidgets('muscles on the drawing can be chosen by name', (tester) async {
+    final handle = tester.ensureSemantics();
+    fit.goHome();
+    fit.startMuscles(const []);
+    await tester.pumpWidget(const GymManeApp());
+    await settle(tester);
+    final chest = find.semantics.byPredicate((n) => n.label == t.muscle('chest') && n.getSemanticsData().hasAction(SemanticsAction.tap));
+    expect(chest, findsOne);
+    tester.semantics.tap(chest);
+    await settle(tester);
+    expect(fit.selectedMuscles, contains('chest'));
+    expect(chest.evaluate().single.getSemanticsData().flagsCollection.isSelected, Tristate.isTrue);
+    handle.dispose();
+    fit.closeTrain();
+    await leave(tester);
+  });
+
+  testWidgets('switches say on or off', (tester) async {
+    final handle = tester.ensureSemantics();
+    final context = await host(tester);
+    showTrackersSheet(context);
+    await settle(tester);
+    final switches = find.semantics.byPredicate((n) => n.getSemanticsData().flagsCollection.isToggled != Tristate.none);
+    expect(switches, findsAtLeast(3));
+    for (final node in switches.evaluate()) {
+      expect(node.getSemanticsData().label.trim(), isNotEmpty);
+    }
+    expect(nameless(tester), isEmpty);
+    handle.dispose();
+    await leave(tester);
+  });
+
+  testWidgets('create my dish, new supplement and the share editor name every button', (tester) async {
+    final handle = tester.ensureSemantics();
+    var context = await host(tester);
+    showSupplementEditor(context);
+    await settle(tester);
+    expect(nameless(tester), isEmpty);
+    expect(find.bySemanticsLabel(t.memoCamera), findsOneWidget);
+    await leave(tester);
+    context = await host(tester);
+    final meal = Meal.breakfast;
+    final entry = fit.logQuick('Poha', const Macros(kcal: 200), meal: meal)!;
+    showDishEditor(context, recipe: fit.saveRecipe('Mine', [entry, entry.copyWith(id: 'b')]), meal: meal);
+    await settle(tester);
+    expect(nameless(tester), isEmpty);
+    await leave(tester);
+    context = await host(tester);
+    showStickerEditor(context, fit.sessions.last);
+    await settle(tester);
+    expect(nameless(tester), isEmpty);
+    expect(find.bySemanticsLabel(t.colorWhite), findsOneWidget);
+    expect(find.bySemanticsLabel(t.colorOwn), findsOneWidget);
+    expect(find.bySemanticsLabel(t.stickerLookN(1)), findsOneWidget);
+    handle.dispose();
+    await leave(tester);
+  });
+
+  testWidgets('steppers say what they change', (tester) async {
+    final handle = tester.ensureSemantics();
+    await host(tester);
+    await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark, home: Scaffold(body: ToolRow(label: 'Servings', control: StepperControl(value: '2', onDec: () {}, onInc: () {})))));
+    expect(find.bySemanticsLabel(t.stepLess('servings')), findsOneWidget);
+    expect(find.bySemanticsLabel(t.stepMore('servings')), findsOneWidget);
+    handle.dispose();
+    await leave(tester);
+  });
+
+  testWidgets('a full screen medal hides the page behind it', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.dark,
+        home: Scaffold(
+            body: Stack(children: [
+          TextButton(onPressed: () {}, child: const Text('Behind the medal')),
+          AwardCelebration(id: AwardId.values.first, onClose: () {}),
+        ]))));
+    await settle(tester);
+    expect(find.semantics.byLabel('Behind the medal'), findsNothing);
+    handle.dispose();
+    await leave(tester);
   });
 }

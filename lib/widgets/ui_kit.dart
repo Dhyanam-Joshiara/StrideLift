@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'rolling_text.dart';
@@ -382,8 +383,25 @@ class TinySwitch extends StatelessWidget {
 
   final bool on;
 
+  bool _named(BuildContext context) {
+    var found = false;
+    var depth = 0;
+    context.visitAncestorElements((e) {
+      final w = e.widget;
+      if (w is Semantics && w.properties.toggled != null) found = true;
+      return !found && ++depth < 40;
+    });
+    return found;
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_named(context)) return _switch(context);
+    final row = context.dependOnInheritedWidgetOfExactType<StepName>();
+    return Semantics(toggled: on, label: row != null && row.names ? row.name : null, child: _switch(context));
+  }
+
+  Widget _switch(BuildContext context) {
     final gc = context.gc;
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return TweenAnimationBuilder<double>(
@@ -1035,9 +1053,22 @@ class Kicker extends StatelessWidget {
       Text(text, style: AppTheme.f(size, weight: FontWeight.w600, color: color, letterSpacing: spacing));
 }
 
+class StepName extends InheritedWidget {
+  const StepName(this.name, {super.key, this.names = false, required super.child});
+
+  final String name;
+  final bool names;
+
+  static String? of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<StepName>()?.name;
+
+  @override
+  bool updateShouldNotify(StepName old) => old.name != name;
+}
+
 class StepperControl extends StatelessWidget {
   const StepperControl({
     super.key,
+    this.name,
     required this.value,
     required this.onDec,
     required this.onInc,
@@ -1050,6 +1081,7 @@ class StepperControl extends StatelessWidget {
     this.btnRadius = 8,
   });
 
+  final String? name;
   final String value;
   final VoidCallback onDec;
   final VoidCallback onInc;
@@ -1064,14 +1096,21 @@ class StepperControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    Widget btn(String glyph, VoidCallback onTap) => GestureDetector(
+    final what = (name ?? StepName.of(context) ?? value).toLowerCase();
+    Widget btn(String glyph, VoidCallback onTap) => Semantics(
+          button: true,
+          label: glyph == '+' ? t.stepMore(what) : t.stepLess(what),
+          excludeSemantics: true,
           onTap: onTap,
-          child: Container(
-            width: btnSize,
-            height: btnSize,
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
-            alignment: Alignment.center,
-            child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+          child: GestureDetector(
+            onTap: onTap,
+            child: Container(
+              width: btnSize,
+              height: btnSize,
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
+              alignment: Alignment.center,
+              child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+            ),
           ),
         );
     Widget label = Container(
@@ -1126,7 +1165,7 @@ class ToolRow extends StatelessWidget {
               const SizedBox(width: 12),
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: math.max(0.0, box.maxWidth - 84)),
-                child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: control),
+                child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: StepName(label, names: true, child: control)),
               ),
             ],
           ),

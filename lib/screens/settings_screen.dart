@@ -1330,7 +1330,7 @@ class SettingsScreen extends StatelessWidget {
             _rowIcon(gc, icon),
             Expanded(child: Text(label, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
             const SizedBox(width: 12),
-            control,
+            StepName(label, child: control),
           ],
         ),
       ));
@@ -1361,7 +1361,7 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            control,
+            StepName(label, child: control),
           ],
         ),
       ),
@@ -2932,6 +2932,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
         gc,
         label,
         StepperControl(
+          name: label,
           value: value,
           minWidth: 64,
           btnSize: 30,

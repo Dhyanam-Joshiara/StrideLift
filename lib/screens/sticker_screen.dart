@@ -803,7 +803,11 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                 Container(width: 1, height: 22, color: gc.border),
               ],
               for (final (i, c) in swatches.indexed)
-                Pressable(
+                Semantics(
+                  button: true,
+                  selected: i == _swatch,
+                  label: [t.colorWhite, t.colorBlack, t.colorBlue, t.colorYellow, t.colorGreen, t.colorCream][i],
+                  child: Pressable(
                   onTap: () => setState(() => _swatch = i),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
@@ -822,8 +826,12 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                       ),
                     ),
                   ),
-                ),
-              Pressable(
+                )),
+              Semantics(
+                button: true,
+                selected: _swatch == swatches.length,
+                label: t.colorOwn,
+                child: Pressable(
                 onTap: () => _pickCustom(gc),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
@@ -857,7 +865,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
                     ),
                   ),
                 ),
-              ),
+              )),
             ],
           ),
           const SizedBox(height: 14),
@@ -975,6 +983,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           return Semantics(
             button: true,
             selected: on,
+            label: t.stickerLookN(i + 1),
             child: Pressable(
               onTap: () => _pickLook(i),
               child: AnimatedContainer(
