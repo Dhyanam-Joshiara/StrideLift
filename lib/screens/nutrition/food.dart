@@ -557,7 +557,8 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
         for (final r in fitDishes) _recipeRow(r),
       ],
     ];
-    final line = picking || _cat != null || _dishes || grouped ? null : _line.read(q);
+    final bare = recipes.isEmpty && dishes.isEmpty && mine.isEmpty && found.isEmpty;
+    final line = picking || _cat != null || _dishes || grouped ? null : _line.read(q, nothing: q.isNotEmpty && bare);
     final nothing = line == null && browsing && recipes.isEmpty && dishes.isEmpty && mine.isEmpty && found.isEmpty;
     return _sheetSlivers(
       heightFactor: 0.92,

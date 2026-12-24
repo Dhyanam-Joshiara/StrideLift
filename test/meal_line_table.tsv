@@ -179,7 +179,7 @@ bread butter 2 slice	bread*2; butter*1
 peanut butter 2 tbsp on 2 brown bread	peanut-butter*2; whole-wheat-bread*2
 1) 2 idli 2) sambar 3) coffee	idli*2; sambar*1; filter-coffee*1
 chai biscuit	masala-chai*1; marie-biscuit*1
-1 cup coffee without sugar	filter-coffee*1
+1 cup coffee without sugar	d:coffee-milk*1
 veg fried rice and manchurian	veg-fried-rice*1; ?
 canteen thali	d:veg-thali*1
 एक गिलास दूध और दो केले	whole-milk*1; banana*2
@@ -228,3 +228,23 @@ dal less oil 1 katori	plain-dal*1
 egg bhurji 3 eggs 2 roti	egg-bhurji*1.5; roti*2
 3 egg bhurji	egg-bhurji*1.5
 egg bhurji 2 roti	egg-bhurji*1; roti*2
+6 paneer tika	paneer-tikka*6
+panner tika 6 pieces	paneer-tikka*6
+lemon tea and 2 rusk	black-tea*1; rusk*2
+shaam ko 1 samosa aur adrak wali chai	@snacks samosa*1; @snacks masala-chai*1
+elaichi chai	masala-chai*1
+sprite 300 ml	lemon-soda=300
+1 sprite 300 ml and a burger	lemon-soda=300; ?
+half plate chowmein and 2 spring roll	?; ?
+canteen thali	d:veg-thali*1
+coffee without sugar	d:coffee-milk*1
+5 cashew 5 almond 2 dates	cashew*5; almonds*5; dried-dates*2
+sprouts 1 bowl raw	sprouts-salad*1
+sprouts	sprouts-salad*1
+dahi vada 2 pieces	?
+1 glass mango shake	?
+egg maggi 1 bowl	ramen-noodles*1
+ghee roti 2	roti-ghee*2
+atta roti 3	roti*3
+night me khichdi kadhi	@dinner khichdi*1; @dinner kadhi*1
+1 glass badam milk	almond-milk*1

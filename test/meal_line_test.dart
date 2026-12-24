@@ -46,6 +46,82 @@ List<(String, String)> lineTable(String path) => [
         if (l.trim().isNotEmpty) (l.split(RegExp(r'\t| \| '))[0], l.split(RegExp(r'\t| \| ')).elementAtOrNull(1) ?? ''),
     ];
 
+const _said = {
+  'a', 'an', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'half', 'quarter', 'couple', //
+  'dozen', 'ek', 'do', 'teen', 'char', 'chaar', 'paanch', 'aadha', 'dedh', 'dhai', 'x', 'g', 'gm', 'gram', 'grams', 'kg',
+  'ml', 'l', 'litre', 'piece', 'pieces', 'pc', 'pcs', 'slice', 'slices', 'cup', 'cups', 'glass', 'glasses', 'gilas',
+  'bowl', 'bowls', 'katori', 'katoris', 'vati', 'plate', 'plates', 'spoon', 'spoons', 'tsp', 'tbsp', 'chammach',
+  'handful', 'mutthi', 'pinch', 'scoop', 'scoops', 'packet', 'small', 'medium', 'large', 'big', 'and', 'aur', 'with',
+  'plus', 'saath', 'then', 'on', 'over', 'in', 'for', 'at', 'breakfast', 'lunch', 'dinner', 'snack', 'snacks', 'nashta',
+  'nashte', 'subah', 'shaam', 'raat', 'dopahar', 'me', 'mein', 'i', 'had', 'have', 'ate', 'some', 'my', 'today', 'of',
+  'the', 'also', 'just', 'about', 'homemade', 'home', 'made', 'khaya', 'liya', 'piya', 'maine', 'aaj', 'thoda', 'thodi',
+  'ka', 'ki', 'ke', 'ko', 'only', 'more', 'was', 'meal', 'canteen', 'office', 'hostel', 'mess', 'late', 'night', 'si',
+  'team', 'party', 'pre', 'post', 'workout', 'gym', 'kal', 'wala', 'wali', 'extra', 'less', 'kam', 'zyada', 'evening',
+  'morning', 'namak', 'salt', 'oil', 'tel', 'थोड़ा', 'एक', 'दो', 'तीन', 'आधा', 'कटोरी', 'गिलास', 'कप', 'प्लेट', 'चम्मच', 'और', 'में',
+  'सुबह', 'रात', 'शाम', 'chini', 'cheeni', 'केले',
+};
+
+List<String> silentMistakes(LineBook book, String raw) {
+  final line = raw.replaceAll(r'\n', '\n');
+  final items = book.parse(line);
+  final matches = book.matchAll(items);
+  final amounts = <LineAmount?>[];
+  for (final (n, item) in items.indexed) {
+    final id = matches[n].ids.firstOrNull;
+    if (id == null) {
+      amounts.add(null);
+    } else if (id.startsWith(kDishPrefix)) {
+      final dish = FoodLibrary.dishes.firstWhere((d) => '$kDishPrefix${d.id}' == id);
+      amounts.add(dishAmount(dish.items.fold(0.0, (s, i) => s + i.$2), item));
+    } else {
+      amounts.add(foodAmount(FoodLibrary.byId(id)!.item('en'), item));
+    }
+  }
+  final asked = [
+    for (final (n, m) in matches.indexed) !m.found || !m.sure || (amounts[n]?.rough ?? false),
+  ];
+  final out = <String>[];
+  for (final (n, item) in items.indexed) {
+    if (asked[n]) continue;
+    final id = matches[n].ids.first;
+    if (!book.explains(id, item.text)) out.add('"${item.text}" is not explained by $id');
+    final a = amounts[n]!;
+    final unit = item.unit;
+    final number = item.number;
+    if (number != null && (unit == LineUnit.g || unit == LineUnit.ml) && a.byWeight && (a.count - number * item.size).abs() > 0.01) {
+      out.add('$number ${unit!.name} shown as ${a.count}');
+    }
+    if (number != null && unit == null && !a.byWeight && item.size == 1 && number < 20 && a.count != number) {
+      out.add('$number shown as ${a.count}');
+    }
+  }
+  if (items.isNotEmpty && !asked.contains(true)) {
+    final text = foldText(line)
+        .replaceAll(RegExp(r'\[[^\]]*\]\s*[^:]*:'), ' ')
+        .replaceAll(RegExp(r'(?<![^\s,;])\d{1,2}[\).](?=\s)'), ' ')
+        .replaceAll(RegExp(r'\b(less|kam|extra|zyada)\s+(sugar|cheeni|ghee|mirch)\b'), ' ')
+        .replaceAll(RegExp(r'\d+ \d/\d|\d*[½¼¾]'), ' ')
+        .replaceAll(RegExp(r'\b1\s+(?=[a-z]+\s+\d+\s*(ml|g)\b)'), ' ');
+    final named = {for (final i in items) ...i.key.split(' ')};
+    final ids = [for (final m in matches) if (m.found) m.ids.first];
+    for (final word in text.split(RegExp(r'[^\p{L}\p{M}]+', unicode: true))) {
+      if (word.isEmpty || _said.contains(word) || named.contains(lineKey(word))) continue;
+      if (ids.any((id) => book.explains(id, word))) continue;
+      out.add('the word "$word" is gone');
+    }
+    final figures = [for (final m in RegExp(r'(?<![\d/.])\d+(\.\d+)?(?![\d/.%])').allMatches(text)) double.parse(m[0]!)];
+    final kept = [for (final i in items) ?i.number];
+    for (final f in figures) {
+      if (kept.contains(f)) {
+        kept.remove(f);
+      } else if (!RegExp('omelet|omlet|amlet|bhurji').hasMatch(line) && !line.contains('-')) {
+        out.add('the number $f is gone');
+      }
+    }
+  }
+  return out;
+}
+
 const eight = '2 roti, 1 katori dal, curd, 1 bowl rice, aloo sabzi, 2 papad, 1 glass chaas, gulab jamun';
 
 Future<void> open(WidgetTester tester, {Size size = const Size(393, 852), double text = 1}) async {
@@ -100,6 +176,19 @@ void main() {
         if (describeLine(book, line) != expected) '$line\n    want $expected\n    got  ${describeLine(book, line)}',
     ];
     expect(wrong, isEmpty, reason: '${wrong.length} of ${rows.length}\n${wrong.join('\n')}');
+  });
+
+  test('no row without a question hides a word or an amount', () {
+    final book = LineBook();
+    final lines = [
+      for (final (line, _) in lineTable('test/meal_line_table.tsv')) line,
+      ...File('test/meal_line_lists.txt').readAsLinesSync().where((l) => l.trim().isNotEmpty),
+    ];
+    final silent = [
+      for (final line in lines)
+        for (final why in silentMistakes(book, line)) '$line: $why',
+    ];
+    expect(silent, isEmpty, reason: '${silent.length} in ${lines.length} lines\n${silent.join('\n')}');
   });
 
   group('rules', () {
@@ -290,6 +379,28 @@ void main() {
       await tapOn(tester, find.text('Log 1 food'));
       expect(fit.foodLog.single.foodId, 'a:roti');
       await close(tester);
+    });
+
+    testWidgets('a line with nothing known still shows every part', (tester) async {
+      await open(tester);
+      await typeLine(tester, 'half plate chowmein and 2 spring roll');
+      await tapOn(tester, find.textContaining('Add all'));
+      expect(find.text('Not found: chowmein'), findsOneWidget);
+      expect(find.text('Not found: spring roll'), findsOneWidget);
+      Navigator.of(tester.element(find.text('Check and log'))).pop();
+      await settle(tester);
+      await typeLine(tester, 'canteen thali');
+      expect(find.textContaining('Add: Veg thali'), findsOneWidget);
+      await close(tester);
+    });
+
+    test('a scanned pack typed by its full name wins', () {
+      fit.keepPack(const FoodItem(id: 'b:8901', name: 'Aloo Bhujia, Bikaji', grams: 100, macros: Macros(kcal: 560)));
+      final book = fit.lineBook();
+      final items = book.parse('1 aloo bhujia bikaji');
+      expect(items, hasLength(1));
+      expect(book.matchAll(items).single.ids.first, 'b:8901');
+      expect(book.matchAll(items).single.sure, isTrue);
     });
 
     testWidgets('search fills a row that was not found', (tester) async {
