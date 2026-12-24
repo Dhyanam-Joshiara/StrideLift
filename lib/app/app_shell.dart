@@ -1296,7 +1296,8 @@ class _NavBarState extends State<_NavBar> {
                       _item(context, 2, PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp, t.progress,
                           fit.goProgress),
                       _item(context, 3, PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle, t.profile.toUpperCase(),
-                          fit.goSettings),
+                          fit.goSettings,
+                          photo: fit.profilePhoto),
                     ],
                   ),
                 ),
@@ -1307,7 +1308,8 @@ class _NavBarState extends State<_NavBar> {
       );
   }
 
-  Widget _item(BuildContext context, int index, IconData icon, IconData iconFill, String label, VoidCallback onTap) {
+  Widget _item(BuildContext context, int index, IconData icon, IconData iconFill, String label, VoidCallback onTap,
+      {Uint8List? photo}) {
     final gc = context.gc;
     final selected = _selectedIndex == index;
     final lifted = selected && _dragX != null;
@@ -1346,13 +1348,16 @@ class _NavBarState extends State<_NavBar> {
               builder: (context, v, _) => Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 23, color: gc.text)),
-                      Opacity(opacity: v, child: Icon(iconFill, size: 23, color: gc.text)),
-                    ],
-                  ),
+                  if (photo != null)
+                    _TabPhoto(bytes: photo, on: v)
+                  else
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 23, color: gc.text)),
+                        Opacity(opacity: v, child: Icon(iconFill, size: 23, color: gc.text)),
+                      ],
+                    ),
                   const SizedBox(height: 3),
                   ExcludeSemantics(
                     child: FittedBox(
@@ -1392,6 +1397,44 @@ class _NavBarState extends State<_NavBar> {
         child: Icon(fit.sessionParked ? PhosphorIconsFill.play : PhosphorIconsBold.plus, size: 22, color: gc.onEmber),
       ),
     ));
+  }
+}
+
+class _TabPhoto extends StatelessWidget {
+  const _TabPhoto({required this.bytes, required this.on});
+
+  final Uint8List bytes;
+  final double on;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return SizedBox(
+      width: 28,
+      height: 23,
+      child: OverflowBox(
+        maxWidth: 28,
+        maxHeight: 28,
+        child: Container(
+          key: const ValueKey('tab-photo'),
+          width: 28,
+          height: 28,
+          padding: const EdgeInsets.all(2),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(width: 1.5, color: Color.lerp(gc.textSecondary.withValues(alpha: 0.45), gc.ember, on)!),
+          ),
+          child: ClipOval(
+            child: Image(
+              image: ResizeImage(MemoryImage(bytes), width: 96, policy: ResizeImagePolicy.fit),
+              fit: BoxFit.cover,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => Icon(PhosphorIconsFill.userCircle, size: 21, color: gc.text),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -1658,6 +1701,7 @@ class _Sidebar extends StatelessWidget {
             icon: icon,
             iconFill: fill,
             selected: active == id,
+            photo: id == 'settings' ? fit.profilePhoto : null,
             onTap: () => _go(id),
           ),
           const SizedBox(height: 4),
@@ -1735,6 +1779,7 @@ class _SideItem extends StatefulWidget {
     required this.iconFill,
     required this.selected,
     required this.onTap,
+    this.photo,
     this.small = false,
   });
 
@@ -1744,6 +1789,7 @@ class _SideItem extends StatefulWidget {
   final bool selected;
   final bool small;
   final VoidCallback onTap;
+  final Uint8List? photo;
 
   @override
   State<_SideItem> createState() => _SideItemState();
@@ -1778,7 +1824,10 @@ class _SideItemState extends State<_SideItem> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(children: [
-              Icon(on ? widget.iconFill : widget.icon,
+              if (widget.photo case final photo?)
+                _TabPhoto(bytes: photo, on: on ? 1 : 0)
+              else
+                Icon(on ? widget.iconFill : widget.icon,
                   size: widget.small ? 17 : 19, color: on ? gc.text : gc.textSecondary),
               const SizedBox(width: 13),
               Expanded(
