@@ -9,7 +9,8 @@ The one place that says where StrideLift stands: what we are building, what was 
 | | |
 |---|---|
 | Newest published version | 1.8.0 (24 December 2026) |
-| Being built | 1.9.0 |
+| Published, files missing | 1.9.0 (24 December 2026). The build has to be started again, see O36 |
+| Being built | 1.10.0 |
 | Language | English only. Other languages stay in the code, hidden |
 | Goal | Track, motivate and grow better, for ordinary people |
 
@@ -70,7 +71,24 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.9.0: being built
+## Version 1.10.0: being built
+
+Asked for on 24 December 2026.
+
+| # | Wish | Status |
+|---|---|---|
+| 1 | See on the muscle picture which part of a muscle is worked, not only as text | Being built |
+| 2 | After the same part three times in a day, suggest another part. Check why the app stayed silent | Being built |
+| 3 | A real woman's body for women, so they are comfortable and see their own muscles | Being built. The drawing for women exists, but looks nearly the same as the one for men |
+| 4 | Period log with all phases (period, follicular, ovulation, luteal) | Being built |
+| 5 | Lifestyle block: alcohol, cigarettes, weed, masturbation | Being built |
+| 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear | Being built |
+| 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming | Being built |
+| 8 | The own profile picture in the bottom bar | Being built |
+| 9 | Ideas that make people want to come back | List for the owner to pick from |
+| 10 | A better design | Drafts for the owner to pick from |
+
+## Version 1.9.0: published
 
 | # | Wish | Status |
 |---|---|---|
@@ -101,6 +119,10 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | Cycle, lifestyle and their notes never appear in shared pictures, reports, the plan text for an AI, Health Connect or notifications | They are the most private things in the app |
+| 24 Dec 2026 | The period log may show an estimated ovulation, always called an estimate and never offered as birth control | Picked by the owner. Before, idea I8 left it out |
+| 24 Dec 2026 | The lifestyle block is off until switched on, only from 18 years, each part on its own | Nobody should be asked about this without wanting it |
+| 24 Dec 2026 | The recovery chart shows an estimate until the person answers | The person knows better than a formula |
 | 24 Dec 2026 | Unknown pack values are "?", totals with them "42+" | It fits the smallest phone and is honest |
 | 24 Dec 2026 | Days with unknown values are left out of averages and advice | A missing number is not a bad day |
 | 24 Dec 2026 | A striped barcode must read the same twice, and beats a QR code on the same pack | Packs often carry an advertising QR code |
@@ -192,7 +214,7 @@ Found in other open source apps in December 2026 and checked against our code. T
 | I5 | App lock with PIN or fingerprint | Food, weight, mood and photos stay private on a shared phone | Idea from [drip](https://github.com/bloodyhealth/drip), GPL-3.0 | Small | A forgotten PIN |
 | I6 | Share a meal or routine by QR code | A friend scans it and has your thali or plan | OpenNutriTracker, GPL-3.0 | Small | Big plans may not fit in one code |
 | I7 | Daily habits on their own page | Tick "walk after dinner". One miss does not reset everything | Idea from [Loop Habit Tracker](https://github.com/iSoron/uhabits), GPL-3.0 | Small to medium | Own challenges can already count a habit, so it could feel double |
-| I8 | Period log | Periods and symptoms next to energy and training | Idea from drip | Medium | Very private. Optional, never shared, no fertility predictions |
+| I8 (picked for 1.10.0) | Period log | Periods and symptoms next to energy and training | Idea from drip | Medium | Very private. Optional, never shared, no fertility predictions |
 | I9 | Calcium and B12 | Shows likely gaps, useful for vegetarians. Iron and potassium can be tracked today | Idea from OpenNutriTracker | Large | Reliable numbers for Indian dishes are hard to find |
 | I10 | Bluetooth weighing scale | Step on the scale and the weight is logged | [openScale](https://github.com/oliexdev/openScale), GPL-3.0 | Large | Few people own one, and it cannot be tested without the scale |
 
