@@ -75,7 +75,7 @@ The first exercise is a common one. Each next one goes to a part that is still o
 
 ## Where you see it
 
-Progress, muscle map, tap a muscle: sets for each part in the last 7 days.
+Progress, muscle map, tap a muscle: sets for each part over the same days as the map above it. On "Week" that is this week, on "30 days" the last 30 days, and the heading says which. (The suggestions after a workout still look at the last 7 days.)
 
 ## What was corrected in the data
 

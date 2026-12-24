@@ -1597,7 +1597,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                     style: AppTheme.s(13, color: gc.textSecondary),
                   ),
           ),
-          if (focus != null && fit.sessions.isNotEmpty) PartWeekRows(focus),
+          if (focus != null && fit.sessions.isNotEmpty) PartWeekRows(focus, week: week),
           if (sets.isNotEmpty) ...[
             ..._muscleList(gc, heat),
             DetailedMuscleBreakdown(week: week),

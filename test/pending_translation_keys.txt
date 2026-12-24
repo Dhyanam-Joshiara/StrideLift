@@ -2437,3 +2437,5 @@ keepTitle
 keepBody
 keepDrop
 keepWriting
+partThisWeek
+partLast30

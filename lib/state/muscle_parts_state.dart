@@ -65,10 +65,15 @@ mixin MusclePartsState on FitCore, StatsState {
     ]);
   }
 
-  List<({MusclePart part, double sets})> partsOfMuscle(String muscle) {
+  List<({MusclePart part, double sets})> partsOfMuscle(String muscle, {bool? week}) {
     final parts = [for (final p in MusclePart.values) if (p.muscle == muscle) p];
     if (parts.length < 2) return const [];
-    final sets = _remember('partWeek', () => partSetsOver(kPartDays), todayDate());
+    final days = switch (week) {
+      null => kPartDays,
+      true => daysBetween(weekStartOf(todayDate()), todayDate()) + 1,
+      false => 30,
+    };
+    final sets = _remember(('partSpan', days), () => partSetsOver(days), todayDate());
     return [for (final p in parts) (part: p, sets: sets[p] ?? 0)];
   }
 

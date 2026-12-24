@@ -297,19 +297,20 @@ class PartNextCard extends StatelessWidget {
 }
 
 class PartWeekRows extends StatelessWidget {
-  const PartWeekRows(this.muscle, {super.key});
+  const PartWeekRows(this.muscle, {super.key, this.week});
 
   final String muscle;
+  final bool? week;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final rows = fit.partsOfMuscle(muscle);
+    final rows = fit.partsOfMuscle(muscle, week: week);
     if (rows.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.partWeek.toUpperCase(),
+        Text((switch (week) { null => t.partWeek, true => t.partThisWeek, false => t.partLast30 }).toUpperCase(),
             style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
         const SizedBox(height: 4),
         for (final (:part, :sets) in rows)
