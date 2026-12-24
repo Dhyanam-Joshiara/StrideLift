@@ -85,7 +85,7 @@ Asked for on 24 December 2026.
 | 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming | Being built |
 | 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
 | 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time first, the others after points 2, 6 and 7, because they use those answers |
-| 10 | A better design | A today's look sharpened, B one thing now, C race day are drawn. The owner asked for more, about hybrid athletes and with more icons: D, E, F are being drawn |
+| 10 | A better design | A today's look sharpened, B one thing now, C race day are drawn. The owner asked for more, about hybrid athletes and with more icons: D plate and track, E line map, F scoreboard and 39 own icons are ready. Waiting for the owner's pick |
 
 ## Version 1.9.0: published
 
