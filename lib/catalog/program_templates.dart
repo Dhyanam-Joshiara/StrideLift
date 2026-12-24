@@ -186,7 +186,7 @@ const List<ProgramTemplate> kProgramTemplates = [
     ], weekday: 6),
   ]),
   ProgramTemplate('upperlower', 'Upper Lower', [
-    ProgramDay('Upper', [
+    ProgramDay('Upper A', [
       ('Barbell Bench Press', 4),
       ('Barbell Row', 4),
       ('Overhead Press', 3),
@@ -194,14 +194,14 @@ const List<ProgramTemplate> kProgramTemplates = [
       ('Barbell Curl', 3),
       ('Triceps Pushdown', 3),
     ], weekday: 1),
-    ProgramDay('Lower', [
+    ProgramDay('Lower A', [
       ('Barbell Squat', 4),
       ('Romanian Deadlift', 3),
       ('Leg Press', 3),
       ('Leg Curl', 3),
       ('Standing Calf Raise', 4),
     ], weekday: 2),
-    ProgramDay('Upper', [
+    ProgramDay('Upper B', [
       ('Incline Dumbbell Press', 4),
       ('Pull Up', 4),
       ('Dumbbell Standing Overhead Press', 3),
@@ -209,7 +209,7 @@ const List<ProgramTemplate> kProgramTemplates = [
       ('Hammer Curl', 3),
       ('Triceps Dip', 3),
     ], weekday: 4),
-    ProgramDay('Lower', [
+    ProgramDay('Lower B', [
       ('Deadlift', 3),
       ('Front Squat', 3),
       ('Leg Extension', 3),
@@ -287,10 +287,16 @@ const List<ProgramTemplate> kProgramTemplates = [
       ('Barbell Row', 5),
     ], weekday: 1),
     ProgramDay('Workout B', [('Barbell Squat', 5), ('Overhead Press', 5), ('Deadlift', 1)], weekday: 3),
+    ProgramDay('Workout A', [
+      ('Barbell Squat', 5),
+      ('Barbell Bench Press', 5),
+      ('Barbell Row', 5),
+    ], weekday: 5),
   ]),
   ProgramTemplate('startingstrength', 'Starting Strength', [
     ProgramDay('Workout A', [('Barbell Squat', 3), ('Barbell Bench Press', 3), ('Deadlift', 1)], weekday: 1),
     ProgramDay('Workout B', [('Barbell Squat', 3), ('Overhead Press', 3), ('Barbell Row', 3)], weekday: 3),
+    ProgramDay('Workout A', [('Barbell Squat', 3), ('Barbell Bench Press', 3), ('Deadlift', 1)], weekday: 5),
   ]),
   ProgramTemplate('rr', 'Recommended Routine', [
     ProgramDay('Recommended Routine', [

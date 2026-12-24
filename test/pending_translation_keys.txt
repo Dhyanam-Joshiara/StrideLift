@@ -2429,3 +2429,7 @@ repNotFull
 recapInKicker
 recapFreshIn
 recapForgotIn
+planShape
+planWorkouts
+planNeeds
+planAdd
