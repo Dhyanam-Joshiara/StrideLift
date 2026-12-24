@@ -67,7 +67,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     final list = fit.exercisesFiltered;
 
     final pad = MediaQuery.paddingOf(context).top;
-    final searchTop = pad + 12 + 50 + 14;
+    final grown = (MediaQuery.textScalerOf(context).scale(10) / 10 - 1).clamp(0.0, 1.0);
+    final searchTop = pad + 12 + 50 + 14 + grown * 70;
     final chipsTop = searchTop + 48 + 10;
     final contentTop = chipsTop + 34 + 12;
 
@@ -521,7 +522,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(exerciseName(ex),
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
                         const SizedBox(height: 4),

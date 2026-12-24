@@ -77,6 +77,8 @@ class MuscleTargetCard extends StatelessWidget {
   final List<String> secondary;
   final VoidCallback? onEdit;
 
+  static Widget _grow(bool grow, Widget child) => grow ? Expanded(child: child) : child;
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
@@ -89,7 +91,8 @@ class MuscleTargetCard extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, box) {
           final width = (box.maxWidth * 0.5).clamp(120.0, 220.0);
-          return Row(children: [
+          final stacked = MediaQuery.textScalerOf(context).scale(10) > 13 && box.maxWidth < 420;
+          final parts = [
             Semantics(
               button: true,
               label: t.zoomBody,
@@ -124,9 +127,9 @@ class MuscleTargetCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            const SizedBox(width: 14, height: 14),
+            _grow(!stacked,
+              Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                 Text(t.targetGroup, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
                 const SizedBox(height: 2),
                 Text(muscleGroupLabel(primary), style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text)),
@@ -154,7 +157,10 @@ class MuscleTargetCard extends StatelessWidget {
                 ),
               ]),
             ),
-          ]);
+          ];
+          return stacked
+              ? Column(mainAxisSize: MainAxisSize.min, children: parts)
+              : Row(children: parts);
         },
       ),
     );

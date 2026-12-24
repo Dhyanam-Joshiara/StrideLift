@@ -166,7 +166,7 @@ class _MonthCard extends StatelessWidget {
       );
 
   Widget _stat(GymColors gc, String value, String label, int? delta) => Expanded(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -184,7 +184,7 @@ class _MonthCard extends StatelessWidget {
                   style: AppTheme.f(10.5, weight: FontWeight.w700, color: delta > 0 ? gc.sage : gc.textTertiary)),
             ]),
           ],
-        ]),
+        ])),
       );
 
   Widget _calendar(BuildContext context, GymColors gc, Set<int> trained) {

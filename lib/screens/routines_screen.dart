@@ -1192,7 +1192,8 @@ class RoutinesScreen extends StatelessWidget {
 
   Widget _folders(BuildContext context, List<Routine> list) {
     return LayoutBuilder(builder: (context, box) {
-      final n = (box.maxWidth / 250).floor().clamp(2, 4);
+      final least = MediaQuery.textScalerOf(context).scale(10) > 13 && box.maxWidth < 460 ? 1 : 2;
+      final n = (box.maxWidth / 250).floor().clamp(least, 4);
       return Column(children: [
         for (var i = 0; i < list.length; i += n)
           Padding(

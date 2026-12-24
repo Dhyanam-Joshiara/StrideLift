@@ -158,6 +158,10 @@ void main() {
           position.jumpTo((position.pixels + 60).clamp(0, position.maxScrollExtent));
           await tester.pump(const Duration(milliseconds: 100));
         }
+        if (tester.getRect(chip(label)).top < tester.getRect(list).top) {
+          await tester.ensureVisible(chip(label));
+          await tester.pump(const Duration(milliseconds: 100));
+        }
         expect(tester.getSize(chip(label)).height, greaterThanOrEqualTo(44));
         await tester.tap(chip(label));
         await tester.pump(const Duration(milliseconds: 500));

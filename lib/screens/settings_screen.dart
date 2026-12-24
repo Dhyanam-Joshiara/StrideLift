@@ -345,6 +345,7 @@ class SettingsScreen extends StatelessWidget {
                 ('small', t.textSizeSmall, PhosphorIconsRegular.textAa),
                 ('normal', t.textSizeNormal, PhosphorIconsRegular.textAa),
                 ('large', t.textSizeLarge, PhosphorIconsRegular.textAa),
+                ('xlarge', t.textSizeXLarge, PhosphorIconsRegular.textAa),
               ],
               () => fit.textSize,
               fit.setTextSize,
@@ -1322,48 +1323,46 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Widget _prefRow(GymColors gc, IconData icon, String label, Widget control, {String? hint, Widget? badge}) {
-    if (hint == null) {
-      return _Flash(label: label, child: SizedBox(
-        height: 52,
-        child: Row(
-          children: [
-            _rowIcon(gc, icon),
-            Expanded(child: Text(label, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
-            const SizedBox(width: 12),
-            StepName(label, child: control),
-          ],
-        ),
-      ));
-    }
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (badge == null)
+          Text(label, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))
+        else
+          Row(children: [
+            Flexible(child: Text(label, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
+            const SizedBox(width: 7),
+            badge,
+          ]),
+        if (hint != null) ...[
+          const SizedBox(height: 3),
+          Text(hint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+        ],
+      ],
+    );
     return _Flash(label: label, child: ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 52),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
-          children: [
+        padding: EdgeInsets.symmetric(vertical: hint == null ? 4 : 10),
+        child: Builder(builder: (context) {
+          final stacked = control is! TinySwitch &&
+              MediaQuery.textScalerOf(context).scale(10) > 13 &&
+              MediaQuery.sizeOf(context).width < 420;
+          final named = StepName(label, child: control);
+          final row = Row(children: [
             _rowIcon(gc, icon),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (badge == null)
-                    Text(label, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))
-                  else
-                    Row(children: [
-                      Flexible(child: Text(label, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
-                      const SizedBox(width: 7),
-                      badge,
-                    ]),
-                  const SizedBox(height: 3),
-                  Text(hint,
-                      style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            StepName(label, child: control),
-          ],
-        ),
+            Expanded(child: words),
+            if (!stacked) ...[const SizedBox(width: 12), named],
+          ]);
+          return stacked
+              ? Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  row,
+                  const SizedBox(height: 6),
+                  Align(alignment: AlignmentDirectional.centerEnd, child: named),
+                ])
+              : row;
+        }),
       ),
     ));
   }
@@ -3119,7 +3118,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
 
     final pad = MediaQuery.paddingOf(context).top;
     final titleTop = pad + 12 + _back + 18;
-    final pillTop = titleTop + _titleSize * 1.05 + 18;
+    final pillTop = titleTop + MediaQuery.textScalerOf(context).scale(_titleSize) * 1.05 + 18;
 
     return RiseScope(
       id: 'settings',

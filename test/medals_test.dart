@@ -271,7 +271,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       await settle(tester, 4);
-      await tester.ensureVisible(find.text(t.medalCatStart));
+      await tester.ensureVisible(find.text(t.medalCatStart, skipOffstage: false));
       await settle(tester, 4);
       await tester.tap(find.text(t.medalCatStart));
       await settle(tester, 4);

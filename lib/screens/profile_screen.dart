@@ -160,6 +160,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
             reach: _reach,
             onBanner: _pickBanner,
             onEdit: () => showProfileSheet(context),
+            grown: (MediaQuery.textScalerOf(context).scale(10) / 10 - 1).clamp(0.0, 1.0),
           ),
         ),
         SliverToBoxAdapter(
@@ -732,8 +733,10 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
     required this.reach,
     required this.onBanner,
     required this.onEdit,
+    this.grown = 0,
   });
 
+  final double grown;
   final GymColors gc;
   final double top;
   final ValueNotifier<double> pull;
@@ -747,7 +750,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
   double get _banner => top + 172;
 
   @override
-  double get maxExtent => _banner + 82;
+  double get maxExtent => _banner + 82 + grown * 56;
 
   @override
   double get minExtent => top + _bar;

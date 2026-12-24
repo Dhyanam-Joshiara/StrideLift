@@ -204,12 +204,19 @@ class NotesScreen extends StatelessWidget {
                 ],
               ),
             ),
-            Pill(
-              label: t.noteAddOnDay,
-              bg: gc.bgRaised,
-              fg: gc.text,
-              fontSize: 12,
-              onTap: () => fit.openNoteEditor(exerciseId: fit.noteScope, date: day),
+            const SizedBox(width: 8),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.55),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Pill(
+                  label: t.noteAddOnDay,
+                  bg: gc.bgRaised,
+                  fg: gc.text,
+                  fontSize: 12,
+                  onTap: () => fit.openNoteEditor(exerciseId: fit.noteScope, date: day),
+                ),
+              ),
             ),
           ],
         ),

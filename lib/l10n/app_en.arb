@@ -5930,6 +5930,7 @@
   "tourProfileSettingsBody": "Change units, look and reminders. Under Data you can save a backup and bring it back.",
   "tipsStep": "{at} of {total}",
   "@tipsStep": {"placeholders": {"at": {"type": "int"}, "total": {"type": "int"}}},
+  "textSizeXLarge": "Extra large",
   "stickerLookN": "Look {n}",
   "@stickerLookN": {"placeholders": {"n": {"type": "int"}}},
   "colorWhite": "White",

@@ -54,7 +54,7 @@ class AboutScreen extends StatelessWidget {
   }
 
   List<Widget> _content(GymColors gc) => [
-        _hero(gc),
+        Builder(builder: (context) => _hero(gc, MediaQuery.textScalerOf(context).scale(1))),
         const SizedBox(height: 12),
         const UpdateSettings(),
         OptionGroup([
@@ -111,8 +111,8 @@ class AboutScreen extends StatelessWidget {
         child: Icon(icon, size: size * 0.48, color: tint ?? gc.text),
       );
 
-  Widget _hero(GymColors gc) => TrackCard(
-        height: 168,
+  Widget _hero(GymColors gc, double scale) => TrackCard(
+        height: 168 + 110 * (scale - 1).clamp(0.0, 1.0),
         progress: 1,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +120,7 @@ class AboutScreen extends StatelessWidget {
           children: [
             Image.asset('assets/img/mark.png', height: 38, color: Colors.white, colorBlendMode: BlendMode.srcIn),
             const SizedBox(height: 12),
-            Text(kAppName, style: AppTheme.f(31, weight: FontWeight.w800, color: Colors.white)),
+            FittedBox(fit: BoxFit.scaleDown, child: Text(kAppName, style: AppTheme.f(31, weight: FontWeight.w800, color: Colors.white))),
             const SizedBox(height: 4),
             Text(t.version(kAppVersion),
                 style: AppTheme.f(12.5, weight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.85))),
