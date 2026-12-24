@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -82,48 +84,10 @@ class ZoomView extends StatefulWidget {
   State<ZoomView> createState() => _ZoomViewState();
 }
 
-class _ZoomViewState extends State<ZoomView> with SingleTickerProviderStateMixin {
-  final _view = TransformationController();
-  late final AnimationController _anim;
-  Animation<Matrix4>? _move;
+class _ZoomViewState extends State<ZoomView> {
   late int _page = widget.start;
-  Offset _at = Offset.zero;
 
-  @override
-  void initState() {
-    super.initState();
-    _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 220))..addListener(_step);
-  }
-
-  @override
-  void dispose() {
-    _anim.dispose();
-    _view.dispose();
-    super.dispose();
-  }
-
-  void _step() {
-    final m = _move;
-    if (m != null) _view.value = m.value;
-  }
-
-  void _toggle() {
-    const scale = 2.5;
-    final near = _view.value.getMaxScaleOnAxis() > 1.05;
-    final to = near
-        ? Matrix4.identity()
-        : (Matrix4.identity()
-          ..translateByDouble(-_at.dx * (scale - 1), -_at.dy * (scale - 1), 0, 1)
-          ..scaleByDouble(scale, scale, 1, 1));
-    _move = Matrix4Tween(begin: _view.value, end: to).animate(CurvedAnimation(parent: _anim, curve: Curves.easeOutCubic));
-    _anim.forward(from: 0);
-  }
-
-  void _show(int page) {
-    _anim.stop();
-    _view.value = Matrix4.identity();
-    setState(() => _page = page);
-  }
+  void _show(int page) => setState(() => _page = page);
 
   @override
   Widget build(BuildContext context) {
@@ -163,25 +127,7 @@ class _ZoomViewState extends State<ZoomView> with SingleTickerProviderStateMixin
               child: Semantics(
                 image: true,
                 label: [widget.title, widget.pages[_page].label].where((s) => s.isNotEmpty).join(', '),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: LayoutBuilder(
-                    builder: (context, box) => GestureDetector(
-                      onDoubleTapDown: (d) => _at = d.localPosition,
-                      onDoubleTap: _toggle,
-                      child: InteractiveViewer(
-                        transformationController: _view,
-                        minScale: 1,
-                        maxScale: 6,
-                        child: SizedBox(
-                          width: box.maxWidth,
-                          height: box.maxHeight,
-                          child: Center(child: widget.pages[_page].build(context, box.biggest)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                child: ZoomPane(key: ValueKey(_page), build: widget.pages[_page].build),
               ),
             ),
             const SizedBox(height: 12),
@@ -194,4 +140,89 @@ class _ZoomViewState extends State<ZoomView> with SingleTickerProviderStateMixin
       ),
     );
   }
+}
+
+class ZoomPane extends StatefulWidget {
+  const ZoomPane({super.key, required this.build, this.start});
+
+  final Widget Function(BuildContext context, Size box) build;
+  final Rect? Function(Size box)? start;
+
+  @override
+  State<ZoomPane> createState() => _ZoomPaneState();
+}
+
+class _ZoomPaneState extends State<ZoomPane> with SingleTickerProviderStateMixin {
+  final _view = TransformationController();
+  late final AnimationController _anim;
+  Animation<Matrix4>? _move;
+  Offset _at = Offset.zero;
+  bool _placed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 220))..addListener(_step);
+  }
+
+  void _place(Size box) {
+    if (_placed) return;
+    _placed = true;
+    final near = widget.start?.call(box);
+    if (near == null) return;
+    final scale = math.min(box.width / near.width, box.height / near.height).clamp(1.0, 2.6);
+    final dx = (box.width / 2 - near.center.dx * scale).clamp(box.width * (1 - scale), 0.0);
+    final dy = (box.height / 2 - near.center.dy * scale).clamp(box.height * (1 - scale), 0.0);
+    _view.value = Matrix4.identity()
+      ..translateByDouble(dx, dy, 0, 1)
+      ..scaleByDouble(scale, scale, 1, 1);
+  }
+
+  @override
+  void dispose() {
+    _anim.dispose();
+    _view.dispose();
+    super.dispose();
+  }
+
+  void _step() {
+    final m = _move;
+    if (m != null) _view.value = m.value;
+  }
+
+  void _toggle() {
+    const scale = 2.5;
+    final near = _view.value.getMaxScaleOnAxis() > 1.05;
+    final to = near
+        ? Matrix4.identity()
+        : (Matrix4.identity()
+          ..translateByDouble(-_at.dx * (scale - 1), -_at.dy * (scale - 1), 0, 1)
+          ..scaleByDouble(scale, scale, 1, 1));
+    _move = Matrix4Tween(begin: _view.value, end: to).animate(CurvedAnimation(parent: _anim, curve: Curves.easeOutCubic));
+    _anim.forward(from: 0);
+  }
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            _place(box.biggest);
+            return GestureDetector(
+              onDoubleTapDown: (d) => _at = d.localPosition,
+              onDoubleTap: _toggle,
+              child: InteractiveViewer(
+                transformationController: _view,
+                minScale: 1,
+                maxScale: 6,
+                child: SizedBox(
+                  width: box.maxWidth,
+                  height: box.maxHeight,
+                  child: Center(child: widget.build(context, box.biggest)),
+                ),
+              ),
+            );
+          },
+        ),
+      );
 }

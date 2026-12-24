@@ -127,6 +127,17 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  String bodyFigure = '';
+
+  String get figure => bodyFigure.isNotEmpty ? bodyFigure : (lacks('sex') ? 'male' : profile.sex);
+
+  void setBodyFigure(String figure) {
+    if (bodyFigure == figure) return;
+    bodyFigure = figure;
+    _persist();
+    notifyListeners();
+  }
+
   void toggleMiniBody() {
     showMiniBody = !showMiniBody;
     _persist();

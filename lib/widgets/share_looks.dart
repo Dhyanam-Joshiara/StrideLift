@@ -1598,8 +1598,6 @@ class ShareBodyPainter extends CustomPainter {
     paintBodyBase(canvas, art, color.withValues(alpha: color.a * (tones == null ? 0.15 : 0.2)));
     final ranked = muscles.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final top = ranked.isEmpty ? 1.0 : ranked.first.value;
-    canvas.save();
-    clipMuscles(canvas, art);
     for (final (i, m) in ranked.indexed) {
       final start = ranked.length <= 1 ? 0.0 : i / ranked.length * 0.6;
       final shown = ((progress - start) / 0.4).clamp(0.0, 1.0);
@@ -1612,7 +1610,6 @@ class ShareBodyPainter extends CustomPainter {
         canvas.drawPath(svgPath(d), paint);
       }
     }
-    canvas.restore();
   }
 
   @override

@@ -80,7 +80,7 @@ const everything = <String, Object?>{
   'restPasses': [['2026-01-05T00:00:00.000', 2]], 'weekSeen': '2026-06-08', 'challenges': {'gold': ['2026-01']},
   'autoProgress': 'weight', 'heatLabels': false, 'hideShots': true, 'weekStart': 7, 'dayCutoff': 3, 'autoAdvance': false,
   'autoHold': true, 'keepAwake': false, 'wearHeart': false, 'strapId': 'AA:BB', 'strapName': 'Strap', 'blur': false,
-  'textSize': 'large', 'calm': true, 'fine': true, 'hz': false, 'miniBody': false, 'checkIn': false, 'typeNum': true,
+  'textSize': 'large', 'calm': true, 'fine': true, 'hz': false, 'miniBody': false, 'figure': 'female', 'checkIn': false, 'typeNum': true,
   'ai': false, 'routes': false, 'wGlass': true, 'wOpacity': 60, 'mTune': false, 'voice': true, 'voiceLang': 'hi',
   'nfc': true, 'deload': 6, 'deloadFrom': '2026-05-01T00:00:00.000', 'lowEndAsked': true, 'countdown': false,
   'gamify': false, 'pass': false, 'rpe': true, 'effort': 'rir', 'stepKg': 1.25, 'stepLb': 2.5, 'demo': 'small',

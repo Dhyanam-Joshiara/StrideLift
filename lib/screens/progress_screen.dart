@@ -34,6 +34,7 @@ import '../widgets/health_cards.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/report_sheet.dart';
 import '../widgets/muscle_colors.dart';
+import '../widgets/muscle_explorer.dart';
 import '../widgets/muscle_radar.dart';
 import '../widgets/part_hints.dart';
 import '../widgets/nutrition_art.dart' show ValueLineChart;
@@ -1614,6 +1615,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                   ),
           ),
           if (focus != null && fit.sessions.isNotEmpty) PartWeekRows(focus, week: week),
+          if (focus != null && fit.sessions.isNotEmpty) SeePartsRow(focus, week: week),
           if (sets.isNotEmpty) ...[
             ..._muscleList(gc, heat),
             DetailedMuscleBreakdown(week: week),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../catalog/body_art.dart';
 import '../catalog/body_svg.dart' show bodyBackX, bodyFrontX;
-import 'body_map.dart' show bodyRamp, clipMuscles, currentBody, heatRamp, paintBodyBase;
+import 'body_map.dart' show bodyRamp, currentBody, heatRamp, paintBodyBase;
 import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -249,7 +249,7 @@ class MuscleFigurePainter extends CustomPainter {
   static Rect content(String id) => _content.putIfAbsent('${currentBody.id}$id', () {
         final box = crop(id).intersect(_half(id));
         var l = double.infinity, t = double.infinity, r = -double.infinity, b = -double.infinity;
-        for (final d in [...currentBody.lite, ...currentBody.head]) {
+        for (final d in [...currentBody.lite, ...currentBody.hair]) {
           for (final m in svgPath(d).computeMetrics()) {
             for (var at = 0.0; at < m.length; at += 2) {
               final p = m.getTangentForOffset(at)?.position;
@@ -279,7 +279,6 @@ class MuscleFigurePainter extends CustomPainter {
     canvas.clipRect(_half(muscle));
     final paint = Paint()..isAntiAlias = true;
     paintBodyBase(canvas, art, skin);
-    clipMuscles(canvas, art);
     for (final e in art.fills.entries) {
       paint.color = lit.contains(e.key) ? fill ?? gc.accent : rest;
       for (final d in e.value) {
