@@ -5,7 +5,7 @@ String _planSummary(MealPlan p) {
   for (final slot in fit.mealSlots) {
     final items = p.itemsOf(slot.meal);
     if (items.isEmpty) continue;
-    lines.add('${mealName(slot.meal)}: ${[for (final e in items) '${e.name} ${_amount(e.shownGrams, e.liquid)}'].join(', ')}');
+    lines.add('${mealName(slot.meal)}: ${[for (final e in items) '${e.name} ${e.grams > 0 ? _amount(e.shownGrams, e.liquid) : fit.servingLabel(e)}'.trim()].join(', ')}');
   }
   return lines.join('\n');
 }
@@ -321,14 +321,9 @@ class _PlanEditorState extends State<_PlanEditor> {
         _setItems([..._plan.items, e.copyWith(id: fit.newPlanItemId(), meal: meal)]);
       });
 
-  void _edit(FoodEntry e) {
-    final food = fit.foodById(e.foodId);
-    if (food == null) return;
-    showLogFoodSheet(context, food, e.meal, initial: e, onPick: (n) {
-      if (!mounted) return;
-      _setItems([for (final x in _plan.items) x.id == e.id ? n.copyWith(id: e.id, meal: e.meal) : x]);
-    });
-  }
+  void _edit(FoodEntry e) => _editPart(context, e, e.meal, (n) {
+        if (mounted) _setItems([for (final x in _plan.items) x.id == e.id ? n.copyWith(meal: e.meal) : x]);
+      });
 
   void _remove(FoodEntry e) {
     HapticFeedback.selectionClick();

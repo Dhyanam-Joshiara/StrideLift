@@ -1,4 +1,4 @@
-import '../services/food_library.dart' show foldText;
+import '../services/food_library.dart' show foldText, kUncookedEnd;
 import 'nutrition.dart';
 
 class ShopLine {
@@ -27,7 +27,8 @@ List<ShopLine> shoppingLines(
       }
       return;
     }
-    final name = e.name.trim();
+    final full = e.name.trim();
+    final name = full.endsWith(kUncookedEnd) ? full.substring(0, full.length - kUncookedEnd.length) : full;
     if (name.isEmpty) return;
     final key = foldText(name);
     final old = out[key];

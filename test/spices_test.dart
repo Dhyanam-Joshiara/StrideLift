@@ -154,8 +154,10 @@ void main() {
       final list = find.descendant(of: find.byType(ListView).last, matching: find.byType(Scrollable)).first;
       final position = tester.state<ScrollableState>(list).position;
       Future<void> press(String label) async {
-        for (var i = 0; i < 30 && (chip(label).evaluate().isEmpty || tester.getRect(chip(label)).bottom > tester.getRect(list).bottom); i++) {
-          position.jumpTo((position.pixels + 60).clamp(0, position.maxScrollExtent));
+        position.jumpTo(0);
+        await tester.pump(const Duration(milliseconds: 100));
+        for (var i = 0; i < 40 && chip(label).hitTestable().evaluate().isEmpty; i++) {
+          position.jumpTo((position.pixels + 40).clamp(0, position.maxScrollExtent));
           await tester.pump(const Duration(milliseconds: 100));
         }
         expect(tester.getSize(chip(label)).height, greaterThanOrEqualTo(44));
@@ -166,8 +168,9 @@ void main() {
       for (final name in ['Salt', 'Turmeric', 'Hing (Asafoetida)']) {
         await press(name);
       }
-      await press('Salt · 1 tsp');
-      expect(chip('Salt · 2 tsp'), findsOneWidget);
+      await press('Salt · ¼ tsp');
+      expect(chip('Salt · ½ tsp'), findsOneWidget);
+      expect(chip('Turmeric · ½ tsp'), findsOneWidget);
       expect(chip('Hing (Asafoetida) · 1 pinch'), findsOneWidget);
       expect(find.text(t.spicesHint, skipOffstage: false), findsOneWidget);
       expect(tester.takeException(), isNull);

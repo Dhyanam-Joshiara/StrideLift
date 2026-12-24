@@ -28,6 +28,7 @@ import '../models/measure.dart';
 import '../models/next_set_advice.dart';
 import '../models/note.dart';
 import '../models/nutrition.dart';
+import '../models/seasoning.dart';
 import '../models/insights.dart';
 import '../models/shopping.dart';
 import '../models/starter_load.dart';

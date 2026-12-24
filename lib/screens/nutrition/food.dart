@@ -128,13 +128,16 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
     final pick = widget.onPick;
     if (pick == null) {
       await showRecipeSheet(context, r, widget.meal,
-          onLogged: (added) => _keepGoing(r.name, t.recipeItems(added.length), added));
+          onLogged: (added) => _keepGoing(r.name, fit.dishServings(added.first.servings), added));
       return;
     }
     Navigator.of(context).pop();
     HapticFeedback.lightImpact();
+    if (!widget.cooking) return pick(fit.dishEntry(r, meal: widget.meal));
     for (final e in r.items) {
-      pick(e.copyWith(meal: widget.meal));
+      for (final l in e.leaves) {
+        pick(l.copyWith(meal: widget.meal));
+      }
     }
   }
 
@@ -390,7 +393,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
         badge: fits ? null : _OffStyle(_style),
         leading: FoodPlate(items: _plateOf(r.items), size: 40, photo: r.photo),
         title: r.name,
-        detail: '${_energy(r.total.kcal)} · ${t.recipeItems(r.items.length)}',
+        detail: _dishDetail(r),
         onTap: () => _openRecipe(r),
       );
 
@@ -1026,12 +1029,123 @@ List<double> _gramSteps(FoodItem f) => switch (f.cat) {
 
 bool _fineGrams(FoodItem f) => f.cat == FoodCat.spice || f.cat == FoodCat.oil || f.cat == FoodCat.sauce;
 
+String quarterText(double n) {
+  final whole = n.floor();
+  final part = switch (n - whole) { 0.25 => '¼', 0.5 => '½', 0.75 => '¾', _ => '' };
+  return part.isEmpty ? decimalText(fmt(n)) : '${whole == 0 ? '' : whole}$part';
+}
+
+String spoonCount(FoodItem food, double n) {
+  final big = isSpooned(food) && n >= 3 && (n * 2 / 3) == (n * 2 / 3).roundToDouble();
+  return portionCount(big ? PortionKind.tbsp : food.portion!, big ? n / 3 : n);
+}
+
 String portionCount(PortionKind kind, double n) {
   if (n == n.roundToDouble()) return portionName(kind, n.round());
+  if (kind == PortionKind.tsp || kind == PortionKind.tbsp) {
+    return portionName(kind, 2).replaceFirst('2', quarterText(n));
+  }
   final shown = decimalText(fmt(n));
   final two = portionName(kind, 2);
   return two.contains('2') ? two.replaceFirst('2', shown) : '$shown × ${portionName(kind)}';
 }
+
+class _PortionCounter extends StatelessWidget {
+  const _PortionCounter({
+    required this.value,
+    required this.label,
+    required this.onStep,
+    required this.onType,
+    required this.onPick,
+    this.picks = const [0.5, 1, 2, 3, 4],
+  });
+
+  final double value;
+  final String Function(double n) label;
+  final ValueChanged<double> onStep;
+  final VoidCallback onType;
+  final ValueChanged<double> onPick;
+  final List<double> picks;
+
+  bool _is(double n) => (value - n).abs() < 0.01;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Column(children: [
+      Row(children: [
+        RoundAction(
+          label: t.decrease,
+          size: 48,
+          bg: gc.bgRaised2,
+          onTap: () => onStep(-1),
+          child: Icon(PhosphorIconsBold.minus, size: 17, color: gc.text),
+        ),
+        Expanded(
+          child: Semantics(
+            button: true,
+            hint: t.typeNumber,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onType,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 56),
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label(value),
+                      style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+                ),
+              ),
+            ),
+          ),
+        ),
+        RoundAction(
+          label: t.increase,
+          size: 48,
+          bg: gc.bgRaised2,
+          onTap: () => onStep(1),
+          child: Icon(PhosphorIconsBold.plus, size: 17, color: gc.text),
+        ),
+      ]),
+      const SizedBox(height: 10),
+      Row(children: [
+        for (final n in picks)
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: _is(n),
+              label: label(n),
+              excludeSemantics: true,
+              child: Pressable(
+                scale: 0.94,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  onPick(n);
+                },
+                child: Container(
+                  height: 44,
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: _is(n) ? gc.accentSoft : gc.bgRaised2,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: _is(n) ? gc.accent.withValues(alpha: 0.6) : Colors.transparent),
+                  ),
+                  child: Text(quarterText(n),
+                      style: AppTheme.f(15, weight: FontWeight.w800, color: _is(n) ? gc.accent : gc.text)),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    ]);
+  }
+}
+
+double steppedPortion(double now, double by, {double grain = 0.5}) =>
+    math.max(grain, ((now + by * grain) / grain).round() * grain);
 
 class _LogFoodSheetState extends State<_LogFoodSheet> {
   late Meal _meal = widget.meal;
@@ -1044,6 +1158,27 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
   late double _grams = _initialGrams;
   late double _count = widget.initial?.servings ?? 1;
   late bool _more = widget.more;
+  late bool _table = _startTable;
+
+  late final bool _fine = inQuarters(_food);
+
+  double get _each => _one * (_table ? 3 : 1);
+
+  bool get _startTable {
+    final e = widget.initial;
+    if (e == null || !isSpooned(_food) || _one <= 0) return false;
+    final n = e.totalGrams / _one / 3 * 2;
+    return n >= 1.99 && (n - n.round()).abs() < 0.02;
+  }
+
+  void _useSpoon(bool table) {
+    if (table == _table) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _table = table;
+      _grams = _each;
+    });
+  }
 
   double get _portionSize {
     final f = _food;
@@ -1058,8 +1193,10 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
     final e = widget.initial;
     if (e == null) return true;
     if (e.cooked > 0) return false;
-    final halves = e.totalGrams / _one * 2;
-    return halves >= 0.99 && (halves - halves.round()).abs() < 0.02;
+    final n = e.totalGrams / _one;
+    if (_fine && (n - kPinchShare).abs() < 0.01) return true;
+    final parts = n * (_fine ? 4 : 2);
+    return parts >= 0.99 && (parts - parts.round()).abs() < 0.02;
   }
 
   double get _initialGrams {
@@ -1079,11 +1216,11 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
 
   double get _servings => _food.byWeight ? _rawGrams / _food.grams : _count;
 
-  double get _portions => _food.byWeight ? (_grams / _one * 100).round() / 100 : _count;
+  double get _portions => _food.byWeight ? (_grams / _each * 1000).round() / 1000 : _count;
 
   void _setPortions(double n) => setState(() {
         if (_food.byWeight) {
-          _grams = _one * n;
+          _grams = _each * n;
         } else {
           _count = n;
         }
@@ -1091,8 +1228,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
 
   void _step(double by) {
     HapticFeedback.selectionClick();
-    final next = ((_portions + by) * 2).round() / 2;
-    _setPortions(math.max(0.5, next));
+    _setPortions(steppedPortion(_portions, by, grain: _fine && _portions + by * 0.25 < 1.1 ? 0.25 : 0.5));
   }
 
   Future<void> _typePortions() async {
@@ -1101,7 +1237,8 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
   }
 
   String _countLabel(double n) {
-    final kind = _food.isLibrary ? _food.portion : null;
+    final kind = _table ? PortionKind.tbsp : (_food.isLibrary ? _food.portion : null);
+    if (_fine && (n - kPinchShare).abs() < 0.01) return portionName(PortionKind.pinch);
     if (kind != null) return portionCount(kind, n);
     final unit = _food.serving.trim().isEmpty ? t.servingsUnit : _food.serving.trim();
     return '${decimalText(fmt(n))} × $unit';
@@ -1182,77 +1319,14 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
         _FavStar(_food.id),
       ]);
 
-  Widget _counter(GymColors gc) => Column(children: [
-        Row(children: [
-          RoundAction(
-            label: t.decrease,
-            size: 48,
-            bg: gc.bgRaised2,
-            onTap: () => _step(-0.5),
-            child: Icon(PhosphorIconsBold.minus, size: 17, color: gc.text),
-          ),
-          Expanded(
-            child: Semantics(
-              button: true,
-              hint: t.typeNumber,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _typePortions,
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 56),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(_countLabel(_portions),
-                        style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          RoundAction(
-            label: t.increase,
-            size: 48,
-            bg: gc.bgRaised2,
-            onTap: () => _step(0.5),
-            child: Icon(PhosphorIconsBold.plus, size: 17, color: gc.text),
-          ),
-        ]),
-        const SizedBox(height: 10),
-        Row(children: [
-          for (final n in const [0.5, 1.0, 2.0, 3.0, 4.0])
-            Expanded(
-              child: Semantics(
-                button: true,
-                selected: (_portions - n).abs() < 0.01,
-                label: _countLabel(n),
-                excludeSemantics: true,
-                child: Pressable(
-                  scale: 0.94,
-                  onTap: () {
-                    HapticFeedback.selectionClick();
-                    _setPortions(n);
-                  },
-                  child: Container(
-                    height: 44,
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: (_portions - n).abs() < 0.01 ? gc.accentSoft : gc.bgRaised2,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                          color: (_portions - n).abs() < 0.01 ? gc.accent.withValues(alpha: 0.6) : Colors.transparent),
-                    ),
-                    child: Text(n == 0.5 ? '½' : fmt(n),
-                        style: AppTheme.f(15,
-                            weight: FontWeight.w800, color: (_portions - n).abs() < 0.01 ? gc.accent : gc.text)),
-                  ),
-                ),
-              ),
-            ),
-        ]),
-      ]);
+  Widget _counter(GymColors gc) => _PortionCounter(
+        value: _portions,
+        label: _countLabel,
+        picks: _fine ? const [0.25, 0.5, 1, 2, 3] : const [0.5, 1, 2, 3, 4],
+        onStep: _step,
+        onType: _typePortions,
+        onPick: _setPortions,
+      );
 
   Widget _dial(GymColors gc) {
     final food = _food;
@@ -1317,6 +1391,15 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
       [
         _head(gc, _counting && food.byWeight ? _amount(_grams, food.liquid) : food.serving),
         const SizedBox(height: 14),
+        if (_counting && isSpooned(food)) ...[
+          Center(
+            child: SegToggle([
+              SegOption(t.spoonTea, !_table, () => _useSpoon(false)),
+              SegOption(t.spoonTable, _table, () => _useSpoon(true)),
+            ]),
+          ),
+          const SizedBox(height: 10),
+        ],
         if (_counting) _counter(gc) else _dial(gc),
         if (both)
           Center(child: LinkButton(_counting ? t.foodUseAmount(_amtUnit(food.liquid) == 'g' ? t.unitGrams : _amtUnit(food.liquid)) : t.foodUsePortions, onTap: _switchMode))
@@ -1536,6 +1619,7 @@ class _EntrySheetState extends State<_EntrySheet> {
     final e = _live;
     final name = e.name.isEmpty ? t.quickAdd : e.name;
     final unit = _unitOf(e.liquid);
+    if (e.isDish) return _dish(context, e);
     return _sheetFrame(context, [
       if (e.foodId.isNotEmpty)
         _FoodHero(
@@ -1584,6 +1668,43 @@ class _EntrySheetState extends State<_EntrySheet> {
         title: e.grams > 0 ? t.per100(unit) : t.perServingShort,
         onEdit: () => showEntryValuesSheet(context, e),
       ),
+      ..._place(context, e, name),
+    ]);
+  }
+
+  Widget _dish(BuildContext context, FoodEntry e) {
+    final gc = context.gc;
+    final items = [
+      for (final p in e.parts) p.copyWith(servings: p.servings * _servings),
+    ];
+    return _sheetFrame(context, [
+      Center(child: FoodPlate(items: _plateOf(e.parts), size: 112, photo: fit.dishPhoto(e))),
+      const SizedBox(height: 12),
+      SheetTitle(e.name),
+      const SizedBox(height: 14),
+      _PortionCounter(
+        value: _servings,
+        label: fit.dishServings,
+        onStep: (by) => setState(() => _servings = steppedPortion(_servings, by)),
+        onType: () async {
+          final v = await askNumber(context, title: t.servingsLabel, initial: fmt(_servings), decimal: true);
+          if (v != null && v > 0 && mounted) setState(() => _servings = v.clamp(0.1, 40).toDouble());
+        },
+        onPick: (n) => setState(() => _servings = n),
+      ),
+      const SizedBox(height: 14),
+      _macroSummary(context, e.per * _servings),
+      const SizedBox(height: 16),
+      _kicker(gc, t.dishIngredients.toUpperCase()),
+      const SizedBox(height: 8),
+      for (final i in items) _IngredientRow(i),
+      ..._place(context, e, e.name),
+    ]);
+  }
+
+  List<Widget> _place(BuildContext context, FoodEntry e, String name) {
+    final gc = context.gc;
+    return [
       const SizedBox(height: 14),
       _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)),
       const SizedBox(height: 10),
@@ -1635,7 +1756,7 @@ class _EntrySheetState extends State<_EntrySheet> {
             Navigator.of(context).pop();
             if (copy != null) _loggedToast(context, copy);
           }, color: gc.textSecondary),
-        if (e.foodId.isEmpty && e.name.trim().isNotEmpty)
+        if (e.foodId.isEmpty && !e.isDish && e.name.trim().isNotEmpty)
           LinkButton(t.saveToMyFoods, onTap: () {
               final food = fit.promoteEntry(e.id);
               Navigator.of(context).pop();
@@ -1659,7 +1780,51 @@ class _EntrySheetState extends State<_EntrySheet> {
             );
           }, color: gc.danger),
       ]),
-    ]);
+    ];
+  }
+}
+
+class _IngredientRow extends StatelessWidget {
+  const _IngredientRow(this.entry, {this.onTap, this.onRemove});
+
+  final FoodEntry entry;
+  final VoidCallback? onTap;
+  final VoidCallback? onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final name = entry.name.isEmpty ? t.quickAdd : entry.name;
+    final row = Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
+      child: Row(children: [
+        FoodSticker(photo: fit.photoForEntry(entry), name: entry.name, size: 36, tilt: false, shadow: false),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+            Text(
+              _detailOf([_servingLine(entry, fit.foodById(entry.foodId)), _energy(entry.total.kcal)]),
+              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+            ),
+          ]),
+        ),
+        if (onRemove != null)
+          IconButton(
+            tooltip: t.foodRemoveAdded(name),
+            onPressed: onRemove,
+            icon: Icon(PhosphorIconsBold.x, size: 15, color: gc.textTertiary),
+          )
+        else
+          const SizedBox(width: 12),
+      ]),
+    );
+    return onTap == null ? row : Pressable(onTap: onTap!, scale: 0.98, child: row);
   }
 }
 

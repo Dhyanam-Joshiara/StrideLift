@@ -483,6 +483,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   String servingLabel(FoodEntry e) {
+    if (e.isDish) return dishServings(e.servings);
     if (e.grams > 0) {
       return e.cooked > 0
           ? '${amountLabel(e.shownGrams, e.liquid)} · ${t.cookedLabel.toLowerCase()}'
@@ -492,6 +493,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     if (serving.isEmpty) return e.servings == 1 ? '' : '${fmt(e.servings)} ×';
     return '${e.servings == 1 ? '' : '${fmt(e.servings)} × '}$serving';
   }
+
+  String dishServings(double n) => n == 1 ? t.dishOneServing : t.dishServings(fmt(n));
 
   List<Meal> get mealsShown {
     final out = [for (final s in mealSlots) s.meal];
@@ -652,7 +655,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final old = foodLog[i];
     foodLog[i] = old.copyWith(servings: servings != null && servings > 0 ? servings : null, meal: meal);
     _foodByDay = null;
-    _batchTake(old.foodId, foodLog[i].totalGrams - old.totalGrams);
+    _takeFrom(old, -1);
+    _takeFrom(foodLog[i]);
     _persist();
     notifyListeners();
   }
@@ -748,7 +752,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final i = foodLog.indexWhere((e) => e.id == id);
     if (i < 0) return null;
     final gone = foodLog.removeAt(i);
-    _batchTake(gone.foodId, -gone.totalGrams);
+    _takeFrom(gone, -1);
     _persist();
     notifyListeners();
     return gone;
@@ -757,7 +761,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   void restoreEntry(FoodEntry e) {
     if (foodLog.any((x) => x.id == e.id)) return;
     foodLog.add(e);
-    _batchTake(e.foodId, e.totalGrams);
+    _takeFrom(e);
     _persist();
     notifyListeners();
   }
@@ -773,6 +777,12 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         for (final b in batches)
           if (!b.finished) b,
       ]..sort((a, b) => b.created.compareTo(a.created));
+
+  void _takeFrom(FoodEntry e, [int sign = 1]) {
+    for (final l in e.leaves) {
+      _batchTake(l.foodId, sign * l.totalGrams);
+    }
+  }
 
   void _batchTake(String id, double grams) {
     if (!id.startsWith('p') || grams == 0) return;
@@ -963,10 +973,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   bool isOwnRecipe(String id) => recipes.any((r) => r.id == id);
 
-  void updateRecipe(String id, List<FoodEntry> items) {
+  void updateRecipe(String id, List<FoodEntry> items, {int? servings}) {
     final i = recipes.indexWhere((r) => r.id == id);
     if (i < 0 || items.isEmpty) return;
-    recipes[i] = recipes[i].copyWith(items: items);
+    recipes[i] = recipes[i].copyWith(items: items, servings: servings);
     _persist();
     notifyListeners();
   }
@@ -1040,13 +1050,27 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     for (final e in [...foodLog]..sort((a, b) => b.at.compareTo(a.at))) {
       if (!e.foodId.startsWith(kLibraryPrefix) || !seen.add(e.foodId)) continue;
       final f = foodById(e.foodId);
-      if (f != null) out.add(f);
+      if (f != null && !isSeasoning(f)) out.add(f);
       if (out.length >= 12) break;
     }
     return out;
   }
 
-  Recipe? saveRecipe(String name, List<FoodEntry> items, {String photo = ''}) {
+  List<Recipe> get recentDishes {
+    final seen = <String>{};
+    final out = <Recipe>[];
+    for (final e in [...foodLog]..sort((a, b) => b.at.compareTo(a.at))) {
+      if (!e.isDish || !seen.add(e.foodId)) continue;
+      final own = activeRecipes.where((r) => r.id == e.foodId).firstOrNull;
+      final ready = FoodLibrary.dishes.where((d) => '$kDishPrefix${d.id}' == e.foodId).firstOrNull;
+      if (own != null) out.add(own);
+      if (ready != null) out.add(dishRecipe(ready));
+      if (out.length >= 6) break;
+    }
+    return out;
+  }
+
+  Recipe? saveRecipe(String name, List<FoodEntry> items, {String photo = '', int servings = 1}) {
     final clean = name.trim();
     if (clean.isEmpty || items.isEmpty) return null;
     final r = Recipe(
@@ -1054,6 +1078,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       name: clean,
       items: [for (final e in items) e.copyWith(id: _newId('e'))],
       photo: photo,
+      servings: servings.clamp(1, Recipe.maxServings),
     );
     recipes.add(r);
     _persist();
@@ -1166,16 +1191,14 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     notifyListeners();
   }
 
-  List<FoodEntry> _logCopies(Iterable<FoodEntry> items, Meal meal, {double factor = 1}) {
+  List<FoodEntry> _logCopies(Iterable<FoodEntry> items, Meal meal) {
     final at = _stampFor(nutritionDay);
     final added = [
-      for (final e in items) e.copyWith(id: _newId('e'), at: at, meal: meal, servings: e.servings * factor),
+      for (final e in items) e.copyWith(id: _newId('e'), at: at, meal: meal),
     ];
     if (added.isEmpty) return added;
     foodLog.addAll(added);
-    for (final e in added) {
-      _batchTake(e.foodId, e.totalGrams);
-    }
+    added.forEach(_takeFrom);
     _persist();
     notifyListeners();
     return added;
@@ -1346,6 +1369,24 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     });
   }
 
+  FoodEntry _localEntry(FoodEntry e) {
+    final local = e.foodId.isEmpty || foodById(e.foodId) != null || e.foodId.startsWith('a:') || e.foodId.startsWith(kDishPrefix);
+    return FoodEntry(
+      id: e.id,
+      at: e.at,
+      meal: e.meal,
+      name: e.name,
+      foodId: local && !e.foodId.startsWith('p') ? e.foodId : '',
+      servings: e.servings,
+      grams: e.grams,
+      liquid: e.liquid,
+      cooked: e.cooked,
+      per: e.per,
+      water: e.water,
+      parts: [for (final p in e.parts) _localEntry(p)],
+    );
+  }
+
   int importMealPlans(String text) {
     final start = text.indexOf('{');
     final end = text.lastIndexOf('}');
@@ -1376,20 +1417,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         if (r is! Map) continue;
         final e = FoodEntry.fromJson({...r.cast<String, dynamic>(), 'id': _newId('pe'), 'at': at.toIso8601String()});
         final meal = mapped[e.meal.id] ?? (slotIds.contains(e.meal.id) ? e.meal : Meal.snacks);
-        final local = e.foodId.isEmpty || foodById(e.foodId) != null || e.foodId.startsWith('a:');
-        items.add(FoodEntry(
-          id: e.id,
-          at: e.at,
-          meal: meal,
-          name: e.name,
-          foodId: local && !e.foodId.startsWith('p') ? e.foodId : '',
-          servings: e.servings,
-          grams: e.grams,
-          liquid: e.liquid,
-          cooked: e.cooked,
-          per: e.per,
-          water: e.water,
-        ));
+        items.add(_localEntry(e).copyWith(meal: meal));
       }
       final name = (p['n'] as String? ?? '').trim();
       final plan = MealPlan(
@@ -1428,8 +1456,25 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return added.isEmpty ? null : added.first;
   }
 
-  List<FoodEntry> logRecipe(Recipe r, {Meal? meal, double factor = 1}) =>
-      _logCopies(r.items, meal ?? defaultMeal, factor: factor <= 0 ? 1 : factor);
+  FoodEntry dishEntry(Recipe r, {double servings = 1, Meal? meal}) {
+    final parts = [for (final e in r.items) e.copyWith(servings: e.servings / r.servings)];
+    return FoodEntry(
+      id: _newId('e'),
+      at: _stampFor(nutritionDay),
+      meal: meal ?? defaultMeal,
+      name: r.name,
+      foodId: r.id,
+      servings: servings <= 0 ? 1 : servings,
+      per: r.perServing,
+      water: parts.fold(0, (s, e) => s + e.waterMl),
+      parts: parts,
+    );
+  }
+
+  List<FoodEntry> logRecipe(Recipe r, {Meal? meal, double factor = 1}) {
+    final into = meal ?? defaultMeal;
+    return r.items.isEmpty ? const [] : _logCopies([dishEntry(r, servings: factor, meal: into)], into);
+  }
 
   List<FoodEntry> copyMeal(DateTime from, Meal meal, {Meal? into}) =>
       _logCopies(entriesOn(from).where((e) => e.meal == meal), into ?? meal);
@@ -1445,7 +1490,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final gone = entriesOn(nutritionDay).where((e) => e.meal == meal).toList();
     for (final e in gone) {
       foodLog.removeWhere((x) => x.id == e.id);
-      _batchTake(e.foodId, -e.totalGrams);
+      _takeFrom(e, -1);
     }
     _persist();
     notifyListeners();
@@ -1456,7 +1501,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     for (final e in list) {
       if (foodLog.any((x) => x.id == e.id)) continue;
       foodLog.add(e);
-      _batchTake(e.foodId, e.totalGrams);
+      _takeFrom(e);
     }
     _persist();
     notifyListeners();
@@ -1501,11 +1546,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   Batch? batchOfEntry(FoodEntry e) => e.foodId.startsWith('p') ? batchById(e.foodId) : null;
 
+  String dishPhoto(FoodEntry e) => e.isDish ? recipes.where((r) => r.id == e.foodId).firstOrNull?.photo ?? '' : '';
+
   String photoForEntry(FoodEntry e) {
-    if (e.foodId.isEmpty) return '';
+    if (e.foodId.isEmpty && !e.isDish) return '';
     final batch = batchOfEntry(e);
-    if (batch != null) {
-      final items = [...batch.items]..sort((a, b) => b.grams.compareTo(a.grams));
+    if (batch != null || e.isDish) {
+      final items = [...batch?.items ?? e.parts]..sort((a, b) => b.grams.compareTo(a.grams));
       for (final i in items) {
         final photo = photoForEntry(i);
         if (photo.isNotEmpty) return photo;

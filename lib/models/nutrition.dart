@@ -374,6 +374,7 @@ class FoodEntry {
     this.cooked = 0,
     this.per = Macros.zero,
     this.water = 0,
+    this.parts = const [],
   });
 
   final String id;
@@ -387,6 +388,16 @@ class FoodEntry {
   final double cooked;
   final Macros per;
   final int water;
+  final List<FoodEntry> parts;
+
+  bool get isDish => parts.isNotEmpty;
+
+  List<FoodEntry> get leaves => isDish
+      ? [
+          for (final p in parts)
+            for (final l in p.leaves) l.copyWith(servings: l.servings * servings, at: at, meal: meal),
+        ]
+      : [this];
 
   Macros get total => per * servings;
 
@@ -408,6 +419,7 @@ class FoodEntry {
         cooked: cooked,
         per: per ?? this.per,
         water: water,
+        parts: parts,
       );
 
   Map<String, dynamic> toJson() => {
@@ -422,6 +434,7 @@ class FoodEntry {
         if (cooked > 0) 'ck': cooked,
         if (water > 0) 'w': water,
         'm': per.toJson(),
+        if (isDish) 'i': [for (final p in parts) p.toJson()..remove('id')..remove('at')..remove('ml')],
       };
 
   factory FoodEntry.fromJson(Map<String, dynamic> j) => FoodEntry(
@@ -436,6 +449,10 @@ class FoodEntry {
         cooked: _num(j['ck']).clamp(0, 5).toDouble(),
         per: Macros.fromJson((j['m'] as Map?)?.cast<String, dynamic>()),
         water: _waterMl(j['w']),
+        parts: [
+          for (final p in j['i'] is List ? j['i'] as List : const [])
+            if (p is Map) FoodEntry.fromJson(p.cast<String, dynamic>()),
+        ],
       );
 }
 
@@ -445,25 +462,40 @@ double _servings(Object? v) {
 }
 
 class Recipe {
-  const Recipe({required this.id, required this.name, required this.items, this.photo = ''});
+  const Recipe({required this.id, required this.name, required this.items, this.photo = '', this.servings = 1});
+
+  static const maxServings = 40;
 
   final String id;
   final String name;
   final List<FoodEntry> items;
   final String photo;
+  final int servings;
 
   Macros get total => items.fold(Macros.zero, (s, e) => s + e.total);
 
-  Recipe copyWith({String? name, List<FoodEntry>? items, String? photo}) =>
-      Recipe(id: id, name: name ?? this.name, items: items ?? this.items, photo: photo ?? this.photo);
+  Macros get perServing => total * (1 / servings);
 
-  Map<String, dynamic> toJson() =>
-      {'id': id, 'n': name, 'i': items.map((e) => e.toJson()).toList(), if (photo.isNotEmpty) 'ph': photo};
+  Recipe copyWith({String? name, List<FoodEntry>? items, String? photo, int? servings}) => Recipe(
+      id: id,
+      name: name ?? this.name,
+      items: items ?? this.items,
+      photo: photo ?? this.photo,
+      servings: (servings ?? this.servings).clamp(1, maxServings));
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'n': name,
+        'i': items.map((e) => e.toJson()).toList(),
+        if (photo.isNotEmpty) 'ph': photo,
+        if (servings != 1) 'sv': servings,
+      };
 
   factory Recipe.fromJson(Map<String, dynamic> j) => Recipe(
         id: j['id'] as String? ?? '',
         name: j['n'] as String? ?? '',
         photo: j['ph'] as String? ?? '',
+        servings: ((j['sv'] as num?)?.toInt() ?? 1).clamp(1, maxServings),
         items: [
           for (final e in (j['i'] as List?) ?? const [])
             if (e is Map) FoodEntry.fromJson(e.cast<String, dynamic>()),

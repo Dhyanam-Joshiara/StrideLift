@@ -217,8 +217,11 @@ class FoodLibrary {
     final others = englishOnly ? _otherNames ??= [for (final f in foods) _Entry.others(f.names)] : null;
     var hits = _ranked(q, entries, (i) => cat == null || foods[i].cat == cat,
         others: others,
-        shift: (i, score) =>
-            foods[i].uncooked ? (score < _looseMatch ? _looseMatch : 500) * (uncookedFirst ? -1 : 1) : 0);
+        shift: (i, score) => foods[i].uncooked
+            ? (score < _looseMatch ? _looseMatch : 500) * (uncookedFirst ? -1 : 1)
+            : foods[i].cat == FoodCat.indian && score >= 1000 && score < _looseMatch
+                ? 600 - score + score % 1000 + score ~/ 1000 * 100
+                : 0);
     final dishEnd = hits.lastIndexWhere((i) => foods[i].cat == FoodCat.indian);
     if (cat == null && dishEnd > 0) {
       bool later(int i) => foods[i].cat == FoodCat.spice && !entries[i].names.contains(q);

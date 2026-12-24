@@ -317,6 +317,7 @@ mixin CareState on EnergyPlanState, WellnessState {
   }
 
   ({List<FoodEntry> items, double grams})? _partsOf(FoodEntry e) {
+    if (e.isDish) return (items: e.parts, grams: 1);
     final batch = batchById(e.foodId);
     if (batch != null) return (items: batch.items, grams: batch.totalGrams);
     for (final r in recipes) {

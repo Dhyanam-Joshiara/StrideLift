@@ -12,6 +12,7 @@ import '../brand.dart';
 import '../models/exercise.dart' show exerciseName;
 import '../models/energy_plan.dart' show EatStyle, FoodPlan;
 import '../models/insights.dart';
+import '../models/seasoning.dart';
 import '../models/shopping.dart';
 import '../widgets/local_image.dart';
 import 'package:share_plus/share_plus.dart';
@@ -107,9 +108,12 @@ String portionName(PortionKind k, [int n = 1]) => switch (k) {
 
 String _servingLine(FoodEntry e, FoodItem? food) {
   final kind = food?.portion;
-  if (kind != null && e.grams > 0 && e.cooked == 0 && food!.portionGrams > 0 && _isSeasoning(food)) {
-    final halves = e.totalGrams / food.portionGrams * 2;
-    if (halves >= 0.99 && (halves - halves.round()).abs() < 0.02) return portionCount(kind, halves.round() / 2);
+  if (kind != null && e.grams > 0 && e.cooked == 0 && food!.portionGrams > 0 && (isSeasoning(food) || isSpooned(food))) {
+    final n = e.totalGrams / food.portionGrams;
+    if (inQuarters(food) && (n - kPinchShare).abs() < 0.01) return portionName(PortionKind.pinch);
+    final parts = inQuarters(food) ? 4 : 2;
+    final whole = (n * parts).round();
+    if (whole > 0 && (n * parts - whole).abs() < 0.02) return spoonCount(food, whole / parts);
   }
   return fit.servingLabel(e);
 }

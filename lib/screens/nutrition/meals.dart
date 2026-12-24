@@ -50,11 +50,12 @@ class _FoodShelf extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final seen = <String>{};
+    final dishes = fit.recentDishes;
     final foods = [
       for (final f in [...fit.foodsByUse.take(8), ...fit.recentLibraryFoods])
         if (seen.add(f.id)) f,
     ];
-    if (foods.isEmpty) {
+    if (foods.isEmpty && dishes.isEmpty) {
       return Pressable(
         onTap: () => showAddFoodSheet(context, fit.openMeal),
         scale: 0.98,
@@ -86,9 +87,11 @@ class _FoodShelf extends StatelessWidget {
         key: const PageStorageKey('h-meals-86'),
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
-        itemCount: foods.length,
+        itemCount: dishes.length + foods.length,
         separatorBuilder: (_, _) => const SizedBox(width: 10),
-        itemBuilder: (context, i) => _ShelfItem(food: foods[i]),
+        itemBuilder: (context, i) => i < dishes.length
+            ? _ShelfDish(recipe: dishes[i])
+            : _ShelfItem(food: foods[i - dishes.length]),
       ),
     );
   }
@@ -194,7 +197,7 @@ Future<void> showSavedMealsSheet(BuildContext context) => _sheet<void>(context, 
       Widget recipeRow(Recipe r) => _FoodRow(
             leading: FoodPlate(items: _plateOf(r.items), size: 40, photo: r.photo),
             title: r.name,
-            detail: '${_energy(r.total.kcal)} · ${t.recipeItems(r.items.length)}',
+            detail: _dishDetail(r),
             onTap: () async {
               final done = await showRecipeSheet(context, r, fit.openMeal);
               if (done == true && context.mounted) Navigator.of(context).pop();
@@ -236,17 +239,47 @@ Future<void> showSavedMealsSheet(BuildContext context) => _sheet<void>(context, 
       );
     });
 
+class _ShelfDish extends StatelessWidget {
+  const _ShelfDish({required this.recipe});
+
+  final Recipe recipe;
+
+  @override
+  Widget build(BuildContext context) => _ShelfTile(
+        name: recipe.name,
+        art: FoodPlate(items: _plateOf(recipe.items), size: 66, photo: recipe.photo),
+        onTap: () => showRecipeSheet(context, recipe, fit.openMeal),
+      );
+}
+
 class _ShelfItem extends StatelessWidget {
   const _ShelfItem({required this.food});
 
   final FoodItem food;
 
   @override
+  Widget build(BuildContext context) => _ShelfTile(
+        name: food.name,
+        art: FoodSticker(photo: food.photo, name: food.name, size: 62),
+        onTap: () => showLogFoodSheet(context, food, fit.openMeal),
+        onLongPress: () => showLogFoodSheet(context, food, fit.openMeal, more: true),
+      );
+}
+
+class _ShelfTile extends StatelessWidget {
+  const _ShelfTile({required this.name, required this.art, required this.onTap, this.onLongPress});
+
+  final String name;
+  final Widget art;
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+
+  @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     return Pressable(
-      onTap: () => showLogFoodSheet(context, food, fit.openMeal),
-      onLongPress: () => showLogFoodSheet(context, food, fit.openMeal, more: true),
+      onTap: onTap,
+      onLongPress: onLongPress,
       scale: 0.93,
       child: SizedBox(
         width: 80,
@@ -256,10 +289,10 @@ class _ShelfItem extends StatelessWidget {
             height: 80,
             decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
             alignment: Alignment.center,
-            child: FoodSticker(photo: food.photo, name: food.name, size: 62),
+            child: art,
           ),
           const SizedBox(height: 7),
-          Text(food.name,
+          Text(name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
@@ -674,6 +707,48 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
       ]);
     });
 
+String _detailOf(List<String> parts) => parts.where((x) => x.isNotEmpty).join(' · ');
+
+String _dishDetail(Recipe r) => _detailOf([
+      _energy(r.perServing.kcal),
+      if (r.servings > 1) t.perServingShort,
+      t.recipeItems(r.items.length),
+    ]);
+
+Future<void> _editPart(BuildContext context, FoodEntry e, Meal meal, ValueChanged<FoodEntry> onDone) async {
+  if (e.isDish) {
+    final v = await askNumber(context, title: '${e.name} (${t.servingsUnit})', initial: fmt(e.servings), decimal: true);
+    if (v != null && v > 0) onDone(e.copyWith(servings: v.clamp(0.1, 40).toDouble()));
+    return;
+  }
+  final food = fit.foodById(e.foodId);
+  if (food == null) return;
+  await showLogFoodSheet(context, food, meal, initial: e, onPick: (n) => onDone(n.copyWith(id: e.id)));
+}
+
+class _SodiumNote extends StatelessWidget {
+  const _SodiumNote(this.serving);
+
+  final Macros serving;
+
+  @override
+  Widget build(BuildContext context) {
+    if (serving.sodium <= kSodiumDay) return const SizedBox.shrink();
+    final gc = context.gc;
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, left: 4, right: 4),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(PhosphorIconsRegular.info, size: 16, color: gc.textSecondary),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(t.dishSodium(groupedInt((serving.sodium / 10).round() * 10)),
+              style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+        ),
+      ]),
+    );
+  }
+}
+
 Future<bool?> showRecipeSheet(BuildContext context, Recipe recipe, Meal meal,
         {ValueChanged<List<FoodEntry>>? onLogged}) =>
     _sheet<bool>(context, (_) => _RecipeSheet(recipe: recipe, meal: meal, onLogged: onLogged));
@@ -703,15 +778,9 @@ class _RecipeSheetState extends State<_RecipeSheet> {
     if (_own) fit.updateRecipe(widget.recipe.id, items);
   }
 
-  void _edit(int i) {
-    final e = _items[i];
-    final food = fit.foodById(e.foodId);
-    if (food == null) return;
-    showLogFoodSheet(context, food, _meal, initial: e, onPick: (n) {
-      if (!mounted) return;
-      _set([..._items]..[i] = n.copyWith(id: e.id));
-    });
-  }
+  void _edit(int i) => _editPart(context, _items[i], _meal, (n) {
+        if (mounted) _set([..._items]..[i] = n);
+      });
 
   void _add() => showAddFoodSheet(context, _meal, cooking: true, onPick: (n) {
         if (mounted) _set([..._items, n]);
@@ -757,78 +826,49 @@ class _RecipeSheetState extends State<_RecipeSheet> {
     final gc = context.gc;
     final r = _recipe;
     final items = _items;
-    final total = items.fold(Macros.zero, (s, e) => s + e.total);
+    final one = items.fold(Macros.zero, (s, e) => s + e.total) * (1 / r.servings);
     return _sheetFrame(context, [
       Center(
         child: _own
-            ? _PhotoPlate(items: items, photo: r.photo, size: 128, onTap: _pickPhoto)
-            : FoodPlate(items: _plateOf(items), size: 128, photo: r.photo),
+            ? _PhotoPlate(items: items, photo: r.photo, size: 104, onTap: _pickPhoto)
+            : FoodPlate(items: _plateOf(items), size: 104, photo: r.photo),
       ),
       const SizedBox(height: 14),
       SheetTitle(r.name, subtitle: t.recipeItems(items.length)),
-      const SizedBox(height: 18),
-      _macroSummary(context, total * _factor),
-      const SizedBox(height: 12),
-      for (var i = 0; i < items.length; i++)
-        Pressable(
-          onTap: () => _edit(i),
-          scale: 0.98,
-          child: Container(
-            margin: const EdgeInsets.only(bottom: 6),
-            padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
-            child: Row(children: [
-              FoodSticker(photo: fit.photoForEntry(items[i]), name: items[i].name, size: 36, tilt: false, shadow: false),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(items[i].name.isEmpty ? t.quickAdd : items[i].name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
-                  Text(
-                    [
-                      _servingLine(items[i].copyWith(servings: items[i].servings * _factor), fit.foodById(items[i].foodId)),
-                      _energy(items[i].total.kcal * _factor),
-                    ].where((x) => x.isNotEmpty).join(' · '),
-                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
-                  ),
-                ]),
-              ),
-              if (items.length > 1)
-                IconButton(
-                  onPressed: () => _set([...items]..removeAt(i)),
-                  icon: Icon(PhosphorIconsBold.x, size: 15, color: gc.textTertiary),
-                )
-              else
-                const SizedBox(width: 12),
-            ]),
-          ),
-        ),
-      GhostButton(label: t.prepAddIngredient, icon: PhosphorIconsBold.plus, onTap: _add),
-      if (_own) _Seasonings(items: items, onChanged: _set),
-      const SizedBox(height: 12),
-      ToolRow(
-        label: t.servingsLabel,
-        control: StepperControl(
-          value: fmt(_factor),
-          onDec: () => setState(() => _factor = (_factor - 0.5).clamp(0.25, 10)),
-          onInc: () => setState(() => _factor = (_factor + 0.5).clamp(0.25, 10)),
-          onEdit: () async {
-            final v = await askNumber(context, title: t.servingsLabel, initial: fmt(_factor), decimal: true);
-            if (v != null && v > 0 && mounted) setState(() => _factor = v.clamp(0.1, 20).toDouble());
-          },
-        ),
+      const SizedBox(height: 14),
+      _PortionCounter(
+        value: _factor,
+        label: fit.dishServings,
+        onStep: (by) {
+          HapticFeedback.selectionClick();
+          setState(() => _factor = steppedPortion(_factor, by));
+        },
+        onType: () async {
+          final v = await askNumber(context, title: t.servingsLabel, initial: fmt(_factor), decimal: true);
+          if (v != null && v > 0 && mounted) setState(() => _factor = v.clamp(0.1, 40).toDouble());
+        },
+        onPick: (n) => setState(() => _factor = n),
       ),
+      const SizedBox(height: 14),
+      _macroSummary(context, one * _factor),
+      _SodiumNote(one),
       const SizedBox(height: 12),
       _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)),
+      const SizedBox(height: 18),
+      _kicker(gc, (r.servings == 1 ? t.dishIngredients : t.dishFor(fit.dishServings(r.servings.toDouble()))).toUpperCase()),
+      const SizedBox(height: 8),
+      for (var i = 0; i < items.length; i++)
+        _IngredientRow(items[i],
+            onTap: () => _edit(i), onRemove: items.length > 1 ? () => _set([...items]..removeAt(i)) : null),
+      GhostButton(label: t.prepAddIngredient, icon: PhosphorIconsBold.plus, onTap: _add),
+      if (_own) _Seasonings(items: items, onChanged: _set),
       const SizedBox(height: 8),
       if (!_own)
         Center(
           child: LinkButton(t.saveAsMeal, onTap: _saveCopy, color: gc.textSecondary),
         )
       else
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Wrap(alignment: WrapAlignment.center, children: [
           LinkButton(t.dishEdit, onTap: () {
               Navigator.of(context).pop();
               showDishEditor(context, recipe: _recipe, meal: _meal);
@@ -851,8 +891,8 @@ class _RecipeSheetState extends State<_RecipeSheet> {
     ], footer: PrimaryButton(
         label: t.logFood,
         onTap: () async {
-          if (!await _sureAmount(context, kcal: total.kcal * _factor) || !context.mounted) return;
-          final added = fit.logRecipe(Recipe(id: r.id, name: r.name, items: items), meal: _meal, factor: _factor);
+          if (!await _sureAmount(context, kcal: one.kcal * _factor) || !context.mounted) return;
+          final added = fit.logRecipe(Recipe(id: r.id, name: r.name, items: items, servings: r.servings), meal: _meal, factor: _factor);
           Navigator.of(context).pop(true);
           if (added.isEmpty) return;
           if (widget.onLogged case final tell?) return tell(added);
@@ -875,14 +915,6 @@ class _RecipeSheetState extends State<_RecipeSheet> {
   }
 }
 
-const kSeasonings = [
-  'salt', 'turmeric', 'cayenne-pepper', 'cumin', 'coriander-powder', 'garam-masala', 'mustard-seeds', 'hing',
-  'green-chili', 'ginger-garlic-paste', 'curry-leaves', 'cilantro',
-];
-
-bool _isSeasoning(FoodItem f) =>
-    f.cat == FoodCat.spice || (f.isLibrary && kSeasonings.contains(f.id.substring(kLibraryPrefix.length)));
-
 class _Seasonings extends StatelessWidget {
   const _Seasonings({required this.items, required this.onChanged});
 
@@ -893,8 +925,11 @@ class _Seasonings extends StatelessWidget {
     HapticFeedback.selectionClick();
     final one = food.portionGrams / food.grams;
     final i = items.indexWhere((e) => e.foodId == food.id);
-    if (i < 0) return onChanged([...items, fit.entryFor(food, servings: one).copyWith(id: fit.newPlanItemId())]);
-    onChanged([...items]..[i] = items[i].copyWith(servings: items[i].servings + one));
+    if (i < 0) {
+      return onChanged(
+          [...items, fit.entryFor(food, servings: nextSeasoning(food, 0) * one).copyWith(id: fit.newPlanItemId())]);
+    }
+    onChanged([...items]..[i] = items[i].copyWith(servings: nextSeasoning(food, items[i].servings / one) * one));
   }
 
   @override
@@ -1025,7 +1060,9 @@ class _EntryRow extends StatelessWidget {
             SizedBox(
               width: 50,
               child: Center(
-                child: entry.foodId.isEmpty
+                child: entry.isDish
+                    ? FoodPlate(items: _plateOf(entry.parts), size: 46, photo: fit.dishPhoto(entry))
+                    : entry.foodId.isEmpty
                     ? Icon(PhosphorIconsBold.lightning, size: 18, color: gc.warn)
                     : fit.batchOfEntry(entry) != null
                         ? FoodPlate(items: _plateOf(fit.batchOfEntry(entry)!.items), size: 46)
@@ -1210,6 +1247,7 @@ class _DishEditor extends StatefulWidget {
 class _DishEditorState extends State<_DishEditor> {
   late final _name = TextEditingController(text: widget.recipe?.name ?? '');
   late List<FoodEntry> _items = [...?widget.recipe?.items];
+  late int _servings = widget.recipe?.servings ?? 1;
   late String _photo = widget.recipe?.photo ?? '';
   late String _kept = _photo;
   final _fresh = <String>{};
@@ -1256,12 +1294,15 @@ class _DishEditorState extends State<_DishEditor> {
         if (mounted) _set([..._items, n.copyWith(id: fit.newPlanItemId())]);
       });
 
-  void _edit(int i) {
-    final e = _items[i];
-    final food = fit.foodById(e.foodId);
-    if (food == null) return;
-    showLogFoodSheet(context, food, widget.meal, initial: e, onPick: (n) {
-      if (mounted) _set([..._items]..[i] = n.copyWith(id: e.id));
+  void _edit(int i) => _editPart(context, _items[i], widget.meal, (n) {
+        if (mounted) _set([..._items]..[i] = n);
+      });
+
+  void _makes(int n) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _servings = n.clamp(1, Recipe.maxServings);
+      _dirty = true;
     });
   }
 
@@ -1275,11 +1316,11 @@ class _DishEditorState extends State<_DishEditor> {
     }
     final r = widget.recipe;
     if (_own) {
-      fit.updateRecipe(r!.id, _items);
+      fit.updateRecipe(r!.id, _items, servings: _servings);
       fit.renameRecipe(r.id, name);
       fit.setRecipePhoto(r.id, _photo);
     } else {
-      fit.saveRecipe(name, _items, photo: _photo);
+      fit.saveRecipe(name, _items, photo: _photo, servings: _servings);
     }
     _kept = _photo;
     _dirty = false;
@@ -1305,7 +1346,7 @@ class _DishEditorState extends State<_DishEditor> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final media = MediaQuery.of(context);
-    final total = _items.fold(Macros.zero, (s, e) => s + e.total);
+    final one = _items.fold(Macros.zero, (s, e) => s + e.total) * (1 / _servings);
     return PopScope(
       canPop: !_dirty,
       onPopInvokedWithResult: (didPop, _) {
@@ -1346,10 +1387,15 @@ class _DishEditorState extends State<_DishEditor> {
                 ),
                 const SizedBox(height: 14),
                 _TextInput(controller: _name, hint: t.dishNameHint, label: t.nameLabel),
-                const SizedBox(height: 12),
-                _macroSummary(context, total),
+                const SizedBox(height: 10),
+                _MakesServings(value: _servings, onChanged: _makes),
+                const SizedBox(height: 14),
+                if (_servings > 1) ...[_kicker(gc, t.perServing), const SizedBox(height: 8)],
+                _macroSummary(context, one),
+                _SodiumNote(one),
                 const SizedBox(height: 16),
-                _kicker(gc, t.dishIngredients.toUpperCase()),
+                _kicker(gc,
+                    (_servings == 1 ? t.dishIngredients : t.dishFor(fit.dishServings(_servings.toDouble()))).toUpperCase()),
                 const SizedBox(height: 8),
                 if (_items.isEmpty)
                   Padding(
@@ -1357,41 +1403,10 @@ class _DishEditorState extends State<_DishEditor> {
                     child: Text(t.dishEmptyHint, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
                   ),
                 for (var i = 0; i < _items.length; i++)
-                  Pressable(
-                    onTap: () => _edit(i),
-                    scale: 0.98,
-                    child: Container(
-                      margin: const EdgeInsets.only(bottom: 6),
-                      padding: const EdgeInsets.fromLTRB(8, 6, 4, 6),
-                      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
-                      child: Row(children: [
-                        FoodSticker(
-                            photo: fit.photoForEntry(_items[i]), name: _items[i].name, size: 36, tilt: false, shadow: false),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text(_items[i].name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
-                            Text(
-                              [_servingLine(_items[i], fit.foodById(_items[i].foodId)), _energy(_items[i].total.kcal)]
-                                  .where((x) => x.isNotEmpty)
-                                  .join(' · '),
-                              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
-                            ),
-                          ]),
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            HapticFeedback.selectionClick();
-                            _set([..._items]..removeAt(i));
-                          },
-                          icon: Icon(PhosphorIconsBold.x, size: 15, color: gc.textTertiary),
-                        ),
-                      ]),
-                    ),
-                  ),
+                  _IngredientRow(_items[i], onTap: () => _edit(i), onRemove: () {
+                    HapticFeedback.selectionClick();
+                    _set([..._items]..removeAt(i));
+                  }),
                 Pressable(
                   scale: 0.98,
                   onTap: _add,
@@ -1417,6 +1432,59 @@ class _DishEditorState extends State<_DishEditor> {
           ]),
         ),
       ),
+    );
+  }
+}
+
+class _MakesServings extends StatelessWidget {
+  const _MakesServings({required this.value, required this.onChanged});
+
+  final int value;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    Widget button(String label, IconData icon, int by) => RoundAction(
+          label: label,
+          size: 44,
+          bg: gc.bgRaised,
+          onTap: () => onChanged(value + by),
+          child: Icon(icon, size: 16, color: gc.text),
+        );
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Text(t.dishMakes, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.25))),
+          const SizedBox(width: 8),
+          button(t.decrease, PhosphorIconsBold.minus, -1),
+          Semantics(
+            label: fit.dishServings(value.toDouble()),
+            button: true,
+            excludeSemantics: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () async {
+                final v = await askNumber(context, title: t.servingsLabel, initial: '$value', decimal: false);
+                if (v != null && v > 0) onChanged(v.round());
+              },
+              child: SizedBox(
+                width: 40,
+                height: 44,
+                child: Center(
+                  child: FittedBox(
+                      child: Text('$value', style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text))),
+                ),
+              ),
+            ),
+          ),
+          button(t.increase, PhosphorIconsBold.plus, 1),
+        ]),
+        const SizedBox(height: 6),
+        Text(t.dishMakesHint, style: AppTheme.s(12, color: gc.textSecondary, height: 1.4)),
+      ]),
     );
   }
 }

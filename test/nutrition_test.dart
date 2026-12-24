@@ -375,7 +375,7 @@ void main() {
       expect(fit.isOwnRecipe(r.id), isFalse);
       fit.logRecipe(r, meal: Meal.breakfast);
       expect(fit.recipes, isEmpty);
-      expect(fit.entriesOn(DateTime.now()).length, 2);
+      expect(fit.entriesOn(DateTime.now()).single.parts.length, 2);
     });
 
     test('editar una comida propia cambia sus ingredientes y no se queda vacía', () {
@@ -398,10 +398,10 @@ void main() {
       expect(fit.saveRecipe('  ', fit.foodLog), isNull);
       fit.setNutritionDay(shiftDays(DateTime.now(), -1));
       final added = fit.logRecipe(r, meal: Meal.lunch, factor: 2);
-      expect(added.length, 2);
+      expect(added.single.parts.length, 2);
+      expect(added.single.servings, 2);
       expect(fit.totalOn(fit.nutritionDay).kcal, 840);
-      expect(added.every((e) => e.meal == Meal.lunch), isTrue);
-      expect(r.items.first.id, isNot(added.first.id));
+      expect(added.single.meal, Meal.lunch);
     });
 
     test('un plato archivado sale de la estantería y del buscador, y se recuerda', () {
