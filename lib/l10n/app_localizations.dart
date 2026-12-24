@@ -25094,6 +25094,858 @@ abstract class AppLocalizations {
   /// **'Automatic pause'**
   String get apTitle;
 
+  /// No description provided for @cycTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get cycTitle;
+
+  /// No description provided for @cycIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your period and see where you are in your cycle.'**
+  String get cycIntro;
+
+  /// No description provided for @cycSetupLife.
+  ///
+  /// In en, this message translates to:
+  /// **'Which fits you best?'**
+  String get cycSetupLife;
+
+  /// No description provided for @cycLifeNatural.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural cycle'**
+  String get cycLifeNatural;
+
+  /// No description provided for @cycLifeNaturalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No hormonal birth control'**
+  String get cycLifeNaturalHint;
+
+  /// No description provided for @cycLifeIrregular.
+  ///
+  /// In en, this message translates to:
+  /// **'Irregular cycle'**
+  String get cycLifeIrregular;
+
+  /// No description provided for @cycLifeIrregularHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The length changes a lot'**
+  String get cycLifeIrregularHint;
+
+  /// No description provided for @cycLifeCopper.
+  ///
+  /// In en, this message translates to:
+  /// **'Copper coil'**
+  String get cycLifeCopper;
+
+  /// No description provided for @cycLifeCopperHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own cycle goes on'**
+  String get cycLifeCopperHint;
+
+  /// No description provided for @cycLifeHormonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Hormonal birth control'**
+  String get cycLifeHormonal;
+
+  /// No description provided for @cycLifeHormonalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pill, ring, patch, hormonal coil, implant or injection'**
+  String get cycLifeHormonalHint;
+
+  /// No description provided for @cycLifePregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy'**
+  String get cycLifePregnant;
+
+  /// No description provided for @cycLifePregnantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or a birth not long ago'**
+  String get cycLifePregnantHint;
+
+  /// No description provided for @cycLifeMenopause.
+  ///
+  /// In en, this message translates to:
+  /// **'Around menopause'**
+  String get cycLifeMenopause;
+
+  /// No description provided for @cycLifeMenopauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods change or have stopped'**
+  String get cycLifeMenopauseHint;
+
+  /// No description provided for @cycSetupLast.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of your last period'**
+  String get cycSetupLast;
+
+  /// No description provided for @cycSetupLastBleed.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of your last bleeding'**
+  String get cycSetupLastBleed;
+
+  /// No description provided for @cycDontKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know'**
+  String get cycDontKnow;
+
+  /// No description provided for @cycPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get cycPickDay;
+
+  /// No description provided for @cycUsualCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual cycle, from start to start'**
+  String get cycUsualCycle;
+
+  /// No description provided for @cycUsualPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual period'**
+  String get cycUsualPeriod;
+
+  /// No description provided for @cycDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String cycDays(int n);
+
+  /// No description provided for @cycSwitchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on'**
+  String get cycSwitchOn;
+
+  /// No description provided for @cycPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'What you log here stays on your phone and is part of your backups.'**
+  String get cycPrivacy;
+
+  /// No description provided for @cycNotPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates only. They cannot be used to avoid or plan a pregnancy.'**
+  String get cycNotPlan;
+
+  /// No description provided for @cycStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Period started'**
+  String get cycStarted;
+
+  /// No description provided for @cycEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Period ended'**
+  String get cycEnded;
+
+  /// No description provided for @cycBleedStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Bleeding started'**
+  String get cycBleedStarted;
+
+  /// No description provided for @cycBleedEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Bleeding ended'**
+  String get cycBleedEnded;
+
+  /// No description provided for @cycOtherDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Another day'**
+  String get cycOtherDay;
+
+  /// No description provided for @cycDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n}'**
+  String cycDay(int n);
+
+  /// No description provided for @cycBleedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Bleeding, day {n}'**
+  String cycBleedDay(int n);
+
+  /// No description provided for @cycNoBleed.
+  ///
+  /// In en, this message translates to:
+  /// **'No bleeding today'**
+  String get cycNoBleed;
+
+  /// No description provided for @cycRingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day {n}'**
+  String cycRingLabel(int n);
+
+  /// No description provided for @cycPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get cycPeriod;
+
+  /// No description provided for @cycFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicular'**
+  String get cycFollicular;
+
+  /// No description provided for @cycOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation'**
+  String get cycOvulation;
+
+  /// No description provided for @cycLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Luteal'**
+  String get cycLuteal;
+
+  /// No description provided for @cycEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'estimated'**
+  String get cycEstimated;
+
+  /// No description provided for @cycPeriodLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The first days of a new cycle. The lining of the womb leaves the body.'**
+  String get cycPeriodLine;
+
+  /// No description provided for @cycFollicularLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The days after your period. An egg is getting ready.'**
+  String get cycFollicularLine;
+
+  /// No description provided for @cycOvulationLine.
+  ///
+  /// In en, this message translates to:
+  /// **'An egg may be released around now. Dates alone cannot tell the exact day.'**
+  String get cycOvulationLine;
+
+  /// No description provided for @cycLutealLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The days between ovulation and your next period.'**
+  String get cycLutealLine;
+
+  /// No description provided for @cycPmsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The last days before a period (PMS days). Some people feel tired, low or bloated now, others notice nothing.'**
+  String get cycPmsLine;
+
+  /// No description provided for @cycNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period'**
+  String get cycNext;
+
+  /// No description provided for @cycOvulationRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation'**
+  String get cycOvulationRow;
+
+  /// No description provided for @cycExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'expected {range}'**
+  String cycExpected(String range);
+
+  /// No description provided for @cycOvulationRange.
+  ///
+  /// In en, this message translates to:
+  /// **'perhaps {range}'**
+  String cycOvulationRange(String range);
+
+  /// No description provided for @cycRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String cycRange(String from, String to);
+
+  /// No description provided for @cycLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Later than expected. The estimate was {range}. Cycles change from time to time.'**
+  String cycLate(String range);
+
+  /// No description provided for @cycBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Based on your last cycle. It gets better with each period.} other{Based on your last {n} cycles.}}'**
+  String cycBasis(int n);
+
+  /// No description provided for @cycBasisSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the length you entered. It gets better with each period.'**
+  String get cycBasisSetup;
+
+  /// No description provided for @cycFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough to say yet. After your next period the app can estimate a date.'**
+  String get cycFew;
+
+  /// No description provided for @cycFewIrregular.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough to say yet. With an irregular cycle the app needs three full cycles.'**
+  String get cycFewIrregular;
+
+  /// No description provided for @cycNoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Log the first day of your period and the count starts.'**
+  String get cycNoStart;
+
+  /// No description provided for @cycUneven.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycles vary a lot, so the app gives no date.'**
+  String get cycUneven;
+
+  /// No description provided for @cycOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last logged period started on {date}. Log the next one and the count starts again.'**
+  String cycOld(String date);
+
+  /// No description provided for @cycWhyHormonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Hormonal birth control changes the natural cycle, so the app does not estimate phases or dates. You can log bleeding and how you feel.'**
+  String get cycWhyHormonal;
+
+  /// No description provided for @cycWhyPregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'In pregnancy and the time after a birth there are no regular phases, so the app does not estimate any. You can log bleeding and how you feel.'**
+  String get cycWhyPregnant;
+
+  /// No description provided for @cycWhyMenopause.
+  ///
+  /// In en, this message translates to:
+  /// **'Around menopause the cycle changes from month to month, so the app does not estimate phases or dates. You can log bleeding and how you feel.'**
+  String get cycWhyMenopause;
+
+  /// No description provided for @cycEndAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Has your period ended?'**
+  String get cycEndAsk;
+
+  /// No description provided for @cycEndAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy to forget. It started on {date}.'**
+  String cycEndAskBody(String date);
+
+  /// No description provided for @cycEndYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, about {date}'**
+  String cycEndYes(String date);
+
+  /// No description provided for @cycEndStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Still going'**
+  String get cycEndStill;
+
+  /// No description provided for @cycToday.
+  ///
+  /// In en, this message translates to:
+  /// **'How is today?'**
+  String get cycToday;
+
+  /// No description provided for @cycFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow'**
+  String get cycFlow;
+
+  /// No description provided for @cycSpotting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotting'**
+  String get cycSpotting;
+
+  /// No description provided for @cycLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get cycLight;
+
+  /// No description provided for @cycMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get cycMedium;
+
+  /// No description provided for @cycHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get cycHeavy;
+
+  /// No description provided for @cycSoaking.
+  ///
+  /// In en, this message translates to:
+  /// **'I change pad or tampon every 1 to 2 hours'**
+  String get cycSoaking;
+
+  /// No description provided for @cycFlowAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this your period? Then tap Period started.'**
+  String get cycFlowAsk;
+
+  /// No description provided for @cycSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'How you feel'**
+  String get cycSigns;
+
+  /// No description provided for @cycCramps.
+  ///
+  /// In en, this message translates to:
+  /// **'Cramps'**
+  String get cycCramps;
+
+  /// No description provided for @cycHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get cycHeadache;
+
+  /// No description provided for @cycBloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloating'**
+  String get cycBloating;
+
+  /// No description provided for @cycBreasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Tender breasts'**
+  String get cycBreasts;
+
+  /// No description provided for @cycBackPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Back pain'**
+  String get cycBackPain;
+
+  /// No description provided for @cycTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired'**
+  String get cycTired;
+
+  /// No description provided for @cycLowMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Low mood'**
+  String get cycLowMood;
+
+  /// No description provided for @cycIrritable.
+  ///
+  /// In en, this message translates to:
+  /// **'Irritable'**
+  String get cycIrritable;
+
+  /// No description provided for @cycCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings'**
+  String get cycCravings;
+
+  /// No description provided for @cycAcne.
+  ///
+  /// In en, this message translates to:
+  /// **'Acne'**
+  String get cycAcne;
+
+  /// No description provided for @cycPoorSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor sleep'**
+  String get cycPoorSleep;
+
+  /// No description provided for @cycGoodEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Good energy'**
+  String get cycGoodEnergy;
+
+  /// No description provided for @cycStrongPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain keeps me from normal things'**
+  String get cycStrongPain;
+
+  /// No description provided for @cycEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy is fine today'**
+  String get cycEasy;
+
+  /// No description provided for @cycEasyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighter weights or fewer sets count too, and gentle movement can ease period pain. If you feel like training as planned, do it.'**
+  String get cycEasyBody;
+
+  /// No description provided for @cycEasyMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobility'**
+  String get cycEasyMove;
+
+  /// No description provided for @cycEasyWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get cycEasyWalk;
+
+  /// No description provided for @cycLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged'**
+  String get cycLogged;
+
+  /// No description provided for @cycOpenDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to add or change it.'**
+  String get cycOpenDay;
+
+  /// No description provided for @cycClearDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this day'**
+  String get cycClearDay;
+
+  /// No description provided for @cycJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted as the same period'**
+  String get cycJoined;
+
+  /// No description provided for @cycMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Start moved to {date}'**
+  String cycMoved(String date);
+
+  /// No description provided for @cycClose.
+  ///
+  /// In en, this message translates to:
+  /// **'That is close to the last one. Undo if it was a slip.'**
+  String get cycClose;
+
+  /// No description provided for @cycPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Your patterns'**
+  String get cycPatterns;
+
+  /// No description provided for @cycPatWait.
+  ///
+  /// In en, this message translates to:
+  /// **'After 3 full cycles you see here how sleep, mood, energy and training go with your cycle. {n} of 3 so far.'**
+  String cycPatWait(int n);
+
+  /// No description provided for @cycPatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough sleep, mood or workouts logged in these cycles yet.'**
+  String get cycPatNone;
+
+  /// No description provided for @cycPatSame.
+  ///
+  /// In en, this message translates to:
+  /// **'About the same in every phase'**
+  String get cycPatSame;
+
+  /// No description provided for @cycPatDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'{high} {a}, {low} {b}'**
+  String cycPatDiff(String high, String a, String low, String b);
+
+  /// No description provided for @cycPatMostly.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly in: {phase}'**
+  String cycPatMostly(String phase);
+
+  /// No description provided for @cycPatAny.
+  ///
+  /// In en, this message translates to:
+  /// **'In no phase more than in others'**
+  String get cycPatAny;
+
+  /// No description provided for @cycPatFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'From your last {n} cycles. This is your log, not a rule.'**
+  String cycPatFoot(int n);
+
+  /// No description provided for @cycPatWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts a week'**
+  String get cycPatWorkouts;
+
+  /// No description provided for @cycPatEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy before workouts'**
+  String get cycPatEnergy;
+
+  /// No description provided for @cycOutOf5.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 5'**
+  String cycOutOf5(String n);
+
+  /// No description provided for @cycPhases.
+  ///
+  /// In en, this message translates to:
+  /// **'What the phases mean'**
+  String get cycPhases;
+
+  /// No description provided for @cycPmsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PMS days'**
+  String get cycPmsTitle;
+
+  /// No description provided for @cycPeriodLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1 is the first day of bleeding. A period often lasts 2 to 7 days. Doctors count it as the first part of the follicular phase.'**
+  String get cycPeriodLong;
+
+  /// No description provided for @cycFollicularLong.
+  ///
+  /// In en, this message translates to:
+  /// **'From the end of the period to ovulation. This part changes most from cycle to cycle, so it is why some cycles are long and others short.'**
+  String get cycFollicularLong;
+
+  /// No description provided for @cycOvulationLong.
+  ///
+  /// In en, this message translates to:
+  /// **'An egg leaves the ovary, for most people 10 to 16 days before the next period. The app counts back from the expected period and shows five days. The real day can be outside of them.'**
+  String get cycOvulationLong;
+
+  /// No description provided for @cycLutealLong.
+  ///
+  /// In en, this message translates to:
+  /// **'From ovulation to the next period, about two weeks. The last week of it is marked as PMS days, but signs can start earlier.'**
+  String get cycLutealLong;
+
+  /// No description provided for @cycTrainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phases and training'**
+  String get cycTrainTitle;
+
+  /// No description provided for @cycTrainLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Studies on training by phase are weak and do not agree. How you feel today is the better guide, so the app never changes a plan or a calorie goal because of a phase.'**
+  String get cycTrainLong;
+
+  /// No description provided for @cycDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth asking a doctor'**
+  String get cycDoctor;
+
+  /// No description provided for @cycDoctorFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a diagnosis. It follows general advice for patients.'**
+  String get cycDoctorFoot;
+
+  /// No description provided for @cycAlertPregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'Bleeding in pregnancy needs advice right away: call your maternity unit, midwife or doctor. If it is heavy, or you have strong pain or feel faint, call the emergency number. After a birth, some weeks of bleeding are normal, but tell them if it gets heavier.'**
+  String get cycAlertPregnant;
+
+  /// No description provided for @cycAlertMenopause.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged bleeding after a year or more without it. It is not usually serious, but a doctor should always check it, even if it happened once.'**
+  String get cycAlertMenopause;
+
+  /// No description provided for @cycAlertPain.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged pain that keeps you from normal things. You do not have to put up with that, a doctor can help. If it is severe and painkillers do not help, ask for help the same day.'**
+  String get cycAlertPain;
+
+  /// No description provided for @cycAlertHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged very heavy bleeding. Please tell a doctor. Heavy periods can lower your iron, and a blood test shows it.'**
+  String get cycAlertHeavy;
+
+  /// No description provided for @cycAlertLong.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged bleeding for longer than 7 days. Please tell a doctor about it.'**
+  String get cycAlertLong;
+
+  /// No description provided for @cycAlertNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last logged period started 3 months ago or more. If that is right and you do not know why, see a doctor. Pregnancy, stress, losing weight, or a lot of training with too little food can be reasons.'**
+  String get cycAlertNone;
+
+  /// No description provided for @cycAlertBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged bleeding between periods. It is not usually serious, but a doctor should always check it. If you missed a period and your tummy hurts too, ask for help the same day.'**
+  String get cycAlertBetween;
+
+  /// No description provided for @cycAlertShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Several of your cycles were shorter than 21 days. A doctor can find out why.'**
+  String get cycAlertShort;
+
+  /// No description provided for @cycAlertOften.
+  ///
+  /// In en, this message translates to:
+  /// **'Several of your cycles were longer than {n} days. A doctor can find out why.'**
+  String cycAlertOften(int n);
+
+  /// No description provided for @cycSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle settings'**
+  String get cycSettings;
+
+  /// No description provided for @cycSetDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details on Home'**
+  String get cycSetDetails;
+
+  /// No description provided for @cycSetDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, Home shows only the word Cycle'**
+  String get cycSetDetailsHint;
+
+  /// No description provided for @cycSetRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder a day before the expected period'**
+  String get cycSetRemind;
+
+  /// No description provided for @cycSetRemindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It says only: StrideLift: a note for you'**
+  String get cycSetRemindHint;
+
+  /// No description provided for @cycSwitchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off and keep the data'**
+  String get cycSwitchOff;
+
+  /// No description provided for @cycDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all cycle data'**
+  String get cycDelete;
+
+  /// No description provided for @cycDeleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all cycle data?'**
+  String get cycDeleteAsk;
+
+  /// No description provided for @cycDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes every period, symptom and note you logged here. Older backups still contain them.'**
+  String get cycDeleteBody;
+
+  /// No description provided for @cycNotif.
+  ///
+  /// In en, this message translates to:
+  /// **'StrideLift: a note for you'**
+  String get cycNotif;
+
+  /// No description provided for @cycNotifChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes for you'**
+  String get cycNotifChannel;
+
+  /// No description provided for @cycNotifChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders you switched on yourself'**
+  String get cycNotifChannelWhy;
+
+  /// No description provided for @cycSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Period, phases and how you feel. For anyone who wants it'**
+  String get cycSettingHint;
+
+  /// No description provided for @cycOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to log your period and see your cycle phases?'**
+  String get cycOffer;
+
+  /// No description provided for @cycWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Water can add a little weight around a period. It usually goes again.'**
+  String get cycWeight;
+
+  /// No description provided for @cycHomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Log how you feel'**
+  String get cycHomeHint;
+
   /// No description provided for @apHint.
   ///
   /// In en, this message translates to:
@@ -27134,6 +27986,78 @@ abstract class AppLocalizations {
   /// **'Sleep goal'**
   String get wellGoal;
 
+  /// No description provided for @callTeleManas.
+  ///
+  /// In en, this message translates to:
+  /// **'In India: call Tele-MANAS 14416, free, day and night'**
+  String get callTeleManas;
+
+  /// No description provided for @callQuitline.
+  ///
+  /// In en, this message translates to:
+  /// **'In India: tobacco quitline 1800 11 2356, free'**
+  String get callQuitline;
+
+  /// No description provided for @callDeaddiction.
+  ///
+  /// In en, this message translates to:
+  /// **'In India: de-addiction helpline 14446, free'**
+  String get callDeaddiction;
+
+  /// No description provided for @callHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens your phone app. You decide if you call.'**
+  String get callHint;
+
+  /// No description provided for @callFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The number is {number}'**
+  String callFailed(String number);
+
+  /// No description provided for @moodRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this mood'**
+  String get moodRemove;
+
+  /// No description provided for @moodRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood removed'**
+  String get moodRemoved;
+
+  /// No description provided for @sleepRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Night removed'**
+  String get sleepRemoved;
+
+  /// No description provided for @lifeKnowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get lifeKnowTitle;
+
+  /// No description provided for @lifeKnowAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol is one of the common causes of trouble sleeping. Source: NHS'**
+  String get lifeKnowAlcohol;
+
+  /// No description provided for @lifeKnowCigarettes.
+  ///
+  /// In en, this message translates to:
+  /// **'Counselling and medicine can more than double the chance of stopping smoking. Source: WHO'**
+  String get lifeKnowCigarettes;
+
+  /// No description provided for @lifeKnowWeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Weed slows reactions and affects the skills you need to drive safely. Source: WHO'**
+  String get lifeKnowWeed;
+
   /// No description provided for @lifeTitle.
   ///
   /// In en, this message translates to:
@@ -27389,7 +28313,7 @@ abstract class AppLocalizations {
   /// No description provided for @lifeAimDoctor.
   ///
   /// In en, this message translates to:
-  /// **'If you drink a lot every day, do not stop all at once. Ask a doctor first, so it is safe.'**
+  /// **'If you drink a lot every day, or shake, sweat or feel sick without alcohol, do not stop suddenly. See a doctor first.'**
   String get lifeAimDoctor;
 
   /// No description provided for @lifeSaysTitle.

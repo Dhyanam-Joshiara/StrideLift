@@ -344,7 +344,8 @@ void main() {
 
     test('nothing outside its own files knows the lifestyle notes', () {
       const allowed = {
-        'lib/models/lifestyle.dart', 'lib/state/lifestyle_state.dart', 'lib/screens/lifestyle_screen.dart',
+        'lib/models/lifestyle.dart', 'lib/state/lifestyle_state.dart',
+        'lib/wear/wear_sync.dart', 'lib/screens/lifestyle_screen.dart',
         'lib/state/fit_state.dart', 'lib/screens/home_screen.dart', 'lib/screens/help_topics.dart',
         'lib/screens/wellness_screen.dart', 'lib/widgets/day_answers.dart', 'lib/app/app_shell.dart',
       };
