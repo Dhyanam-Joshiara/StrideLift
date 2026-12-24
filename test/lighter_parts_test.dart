@@ -249,4 +249,13 @@ void main() {
       await tester.pump(const Duration(seconds: 10));
     });
   }
+
+  test('going lighter from a very light weight never offers nothing', () {
+    fit.resetAllData();
+    final id = fit.allExercises.firstWhere((e) => e.equipment == 'Dumbbell' && fit.takesParts(e.id)).id;
+    for (final kg in [1.0, 2.0, 2.5, 5.0]) {
+      final part = fit.lighterPart(id, 10, kg);
+      expect(part.weight, inExclusiveRange(0, kg), reason: '$kg kg');
+    }
+  });
 }

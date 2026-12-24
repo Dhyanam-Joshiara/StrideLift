@@ -300,7 +300,7 @@ class _Plan extends StatelessWidget {
         : today != null
             ? (plannedRunTitle(today), plannedRunDetail(today))
             : fit.runDoneToday
-                ? (t.heroDone, next == null ? '' : _nextText(next))
+                ? (fit.runPlannedOn(todayDate()) == null ? t.rpRanToday : t.heroDone, next == null ? '' : _nextText(next))
                 : (week == null ? runPlanPlace() : t.rpNoneToday, next == null ? '' : _nextText(next));
     return TrackCard(
       progress: plan.beginner

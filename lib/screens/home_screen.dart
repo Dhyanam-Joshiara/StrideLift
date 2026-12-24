@@ -485,9 +485,7 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(width: 7),
                     ],
                     Expanded(
-                      child: Text(label.toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                      child: FitText(label.toUpperCase(),
                           style: AppTheme.f(10.5,
                               weight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.85), letterSpacing: 1.4)),
                     ),

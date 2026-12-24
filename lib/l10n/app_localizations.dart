@@ -24866,6 +24866,12 @@ abstract class AppLocalizations {
   /// **'No run today'**
   String get rpNoneToday;
 
+  /// No description provided for @rpRanToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You ran today'**
+  String get rpRanToday;
+
   /// No description provided for @rpThisWeek.
   ///
   /// In en, this message translates to:

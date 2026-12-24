@@ -254,6 +254,23 @@ void main() {
       expect(fit.leftoverAsk, isEmpty);
     });
 
+    testWidgets('a pain warning does not wait for the question about leftovers', (tester) async {
+      fit.startRoutine(r);
+      fit.session!.exercises.first.sets.first.note = 'sharp pain in left shoulder';
+      doFirst(1);
+      fit.startRoutine(r);
+      fit.endCountdown();
+      expect(fit.leftoverAsk, isNotEmpty);
+      await tester.pumpWidget(const GymManeApp());
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.textContaining('You wrote about pain last time'), findsOneWidget);
+      fit.discardSession();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 5));
+    });
+
     test('old, deleted or finished workouts do not ask', () {
       fit.startRoutine(r);
       doFirst(1);

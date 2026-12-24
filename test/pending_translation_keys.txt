@@ -2531,3 +2531,4 @@ colorOwn
 stepHours
 stepMinutes
 textSizeXLarge
+rpRanToday

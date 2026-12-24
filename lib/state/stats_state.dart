@@ -449,6 +449,8 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     final shown = toShownFor(id, kg);
     var next = _roundTo(shown * 0.8, step);
     if (next > shown - step + 0.001) next = _roundTo(shown, step) - step;
+    if (next <= 0 && shown > 0.5) next = math.max(0.5, math.min(_roundTo(shown * 0.8, 0.5), _roundTo(shown, 0.5) - 0.5));
+    if (next >= shown) next = 0;
     if (exerciseById(id)?.equipment == 'Barbell') {
       final bar = toShownFor(id, fromDisplayWeight(barFor(id)));
       if (shown > bar + 0.001 && next < bar) next = bar;

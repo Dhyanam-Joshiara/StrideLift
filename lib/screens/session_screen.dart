@@ -1282,7 +1282,9 @@ class SessionScreen extends StatelessWidget {
   }
 
   bool _hints(int exIdx) =>
-      !fit.idleAsking && fit.leftoverAsk.isEmpty && (WeightHintCard.shows(exIdx) || WeightHintCard.folded(exIdx));
+      !fit.idleAsking &&
+      (fit.leftoverAsk.isEmpty || fit.hintFor(exIdx)?.kind == AdviceKind.pain) &&
+      (WeightHintCard.shows(exIdx) || WeightHintCard.folded(exIdx));
 
   int _hintSpot(WorkoutSession s) {
     final here = s.currentIndex.clamp(0, math.max(0, s.exercises.length - 1)).toInt();

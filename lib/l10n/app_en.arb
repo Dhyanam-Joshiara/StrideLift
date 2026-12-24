@@ -4928,6 +4928,7 @@
   "rpNext": "Next: {day}, {run}",
   "@rpNext": {"placeholders": {"day": {"type": "String"}, "run": {"type": "String"}}},
   "rpNoneToday": "No run today",
+  "rpRanToday": "You ran today",
   "rpThisWeek": "This week",
   "rpDoneOf": "{done} of {runs} runs",
   "@rpDoneOf": {"placeholders": {"done": {"type": "int"}, "runs": {"type": "int"}}},

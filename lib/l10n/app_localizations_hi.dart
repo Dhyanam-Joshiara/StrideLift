@@ -14401,6 +14401,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get rpNoneToday => 'आज कोई दौड़ नहीं';
 
   @override
+  String get rpRanToday => 'You ran today';
+
+  @override
   String get rpThisWeek => 'इस हफ़्ते';
 
   @override

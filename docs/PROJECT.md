@@ -33,7 +33,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 ## Findings of the new user test of 1.8.0
 
-Two testers, four imaginary people, 23 December 2026. No crash. **The owner picked all of them on 24 December. All are fixed.** F29 is done for the words the testers listed.
+Two testers, four imaginary people, 23 December 2026. No crash. **The owner picked all of them on 24 December. All are fixed, and a third tester repeated the original steps in the app.** F29 is done for the words the testers listed.
 
 | # | What | How bad |
 |---|---|---|
@@ -127,6 +127,9 @@ Found, but not decided or not solved yet.
 | O8 | Limit | Some spice values are estimates: mixes are calculated from typical recipes, and a few values come from product labels or a related spice. Sources are in `tools/indian_foods/spices_sources.tsv` | 1.8.0 |
 | O12 | Check | Backups on a real phone: does Android bring the copy back after reinstalling from a file, does "Keep app data" show on Samsung, does the file picker open in the right folder, and Android 7 to 9 | 1.8.0 |
 | O13 | Limit | Backup files have no password. Anyone who can open the phone's files can read them | 1.8.0 |
+| O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
+| O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
+| O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
 | O16 | Limit | Values for pickles, namkeen, bhujia, rusk, tinda, parwal, methi and amla were read from summaries, not from the official tables | 1.8.0 |
 | O17 | Change | My plan's own questions still show calories when a person hid them without a health reason | 1.8.0 |
 | O18 | Change | The watch adds ready-made plans without the question about barbells. The watch was never tested | 1.8.0 |

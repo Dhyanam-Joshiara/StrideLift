@@ -300,6 +300,7 @@ class ProgressScreen extends StatelessWidget {
                     ),
             ),
           ),
+          if (fit.showWeight) ...[
           const SizedBox(width: 12),
           Expanded(
             child: weight == null
@@ -311,10 +312,10 @@ class ProgressScreen extends StatelessWidget {
                 : _tile(
                     gc,
                     label: t.weightLabel,
-                    value: fit.showWeight ? fit.weightValue(weight.kg) : '—',
-                    unit: fit.showWeight ? fit.units : '',
+                    value: fit.weightValue(weight.kg),
+                    unit: fit.units,
                     note: t.shortDate(weight.date),
-                    chart: bw.length < 2 || !fit.showWeight
+                    chart: bw.length < 2
                         ? const SizedBox(height: 40)
                         : Sparkline(
                             values: [for (final v in bw) fit.toDisplayWeight(v)],
@@ -325,6 +326,7 @@ class ProgressScreen extends StatelessWidget {
                     onTap: () => showBodyweightSheet(context),
                   ),
           ),
+          ],
         ],
       ),
     );

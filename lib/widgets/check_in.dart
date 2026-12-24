@@ -4,7 +4,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
-import '../screens/wellness_screen.dart' show MoodPicker;
+import '../screens/wellness_screen.dart' show MoodPicker, moodWord, sleepWord;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -37,6 +37,7 @@ class CheckInCard extends StatelessWidget {
         if (!sleep) const SizedBox(height: 12),
         Text(label, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
         MoodPicker(
+          word: sleep ? sleepWord : moodWord,
           value: value,
           onPick: (v) => fit.rateSession(session, sleep: sleep, value: v == value ? null : v),
         ),

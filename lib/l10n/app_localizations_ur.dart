@@ -14321,6 +14321,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get rpNoneToday => 'No run today';
 
   @override
+  String get rpRanToday => 'You ran today';
+
+  @override
   String get rpThisWeek => 'This week';
 
   @override
