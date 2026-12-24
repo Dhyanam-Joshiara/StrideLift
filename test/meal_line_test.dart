@@ -17,7 +17,7 @@ String _number(double v) => v == v.roundToDouble() ? '${v.round()}' : '$v';
 
 String describeLine(LineBook book, String line) {
   final out = <String>[];
-  final items = book.parse(line);
+  final items = book.parse(line.replaceAll(r'\n', '\n'));
   final matches = book.matchAll(items);
   for (final (n, item) in items.indexed) {
     final match = matches[n];
@@ -142,6 +142,32 @@ void main() {
       expect(first('50g rice').sure, isFalse);
       expect(first('1 katori rice').ids.first, 'a:steamed-rice');
       expect(first('100g chicken').ids.first, 'a:cooked-chicken-breast');
+    });
+
+    test('a cooking word is never a food of its own', () {
+      final book = LineBook();
+      for (final line in ['2 eggs 100g paneer roasted', 'chicken breast 150g boiled', 'boiled 2 eggs', 'roasted', 'hot']) {
+        for (final i in book.parse(line)) {
+          expect(kStateWords.containsAll(i.text.split(' ')), isFalse, reason: line);
+          expect(i.text, isNot('roasted'), reason: line);
+        }
+      }
+      expect(book.parse('2 eggs 100g paneer roasted'), hasLength(2));
+    });
+
+    test('certain means every typed word is explained', () {
+      final book = LineBook();
+      LineMatch first(String line) => book.matchAll(book.parse(line)).single;
+      expect(first('chickn curry').sure, isFalse);
+      expect(first('fried egg 2').sure, isFalse);
+      expect(first('1 cup coffee without sugar').sure, isFalse);
+      expect(first('pizza 2 slice').sure, isFalse);
+      expect(first('protein shake').sure, isFalse);
+      expect(first('canteen thali').sure, isFalse);
+      expect(first('2 roti').sure, isTrue);
+      expect(first('boiled egg').sure, isTrue);
+      expect(book.match('cake').ids.firstOrNull, isNot('a:cola'));
+      expect(book.match('coke').ids.first, 'a:cola');
     });
 
     test('a learned choice wins and a vanished one is skipped', () {

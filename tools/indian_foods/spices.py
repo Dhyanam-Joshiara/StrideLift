@@ -162,7 +162,7 @@ FOODS = {
     'boiled-kidney-beans': ('Boiled Kidney Beans', 'legume', 'bowl', 150, '16028', 'beans:8c2f28', 'kidney beans,kidney bean,cooked kidney beans,boiled rajma,उबला राजमा'),
     'boiled-lentils': ('Boiled Lentils', 'legume', 'bowl', 150, '16070', 'bowl:b98a4a', 'lentils,lentil,cooked lentils,boiled dal,उबली दाल'),
     'whey-protein': ('Whey Protein Powder', 'dairy', 'scoop', 30, 'usda-whey', 'powder:e9dcc0', 'whey,whey protein,protein powder,protein shake powder'),
-    'marie-biscuit': ('Marie Biscuit', 'bakery', 'unit', 6, 'label-marie', 'rusk:e3b877', 'marie,marie biscuits,marie gold,biscuit,tea biscuit,मारी बिस्कुट'),
+    'marie-biscuit': ('Marie Biscuit', 'bakery', 'unit', 6, 'label-marie', 'rusk:e3b877', 'marie,marie biscuits,marie gold,biscuit,मारी बिस्कुट'),
     'cola': ('Cola', 'drink', 'glass', 250, 'usda-cola', 'glass:3a1a10', 'coke,coca cola,pepsi,thums up,cold drink,soft drink,कोल्ड ड्रिंक'),
     'diet-cola': ('Diet Cola', 'drink', 'glass', 250, 'usda-diet-cola', 'glass:4a2a1c', 'diet coke,coke zero,pepsi black,zero sugar cola'),
     'lemon-soda': ('Lemon Soda', 'drink', 'glass', 250, 'usda-lemon-soda', 'glass:e4ecb0', 'sprite,7up,7 up,limca,lemonade soda'),
