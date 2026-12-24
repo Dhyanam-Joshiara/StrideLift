@@ -958,6 +958,13 @@ class SettingsScreen extends StatelessWidget {
                         TinySwitch(on: fit.nutritionBeta),
                         hint: t.nutritionBetaHint),
                   ),
+                  if (fit.nutritionBeta)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => fit.setPackLookup(!fit.packLookup),
+                      child: _prefRow(gc, PhosphorIconsRegular.barcode, t.packSwitch,
+                          TinySwitch(on: fit.packLookup), hint: t.packSwitchHint),
+                    ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: fit.togglePass,

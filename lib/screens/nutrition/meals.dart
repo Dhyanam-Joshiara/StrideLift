@@ -32,7 +32,14 @@ class _SearchBar extends StatelessWidget {
           ),
         ),
       ),
-      const SizedBox(width: 10),
+      const SizedBox(width: 8),
+      RoundAction(
+        label: t.scanRow,
+        size: 52,
+        onTap: () => scanAndLog(context),
+        child: Icon(PhosphorIconsRegular.barcode, size: 22, color: gc.text),
+      ),
+      const SizedBox(width: 8),
       RoundAction(
         label: t.newFood,
         size: 52,

@@ -12948,22 +12948,234 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get scanRowHint => 'Read the numbers from a food pack';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scannerTitle => 'Scan a food pack';
 
   @override
-  String get scannerKicker => 'Community app · not part of StrideLift';
+  String get packType => 'Type the number';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get packTypeHint => 'The digits under the bars';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get packTypeGo => 'Find it';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get packPhoto => 'Choose a photo';
+
+  @override
+  String get packFrameHint => 'Hold the barcode inside the frame';
+
+  @override
+  String get packLight => 'Light';
+
+  @override
+  String get packQrNo => 'This QR code has no product number. Try the striped barcode.';
+
+  @override
+  String get packBadCheck => 'These digits do not fit together. Check them once more.';
+
+  @override
+  String get packBadLength => 'A barcode has 8, 12, 13 or 14 digits.';
+
+  @override
+  String get packBadCode => 'That is not a product barcode.';
+
+  @override
+  String get packPhotoNone => 'No barcode found in this photo';
+
+  @override
+  String get packPhotoNoneHint => 'Try a closer and sharper one.';
+
+  @override
+  String get packNoCamera => 'It works without the camera too';
+
+  @override
+  String get packNoCameraHint => 'Type the number under the bars, or choose a photo of the pack.';
+
+  @override
+  String get packAllowCamera => 'Allow the camera';
+
+  @override
+  String get packPhoneSettings => 'Open phone settings';
+
+  @override
+  String get packAskTitle => 'Look it up on the internet?';
+
+  @override
+  String get packAskBody =>
+      'This pack is not on your phone yet. Open Food Facts, a free public food list, may know it. Only the barcode number is sent.';
+
+  @override
+  String get packAskYes => 'Yes, look up packs';
+
+  @override
+  String get packAskNo => 'No, stay offline';
+
+  @override
+  String get packLooking => 'Looking for this pack';
+
+  @override
+  String get packUnknown => 'Not in the list yet';
+
+  @override
+  String get packUnknownBody =>
+      'Nobody has added this pack to Open Food Facts. Copy the numbers from the pack once, and your phone remembers them.';
+
+  @override
+  String get packNoNumbers => 'Found, but without numbers';
+
+  @override
+  String packNoNumbersBody(String name) {
+    return '$name is in the list, but its food numbers are missing. Copy them from the pack once, and your phone remembers them.';
+  }
+
+  @override
+  String get packOffline => 'No internet right now';
+
+  @override
+  String get packSlow => 'The internet is too slow right now';
+
+  @override
+  String get packBusy => 'The food list is busy right now';
+
+  @override
+  String get packDamaged => 'The food list sent something unreadable';
+
+  @override
+  String get packLaterBody =>
+      'The barcode is saved and StrideLift tries again later. You can also add the pack yourself.';
+
+  @override
+  String get packOff => 'This pack is not on your phone yet';
+
+  @override
+  String get packOffBody =>
+      'Looking things up on the internet is switched off. Add the pack yourself, or switch it on.';
+
+  @override
+  String get packSwitchOn => 'Switch on and look it up';
+
+  @override
+  String get packAddOwn => 'Add it yourself';
+
+  @override
+  String packCode(String code) {
+    return 'Barcode $code';
+  }
+
+  @override
+  String get packFormTitle => 'Add this pack';
+
+  @override
+  String get packFixTitle => 'Correct the numbers';
+
+  @override
+  String get packFormHint => 'Copy the numbers from the pack. Leave empty what it does not say.';
+
+  @override
+  String get packKindFood => 'Food (g)';
+
+  @override
+  String get packKindDrink => 'Drink (ml)';
+
+  @override
+  String get packPerPortion => 'One portion';
+
+  @override
+  String get packPortionSize => 'ONE PORTION HAS';
+
+  @override
+  String get packNeedName => 'Give the pack a name first.';
+
+  @override
+  String get packNeedNumber => 'Type at least one number from the pack.';
+
+  @override
+  String get packSource => 'Data from Open Food Facts';
+
+  @override
+  String get packSourceOwn => 'Your own numbers for this barcode';
+
+  @override
+  String get packWrong => 'Wrong numbers?';
+
+  @override
+  String get packOdd => 'These numbers look odd. Check the pack.';
+
+  @override
+  String packMissing(String list) {
+    return 'Not known and not counted: $list.';
+  }
+
+  @override
+  String get notKnown => 'not known';
+
+  @override
+  String get packUnitPack => 'Pack';
+
+  @override
+  String get packUnitSingle => 'Single pack';
+
+  @override
+  String get packUnitPortion => 'Portion';
+
+  @override
+  String get packHalf => 'Half pack';
+
+  @override
+  String get packWhole => 'Whole pack';
+
+  @override
+  String packTimes(String count, String unit) {
+    return '$count × $unit';
+  }
+
+  @override
+  String packNoName(String code) {
+    return 'Pack $code';
+  }
+
+  @override
+  String get packAnother => 'Scan another';
+
+  @override
+  String get packWaitTitle => 'Scanned packs';
+
+  @override
+  String get packWaiting => 'Waiting for the internet. Tap to try now.';
+
+  @override
+  String get packWaitFound => 'Found. Tap to add it.';
+
+  @override
+  String get packWaitUnknown => 'Not in the list. Tap to add it yourself.';
+
+  @override
+  String packForget(String code) {
+    return 'Remove barcode $code';
+  }
+
+  @override
+  String get packSwitch => 'Look up products on the internet';
+
+  @override
+  String get packSwitchHint => 'Sends only the barcode to Open Food Facts';
+
+  @override
+  String get scannerKicker => 'Read the barcode instead of typing';
+
+  @override
+  String get scannerBody =>
+      'The camera only reads the barcode. The picture is never saved and never leaves your phone.';
+
+  @override
+  String get scannerBody2 => 'No camera at hand? Type the number under the bars.';
+
+  @override
+  String get scannerGet => 'Open the camera';
 
   @override
   String get routeDistanceCaps => 'DISTANCE';

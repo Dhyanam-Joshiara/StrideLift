@@ -65,6 +65,17 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         label(t.trackersScreen),
         ToolGroup([
           ToolRow(
+            label: t.packSwitch,
+            control: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                fit.setPackLookup(!fit.packLookup);
+              },
+              child: TinySwitch(on: fit.packLookup),
+            ),
+          ),
+          ToolRow(
             label: t.vesselMotion,
             control: GestureDetector(
               behavior: HitTestBehavior.opaque,

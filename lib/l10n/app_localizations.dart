@@ -12515,13 +12515,13 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutScanTitle.
   ///
   /// In en, this message translates to:
-  /// **'No barcode scanner yet'**
+  /// **'Packed food by barcode'**
   String get nutritionAboutScanTitle;
 
   /// No description provided for @nutritionAboutScan.
   ///
   /// In en, this message translates to:
-  /// **'You pick food from the list in the app, make your own food, or type the numbers. There is no barcode scanner in this version.'**
+  /// **'Scan a pack and the numbers come from Open Food Facts, a free public list. Only the barcode is sent, and only for packs you scan. After that the pack works without internet. You can switch this off in Settings.'**
   String get nutritionAboutScan;
 
   /// No description provided for @nutritionAboutLocalTitle.
@@ -22457,37 +22457,427 @@ abstract class AppLocalizations {
   /// No description provided for @scanRowHint.
   ///
   /// In en, this message translates to:
-  /// **'With GymMane Scanner'**
+  /// **'Read the numbers from a food pack'**
   String get scanRowHint;
 
   /// No description provided for @scannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'GymMane Scanner'**
+  /// **'Scan a food pack'**
   String get scannerTitle;
+
+  /// No description provided for @packType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the number'**
+  String get packType;
+
+  /// No description provided for @packTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The digits under the bars'**
+  String get packTypeHint;
+
+  /// No description provided for @packTypeGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Find it'**
+  String get packTypeGo;
+
+  /// No description provided for @packPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get packPhoto;
+
+  /// No description provided for @packFrameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the barcode inside the frame'**
+  String get packFrameHint;
+
+  /// No description provided for @packLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get packLight;
+
+  /// No description provided for @packQrNo.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR code has no product number. Try the striped barcode.'**
+  String get packQrNo;
+
+  /// No description provided for @packBadCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'These digits do not fit together. Check them once more.'**
+  String get packBadCheck;
+
+  /// No description provided for @packBadLength.
+  ///
+  /// In en, this message translates to:
+  /// **'A barcode has 8, 12, 13 or 14 digits.'**
+  String get packBadLength;
+
+  /// No description provided for @packBadCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a product barcode.'**
+  String get packBadCode;
+
+  /// No description provided for @packPhotoNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No barcode found in this photo'**
+  String get packPhotoNone;
+
+  /// No description provided for @packPhotoNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a closer and sharper one.'**
+  String get packPhotoNoneHint;
+
+  /// No description provided for @packNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'It works without the camera too'**
+  String get packNoCamera;
+
+  /// No description provided for @packNoCameraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the number under the bars, or choose a photo of the pack.'**
+  String get packNoCameraHint;
+
+  /// No description provided for @packAllowCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera'**
+  String get packAllowCamera;
+
+  /// No description provided for @packPhoneSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
+  String get packPhoneSettings;
+
+  /// No description provided for @packAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Look it up on the internet?'**
+  String get packAskTitle;
+
+  /// No description provided for @packAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This pack is not on your phone yet. Open Food Facts, a free public food list, may know it. Only the barcode number is sent.'**
+  String get packAskBody;
+
+  /// No description provided for @packAskYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, look up packs'**
+  String get packAskYes;
+
+  /// No description provided for @packAskNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, stay offline'**
+  String get packAskNo;
+
+  /// No description provided for @packLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for this pack'**
+  String get packLooking;
+
+  /// No description provided for @packUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list yet'**
+  String get packUnknown;
+
+  /// No description provided for @packUnknownBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has added this pack to Open Food Facts. Copy the numbers from the pack once, and your phone remembers them.'**
+  String get packUnknownBody;
+
+  /// No description provided for @packNoNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Found, but without numbers'**
+  String get packNoNumbers;
+
+  /// No description provided for @packNoNumbersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in the list, but its food numbers are missing. Copy them from the pack once, and your phone remembers them.'**
+  String packNoNumbersBody(String name);
+
+  /// No description provided for @packOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet right now'**
+  String get packOffline;
+
+  /// No description provided for @packSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'The internet is too slow right now'**
+  String get packSlow;
+
+  /// No description provided for @packBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The food list is busy right now'**
+  String get packBusy;
+
+  /// No description provided for @packDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'The food list sent something unreadable'**
+  String get packDamaged;
+
+  /// No description provided for @packLaterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The barcode is saved and StrideLift tries again later. You can also add the pack yourself.'**
+  String get packLaterBody;
+
+  /// No description provided for @packOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This pack is not on your phone yet'**
+  String get packOff;
+
+  /// No description provided for @packOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking things up on the internet is switched off. Add the pack yourself, or switch it on.'**
+  String get packOffBody;
+
+  /// No description provided for @packSwitchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on and look it up'**
+  String get packSwitchOn;
+
+  /// No description provided for @packAddOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it yourself'**
+  String get packAddOwn;
+
+  /// No description provided for @packCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode {code}'**
+  String packCode(String code);
+
+  /// No description provided for @packFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this pack'**
+  String get packFormTitle;
+
+  /// No description provided for @packFixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the numbers'**
+  String get packFixTitle;
+
+  /// No description provided for @packFormHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the numbers from the pack. Leave empty what it does not say.'**
+  String get packFormHint;
+
+  /// No description provided for @packKindFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food (g)'**
+  String get packKindFood;
+
+  /// No description provided for @packKindDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink (ml)'**
+  String get packKindDrink;
+
+  /// No description provided for @packPerPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'One portion'**
+  String get packPerPortion;
+
+  /// No description provided for @packPortionSize.
+  ///
+  /// In en, this message translates to:
+  /// **'ONE PORTION HAS'**
+  String get packPortionSize;
+
+  /// No description provided for @packNeedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the pack a name first.'**
+  String get packNeedName;
+
+  /// No description provided for @packNeedNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least one number from the pack.'**
+  String get packNeedNumber;
+
+  /// No description provided for @packSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Data from Open Food Facts'**
+  String get packSource;
+
+  /// No description provided for @packSourceOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own numbers for this barcode'**
+  String get packSourceOwn;
+
+  /// No description provided for @packWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong numbers?'**
+  String get packWrong;
+
+  /// No description provided for @packOdd.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers look odd. Check the pack.'**
+  String get packOdd;
+
+  /// No description provided for @packMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known and not counted: {list}.'**
+  String packMissing(String list);
+
+  /// No description provided for @notKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'not known'**
+  String get notKnown;
+
+  /// No description provided for @packUnitPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack'**
+  String get packUnitPack;
+
+  /// No description provided for @packUnitSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single pack'**
+  String get packUnitSingle;
+
+  /// No description provided for @packUnitPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'Portion'**
+  String get packUnitPortion;
+
+  /// No description provided for @packHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half pack'**
+  String get packHalf;
+
+  /// No description provided for @packWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole pack'**
+  String get packWhole;
+
+  /// No description provided for @packTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} × {unit}'**
+  String packTimes(String count, String unit);
+
+  /// No description provided for @packNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack {code}'**
+  String packNoName(String code);
+
+  /// No description provided for @packAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan another'**
+  String get packAnother;
+
+  /// No description provided for @packWaitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned packs'**
+  String get packWaitTitle;
+
+  /// No description provided for @packWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the internet. Tap to try now.'**
+  String get packWaiting;
+
+  /// No description provided for @packWaitFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found. Tap to add it.'**
+  String get packWaitFound;
+
+  /// No description provided for @packWaitUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list. Tap to add it yourself.'**
+  String get packWaitUnknown;
+
+  /// No description provided for @packForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove barcode {code}'**
+  String packForget(String code);
+
+  /// No description provided for @packSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up products on the internet'**
+  String get packSwitch;
+
+  /// No description provided for @packSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends only the barcode to Open Food Facts'**
+  String get packSwitchHint;
 
   /// No description provided for @scannerKicker.
   ///
   /// In en, this message translates to:
-  /// **'Community app · not part of StrideLift'**
+  /// **'Read the barcode instead of typing'**
   String get scannerKicker;
 
   /// No description provided for @scannerBody.
   ///
   /// In en, this message translates to:
-  /// **'Scan a barcode and it sends you the food, ready to check.'**
+  /// **'The camera only reads the barcode. The picture is never saved and never leaves your phone.'**
   String get scannerBody;
 
   /// No description provided for @scannerBody2.
   ///
   /// In en, this message translates to:
-  /// **'It looks products up online, so it lives in its own app.'**
+  /// **'No camera at hand? Type the number under the bars.'**
   String get scannerBody2;
 
   /// No description provided for @scannerGet.
   ///
   /// In en, this message translates to:
-  /// **'Get GymMane Scanner'**
+  /// **'Open the camera'**
   String get scannerGet;
 
   /// No description provided for @routeDistanceCaps.

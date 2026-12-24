@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin NutritionState on FitCore, ToolsState, StatsState {
+mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   final List<FoodItem> foods = [];
   final List<FoodEntry> foodLog = [];
   final List<WaterSip> waterLog = [];
@@ -964,10 +964,21 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   String get waterUnit => isLb ? 'fl oz' : 'L';
 
+  FoodItem? ownByCode(String code) {
+    if (code.isEmpty) return null;
+    for (final f in foods.reversed) {
+      if (f.code == code) return f;
+    }
+    return null;
+  }
+
+  FoodItem? foodByCode(String code) => ownByCode(code) ?? packByCode(code);
+
   FoodItem? foodById(String id) {
     for (final f in foods) {
       if (f.id == id) return f;
     }
+    if (id.startsWith(kPackPrefix)) return packById(id);
     return FoodLibrary.byId(id)?.item(appLanguage);
   }
 
@@ -1014,6 +1025,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
             (cat == null || f.cat == cat) &&
             (group == null || f.group == group))
           f,
+      if (query.trim().isNotEmpty && cat == null && group == null)
+        for (final p in packs)
+          if (ownByCode(p.code) == null) p,
     ];
     return rankNames(query, pool, (f) => f.name);
   }
@@ -1070,8 +1084,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     final seen = <String>{};
     final out = <FoodItem>[];
     for (final e in [...foodLog]..sort((a, b) => b.at.compareTo(a.at))) {
-      if (!e.foodId.startsWith(kLibraryPrefix) || !seen.add(e.foodId)) continue;
+      final pack = e.foodId.startsWith(kPackPrefix);
+      if (!(pack || e.foodId.startsWith(kLibraryPrefix)) || !seen.add(e.foodId)) continue;
       final f = foodById(e.foodId);
+      if (pack && f != null && ownByCode(f.code) != null) continue;
       if (f != null && !isSeasoning(f)) out.add(f);
       if (out.length >= 12) break;
     }
@@ -1619,6 +1635,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     FoodCat? cat,
     int water = 0,
     String group = '',
+    String? code,
+    Set<String>? missing,
+    List<FoodPortion>? portions,
   }) {
     final clean = name.trim();
     final groupId = foodGroupById(group) == null ? '' : group;
@@ -1636,7 +1655,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
           cookedYield: cookedYield,
           cat: () => cat,
           water: water.clamp(0, 5000),
-          group: groupId);
+          group: groupId,
+          code: code,
+          missing: missing ?? old.missing.difference(macros.toJson().keys.toSet()),
+          portions: portions);
       _persist();
       notifyListeners();
       return foods[i];
@@ -1653,6 +1675,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       cat: cat,
       water: water.clamp(0, 5000),
       group: groupId,
+      code: code ?? '',
+      missing: missing ?? const {},
+      portions: portions ?? const [],
     );
     foods.add(food);
     _persist();
@@ -2536,10 +2561,12 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
             if (ramadanFrom != null) 'from': ramadanFrom!.toIso8601String(),
             if (ramadanSkipped.isNotEmpty) 'skip': [for (final d in ramadanSkipped) d.toIso8601String()],
           },
+        'packs': ?packsJson(),
       };
 
   void loadNutrition(Map<String, dynamic>? j, {Map<String, String>? restored}) {
     _dropCaches();
+    loadPacks(j?['packs']);
     List<Map<String, dynamic>> list(String k) => [
           for (final e in (j?[k] as List?) ?? const [])
             if (e is Map) e.cast<String, dynamic>(),

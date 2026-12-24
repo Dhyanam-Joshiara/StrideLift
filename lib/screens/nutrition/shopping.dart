@@ -40,6 +40,13 @@ class _ShoppingListState extends State<_ShoppingList> {
     _add.clear();
   }
 
+  Future<void> _scan() async {
+    final code = await scanCode(context);
+    if (code == null || !mounted) return;
+    final food = await packFor(context, code);
+    if (food != null && mounted) fit.addShopItems(food.name);
+  }
+
   Widget _row(GymColors gc, String name, String detail, bool done, VoidCallback onTap) => Semantics(
         button: true,
         checked: done,
@@ -114,6 +121,13 @@ class _ShoppingListState extends State<_ShoppingList> {
             style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text),
             decoration: _memoField(gc, t.shopAddHint),
           ),
+        ),
+        const SizedBox(width: 8),
+        RoundAction(
+          label: t.scanRow,
+          size: 46,
+          onTap: _scan,
+          child: Icon(PhosphorIconsRegular.barcode, size: 20, color: gc.text),
         ),
         const SizedBox(width: 8),
         RoundAction(

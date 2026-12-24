@@ -248,6 +248,7 @@ class MainActivity : FlutterActivity() {
         ShakeBridge.attach(this, MethodChannel(messenger, ShakeBridge.CHANNEL))
         HeartBridge.attach(this, MethodChannel(messenger, HeartBridge.CHANNEL))
         StrapBridge.attach(this, MethodChannel(messenger, StrapBridge.CHANNEL))
+        ScanBridge.attach(this, MethodChannel(messenger, ScanBridge.CHANNEL))
 
         if (reused) {
             applyWindow()
@@ -358,6 +359,7 @@ class MainActivity : FlutterActivity() {
         if (BackupBridge.onActivityResult(this, requestCode, resultCode, data)) return
         if (OwnBackupBridge.onActivityResult(this, requestCode, resultCode, data)) return
         if (StrapBridge.onActivityResult(requestCode, resultCode, data)) return
+        if (ScanBridge.onActivityResult(requestCode, resultCode, data)) return
         super.onActivityResult(requestCode, resultCode, data)
     }
 
@@ -367,6 +369,7 @@ class MainActivity : FlutterActivity() {
         if (WatchLinkBridge.onPermissionResult(requestCode, grantResults)) return
         if (HeartBridge.onPermissionResult(requestCode, grantResults)) return
         if (StrapBridge.onPermissionResult(requestCode, grantResults)) return
+        if (ScanBridge.onPermissionResult(this, requestCode, grantResults)) return
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
