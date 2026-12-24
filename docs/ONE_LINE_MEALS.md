@@ -47,7 +47,15 @@ Spoken text from the keyboard's microphone has no commas. It still works, becaus
 
 **Certain or asked.** A match is shown without a question only when every typed word is part of the food's names or is a known filler word. Everything else says "Is this right?".
 
-**Spelling.** A word of up to four letters must be exact or a listed spelling, so "coke" never becomes cake.
+**Spelling.** A word of up to four letters must be exact or a listed spelling, so "coke" never becomes cake. A short misspelled word is allowed when the other words of the same name are right ("paneer tika").
+
+**Flavours and ingredients.** A word like lemon, adrak, elaichi, masala, honey, mint, mango, butter or cheese right next to a drink or dish belongs to it, not a second food, unless there is a separator or it has its own amount. If there is no such food, the plain one is taken and marked. "ghee", "atta" and "egg" do the same when they come first ("ghee roti", "egg maggi").
+
+**Nothing disappears.** A typed amount or word is never dropped or changed without "Is this right?". A second amount for the same food (`1 sprite 300 ml`) is joined, and marked if unclear. Every part of a line gets its own row, found or "Not found". A test checks this over all test lines.
+
+**Pieces.** A count of 2 or more never becomes a drink or a powder ("5 almond" is almonds). "sprouts" means Sprouts Salad. "coffee without sugar" is coffee with milk, black coffee is the other choice.
+
+**Your foods and scanned packs** win when you type their full name.
 
 **Which food is meant.** In this order:
 

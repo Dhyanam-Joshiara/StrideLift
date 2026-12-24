@@ -5,6 +5,8 @@ mixin MealLineState on FitCore, NutritionState {
         own: [
           for (final f in foods)
             if (!archivedFoods.contains(f.id)) (f.id, f.name),
+          for (final p in packs)
+            if (ownByCode(p.code) == null) (p.id, p.name),
           for (final r in activeRecipes) (r.id, r.name),
         ],
         learned: lineChoices,

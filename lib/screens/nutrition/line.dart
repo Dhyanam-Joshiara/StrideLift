@@ -10,9 +10,10 @@ class _LineFinder {
   String? _text;
   _Line? _found;
 
-  _Line? read(String text) {
+  _Line? read(String text, {bool nothing = false}) {
     if (!FoodLibrary.ready || !_couldBeList.hasMatch(text)) return null;
-    final from = Object.hash(fit.foods.length, fit.recipes.length, fit.lineChoices.length, FoodLibrary.foods.length);
+    final from = Object.hash(
+        fit.foods.length, fit.packs.length, fit.recipes.length, fit.lineChoices.length, FoodLibrary.foods.length, nothing);
     if (from != _from) {
       _from = from;
       _book = fit.lineBook();
@@ -23,9 +24,10 @@ class _LineFinder {
     final book = _book!;
     final items = book.parse(text, mealNames: fit.lineMealNames);
     final several = items.length > 1 || items.length == 1 && (items.single.hasAmount || items.single.meal != null);
-    if (!several) return _found = null;
+    if (items.isEmpty || !several && !nothing) return _found = null;
     final matches = book.matchAll(items);
-    return _found = matches.any((m) => m.found) ? (items: items, matches: matches) : null;
+    final shown = matches.any((m) => m.found) || items.length > 1 || items.single.hasAmount;
+    return _found = shown ? (items: items, matches: matches) : null;
   }
 }
 
