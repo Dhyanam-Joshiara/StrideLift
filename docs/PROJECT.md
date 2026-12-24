@@ -85,7 +85,7 @@ Asked for on 24 December 2026.
 | 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming ([how](RECOVERY.md)) | Built, waiting for the full test |
 | 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
 | 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time are built ([how](GOALS.md)). The other five are being built |
-| 10 | A better design | A today's look sharpened, B one thing now, C race day are drawn. The owner asked for more, about hybrid athletes and with more icons: D plate and track, E line map, F scoreboard and 39 own icons are ready. Waiting for the owner's pick |
+| 10 | A better design | Picked: a mix of the best pieces. Home: race number (C), week as lines (E), what is next (B). Workout: big rest clock (B), lanes (C). Run: a line with a stop for every kilometre (E). Food: thali (C), same again (B), fuel stops (E). Progress: a sentence (B), line charts with running first (E), auto-rickshaws and laps (C). Sleep and mood: the big face (C) with red to green. 39 own icons everywhere. Being built |
 
 ## Version 1.9.0: published
 
@@ -118,6 +118,7 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | The new design is a mix: one strong idea per screen, not all at once. The line belongs mainly to running | Picked by the owner. Everything at once would be clutter |
 | 24 Dec 2026 | Lifestyle, cycle, written notes and own words never go to the watch. A test stops new kinds of data until somebody decides | A screen on the wrist is seen by others |
 | 24 Dec 2026 | Help numbers are for India, open the dialler and never call by themselves. Only numbers an official page confirms | A wrong number would be worse than none |
 | 24 Dec 2026 | At most one line per exercise: a missing part comes before "ahead of last time" | The sets must stay visible |
@@ -185,7 +186,7 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
-| O39 | Decision | The 473 exercise drawings show men. A woman's version means drawing each one again by hand. Start with the 50 most used? | 1.10.0 |
+| O39 | Picked | The 473 exercise drawings show men. Three samples with a woman are being drawn, then the owner decides about the 50 most used | 1.10.0 |
 | O40 | Change | The same part is called "Top of the back" in one place and "Upper back" in another | 1.10.0 |
 | O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
