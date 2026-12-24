@@ -120,11 +120,12 @@ It uses the same storage as the rest of the app. Only the switch, the time and "
 2. (Nothing, while the app asks about reminders)
 3. How do your muscles feel
 4. Evening minute
-5. A new level
-6. Progress photo, in the first 3 days it is due
-7. Missions
-8. Progress photo, later
-9. Race countdown
+5. Progress photo, in the first 3 days it is due
+6. [Missions](MISSIONS.md)
+7. Progress photo, later
+8. Race countdown
+
+The monthly challenge waits while missions are open. A new level is a short message, not a card.
 
 # Our own choices
 

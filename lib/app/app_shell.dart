@@ -86,6 +86,7 @@ import '../theme/app_theme.dart';
 import '../widgets/nfc_sheet.dart';
 import '../widgets/app_background.dart';
 import '../widgets/award_celebration.dart';
+import '../widgets/level_line.dart';
 import '../widgets/celebration.dart';
 import '../widgets/snow.dart';
 import '../widgets/medal.dart' show prepareMedalSpin;
@@ -532,7 +533,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   void _queueGold() {
-    if (_celebrating != null || _goldWait != null || _noParty.contains(fit.route) || !fit.goldDue) return;
+    if (!fit.goldDue) return _queueLevel();
+    if (_celebrating != null || _goldWait != null || _noParty.contains(fit.route)) return;
     _goldWait = Timer(_nextAwardWait, () {
       _goldWait = null;
       if (!mounted || _partyBlocked || fit.nextCelebration != null || !fit.goldDue) return;
@@ -540,6 +542,21 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       final gc = context.gc;
       celebrate(context, colors: [gc.brass, gc.accent, gc.sage]);
       showNotchToast(context, t.chGold, subtitle: t.chGoldBody, icon: PhosphorIconsFill.trophy, accent: gc.brass);
+    });
+  }
+
+  void _queueLevel() {
+    if (_celebrating != null || _goldWait != null || _noParty.contains(fit.route) || fit.newLevel == null) return;
+    _goldWait = Timer(_firstAwardWait, () {
+      _goldWait = null;
+      if (!mounted || _partyBlocked || fit.nextCelebration != null || fit.goldDue) return;
+      final level = fit.newLevel;
+      if (level == null) return;
+      fit.levelTold();
+      showNotchToast(context, t.lvUp(level, levelName(level)),
+          subtitle: t.lvUpBody, icon: PhosphorIconsFill.steps, accent: context.gc.accent, duration: const Duration(milliseconds: 4500), onTap: () {
+        if (mounted && !fit.isSessionActive) showLevelSheet(context);
+      });
     });
   }
 

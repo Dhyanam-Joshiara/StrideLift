@@ -17,10 +17,6 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     return picks.take(n).toList();
   }
 
-  int get athleteLevel => 1 + totalSessions ~/ 10;
-
-  int get sessionsToNextLevel => 10 - totalSessions % 10;
-
   List<BodyweightEntry> get bodyweightTrend {
     final list = [...bodyweight]..sort((a, b) => a.date.compareTo(b.date));
     final out = <BodyweightEntry>[];

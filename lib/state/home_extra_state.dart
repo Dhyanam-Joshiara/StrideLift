@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-enum HomeExtraKind { raceDay, recovery, evening, level, photo, missions, race }
+enum HomeExtraKind { raceDay, recovery, evening, photo, missions, race }
 
 class HomeExtra {
   const HomeExtra(this.kind);
@@ -14,7 +14,7 @@ class HomeExtra {
   int get hashCode => kind.hashCode;
 }
 
-mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskState, EveningState {
+mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskState, EveningState, PlayState {
   static const photoFirstDays = 3;
 
   bool get nudgeAskWaiting {
@@ -23,10 +23,6 @@ mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskSta
     final since = profile.since;
     return since != null && daysBetween(dayOf(since), todayDate()) >= 2;
   }
-
-  bool levelWaiting(DateTime now) => false;
-
-  bool missionsWaiting(DateTime now) => false;
 
   HomeExtra? homeExtra(DateTime now) {
     if (!onboarded) return null;
@@ -39,11 +35,9 @@ mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskSta
         ? HomeExtraKind.recovery
         : eveningDue(now)
         ? HomeExtraKind.evening
-        : levelWaiting(now)
-        ? HomeExtraKind.level
         : photoNew
         ? HomeExtraKind.photo
-        : missionsWaiting(now)
+        : missionCardDue
         ? HomeExtraKind.missions
         : photoDue
         ? HomeExtraKind.photo

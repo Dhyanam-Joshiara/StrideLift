@@ -977,6 +977,13 @@ class SettingsScreen extends StatelessWidget {
                     child: _prefRow(gc, PhosphorIconsRegular.medal, t.gamificationSetting,
                         TinySwitch(on: fit.gamification), hint: t.gamificationHint),
                   ),
+                  if (fit.gamification)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => fit.setLevelsOn(!fit.levelsOn),
+                      child: _prefRow(gc, PhosphorIconsRegular.steps, t.lvSwitch,
+                          TinySwitch(on: fit.levelsOn), hint: t.lvSwitchHint),
+                    ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => fit.setNutritionBeta(!fit.nutritionBeta),
@@ -1306,6 +1313,7 @@ class SettingsScreen extends StatelessWidget {
         (t.healthSetting, PhosphorIconsRegular.heartbeat),
         if (onAndroid) (t.connectHealthTitle, PhosphorIconsRegular.plugsConnected),
         (t.gamificationSetting, PhosphorIconsRegular.medal),
+        if (fit.gamification) (t.lvSwitch, PhosphorIconsRegular.steps),
         (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
         (t.cycTitle, PhosphorIconsRegular.circleDashed),
         (t.gymPass, PhosphorIconsRegular.qrCode),

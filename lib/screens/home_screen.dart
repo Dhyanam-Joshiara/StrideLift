@@ -32,6 +32,7 @@ import '../widgets/cycle_parts.dart' show CycleHomeCard;
 import '../widgets/charts.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/log_sheet.dart';
+import '../widgets/mission_card.dart' show MissionCard;
 import '../widgets/mobility_sheet.dart';
 import '../widgets/motivation_sheet.dart';
 import '../widgets/motivation_cards.dart';
@@ -723,7 +724,8 @@ class HomeScreen extends StatelessWidget {
         HomeExtraKind.evening => const EveningRow(),
         HomeExtraKind.photo => _photoNudge(gc),
         HomeExtraKind.raceDay || HomeExtraKind.race => const RaceCard(),
-        HomeExtraKind.level || HomeExtraKind.missions || null => null,
+        HomeExtraKind.missions => const MissionCard(),
+        null => null,
       };
 
   Widget _photoNudge(GymColors gc) {

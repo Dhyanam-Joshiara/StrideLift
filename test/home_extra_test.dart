@@ -19,6 +19,7 @@ void main() {
     fit.resetAllData();
     fit.onboarded = true;
     fit.nudgeAsked = true;
+    fit.gamification = false;
   });
 
   void bench(int ago) => fit.sessions.add(LoggedSession(
@@ -60,6 +61,22 @@ void main() {
     fit.answerSoreness(['chest', 'triceps', 'shoulders'], Soreness.little, now: at(12));
     expect(kind(20), HomeExtraKind.evening);
     expect(kind(12), HomeExtraKind.race);
+  });
+
+  test('missions come after the evening row and wait for a new photo', () {
+    fit.gamification = true;
+    for (var ago = 3; ago < 25; ago += 3) {
+      bench(ago);
+    }
+    fit.persistNow();
+    fit.notifyListeners();
+    expect(fit.missionCardDue, isTrue);
+    expect(kind(12), HomeExtraKind.missions);
+    expect(kind(20), HomeExtraKind.evening);
+    fit.closeEvening(at(20));
+    expect(kind(20), HomeExtraKind.missions);
+    fit.hideMissions();
+    expect(kind(12), isNull);
   });
 
   test('race day is always shown', () {
