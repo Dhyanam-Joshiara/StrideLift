@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import 'look_icon.dart';
+import 'look_kit.dart';
 
 enum StopState { done, now, open }
 
@@ -21,6 +22,10 @@ class LineStop {
     required this.title,
     this.state = StopState.open,
     this.line = LineKind.run,
+    this.into,
+    this.lead = '',
+    this.look,
+    this.anchor,
     this.time = '',
     this.tag = '',
     this.icon,
@@ -35,6 +40,10 @@ class LineStop {
   final String title;
   final StopState state;
   final LineKind line;
+  final LineKind? into;
+  final String lead;
+  final LookIconData? look;
+  final double? anchor;
   final String time;
   final String tag;
   final LookIconData? icon;
@@ -51,6 +60,10 @@ class LineStop {
       other.title == title &&
       other.state == state &&
       other.line == line &&
+      other.into == into &&
+      other.lead == lead &&
+      other.look == look &&
+      other.anchor == anchor &&
       other.time == time &&
       other.tag == tag &&
       other.icon == icon &&
@@ -61,7 +74,7 @@ class LineStop {
       other.onTap == onTap;
 
   @override
-  int get hashCode => Object.hash(id, title, state, line, time, tag, icon, bar, best, said, body);
+  int get hashCode => Object.hash(id, title, state, line, into, lead, look, anchor, time, tag, icon, bar, best, said, body);
 }
 
 enum NowMark { here, paused, lost }
@@ -94,9 +107,7 @@ class LineNow {
 @immutable
 class LineGhost {
   const LineGhost(this.letter) : star = false;
-  const LineGhost.best()
-      : letter = '',
-        star = true;
+  const LineGhost.best() : letter = '', star = true;
 
   final String letter;
   final bool star;
@@ -119,6 +130,8 @@ class LineTrack extends StatefulWidget {
     this.openEnd = false,
     this.rowHeight = 40,
     this.nowHeight = 112,
+    this.leadWidth = 0,
+    this.highlight = false,
     this.surface,
     this.label,
     this.nowKey,
@@ -130,6 +143,8 @@ class LineTrack extends StatefulWidget {
   final bool openEnd;
   final double rowHeight;
   final double nowHeight;
+  final double leadWidth;
+  final bool highlight;
   final Color? surface;
   final String? label;
   final Key? nowKey;
@@ -151,6 +166,8 @@ class _LineTrackState extends State<LineTrack> {
         old.openEnd != w.openEnd ||
         old.rowHeight != w.rowHeight ||
         old.nowHeight != w.nowHeight ||
+        old.leadWidth != w.leadWidth ||
+        old.highlight != w.highlight ||
         old.surface != w.surface ||
         old.nowKey != w.nowKey) {
       _rows = null;
@@ -171,7 +188,9 @@ class _LineTrackState extends State<LineTrack> {
               child: _LineRow(
                 key: i == here ? widget.nowKey : null,
                 stop: stops[i],
-                above: i == 0 ? null : stops[i - 1].line,
+                above: i == 0 ? null : stops[i].into ?? stops[i - 1].line,
+                leadWidth: widget.leadWidth,
+                highlight: widget.highlight && i == here,
                 aboveDone: i > 0 && stops[i - 1].state == StopState.done && stops[i].state != StopState.open,
                 below: i == last && !widget.openEnd ? null : stops[i].line,
                 belowDone: i < last && stops[i].state == StopState.done && stops[i + 1].state != StopState.open,
@@ -191,9 +210,7 @@ class _LineTrackState extends State<LineTrack> {
   Widget build(BuildContext context) {
     final rows = _rows ??= _build();
     final said = widget.label;
-    return said == null
-        ? rows
-        : Semantics(container: true, explicitChildNodes: true, label: said, child: rows);
+    return said == null ? rows : Semantics(container: true, explicitChildNodes: true, label: said, child: rows);
   }
 }
 
@@ -252,12 +269,16 @@ class _LineTrackViewState extends State<LineTrackView> {
   }
 
   void _follow() => WidgetsBinding.instance.addPostFrameCallback((_) {
-        final spot = _here.currentContext?.findRenderObject();
-        if (!mounted || spot == null || !_scroll.hasClients) return;
-        final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-        _scroll.position.ensureVisible(spot,
-            alignment: 0.45, duration: Duration(milliseconds: still ? 0 : 400), curve: Curves.easeOutCubic);
-      });
+    final spot = _here.currentContext?.findRenderObject();
+    if (!mounted || spot == null || !_scroll.hasClients) return;
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _scroll.position.ensureVisible(
+      spot,
+      alignment: 0.45,
+      duration: Duration(milliseconds: still ? 0 : 400),
+      curve: Curves.easeOutCubic,
+    );
+  });
 
   void _touch() {
     _timer?.cancel();
@@ -285,15 +306,16 @@ class _LineTrackViewState extends State<LineTrackView> {
     final one = fold(widget.stops.sublist(0, older));
     return [
       LineStop(
-          id: one.id,
-          title: one.title,
-          state: one.state,
-          line: one.line,
-          time: one.time,
-          tag: one.tag,
-          icon: one.icon,
-          said: one.said,
-          onTap: _open),
+        id: one.id,
+        title: one.title,
+        state: one.state,
+        line: one.line,
+        time: one.time,
+        tag: one.tag,
+        icon: one.icon,
+        said: one.said,
+        onTap: _open,
+      ),
       ...widget.stops.skip(older),
     ];
   }
@@ -309,21 +331,14 @@ class _LineTrackViewState extends State<LineTrackView> {
 
   @override
   Widget build(BuildContext context) => NotificationListener<ScrollNotification>(
-        onNotification: _moved,
-        child: SingleChildScrollView(
-          controller: _scroll,
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: widget.padding,
-          child: LineTrack(
-            stops: _shown,
-            now: widget.now,
-            ghost: widget.ghost,
-            openEnd: widget.openEnd,
-            label: widget.label,
-            nowKey: _here,
-          ),
-        ),
-      );
+    onNotification: _moved,
+    child: SingleChildScrollView(
+      controller: _scroll,
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: widget.padding,
+      child: LineTrack(stops: _shown, now: widget.now, ghost: widget.ghost, openEnd: widget.openEnd, label: widget.label, nowKey: _here),
+    ),
+  );
 }
 
 class _LineRow extends StatelessWidget {
@@ -339,8 +354,12 @@ class _LineRow extends StatelessWidget {
     required this.ghost,
     required this.minHeight,
     required this.surface,
+    required this.leadWidth,
+    required this.highlight,
   });
 
+  final double leadWidth;
+  final bool highlight;
   final LineStop stop;
   final LineKind? above;
   final bool aboveDone;
@@ -359,41 +378,55 @@ class _LineRow extends StatelessWidget {
     final gc = context.gc;
     final live = now;
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final center = ghost == null ? 18.0 : 44.0;
+    final center = leadWidth > 0 ? leadWidth + 22 : (ghost == null ? 18.0 : 44.0);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     _RailPainter rail(double fill, LineNow? at) => _RailPainter(
-          gc: gc,
-          surface: surface ?? gc.bg,
-          center: center,
-          rtl: rtl,
-          above: above,
-          aboveDone: aboveDone,
-          below: below,
-          belowDone: belowDone,
-          fades: fades,
-          fill: fill,
-          icon: stop.icon,
-          now: at,
-          ghost: ghost,
-          deep: stop.body != null,
-          direction: Directionality.of(context),
-        );
+      gc: gc,
+      surface: surface ?? gc.bg,
+      center: center,
+      rtl: rtl,
+      above: above,
+      aboveDone: aboveDone,
+      below: below,
+      belowDone: belowDone,
+      fades: fades,
+      fill: fill,
+      icon: stop.icon,
+      now: at,
+      ghost: ghost,
+      anchor: stop.anchor,
+      deep: stop.body != null,
+      direction: Directionality.of(context),
+    );
     final gap = center + 30;
     if (live != null) {
       final body = stop.body;
       Widget line(double at, double ghostAt, LineNow value) => CustomPaint(
-          painter: rail(0, LineNow(at: at, mark: value.mark, ghost: ghost == null ? null : ghostAt)));
+        painter: rail(0, LineNow(at: at, mark: value.mark, ghost: ghost == null ? null : ghostAt)),
+      );
       return RepaintBoundary(
         child: body != null
-            ? Stack(children: [
-                Positioned.fill(
-                    child: ValueListenableBuilder<LineNow>(
-                        valueListenable: live, builder: (_, value, _) => line(0.5, value.ghost ?? 0, value))),
-                Padding(
-                  padding: EdgeInsetsDirectional.only(start: gap),
-                  child: ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight), child: body),
+            ? ColoredBox(
+                color: highlight ? gc.bgRaised : Colors.transparent,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: ValueListenableBuilder<LineNow>(
+                        valueListenable: live,
+                        builder: (_, value, _) => line(0.5, value.ghost ?? 0, value),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsetsDirectional.only(start: gap),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: minHeight),
+                        child: body,
+                      ),
+                    ),
+                    if (stop.lead.isNotEmpty) _lead(gc.text),
+                  ],
                 ),
-              ])
+              )
             : _NowRow(
                 title: stop.title,
                 said: stop.said ?? stop.title,
@@ -409,87 +442,150 @@ class _LineRow extends StatelessWidget {
     final color = open ? gc.textSecondary : gc.text;
     final row = ConstrainedBox(
       constraints: BoxConstraints(minHeight: stop.onTap == null ? minHeight : math.max(44, minHeight)),
-      child: Stack(children: [
-        Positioned.fill(
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(end: _done ? 1 : 0),
-            duration: Duration(milliseconds: still ? 0 : 250),
-            curve: Curves.easeOut,
-            builder: (context, fill, _) => CustomPaint(painter: rail(fill, null)),
-          ),
-        ),
-        Padding(
-          padding: EdgeInsetsDirectional.only(start: gap),
-          child: Align(
-            heightFactor: 1,
-            alignment: AlignmentDirectional.centerStart,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: minHeight),
-              child: stop.body ?? _text(gc, color, open),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: _done ? 1 : 0),
+              duration: Duration(milliseconds: still ? 0 : 250),
+              curve: Curves.easeOut,
+              builder: (context, fill, _) => CustomPaint(painter: rail(fill, null)),
             ),
           ),
-        ),
-      ]),
+          Padding(
+            padding: EdgeInsetsDirectional.only(start: gap),
+            child: Align(
+              heightFactor: 1,
+              alignment: AlignmentDirectional.centerStart,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: minHeight),
+                child: stop.body ?? _text(context, gc, color, open),
+              ),
+            ),
+          ),
+          if (stop.lead.isNotEmpty) _lead(color),
+        ],
+      ),
     );
-    final said = stop.said ?? [stop.title, stop.tag, stop.time].where((w) => w.isNotEmpty).join(', ');
+    final said = stop.said ?? [stop.lead, stop.title, stop.tag, stop.time].where((w) => w.isNotEmpty).join(', ');
     return Semantics(
       container: true,
       label: '$said, ${open ? t.lookOpen : t.lookDone}',
       button: stop.onTap == null ? null : true,
       onTap: stop.onTap,
       excludeSemantics: stop.body == null,
-      child: stop.onTap == null
-          ? row
-          : GestureDetector(behavior: HitTestBehavior.opaque, onTap: stop.onTap, child: row),
+      child: stop.onTap == null ? row : GestureDetector(behavior: HitTestBehavior.opaque, onTap: stop.onTap, child: row),
     );
   }
 
-  Widget _text(GymColors gc, Color color, bool open) {
+  Widget _lead(Color color) => PositionedDirectional(
+    start: 0,
+    top: 0,
+    bottom: 0,
+    width: leadWidth,
+    child: Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          stop.lead,
+          maxLines: 1,
+          style: AppTheme.f(16, weight: FontWeight.w700, color: color).copyWith(fontFeatures: kTabular),
+        ),
+      ),
+    ),
+  );
+
+  Widget _text(BuildContext context, GymColors gc, Color color, bool open) {
     final bar = stop.bar;
-    final title = Text(stop.title,
-        style: AppTheme.f(17, weight: open ? FontWeight.w600 : FontWeight.w700, color: color, height: 1.2));
+    final title = Text(
+      stop.title,
+      style: AppTheme.f(17, weight: open ? FontWeight.w600 : FontWeight.w700, color: color, height: 1.2),
+    );
     final time = stop.time.isEmpty
         ? null
-        : Text(stop.time,
+        : Text(
+            stop.time,
             textAlign: TextAlign.end,
-            style: AppTheme.f(open ? 15 : (bar == null ? 19 : 18),
-                    weight: open ? FontWeight.w600 : FontWeight.w700, color: color, height: 1.2)
-                .copyWith(fontFeatures: const [FontFeature.tabularFigures()]));
+            style: AppTheme.f(
+              open || stop.time.length > 8 ? 15 : (bar == null ? 19 : 18),
+              weight: open ? FontWeight.w600 : FontWeight.w700,
+              color: color,
+              height: 1.2,
+            ).copyWith(fontFeatures: kTabular),
+          );
     if (bar != null) {
-      return Row(children: [
-        ConstrainedBox(constraints: const BoxConstraints(minWidth: 50), child: title),
-        const SizedBox(width: 8),
-        Expanded(
-          child: FractionallySizedBox(
-            alignment: AlignmentDirectional.centerStart,
-            widthFactor: bar.clamp(0.04, 1.0),
-            child: Container(
-              height: 12,
-              decoration: BoxDecoration(
-                color: stop.best ? kBib : gc.liftLine,
-                borderRadius: BorderRadius.circular(6),
-                border: stop.best && gc.bright ? Border.all(color: kInk, width: 1.5) : null,
+      return Row(
+        children: [
+          ConstrainedBox(constraints: const BoxConstraints(minWidth: 50), child: title),
+          const SizedBox(width: 8),
+          Expanded(
+            child: FractionallySizedBox(
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: bar.clamp(0.04, 1.0),
+              child: Container(
+                height: 12,
+                decoration: BoxDecoration(
+                  color: stop.best ? kBib : gc.liftLine,
+                  borderRadius: BorderRadius.circular(6),
+                  border: stop.best && gc.bright ? Border.all(color: kInk, width: 1.5) : null,
+                ),
               ),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
-        SizedBox(width: 22, child: stop.best ? const LookIcon(LookIcons.medal, size: 22) : null),
-        const SizedBox(width: 8),
-        ?time,
-      ]);
+          const SizedBox(width: 8),
+          SizedBox(width: 22, child: stop.best ? const LookIcon(LookIcons.medal, size: 22) : null),
+          const SizedBox(width: 8),
+          ?time,
+        ],
+      );
     }
-    final named = Wrap(spacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
-      title,
-      if (stop.tag.isNotEmpty)
-        Text(stop.tag, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.sage, height: 1.2)),
-    ]);
+    final under = time != null && stop.time.length > 8 && lookBig(context);
+    final name = Wrap(
+      spacing: 10,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        title,
+        if (stop.tag.isNotEmpty)
+          Text(
+            stop.tag,
+            style: AppTheme.f(13, weight: FontWeight.w700, color: gc.sage, height: 1.2),
+          ),
+      ],
+    );
+    final words = under
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              name,
+              Text(
+                stop.time,
+                style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.2),
+              ),
+            ],
+          )
+        : name;
+    final art = stop.look;
+    final named = art == null
+        ? words
+        : Row(
+            children: [
+              LookIcon(art, size: 24, color: color, accent: open ? color : null),
+              const SizedBox(width: 10),
+              Expanded(child: words),
+            ],
+          );
+    final beside = under ? null : time;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        if (open && time != null) Flexible(child: named) else Expanded(child: named),
-        if (time != null) ...[const SizedBox(width: 10), if (open) Flexible(child: time) else time],
-      ]),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          if (open && beside != null) Flexible(child: named) else Expanded(child: named),
+          if (beside != null) ...[const SizedBox(width: 10), if (open) Flexible(child: beside) else beside],
+        ],
+      ),
     );
   }
 }
@@ -518,8 +614,6 @@ class _NowRow extends StatefulWidget {
 }
 
 class _NowRowState extends State<_NowRow> {
-  static const _digits = [FontFeature.tabularFigures()];
-
   String _time = '';
   String _below = '';
   Widget? _room;
@@ -559,33 +653,38 @@ class _NowRowState extends State<_NowRow> {
   Widget _word(String text, TextStyle style, bool room) => room
       ? Builder(
           builder: (context) => RichText(
-              text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style)),
-              textScaler: MediaQuery.textScalerOf(context)))
+            text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style)),
+            textScaler: MediaQuery.textScalerOf(context),
+          ),
+        )
       : Text(text, style: style);
 
-  Widget _text(GymColors gc, String time, String below, {bool good = false, bool room = false}) =>
-      Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Row(children: [
+  Widget _text(GymColors gc, String time, String below, {bool good = false, bool room = false}) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Row(
+        children: [
           Expanded(
-              child: _word(widget.title, AppTheme.f(19, weight: FontWeight.w700, color: gc.text, height: 1.2), room)),
+            child: _word(widget.title, AppTheme.f(19, weight: FontWeight.w700, color: gc.text, height: 1.2), room),
+          ),
           if (time.isNotEmpty) ...[
             const SizedBox(width: 8),
             MediaQuery.withClampedTextScaling(
               maxScaleFactor: 1.25,
-              child: _word(
-                  time,
-                  AppTheme.d(26, weight: FontWeight.w800, color: gc.text, height: 1).copyWith(fontFeatures: _digits),
-                  room),
+              child: _word(time, AppTheme.d(26, weight: FontWeight.w800, color: gc.text, height: 1).copyWith(fontFeatures: kTabular), room),
             ),
           ],
-        ]),
-        if (below.isNotEmpty)
-          _word(
-              below,
-              AppTheme.f(15, weight: FontWeight.w600, color: good ? gc.sage : gc.textSecondary, height: 1.25)
-                  .copyWith(fontFeatures: _digits),
-              room),
-      ]);
+        ],
+      ),
+      if (below.isNotEmpty)
+        _word(
+          below,
+          AppTheme.f(15, weight: FontWeight.w600, color: good ? gc.sage : gc.textSecondary, height: 1.25).copyWith(fontFeatures: kTabular),
+          room,
+        ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -596,27 +695,32 @@ class _NowRowState extends State<_NowRow> {
         container: true,
         label: [t.lookNow, widget.said, value.time, value.below].where((w) => w.isNotEmpty).join(', '),
         excludeSemantics: true,
-        child: Stack(children: [
-          _roomFor(gc, value),
-          Positioned.fill(
-            child: _Glide(
-              to: value,
-              still: widget.still,
-              builder: (at, ghost) => Stack(fit: StackFit.expand, children: [
-                widget.line(at, ghost, value),
-                Padding(
-                  padding: EdgeInsetsDirectional.only(start: widget.gap),
-                  child: OverflowBox(
-                    minHeight: 0,
-                    maxHeight: double.infinity,
-                    alignment: AlignmentDirectional(-1, (at * 2 - 1).clamp(-1.0, 1.0)),
-                    child: _text(gc, value.time, value.below, good: value.good),
-                  ),
+        child: Stack(
+          children: [
+            _roomFor(gc, value),
+            Positioned.fill(
+              child: _Glide(
+                to: value,
+                still: widget.still,
+                builder: (at, ghost) => Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    widget.line(at, ghost, value),
+                    Padding(
+                      padding: EdgeInsetsDirectional.only(start: widget.gap),
+                      child: OverflowBox(
+                        minHeight: 0,
+                        maxHeight: double.infinity,
+                        alignment: AlignmentDirectional(-1, (at * 2 - 1).clamp(-1.0, 1.0)),
+                        child: _text(gc, value.time, value.below, good: value.good),
+                      ),
+                    ),
+                  ],
                 ),
-              ]),
+              ),
             ),
-          ),
-        ]),
+          ],
+        ),
       ),
     );
   }
@@ -680,6 +784,7 @@ class _RailPainter extends CustomPainter {
     required this.icon,
     required this.now,
     required this.ghost,
+    required this.anchor,
     required this.deep,
     required this.direction,
   });
@@ -697,6 +802,7 @@ class _RailPainter extends CustomPainter {
   final LookIconData? icon;
   final LineNow? now;
   final LineGhost? ghost;
+  final double? anchor;
   final bool deep;
   final TextDirection direction;
 
@@ -709,7 +815,11 @@ class _RailPainter extends CustomPainter {
     final x = rtl ? size.width - center : center;
     final h = size.height;
     final live = now;
-    final y = live == null || deep ? h / 2 : _y(live.at.clamp(0.0, 1.0), h);
+    final y = anchor != null && (live == null || deep)
+        ? anchor!.clamp(0.0, h)
+        : live == null || deep
+        ? h / 2
+        : _y(live.at.clamp(0.0, 1.0), h);
     if (ghost != null) _lane(canvas, rtl ? size.width - 12 : 12, h);
     void rail(double from, double to, LineKind kind, bool full) {
       if (to <= from) return;
@@ -725,9 +835,10 @@ class _RailPainter extends CustomPainter {
       final box = Rect.fromLTRB(x - 5, from, x + 5, to);
       if (fades && from >= y) {
         paint.shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [color, color.withValues(alpha: 0)]).createShader(box);
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [color, color.withValues(alpha: 0)],
+        ).createShader(box);
       }
       canvas.drawRect(box, paint);
     }
@@ -754,23 +865,30 @@ class _RailPainter extends CustomPainter {
     final art = icon;
     if (art != null) {
       _ring(canvas, c, 17, 3, gc.text);
-      paintLookIcon(canvas, art, Rect.fromCenter(center: c, width: 19, height: 19), color: gc.text, accent: gc.iconSolid);
+      paintLookIcon(
+        canvas,
+        art,
+        Rect.fromCenter(center: c, width: 19, height: 19),
+        color: gc.text,
+        accent: gc.iconSolid,
+      );
       return;
     }
     _ring(canvas, c, 11, 4, gc.textSecondary);
     if (fill <= 0) return;
     canvas.drawCircle(c, 11 * fill, Paint()..color = gc.text);
     canvas.drawPath(
-        Path()
-          ..moveTo(c.dx - 4.5, c.dy + 0.4)
-          ..lineTo(c.dx - 1.4, c.dy + 3.5)
-          ..lineTo(c.dx + 4.6, c.dy - 3.2),
-        Paint()
-          ..color = surface.withValues(alpha: fill)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.2
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round);
+      Path()
+        ..moveTo(c.dx - 4.5, c.dy + 0.4)
+        ..lineTo(c.dx - 1.4, c.dy + 3.5)
+        ..lineTo(c.dx + 4.6, c.dy - 3.2),
+      Paint()
+        ..color = surface.withValues(alpha: fill)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
   }
 
   void _ring(Canvas canvas, Offset c, double r, double edge, Color color, [Color? inside]) {
@@ -794,16 +912,25 @@ class _RailPainter extends CustomPainter {
     final y = at < 0
         ? _inset + at * (_inset + 60)
         : at > 1
-            ? h - _inset + (at - 1) * (_inset + 60)
-            : _y(at, h);
+        ? h - _inset + (at - 1) * (_inset + 60)
+        : _y(at, h);
     final c = Offset(x, y);
     _ring(canvas, c, 11, 2.5, gc.textSecondary);
     if (ghost!.star) {
-      paintLookIcon(canvas, LookIcons.medal, Rect.fromCenter(center: c, width: 14, height: 14), color: gc.text, accent: gc.text);
+      paintLookIcon(
+        canvas,
+        LookIcons.medal,
+        Rect.fromCenter(center: c, width: 14, height: 14),
+        color: gc.text,
+        accent: gc.text,
+      );
       return;
     }
     final word = TextPainter(
-      text: TextSpan(text: ghost!.letter, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text, height: 1)),
+      text: TextSpan(
+        text: ghost!.letter,
+        style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text, height: 1),
+      ),
       textDirection: direction,
     )..layout();
     word.paint(canvas, c - Offset(word.width / 2, word.height / 2));
@@ -825,11 +952,13 @@ class _RailPainter extends CustomPainter {
       old.icon != icon ||
       old.now != now ||
       old.ghost != ghost ||
+      old.anchor != anchor ||
       old.deep != deep;
 }
 
 class _LineColumn extends Column {
-  const _LineColumn({required this.top, super.children}) : super(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min);
+  const _LineColumn({required this.top, super.children})
+    : super(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min);
 
   final int top;
 
@@ -845,7 +974,7 @@ class _LineColumn extends Column {
 
 class _RenderLine extends RenderFlex {
   _RenderLine(this._top, {super.textDirection})
-      : super(direction: Axis.vertical, crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min);
+    : super(direction: Axis.vertical, crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min);
 
   int _top;
 
