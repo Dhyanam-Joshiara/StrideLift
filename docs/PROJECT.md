@@ -80,7 +80,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 ## Findings of the new user test of 1.9.0
 
-One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed meals were right (84 percent), and the barcode answers were handled well. **None of these is changed yet: the owner picks.**
+One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed meals were right (84 percent), and the barcode answers were handled well. **The owner picked all of them on 24 December. They are being fixed now.**
 
 | # | What | How bad |
 |---|---|---|
