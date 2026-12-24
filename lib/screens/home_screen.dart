@@ -30,6 +30,7 @@ import '../widgets/cycle_parts.dart' show CycleHomeCard;
 import '../widgets/charts.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/log_sheet.dart';
+import '../widgets/look/look_icon.dart';
 import '../widgets/mobility_sheet.dart';
 import '../widgets/motivation_sheet.dart';
 import '../widgets/motivation_cards.dart';
@@ -231,20 +232,20 @@ class HomeScreen extends StatelessWidget {
   }
 
   List<LogTile> _moreTiles() => [
-        LogTile(PhosphorIconsRegular.barbell, titleCase(t.exercises), fit.goExercises),
-        LogTile(PhosphorIconsRegular.listChecks, _tc(t.routines), fit.goRoutines),
-        LogTile(PhosphorIconsRegular.calendarDots, t.splitTitle, fit.goSplit),
-        if (fit.nutritionBeta) LogTile(PhosphorIconsRegular.compass, t.epTitle, fit.goPlan),
-        LogTile(PhosphorIconsRegular.clockCounterClockwise, sentenceCase(t.historyTitle), fit.goHistory),
-        LogTile(PhosphorIconsRegular.calculator, _tc(t.tools), fit.goTools),
-        LogTile(PhosphorIconsRegular.notebook, _tc(t.journal), fit.goNotes),
-        LogTile(PhosphorIconsRegular.moonStars, t.wellTitle, fit.goWellness),
-        if (fit.cycleForMe) LogTile(PhosphorIconsRegular.circleDashed, t.cycTitle, fit.goCycle),
-        if (!fit.knownUnderAge && !fit.lifeOnHome) LogTile(PhosphorIconsRegular.leaf, t.lifeTitle, fit.goLifestyle),
-        if (fit.gamification) LogTile(PhosphorIconsRegular.flagBanner, t.challengesTitle, fit.goChallenges),
-        if (Social.instance.available) LogTile(PhosphorIconsRegular.usersThree, t.socFriends, goFriends),
-        if (fit.routesOn) LogTile(PhosphorIconsRegular.mapTrifold, _tc(t.routesBeta), fit.goRoutes),
-        if (fit.recoveryOn) LogTile(PhosphorIconsRegular.thermometerSimple, _tc(t.recoveryTitle), fit.goRecovery),
+        LogTile(PhosphorIconsRegular.barbell, titleCase(t.exercises), fit.goExercises, look: LookIcons.barbell),
+        LogTile(PhosphorIconsRegular.listChecks, _tc(t.routines), fit.goRoutines, look: LookIcons.routine),
+        LogTile(PhosphorIconsRegular.calendarDots, t.splitTitle, fit.goSplit, look: LookIcons.calendar),
+        if (fit.nutritionBeta) LogTile(PhosphorIconsRegular.compass, t.epTitle, fit.goPlan, look: LookIcons.plan),
+        LogTile(PhosphorIconsRegular.clockCounterClockwise, sentenceCase(t.historyTitle), fit.goHistory, look: LookIcons.history),
+        LogTile(PhosphorIconsRegular.calculator, _tc(t.tools), fit.goTools, look: LookIcons.tools),
+        LogTile(PhosphorIconsRegular.notebook, _tc(t.journal), fit.goNotes, look: LookIcons.journal),
+        LogTile(PhosphorIconsRegular.moonStars, t.wellTitle, fit.goWellness, look: LookIcons.moon),
+        if (fit.cycleForMe) LogTile(PhosphorIconsRegular.circleDashed, t.cycTitle, fit.goCycle, look: LookIcons.cycle),
+        if (!fit.knownUnderAge && !fit.lifeOnHome) LogTile(PhosphorIconsRegular.leaf, t.lifeTitle, fit.goLifestyle, look: LookIcons.leaf),
+        if (fit.gamification) LogTile(PhosphorIconsRegular.flagBanner, t.challengesTitle, fit.goChallenges, look: LookIcons.target),
+        if (Social.instance.available) LogTile(PhosphorIconsRegular.usersThree, t.socFriends, goFriends, look: LookIcons.friends),
+        if (fit.routesOn) LogTile(PhosphorIconsRegular.mapTrifold, _tc(t.routesBeta), fit.goRoutes, look: LookIcons.route),
+        if (fit.recoveryOn) LogTile(PhosphorIconsRegular.thermometerSimple, _tc(t.recoveryTitle), fit.goRecovery, look: LookIcons.recovery),
       ];
 
   Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 16, dim: dim, child: child);

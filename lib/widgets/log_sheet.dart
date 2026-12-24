@@ -17,6 +17,7 @@ import 'calendar_card.dart' show planTitleOn;
 import 'day_answers.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
+import 'look/look_icon.dart';
 import 'nutrition_art.dart' show NutritionColors;
 import 'split_names.dart';
 import 'svg_icon.dart';
@@ -24,9 +25,10 @@ import 'tour_target.dart';
 import 'ui_kit.dart';
 
 class LogTile {
-  const LogTile(this.icon, this.label, this.onTap, {this.value, this.onHold, this.hint, this.holdHint, this.tour});
+  const LogTile(this.icon, this.label, this.onTap, {this.look, this.value, this.onHold, this.hint, this.holdHint, this.tour});
 
   final IconData icon;
+  final LookIconData? look;
   final String label;
   final String? value;
   final VoidCallback onTap;
@@ -70,6 +72,7 @@ class TileGrid extends StatelessWidget {
 
   Widget _tile(GymColors gc, LogTile tile) {
     final value = tile.value;
+    final look = tile.look;
     Widget line(String text, TextStyle style) => FittedBox(
         fit: BoxFit.scaleDown,
         alignment: AlignmentDirectional.centerStart,
@@ -89,7 +92,7 @@ class TileGrid extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 13, 10, 12),
           decoration: BoxDecoration(color: color ?? gc.bgRaised, borderRadius: BorderRadius.circular(14)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(tile.icon, size: 21, color: gc.accent),
+            if (look != null) LookIcon(look, size: 23) else Icon(tile.icon, size: 23, color: gc.accent),
             const SizedBox(height: 9),
             line(tile.label, AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
             if (showValues) ...[
@@ -138,13 +141,14 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
       LogTile(PhosphorIconsRegular.forkKnife, t.navFood, open(() {
         fit.goNutritionTab();
         fit.setNutritionDay(day);
-      }), value: fit.showEnergy
+      }), look: LookIcons.bowl, value: fit.showEnergy
           ? (food.isEmpty && food.knows('k')
               ? null
               : '${gapText(groupedInt(fit.energyOf(food.kcal)), food.kcal, !food.knows('k'))} ${fit.energyUnit}')
           : (fit.entriesOn(day).isEmpty ? null : t.foodLoggedCount(fit.entriesOn(day).length))),
       LogTile(PhosphorIconsRegular.drop, sentenceCase(t.waterLabel),
           inSheet ? open(waterSheet) : () => _oneGlass(context, day),
+          look: LookIcons.bottle,
           value: water == 0 ? null : fit.waterLabel(water),
           onHold: inSheet ? null : waterSheet,
           hint: inSheet ? null : t.waterOneMore(fit.waterLabel(fit.activeGoals.glassMl)),
@@ -152,17 +156,21 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
     ],
     LogTile(PhosphorIconsRegular.moon, t.wellSleep,
         open(() => showSleepSheet(context, entry: fit.sleepOn(day), day: day)),
+        look: LookIcons.bed,
         value: hours == null ? null : hoursText(hours)),
     LogTile(mood == null ? PhosphorIconsRegular.smiley : moodIcon(mood.value), t.wellMood,
         open(() => showMoodSheet(context, day)),
+        look: mood == null ? LookIcons.mood : null,
         value: mood == null ? null : moodWord(mood.value)),
     LogTile(PhosphorIconsRegular.scales, sentenceCase(t.weightLabel),
         open(() => showLogBodyweightSheet(context, day: isToday ? null : day)),
+        look: LookIcons.weight,
         value: fit.showWeight
             ? (weight == null ? null : fit.weightLabel(weight.kg))
             : (weights.isEmpty ? null : t.savedShort)),
     LogTile(PhosphorIconsRegular.personSimpleRun, t.logRunSport,
         open(() => isToday ? fit.goRun() : showLogSportSheet(context, day: day)),
+        look: LookIcons.run,
         value: sports.isEmpty ? null : sportName(sports.first),
         tour: inSheet ? 'add-run' : null),
   ];

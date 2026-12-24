@@ -15,6 +15,7 @@ import '../theme/app_theme.dart';
 import '../widgets/calendar_card.dart' show planTitleOn;
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
+import '../widgets/look/look_icon.dart';
 import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
 import 'log_sport_sheet.dart';
@@ -145,7 +146,7 @@ class _DayPickSheetState extends State<_DayPickSheet> {
             _head(gc, t.pickMuscles),
             _wrap([
               for (final m in kMuscles)
-                PickChip(label: t.muscle(m.id), on: _muscles.contains(m.id), onTap: () => _toggle(_muscles, m.id)),
+                PickChip(label: t.muscle(m.id), look: muscleLook(m.id), on: _muscles.contains(m.id), onTap: () => _toggle(_muscles, m.id)),
             ]),
             _head(gc, t.pickSports),
             _wrap([
@@ -153,6 +154,7 @@ class _DayPickSheetState extends State<_DayPickSheet> {
                 PickChip(
                     label: sportName(id),
                     icon: loggableSportIcon(id),
+                    look: sportLook(id),
                     on: _sports.contains(id),
                     onTap: () => _toggle(_sports, id)),
               if (!_allSports)
@@ -238,10 +240,11 @@ class _DayPickSheetState extends State<_DayPickSheet> {
 }
 
 class PickChip extends StatelessWidget {
-  const PickChip({super.key, required this.label, required this.on, required this.onTap, this.icon});
+  const PickChip({super.key, required this.label, required this.on, required this.onTap, this.icon, this.look});
 
   final String label;
   final bool on;
+  final LookIconData? look;
   final VoidCallback onTap;
   final IconData? icon;
 
@@ -250,6 +253,7 @@ class PickChip extends StatelessWidget {
     final gc = context.gc;
     final fg = on ? gc.onEmber : gc.text;
     final lead = on ? PhosphorIconsBold.check : icon;
+    final own = on ? null : look;
     return Semantics(
       button: true,
       selected: on,
@@ -261,7 +265,8 @@ class PickChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(color: on ? gc.ember : gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (lead != null) ...[Icon(lead, size: 16, color: fg), const SizedBox(width: 8)],
+            if (own != null) ...[LookIcon(own, size: 20), const SizedBox(width: 8)]
+            else if (lead != null) ...[Icon(lead, size: 16, color: fg), const SizedBox(width: 8)],
             Flexible(child: Text(label, style: AppTheme.f(14, weight: FontWeight.w700, color: fg))),
           ]),
         ),
