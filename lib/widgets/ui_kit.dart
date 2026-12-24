@@ -24,7 +24,9 @@ ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
     );
 
 class AppSheet extends StatelessWidget {
-  const AppSheet({super.key, required this.children, this.maxHeight = 0.88, this.bottom = 28, this.scroll = true});
+  const AppSheet({super.key, required this.children, this.maxHeight = 0.88, this.bottom = 28, this.scroll = true, this.close = false});
+
+  final bool close;
 
   final List<Widget> children;
   final double maxHeight;
@@ -34,18 +36,35 @@ class AppSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final column = Column(
+    Widget column = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [const SheetHandle(), const SizedBox(height: 16), ...children],
+      children: [if (!close) ...[const SheetHandle(), const SizedBox(height: 16)], ...children],
     );
+    if (scroll) column = SheetScroll(child: column);
+    if (close) {
+      column = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const SizedBox(width: 44),
+          const Expanded(child: SheetHandle()),
+          RoundAction(
+            size: 44,
+            label: MaterialLocalizations.of(context).closeButtonLabel,
+            onTap: () => Navigator.of(context).maybePop(),
+            child: Icon(PhosphorIconsBold.x, size: 16, color: context.gc.textSecondary),
+          ),
+        ]),
+        const SizedBox(height: 6),
+        Flexible(child: column),
+      ]);
+    }
     return Padding(
       padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
       child: Container(
         constraints: BoxConstraints(maxHeight: media.size.height * maxHeight),
         padding: sheetPad(context, bottom: bottom),
         decoration: sheetDecoration(context.gc),
-        child: scroll ? SheetScroll(child: column) : column,
+        child: column,
       ),
     );
   }

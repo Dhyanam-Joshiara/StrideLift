@@ -60,7 +60,7 @@ Future<void> openProgressReport(BuildContext context, ProgressPeriod p) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (sheet) => AppSheet(children: [
+    builder: (sheet) => AppSheet(close: true, children: [
       SheetTitle(reportName(p), subtitle: reportDates(p)),
       const SizedBox(height: 16),
       ...reportSections(sheet, report),
@@ -578,9 +578,10 @@ class _ReportStoryState extends State<ReportStory> {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
             child: Row(children: [
               RoundAction(
-                label: MaterialLocalizations.of(context).backButtonTooltip,
+                size: 44,
+                label: MaterialLocalizations.of(context).closeButtonLabel,
                 onTap: () => Navigator.of(context).pop(),
-                child: Icon(PhosphorIconsBold.caretLeft, size: 17, color: gc.textSecondary),
+                child: Icon(PhosphorIconsBold.x, size: 17, color: gc.textSecondary),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -782,7 +783,7 @@ class _ShareReportState extends State<_ShareReport> {
   }
 
   @override
-  Widget build(BuildContext context) => AppSheet(children: [
+  Widget build(BuildContext context) => AppSheet(close: true, children: [
         Center(
           child: FittedBox(
             fit: BoxFit.scaleDown,
@@ -864,7 +865,7 @@ Future<void> showAllReports(BuildContext context, List<ProgressPeriod> periods) 
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (sheet) => AppSheet(scroll: false, children: [
+      builder: (sheet) => AppSheet(scroll: false, close: true, children: [
         SheetTitle(t.repTitle),
         const SizedBox(height: 10),
         Flexible(
@@ -894,7 +895,7 @@ Future<void> showReportSettings(BuildContext context) => showAppSheet<void>(
                   reports.setShown(kind, !reports.shows(kind));
                 },
               );
-          return AppSheet(children: [
+          return AppSheet(close: true, children: [
             SheetTitle(t.repSetting, subtitle: t.repSettingHint),
             const SizedBox(height: 16),
             OptionGroup([

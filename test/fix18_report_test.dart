@@ -108,4 +108,47 @@ void main() {
     expect(tester.getTopLeft(find.text(t.repCalm)).dy, greaterThan(tester.getTopLeft(find.text(t.repThenNow)).dy));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('weekly, monthly, three month reports and their lists have a close button', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.gamification = false;
+    setAppLanguage('en');
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (var i = 1; i < 120; i += 3) {
+      fit.sessions.add(LoggedSession(shiftDays(todayDate(), -i).add(const Duration(hours: 18)), 1800, [
+        LoggedExercise('EIeI8Vf', 'Barbell Bench Press', 'chest', [LoggedSet(8, 40)]),
+      ]));
+    }
+    fit.sessions.sort((a, b) => a.date.compareTo(b.date));
+    late BuildContext context;
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: Scaffold(body: Builder(builder: (c) {
+      context = c;
+      return const SizedBox();
+    }))));
+    final periods = ProgressReports.instance.periods();
+    final open = <void Function()>[
+      for (final kind in ProgressKind.values) () => openProgressReport(context, periods.firstWhere((p) => p.kind == kind)),
+      () => showAllReports(context, periods),
+      () => showReportSettings(context),
+    ];
+    for (final show in open) {
+      show();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      final close = find.bySemanticsLabel(const DefaultMaterialLocalizations().closeButtonLabel);
+      expect(close, findsOneWidget);
+      expect(tester.getSize(close).height, greaterThanOrEqualTo(44));
+      expect(tester.takeException(), isNull);
+      await tester.tap(close);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(close, findsNothing);
+    }
+  });
 }
