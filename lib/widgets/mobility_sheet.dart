@@ -32,6 +32,8 @@ List<MobilityMove> movesFor(SplitDay work, {required bool warm}) => mobilityFor(
 
 int _minutesOf(List<MobilityMove> moves) => (moves.fold(0, (a, m) => a + m.seconds) / 60).ceil();
 
+int mobilityMinutes(SplitDay work, {required bool warm}) => _minutesOf(movesFor(work, warm: warm));
+
 void showMobilitySheet(BuildContext context, SplitDay work, {required bool warm}) => showAppSheet<void>(
       context: context,
       isScrollControlled: true,

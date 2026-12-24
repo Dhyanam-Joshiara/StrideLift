@@ -1294,23 +1294,21 @@ class RoutinesScreen extends StatelessWidget {
   }
 }
 
-void showTodayPlanMenu(BuildContext context, Routine r) {
-  final gc = context.gc;
+void showTodayPlanMenu(BuildContext context, Routine r, {List<OptionItem> more = const []}) {
   showAppSheet<void>(
     context: context,
+    isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (sheet) => Container(
-      padding: sheetPad(sheet),
-      decoration: sheetDecoration(gc),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    builder: (sheet) => AppSheet(
         children: [
-          const SheetHandle(),
-          const SizedBox(height: 16),
           SheetTitle(fit.routineTitle(r), subtitle: fit.routineSize(r)),
           const SizedBox(height: 14),
           OptionGroup([
+            for (final item in more)
+              OptionItem(item.label, icon: item.icon, detail: item.detail, onTap: () {
+                Navigator.pop(sheet);
+                item.onTap();
+              }),
             if (fit.rotating)
               OptionItem(t.rotationSkip, icon: PhosphorIconsRegular.skipForward, onTap: () {
                 Navigator.pop(sheet);
@@ -1332,7 +1330,6 @@ void showTodayPlanMenu(BuildContext context, Routine r) {
             }),
           ]),
         ],
-      ),
     ),
   );
 }
