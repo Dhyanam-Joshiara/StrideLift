@@ -41,10 +41,11 @@ void _say(BuildContext context, String title, {String? sub, bool ok = true}) {
 void sayRestored(BuildContext context, RestoreOutcome outcome) => switch (outcome) {
       RestoreOutcome.done => _say(context, t.bkDone),
       RestoreOutcome.damaged => _say(context, t.bkDamaged, sub: t.bkUnchanged, ok: false),
-      RestoreOutcome.foreign => _say(context, t.bkForeign, sub: t.bkUnchanged, ok: false),
+      RestoreOutcome.foreign => _say(context, t.bkForeign, sub: t.bkForeignHint, ok: false),
       RestoreOutcome.newer => _say(context, t.bkNewer, sub: t.bkNewerHint, ok: false),
       RestoreOutcome.busy => _say(context, t.bkBusy, sub: t.bkBusyHint, ok: false),
       RestoreOutcome.failed => _say(context, t.bkFailed, sub: t.bkUnchanged, ok: false),
+      RestoreOutcome.full => _say(context, t.bkNoSpace, sub: t.bkNoSpaceHint, ok: false),
     };
 
 Future<bool> bringBackFrom(BuildContext context, String? path) async {

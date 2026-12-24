@@ -25,7 +25,9 @@ import '../widgets/hevy_paste_sheet.dart';
 import '../services/graphics_mode.dart';
 import '../services/alarm_store.dart';
 import '../services/auto_backup.dart';
+import '../services/own_backup_pack.dart' show inspectBackupBytes;
 import '../services/drive_backup.dart';
+import '../services/media_store.dart';
 import '../services/own_backup.dart';
 import '../services/backup_zip.dart';
 import '../services/fit_file.dart';
@@ -1651,7 +1653,7 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _exportCsv(BuildContext context) async {
     if (!fit.hasData) {
-      _snack(context, t.nothingToExport);
+      _note(context, t.nothingToExport);
       return;
     }
     final stamp = DateTime.now().toIso8601String().split('T').first;
@@ -1661,7 +1663,7 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _clearWorkouts(BuildContext context) async {
     if (fit.sessions.isEmpty) {
-      _snack(context, t.clearWorkoutsNone);
+      _note(context, t.clearWorkoutsNone);
       return;
     }
     final ok = await askConfirm(
@@ -1708,6 +1710,7 @@ class SettingsScreen extends StatelessWidget {
     if (!ok) return;
 
     Uint8List? bytes;
+    var full = false;
     try {
       final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
@@ -1717,21 +1720,31 @@ class SettingsScreen extends StatelessWidget {
       if (result == null) return;
       final picked = result.files.single;
       bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
-    } catch (_) {
+    } catch (e) {
+      full = MediaStore.isFull(e);
       bytes = null;
     }
 
     if (!context.mounted) return;
     if (bytes == null) {
-      _snack(context, t.backupFailed);
+      sayRestored(context, full ? RestoreOutcome.full : RestoreOutcome.failed);
       return;
     }
+    final info = inspectBackupBytes(bytes);
+    if (!info.ok) {
+      sayRestored(context, RestoreOutcome.values.byName(info.health.name));
+      return;
+    }
+    MediaStore.full = false;
     final success = looksLikeZip(bytes)
         ? await restoreBackupZip(bytes)
         : fit.importJson(utf8.decode(bytes, allowMalformed: true));
     if (success) AutoBackup.instance.forgetHistory();
-    if (context.mounted) {
-      _snack(context, success ? t.backupImported : t.backupFailed);
+    if (!context.mounted) return;
+    if (success) {
+      _snack(context, t.backupImported);
+    } else {
+      sayRestored(context, MediaStore.full ? RestoreOutcome.full : RestoreOutcome.failed);
     }
   }
 
@@ -1891,14 +1904,14 @@ class SettingsScreen extends StatelessWidget {
       return;
     }
     if (bytes == null) {
-      _snack(context, t.importReadFailed);
+      _warn(context, t.importReadFailed, t.importUnchanged);
       return;
     }
 
     if (RealmDb.looksLikeRealm(bytes)) {
       final parsed = parseGymKeeper(bytes);
       if (parsed == null) {
-        _snack(context, t.importUnknownFormat);
+        _warn(context, t.importUnknownFormat, t.importUnchanged);
         return;
       }
       _applyImport(context, parsed);
@@ -1908,7 +1921,7 @@ class SettingsScreen extends StatelessWidget {
     if (SqliteDb.looksLikeSqlite(bytes)) {
       final parsed = parseFitNotes(bytes) ?? parseFlex(bytes);
       if (parsed == null) {
-        _snack(context, t.importUnknownFormat);
+        _warn(context, t.importUnknownFormat, t.importUnchanged);
         return;
       }
       _applyImport(context, parsed);
@@ -1925,7 +1938,7 @@ class SettingsScreen extends StatelessWidget {
         }
         raw = openGymBackupFromZip(bytes) ?? weightCsvFromZip(bytes);
         if (raw == null) {
-          _snack(context, t.importZipNoWeights);
+          _warn(context, t.importZipNoWeights, t.importUnchanged);
           return;
         }
       } else {
@@ -1936,12 +1949,12 @@ class SettingsScreen extends StatelessWidget {
     }
     if (!context.mounted) return;
     if (raw == null) {
-      _snack(context, t.importReadFailed);
+      _warn(context, t.importReadFailed, t.importUnchanged);
       return;
     }
     final format = detectFormat(raw);
     if (format == ImportFormat.unknown) {
-      _snack(context, t.importUnknownFormat);
+      _warn(context, t.importUnknownFormat, t.importUnchanged);
       return;
     }
     var isLb = fit.isLb;
@@ -1958,7 +1971,7 @@ class SettingsScreen extends StatelessWidget {
     final sessions = fit.importParsedSessions(parsed.sessions);
     final weights = fit.importParsedWeights(parsed.weights);
     if (!context.mounted) return;
-    _snack(context, _importSummary(sessions, weights));
+    (sessions > 0 || weights > 0 ? _snack : _note)(context, _importSummary(sessions, weights));
   }
 
   String _importSummary(int sessions, int weights) {
@@ -1991,7 +2004,7 @@ class SettingsScreen extends StatelessWidget {
     } catch (_) {
       ok = false;
     }
-    if (!ok && context.mounted) _snack(context, t.cantOpenLink);
+    if (!ok && context.mounted) _warn(context, t.cantOpenLink);
   }
 
   Future<void> _addWidget(BuildContext context, String provider) async {
@@ -1999,13 +2012,13 @@ class SettingsScreen extends StatelessWidget {
     try {
       final supported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
       if (!supported) {
-        if (context.mounted) _snack(context, t.pinUnsupported);
+        if (context.mounted) _warn(context, t.pinUnsupported);
         return;
       }
       await HomeWidget.requestPinWidget(
           qualifiedAndroidName: 'com.gymmane.app.$provider');
     } catch (_) {
-      if (context.mounted) _snack(context, t.pinUnsupported);
+      if (context.mounted) _warn(context, t.pinUnsupported);
     }
   }
 
@@ -2346,24 +2359,24 @@ class SettingsScreen extends StatelessWidget {
     }
     if (!context.mounted) return;
     if (path == null) {
-      _snack(context, t.alarmInvalid);
+      _warn(context, t.alarmInvalid, t.alarmKept);
       return;
     }
 
     final dur = await RestAlarm.instance.probeDuration(path);
     if (!context.mounted) return;
     if (dur == null) {
-      _snack(context, t.alarmInvalid);
+      _warn(context, t.alarmInvalid, t.alarmKept);
       return;
     }
     if (dur > AlarmStore.maxDuration) {
-      _snack(context, t.alarmTooLong);
+      _warn(context, t.alarmTooLong, t.alarmKept);
       return;
     }
     final basename = await AlarmStore.importSound(path);
     if (!context.mounted) return;
     if (basename == null) {
-      _snack(context, t.alarmInvalid);
+      _warn(context, t.alarmInvalid, t.alarmKept);
       return;
     }
     final display = _prettyName(name ?? basename);
@@ -2382,6 +2395,14 @@ class SettingsScreen extends StatelessWidget {
 
   void _snack(BuildContext context, String msg) {
     showNotchToast(context, msg, icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
+  }
+
+  void _warn(BuildContext context, String msg, [String? sub]) {
+    showNotchToast(context, msg, subtitle: sub, icon: PhosphorIconsFill.warningCircle, accent: context.gc.danger);
+  }
+
+  void _note(BuildContext context, String msg) {
+    showNotchToast(context, msg, icon: PhosphorIconsFill.info, accent: context.gc.textSecondary);
   }
 }
 

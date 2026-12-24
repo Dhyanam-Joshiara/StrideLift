@@ -2418,3 +2418,8 @@ tipReportsTitle
 tipReportsBody
 tipSpiceTitle
 tipSpiceBody
+bkForeignHint
+bkNoSpace
+bkNoSpaceHint
+importUnchanged
+alarmKept

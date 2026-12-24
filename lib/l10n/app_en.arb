@@ -490,7 +490,7 @@
 
   "resetData": "Delete all my data",
   "resetTitle": "Delete everything?",
-  "resetBody": "Sessions, records, routines, notes and profile. This cannot be undone: export a backup first if you might want it.",
+  "resetBody": "All of it is deleted: workouts, food, sleep, mood, weight, notes, photos and your profile. This cannot be undone, so save a backup first if you might want it.",
   "resetConfirm": "Delete everything",
   "resetDone": "All data deleted",
 
@@ -5930,6 +5930,11 @@
   "tourProfileSettingsBody": "Change units, look and reminders. Under Data you can save a backup and bring it back.",
   "tipsStep": "{at} of {total}",
   "@tipsStep": {"placeholders": {"at": {"type": "int"}, "total": {"type": "int"}}},
+  "bkForeignHint": "Nothing was changed. Choose a file whose name starts with stridelift-backup.",
+  "bkNoSpace": "There is not enough space on your phone",
+  "bkNoSpaceHint": "Nothing was changed. Free some space, then try again.",
+  "importUnchanged": "Nothing was changed. Try another file from your old app.",
+  "alarmKept": "Your alarm sound was not changed. Try another file.",
   "tipsNewTitle": "What's new",
   "tipsNewSub": "Tap one to try it.",
   "tipsTopicStart": "Getting started",
