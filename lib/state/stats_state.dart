@@ -2294,8 +2294,8 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   String goalLabel(String id, double value) =>
       goalKind(id) == PrKind.reps ? t.repCount(value.round()) : weightLabel(value);
 
-  void setExerciseGoal(String id, double target, DateTime? due) {
-    exerciseGoals[id] = (target: target, due: due == null ? null : _dayKey(due));
+  void setExerciseGoal(String id, double target, DateTime? due, {int reps = 1}) {
+    exerciseGoals[id] = (target: target, due: due == null ? null : _dayKey(due), reps: reps, at: todayDate());
     persistNow();
     notifyListeners();
   }

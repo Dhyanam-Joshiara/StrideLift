@@ -161,7 +161,7 @@ abstract class FitCore extends ChangeNotifier {
 
   final Map<String, List<int>> levelShown = {};
 
-  final Map<String, ({double target, DateTime? due})> exerciseGoals = {};
+  final Map<String, LiftGoal> exerciseGoals = {};
 
   final Map<String, int> muscleGoals = {};
 

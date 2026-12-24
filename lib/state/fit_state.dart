@@ -45,9 +45,12 @@ import '../models/progress_shot.dart';
 import '../models/interval_plan.dart';
 import '../models/recovery.dart';
 import '../models/route_track.dart';
+import '../models/beat_last.dart';
 import '../models/best_efforts.dart';
+import '../models/goal_date.dart';
 import '../models/run_details.dart';
 import '../models/run_plan.dart';
+import '../models/run_rival.dart';
 import '../models/split.dart';
 import '../models/wellness.dart';
 import '../models/workout.dart';
@@ -89,6 +92,7 @@ part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
 part 'energy_plan_state.dart';
 part 'fit_core.dart';
+part 'goal_state.dart';
 part 'gym_pass_state.dart';
 part 'health_state.dart';
 part 'library_state.dart';
@@ -118,7 +122,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState, MealLineState, AutoPauseState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState, GoalState, MealLineState, AutoPauseState {
   FitState() {
     setLoad = loadOf;
   }
@@ -268,6 +272,7 @@ class FitState extends FitCore
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
       loadMotivation(data['motivation']);
       loadTraining(data['training']);
+      loadGoals(data['goalDates']);
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
       loadCare(data['care']);
@@ -340,7 +345,12 @@ class FitState extends FitCore
         final g = (v as Map).cast<String, dynamic>();
         final due = (g['d'] as num?)?.toInt();
         return MapEntry(k as String,
-            (target: (g['t'] as num).toDouble(), due: due == null ? null : DateTime.fromMillisecondsSinceEpoch(due)));
+            (
+              target: (g['t'] as num).toDouble(),
+              due: due == null ? null : DateTime.fromMillisecondsSinceEpoch(due),
+              reps: (g['r'] as num?)?.toInt().clamp(0, 100) ?? 1,
+              at: DateTime.tryParse('${g['a']}'),
+            ));
       }));
     muscleGoalAll = ((data['muscleGoal'] as num?)?.toInt() ?? 12).clamp(1, StatsState.muscleGoalMax);
     recoverySpeed = ((data['recoverySpeed'] as num?)?.toInt() ?? 1).clamp(0, 2);
@@ -781,7 +791,8 @@ class FitState extends FitCore
         'levelStay': levelStay.toList(),
         'levelSeen': Map.of(levelSeen),
         'levelShown': Map.of(levelShown),
-        'goals': exerciseGoals.map((k, g) => MapEntry(k, {'t': g.target, if (g.due != null) 'd': g.due!.millisecondsSinceEpoch})),
+        'goals': exerciseGoals.map((k, g) => MapEntry(k, {'t': g.target, if (g.due != null) 'd': g.due!.millisecondsSinceEpoch, if (g.reps != 1) 'r': g.reps, 'a': ?g.at?.toIso8601String()})),
+        'goalDates': ?goalsJson(),
         if (muscleGoalAll != 12) 'muscleGoal': muscleGoalAll,
         if (recoverySpeed != 1) 'recoverySpeed': recoverySpeed,
         if (routeStyle != 0) 'routeStyle': routeStyle,
@@ -1021,6 +1032,7 @@ class FitState extends FitCore
     levelSeen.clear();
     levelShown.clear();
     exerciseGoals.clear();
+    loadGoals(null);
     muscleGoals.clear();
     muscleGoalAll = 12;
     recoverySpeed = 1;
