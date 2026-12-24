@@ -81,7 +81,7 @@ Under the numbers, "See the parts on the body" opens the same picture as on the 
 
 ## The drawings
 
-There are two figures, a man and a woman, each from the front and the back. The app uses the one that fits the sex in the profile. If nobody entered a sex, the large picture asks quietly "Show: Man / Woman". Settings, "How it looks", "Body picture" has the same choice: automatic, man, woman. This choice changes only the picture. It never fills in the profile, so no calculation changes.
+There are two figures, a man and a woman, each from the front and the back. The app uses the one that fits the sex in the profile. If nobody entered a sex, the large picture asks quietly "Show: Man / Woman". "Body picture" in the general settings has the same choice: automatic, man, woman. This choice changes only the picture. It never fills in the profile, so no calculation changes.
 
 Tap the body on an exercise page to open it. The heading says how many parts the muscle has. The list shows each part with its real name and whether the exercise "works most" there, "helps", or gives it "little or no work". Tapping a part on the picture or in the list marks it in both places. Screen readers can choose the parts too.
 
