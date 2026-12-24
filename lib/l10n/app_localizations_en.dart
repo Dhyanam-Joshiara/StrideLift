@@ -3915,6 +3915,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeAutoHint => 'Follows your phone';
 
   @override
+  String get lookDone => 'done';
+
+  @override
+  String get lookNow => 'now';
+
+  @override
+  String get lookOpen => 'to come';
+
+  @override
+  String loadsAutos(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'About as heavy as $n auto-rickshaws.',
+      one: 'About as heavy as 1 auto-rickshaw.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loadsRice(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'About as heavy as $n big bags of rice.',
+      one: 'About as heavy as 1 big bag of rice.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loadsEach(int n) {
+    return 'Each one here is $n.';
+  }
+
+  @override
   String get demoSizeTitle => 'Exercise demo while training';
 
   @override
