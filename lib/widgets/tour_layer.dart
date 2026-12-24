@@ -190,17 +190,21 @@ class _TourLayerState extends State<TourLayer> with WidgetsBindingObserver {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: gc.border),
                   ),
-                  child: SingleChildScrollView(
+                  child: Padding(
                     padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-                      Semantics(
-                        liveRegion: true,
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(tip.title(), style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
-                          const SizedBox(height: 5),
-                          Text(tip.body(),
-                              style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
-                        ]),
+                      Flexible(
+                        child: SingleChildScrollView(
+                          child: Semantics(
+                            liveRegion: true,
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(tip.title(), style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
+                              const SizedBox(height: 5),
+                              Text(tip.body(),
+                                  style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                            ]),
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 10),
                       Row(children: [

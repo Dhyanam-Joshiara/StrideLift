@@ -23,6 +23,7 @@ import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/keep_typed.dart';
 import '../widgets/local_image.dart';
 
 class ExercisesScreen extends StatefulWidget {
@@ -66,7 +67,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     final list = fit.exercisesFiltered;
 
     final pad = MediaQuery.paddingOf(context).top;
-    final searchTop = pad + 12 + 50 + 14;
+    final grown = (MediaQuery.textScalerOf(context).scale(10) / 10 - 1).clamp(0.0, 1.0);
+    final searchTop = pad + 12 + 50 + 14 + grown * 70;
     final chipsTop = searchTop + 48 + 10;
     final contentTop = chipsTop + 34 + 12;
 
@@ -520,7 +522,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(exerciseName(ex),
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
                         const SizedBox(height: 4),
@@ -644,6 +646,7 @@ void showCreateExerciseSheet(BuildContext context,
     isScrollControlled: true,
     backgroundColor: gc.bgRaised,
     shape: sheetShape(gc),
+    keep: true,
     builder: (sheetCtx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(sheetCtx).viewInsets.bottom),
       child: StatefulBuilder(
@@ -682,9 +685,58 @@ void showCreateExerciseSheet(BuildContext context,
             }
           }
 
+          Future<void> save() async {
+            if (busy) return;
+            if (nameCtrl.text.trim().isEmpty) return flagName();
+            busy = true;
+            final steps = stepsCtrl.text.split('\n');
+            final aliases = aliasCtrl.text.split(RegExp(r'[,;\n]'));
+            if (editing != null) {
+              fit.updateCustomExercise(editing.id,
+                  name: nameCtrl.text,
+                  primary: muscle,
+                  equipment: equipment,
+                  difficulty: difficulty,
+                  steps: steps,
+                  mode: mode,
+                  secondary: secondary.toList(),
+                  aliases: aliases,
+                  kind: kind,
+                  detail: canEditDetail ? detail : null);
+              Navigator.pop(sheetCtx);
+              return;
+            }
+            final id = fit.addCustomExercise(
+                name: nameCtrl.text,
+                primary: muscle,
+                equipment: equipment,
+                difficulty: difficulty,
+                steps: steps,
+                mode: mode,
+                secondary: secondary.toList(),
+                aliases: aliases,
+                kind: kind,
+                art: copyOf?.art ?? '',
+                detail: canEditDetail ? detail : null);
+            if (mediaPath != null) {
+              await fit.attachExerciseMedia(id, mediaPath!);
+            }
+            if (!sheetCtx.mounted) return;
+            Navigator.pop(sheetCtx);
+            if (onCreated != null) {
+              onCreated(id);
+            } else {
+              fit.openExercise(id);
+            }
+          }
+
           final nameLine = BorderSide(color: nameMissing ? gc.danger : gc.border, width: nameMissing ? 1.5 : 1);
           final nameFocusLine = BorderSide(color: nameMissing ? gc.danger : gc.accent, width: nameMissing ? 1.5 : 1);
-          return ConstrainedBox(
+          return KeepTyped(
+            watch: [nameCtrl, stepsCtrl, aliasCtrl],
+            read: () => [nameCtrl.text, stepsCtrl.text, aliasCtrl.text, mediaPath ?? ''].join('|'),
+            onSave: save,
+            child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetCtx).height * 0.88),
             child: SafeArea(
             child: SheetScroll(
@@ -1114,57 +1166,12 @@ void showCreateExerciseSheet(BuildContext context,
                           ]),
                   ),
                   const SizedBox(height: 20),
-                  PrimaryButton(
-                    label: editing == null ? t.addExercise : t.saveChanges,
-                    onTap: () async {
-                      if (busy) return;
-                      if (nameCtrl.text.trim().isEmpty) return flagName();
-                      busy = true;
-                      final steps = stepsCtrl.text.split('\n');
-                      final aliases = aliasCtrl.text.split(RegExp(r'[,;\n]'));
-                      if (editing != null) {
-                        fit.updateCustomExercise(editing.id,
-                            name: nameCtrl.text,
-                            primary: muscle,
-                            equipment: equipment,
-                            difficulty: difficulty,
-                            steps: steps,
-                            mode: mode,
-                            secondary: secondary.toList(),
-                            aliases: aliases,
-                            kind: kind,
-                            detail: canEditDetail ? detail : null);
-                        Navigator.pop(sheetCtx);
-                        return;
-                      }
-                      final id = fit.addCustomExercise(
-                          name: nameCtrl.text,
-                          primary: muscle,
-                          equipment: equipment,
-                          difficulty: difficulty,
-                          steps: steps,
-                          mode: mode,
-                          secondary: secondary.toList(),
-                          aliases: aliases,
-                          kind: kind,
-                          art: copyOf?.art ?? '',
-                          detail: canEditDetail ? detail : null);
-                      if (mediaPath != null) {
-                        await fit.attachExerciseMedia(id, mediaPath!);
-                      }
-                      if (!sheetCtx.mounted) return;
-                      Navigator.pop(sheetCtx);
-                      if (onCreated != null) {
-                        onCreated(id);
-                      } else {
-                        fit.openExercise(id);
-                      }
-                    },
-                  ),
+                  PrimaryButton(label: editing == null ? t.addExercise : t.saveChanges, onTap: save),
                 ],
               ),
             ),
-          ));
+          )),
+          );
         },
       ),
     ),

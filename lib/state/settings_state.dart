@@ -577,11 +577,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   bool get festive => festiveOn && festiveSeasonOf(seasonNow()) != null;
 
-  static const textSizes = ['small', 'normal', 'large'];
+  static const textSizes = ['small', 'normal', 'large', 'xlarge'];
 
   double get textFactor => switch (textSize) {
         'small' => 0.9,
-        'large' => 1.12,
+        'large' => 1.2,
+        'xlarge' => 1.4,
         _ => 1.0,
       };
 

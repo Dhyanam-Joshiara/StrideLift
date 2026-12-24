@@ -250,7 +250,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
 
   Widget _stepper(GymColors gc, String label, Widget control) => Row(children: [
         Expanded(child: Text(label, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text))),
-        control,
+        StepName(label, child: control),
       ]);
 
   Widget _askPage(GymColors gc) {

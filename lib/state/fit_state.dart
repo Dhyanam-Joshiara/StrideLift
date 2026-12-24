@@ -1367,10 +1367,11 @@ class FitState extends FitCore
             if (matchExerciseByName(entry.name) case final e? when fitsHere(e) && withoutBarbell(e) != null) e.id,
       }.length;
 
-  int applyTemplate(ProgramTemplate template, {bool? schedule, bool easy = false}) {
-    final planWasEmpty = schedule ?? (weeklyPlan.isEmpty && splitId.isEmpty);
-    var made = 0;
-    final sameDay = <String, String>{};
+  List<({String name, List<int> weekdays, List<(Exercise, ProgramExercise)> moves, List<List<String>> ladders})> templateWorkouts(
+      ProgramTemplate template,
+      {bool easy = false}) {
+    final out = <({String name, List<int> weekdays, List<(Exercise, ProgramExercise)> moves, List<List<String>> ladders})>[];
+    final same = <String, List<int>>{};
     for (final day in template.days) {
       final resolved = <(Exercise, ProgramExercise)>[];
       final seen = <String>{};
@@ -1385,15 +1386,76 @@ class FitState extends FitCore
       if (resolved.isEmpty) continue;
       final key =
           '${day.name}|${resolved.map((e) => '${e.$1.id}:${e.$2.sets}:${e.$2.reps}:${e.$2.repsMax}:${e.$2.sec}:${e.$2.rest}:${e.$2.superset}').join(',')}';
-      final twin = sameDay[key];
+      final twin = same[key];
       if (twin != null) {
-        if (planWasEmpty && day.weekday != null) weeklyPlan[day.weekday!] = twin;
+        if (day.weekday != null) twin.add(day.weekday!);
         continue;
       }
-      final id = createRoutine(day.name);
-      sameDay[key] = id;
+      final weekdays = [?day.weekday];
+      same[key] = weekdays;
+      out.add((name: day.name, weekdays: weekdays, moves: resolved, ladders: day.ladders));
+    }
+    return out;
+  }
+
+  String _freeRoutineName(String name) {
+    final taken = {for (final r in routines) r.name};
+    var out = name;
+    for (var n = 2; taken.contains(out); n++) {
+      out = '$name $n';
+    }
+    return out;
+  }
+
+  VoidCallback planUndo() {
+    final had = {for (final r in routines) r.id};
+    final week = Map.of(weeklyPlan);
+    final extras = {for (final e in planExtras.entries) e.key: List.of(e.value)};
+    final turning = rotation;
+    final planId = currentPlanId;
+    final plans = List.of(savedPlans);
+    final split = splitId;
+    final splitDays = Map.of(splitWeek);
+    final dates = Map.of(splitDates);
+    final moves = {for (final e in planMoves.entries) e.key: List.of(e.value)};
+    return () {
+      for (final id in [for (final r in routines) if (!had.contains(r.id)) r.id]) {
+        deleteRoutine(id);
+      }
+      weeklyPlan
+        ..clear()
+        ..addAll(week);
+      planExtras
+        ..clear()
+        ..addAll(extras);
+      rotation = turning;
+      currentPlanId = planId;
+      savedPlans
+        ..clear()
+        ..addAll(plans);
+      splitId = split;
+      splitWeek
+        ..clear()
+        ..addAll(splitDays);
+      splitDates
+        ..clear()
+        ..addAll(dates);
+      planMoves
+        ..clear()
+        ..addAll(moves);
+      persistNow();
+      syncTrainReminder();
+      notifyListeners();
+    };
+  }
+
+  int applyTemplate(ProgramTemplate template, {bool? schedule, bool easy = false}) {
+    final planWasEmpty = schedule ?? (weeklyPlan.isEmpty && splitId.isEmpty);
+    var made = 0;
+    for (final workout in templateWorkouts(template, easy: easy)) {
+      final id = createRoutine(_freeRoutineName(workout.name));
       setRoutineGroup(id, template.name);
-      for (final (ex, entry) in resolved) {
+      for (final (ex, entry) in workout.moves) {
         toggleRoutineExercise(id, ex.id);
         if (entry.hasPlan) {
           setPlannedSets(
@@ -1411,15 +1473,20 @@ class FitState extends FitCore
         if (entry.superset) toggleChain(id, ex.id);
         if (entry.note.isNotEmpty) setRoutineExerciseNote(id, ex.id, entry.note);
       }
-      for (final ladder in day.ladders) {
+      final ids = {for (final m in workout.moves) m.$1.id};
+      for (final ladder in workout.ladders) {
         for (final stepId in ladder) {
-          if (seen.contains(stepId)) {
+          if (ids.contains(stepId)) {
             setLadder(id, stepId, ladder);
             break;
           }
         }
       }
-      if (planWasEmpty && day.weekday != null) weeklyPlan[day.weekday!] = id;
+      if (planWasEmpty) {
+        for (final day in workout.weekdays) {
+          weeklyPlan[day] = id;
+        }
+      }
       made++;
     }
     if (made == 0) return 0;
@@ -1826,6 +1893,7 @@ class FitState extends FitCore
 
   bool handleBack() {
     if (route == 'plan' && (planBack?.call() ?? false)) return true;
+    if (route == 'note-edit' && (noteBack?.call() ?? false)) return true;
     switch (route) {
       case 'exercise-detail':
         closeExerciseDetail();

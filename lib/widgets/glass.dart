@@ -70,6 +70,7 @@ Future<T?> showAppSheet<T>({
   bool enableDrag = true,
   bool useSafeArea = false,
   double maxWidth = 600,
+  bool keep = false,
 }) {
   final nav = Navigator.of(context);
   final desk = DesktopScope.wideFor(MediaQuery.sizeOf(context).width);
@@ -84,7 +85,7 @@ Future<T?> showAppSheet<T>({
     shape: desk ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)) : shape,
     floating: desk,
     isDismissible: isDismissible,
-    enableDrag: enableDrag,
+    enableDrag: enableDrag && !keep,
     useSafeArea: useSafeArea,
     constraints: desk ? BoxConstraints(maxWidth: maxWidth) : null,
     modalBarrierColor: Colors.black.withValues(alpha: 0.38),

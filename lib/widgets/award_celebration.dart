@@ -118,7 +118,7 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
     final size = MediaQuery.sizeOf(context);
     final medal = math.min(math.min(size.width * 0.72, 300.0), size.height * 0.3);
 
-    return Material(
+    return BlockSemantics(child: Material(
           type: MaterialType.transparency,
           child: Stack(
             clipBehavior: Clip.none,
@@ -254,7 +254,7 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
               ),
             ],
           ),
-        );
+        ));
   }
 
   Widget _fade(double from, double to, Widget child) {
@@ -301,7 +301,7 @@ class _AwardSummaryState extends State<AwardSummary> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final ids = widget.ids.take(_shown).toList();
-    return Material(
+    return BlockSemantics(child: Material(
       color: gc.pageBg,
       child: SafeArea(
         child: Padding(
@@ -365,7 +365,7 @@ class _AwardSummaryState extends State<AwardSummary> {
           ]),
         ),
       ),
-    );
+    ));
   }
 }
 

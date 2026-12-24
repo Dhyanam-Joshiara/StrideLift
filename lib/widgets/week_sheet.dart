@@ -131,7 +131,7 @@ Future<void> showWeekSheet(BuildContext context, {DateTime? from, VoidCallback? 
     builder: (sheet) {
       final gc = sheet.gc;
       final planned = week.from == last ? weekPlanned() : const <(String, String)>[];
-      return AppSheet(children: [
+      return AppSheet(close: true, children: [
         SheetTitle(t.wkTitle, subtitle: '${t.shortDate(week.from)} - ${t.shortDate(shiftDays(week.from, 6))}'),
         const SizedBox(height: 18),
         for (final row in weekRows(week)) _row(gc, row.$1, row.$2, row.$3),

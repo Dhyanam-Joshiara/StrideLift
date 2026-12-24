@@ -60,7 +60,7 @@ Future<void> openProgressReport(BuildContext context, ProgressPeriod p) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (sheet) => AppSheet(children: [
+    builder: (sheet) => AppSheet(close: true, children: [
       SheetTitle(reportName(p), subtitle: reportDates(p)),
       const SizedBox(height: 16),
       ...reportSections(sheet, report),
@@ -149,8 +149,16 @@ List<Widget> _totals(BuildContext context, ProgressReport r, {bool headline = fa
     if (r.seconds >= 60 && !headline) _row(gc, t.repTime, weekTime(r.seconds), _timeDiff(r)),
     if (!month && r.activeDays > 0) _row(gc, t.repActiveDays, '${r.activeDays}'),
     if (r.runs > 0 && !ran) _row(gc, t.repRuns, r.runKm > 0 ? '${r.runs} · ${fit.distanceLabel(r.runKm)}' : '${r.runs}'),
-    if (r.weeksInARow >= 2) _row(gc, t.repInARow, '${r.weeksInARow}'),
-    if (r.quieter) _words(gc, month ? t.repQuieterMonth : t.repQuieter),
+    if (r.weeksInARow >= 2) _row(gc, t.repInARow, '${r.weeksInARow}', r.passed > 0 ? t.repPassUsed(r.passed) : null),
+  ];
+}
+
+List<Widget> _calm(BuildContext context, ProgressReport r) {
+  if (!r.quieter && !r.calmer) return const [];
+  final pace = r.pace;
+  final good = r.best != null || r.lifts.isNotEmpty || (pace != null && pace.now < pace.then);
+  return [
+    _words(context.gc, !r.quieter || good ? t.repCalm : (r.period.kind == ProgressKind.monthly ? t.repQuieterMonth : t.repQuieter)),
   ];
 }
 
@@ -160,6 +168,7 @@ List<Widget> _perTime(BuildContext context, ProgressReport r, double chart) => [
         CountBars(
           height: chart,
           values: r.buckets,
+          openLast: r.lastBarOpen,
           labels: [
             for (final d in r.bucketStarts)
               r.period.months > 3 ? t.repMonthName(t.monthName(d.month), '${d.year}') : t.shortDate(d),
@@ -272,6 +281,7 @@ List<Widget> reportSections(BuildContext context, ProgressReport r) {
       if (r.sleep case final h?) _row(gc, t.repSleep, weekTime((h * 60).round() * 60)),
       if (r.foodDays > 0 && r.workouts == 0) _row(gc, t.repFoodDays, '${r.foodDays}'),
       ..._perTime(context, r, 112),
+      ..._calm(context, r),
     ];
   }
   return [
@@ -282,6 +292,7 @@ List<Widget> reportSections(BuildContext context, ProgressReport r) {
     ..._weightLine(context, r, 140),
     ..._balance(context, r),
     ..._daily(context, r),
+    ..._calm(context, r),
     ..._next(context, r),
   ];
 }
@@ -353,7 +364,7 @@ List<Widget> storyBlocks(BuildContext context, ProgressReport r, double room) {
       _weightLine(context, r, chart),
       _balance(context, r),
       _daily(context, r),
-      _next(context, r),
+      [..._calm(context, r), ..._next(context, r)],
     ])
       if (part.isNotEmpty) card(part),
   ];
@@ -456,7 +467,9 @@ Widget _muscleBar(GymColors gc, String name, int sets, int most) => MergeSemanti
     );
 
 class CountBars extends StatelessWidget {
-  const CountBars({super.key, required this.values, required this.labels, this.height = 112});
+  const CountBars({super.key, required this.values, required this.labels, this.height = 112, this.openLast = false});
+
+  final bool openLast;
 
   final double height;
 
@@ -468,8 +481,9 @@ class CountBars extends StatelessWidget {
     final gc = context.gc;
     final most = values.fold(1, math.max);
     final small = AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary);
+    final names = [for (final (i, l) in labels.indexed) openLast && i == labels.length - 1 ? t.repNotFull(l) : l];
     return Semantics(
-      label: [for (var i = 0; i < values.length; i++) '${labels[i]}: ${values[i]}'].join(', '),
+      label: [for (var i = 0; i < values.length; i++) '${names[i]}: ${values[i]}'].join(', '),
       child: ExcludeSemantics(
         child: MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.3,
@@ -490,7 +504,10 @@ class CountBars extends StatelessWidget {
                           child: Container(
                             height: 2 + (height - 32) * values[i] / most,
                             decoration: BoxDecoration(
-                              color: values[i] == 0 ? gc.bgRaised2 : gc.accent,
+                              color: values[i] == 0
+                                  ? gc.bgRaised2
+                                  : (openLast && i == values.length - 1 ? gc.accent.withValues(alpha: 0.3) : gc.accent),
+                              border: openLast && i == values.length - 1 && values[i] > 0 ? Border.all(color: gc.accent) : null,
                               borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
                             ),
                           ),
@@ -502,8 +519,9 @@ class CountBars extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text(labels.first, style: small),
-              if (labels.length > 1) Text(labels.last, style: small),
+              Flexible(child: Text(names.first, style: small)),
+              const SizedBox(width: 8),
+              if (labels.length > 1) Flexible(child: Text(names.last, style: small, textAlign: TextAlign.end)),
             ]),
           ]),
         ),
@@ -560,9 +578,10 @@ class _ReportStoryState extends State<ReportStory> {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
             child: Row(children: [
               RoundAction(
-                label: MaterialLocalizations.of(context).backButtonTooltip,
+                size: 44,
+                label: MaterialLocalizations.of(context).closeButtonLabel,
                 onTap: () => Navigator.of(context).pop(),
-                child: Icon(PhosphorIconsBold.caretLeft, size: 17, color: gc.textSecondary),
+                child: Icon(PhosphorIconsBold.x, size: 17, color: gc.textSecondary),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -764,7 +783,7 @@ class _ShareReportState extends State<_ShareReport> {
   }
 
   @override
-  Widget build(BuildContext context) => AppSheet(children: [
+  Widget build(BuildContext context) => AppSheet(close: true, children: [
         Center(
           child: FittedBox(
             fit: BoxFit.scaleDown,
@@ -846,7 +865,7 @@ Future<void> showAllReports(BuildContext context, List<ProgressPeriod> periods) 
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (sheet) => AppSheet(scroll: false, children: [
+      builder: (sheet) => AppSheet(scroll: false, close: true, children: [
         SheetTitle(t.repTitle),
         const SizedBox(height: 10),
         Flexible(
@@ -876,7 +895,7 @@ Future<void> showReportSettings(BuildContext context) => showAppSheet<void>(
                   reports.setShown(kind, !reports.shows(kind));
                 },
               );
-          return AppSheet(children: [
+          return AppSheet(close: true, children: [
             SheetTitle(t.repSetting, subtitle: t.repSettingHint),
             const SizedBox(height: 16),
             OptionGroup([

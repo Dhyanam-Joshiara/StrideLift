@@ -33,7 +33,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 ## Findings of the new user test of 1.8.0
 
-Two testers, four imaginary people, 23 December 2026. No crash. **The owner picked all of them on 24 December. They are being fixed now.**
+Two testers, four imaginary people, 23 December 2026. No crash. **The owner picked all of them on 24 December. All are fixed.** F29 is done for the words the testers listed.
 
 | # | What | How bad |
 |---|---|---|
@@ -82,6 +82,10 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | Body weight switched off in Food disappears from Food and reports only. Hidden by My plan for a health reason, it disappears everywhere | Tidying one page should not remove data from another |
+| 24 Dec 2026 | A calorie goal needs sex, age, height and weight | Otherwise it would rest on invented values |
+| 24 Dec 2026 | After a pain note, own progression rules wait too | Safety before a plan |
+| 24 Dec 2026 | Text size follows the phone up to 1.6 times | Older people could not read the app |
 | 24 Dec 2026 | All 32 findings are fixed before 1.8.0 is published | Picked by the owner |
 | 23 Dec 2026 | Only one hint at a time in a workout: first the weight, then the missing part | Two cards at once are too much between sets |
 | 23 Dec 2026 | A part trained in the last 7 days is not called missing. Three times "Not now" means two quiet weeks | Helpful, not nagging |
@@ -123,8 +127,12 @@ Found, but not decided or not solved yet.
 | O8 | Limit | Some spice values are estimates: mixes are calculated from typical recipes, and a few values come from product labels or a related spice. Sources are in `tools/indian_foods/spices_sources.tsv` | 1.8.0 |
 | O12 | Check | Backups on a real phone: does Android bring the copy back after reinstalling from a file, does "Keep app data" show on Samsung, does the file picker open in the right folder, and Android 7 to 9 | 1.8.0 |
 | O13 | Limit | Backup files have no password. Anyone who can open the phone's files can read them | 1.8.0 |
+| O16 | Limit | Values for pickles, namkeen, bhujia, rusk, tinda, parwal, methi and amla were read from summaries, not from the official tables | 1.8.0 |
+| O17 | Change | My plan's own questions still show calories when a person hid them without a health reason | 1.8.0 |
+| O18 | Change | The watch adds ready-made plans without the question about barbells. The watch was never tested | 1.8.0 |
+| O19 | Change | Long exercise and routine names still end in "..." in some narrow cards | 1.8.0 |
+| O20 | Change | The small home-screen widget and the watch tile show 0 percent or a goal of 4 when no weekly goal is set | 1.8.0 |
 | O14 | Change | Rack Pull is listed under the front of the thigh and Step-down under the calf. Both look wrong | 1.8.0 |
-| O15 | Change | The older colour circles in the share editor have no name for screen readers | 1.8.0 |
 | O11 | Limit | The studies behind the weight hints were read as summaries only. The full texts could not be opened | 1.8.0 |
 | O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |

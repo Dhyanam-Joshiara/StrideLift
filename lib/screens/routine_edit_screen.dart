@@ -1686,7 +1686,6 @@ class _BodyMapState extends State<_BodyMap> {
               width: 320,
               child: Center(
                 child: BodyMap(
-                  onToggle: (_) {},
                   selected: const {},
                   sets: fit.routineMuscleSets(widget.routine),
                 ),

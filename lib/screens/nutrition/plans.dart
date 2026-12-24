@@ -427,7 +427,7 @@ class _PlanEditorState extends State<_PlanEditor> {
     final n = fit.logPlanDay(_plan);
     HapticFeedback.lightImpact();
     showNotchToast(context, n > 0 ? t.planLogged(n) : t.planNothingToLog,
-        icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
+        icon: n > 0 ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.info, accent: n > 0 ? context.gc.sage : context.gc.textSecondary);
   }
 
   Widget _item(GymColors gc, FoodEntry e) => Padding(

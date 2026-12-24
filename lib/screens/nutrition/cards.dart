@@ -1551,6 +1551,7 @@ Future<void> showSupplementEditor(BuildContext context, {Supplement? supp, Strin
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      keep: true,
       builder: (_) => _SupplementEditor(supp: supp, name: name),
     );
 
@@ -1742,31 +1743,40 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_name, _amount, _stock], read: () => [_photo, _name.text, _amount.text, _stock.text].join('|'), onSave: _save, canSave: () => _name.text.trim().isNotEmpty, child: _form(context));
+
+  Widget _form(BuildContext context) {
     final gc = context.gc;
     Widget option(String photo) {
       final selected = photo == _photo;
-      return Pressable(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          setState(() => _photo = photo);
-        },
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          width: 64,
-          height: 64,
-          padding: const EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            color: gc.bgRaised2,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: selected ? gc.accent : gc.border, width: selected ? 2 : 1),
+      final at = [..._suppPresets].indexOf(photo);
+      return Semantics(
+        button: true,
+        selected: selected,
+        label: at < 0 ? t.suppPhoto : '${t.suppPhoto} ${at + 1}',
+        child: Pressable(
+          onTap: () {
+            HapticFeedback.selectionClick();
+            setState(() => _photo = photo);
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            width: 64,
+            height: 64,
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: gc.bgRaised2,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: selected ? gc.accent : gc.border, width: selected ? 2 : 1),
+            ),
+            child: FoodSticker(photo: photo, name: '', size: 50, tilt: false, shadow: false),
           ),
-          child: FoodSticker(photo: photo, name: '', size: 50, tilt: false, shadow: false),
         ),
       );
     }
 
-    Widget part(String value, VoidCallback dec, VoidCallback inc) => StepperControl(
+    Widget part(String name, String value, VoidCallback dec, VoidCallback inc) => StepperControl(
+          name: name,
           value: value,
           minWidth: 40,
           btnSize: 34,
@@ -1801,7 +1811,10 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
             option(widget.supp!.photo),
             const SizedBox(width: 10),
           ],
-          Pressable(
+          Semantics(
+            button: true,
+            label: t.memoCamera,
+            child: Pressable(
             onTap: _working ? () {} : _pick,
             child: Container(
               width: 64,
@@ -1816,7 +1829,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
                           width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.2, color: gc.accent)))
                   : Icon(PhosphorIconsRegular.camera, size: 22, color: gc.accent),
             ),
-          ),
+          )),
         ]),
       ),
       if (_draft != null) ...[
@@ -1894,7 +1907,13 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
                     return Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 3),
-                        child: Pressable(
+                        child: Semantics(
+                          button: true,
+                          toggled: on,
+                          label: t.weekday(d),
+                          excludeSemantics: true,
+                          onTap: () => setState(() => _days ^= 1 << d),
+                          child: Pressable(
                           scale: 0.92,
                           onTap: () {
                             HapticFeedback.selectionClick();
@@ -1911,7 +1930,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
                             child: Text(t.weekdayInitial(d),
                                 style: AppTheme.f(13.5, weight: FontWeight.w800, color: on ? gc.onEmber : gc.textSecondary)),
                           ),
-                        ),
+                        )),
                       ),
                     );
                   }),
@@ -1922,7 +1941,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(t.suppEveryLead, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
                 const SizedBox(width: 10),
-                part('$_every', () => setState(() => _every = math.max(2, _every - 1)),
+                part(t.suppEveryShort, '$_every', () => setState(() => _every = math.max(2, _every - 1)),
                     () => setState(() => _every = math.min(60, _every + 1))),
                 const SizedBox(width: 10),
                 Text(t.suppEveryTail(_every), style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
@@ -1952,13 +1971,13 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
             : Padding(
                 padding: const EdgeInsets.only(top: 14),
                 child: Directionality(textDirection: TextDirection.ltr, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  part((at ~/ 60).toString().padLeft(2, '0'), () => setState(() => _at = (at - 60 + 1440) % 1440),
+                  part(t.stepHours, (at ~/ 60).toString().padLeft(2, '0'), () => setState(() => _at = (at - 60 + 1440) % 1440),
                       () => setState(() => _at = (at + 60) % 1440)),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: Text(':', style: AppTheme.f(24, weight: FontWeight.w700, color: gc.textTertiary)),
                   ),
-                  part((at % 60).toString().padLeft(2, '0'), () => setState(() => _at = (at - 5 + 1440) % 1440),
+                  part(t.stepMinutes, (at % 60).toString().padLeft(2, '0'), () => setState(() => _at = (at - 5 + 1440) % 1440),
                       () => setState(() => _at = (at + 5) % 1440)),
                 ])),
               ),

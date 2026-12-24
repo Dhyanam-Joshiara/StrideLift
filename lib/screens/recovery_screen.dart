@@ -17,6 +17,7 @@ import '../widgets/recovery_art.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/keep_typed.dart';
 import '../widgets/when_row.dart';
 import 'recovery_player.dart';
 
@@ -265,14 +266,14 @@ class _KindCard extends StatelessWidget {
             SizedBox(height: 58, child: RecoveryArt(kind)),
             const SizedBox(height: 14),
             Text(recoveryKindName(kind),
-                maxLines: 1,
+                maxLines: scale > 1.2 ? 3 : 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
             const SizedBox(height: 2),
             SizedBox(
-              height: 31 * scale,
+              height: (scale > 1.2 ? 46.5 : 31) * scale,
               child: Text(recoveryKindDesc(kind),
-                  maxLines: 2,
+                  maxLines: scale > 1.2 ? 3 : 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
             ),
@@ -396,6 +397,7 @@ Future<void> showRecoverySheet(BuildContext context, String kind, {RecoveryEntry
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
+    keep: true,
     builder: (_) => _RecoverySheet(kind: live?.kind ?? kind, entry: entry),
   );
 }
@@ -736,7 +738,9 @@ class _RecoverySheetState extends State<_RecoverySheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_note], read: () => _mode == _Mode.setup ? _note.text : widget.entry?.note ?? '', child: _page(context));
+
+  Widget _page(BuildContext context) {
     final gc = context.gc;
     final body = switch (_mode) {
       _Mode.setup => _setup(gc),

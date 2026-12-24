@@ -239,7 +239,7 @@ abstract class AppLocalizations {
   /// No description provided for @volume.
   ///
   /// In en, this message translates to:
-  /// **'VOLUME'**
+  /// **'TOTAL LIFTED'**
   String get volume;
 
   /// No description provided for @setsToday.
@@ -659,7 +659,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetHintStats.
   ///
   /// In en, this message translates to:
-  /// **'Streak, volume and sessions this week'**
+  /// **'Streak, total lifted and sessions this week'**
   String get widgetHintStats;
 
   /// No description provided for @widgetHintBody.
@@ -809,7 +809,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstTime.
   ///
   /// In en, this message translates to:
-  /// **'First time logged'**
+  /// **'First time you did this workout'**
   String get firstTime;
 
   /// No description provided for @prCount.
@@ -1301,7 +1301,7 @@ abstract class AppLocalizations {
   /// No description provided for @heatHigh.
   ///
   /// In en, this message translates to:
-  /// **'Full volume'**
+  /// **'Most'**
   String get heatHigh;
 
   /// No description provided for @muscleMapEmpty.
@@ -2375,7 +2375,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareVolumeLabel.
   ///
   /// In en, this message translates to:
-  /// **'VOLUME'**
+  /// **'TOTAL LIFTED'**
   String get shareVolumeLabel;
 
   /// No description provided for @restForExercise.
@@ -2603,7 +2603,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetBody.
   ///
   /// In en, this message translates to:
-  /// **'Sessions, records, routines, notes and profile. This cannot be undone: export a backup first if you might want it.'**
+  /// **'All of it is deleted: workouts, food, sleep, mood, weight, notes, photos and your profile. This cannot be undone, so save a backup first if you might want it.'**
   String get resetBody;
 
   /// No description provided for @resetConfirm.
@@ -2855,7 +2855,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportBackup.
   ///
   /// In en, this message translates to:
-  /// **'Export backup (ZIP)'**
+  /// **'Save a backup file'**
   String get exportBackup;
 
   /// No description provided for @importBackup.
@@ -3833,7 +3833,7 @@ abstract class AppLocalizations {
   /// No description provided for @mathInsideWhy.
   ///
   /// In en, this message translates to:
-  /// **'Volume, records and streaks come from your own sets. Nothing here is decoration.'**
+  /// **'Totals, records and streaks come from your own sets. Nothing here is decoration.'**
   String get mathInsideWhy;
 
   /// No description provided for @aboutToolsTitle.
@@ -4541,7 +4541,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplStronglifts.
   ///
   /// In en, this message translates to:
-  /// **'Two workouts, five sets of five, alternating.'**
+  /// **'Five sets of five. The two workouts take turns.'**
   String get tplStronglifts;
 
   /// No description provided for @tplStartingstrength.
@@ -6935,13 +6935,13 @@ abstract class AppLocalizations {
   /// No description provided for @setTypeNormalInfo.
   ///
   /// In en, this message translates to:
-  /// **'A regular set. It counts toward your volume and records.'**
+  /// **'A regular set. It counts toward total lifted and records.'**
   String get setTypeNormalInfo;
 
   /// No description provided for @setTypeWarmupInfo.
   ///
   /// In en, this message translates to:
-  /// **'Light sets to get ready. They don\'t count toward volume or records.'**
+  /// **'Light sets to get ready. They don\'t count toward total lifted or records.'**
   String get setTypeWarmupInfo;
 
   /// No description provided for @setTypeDropInfo.
@@ -7076,6 +7076,270 @@ abstract class AppLocalizations {
   /// **'The same again is a good plan today.'**
   String get hintSame;
 
+  /// No description provided for @hintPain.
+  ///
+  /// In en, this message translates to:
+  /// **'You wrote about pain last time. Go lighter, or swap this exercise. Stop if it hurts.'**
+  String get hintPain;
+
+  /// No description provided for @hintGoLighter.
+  ///
+  /// In en, this message translates to:
+  /// **'Go lighter'**
+  String get hintGoLighter;
+
+  /// No description provided for @hintDoFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer reps'**
+  String get hintDoFewer;
+
+  /// No description provided for @hintFirstUpMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try {kg} for the first set, about {reps} reps. The other sets as last time.'**
+  String hintFirstUpMixed(String kg, int reps);
+
+  /// No description provided for @hintMoreRepsMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your weights and try one or two more reps.'**
+  String get hintMoreRepsMixed;
+
+  /// No description provided for @hintLighterMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Take one step less weight in every set today.'**
+  String get hintLighterMixed;
+
+  /// No description provided for @hintBackMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back. Start lighter in every set and see how it feels.'**
+  String get hintBackMixed;
+
+  /// No description provided for @hintShortFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} × {reps}, then {base}'**
+  String hintShortFirst(String kg, int reps, String base);
+
+  /// No description provided for @hintShortSet.
+  ///
+  /// In en, this message translates to:
+  /// **'First set: {kg} × {reps}'**
+  String hintShortSet(String kg, int reps);
+
+  /// No description provided for @hintShortAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} × {reps} in every set'**
+  String hintShortAll(String kg, int reps);
+
+  /// No description provided for @hintShortReps.
+  ///
+  /// In en, this message translates to:
+  /// **'1 or 2 more reps'**
+  String get hintShortReps;
+
+  /// No description provided for @hintShortSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as last time'**
+  String get hintShortSame;
+
+  /// No description provided for @hintShortLighter.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighter today: {kg}'**
+  String hintShortLighter(String kg);
+
+  /// No description provided for @hintShortLighterMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'One step lighter today'**
+  String get hintShortLighterMixed;
+
+  /// No description provided for @hintShortFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'2 reps fewer in each set'**
+  String get hintShortFewer;
+
+  /// No description provided for @hintShortBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back: {kg}'**
+  String hintShortBack(String kg);
+
+  /// No description provided for @hintShortBackEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back: start easy'**
+  String get hintShortBackEasy;
+
+  /// No description provided for @hintShortPain.
+  ///
+  /// In en, this message translates to:
+  /// **'You wrote about pain last time'**
+  String get hintShortPain;
+
+  /// No description provided for @slimEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy?'**
+  String get slimEnergy;
+
+  /// No description provided for @slimWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm up'**
+  String get slimWarm;
+
+  /// No description provided for @slimAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'1 added'**
+  String get slimAdded;
+
+  /// No description provided for @broughtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Added from last time'**
+  String get broughtTitle;
+
+  /// No description provided for @leftSlim.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done last time: {names}'**
+  String leftSlim(String names);
+
+  /// No description provided for @lighterAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Went lighter in set {n}?'**
+  String lighterAsk(int n);
+
+  /// No description provided for @lighterAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Even lighter in set {n}?'**
+  String lighterAskAgain(int n);
+
+  /// No description provided for @helpAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Took more help in set {n}?'**
+  String helpAsk(int n);
+
+  /// No description provided for @partCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'A lighter part cannot be heavier than {kg}'**
+  String partCapped(String kg);
+
+  /// No description provided for @partCappedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This part needs at least {kg} of help'**
+  String partCappedHelp(String kg);
+
+  /// No description provided for @exerciseDone.
+  ///
+  /// In en, this message translates to:
+  /// **'This exercise is done'**
+  String get exerciseDone;
+
+  /// No description provided for @tickAllExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick all {n} exercises as done'**
+  String tickAllExercises(int n);
+
+  /// No description provided for @tickedExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} exercises ticked'**
+  String tickedExercises(int n);
+
+  /// No description provided for @finishAskOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish this workout?'**
+  String get finishAskOpen;
+
+  /// No description provided for @finishAllSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Save the {n} set as done} other{Save all {n} sets as done}}'**
+  String finishAllSets(int n);
+
+  /// No description provided for @finishOtherSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Save the other set as done too} other{Save the other {n} sets as done too}}'**
+  String finishOtherSets(int n);
+
+  /// No description provided for @finishUntouched.
+  ///
+  /// In en, this message translates to:
+  /// **'That includes {names}, where nothing is ticked.'**
+  String finishUntouched(String names);
+
+  /// No description provided for @heroFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first workout'**
+  String get heroFirst;
+
+  /// No description provided for @heroFirstMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} easy moves for the whole body, no equipment'**
+  String heroFirstMoves(int n);
+
+  /// No description provided for @heroFirstStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout {n} of 3'**
+  String heroFirstStep(int n);
+
+  /// No description provided for @heroNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal suggestions'**
+  String get heroNormal;
+
+  /// No description provided for @easyPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New to barbells?'**
+  String get easyPlanTitle;
+
+  /// No description provided for @easyPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan uses barbells. You can start with dumbbells and machines instead. The moves stay the same.'**
+  String get easyPlanBody;
+
+  /// No description provided for @easyPlanYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Use dumbbells and machines'**
+  String get easyPlanYes;
+
+  /// No description provided for @easyPlanNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the barbells'**
+  String get easyPlanNo;
+
+  /// No description provided for @factTryShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{You did {n} rep} other{You did {n} reps}} with {kg} last time. A few more reps with less weight first will help.'**
+  String factTryShort(int n, String kg);
+
   /// No description provided for @hintLighter.
   ///
   /// In en, this message translates to:
@@ -7085,13 +7349,13 @@ abstract class AppLocalizations {
   /// No description provided for @hintFewer.
   ///
   /// In en, this message translates to:
-  /// **'Keep the weight and do a few reps less today.'**
+  /// **'Keep the weight and do 2 reps fewer in each set today.'**
   String get hintFewer;
 
   /// No description provided for @hintFewerBody.
   ///
   /// In en, this message translates to:
-  /// **'Do a few reps less today.'**
+  /// **'Do 2 reps fewer in each set today.'**
   String get hintFewerBody;
 
   /// No description provided for @hintBack.
@@ -7103,7 +7367,7 @@ abstract class AppLocalizations {
   /// No description provided for @hintBackReps.
   ///
   /// In en, this message translates to:
-  /// **'Welcome back. Do a few reps less and see how it feels.'**
+  /// **'Welcome back. Do fewer reps and see how it feels.'**
   String get hintBackReps;
 
   /// No description provided for @hintRuleSame.
@@ -7271,7 +7535,7 @@ abstract class AppLocalizations {
   /// No description provided for @factTryAgain.
   ///
   /// In en, this message translates to:
-  /// **'You did {n} reps with {kg} last time. Aim for one more.'**
+  /// **'{n, plural, one{You did {n} rep} other{You did {n} reps}} with {kg} last time. Aim for one more.'**
   String factTryAgain(String kg, int n);
 
   /// No description provided for @factTwoTries.
@@ -8093,7 +8357,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeWeekStatsHint.
   ///
   /// In en, this message translates to:
-  /// **'Volume, sets and PRs of the week'**
+  /// **'Total lifted, sets and records of the week'**
   String get homeWeekStatsHint;
 
   /// No description provided for @stepsSetting.
@@ -10709,7 +10973,7 @@ abstract class AppLocalizations {
   /// No description provided for @epHideNumbers.
   ///
   /// In en, this message translates to:
-  /// **'Hide calories and weight on Food'**
+  /// **'Hide calories and weight in the app'**
   String get epHideNumbers;
 
   /// No description provided for @epHideNumbersHint.
@@ -12113,7 +12377,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutSub.
   ///
   /// In en, this message translates to:
-  /// **'What it is, and what it will never be.'**
+  /// **'What it does today.'**
   String get nutritionAboutSub;
 
   /// No description provided for @nutritionAboutWhatTitle.
@@ -12125,19 +12389,19 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutWhat.
   ///
   /// In en, this message translates to:
-  /// **'A simple way to log meals, water, protein and supplements right next to your workouts. StrideLift is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
+  /// **'A simple way to log meals, water and supplements next to your workouts. The numbers are estimates, not medical advice.'**
   String get nutritionAboutWhat;
 
   /// No description provided for @nutritionAboutScanTitle.
   ///
   /// In en, this message translates to:
-  /// **'No scanning, ever'**
+  /// **'No barcode scanner yet'**
   String get nutritionAboutScanTitle;
 
   /// No description provided for @nutritionAboutScan.
   ///
   /// In en, this message translates to:
-  /// **'Scanning a barcode and having every detail filled in for you would be handy. But it needs the internet and a huge online food database, and what you eat ends up on someone else\'s servers. That data shows when you eat, what you eat and how you look after your body, and it can be used for advertising or passed on to big companies. That\'s why there\'s no scanner, and there won\'t be one.'**
+  /// **'You pick food from the list in the app, make your own food, or type the numbers. There is no barcode scanner in this version.'**
   String get nutritionAboutScan;
 
   /// No description provided for @nutritionAboutLocalTitle.
@@ -12149,7 +12413,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutLocal.
   ///
   /// In en, this message translates to:
-  /// **'More than 500 foods with photos come inside the app. You can add your own, change their photos and edit their values. It all stays on your phone and in your own backups.'**
+  /// **'Hundreds of foods come inside the app, many with photos. You can add your own and change their values. What you log stays on your phone and in your own backups.'**
   String get nutritionAboutLocal;
 
   /// No description provided for @nutritionAboutBetaTitle.
@@ -12167,7 +12431,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionAboutBeta.
   ///
   /// In en, this message translates to:
-  /// **'If you miss something, suggest it on GitHub. Just not scanning or a bigger food database: besides your privacy, it would make the app much heavier. Don\'t need Nutrition? Turn it off in Settings and your data stays.'**
+  /// **'Missing a food or a feature? Tell us. Don\'t need the Food page? Turn it off in Settings and your data stays.'**
   String get nutritionAboutBeta;
 
   /// No description provided for @nutritionAboutSuggest.
@@ -12613,6 +12877,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear meal'**
   String get mealClear;
+
+  /// No description provided for @savedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedShort;
+
+  /// No description provided for @fastCareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting is resting'**
+  String get fastCareTitle;
+
+  /// No description provided for @fastCareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular meals do you more good right now. Your earlier fasts are still saved.'**
+  String get fastCareBody;
+
+  /// No description provided for @fastAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you asked your doctor?'**
+  String get fastAskTitle;
+
+  /// No description provided for @fastAskPregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting during pregnancy is not safe for everyone. Please ask your doctor or midwife first.'**
+  String get fastAskPregnant;
+
+  /// No description provided for @fastAskDiabetes.
+  ///
+  /// In en, this message translates to:
+  /// **'With diabetes, fasting can make your blood sugar drop too low. Please ask your doctor first.'**
+  String get fastAskDiabetes;
+
+  /// No description provided for @fastAskYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it is fine for me'**
+  String get fastAskYes;
+
+  /// No description provided for @widgetEnergyHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories are hidden in the app'**
+  String get widgetEnergyHidden;
+
+  /// No description provided for @foodLoggedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 food logged} other{{count} foods logged}}'**
+  String foodLoggedCount(int count);
+
+  /// No description provided for @dishOneServing.
+  ///
+  /// In en, this message translates to:
+  /// **'1 serving'**
+  String get dishOneServing;
+
+  /// No description provided for @dishServings.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} servings'**
+  String dishServings(String n);
+
+  /// No description provided for @dishMakes.
+  ///
+  /// In en, this message translates to:
+  /// **'How many servings does it make?'**
+  String get dishMakes;
+
+  /// No description provided for @dishMakesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Count everyone who eats from the pot. You log one serving at a time.'**
+  String get dishMakesHint;
+
+  /// No description provided for @dishFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients for {servings}'**
+  String dishFor(String servings);
+
+  /// No description provided for @dishSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'One serving has about {mg} mg of sodium. The daily guideline is 2,000 mg (WHO).'**
+  String dishSodium(String mg);
+
+  /// No description provided for @spoonTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaspoon'**
+  String get spoonTea;
+
+  /// No description provided for @spoonTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablespoon'**
+  String get spoonTable;
 
   /// No description provided for @mealCleared.
   ///
@@ -17399,7 +17765,7 @@ abstract class AppLocalizations {
   /// No description provided for @clearWorkoutsBody.
   ///
   /// In en, this message translates to:
-  /// **'Your history, records and medals go. Routines, exercises, photos, measurements, nutrition and settings stay. Export a backup first if you might want them back.'**
+  /// **'Your history, records and medals go. Routines, exercises, photos, measurements, nutrition and settings stay. Save a backup file first if you might want them back.'**
   String get clearWorkoutsBody;
 
   /// No description provided for @clearWorkoutsConfirm.
@@ -18035,7 +18401,7 @@ abstract class AppLocalizations {
   /// No description provided for @tuneTitle.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s volume'**
+  /// **'Sets today'**
   String get tuneTitle;
 
   /// No description provided for @tuneHint.
@@ -18185,7 +18551,7 @@ abstract class AppLocalizations {
   /// No description provided for @recapTimeKicker.
   ///
   /// In en, this message translates to:
-  /// **'Time under the bar'**
+  /// **'Training time'**
   String get recapTimeKicker;
 
   /// No description provided for @recapLongest.
@@ -19145,7 +19511,7 @@ abstract class AppLocalizations {
   /// No description provided for @mealAiRow.
   ///
   /// In en, this message translates to:
-  /// **'Ask an AI'**
+  /// **'Get numbers from an AI app'**
   String get mealAiRow;
 
   /// No description provided for @mealAiRowHint.
@@ -20075,7 +20441,7 @@ abstract class AppLocalizations {
   /// No description provided for @pairSettingHint.
   ///
   /// In en, this message translates to:
-  /// **'Log the weight of one. Volume counts both.'**
+  /// **'Log the weight of one. Total lifted counts both.'**
   String get pairSettingHint;
 
   /// No description provided for @helpCommon.
@@ -20165,7 +20531,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpPairA.
   ///
   /// In en, this message translates to:
-  /// **'One. Turn on “{pair}” in the exercise’s settings and the volume counts both.'**
+  /// **'One. Turn on “{pair}” in the exercise’s settings and total lifted counts both.'**
   String helpPairA(String pair);
 
   /// No description provided for @helpKeepQ.
@@ -21197,7 +21563,7 @@ abstract class AppLocalizations {
   /// No description provided for @bodyLoadSettingHint.
   ///
   /// In en, this message translates to:
-  /// **'Volume uses your body weight that day plus the added weight (minus the help on assisted ones). Records still use the added weight.'**
+  /// **'Total lifted uses your body weight that day plus the added weight (minus the help on assisted ones). Records still use the added weight.'**
   String get bodyLoadSettingHint;
 
   /// No description provided for @lengthUnitsLabel.
@@ -21431,7 +21797,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionCopyDay.
   ///
   /// In en, this message translates to:
-  /// **'Copy the day'**
+  /// **'Copy as text'**
   String get nutritionCopyDay;
 
   /// No description provided for @nutritionCopyFood.
@@ -21599,7 +21965,7 @@ abstract class AppLocalizations {
   /// No description provided for @trendVolume.
   ///
   /// In en, this message translates to:
-  /// **'Volume'**
+  /// **'Total lifted'**
   String get trendVolume;
 
   /// No description provided for @trendTotalReps.
@@ -22943,19 +23309,19 @@ abstract class AppLocalizations {
   /// No description provided for @detailTargetDeltoidAnterior.
   ///
   /// In en, this message translates to:
-  /// **'Anterior deltoid'**
+  /// **'Front of the shoulder (anterior deltoid)'**
   String get detailTargetDeltoidAnterior;
 
   /// No description provided for @detailTargetDeltoidLateral.
   ///
   /// In en, this message translates to:
-  /// **'Lateral deltoid'**
+  /// **'Side of the shoulder (lateral deltoid)'**
   String get detailTargetDeltoidLateral;
 
   /// No description provided for @detailTargetDeltoidPosterior.
   ///
   /// In en, this message translates to:
-  /// **'Posterior deltoid'**
+  /// **'Back of the shoulder (posterior deltoid)'**
   String get detailTargetDeltoidPosterior;
 
   /// No description provided for @detailTargetTrapeziusUpper.
@@ -23045,19 +23411,19 @@ abstract class AppLocalizations {
   /// No description provided for @detailTargetBicepsBrachii.
   ///
   /// In en, this message translates to:
-  /// **'Biceps brachii'**
+  /// **'Front of the arm (biceps)'**
   String get detailTargetBicepsBrachii;
 
   /// No description provided for @detailTargetBicepsBrachiiLong.
   ///
   /// In en, this message translates to:
-  /// **'Biceps brachii (long head)'**
+  /// **'Front of the arm (biceps, long head)'**
   String get detailTargetBicepsBrachiiLong;
 
   /// No description provided for @detailTargetBicepsBrachiiShort.
   ///
   /// In en, this message translates to:
-  /// **'Biceps brachii (short head)'**
+  /// **'Front of the arm (biceps, short head)'**
   String get detailTargetBicepsBrachiiShort;
 
   /// No description provided for @detailTargetBrachialis.
@@ -23075,25 +23441,25 @@ abstract class AppLocalizations {
   /// No description provided for @detailTargetTricepsBrachii.
   ///
   /// In en, this message translates to:
-  /// **'Triceps brachii'**
+  /// **'Back of the arm (triceps)'**
   String get detailTargetTricepsBrachii;
 
   /// No description provided for @detailTargetTricepsBrachiiLong.
   ///
   /// In en, this message translates to:
-  /// **'Triceps brachii (long head)'**
+  /// **'Back of the arm (triceps, long head)'**
   String get detailTargetTricepsBrachiiLong;
 
   /// No description provided for @detailTargetTricepsBrachiiLateral.
   ///
   /// In en, this message translates to:
-  /// **'Triceps brachii (lateral head)'**
+  /// **'Back of the arm (triceps, outer head)'**
   String get detailTargetTricepsBrachiiLateral;
 
   /// No description provided for @detailTargetTricepsBrachiiMedial.
   ///
   /// In en, this message translates to:
-  /// **'Triceps brachii (medial head)'**
+  /// **'Back of the arm (triceps, inner head)'**
   String get detailTargetTricepsBrachiiMedial;
 
   /// No description provided for @detailTargetAnconeus.
@@ -25873,6 +26239,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How well did you sleep?'**
   String get wellQuality;
+
+  /// No description provided for @finishHeadlineFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first workout is done'**
+  String get finishHeadlineFirst;
+
+  /// No description provided for @sameAsLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as last time'**
+  String get sameAsLast;
+
+  /// No description provided for @sportPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sport first.'**
+  String get sportPickFirst;
+
+  /// No description provided for @lengthHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get lengthHours;
+
+  /// No description provided for @lengthMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get lengthMinutes;
+
+  /// No description provided for @lengthSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds'**
+  String get lengthSeconds;
+
+  /// No description provided for @toolNeedsFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in what is not set to see your result.'**
+  String get toolNeedsFacts;
+
+  /// No description provided for @noWeeklyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'No weekly goal yet'**
+  String get noWeeklyGoal;
+
+  /// No description provided for @setGoalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Set goal'**
+  String get setGoalShort;
+
+  /// No description provided for @notSetYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSetYet;
+
+  /// No description provided for @weightCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check that number'**
+  String get weightCheckTitle;
+
+  /// No description provided for @weightRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Body weight must be between {low} and {high}.'**
+  String weightRange(String low, String high);
+
+  /// No description provided for @rpDoneOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Done on {day}'**
+  String rpDoneOn(String day);
+
+  /// No description provided for @sleepRatedBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get sleepRatedBad;
+
+  /// No description provided for @coachBadNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Rough night'**
+  String get coachBadNight;
+
+  /// No description provided for @coachSleptFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} of sleep'**
+  String coachSleptFor(String time);
+
+  /// No description provided for @coachSleptBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} of sleep, not a calm night'**
+  String coachSleptBroken(String time);
+
+  /// No description provided for @factBadNight.
+  ///
+  /// In en, this message translates to:
+  /// **'You rated last night\'s sleep {rating}.'**
+  String factBadNight(String rating);
 
   /// No description provided for @wellNote.
   ///
@@ -30038,6 +30512,210 @@ abstract class AppLocalizations {
   /// **'{at} of {total}'**
   String tipsStep(int at, int total);
 
+  /// No description provided for @textSizeXLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large'**
+  String get textSizeXLarge;
+
+  /// No description provided for @stickerLookN.
+  ///
+  /// In en, this message translates to:
+  /// **'Look {n}'**
+  String stickerLookN(int n);
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get colorWhite;
+
+  /// No description provided for @colorBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get colorBlack;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get colorYellow;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// No description provided for @colorCream.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream'**
+  String get colorCream;
+
+  /// No description provided for @colorOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own colour'**
+  String get colorOwn;
+
+  /// No description provided for @stepHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour'**
+  String get stepHours;
+
+  /// No description provided for @stepMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get stepMinutes;
+
+  /// No description provided for @stepLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {what}'**
+  String stepLess(String what);
+
+  /// No description provided for @stepMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More {what}'**
+  String stepMore(String what);
+
+  /// No description provided for @partThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets per part, this week'**
+  String get partThisWeek;
+
+  /// No description provided for @partLast30.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets per part, last 30 days'**
+  String get partLast30;
+
+  /// No description provided for @keepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your changes?'**
+  String get keepTitle;
+
+  /// No description provided for @keepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you typed is not saved yet.'**
+  String get keepBody;
+
+  /// No description provided for @keepDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw away'**
+  String get keepDrop;
+
+  /// No description provided for @keepWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep writing'**
+  String get keepWriting;
+
+  /// No description provided for @planShape.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 workout} other{{n} workouts}}, {d, plural, =1{1 day a week} other{{d} days a week}}'**
+  String planShape(int n, int d);
+
+  /// No description provided for @planWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 workout} other{{n} workouts}}'**
+  String planWorkouts(int n);
+
+  /// No description provided for @planNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'You need: {list}'**
+  String planNeeds(String list);
+
+  /// No description provided for @planAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this plan'**
+  String get planAdd;
+
+  /// No description provided for @repPassUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{A rest pass covered 1 week} other{Rest passes covered {n} weeks}}'**
+  String repPassUsed(int n);
+
+  /// No description provided for @repCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Some weeks were calmer than others. What you did still counts.'**
+  String get repCalm;
+
+  /// No description provided for @repNotFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}, not full yet'**
+  String repNotFull(String month);
+
+  /// No description provided for @recapInKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'In {month} you trained'**
+  String recapInKicker(String month);
+
+  /// No description provided for @recapFreshIn.
+  ///
+  /// In en, this message translates to:
+  /// **'First time in {month}'**
+  String recapFreshIn(String month);
+
+  /// No description provided for @recapForgotIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out in {month}: {muscle}'**
+  String recapForgotIn(String month, String muscle);
+
+  /// No description provided for @bkForeignHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Choose a file whose name starts with stridelift-backup.'**
+  String get bkForeignHint;
+
+  /// No description provided for @bkNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough space on your phone'**
+  String get bkNoSpace;
+
+  /// No description provided for @bkNoSpaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Free some space, then try again.'**
+  String get bkNoSpaceHint;
+
+  /// No description provided for @importUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try another file from your old app.'**
+  String get importUnchanged;
+
+  /// No description provided for @alarmKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Your alarm sound was not changed. Try another file.'**
+  String get alarmKept;
+
   /// No description provided for @tipsNewTitle.
   ///
   /// In en, this message translates to:
@@ -30353,7 +31031,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipFirstBody.
   ///
   /// In en, this message translates to:
-  /// **'Press Start and answer \"Never\". You get five easy moves and light weights.'**
+  /// **'Press Start and answer \"Never\". You get five easy moves without equipment.'**
   String get tipFirstBody;
 
   /// No description provided for @tipThaliTitle.

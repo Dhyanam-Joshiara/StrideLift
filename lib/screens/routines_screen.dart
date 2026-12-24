@@ -15,7 +15,6 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
-import '../widgets/easy_plan_ask.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
@@ -23,6 +22,7 @@ import '../widgets/routine_folder.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
+import 'template_sheet.dart';
 import 'circuit_screen.dart';
 import 'plan_import_sheet.dart';
 import 'split_screen.dart';
@@ -527,25 +527,7 @@ class RoutinesScreen extends StatelessWidget {
       BuildContext context, GymColors gc, BuildContext sheet, ProgramTemplate template) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () async {
-        final easy = await askEasyPlan(sheet, template);
-        if (easy == null || !sheet.mounted) return;
-        bool? schedule;
-        if ((fit.splitId.isNotEmpty || fit.routinesRunWeek) && template.days.any((d) => d.weekday != null)) {
-          schedule = await confirmNewWeek(sheet);
-          if (!sheet.mounted) return;
-          if (schedule) {
-            fit.clearHandDates();
-            fit.stopSplit();
-            fit.stopRoutineWeek();
-          }
-        }
-        final made = fit.applyTemplate(template, schedule: schedule, easy: easy);
-        Navigator.pop(sheet);
-        if (made == 0 || !context.mounted) return;
-        showNotchToast(context, t.templateAdded(made),
-            subtitle: template.name, icon: PhosphorIconsFill.stack, accent: context.gc.sage);
-      },
+      onTap: () => showTemplateLook(context, template, onAdded: () => Navigator.pop(sheet)),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
@@ -572,13 +554,13 @@ class RoutinesScreen extends StatelessWidget {
                   Text(t.templateBlurb(template.id),
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                   const SizedBox(height: 4),
-                  Text(const {'stronglifts', 'startingstrength'}.contains(template.id) ? t.programAlternate : t.dayCount(template.days.length),
+                  Text(templateShape(template),
                       style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
                 ],
               ),
             ),
             const SizedBox(width: 8),
-            Icon(PhosphorIconsRegular.plus, size: 16, color: gc.textSecondary),
+            Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textSecondary),
           ],
         ),
       ),
@@ -1210,7 +1192,8 @@ class RoutinesScreen extends StatelessWidget {
 
   Widget _folders(BuildContext context, List<Routine> list) {
     return LayoutBuilder(builder: (context, box) {
-      final n = (box.maxWidth / 250).floor().clamp(2, 4);
+      final least = MediaQuery.textScalerOf(context).scale(10) > 13 && box.maxWidth < 460 ? 1 : 2;
+      final n = (box.maxWidth / 250).floor().clamp(least, 4);
       return Column(children: [
         for (var i = 0; i < list.length; i += n)
           Padding(

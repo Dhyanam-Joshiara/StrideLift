@@ -10,6 +10,11 @@ class MediaStore {
 
   static String? _dir;
 
+  static bool full = false;
+
+  static bool isFull(Object e) =>
+      e is FileSystemException && (e.osError?.errorCode == 28 || '${e.osError?.message}'.contains('No space')) || '$e'.contains('ENOSPC');
+
   static Future<void> init() async {
     try {
       final docs = await getApplicationDocumentsDirectory();
@@ -59,7 +64,8 @@ class MediaStore {
       final base = _newName(exerciseId, ext);
       await File('$_dir/$base').writeAsBytes(bytes, flush: true);
       return base;
-    } catch (_) {
+    } catch (e) {
+      if (isFull(e)) full = true;
       return null;
     }
   }

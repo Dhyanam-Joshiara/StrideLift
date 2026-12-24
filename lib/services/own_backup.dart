@@ -18,7 +18,7 @@ import 'media_store.dart';
 import 'own_backup_pack.dart';
 import 'run_tracker.dart';
 
-enum RestoreOutcome { done, damaged, foreign, newer, busy, failed }
+enum RestoreOutcome { done, damaged, foreign, newer, busy, failed, full }
 
 class BackupCopy {
   const BackupCopy(this.name, this.at, {this.path, this.size = 0, this.photos = false});
@@ -494,6 +494,7 @@ class OwnBackup extends ChangeNotifier {
     restoring = true;
     notifyListeners();
     var ok = false;
+    MediaStore.full = false;
     try {
       final head = await File(path).openRead(0, 5).expand((b) => b).toList();
       ok = looksLikeZip(Uint8List.fromList(head))
@@ -501,6 +502,7 @@ class OwnBackup extends ChangeNotifier {
           : fit.importJson(await File(path).readAsString());
     } catch (e) {
       debugPrint('Restore failed: $e');
+      if (MediaStore.isFull(e)) MediaStore.full = true;
     }
     if (ok) {
       if (!fit.onboarded) fit.completeOnboarding();
@@ -518,7 +520,11 @@ class OwnBackup extends ChangeNotifier {
     }
     restoring = false;
     _save();
-    return ok ? RestoreOutcome.done : RestoreOutcome.failed;
+    return ok
+        ? RestoreOutcome.done
+        : MediaStore.full
+            ? RestoreOutcome.full
+            : RestoreOutcome.failed;
   }
 
   Future<File?> _keepBefore() async {

@@ -12,6 +12,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
+import '../widgets/keep_typed.dart';
 import '../widgets/note_folder.dart';
 import '../widgets/note_kit.dart';
 import '../widgets/ui_kit.dart';
@@ -39,9 +40,42 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
   bool _saved = false;
 
   bool get _canSave => _text.text.trim().isNotEmpty;
+  late final String _start = _state();
+  bool _asking = false;
+
+  String _state() => [_text.text, _kind.name, '$_date', _exerciseId, _folder, '$_pinned', ..._media, for (final l in _links) '${l.name} ${l.url}'].join('|');
+
+  @override
+  void initState() {
+    super.initState();
+    _start;
+    fit.noteBack = _leave;
+  }
+
+  bool _leave() {
+    if (_saved || _state() == _start) return false;
+    _ask();
+    return true;
+  }
+
+  Future<void> _ask() async {
+    if (_asking) return;
+    _asking = true;
+    FocusManager.instance.primaryFocus?.unfocus();
+    final choice = await askKeep(context, canSave: _canSave);
+    _asking = false;
+    if (!mounted) return;
+    if (choice == KeepChoice.drop) fit.closeNoteEditor();
+    if (choice == KeepChoice.save) _save();
+  }
+
+  void _back() {
+    if (!_leave()) fit.closeNoteEditor();
+  }
 
   @override
   void dispose() {
+    if (fit.noteBack == _leave) fit.noteBack = null;
     for (final name in _added) {
       if (!_saved || !_media.contains(name)) MediaStore.delete(name);
     }
@@ -134,7 +168,7 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               child: ScreenHeader(
                 title: _note == null ? t.newNote : t.editNote,
-                onBack: fit.closeNoteEditor,
+                onBack: _back,
                 actions: [
                   if (_note != null)
                     RoundAction(

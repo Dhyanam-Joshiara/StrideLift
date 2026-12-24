@@ -204,6 +204,8 @@ class _TrainScreenState extends State<TrainScreen> {
             borderRadius: BorderRadius.circular(16),
           ),
           child: Semantics(
+            container: true,
+            explicitChildNodes: true,
             label: t.trainBody,
             child: BodyMap(
             selected: fit.selectedMuscles.toSet(),

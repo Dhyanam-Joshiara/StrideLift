@@ -10,29 +10,40 @@ The app now thinks along with you, and your data survives removing the app.
 2. **Less weight inside one set.** 10 kg x 8, then 8 kg x 4, saved as one set.
 3. **The missing part.** When the back of your shoulder or your upper chest got no work, the app can offer an exercise for it, now or next time. [How it works](MUSCLE_PARTS.md)
 4. The workouts the app builds cover all parts of a muscle.
-5. Beginners are no longer offered a barbell.
+5. Beginners are no longer offered a barbell, and can add ready-made plans with dumbbells and machines instead.
+6. **Pain comes first.** After a note about pain the app offers less weight or another exercise, and never talks about records.
+7. All sets stay in sight, logging a past workout goes one exercise at a time, and Finish saves only what you ticked.
+8. Ready-made plans can be looked at before adding, and undone.
 
 **Your data**
 
-6. **Automatic backups**, once a day and after each workout, in the folder Documents, StrideLift. They stay when the app is removed. [How it works](BACKUPS.md)
-7. After installing again, the app offers your data back, or you choose the file.
-8. Bringing data back checks the file and saves what you have first.
+9. **Automatic backups**, once a day and after each workout, in the folder Documents, StrideLift. They stay when the app is removed. [How it works](BACKUPS.md)
+10. After installing again, the app offers your data back, or you choose the file.
+11. Bringing data back checks the file and saves what you have first. A wrong file is explained in plain words.
+12. Typed notes and forms are no longer lost by going back.
 
 **Looking back**
 
-9. **Progress reports** every week and month, and after 3, 6, 9 and 12 months. Find them all under My reports on Progress. [How it works](REPORTS.md)
-10. **By muscle**: a share picture where every muscle group has its own colour.
-11. Body drawings are in the middle, and front and back have the same size.
+13. **Progress reports** every week and month, and after 3, 6, 9 and 12 months. Find them all under My reports on Progress. [How it works](REPORTS.md)
+14. **By muscle**: a share picture where every muscle group has its own colour.
+15. Body drawings are in the middle, and front and back have the same size.
 
 **Food**
 
-12. 41 new ingredients: masalas, spices, dals and other kitchen basics. Search works with namak, jeera, haldi and more.
-13. Add spices to your own dish with one tap.
+16. 74 more foods: masalas, spices, dals, lauki, karela, achar and other everyday Indian foods. Search works with namak, jeera, haldi and more.
+17. Your own dish is one line in the diary, with servings. Spices are added with one tap.
+18. Cooked food comes first in search, "uncooked" is in the name of raw food.
+19. "Clear meal" can be undone.
+20. If you hide calories, they are hidden everywhere.
 
 **Getting to know the app**
 
-14. A short tour for Food, the + button, Progress and Profile. See them again any time under Tips.
-15. The app is in English for now. The other languages are kept for later.
+21. A short tour for Food, the + button, Progress and Profile. See them again any time under Tips.
+22. Nothing is made up about you. What you did not tell is "Not set".
+23. Sleep advice listens to how you slept, not only to how long.
+24. Type the time of a run to the second.
+25. Much larger text, and better support for screen readers.
+26. The app is in English for now. The other languages are kept for later.
 
 ## 1.7.0
 

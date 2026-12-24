@@ -249,6 +249,7 @@ class _RecapScreenState extends State<RecapScreen> {
   bool _busy = false;
 
   String get _month => _recap.year ? '${_recap.month.year}' : t.monthInline(_recap.month.month);
+  bool get _past => !_recap.year && (_recap.month.year != todayDate().year || _recap.month.month != todayDate().month);
   String get _prevMonth => _prev.year ? '${_prev.month.year}' : t.monthInline(_prev.month.month);
 
   @override
@@ -500,13 +501,7 @@ class _RecapScreenState extends State<RecapScreen> {
         _Page.workouts => _WorkoutsPage(
             recap: _recap,
             tone: tone,
-            kicker: _kicker(
-                _recap.year
-                    ? t.recapYearWorkoutsKicker
-                    : _recap.month == DateTime(todayDate().year, todayDate().month)
-                        ? t.recapWorkoutsKicker
-                        : t.recapMonthKicker(t.monthName(_recap.month.month)),
-                tone),
+            kicker: _kicker(_recap.year ? t.recapYearWorkoutsKicker : (_past ? t.recapInKicker(_month) : t.recapWorkoutsKicker), tone),
             versus: _versus(gc, tone, _recap.workouts.toDouble(), _prev.workouts.toDouble(), (v) => '${v.round()}'),
             notes: [
               if (_recap.year && _recap.months.fold(0, math.max) >= 2)
@@ -728,7 +723,7 @@ class _RecapScreenState extends State<RecapScreen> {
     final exs = [for (final id in _extras.fresh) ?fit.exerciseById(id)];
     final shown = exs.take(6).toList();
     return _bottom([
-      _kicker(_recap.year ? t.recapYearFreshKicker : t.recapFreshKicker, tone),
+      _kicker(_recap.year ? t.recapYearFreshKicker : (_past ? t.recapFreshIn(_month) : t.recapFreshKicker), tone),
       const SizedBox(height: 6),
       Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
         _Count(exs.length.toDouble(), style: _num(112, gc.text), duration: 900),
@@ -887,7 +882,7 @@ class _RecapScreenState extends State<RecapScreen> {
           format: (v) => t.setCount(v.round())),
       if (_extras.forgot case final m?) ...[
         const SizedBox(height: 6),
-        _line(gc, t.recapForgot(muscleLabel(m)), delay: 1000),
+        _line(gc, _past ? t.recapForgotIn(_month, muscleLabel(m)) : t.recapForgot(muscleLabel(m)), delay: 1000),
       ],
       const SizedBox(height: 30),
     ]);

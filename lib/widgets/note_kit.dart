@@ -154,7 +154,8 @@ class NoteCalendar extends StatelessWidget {
             borderRadius: BorderRadius.circular(11),
             border: Border.all(color: on ? gc.ember : Colors.transparent),
           ),
-          child: Column(
+          child: FittedBox(fit: BoxFit.scaleDown, child: Column(
+            mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text('${day.day}',
@@ -169,6 +170,7 @@ class NoteCalendar extends StatelessWidget {
               SizedBox(
                 height: 5,
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     for (final k in kinds.take(3)) ...[
@@ -186,7 +188,7 @@ class NoteCalendar extends StatelessWidget {
                 ),
               ),
             ],
-          ),
+          )),
         ),
       ),
     );

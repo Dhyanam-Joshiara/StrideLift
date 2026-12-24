@@ -163,6 +163,7 @@ Future<bool> restoreBackupArchive(Archive archive, {bool keepOld = false}) async
     return false;
   }
 
+  MediaStore.full = false;
   final previous = MediaStore.names();
   final wanted = <String, String>{};
   ((data['media'] as Map?) ?? {}).forEach((k, v) {
@@ -239,7 +240,8 @@ Future<bool> restoreBackupArchive(Archive archive, {bool keepOld = false}) async
     if (base != null) restoredPasses[e.key] = base;
   }
 
-  final ok = fit.tryApplyBackup(data,
+  final ok = !MediaStore.full &&
+      fit.tryApplyBackup(data,
       restoredMedia: restored,
       restoredNoteMedia: restoredNotes,
       restoredShots: restoredShots,

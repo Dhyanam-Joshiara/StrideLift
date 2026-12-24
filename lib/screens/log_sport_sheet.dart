@@ -170,6 +170,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
       Row(children: [
         Expanded(child: Text(t.runLogDuration, style: label)),
         StepperControl(
+          name: t.runLogDuration,
           value: _length,
           onDec: () => _bump(-60),
           onInc: () => _bump(60),

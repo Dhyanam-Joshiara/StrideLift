@@ -106,7 +106,7 @@ class _BatchCard extends StatelessWidget {
 }
 
 Future<void> showBatchEditor(BuildContext context, {Batch? batch}) =>
-    _sheet<void>(context, (_) => _BatchEditor(batch: batch));
+    _sheet<void>(context, (_) => _BatchEditor(batch: batch), keep: true);
 
 class _BatchEditor extends StatefulWidget {
   const _BatchEditor({this.batch});
@@ -162,7 +162,9 @@ class _BatchEditorState extends State<_BatchEditor> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_name, _cooked], read: () => [_name.text, _cooked.text, for (final e in _items) '${e.foodId}:${e.totalGrams}'].join('|'), onSave: _save, child: _form(context));
+
+  Widget _form(BuildContext context) {
     final gc = context.gc;
     final total = _items.fold(Macros.zero, (s, e) => s + e.total);
     return _sheetFrame(context, [

@@ -15,6 +15,7 @@ import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/keep_typed.dart';
 
 String moodWord(int v) => switch (v) {
       1 => t.wellMood1,
@@ -514,6 +515,7 @@ class WellnessChart extends StatelessWidget {
 
 void showSleepSheet(BuildContext context, {SleepEntry? entry, DateTime? day}) => showAppSheet<void>(
       context: context,
+      keep: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => SleepSheet(entry: entry, day: day),
@@ -631,7 +633,9 @@ class _SleepSheetState extends State<SleepSheet> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_note], read: () => _note.text, onSave: _save, child: _form(context));
+
+  Widget _form(BuildContext context) {
     final gc = context.gc;
     final entry = widget.entry;
     return AppSheet(children: [

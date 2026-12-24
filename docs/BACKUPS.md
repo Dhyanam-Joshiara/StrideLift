@@ -50,7 +50,7 @@ Why does the app not simply read the files again? Since Android 10 a newly insta
 
 ## Bringing data back is careful
 
-- The whole file is checked first. A damaged file, a file from another app, or a copy in a newer format changes nothing, and the app says why.
+- The whole file is checked first. A damaged file, a file from another app, a copy in a newer format or a full phone changes nothing. Each of these has its own sentence with a warning sign, says that nothing was changed and says what to do next. This is the same for a copy brought back from Backups and for a file picked with Import backup.
 - It always asks before it replaces anything, and shows what is in the copy.
 - What is in the app now is saved as its own copy first. If that is not possible, nothing is replaced.
 - It replaces. It never mixes two sets of data.

@@ -817,16 +817,19 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(_fmtDate(h.date),
-                  style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
-              const SizedBox(height: 3),
-              Text(_setsLine(e),
-                  style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(_fmtDate(h.date),
+                    style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
+                const SizedBox(height: 3),
+                Text(_setsLine(e),
+                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
+              ],
+            ),
           ),
+          const SizedBox(width: 12),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [

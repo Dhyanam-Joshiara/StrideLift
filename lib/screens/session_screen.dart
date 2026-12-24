@@ -1911,16 +1911,18 @@ class SessionScreen extends StatelessWidget {
       VoidCallback inc,
       double minW, {
       required void Function(BuildContext) onEdit,
+      String? what,
     }) =>
         list
             ? _pillCell(gc, value, dec, inc, minW, onEdit: onEdit)
-            : _miniStepper(gc, value, dec, inc, big ? minW * 1.25 : minW, onEdit: onEdit, big: big);
+            : _miniStepper(gc, value, dec, inc, big ? minW * 1.25 : minW, onEdit: onEdit, big: big, what: what);
     Widget repsStep() => step(
           gc,
           '${st.reps}',
           () => fit.bumpSessionReps(exIdx, j, -1),
           () => fit.bumpSessionReps(exIdx, j, 1),
           22,
+          what: t.repsTitle.toLowerCase(),
           onEdit: (context) => _ruler(
             context,
             title: t.repsTitle,
@@ -1947,6 +1949,7 @@ class SessionScreen extends StatelessWidget {
           () => fit.bumpSessionReps(exIdx, j, -1),
           () => fit.bumpSessionReps(exIdx, j, 1),
           18,
+          what: t.repsLeftTitle.toLowerCase(),
           onEdit: (context) => _ruler(
             context,
             title: t.repsLeftTitle,
@@ -1964,6 +1967,7 @@ class SessionScreen extends StatelessWidget {
           () => fit.bumpSessionRepsRight(exIdx, j, -1),
           () => fit.bumpSessionRepsRight(exIdx, j, 1),
           18,
+          what: t.repsRightTitle.toLowerCase(),
           onEdit: (context) => _ruler(
             context,
             title: t.repsRightTitle,
@@ -1981,6 +1985,7 @@ class SessionScreen extends StatelessWidget {
           () => fit.bumpSessionWeight(exIdx, j, -1),
           () => fit.bumpSessionWeight(exIdx, j, 1),
           26,
+          what: t.weightLabel.toLowerCase(),
           onEdit: (context) => _ruler(
             context,
             title: t.weightTitle(fit.unitsFor(exId).toUpperCase()),
@@ -2660,6 +2665,7 @@ class SessionScreen extends StatelessWidget {
     double minW, {
     required void Function(BuildContext) onEdit,
     bool big = false,
+    String? what,
   }) {
     Widget b(String g, String semantic, VoidCallback t) => Semantics(
           button: true,
@@ -2688,7 +2694,7 @@ class SessionScreen extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            b('–', t.decrease, dec),
+            b('–', what == null ? t.decrease : t.stepLess(what), dec),
             const SizedBox(width: 3),
             GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -2702,7 +2708,7 @@ class SessionScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 3),
-          b('+', t.increase, inc),
+          b('+', what == null ? t.increase : t.stepMore(what), inc),
         ],
         ),
       ),

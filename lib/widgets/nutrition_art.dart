@@ -1007,6 +1007,9 @@ class ValueLineChart extends StatelessWidget {
   }
 }
 
+@visibleForTesting
+double keptInside(double left, double wide, double room) => left.clamp(0.0, math.max(0.0, room - wide));
+
 class _ValueLinePainter extends CustomPainter {
   _ValueLinePainter({
     required this.values,
@@ -1148,7 +1151,7 @@ class _ValueLinePainter extends CustomPainter {
         (tags != null && i < tags!.length ? tags![i] : null) ?? format(values[i]!),
         AppTheme.f(hot ? 11.5 : 10.5, weight: FontWeight.w800, color: hot ? gc.text : gc.textSecondary),
       );
-      final at = Offset(o.dx, o.dy - 15 - tag.height / 2);
+      final at = Offset(keptInside(o.dx - tag.width / 2, tag.width, size.width) + tag.width / 2, o.dy - 15 - tag.height / 2);
       if (hot) {
         canvas.drawRRect(
           RRect.fromRectAndRadius(
@@ -1167,7 +1170,7 @@ class _ValueLinePainter extends CustomPainter {
         labels[i],
         AppTheme.f(10.5, weight: hot ? FontWeight.w800 : FontWeight.w700, color: hot ? gc.text : gc.textTertiary),
       );
-      tag.paint(canvas, Offset(xOf(i) - tag.width / 2, size.height - tag.height - 2));
+      tag.paint(canvas, Offset(keptInside(xOf(i) - tag.width / 2, tag.width, size.width), size.height - tag.height - 2));
     }
   }
 

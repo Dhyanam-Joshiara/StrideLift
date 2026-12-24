@@ -499,7 +499,7 @@ class HomeScreen extends StatelessWidget {
                   ]),
                   const SizedBox(height: 4),
                   Padding(
-                    padding: const EdgeInsets.only(right: 72),
+                    padding: EdgeInsets.only(right: MediaQuery.sizeOf(context).width < 360 ? 0 : 72),
                     child: Text(title,
                         maxLines: first ? 3 : 2,
                         overflow: TextOverflow.ellipsis,
@@ -795,6 +795,7 @@ void showWeeklyGoalSheet(BuildContext context) {
             const SizedBox(height: 20),
             Center(
               child: StepperControl(
+                name: t.weeklyGoal,
                 value: fit.hasWeeklyGoal ? t.perWeek(fit.profile.weeklyGoal) : t.notSetYet,
                 minWidth: 148,
                 onDec: () => setSheet(() {

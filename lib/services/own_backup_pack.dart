@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
 
@@ -126,28 +127,45 @@ BackupInfo readBackupInfo(String path) {
     final head = file.openSync();
     final start = head.readSync(5);
     head.closeSync();
-    if (!looksLikeZip(start)) {
-      final json = jsonDecode(utf8.decode(file.readAsBytesSync()));
-      return json is Map<String, dynamic> ? BackupInfo.of(json, const {}) : const BackupInfo(BackupHealth.foreign);
-    }
-    final archive = openBackup(path);
-    Map<String, dynamic>? data;
-    Map<String, dynamic> about = const {};
-    final named = archive.findFile(kBackupJsonEntry) != null;
-    for (final f in archive.files) {
-      if (!f.isFile) continue;
-      final bytes = f.readBytes();
-      if (bytes == null || getCrc32(bytes) != f.crc32) return const BackupInfo(BackupHealth.damaged);
-      if (f.name == kBackupAboutEntry) {
-        about = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
-      } else if (named ? f.name == kBackupJsonEntry : data == null && f.name.toLowerCase().endsWith('.json')) {
-        data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
-      }
-      f.clear();
-    }
-    if (data == null) return BackupInfo(archive.files.isEmpty ? BackupHealth.damaged : BackupHealth.foreign);
-    return BackupInfo.of(data, about);
+    return looksLikeZip(start) ? _infoOfArchive(openBackup(path)) : _infoOfJson(file.readAsBytesSync());
   } catch (_) {
     return const BackupInfo(BackupHealth.damaged);
   }
+}
+
+BackupInfo inspectBackupBytes(Uint8List bytes) {
+  try {
+    return looksLikeZip(bytes) ? _infoOfArchive(ZipDecoder().decodeBytes(bytes)) : _infoOfJson(bytes);
+  } catch (_) {
+    return const BackupInfo(BackupHealth.damaged);
+  }
+}
+
+BackupInfo _infoOfJson(Uint8List bytes) {
+  final text = utf8.decode(bytes, allowMalformed: true).trimLeft();
+  try {
+    final json = jsonDecode(text);
+    return json is Map<String, dynamic> ? BackupInfo.of(json, const {}) : const BackupInfo(BackupHealth.foreign);
+  } catch (_) {
+    return BackupInfo(text.isEmpty || text.startsWith('{') ? BackupHealth.damaged : BackupHealth.foreign);
+  }
+}
+
+BackupInfo _infoOfArchive(Archive archive) {
+  Map<String, dynamic>? data;
+  Map<String, dynamic> about = const {};
+  final named = archive.findFile(kBackupJsonEntry) != null;
+  for (final f in archive.files) {
+    if (!f.isFile) continue;
+    final bytes = f.readBytes();
+    if (bytes == null || getCrc32(bytes) != f.crc32) return const BackupInfo(BackupHealth.damaged);
+    if (f.name == kBackupAboutEntry) {
+      about = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+    } else if (named ? f.name == kBackupJsonEntry : data == null && f.name.toLowerCase().endsWith('.json')) {
+      data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+    }
+    f.clear();
+  }
+  if (data == null) return BackupInfo(archive.files.isEmpty ? BackupHealth.damaged : BackupHealth.foreign);
+  return BackupInfo.of(data, about);
 }
