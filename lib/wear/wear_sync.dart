@@ -38,6 +38,7 @@ const Set<String> _phoneOnly = {
   'steps',
   'health',
   'cycle',
+  'lifestyle',
   'media',
 };
 
@@ -60,12 +61,28 @@ Map<String, dynamic> mirrorPhone(Map<String, dynamic> watch, Map<String, dynamic
   return out;
 }
 
+Map<String, dynamic> _quietWellness(Map wellness) {
+  final hidden = {'alcohol', ...?wellness['tags'] as List?, ...?wellness['moodTags'] as List?};
+  Object? quiet(Object? entry) => entry is! Map
+      ? entry
+      : {
+          for (final f in entry.entries)
+            if (f.key != 'n')
+              '${f.key}': f.key == 't' && f.value is List ? [for (final x in f.value as List) if (!hidden.contains(x)) x] : f.value,
+        };
+  return {
+    for (final e in wellness.entries)
+      if (e.key != 'tags' && e.key != 'moodTags') '${e.key}': e.value is List ? [for (final x in e.value as List) quiet(x)] : e.value,
+  };
+}
+
 Map<String, dynamic> slimForWatch(Map<String, dynamic> phone) {
   final out = <String, dynamic>{};
   for (final e in phone.entries) {
     if (_phoneOnly.contains(e.key) || mediaGroups.contains(e.key) || _watchOwn.contains(e.key)) continue;
     out[e.key] = e.value;
   }
+  if (out['wellness'] case final Map w) out['wellness'] = _quietWellness(w);
   final profile = out['profile'];
   if (profile is Map) out['profile'] = {...profile}..remove('photo')..remove('banner');
   out['notes'] = [

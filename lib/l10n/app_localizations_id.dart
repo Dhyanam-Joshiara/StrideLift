@@ -14403,6 +14403,495 @@ class AppLocalizationsId extends AppLocalizations {
   String get apTitle => 'Automatic pause';
 
   @override
+  String get cycTitle => 'Cycle';
+
+  @override
+  String get cycIntro => 'Log your period and see where you are in your cycle.';
+
+  @override
+  String get cycSetupLife => 'Which fits you best?';
+
+  @override
+  String get cycLifeNatural => 'Natural cycle';
+
+  @override
+  String get cycLifeNaturalHint => 'No hormonal birth control';
+
+  @override
+  String get cycLifeIrregular => 'Irregular cycle';
+
+  @override
+  String get cycLifeIrregularHint => 'The length changes a lot';
+
+  @override
+  String get cycLifeCopper => 'Copper coil';
+
+  @override
+  String get cycLifeCopperHint => 'Your own cycle goes on';
+
+  @override
+  String get cycLifeHormonal => 'Hormonal birth control';
+
+  @override
+  String get cycLifeHormonalHint => 'Pill, ring, patch, hormonal coil, implant or injection';
+
+  @override
+  String get cycLifePregnant => 'Pregnancy';
+
+  @override
+  String get cycLifePregnantHint => 'Or a birth not long ago';
+
+  @override
+  String get cycLifeMenopause => 'Around menopause';
+
+  @override
+  String get cycLifeMenopauseHint => 'Periods change or have stopped';
+
+  @override
+  String get cycSetupLast => 'First day of your last period';
+
+  @override
+  String get cycSetupLastBleed => 'First day of your last bleeding';
+
+  @override
+  String get cycDontKnow => 'I don\'t know';
+
+  @override
+  String get cycPickDay => 'Pick a day';
+
+  @override
+  String get cycUsualCycle => 'Usual cycle, from start to start';
+
+  @override
+  String get cycUsualPeriod => 'Usual period';
+
+  @override
+  String cycDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get cycSwitchOn => 'Switch on';
+
+  @override
+  String get cycPrivacy => 'What you log here stays on your phone and is part of your backups.';
+
+  @override
+  String get cycNotPlan => 'Estimates only. They cannot be used to avoid or plan a pregnancy.';
+
+  @override
+  String get cycStarted => 'Period started';
+
+  @override
+  String get cycEnded => 'Period ended';
+
+  @override
+  String get cycBleedStarted => 'Bleeding started';
+
+  @override
+  String get cycBleedEnded => 'Bleeding ended';
+
+  @override
+  String get cycOtherDay => 'Another day';
+
+  @override
+  String cycDay(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String cycBleedDay(int n) {
+    return 'Bleeding, day $n';
+  }
+
+  @override
+  String get cycNoBleed => 'No bleeding today';
+
+  @override
+  String cycRingLabel(int n) {
+    return 'Cycle day $n';
+  }
+
+  @override
+  String get cycPeriod => 'Period';
+
+  @override
+  String get cycFollicular => 'Follicular';
+
+  @override
+  String get cycOvulation => 'Ovulation';
+
+  @override
+  String get cycLuteal => 'Luteal';
+
+  @override
+  String get cycEstimated => 'estimated';
+
+  @override
+  String get cycPeriodLine => 'The first days of a new cycle. The lining of the womb leaves the body.';
+
+  @override
+  String get cycFollicularLine => 'The days after your period. An egg is getting ready.';
+
+  @override
+  String get cycOvulationLine => 'An egg may be released around now. Dates alone cannot tell the exact day.';
+
+  @override
+  String get cycLutealLine => 'The days between ovulation and your next period.';
+
+  @override
+  String get cycPmsLine =>
+      'The last days before a period (PMS days). Some people feel tired, low or bloated now, others notice nothing.';
+
+  @override
+  String get cycNext => 'Next period';
+
+  @override
+  String get cycOvulationRow => 'Ovulation';
+
+  @override
+  String cycExpected(String range) {
+    return 'expected $range';
+  }
+
+  @override
+  String cycOvulationRange(String range) {
+    return 'perhaps $range';
+  }
+
+  @override
+  String cycRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String cycLate(String range) {
+    return 'Later than expected. The estimate was $range. Cycles change from time to time.';
+  }
+
+  @override
+  String cycBasis(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Based on your last $n cycles.',
+      one: 'Based on your last cycle. It gets better with each period.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cycBasisSetup => 'Based on the length you entered. It gets better with each period.';
+
+  @override
+  String get cycFew => 'Not enough to say yet. After your next period the app can estimate a date.';
+
+  @override
+  String get cycFewIrregular =>
+      'Not enough to say yet. With an irregular cycle the app needs three full cycles.';
+
+  @override
+  String get cycNoStart => 'Log the first day of your period and the count starts.';
+
+  @override
+  String get cycUneven => 'Your cycles vary a lot, so the app gives no date.';
+
+  @override
+  String cycOld(String date) {
+    return 'Your last logged period started on $date. Log the next one and the count starts again.';
+  }
+
+  @override
+  String get cycWhyHormonal =>
+      'Hormonal birth control changes the natural cycle, so the app does not estimate phases or dates. You can log bleeding and how you feel.';
+
+  @override
+  String get cycWhyPregnant =>
+      'In pregnancy and the time after a birth there are no regular phases, so the app does not estimate any. You can log bleeding and how you feel.';
+
+  @override
+  String get cycWhyMenopause =>
+      'Around menopause the cycle changes from month to month, so the app does not estimate phases or dates. You can log bleeding and how you feel.';
+
+  @override
+  String get cycEndAsk => 'Has your period ended?';
+
+  @override
+  String cycEndAskBody(String date) {
+    return 'Easy to forget. It started on $date.';
+  }
+
+  @override
+  String cycEndYes(String date) {
+    return 'Yes, about $date';
+  }
+
+  @override
+  String get cycEndStill => 'Still going';
+
+  @override
+  String get cycToday => 'How is today?';
+
+  @override
+  String get cycFlow => 'Flow';
+
+  @override
+  String get cycSpotting => 'Spotting';
+
+  @override
+  String get cycLight => 'Light';
+
+  @override
+  String get cycMedium => 'Medium';
+
+  @override
+  String get cycHeavy => 'Heavy';
+
+  @override
+  String get cycSoaking => 'I change pad or tampon every 1 to 2 hours';
+
+  @override
+  String get cycFlowAsk => 'Is this your period? Then tap Period started.';
+
+  @override
+  String get cycSigns => 'How you feel';
+
+  @override
+  String get cycCramps => 'Cramps';
+
+  @override
+  String get cycHeadache => 'Headache';
+
+  @override
+  String get cycBloating => 'Bloating';
+
+  @override
+  String get cycBreasts => 'Tender breasts';
+
+  @override
+  String get cycBackPain => 'Back pain';
+
+  @override
+  String get cycTired => 'Tired';
+
+  @override
+  String get cycLowMood => 'Low mood';
+
+  @override
+  String get cycIrritable => 'Irritable';
+
+  @override
+  String get cycCravings => 'Cravings';
+
+  @override
+  String get cycAcne => 'Acne';
+
+  @override
+  String get cycPoorSleep => 'Poor sleep';
+
+  @override
+  String get cycGoodEnergy => 'Good energy';
+
+  @override
+  String get cycStrongPain => 'Pain keeps me from normal things';
+
+  @override
+  String get cycEasy => 'Easy is fine today';
+
+  @override
+  String get cycEasyBody =>
+      'Lighter weights or fewer sets count too, and gentle movement can ease period pain. If you feel like training as planned, do it.';
+
+  @override
+  String get cycEasyMove => 'Mobility';
+
+  @override
+  String get cycEasyWalk => 'Walk';
+
+  @override
+  String get cycLogged => 'Logged';
+
+  @override
+  String get cycOpenDay => 'Tap a day to add or change it.';
+
+  @override
+  String get cycClearDay => 'Clear this day';
+
+  @override
+  String get cycJoined => 'Counted as the same period';
+
+  @override
+  String cycMoved(String date) {
+    return 'Start moved to $date';
+  }
+
+  @override
+  String get cycClose => 'That is close to the last one. Undo if it was a slip.';
+
+  @override
+  String get cycPatterns => 'Your patterns';
+
+  @override
+  String cycPatWait(int n) {
+    return 'After 3 full cycles you see here how sleep, mood, energy and training go with your cycle. $n of 3 so far.';
+  }
+
+  @override
+  String get cycPatNone => 'Not enough sleep, mood or workouts logged in these cycles yet.';
+
+  @override
+  String get cycPatSame => 'About the same in every phase';
+
+  @override
+  String cycPatDiff(String high, String a, String low, String b) {
+    return '$high $a, $low $b';
+  }
+
+  @override
+  String cycPatMostly(String phase) {
+    return 'Mostly in: $phase';
+  }
+
+  @override
+  String get cycPatAny => 'In no phase more than in others';
+
+  @override
+  String cycPatFoot(int n) {
+    return 'From your last $n cycles. This is your log, not a rule.';
+  }
+
+  @override
+  String get cycPatWorkouts => 'Workouts a week';
+
+  @override
+  String get cycPatEnergy => 'Energy before workouts';
+
+  @override
+  String cycOutOf5(String n) {
+    return '$n of 5';
+  }
+
+  @override
+  String get cycPhases => 'What the phases mean';
+
+  @override
+  String get cycPmsTitle => 'PMS days';
+
+  @override
+  String get cycPeriodLong =>
+      'Day 1 is the first day of bleeding. A period often lasts 2 to 7 days. Doctors count it as the first part of the follicular phase.';
+
+  @override
+  String get cycFollicularLong =>
+      'From the end of the period to ovulation. This part changes most from cycle to cycle, so it is why some cycles are long and others short.';
+
+  @override
+  String get cycOvulationLong =>
+      'An egg leaves the ovary, for most people 10 to 16 days before the next period. The app counts back from the expected period and shows five days. The real day can be outside of them.';
+
+  @override
+  String get cycLutealLong =>
+      'From ovulation to the next period, about two weeks. The last week of it is marked as PMS days, but signs can start earlier.';
+
+  @override
+  String get cycTrainTitle => 'Phases and training';
+
+  @override
+  String get cycTrainLong =>
+      'Studies on training by phase are weak and do not agree. How you feel today is the better guide, so the app never changes a plan or a calorie goal because of a phase.';
+
+  @override
+  String get cycDoctor => 'Worth asking a doctor';
+
+  @override
+  String get cycDoctorFoot => 'Not a diagnosis. It follows general advice for patients.';
+
+  @override
+  String get cycAlertPregnant =>
+      'Bleeding in pregnancy needs advice right away: call your maternity unit, midwife or doctor. If it is heavy, or you have strong pain or feel faint, call the emergency number. After a birth, some weeks of bleeding are normal, but tell them if it gets heavier.';
+
+  @override
+  String get cycAlertMenopause =>
+      'You logged bleeding after a year or more without it. It is not usually serious, but a doctor should always check it, even if it happened once.';
+
+  @override
+  String get cycAlertPain =>
+      'You logged pain that keeps you from normal things. You do not have to put up with that, a doctor can help. If it is severe and painkillers do not help, ask for help the same day.';
+
+  @override
+  String get cycAlertHeavy =>
+      'You logged very heavy bleeding. Please tell a doctor. Heavy periods can lower your iron, and a blood test shows it.';
+
+  @override
+  String get cycAlertLong => 'You logged bleeding for longer than 7 days. Please tell a doctor about it.';
+
+  @override
+  String get cycAlertNone =>
+      'Your last logged period started 3 months ago or more. If that is right and you do not know why, see a doctor. Pregnancy, stress, losing weight, or a lot of training with too little food can be reasons.';
+
+  @override
+  String get cycAlertBetween =>
+      'You logged bleeding between periods. It is not usually serious, but a doctor should always check it. If you missed a period and your tummy hurts too, ask for help the same day.';
+
+  @override
+  String get cycAlertShort => 'Several of your cycles were shorter than 21 days. A doctor can find out why.';
+
+  @override
+  String cycAlertOften(int n) {
+    return 'Several of your cycles were longer than $n days. A doctor can find out why.';
+  }
+
+  @override
+  String get cycSettings => 'Cycle settings';
+
+  @override
+  String get cycSetDetails => 'Details on Home';
+
+  @override
+  String get cycSetDetailsHint => 'When off, Home shows only the word Cycle';
+
+  @override
+  String get cycSetRemind => 'Reminder a day before the expected period';
+
+  @override
+  String get cycSetRemindHint => 'It says only: StrideLift: a note for you';
+
+  @override
+  String get cycSwitchOff => 'Switch off and keep the data';
+
+  @override
+  String get cycDelete => 'Delete all cycle data';
+
+  @override
+  String get cycDeleteAsk => 'Delete all cycle data?';
+
+  @override
+  String get cycDeleteBody =>
+      'This removes every period, symptom and note you logged here. Older backups still contain them.';
+
+  @override
+  String get cycNotif => 'StrideLift: a note for you';
+
+  @override
+  String get cycNotifChannel => 'Notes for you';
+
+  @override
+  String get cycNotifChannelWhy => 'Reminders you switched on yourself';
+
+  @override
+  String get cycSettingHint => 'Period, phases and how you feel. For anyone who wants it';
+
+  @override
+  String get cycOffer => 'Want to log your period and see your cycle phases?';
+
+  @override
+  String get cycWeight => 'Water can add a little weight around a period. It usually goes again.';
+
+  @override
+  String get cycHomeHint => 'Log how you feel';
+
+  @override
   String get apHint => 'Stops the clock when you stand still. Off during timed interval steps.';
 
   @override
@@ -15585,6 +16074,46 @@ class AppLocalizationsId extends AppLocalizations {
   String get wellGoal => 'Sleep goal';
 
   @override
+  String get callTeleManas => 'In India: call Tele-MANAS 14416, free, day and night';
+
+  @override
+  String get callQuitline => 'In India: tobacco quitline 1800 11 2356, free';
+
+  @override
+  String get callDeaddiction => 'In India: de-addiction helpline 14446, free';
+
+  @override
+  String get callHint => 'Opens your phone app. You decide if you call.';
+
+  @override
+  String callFailed(String number) {
+    return 'The number is $number';
+  }
+
+  @override
+  String get moodRemove => 'Remove this mood';
+
+  @override
+  String get moodRemoved => 'Mood removed';
+
+  @override
+  String get sleepRemoved => 'Night removed';
+
+  @override
+  String get lifeKnowTitle => 'Good to know';
+
+  @override
+  String get lifeKnowAlcohol => 'Alcohol is one of the common causes of trouble sleeping. Source: NHS';
+
+  @override
+  String get lifeKnowCigarettes =>
+      'Counselling and medicine can more than double the chance of stopping smoking. Source: WHO';
+
+  @override
+  String get lifeKnowWeed =>
+      'Weed slows reactions and affects the skills you need to drive safely. Source: WHO';
+
+  @override
   String get lifeTitle => 'Lifestyle';
 
   @override
@@ -15755,7 +16284,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get lifeAimDoctor =>
-      'If you drink a lot every day, do not stop all at once. Ask a doctor first, so it is safe.';
+      'If you drink a lot every day, or shake, sweat or feel sick without alcohol, do not stop suddenly. See a doctor first.';
 
   @override
   String get lifeSaysTitle => 'What your notes say';

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -78,6 +79,26 @@ Future<void> _openSession(WidgetTester tester) async {
   await tester.tap(find.text('Push'));
   await _settle(tester);
 }
+
+const _onWatch = {
+  'ai', 'alarmAskedAt', 'alarmStyle', 'archived', 'assisted', 'assistedOff', 'autoAdvance', 'autoHold', //
+  'autoProgress', 'awards', 'awardsSeen', 'barKg', 'bg', 'bgDim', 'blur', 'bodyKnown', 'bodyOff', 'bodyOn',
+  'bodyShare', 'bodyweight', 'calm', 'care', 'challenges', 'changeRest', 'checkIn', 'checkins', 'circuits',
+  'collapsedGroups', 'countdown', 'custom', 'customGear', 'dark', 'dayCutoff', 'daysOff', 'deload', 'deloadFrom',
+  'demo', 'demoLoop', 'eachSide', 'eachSideOff', 'effort', 'energyPlan', 'exDist', 'exMode', 'exPins', 'exRest',
+  'exSecondary', 'exUnits', 'favorites', 'festive', 'figure', 'fine', 'gamify', 'goals', 'groupNames', 'heatLabels',
+  'heatRange', 'heatTone', 'hideShots', 'holdStep', 'homeLayout', 'homeOrder', 'hz', 'keepCounting', 'language',
+  'lastPass', 'layout', 'lengthUnits', 'levelHints', 'levelSeen', 'levelShown', 'levelStay', 'librePodsHrm',
+  'lowEndAsked', 'mTune', 'marks', 'miniBody', 'miniRest', 'motivation', 'multiPlan', 'muscleGoal', 'muscleGoals',
+  'nfc', 'noSuggest', 'noteFolders', 'onboarded', 'pairOn', 'parts', 'partyDay', 'pass', 'passes', 'photoEvery',
+  'place', 'places', 'planExtras', 'planId', 'planMoves', 'plateBar', 'profile', 'progress', 'quickPass', 'recovery',
+  'recoverySpeed', 'repHold', 'repsOnly', 'repsOnlyOff', 'rest', 'restGlow', 'rotation', 'rotationIds',
+  'rotationNext', 'rotationRest', 'routeColor', 'routeStyle', 'routes', 'routines', 'rpe', 'runPlan', 'running',
+  'savedPlans', 'sessions', 'showFocus', 'showRecs', 'showRoutineRow', 'showWeek', 'sideRest', 'split', 'stacks',
+  'stepKg', 'stepLb', 'strapId', 'strapName', 'streakGoal', 'textSize', 'theme', 'toastSound', 'trainAgain',
+  'trainAt', 'trainSmart', 'training', 'typeNum', 'units', 'voice', 'voiceLang', 'wGlass', 'wOpacity', 'warmup',
+  'warmupRamp', 'wearHeart', 'weekStart', 'weeklyPlan', 'wellness',
+};
 
 void main() {
   setUp(_reset);
@@ -466,6 +487,38 @@ void main() {
       expect(state.containsKey('live'), isFalse);
       expect((state['sessions'] as List).length, 9);
       expect(unpackLink(Uint8List.fromList([1, 2, 3])), isNull);
+    });
+  });
+
+  test('only known parts of the data go to the watch', () {
+    final keys = {
+      for (final m in RegExp(r"^ {8}(?:if \(.*?\) )?'(\w+)':", multiLine: true)
+          .allMatches(RegExp(r'Map<String, dynamic> toJson\(\) => \{([\s\S]*?)\n      \};')
+              .firstMatch(File('lib/state/fit_state.dart').readAsStringSync())![1]!))
+        m[1]!,
+    };
+    expect(keys, containsAll(const ['sessions', 'cycle', 'lifestyle', 'wellness']));
+    final sent = slimForWatch({for (final k in keys) k: null}).keys.toSet()..remove('notes');
+    expect(sent, isNot(contains('lifestyle')));
+    expect(sent, isNot(contains('cycle')));
+    expect(sent.difference(_onWatch), isEmpty, reason: 'decide first: private data belongs in _phoneOnly');
+  });
+
+  test('sleep and mood reach the watch without notes and without alcohol', () {
+    final out = slimForWatch({
+      'wellness': {
+        'sleep': [
+          {'id': 'a', 'b': '2026-12-01T23:00:00.000', 'w': '2026-12-02T07:00:00.000', 'q': 2, 'n': 'private', 't': ['alcohol', 'woke', 'my word']},
+        ],
+        'tags': ['my word'],
+        'goal': 480,
+      },
+    });
+    expect(out['wellness'], {
+      'sleep': [
+        {'id': 'a', 'b': '2026-12-01T23:00:00.000', 'w': '2026-12-02T07:00:00.000', 'q': 2, 't': ['woke']},
+      ],
+      'goal': 480,
     });
   });
 }
