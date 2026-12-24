@@ -392,7 +392,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
   _AwardTally get _tally {
     final born = profile.birthday;
     final today = todayDate();
-    return _remember('awardTally', () => _countSessions(born), (born, weekStartDay, weeklyTarget, today));
+    return _remember('awardTally', () => _countSessions(born), (born, weekStartDay, profile.weeklyGoal, today));
   }
 
   _AwardTally _countSessions(DateTime? born) {
@@ -451,6 +451,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
     final target = math.min(weeklyTarget, 7);
     final current = weekStartDate;
     for (final e in weeks.entries) {
+      if (!hasWeeklyGoal) continue;
       if (e.value >= target) out.goalWeeks++;
       if (e.key.isBefore(current) && e.value >= math.min(target, 6) && e.value <= 6) out.restWeeks++;
     }

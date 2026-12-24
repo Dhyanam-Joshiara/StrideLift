@@ -54,10 +54,16 @@ abstract class FitCore extends ChangeNotifier {
   final List<String> _routeStack = [];
   final Map<String, bool> favorites = {};
 
-  Profile profile = Profile();
+  Profile profile = Profile.unknown();
 
   final List<LoggedSession> sessions = [];
   final List<BodyweightEntry> bodyweight = [];
+
+  bool lacks(String fact) => profile.open.contains(fact) && !(fact == 'weight' && bodyweight.isNotEmpty);
+
+  bool get bodyKnown => !kBodyFacts.any(lacks);
+
+  set bodyKnown(bool known) => known ? profile.open.clear() : profile.open.addAll(kBodyFacts);
   final List<GymNote> notes = [];
   final List<NoteFolder> noteFolders = [];
   final List<BodyMeasure> measures = [];

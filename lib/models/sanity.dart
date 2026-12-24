@@ -1,4 +1,8 @@
 const kKgPerLb = 0.45359237;
+const kMinBodyKg = 25.0;
+const kMaxBodyKg = 350.0;
+
+bool bodyWeightOk(double kg) => kg >= kMinBodyKg - 0.1 && kg <= kMaxBodyKg + 0.1;
 
 bool _oddBmi(double kg, double heightCm) {
   final m = heightCm / 100;

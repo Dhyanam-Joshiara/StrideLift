@@ -287,7 +287,7 @@ MotivationSnapshot snapshotOf(FitState f, DateTime now, {Map<String, DateTime>? 
     weekStartOf: f.weekStartOf,
     streak: f.streakWeeks ? 0 : f.currentStreak,
     goalStreak: f.streakByGoal,
-    weekTarget: f.weeklyTarget,
+    weekTarget: f.hasWeeklyGoal ? f.weeklyTarget : 0,
     record: _recentRecord(f, today),
     longestRun: _longestRun(f, today),
     medal: _closeMedal(f),

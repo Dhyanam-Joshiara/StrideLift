@@ -128,7 +128,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
       movement: move.id,
       compound: move.compound,
       equipment: e.equipment,
-      male: bodyKnown && profile.sex != 'female',
+      male: !lacks('sex') && profile.sex != 'female',
       level: trainedLevel,
       step: weightStepFor(id),
       bar: bar,
@@ -503,7 +503,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
 
   ({int level, double max, double body, double ratio, double? nextKg, double toNext})? strengthLevelOf(String id) {
     final lift = kStrengthLifts[id];
-    if (lift == null || bodyweight.isEmpty || modeOf(id).isNotEmpty || isRepsOnly(id) || isAssisted(id)) return null;
+    if (lift == null || bodyweight.isEmpty || lacks('sex') || lacks('age') || modeOf(id).isNotEmpty || isRepsOnly(id) || isAssisted(id)) return null;
     final since = DateTime.now().subtract(const Duration(days: 90));
     ({double max, double body})? best;
     for (final h in exerciseHistory(id)) {

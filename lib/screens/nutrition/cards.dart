@@ -2154,6 +2154,10 @@ Future<void> _editWeightGoal(BuildContext context) async {
     decimal: true,
   );
   if (v == null) return;
+  if (v > 0 && !bodyWeightOk(fit.fromDisplayWeight(v))) {
+    if (context.mounted) await refuseBodyWeight(context);
+    return;
+  }
   fit.setWeightGoal(v <= 0 ? 0 : fit.fromDisplayWeight(v));
 }
 

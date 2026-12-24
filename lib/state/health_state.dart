@@ -287,7 +287,7 @@ mixin HealthState on FitCore, LibraryState {
       final at = DateTime.fromMillisecondsSinceEpoch(r[0].round());
       final kg = r[1];
       final key = r[0].round() ~/ 60000;
-      if (!kg.isFinite || kg < 20 || kg > 400 || !hcSeenWeights.add(key)) continue;
+      if (!kg.isFinite || !bodyWeightOk(kg) || !hcSeenWeights.add(key)) continue;
       final dup = bodyweight.any((b) => (b.date.difference(at).inMinutes).abs() <= 120 && (b.kg - kg).abs() < 0.06);
       if (dup) continue;
       bodyweight.add(BodyweightEntry(at, (kg * 100).round() / 100));

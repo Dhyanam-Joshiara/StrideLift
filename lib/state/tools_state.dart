@@ -308,13 +308,13 @@ mixin ToolsState on FitCore {
 
   void bumpBmiHeight(double d) { bmiHeight = _clamp(bmiHeight + d, 100, 250); notifyListeners(); }
 
-  void bumpBmiWeight(double d) { bmiWeight = _clamp(bmiWeight + d, 30, 250); notifyListeners(); }
+  void bumpBmiWeight(double d) { bmiWeight = _clamp(bmiWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void bumpCalAge(int d) { calAge = _clamp(calAge + d.toDouble(), 10, 90).round(); notifyListeners(); }
 
   void bumpCalHeight(double d) { calHeight = _clamp(calHeight + d, 100, 250); notifyListeners(); }
 
-  void bumpCalWeight(double d) { calWeight = _clamp(calWeight + d, 30, 250); notifyListeners(); }
+  void bumpCalWeight(double d) { calWeight = _clamp(calWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void setCalSex(String s) { calSex = s; notifyListeners(); }
 
@@ -405,7 +405,7 @@ mixin ToolsState on FitCore {
 
   void setDotsSex(String s) { dotsSex = s; notifyListeners(); }
 
-  void bumpDotsBody(double d) { dotsBody = _clamp(dotsBody + d, 30, 250); notifyListeners(); }
+  void bumpDotsBody(double d) { dotsBody = _clamp(dotsBody + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void bumpDotsSquat(double d) { dotsSquat = _clamp(dotsSquat + d, 0, null); notifyListeners(); }
 
@@ -433,7 +433,7 @@ mixin ToolsState on FitCore {
 
   void bumpFfmiHeight(double d) { ffmiHeight = _clamp(ffmiHeight + d, 100, 250); notifyListeners(); }
 
-  void bumpFfmiWeight(double d) { ffmiWeight = _clamp(ffmiWeight + d, 30, 300); notifyListeners(); }
+  void bumpFfmiWeight(double d) { ffmiWeight = _clamp(ffmiWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void bumpFfmiBf(double d) { ffmiBf = _clamp(ffmiBf + d, 3, 60); notifyListeners(); }
 
@@ -453,9 +453,9 @@ mixin ToolsState on FitCore {
 
   void setProtGoal(String g) { protGoal = g; notifyListeners(); }
 
-  void bumpProtWeight(double d) { protWeight = _clamp(protWeight + d, 30, 300); notifyListeners(); }
+  void bumpProtWeight(double d) { protWeight = _clamp(protWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
-  void bumpWaterWeight(double d) { waterWeight = _clamp(waterWeight + d, 30, 300); notifyListeners(); }
+  void bumpWaterWeight(double d) { waterWeight = _clamp(waterWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void bumpWaterMinutes(int d) { waterMinutes = (waterMinutes + d).clamp(0, 300); notifyListeners(); }
 }

@@ -81,7 +81,9 @@ class _StreakSheetState extends State<StreakSheet> {
             ),
             const SizedBox(height: 18),
             Text(
-              left > 0 ? t.streakLeftWeek(left, fit.weeklyTarget) : t.streakWeekDone,
+              !fit.hasWeeklyGoal
+                  ? t.noWeeklyGoal
+                  : left > 0 ? t.streakLeftWeek(left, fit.weeklyTarget) : t.streakWeekDone,
               textAlign: TextAlign.center,
               style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text),
             ),

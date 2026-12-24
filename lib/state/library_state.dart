@@ -594,7 +594,7 @@ mixin LibraryState on FitCore {
     }
     if (found >= 0) return list[found].kg;
     if (list.isNotEmpty) return list.first.kg;
-    return profile.weightKg > 0 ? profile.weightKg : 0;
+    return !lacks('weight') && profile.weightKg > 0 ? profile.weightKg : 0;
   }
 
   double loadOf(String id, double weight, DateTime day) {

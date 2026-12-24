@@ -105,12 +105,14 @@ void main() {
       expect(find.text(t.onbBodyTitle), findsOneWidget);
       expect(find.text(t.startAdd), findsNWidgets(2));
       await press(tester, next());
+      await press(tester, find.text('3').last);
       await press(tester, next());
       expect(find.text(t.startRunTitle), findsOneWidget);
       expect(tester.getTopLeft(find.text(t.startRunTitle)).dy, lessThan(tester.getTopLeft(find.text(t.startPlanTitle)).dy));
       await press(tester, next());
       expect(fit.onboarded, isTrue);
-      expect(fit.bodyKnown, isTrue);
+      expect(fit.bodyKnown, isFalse);
+      expect(fit.lacks('weight'), isFalse);
       expect(fit.bodyweight.single.kg, closeTo(65, 0.01));
       expect(Store.instance.note('onboarding') ?? '', isEmpty);
       await close(tester);

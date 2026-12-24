@@ -4,6 +4,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/energy_plan.dart';
+import '../models/sanity.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -45,13 +46,12 @@ class _PlanStepsState extends State<PlanSteps> {
   int? _protein;
   int? _fatGrams;
   bool? _hide;
-  final Set<_Fact> _open = fit.bodyKnown ? {} : {..._Fact.values};
+  final Set<_Fact> _open = {for (final f in _Fact.values) if (fit.lacks(f.name)) f};
   bool _asking = !fit.bodyKnown;
 
   void _given(_Fact fact) {
     if (!mounted) return;
     _open.remove(fact);
-    if (_asking && fit.bodyKnown) fit.bodyStillOpen();
     setState(() {});
   }
 
@@ -392,8 +392,8 @@ class _PlanStepsState extends State<PlanSteps> {
     final v = await askRuler(context,
         title: title,
         value: grid(fit.toDisplayWeight(kg)),
-        min: low == null ? (fit.isLb ? 66 : 30) : grid(fit.toDisplayWeight(low), up: true),
-        max: fit.isLb ? 550 : 250,
+        min: low == null ? (fit.isLb ? 55 : kMinBodyKg) : grid(fit.toDisplayWeight(low), up: true),
+        max: fit.isLb ? 772 : kMaxBodyKg,
         step: step,
         unit: fit.units,
         hint: low == null ? null : t.epTargetLow(fit.weightLabel(low)));

@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/profile.dart';
+import 'package:gymmane/screens/onboarding_screen.dart';
+import 'package:gymmane/screens/progress_screen.dart';
+import 'package:gymmane/screens/home_screen.dart';
+import 'package:gymmane/screens/settings_screen.dart';
 import 'package:gymmane/models/interval_plan.dart';
 import 'package:gymmane/screens/run_plan_screen.dart';
 import 'package:gymmane/models/run_plan.dart';
+import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/widgets/weight_check.dart';
 import 'package:gymmane/widgets/today_cards.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -109,6 +117,150 @@ void main() {
         expect(find.text(t.rpDoneOn(t.weekday(today.weekday))), findsOneWidget);
       }
       expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 10));
+    });
+  });
+
+  group('a person who skipped the start', () {
+    test('nothing is known and nothing is made up', () {
+      expect(fit.bodyKnown, isFalse);
+      expect(fit.weightKnown, isFalse);
+      expect(fit.lacks('sex') && fit.lacks('age') && fit.lacks('height') && fit.lacks('weight'), isTrue);
+      fit.updateProfile(sex: 'female');
+      expect(fit.foodGoalKnown, isFalse, reason: 'a goal needs all four facts');
+      expect(fit.lacks('age'), isTrue);
+      expect(fit.bodyweightKgOn(todayDate()), 0);
+    });
+
+    test('what is given stays known after a restart, and old people keep theirs', () {
+      fit.updateProfile(heightDelta: -15);
+      final saved = fit.toJson();
+      fit.resetAllData();
+      fit.tryApplyBackup(saved);
+      expect((fit.lacks('height'), fit.lacks('age')), (false, true));
+      final old = fit.toJson()..remove('bodyKnown');
+      (old['profile'] as Map).remove('open');
+      fit.resetAllData();
+      fit.tryApplyBackup(old);
+      expect(fit.bodyKnown, isTrue);
+      expect(fit.profile.heightCm, 160);
+    });
+
+    test('facts given one by one bring the food goal in the end', () {
+      fit.updateProfile(sex: 'female', ageDelta: 0, heightDelta: 0);
+      expect(fit.foodGoalKnown, isFalse);
+      fit.addBodyweight(60);
+      expect(fit.bodyKnown, isTrue);
+      expect(fit.foodGoalKnown, isTrue);
+    });
+
+    testWidgets('the profile says Not set and offers to fill it in', (tester) async {
+      tester.view.physicalSize = const Size(640, 1280);
+      tester.view.devicePixelRatio = 2;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: Scaffold(body: Builder(builder: (context) => TextButton(onPressed: () => showProfileSheet(context), child: const Text('open'))))));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.text(t.notSetYet), findsNWidgets(4));
+      for (final made in ['28', '175 cm', '75 kg', kDefaultName]) {
+        expect(find.widgetWithText(TextField, made), made == kDefaultName ? findsOneWidget : findsNothing);
+        if (made != kDefaultName) expect(find.text(made), findsNothing);
+      }
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 10));
+    });
+  });
+
+  group('a body weight that cannot be', () {
+    test('is not stored', () {
+      for (final kg in [9999999.0, 351.0, 10.0]) {
+        fit.addBodyweight(kg);
+      }
+      expect(fit.bodyweight, isEmpty);
+      fit.addBodyweight(25);
+      fit.addBodyweight(350);
+      expect(fit.bodyweight, hasLength(2));
+      fit.setWeightGoal(9999999);
+      expect(fit.weightGoalKg, 0);
+    });
+
+    testWidgets('is refused with a kind message', (tester) async {
+      double? kept = -1;
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: Scaffold(body: Builder(builder: (context) => TextButton(onPressed: () async => kept = await checkedWeight(context, 9999999, weighIn: true), child: const Text('go'))))));
+      await tester.tap(find.text('go'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('between 25 kg and 350 kg'), findsOneWidget);
+      expect(find.text(t.wrongKeep), findsNothing);
+      await tester.tap(find.text(t.wrongFix));
+      await tester.pumpAndSettle();
+      expect(kept, isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 10));
+    });
+  });
+
+  group('no weekly goal yet', () {
+    test('a new person has none, an old one keeps theirs', () {
+      expect(fit.hasWeeklyGoal, isFalse);
+      expect(fit.profile.weeklyGoal, 0);
+      expect(Profile.fromJson({}).weeklyGoal, 4);
+      final saved = fit.toJson();
+      fit.resetAllData();
+      fit.tryApplyBackup(saved);
+      expect(fit.hasWeeklyGoal, isFalse);
+    });
+
+    testWidgets('the start asks without an answer filled in', (tester) async {
+      tester.view.physicalSize = const Size(720, 1560);
+      tester.view.devicePixelRatio = 2;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      fit.onboarded = false;
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const OnboardingScreen()));
+      Future<void> settle() async {
+        for (var i = 0; i < 8; i++) {
+          await tester.pump(const Duration(milliseconds: 250));
+        }
+      }
+      await settle();
+      for (var i = 0; i < 8 && find.text(t.onbGoalTitle).evaluate().isEmpty; i++) {
+        await tester.tap(find.byType(PrimaryButton).last);
+        await settle();
+      }
+      expect(find.text(t.onbGoalTitle), findsOneWidget);
+      await tester.tap(find.byType(PrimaryButton).last);
+      await settle();
+      expect(find.text(t.onbGoalTitle), findsOneWidget, reason: 'Next waits for a choice');
+      await tester.tap(find.text('3').last);
+      await settle();
+      expect(fit.profile.weeklyGoal, 3);
+      await tester.tap(find.byType(PrimaryButton).last);
+      await settle();
+      expect(find.text(t.onbGoalTitle), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 10));
+    });
+
+    testWidgets('Home, Progress and the streak do not invent one', (tester) async {
+      tester.view.physicalSize = const Size(640, 1280);
+      tester.view.devicePixelRatio = 2;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      fit.sessions.add(LoggedSession(DateTime.now(), 1200, [LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 40)])]));
+      for (final screen in [const HomeScreen(), const ProgressScreen()]) {
+        await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: Scaffold(body: screen)));
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.textContaining('/4'), findsNothing);
+        expect(find.textContaining('of 4'), findsNothing);
+        expect(tester.takeException(), isNull);
+      }
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 10));
     });

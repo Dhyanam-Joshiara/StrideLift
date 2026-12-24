@@ -301,6 +301,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   void setWeightGoal(double kg) {
+    if (kg > 0 && !bodyWeightOk(kg)) return;
     weightGoalKg = kg > 0 ? _round3(kg) : 0;
     _persist();
     notifyListeners();

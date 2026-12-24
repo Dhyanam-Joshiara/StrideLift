@@ -4,6 +4,7 @@ import '../models/nutrition.dart';
 import '../models/report_doc.dart';
 import '../models/workout.dart';
 import '../services/health_metrics.dart';
+import '../models/profile.dart';
 import '../state/fit_state.dart';
 import '../widgets/health_cards.dart';
 import '../widgets/ui_kit.dart';
@@ -108,8 +109,8 @@ RepHeader _header(RangeReport r, ReportKind kind, DateTime now) {
     kicker: reportKicker(kind),
     title: reportRangeLabel(r),
     subtitle: t.reportDays(r.days),
-    who: [if (p.name.trim().isNotEmpty) p.name.trim(), t.shortDateYear(now)].join(' · '),
-    about: kind == ReportKind.summary
+    who: [if (p.name.trim().isNotEmpty && p.name != kDefaultName) p.name.trim(), t.shortDateYear(now)].join(' · '),
+    about: kind == ReportKind.summary || !fit.bodyKnown
         ? ''
         : t.planBody(p.sex == 'female' ? t.female : t.male, p.age, fit.heightLabel(p.heightCm),
             fit.weightLabel(kg > 0 ? kg : p.weightKg)),

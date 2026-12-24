@@ -15,6 +15,7 @@ import '../services/media_store.dart';
 import '../services/progress_reports.dart';
 import '../widgets/progress_report_view.dart';
 import '../state/fit_state.dart';
+import '../models/sanity.dart';
 import '../widgets/weight_check.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
@@ -390,7 +391,8 @@ class ProgressScreen extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerEnd,
-                child: Text(t.weekOfGoal(fit.daysDoneThisWeek, fit.weeklyTarget),
+                child: Text(
+                    fit.hasWeeklyGoal ? t.weekOfGoal(fit.daysDoneThisWeek, fit.weeklyTarget) : t.noWeeklyGoal,
                     maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
               ),
             ),
@@ -984,6 +986,10 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
       decimal: true,
     );
     if (v == null) return;
+    if (v > 0 && !bodyWeightOk(fit.fromDisplayWeight(v))) {
+      if (mounted) await refuseBodyWeight(context);
+      return;
+    }
     fit.setWeightGoal(v <= 0 ? 0 : fit.fromDisplayWeight(v));
   }
 
