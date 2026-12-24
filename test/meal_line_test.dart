@@ -17,8 +17,10 @@ String _number(double v) => v == v.roundToDouble() ? '${v.round()}' : '$v';
 
 String describeLine(LineBook book, String line) {
   final out = <String>[];
-  for (final item in book.parse(line)) {
-    final match = book.match(item.text);
+  final items = book.parse(line);
+  final matches = book.matchAll(items);
+  for (final (n, item) in items.indexed) {
+    final match = matches[n];
     final meal = item.meal == null ? '' : '@${item.meal!.id} ';
     if (!match.found) {
       out.add('$meal?');
@@ -120,6 +122,26 @@ void main() {
       expect(book.match('dal').sure, isTrue);
       expect(book.parse('2 mum thali and roti').map((i) => i.text), ['mum thali', 'roti']);
       expect(book.match('mum thali').ids.first, 'r1');
+    });
+
+    test('a short word never matches inside another name', () {
+      final book = LineBook();
+      for (final id in book.match('salad').ids) {
+        expect(id, isNot(contains('dosa')));
+      }
+      expect(book.match('salad').ids.first, 'a:green-salad');
+      expect(book.match('chiken').ids, isNotEmpty);
+    });
+
+    test('a weight that could be dry or cooked asks', () {
+      final book = LineBook();
+      LineMatch first(String line) => book.matchAll(book.parse(line)).single;
+      expect(first('30g oats').ids.take(2), ['a:oats', 'a:cooked-oats']);
+      expect(first('200g rice').ids.take(2), ['a:steamed-rice', 'a:rice']);
+      expect(first('50g rice').ids.first, 'a:rice');
+      expect(first('50g rice').sure, isFalse);
+      expect(first('1 katori rice').ids.first, 'a:steamed-rice');
+      expect(first('100g chicken').ids.first, 'a:cooked-chicken-breast');
     });
 
     test('a learned choice wins and a vanished one is skipped', () {

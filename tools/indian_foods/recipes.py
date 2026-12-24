@@ -54,6 +54,8 @@ paneer-bhurji | Paneer Bhurji | पनीर भुर्जी | bowl | 120 | 3
 paneer-tikka | Paneer Tikka | पनीर टिक्का | unit | 30 | 290 | skewer:e8872e:4d8a38 | =paneer:200 plain-yogurt:50 green-bell-pepper:50 onion:40 vegetable-oil:10 salt:2.6
 soya-chunks | Soya Chunks Curry | सोया चंक्स करी | bowl | 150 | 400 | bowl:a85a2c:c99a5c,c99a5c | +soya:60 onion:50 tomato:90 vegetable-oil:13 salt:3
 sprouts-salad | Moong Sprouts Salad | अंकुरित मूंग सलाद | bowl | 120 | 220 | bowl:d3dba0:5a9a3c,c0392b | bean-sprouts:140 onion:30 tomato:40 cucumber:20 salt:1.2
+green-salad | Green Salad | हरा सलाद | bowl | 120 | 260 | bowl:cfe3a8:4d8a38,c0392b | cucumber:100 tomato:70 onion:30 carrot:40 lettuce:12 lemon-juice:8 salt:0.8
+kachumber | Kachumber Salad | कचूमर | bowl | 120 | 250 | bowl:e8d9c0:c0392b,5a9a3c | cucumber:100 tomato:80 onion:60 lemon-juice:10 salt:1
 roasted-chana | Roasted Chana | भुना चना | bowl | 30 | 100 | bowl:c99548:a8722e,a8722e | chickpeas:106 salt:0.8
 aloo-sabzi | Aloo Sabzi | आलू की सब्जी | bowl | 120 | 330 | bowl:e2a93c:f2d488,f2d488 | potato:260 onion:40 tomato:40 vegetable-oil:14 salt:2.6
 aloo-gobi | Aloo Gobi | आलू गोभी | bowl | 120 | 340 | bowl:dca63a:fbf3df,f2d488 | cauliflower:200 potato:130 onion:40 vegetable-oil:14 salt:2.6

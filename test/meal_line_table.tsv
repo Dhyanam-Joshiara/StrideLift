@@ -76,12 +76,12 @@ egg bhurji with 2 pav	egg-bhurji*1; dinner-roll*2
 anda 2	boiled-egg*2
 egg white 4	egg-white*4
 oats with milk and banana	cooked-oats*1; whole-milk*1; banana*1
-peanut butter toast	peanut-butter*1; toast*1
-2 toast peanut butter	toast*2; peanut-butter*1
+peanut butter toast	peanut-butter*1; bread*1
+2 toast peanut butter	bread*2; peanut-butter*1
 rice dal roti	steamed-rice*1; plain-dal*1; roti*1
 poha chai banana	poha*1; masala-chai*1; banana*1
 two roti one bowl dal and curd	roti*2; plain-dal*1; dahi*1
-i had two roti one katori dal and some salad	roti*2; plain-dal*1; d:mixed-salad*1
+i had two roti one katori dal and some salad	roti*2; plain-dal*1; green-salad*1
 I ate a bowl of rice and fish curry for lunch	@lunch steamed-rice*1; @lunch fish-curry*1
 for dinner 2 roti and palak paneer	@dinner roti*2; @dinner palak-paneer*1
 breakfast: poha, chai	@breakfast poha*1; @breakfast masala-chai*1
@@ -113,13 +113,13 @@ nimbu pani	nimbu-pani*1
 mango lassi 1 glass	mango-lassi*1
 buttermilk 2 glass	chaas*2
 sprouts salad	sprouts-salad*1
-100g chicken, 1 bowl rice, salad	cooked-chicken-breast=100; steamed-rice*1; d:mixed-salad*1
+100g chicken, 1 bowl rice, salad	cooked-chicken-breast=100; steamed-rice*1; green-salad*1
 chicken breast 200g + brown rice 150g + broccoli	cooked-chicken-breast=200; steamed-brown-rice=150; broccoli*1
 4 egg whites & 2 whole eggs	egg-white*4; boiled-egg*2
-whey protein 1 scoop	?
+whey protein 1 scoop	whey-protein*1
 black coffee	espresso*1
 green tea	green-tea*1
-2 marie biscuit	?
+2 marie biscuit	marie-biscuit*2
 maggi 1 bowl	ramen-noodles*1
 mess food	?
 veg thali	d:veg-thali*1
@@ -145,3 +145,30 @@ gobhi ki sabji	aloo-gobi*1
 subah 2 idli	@breakfast idli*2
 dahi vada	?
 raat ko dal chawal khaya	@dinner d:dal-chawal*1
+3 chapati, aloo gobi, salad	roti*3; aloo-gobi*1; green-salad*1
+kachumber 1 katori	kachumber*1
+30g oats	oats=30
+200g oats	cooked-oats=200
+50g rice	rice=50
+200g rice	steamed-rice=200
+100g cooked rice	steamed-rice=100
+50g raw rice	rice=50
+150g raw oats	oats=150
+60g pasta	pasta=60
+40g dal	toor-dal=40
+100g chicken	cooked-chicken-breast=100
+50g paneer	paneer=50
+2 roti bhindi	roti*2; bhindi-masala*1
+bhindi 1 katori	bhindi-masala*1
+2 roti gobi	roti*2; aloo-gobi*1
+roti baingan	roti*1; baingan-bharta*1
+2 roti karela	roti*2; ?
+2 paratha lauki	paratha*2; ?
+roti methi	roti*1; ?
+2 roti palak	roti*2; ?
+2 roti onion	roti*2; onion*1
+2 roti, boiled bhindi	roti*2; okra*1
+2 brown bread toast	whole-wheat-bread*2
+2 toast	bread*2
+bread butter	bread*1; butter*1
+maggi 1 packet	ramen-noodles=70

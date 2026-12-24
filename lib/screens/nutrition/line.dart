@@ -24,7 +24,7 @@ class _LineFinder {
     final items = book.parse(text, mealNames: fit.lineMealNames);
     final several = items.length > 1 || items.length == 1 && (items.single.hasAmount || items.single.meal != null);
     if (!several) return _found = null;
-    final matches = [for (final i in items) book.match(i.text)];
+    final matches = book.matchAll(items);
     return _found = matches.any((m) => m.found) ? (items: items, matches: matches) : null;
   }
 }
@@ -206,10 +206,11 @@ class _MealLineSheet extends StatefulWidget {
 
 class _MealLineSheetState extends State<_MealLineSheet> {
   late final LineBook _book = fit.lineBook();
-  late final List<_Pick> _rows = [
-    for (final i in _book.parse(widget.text, mealNames: fit.lineMealNames))
-      _Pick(i, _book.match(i.text), i.meal ?? widget.meal),
-  ];
+  late final List<_Pick> _rows = () {
+    final items = _book.parse(widget.text, mealNames: fit.lineMealNames);
+    final matches = _book.matchAll(items);
+    return [for (final (n, i) in items.indexed) _Pick(i, matches[n], i.meal ?? widget.meal)];
+  }();
   DateTime _day = fit.nutritionDay;
 
   List<_Pick> get _ready => [for (final r in _rows) if (r.target != null) r];

@@ -97,7 +97,11 @@ const _generic = {
   'pakora': ['a:onion-pakora', 'a:kadhi'],
   'chutney': ['a:mint-chutney', 'a:coconut-chutney'],
   'halwa': ['a:sooji-halwa', 'a:gajar-halwa'],
-  'salad': ['d:mixed-salad', 'd:chicken-salad'],
+  'salad': ['a:green-salad', 'a:kachumber', 'd:mixed-salad', 'd:chicken-salad'],
+  'gobi': ['a:aloo-gobi', 'a:cauliflower'],
+  'bhindi': ['a:bhindi-masala', 'a:okra'],
+  'baingan': ['a:baingan-bharta', 'a:eggplant'],
+  'palak': ['a:spinach', 'a:baby-spinach'],
   'pav': ['a:dinner-roll', 'a:hamburger-bun'],
   'black coffee': ['a:espresso', 'a:filter-coffee'],
   'whole egg': ['a:boiled-egg', 'a:egg'],
@@ -117,6 +121,56 @@ const _greens = {
 const _dishWords = {'sabzi', 'curry'};
 
 const _plainGeneric = {'paratha', 'whole egg'};
+
+const _meant = {
+  'toast': ['a:bread', 'a:white-bread', 'a:toast'],
+  'bread toast': ['a:bread', 'a:white-bread', 'a:toast'],
+  'brown toast': ['a:whole-wheat-bread', 'a:toasted-whole-wheat-bread'],
+  'brown bread toast': ['a:whole-wheat-bread', 'a:toasted-whole-wheat-bread'],
+  'wheat toast': ['a:whole-wheat-bread', 'a:toasted-whole-wheat-bread'],
+  'atta bread toast': ['a:whole-wheat-bread', 'a:toasted-whole-wheat-bread'],
+};
+
+const kDryUpTo = 80;
+
+const _cookedForm = {
+  'a:oats': 'a:cooked-oats', 'a:rolled-oats': 'a:cooked-oats', 'a:rice': 'a:steamed-rice', //
+  'a:brown-long-grain-rice': 'a:steamed-brown-rice', 'a:pasta': 'a:cooked-pasta', 'a:toor-dal': 'a:plain-dal',
+  'a:red-masoor-dal': 'a:masoor-dal', 'a:flattened-rice': 'a:poha', 'a:quinoa': 'a:cooked-quinoa',
+};
+
+const _dryForm = {
+  'a:cooked-oats': 'a:oats', 'a:steamed-rice': 'a:rice', 'a:steamed-brown-rice': 'a:brown-long-grain-rice', //
+  'a:cooked-pasta': 'a:pasta', 'a:plain-dal': 'a:toor-dal', 'a:masoor-dal': 'a:red-masoor-dal', 'a:poha': 'a:flattened-rice',
+  'a:cooked-quinoa': 'a:quinoa',
+};
+
+const _dryWords = {'raw', 'dry', 'uncooked', 'kaccha', 'kacha'};
+
+const _plainWords = {..._dryWords, 'sliced', 'chopped', 'boiled', 'steamed', 'roasted', 'grilled'};
+
+const _cookedVeg = {
+  'okra': 'a:bhindi-masala', 'cauliflower': 'a:aloo-gobi', 'eggplant': 'a:baingan-bharta', //
+  'cabbage': 'a:cabbage-sabzi', 'green-bean': 'a:poriyal', 'frozen-green-beans': 'a:poriyal', 'pea': 'a:aloo-matar',
+  'frozen-peas': 'a:aloo-matar', 'potato': 'a:aloo-sabzi',
+};
+
+const _eatenPlain = {
+  'tomato', 'cherry-tomato', 'cucumber', 'onion', 'red-onion', 'spring-onion', 'green-onion', 'shallot', 'carrot', //
+  'lettuce', 'iceberg-lettuce', 'romaine-lettuce', 'spring-mix', 'arugula', 'mache', 'watercress', 'celery',
+  'breakfast-radish', 'beet', 'green-chili', 'jalapeno', 'red-hot-chili-pepper', 'padron-pepper', 'garlic', 'ginger-root',
+  'bean-sprouts', 'broccoli', 'frozen-broccoli', 'corn', 'canned-corn', 'frozen-corn', 'baby-corn', 'sweet-potato',
+  'boiled-potato', 'asparagus', 'kale', 'kalamata-olives', 'cornichons', 'marinated-artichokes', 'hearts-palm',
+  'roasted-red-peppers', 'frozen-fries', 'nori', 'wakame-seaweed', 'lemon', 'lime',
+};
+
+const _staples = {
+  'a:roti', 'a:roti-ghee', 'a:phulka', 'a:tandoori-roti', 'a:rumali-roti', 'a:bajra-roti', 'a:jowar-roti', //
+  'a:missi-roti', 'a:paratha', 'a:aloo-paratha', 'a:gobi-paratha', 'a:paneer-paratha', 'a:methi-thepla', 'a:butter-naan',
+  'a:garlic-naan', 'a:naan', 'a:kulcha', 'a:puri', 'a:steamed-rice', 'a:steamed-brown-rice', 'a:jeera-rice',
+};
+
+const kPacketGrams = {'a:ramen-noodles': 70.0};
 
 const kMealWords = {
   'breakfast': Meal.breakfast, 'brekkie': Meal.breakfast, 'nashta': Meal.breakfast, 'nashte': Meal.breakfast, //
@@ -490,6 +544,8 @@ class LineBook {
   final Map<String, LineMatch> _cache = {};
 
   static Map<String, List<String>>? _keys;
+  static Set<String> _words = const {};
+  static final Map<String, List<List<String>>> _named = {};
   static Set<String> _dishKeys = const {};
   static int _keysFrom = 0;
 
@@ -522,6 +578,8 @@ class LineBook {
       }
     }
     _dishKeys = dishes;
+    _named.clear();
+    _words = {for (final k in out.keys) ...k.split(' ')};
     _keysFrom = size;
     return _keys = out;
   }
@@ -532,7 +590,7 @@ class LineBook {
       id.startsWith(kDishPrefix) && FoodLibrary.dishes.any((d) => '$kDishPrefix${d.id}' == id);
 
   bool knows(String key) =>
-      _own.containsKey(key) || learned.containsKey(key) || _library.containsKey(key) || _generic.containsKey(key);
+      _own.containsKey(key) || learned.containsKey(key) || _library.containsKey(key) || _generic.containsKey(key) || _meant.containsKey(key);
 
   bool isCountable(String key) {
     final id = match(key).ids.firstOrNull;
@@ -549,14 +607,103 @@ class LineBook {
 
   LineMatch match(String text) => _cache[text] ??= _match(text);
 
+  static List<List<String>> _namesOf(String id) => _named[id] ??= () {
+        final food = FoodLibrary.byId(id);
+        final names = food != null
+            ? [food.names['en'] ?? '', food.names['hi'] ?? '', ...food.also, food.slug.replaceAll('-', ' ')]
+            : [
+                for (final d in FoodLibrary.dishes)
+                  if ('$kDishPrefix${d.id}' == id) ...[d.names['en'] ?? '', d.names['hi'] ?? ''],
+              ];
+        return [for (final n in names) lineKey(n).split(' ')];
+      }();
+
+  static bool _near(String typed, String word) {
+    if (typed == word) return true;
+    if (typed.length >= 3 && word.startsWith(typed)) return word.length - typed.length <= 2;
+    return !_words.contains(typed) &&
+        word.isNotEmpty &&
+        typed[0] == word[0] &&
+        (typed.length - word.length).abs() <= 1 &&
+        oneSlip(typed, word);
+  }
+
+  static bool _fits(List<String> typed, List<List<String>> names) {
+    final joined = typed.join();
+    final all = {for (final n in names) ...n};
+    return names.any((n) => n.join() == joined) || typed.every((w) => all.any((n) => _near(w, n)));
+  }
+
   List<String> _found(String query) {
-    final foods = FoodLibrary.search(query, 'en', limit: 8);
-    final dishes = FoodLibrary.searchDishes(query, 'en');
-    return [
-      for (final f in foods.take(4)) f.id,
-      for (final d in dishes.take(2)) '$kDishPrefix${d.id}',
-      for (final f in foods.skip(4)) f.id,
+    final typed = [for (final w in lineKey(query).split(' ')) if (w.isNotEmpty && w != 'and' && w != 'with') w];
+    if (typed.isEmpty || _library.isEmpty) return const [];
+    final foods = [for (final f in FoodLibrary.search(query, 'en', limit: 30)) if (_fits(typed, _namesOf(f.id))) f.id];
+    final dishes = [
+      for (final d in FoodLibrary.searchDishes(query, 'en'))
+        if (_fits(typed, _namesOf('$kDishPrefix${d.id}'))) '$kDishPrefix${d.id}',
     ];
+    return [...foods.take(4), ...dishes.take(2), ...foods.skip(4).take(4)];
+  }
+
+  List<LineMatch> matchAll(List<LineItem> items) {
+    final first = [for (final i in items) matchItem(i)];
+    final beside = {
+      for (final (i, m) in first.indexed)
+        if (_staples.contains(m.ids.firstOrNull)) items[i].meal,
+    };
+    return [for (final (i, m) in first.indexed) _vegetable(items[i], m, beside.contains(items[i].meal))];
+  }
+
+  LineMatch matchItem(LineItem item) {
+    final words = item.text.split(' ');
+    var said = [for (final w in words) if (_dryWords.contains(w)) w].isNotEmpty;
+    var found = match(item.text);
+    if (said) {
+      final rest = words.where((w) => !_dryWords.contains(w)).join(' ');
+      final without = match(rest);
+      final id = without.ids.firstOrNull;
+      final dry = _dryForm[id] ?? (_cookedForm.containsKey(id) ? id : null);
+      if (dry != null) return LineMatch({dry, ...without.ids}.take(5).toList(), sure: true);
+      if (!found.found) found = without;
+      said = false;
+    }
+    if (!found.found && words.any(_plainWords.contains)) {
+      final ids = match(words.where((w) => !_plainWords.contains(w)).join(' ')).ids;
+      bool veg(String x) => FoodLibrary.byId(x)?.cat == FoodCat.veg;
+      return LineMatch([...ids.where(veg), ...ids.where((x) => !veg(x))], sure: true);
+    }
+    final id = found.ids.firstOrNull;
+    final key = item.key;
+    if (id == null || learned.containsKey(key) || _own.containsKey(key)) return found;
+    final dry = _dryForm[id] ?? (_cookedForm.containsKey(id) ? id : null);
+    if (dry == null || words.any((w) => w == 'cooked' || w == 'boiled' || w == 'steamed')) return found;
+    final n = item.number;
+    final grams = switch (item.unit) {
+      LineUnit.g => n,
+      LineUnit.kg => (n ?? 1) * 1000,
+      null => n != null && n >= kLineGramsFrom ? n : null,
+      _ => null,
+    };
+    if (grams == null) return found;
+    final cooked = _cookedForm[dry]!;
+    final order = grams <= kDryUpTo ? [dry, cooked] : [cooked, dry];
+    return LineMatch({...order, ...found.ids}.take(5).toList());
+  }
+
+  LineMatch _vegetable(LineItem item, LineMatch found, bool beside) {
+    final words = item.text.split(' ');
+    final key = item.key;
+    if (learned.containsKey(key) || _own.containsKey(key)) return found;
+    final id = found.ids.firstOrNull;
+    final food = id == null ? null : FoodLibrary.byId(id);
+    if (words.any(_plainWords.contains) || words.contains('salad')) return found;
+    if (beside && id == 'a:boiled-potato') {
+      return LineMatch({'a:aloo-sabzi', ...found.ids}.take(5).toList());
+    }
+    if (food == null || food.cat != FoodCat.veg || _eatenPlain.contains(food.slug)) return found;
+    final dish = _cookedVeg[food.slug];
+    if (dish != null) return LineMatch({dish, ...found.ids}.take(5).toList());
+    return beside ? const LineMatch([]) : LineMatch(found.ids);
   }
 
   LineMatch _match(String text) {
@@ -580,7 +727,11 @@ class LineBook {
 
       exact.sort((a, b) => rank(a).compareTo(rank(b)));
     }
-    final near = [for (final x in rankNames(typed, _ownNames, (o) => o.$2).take(2)) x.$1];
+    final asked = key.split(' ');
+    final near = [
+      for (final x in rankNames(typed, _ownNames, (o) => o.$2))
+        if (_fits(asked, [lineKey(x.$2).split(' ')])) x.$1,
+    ].take(2).toList();
     var dropped = false;
     final last = splitWords(typed);
     if (found.isEmpty && exact.isEmpty && last.length > 1 && _dishWords.contains(_canon(last.last))) {
@@ -594,9 +745,11 @@ class LineBook {
         dropped = true;
       }
     }
+    final meant = [for (final id in _meant[key] ?? const <String>[]) if (exists(id)) id];
     final ids = {
       if (chosen != null && exists(chosen)) chosen,
       ...mine,
+      ...meant,
       ...exact,
       ...usual,
       ...near,
@@ -605,6 +758,7 @@ class LineBook {
     final sure = !dropped &&
         (chosen != null && ids.firstOrNull == chosen ||
             mine.isNotEmpty ||
+            meant.isNotEmpty ||
             exact.isNotEmpty ||
             usual.isNotEmpty && _plainGeneric.contains(key));
     return LineMatch(ids, sure: sure);
@@ -723,6 +877,7 @@ LineAmount foodAmount(FoodItem f, LineItem item, {({double count, bool grams})? 
     if (_pieces[slug] case final g?) return counted(many, as: PortionKind.unit, each: g);
     return weight(many * _usualGrams(f), rough: true);
   }
+  if (unit == LineUnit.packet && kPacketGrams[f.id] != null) return weight(many * kPacketGrams[f.id]!, rough: true);
   if (unit == LineUnit.piece || unit == LineUnit.packet) {
     final packet = unit == LineUnit.packet;
     if (one > 0) return counted(many, rough: packet || (kind != PortionKind.unit && kind != PortionKind.slice && f.isLibrary));
