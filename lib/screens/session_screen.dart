@@ -306,6 +306,7 @@ class SessionScreen extends StatelessWidget {
 
   Widget _deloadNote(GymColors gc, {bool tight = false}) {
     final auto = fit.session?.lightened ?? false;
+    final eased = fit.session?.eased ?? false;
     return Container(
         padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
@@ -314,13 +315,13 @@ class SessionScreen extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(auto ? t.deloadNow : t.lightSession,
+              Text(auto && !eased ? t.deloadNow : t.lightSession,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
               if (!tight) ...[
                 const SizedBox(height: 2),
-                Text(auto ? t.deloadNowHint : t.lightSessionNote,
+                Text(eased ? t.rdEased : auto ? t.deloadNowHint : t.lightSessionNote,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),

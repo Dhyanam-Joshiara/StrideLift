@@ -35,6 +35,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     return plain.isEmpty ? work : plain;
   }
 
+  @override
   LiftSteps stepsFor(String id) {
     final assisted = isAssisted(id);
     final body = profile.weightKg > 0 ? profile.weightKg : 75.0;
@@ -89,6 +90,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     final days = [for (var i = 0; i <= 7; i++) dayOffOn(shiftDays(today, -i))];
     return Readiness(
       sleep: [?_nightOn(today), ?_nightOn(yesterday)],
+      lastNight: _nightOn(today),
       usualSleep: _usualSleep,
       roughNight: switch (sleepOn(today)) { final n? when n.rough => n.quality, _ => null },
       energy: usesYesterday ? switch (energyOn(yesterday)) { final e? => soft(e), null => null } : now,
@@ -101,6 +103,8 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
       ateShare: eating || (energyPlan?.habits ?? false) ? null : _ateShare(yesterday),
       sick: days.take(3).contains('sick') || (mood?.feltSick ?? false),
       injured: days.contains('injury'),
+      hardRow: hardDaysInARow,
+      hardWeek: trainingForm?.zone == FormZone.tooHard,
       steadyPlan: const [HealthFact.pregnant, HealthFact.heart].any((f) => planSafety?.has(f) ?? false),
     );
   }

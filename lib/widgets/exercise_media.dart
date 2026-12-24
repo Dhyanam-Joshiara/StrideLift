@@ -40,7 +40,7 @@ class ExerciseMedia extends StatelessWidget {
     final path = media.isEmpty ? null : MediaStore.pathFor(media);
     if (path == null) {
       return ExerciseArt(
-          slug: ex.art,
+          slug: artFor(ex.art, fit.figure),
           icon: sportIcon(ex.id),
           height: height,
           radius: radius,

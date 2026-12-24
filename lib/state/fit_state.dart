@@ -15,10 +15,12 @@ import '../catalog/exercise_catalog.dart';
 import '../catalog/movements.dart';
 import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
+import '../models/evening.dart';
 import '../models/exercise.dart';
 import '../models/food_pack.dart';
 import '../models/gym_pass.dart';
 import '../models/energy_plan.dart';
+import '../models/levels.dart';
 import '../models/lifestyle.dart';
 import '../models/live_session.dart';
 import '../models/challenge.dart';
@@ -28,6 +30,7 @@ import '../models/circuit.dart';
 import '../models/cycle.dart';
 import '../models/day_clock.dart';
 import '../models/measure.dart';
+import '../models/missions.dart';
 import '../models/next_set_advice.dart';
 import '../models/note.dart';
 import '../models/meal_line.dart';
@@ -39,6 +42,7 @@ import '../models/soreness.dart';
 import '../models/starter_load.dart';
 import '../models/well_times.dart';
 import '../services/well_reminders.dart';
+import '../models/patterns.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/pain_words.dart';
@@ -46,6 +50,7 @@ import '../models/sanity.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/interval_plan.dart';
+import '../models/ready_score.dart';
 import '../models/recovery.dart';
 import '../models/route_track.dart';
 import '../models/beat_last.dart';
@@ -80,6 +85,7 @@ import '../services/run_photos.dart';
 import '../services/social/social.dart';
 import '../services/run_tracker.dart';
 import '../services/soreness_reminder.dart';
+import '../services/evening_reminder.dart';
 import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
@@ -97,10 +103,12 @@ part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
 part 'energy_plan_state.dart';
 part 'cycle_state.dart';
+part 'evening_state.dart';
 part 'fit_core.dart';
 part 'goal_state.dart';
 part 'gym_pass_state.dart';
 part 'health_state.dart';
+part 'home_extra_state.dart';
 part 'library_state.dart';
 part 'lifestyle_state.dart';
 part 'meal_line_state.dart';
@@ -111,7 +119,10 @@ part 'notes_state.dart';
 part 'next_set_state.dart';
 part 'nutrition_state.dart';
 part 'pack_state.dart';
+part 'patterns_state.dart';
 part 'places_state.dart';
+part 'play_state.dart';
+part 'ready_state.dart';
 part 'recovery_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
@@ -130,7 +141,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState {
+    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState {
   FitState() {
     setLoad = loadOf;
   }
@@ -288,6 +299,8 @@ class FitState extends FitCore
       loadLifestyle(data['lifestyle']);
       loadCare(data['care']);
       loadCycle(data['cycle']);
+      loadEvening(data['evening']);
+      loadPlay(data['play']);
       runPlan = IntervalPlan.fromJson(data['runPlan']);
       loadRunning(data['running']);
       loadSplit(data['split']);
@@ -892,6 +905,8 @@ class FitState extends FitCore
         'lifestyle': ?lifestyleJson(),
         'care': careJson(),
         'cycle': ?cycleJson(),
+        'evening': ?eveningJson(),
+        'play': ?playJson(),
         'split': ?splitJson(),
         'parts': ?partsJson(),
         'soreness': ?sorenessJson(),
@@ -936,6 +951,7 @@ class FitState extends FitCore
     awards.clear();
     awardsSeen.clear();
     pendingAwards.clear();
+    clearLevels();
     levelStay.clear();
     levelSeen.clear();
     levelShown.clear();
@@ -990,6 +1006,9 @@ class FitState extends FitCore
     loadLifestyle(null);
     loadCare(null);
     loadCycle(null);
+    loadEvening(null);
+    syncEveningReminder();
+    loadPlay(null);
     runPlan = null;
     loadRunning(null);
     loadSplit(null);
@@ -1254,6 +1273,8 @@ class FitState extends FitCore
     loadLifestyle(map['lifestyle']);
     loadCare(map['care']);
     loadCycle(map['cycle']);
+    loadEvening(map['evening']);
+    loadPlay(map['play']);
     runPlan = IntervalPlan.fromJson(map['runPlan']);
     loadRunning(map['running']);
     loadSplit(map['split']);
@@ -1329,12 +1350,14 @@ class FitState extends FitCore
     );
   }
 
+  @override
   SplitDay? get activeSplit =>
       dayPick ?? (todayRoutine != null ? null : rotating ? _runSplitOn(todayDate()) : todaySplit);
 
   @override
   bool _routineRules(DateTime day) => rotating || routinesOn(day).isNotEmpty;
 
+  @override
   SplitDay workPlannedOn(DateTime day) {
     final pick = dayPickOn(day);
     if (pick != null) return pick;
@@ -1346,6 +1369,7 @@ class FitState extends FitCore
     );
   }
 
+  @override
   DateTime? moveTarget(SplitDay plan, SplitDay instead) {
     if (rotating || plan.isRest || plan.sameWork(instead)) return null;
     final today = todayDate();
@@ -1382,6 +1406,7 @@ class FitState extends FitCore
     return routines.isNotEmpty && pendingPlanOn(today).length == routines.length && !did.sameWork(workPlannedOn(today));
   }
 
+  @override
   bool trainsOn(DateTime day) {
     final pick = dayPickOn(day);
     if (pick != null) return !pick.isRest;

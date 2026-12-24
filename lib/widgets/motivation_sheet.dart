@@ -26,12 +26,7 @@ String nudgeNextLabel(DateTime at) {
   return t.motNextOn(t.shortDate(day), time);
 }
 
-bool get nudgeAskDue {
-  if (fit.nudgeAsked || fit.nudgesOn || !fit.onboarded) return false;
-  if (fit.sessions.isNotEmpty) return true;
-  final since = fit.profile.since;
-  return since != null && dayNumber(todayDate()) - dayNumber(since) >= 2;
-}
+bool get nudgeAskDue => fit.nudgeAskWaiting;
 
 Future<bool> turnNudgesOn(String every) async {
   final ok = await Motivation.instance.requestPermission();

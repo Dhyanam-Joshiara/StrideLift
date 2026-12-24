@@ -36,6 +36,8 @@ enum AdviceFactKind {
   muscleTired,
   muscleRested,
   legsBusy,
+  hardRow,
+  hardWeek,
   losingFast,
   ateLittle,
   breakLong,
@@ -68,10 +70,12 @@ const kTiredMuscle = 0.4;
 const kVeryTiredMuscle = 0.2;
 const kBusyLegs = 0.4;
 const kFastLossPct = 1.0;
+const kHardRowDays = 6;
 
 class Readiness {
   const Readiness({
     this.sleep = const [],
+    this.lastNight,
     this.usualSleep,
     this.roughNight,
     this.energy,
@@ -85,9 +89,12 @@ class Readiness {
     this.sick = false,
     this.injured = false,
     this.steadyPlan = false,
+    this.hardRow = 0,
+    this.hardWeek = false,
   });
 
   final List<double> sleep;
+  final double? lastNight;
   final double? usualSleep;
   final int? roughNight;
   final int? energy;
@@ -101,10 +108,14 @@ class Readiness {
   final bool sick;
   final bool injured;
   final bool steadyPlan;
+  final int hardRow;
+  final bool hardWeek;
 
   double? get slept => sleep.isEmpty ? null : sleep.reduce((a, b) => a + b) / sleep.length;
 
   double get sleepNeed => usualSleep ?? kUsualSleepFallback;
+
+  bool get barelySlept => switch (lastNight) { final h? => h < kVeryShortSleep && h <= sleepNeed - kShortSleepBy / 2, _ => false };
 
   bool get holdsBack => sick || injured || steadyPlan;
 
@@ -116,9 +127,9 @@ class Readiness {
       ];
 
   List<({int points, AdviceFact fact})> get tiring {
-    final hours = slept;
+    final hours = barelySlept ? lastNight : slept;
     final out = <({int points, AdviceFact fact})>[
-      if (hours != null && (hours <= sleepNeed - kVeryShortSleepBy || hours < kVeryShortSleep))
+      if (hours != null && (barelySlept || hours <= sleepNeed - kVeryShortSleepBy || hours < kVeryShortSleep))
         (points: 2, fact: _fact(AdviceFactKind.sleptLess, hours, sleepNeed))
       else if (hours != null && hours <= sleepNeed - kShortSleepBy)
         (points: 1, fact: _fact(AdviceFactKind.sleptLess, hours, sleepNeed))
@@ -132,6 +143,10 @@ class Readiness {
       if (muscle case final m? when m < kTiredMuscle)
         (points: m < kVeryTiredMuscle ? 2 : 1, fact: _fact(AdviceFactKind.muscleTired, daysSinceMuscle ?? 0)),
       if (legLoad >= kBusyLegs) (points: 1, fact: _fact(AdviceFactKind.legsBusy)),
+      if (hardRow >= kHardRowDays)
+        (points: 2, fact: _fact(AdviceFactKind.hardRow, hardRow))
+      else if (hardWeek)
+        (points: 1, fact: _fact(AdviceFactKind.hardWeek)),
       if (weightPct case final p? when p <= -kFastLossPct) (points: 1, fact: _fact(AdviceFactKind.losingFast, -p)),
       if (ateShare case final s? when s < 0.7) (points: 1, fact: _fact(AdviceFactKind.ateLittle, s * 100)),
     ];
@@ -139,7 +154,7 @@ class Readiness {
   }
 
   List<AdviceFact> get fine => [
-        if (slept case final h? when roughNight == null && h > sleepNeed - kShortSleepBy && h >= kVeryShortSleep)
+        if (slept case final h? when roughNight == null && !barelySlept && h > sleepNeed - kShortSleepBy && h >= kVeryShortSleep)
           _fact(AdviceFactKind.sleptFine, h, sleepNeed),
         if (energy case final e? when e >= 4) _fact(AdviceFactKind.goodEnergy, e),
         if (energy == null)

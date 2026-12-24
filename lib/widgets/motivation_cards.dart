@@ -70,7 +70,7 @@ class HomeMotivationCards extends StatelessWidget {
           onTap: fit.goCycle);
 
   Widget? _challenge(BuildContext context) {
-    if (!fit.gamification || fit.challengeCardHidden) return null;
+    if (!fit.gamification || fit.challengeCardHidden || fit.missionCardDue) return null;
     final plan = fit.currentPlan;
     if (plan != null && fit.goalsDone(plan) < plan.goals.length) {
       final share = plan.goals.fold(0.0, (a, g) => a + (fit.goalValue(plan, g.kind) / g.target).clamp(0.0, 1.0)) /

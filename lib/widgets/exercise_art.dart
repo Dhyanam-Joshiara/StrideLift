@@ -42,6 +42,10 @@ class ExerciseArtData {
   final Rect bounds;
 }
 
+const kWomanArt = {'incline-bench-press', 'lateral-raise', 'squat'};
+
+String artFor(String slug, String figure) => figure == 'female' && kWomanArt.contains(slug) ? '$slug.f' : slug;
+
 const _cacheLimit = 32;
 final _cache = <String, ExerciseArtData>{};
 final _pending = <String, Future<ExerciseArtData>>{};
