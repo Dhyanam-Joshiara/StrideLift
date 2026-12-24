@@ -2763,7 +2763,6 @@ cycPatterns
 cycPatWait
 cycPatNone
 cycPatSame
-cycPatDiff
 cycPatMostly
 cycPatAny
 cycPatFoot

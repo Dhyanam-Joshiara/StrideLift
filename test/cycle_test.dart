@@ -73,12 +73,46 @@ void main() {
         final log = logOf(d(2026, 1, 1), [length, length, length]);
         final last = log.periods.last.start;
         final (g, _) = log.guess(last);
-        expect(cycleDays(last, g!.ovulation), day);
-        expect(g.ovulationFrom.isAfter(g.ovulation), isFalse);
-        expect(g.ovulationTo.isBefore(g.ovulation), isFalse);
+        final (from, to) = g!.ovulation!;
+        expect((cycleDays(last, from), cycleDays(last, to)), (day - 2, day + 2));
         expect(log.phaseOn(cycleShift(last, day), today: last), CyclePhase.ovulation);
         expect(log.phaseOn(cycleShift(last, day + 5), today: last), CyclePhase.luteal);
       }
+    });
+
+    test('ring, text and calendar show the same days', () {
+      final logs = [
+        logOf(d(2026, 1, 1), [27, 29, 28, 30, 28]),
+        logOf(d(2026, 1, 1), [28, 28, 28]),
+        logOf(d(2026, 1, 1), [22, 36, 24, 23]),
+        logOf(d(2026, 1, 1), [20, 21, 19], bleed: 8),
+        logOf(d(2026, 1, 1), [33]),
+        logOf(d(2026, 1, 1), [], lastOpen: true)..length = 28,
+        logOf(d(2026, 1, 1), [], bleed: 9)..length = 16,
+      ];
+      for (final log in logs) {
+        final last = log.periods.last.start;
+        for (final today in [last, cycleShift(last, 12)]) {
+          final g = log.guess(today).$1!;
+          final ring = [
+            for (final (phase, from, to) in g.parts)
+              if (phase == CyclePhase.ovulation)
+                for (var o = from; o < to; o++) cycleShift(last, o),
+          ];
+          final calendar = [
+            for (var o = 0; o <= g.high; o++)
+              if (log.phaseOn(cycleShift(last, o), today: today) == CyclePhase.ovulation) cycleShift(last, o),
+          ];
+          final text = [
+            if (g.ovulation case (final from, final to))
+              for (var x = from; !x.isAfter(to); x = cycleShift(x, 1)) x,
+          ];
+          expect(ring, text);
+          expect(calendar, text);
+        }
+      }
+      final (from, to) = logs.first.guess(logs.first.periods.last.start).$1!.ovulation!;
+      expect(cycleDays(from, to) + 1, 6);
     });
 
     test('few cycles give a wider range, none give none', () {
@@ -581,6 +615,10 @@ void main() {
       await tester.tap(find.widgetWithText(PrimaryButton, t.cycEnded));
       await settle(tester);
       expect(fit.cycle.periods.single.end, fit.cycleToday);
+      final (from, to) = fit.cycle.guess(fit.cycleToday).$1!.ovulation!;
+      final words = t.cycOvulationRange(cycleRangeText(from, to));
+      expect(find.text(words), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('${t.cycRingLabel(1)}.*${RegExp.escape(words)}')), findsOneWidget);
       await tester.tap(find.text(t.cycCramps));
       await settle(tester);
       expect(fit.cycle.days[fit.cycleToday]!.has(CycleSign.cramps), isTrue);
@@ -592,8 +630,8 @@ void main() {
       fit.setCycleQuiet(true);
       await settle(tester);
       final card = find.byType(CycleHomeCard, skipOffstage: false);
-      final words = tester.widgetList<Text>(find.descendant(of: card, matching: find.byType(Text), skipOffstage: false));
-      expect([for (final w in words) w.data], [t.cycTitle]);
+      final shown = tester.widgetList<Text>(find.descendant(of: card, matching: find.byType(Text), skipOffstage: false));
+      expect([for (final w in shown) w.data], [t.cycTitle]);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 10));
     });

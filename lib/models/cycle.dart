@@ -136,21 +136,45 @@ enum CycleStarted { added, moved, joined, same, future }
 enum CycleSilence { life, noStart, few, uneven, old }
 
 class CycleGuess {
-  const CycleGuess(this.start, this.low, this.usual, this.high, this.cycles);
+  const CycleGuess(this.start, this.low, this.usual, this.high, this.cycles, this.bleed);
 
   final DateTime start;
   final int low;
   final int usual;
   final int high;
   final int cycles;
+  final int bleed;
 
   DateTime get early => cycleShift(start, low);
   DateTime get likely => cycleShift(start, usual);
   DateTime get late => cycleShift(start, high);
 
-  DateTime get ovulation => cycleShift(start, usual - 14);
-  DateTime get ovulationFrom => cycleShift(start, math.max(1, low - 16));
-  DateTime get ovulationTo => cycleShift(start, high - 10);
+  int get _ovulationFrom => math.max(bleed, low - 15);
+  int get _ovulationTo => math.min(usual - 1, high - 13);
+
+  (DateTime, DateTime)? get ovulation =>
+      _ovulationTo < _ovulationFrom ? null : (cycleShift(start, _ovulationFrom), cycleShift(start, _ovulationTo));
+
+  CyclePhase phaseAt(int offset) => offset < bleed
+      ? CyclePhase.period
+      : offset < _ovulationFrom
+          ? CyclePhase.follicular
+          : offset <= _ovulationTo
+              ? CyclePhase.ovulation
+              : CyclePhase.luteal;
+
+  List<(CyclePhase, int, int)> get parts {
+    final out = <(CyclePhase, int, int)>[];
+    for (var o = 0; o < usual; o++) {
+      final phase = phaseAt(o);
+      if (out.isNotEmpty && out.last.$1 == phase) {
+        out.last = (phase, out.last.$2, o + 1);
+      } else {
+        out.add((phase, o, o + 1));
+      }
+    }
+    return out;
+  }
 }
 
 enum CycleAlert {
@@ -421,7 +445,7 @@ class CycleLog {
     }
     if (high - low > kWidestRange) return (null, CycleSilence.uneven);
     if (cycleDays(last.start, today) > high + 30) return (null, CycleSilence.old);
-    return (CycleGuess(last.start, low, usual, high, known.length), null);
+    return (CycleGuess(last.start, low, usual, high, known.length, cycleDays(last.start, assumedEnd(last)) + 1), null);
   }
 
   static CyclePhase phaseAt(int offset, {required int length, required int bleed}) {
@@ -445,7 +469,7 @@ class CycleLog {
     }
     final g = guess(today).$1;
     if (g == null || g.start != p.start || day.isAfter(g.late)) return null;
-    return phaseAt(offset, length: g.usual, bleed: bleedDays);
+    return g.phaseAt(offset);
   }
 
   bool pmsOn(DateTime day, {required DateTime today}) {

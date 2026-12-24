@@ -20,12 +20,12 @@ The answer can be changed at any time. Cycles from before or during hormonal bir
 |---|---|
 | Period | From the first day of bleeding to the last. Doctors count it as the start of the follicular phase |
 | Follicular | After the period, until ovulation |
-| Ovulation (estimate) | Five days, 12 to 16 days before the next period |
+| Ovulation (estimate) | Counted back 13 to 15 days from the earliest and the latest expected period. At least five days, more when cycles vary |
 | Luteal | After that, until the next period. The last 7 days are marked as PMS days |
 
-Ovulation is counted back from the next period, not forward to "day 14". With a cycle of 21 days that is about day 8, with 35 days about day 22. The line "perhaps 23 December to 1 January" is wider than the five days: it uses 10 to 16 days before the earliest and latest expected period.
+Ovulation is counted back from the next period, not forward to "day 14". With a cycle of 21 days that is about day 8, with 35 days about day 22. The ring, the text, the calendar and the screen reader all show the same days. A cycle of about 28 days that varies by a day gives five days, with only a typed length it is eleven. Days with a period never count as ovulation.
 
-For cycles that are over, the app uses their real length.
+For cycles that are over, the app uses their real length: 12 to 16 days before the next period.
 
 ## The next period
 

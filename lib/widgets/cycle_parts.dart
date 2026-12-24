@@ -154,18 +154,7 @@ class CycleRing extends StatelessWidget {
     final log = fit.cycle;
     final p = log.startedBy(today);
     final (guess, _) = log.guess(today);
-    final parts = <(CyclePhase, int, int)>[];
-    if (p != null && guess != null) {
-      final bleed = cycleDays(p.start, log.assumedEnd(p)) + 1;
-      for (var o = 0; o < guess.usual; o++) {
-        final phase = CycleLog.phaseAt(o, length: guess.usual, bleed: bleed);
-        if (parts.isNotEmpty && parts.last.$1 == phase) {
-          parts.last = (phase, parts.last.$2, o + 1);
-        } else {
-          parts.add((phase, o, o + 1));
-        }
-      }
-    }
+    final parts = guess?.parts ?? const <(CyclePhase, int, int)>[];
     return SizedBox(
       width: size,
       height: size,

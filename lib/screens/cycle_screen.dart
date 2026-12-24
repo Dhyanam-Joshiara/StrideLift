@@ -221,6 +221,9 @@ class _CyclePage extends StatelessWidget {
               t.cycRingLabel(cycleDays(p.start, today) + 1),
               if (phase != null) cyclePhaseName(phase),
               if (phase != null && phase != CyclePhase.period) t.cycEstimated,
+              if (!late)
+                if (guess?.ovulation case (final from, final to) when !today.isAfter(to))
+                  '${t.cycOvulationRow}, ${t.cycOvulationRange(cycleRangeText(from, to))}',
             ].join(', '),
             excludeSemantics: true,
             child: CycleRing(child: _center(gc, cycleDays(p.start, today) + 1, phase)),
@@ -244,10 +247,10 @@ class _CyclePage extends StatelessWidget {
               textAlign: TextAlign.center, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.4))
         else ...[
           _fact(gc, CyclePhase.period, t.cycNext, t.cycExpected(cycleRangeText(guess.early, guess.late))),
-          if (!today.isAfter(guess.ovulationTo)) ...[
+          if (guess.ovulation case (final from, final to) when !today.isAfter(to)) ...[
             const SizedBox(height: 10),
             _fact(gc, CyclePhase.ovulation, t.cycOvulationRow,
-                t.cycOvulationRange(cycleRangeText(guess.ovulationFrom, guess.ovulationTo))),
+                t.cycOvulationRange(cycleRangeText(from, to))),
           ],
         ],
         const SizedBox(height: 12),
@@ -394,17 +397,23 @@ class _CyclePage extends StatelessWidget {
   Widget _patterns(GymColors gc) {
     final found = fit.cyclePatterns;
     final name = AppTheme.f(14, weight: FontWeight.w700, color: gc.text);
-    Widget row(IconData icon, String title, String text) => Padding(
+    final small = AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4);
+    Widget phase(CyclePhase p, [String value = '']) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(cyclePhaseIcon(p), size: 14, color: cyclePhaseColor(gc, p)),
+          const SizedBox(width: 5),
+          Flexible(child: Text('${cyclePhaseName(p)} $value'.trim(), style: small)),
+        ]);
+    Widget row(Widget icon, String title, List<Widget> text) => Padding(
           padding: const EdgeInsets.only(top: 14),
           child: MergeSemantics(
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(icon, size: 20, color: gc.accent),
+              SizedBox(width: 20, height: 20, child: Center(child: icon)),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(title, style: name),
                   const SizedBox(height: 2),
-                  Text(text, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                  Wrap(spacing: 12, runSpacing: 2, children: text),
                 ]),
               ),
             ]),
@@ -422,12 +431,12 @@ class _CyclePage extends StatelessWidget {
         ],
         for (final m in found.metrics)
           row(
-            switch (m.metric) {
+            Icon(switch (m.metric) {
               CycleMetric.energy => PhosphorIconsRegular.lightning,
               CycleMetric.sleep => PhosphorIconsRegular.moon,
               CycleMetric.mood => PhosphorIconsRegular.smiley,
               CycleMetric.workouts => PhosphorIconsRegular.barbell,
-            },
+            }, size: 20, color: gc.accent),
             switch (m.metric) {
               CycleMetric.energy => t.cycPatEnergy,
               CycleMetric.sleep => t.wellSleep,
@@ -435,12 +444,15 @@ class _CyclePage extends StatelessWidget {
               CycleMetric.workouts => t.cycPatWorkouts,
             },
             m.same
-                ? t.cycPatSame
-                : t.cycPatDiff(cyclePhaseName(m.high!), _amount(m.metric, m.highValue), cyclePhaseName(m.low!), _amount(m.metric, m.lowValue)),
+                ? [Text(t.cycPatSame, style: small)]
+                : [phase(m.high!, _amount(m.metric, m.highValue)), phase(m.low!, _amount(m.metric, m.lowValue))],
           ),
         for (final s in found.signs.take(4))
-          row(s.phase == null ? PhosphorIconsRegular.circleDashed : cyclePhaseIcon(s.phase!), cycleSignName(s.sign),
-              s.phase == null ? t.cycPatAny : t.cycPatMostly(cyclePhaseName(s.phase!))),
+          row(
+            Container(width: 8, height: 8, decoration: BoxDecoration(color: gc.accent, shape: BoxShape.circle)),
+            cycleSignName(s.sign),
+            s.phase == null ? [Text(t.cycPatAny, style: small)] : [Text(t.cycPatMostly, style: small), phase(s.phase!)],
+          ),
         const SizedBox(height: 14),
         Text(t.cycPatFoot(found.cycles), style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
       ],
