@@ -62,6 +62,12 @@ by Alex Mollard, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa
 by moving the arms and the machine parts of that same drawing; the body and the line weight
 are unchanged.
 
+**Drawn with a woman.** Files ending in `.f.txt` (`lateral-raise.f`, `squat.f`,
+`incline-bench-press.f`) are adaptations made for StrideLift of the drawing with the same name.
+Pose, camera, equipment and the three frames follow the original; the person was redrawn by
+hand, and the body stands still between the frames. Plates, bar and bench lines come from the
+original where possible. They stay under CC BY-SA 4.0. The sources are in `tools/art/`.
+
 ## Indian foods
 
 The method of working out dishes from recipes, and the starting point for about 25 of the
