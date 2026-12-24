@@ -77,6 +77,76 @@ The first exercise is a common one. Each next one goes to a part that is still o
 
 Progress, muscle map, tap a muscle: sets for each part over the same days as the map above it. On "Week" that is this week, on "30 days" the last 30 days, and the heading says which. (The suggestions after a workout still look at the last 7 days.)
 
+Under the numbers, "See the parts on the body" opens the same picture as on the exercise page, coloured by sets.
+
+## The drawings
+
+There are two figures, a man and a woman, each from the front and the back. The app uses the one that fits the sex in the profile. If nobody entered a sex, the large picture asks quietly "Show: Man / Woman". Settings, "How it looks", "Body picture" has the same choice: automatic, man, woman. This choice changes only the picture. It never fills in the profile, so no calculation changes.
+
+Tap the body on an exercise page to open it. The heading says how many parts the muscle has. The list shows each part with its real name and whether the exercise "works most" there, "helps", or gives it "little or no work". Tapping a part on the picture or in the list marks it in both places. Screen readers can choose the parts too.
+
+| Colour | Meaning |
+|---|---|
+| Strong colour | the exercise works most here (counts 1) |
+| Helper colour | helps (counts half) |
+| Pale | the rest of the same muscle |
+| Grey | another muscle |
+
+If the app does not know the part, the whole muscle is coloured, as before.
+
+### Muscle, number of parts, names
+
+| Muscle | Parts | Plain name | Real name | Drawn |
+|---|---|---|---|---|
+| Chest | 3 | Upper chest | Pectoralis major, clavicular part | yes |
+| | | Middle chest | Pectoralis major, sternocostal part | yes |
+| | | Lower chest | Pectoralis major, abdominal part | yes |
+| | | | Pectoralis minor | underneath |
+| Shoulders | 3 | Front of the shoulder | Anterior deltoid | yes |
+| | | Side of the shoulder | Lateral deltoid | yes |
+| | | Back of the shoulder | Posterior deltoid | yes |
+| | | | Rotator cuff: supraspinatus, infraspinatus, teres minor, subscapularis | underneath |
+| Back | 4 | Top of the back | Upper trapezius | yes |
+| | | Middle of the back | Middle and lower trapezius, rhomboids | yes, the rhomboids lie under the trapezius |
+| | | Sides of the back | Latissimus dorsi, teres major | yes |
+| | | Lower back | Erector spinae | yes |
+| | | | Quadratus lumborum, lumbar multifidus, levator scapulae | underneath |
+| Biceps | 2 | Front of the upper arm | Biceps brachii | yes |
+| | | Side of the upper arm | Brachialis | yes, only the edge that can be seen |
+| Forearm | 1 | Forearm | Brachioradialis, wrist flexors and extensors | yes |
+| Triceps | 3 | Inner back of the upper arm | Triceps brachii, long head | yes |
+| | | Outer back of the upper arm | Triceps brachii, lateral head | yes |
+| | | Back of the arm, near the elbow | Triceps brachii, medial head | yes, only the lower part |
+| Quads | 4 | Middle of the front thigh | Rectus femoris | yes |
+| | | Outer side of the front thigh | Vastus lateralis | yes |
+| | | Front thigh, above the knee | Vastus medialis | yes |
+| | | Inner thigh | Hip adductors | yes |
+| | | | Vastus intermedius | underneath |
+| Hamstrings | 2 | Outer back of the thigh | Biceps femoris | yes |
+| | | Inner back of the thigh | Semitendinosus, semimembranosus | yes |
+| Glutes | 2 | Glutes | Gluteus maximus | yes |
+| | | Side of the hip | Gluteus medius | yes |
+| | | | Gluteus minimus, deep hip rotators | underneath |
+| Calves | 3 | Outer calf | Gastrocnemius, lateral head | yes |
+| | | Inner calf | Gastrocnemius, medial head | yes |
+| | | Lower calf | Soleus | yes, only the part that can be seen |
+| Core | 2 | Front of the belly | Rectus abdominis | yes |
+| | | Sides of the belly | Abdominal obliques | yes |
+| | | | Transversus abdominis, hip flexors | underneath |
+
+If the detailed list of an exercise names a muscle from the last column, the picture says "Underneath, not on the picture".
+
+These are drawing areas. Sets are still counted in the 24 parts from the top of this page. The three triceps heads, the front and back thigh and the calf are drawn finer than they are counted. An exercise claims a finer area only when its detailed list names it. Otherwise the whole part is coloured.
+
+### What is simplified
+
+- The borders between the parts are simplified. In a real body the fibres run into each other, and people differ.
+- The shin on the front of the leg belongs to no part and stays pale. No exercise rule here counts it.
+- The back view was corrected with this version for both figures: the middle of the back (below the shoulder line) now belongs to "Back" instead of "Trapezius", the side of the hip to "Glutes" and a small piece of the waist to "Obliques". The heat map colours them that way too.
+- The line drawings of the exercises themselves are unchanged.
+
+The shapes come from small scripts in `tools/body/`. The tests in `test/body_areas_test.dart` check that every part has an area, lies inside its muscle, leaves no gap and is the same on both sides.
+
 ## What was corrected in the data
 
 - Front raises were read as exercises for the back of the shoulder, because "front raise" ends in "t raise".
@@ -93,6 +163,16 @@ These corrections come from how the exercise is done and from the muscle list al
 - Back of the shoulder: the reverse fly machine worked it more than a seated row or a pulldown, 12 men. Franke and others, 2015. https://pubmed.ncbi.nlm.nih.gov/24947920/
 - Triceps: more growth, most of all in the long head, with the arm overhead, 21 adults. Maeo and others, 2023. https://pubmed.ncbi.nlm.nih.gov/35819335/
 - Calf: standing raises grew the calf muscle more, the lower calf grew about the same, 14 adults. Kinoshita and others, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835
+
+Names and layers of the muscles, StatPearls (NCBI Bookshelf). These pages could not be opened while this was written, only their search summaries were read, so treat this as a first check:
+
+- Chest, three parts: https://www.ncbi.nlm.nih.gov/books/NBK545241/ . Another StatPearls page counts two heads and sees the lower part as one of the sections of the second: https://www.ncbi.nlm.nih.gov/books/NBK525991/
+- Triceps, three heads: https://www.ncbi.nlm.nih.gov/books/NBK536996/
+- Front of the thigh, vastus intermedius under the rectus femoris: https://www.ncbi.nlm.nih.gov/books/NBK500008/
+- Back of the thigh: https://www.ncbi.nlm.nih.gov/books/NBK554598/
+- Calf, two heads with the soleus under them: https://www.ncbi.nlm.nih.gov/books/NBK532946/
+- Trapezius in three groups of fibres: https://www.ncbi.nlm.nih.gov/books/NBK518994/ . Rhomboids under it: https://www.ncbi.nlm.nih.gov/books/NBK534856/
+- Shoulder, upper arm (brachialis) and hip were not covered by the summaries. They follow general anatomy and the muscle list already in the app.
 
 ## Limits
 

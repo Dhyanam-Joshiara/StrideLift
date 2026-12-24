@@ -33,8 +33,15 @@ LEG_IN = [
     (7.6, 290), (5.6, 272), (3.8, 254), (2.3, 238), (1.3, 226), (0, 221.5, 'c'),
 ]
 
+SWING = 5
+
+
+def swing(points):
+    return [(p[0] + SWING * max(0, p[1] - 112) / 118, *p[1:]) for p in points]
+
+
 BODY_FRONT = NECK + ARM_OUT + HAND + ARM_IN + SIDE + FOOT_FRONT + LEG_IN
-BODY_BACK = NECK + ARM_OUT + HAND + ARM_IN + SIDE + FOOT_BACK + LEG_IN
+BODY_BACK = NECK + swing(ARM_OUT + HAND + ARM_IN) + SIDE + FOOT_BACK + LEG_IN
 
 FACE = [(0, 6), (10, 8), (16, 16), (17, 28), (15.8, 39), (11.6, 47.6), (5.4, 53.6), (0, 55.2)]
 
@@ -155,3 +162,5 @@ WHOLE_BACK = {
     'calfOut': [(30, 350)],
     'calfDeep': [(25, 395)],
 }
+
+BACK = [(name, swing(points) if name in ('triceps', 'forearm') else points, *rest) for name, points, *rest in BACK]

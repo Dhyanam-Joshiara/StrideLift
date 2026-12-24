@@ -139,14 +139,7 @@ class _MuscleExplorerState extends State<MuscleExplorer> {
       for (final a in [...main, ...help]) _area(context, a),
       for (final m in widget.helpers)
         if (!known.contains(m) && !scope.contains(m))
-          _Row(
-            name: muscleLabel(m),
-            real: areasOfMuscle(m).length == 1 ? areaReal(areasOfMuscle(m).first) : '',
-            status: t.areaHelps,
-            line: t.areaHelpsLine(muscleLabel(m)),
-            color: helperColor(context),
-            areas: areasOfMuscle(m).toSet(),
-          ),
+          _muscle(context, m),
     ];
   }
 
@@ -162,6 +155,20 @@ class _MuscleExplorerState extends State<MuscleExplorer> {
       }
     }
     return all?.inflate(36).intersect(view);
+  }
+
+  _Row _muscle(BuildContext context, String muscle) {
+    final areas = areasOfMuscle(muscle);
+    final one = areas.length == 1;
+    final name = one ? areaTitle(areas.first) : muscleLabel(muscle);
+    return _Row(
+      name: name,
+      real: one ? areaReal(areas.first) : '',
+      status: t.areaHelps,
+      line: t.areaHelpsLine(name),
+      color: helperColor(context),
+      areas: areas.toSet(),
+    );
   }
 
   void _pick(Set<BodyArea> areas, {bool fromPicture = false}) {
