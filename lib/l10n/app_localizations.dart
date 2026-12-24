@@ -29492,6 +29492,966 @@ abstract class AppLocalizations {
   /// **'Hard week so far'**
   String get coachHardWeek;
 
+  /// No description provided for @rdShortTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'A good day to train'**
+  String get rdShortTrain;
+
+  /// No description provided for @rdShortRun.
+  ///
+  /// In en, this message translates to:
+  /// **'A good day to run'**
+  String get rdShortRun;
+
+  /// No description provided for @rdShortSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Train as last time'**
+  String get rdShortSame;
+
+  /// No description provided for @rdShortEasyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go easy on {muscles}'**
+  String rdShortEasyOn(String muscles);
+
+  /// No description provided for @rdShortCareful.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what does not hurt'**
+  String get rdShortCareful;
+
+  /// No description provided for @rdShortBack.
+  ///
+  /// In en, this message translates to:
+  /// **'A good day to come back'**
+  String get rdShortBack;
+
+  /// No description provided for @rdShortLightWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Your light week'**
+  String get rdShortLightWeek;
+
+  /// No description provided for @rdShortLighter.
+  ///
+  /// In en, this message translates to:
+  /// **'Go lighter today'**
+  String get rdShortLighter;
+
+  /// No description provided for @rdShortSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Other muscles today'**
+  String get rdShortSwap;
+
+  /// No description provided for @rdShortRunShort.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, easy run'**
+  String get rdShortRunShort;
+
+  /// No description provided for @rdShortRunEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Run slowly today'**
+  String get rdShortRunEasy;
+
+  /// No description provided for @rdShortFree.
+  ///
+  /// In en, this message translates to:
+  /// **'A free day'**
+  String get rdShortFree;
+
+  /// No description provided for @rdShortWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'A walk is enough'**
+  String get rdShortWalk;
+
+  /// No description provided for @rdShortSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest today'**
+  String get rdShortSick;
+
+  /// No description provided for @evGoodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'One good thing from today'**
+  String get evGoodLabel;
+
+  /// No description provided for @evGoodRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{You set a new record today.} other{You set {n} new records today.}}'**
+  String evGoodRecord(int n);
+
+  /// No description provided for @evGoodBack.
+  ///
+  /// In en, this message translates to:
+  /// **'You came back after {n} days.'**
+  String evGoodBack(int n);
+
+  /// No description provided for @evGoodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal of {n, plural, one{{n} day} other{{n} days}} this week is done.'**
+  String evGoodWeek(int n);
+
+  /// No description provided for @evGoodRun.
+  ///
+  /// In en, this message translates to:
+  /// **'You ran {distance} today.'**
+  String evGoodRun(String distance);
+
+  /// No description provided for @evGoodSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{You did {n} set today.} other{You did {n} sets today.}}'**
+  String evGoodSets(int n);
+
+  /// No description provided for @evGoodMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'You moved for {n} minutes today.'**
+  String evGoodMinutes(int n);
+
+  /// No description provided for @evGoodSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'You walked {n} steps today.'**
+  String evGoodSteps(String n);
+
+  /// No description provided for @evGoodProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached your protein goal today.'**
+  String get evGoodProtein;
+
+  /// No description provided for @evGoodWater.
+  ///
+  /// In en, this message translates to:
+  /// **'You drank enough water today.'**
+  String get evGoodWater;
+
+  /// No description provided for @evGoodSlept.
+  ///
+  /// In en, this message translates to:
+  /// **'You slept well last night, {time}.'**
+  String evGoodSlept(String time);
+
+  /// No description provided for @evGoodMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept track of {n} meals today.'**
+  String evGoodMeals(int n);
+
+  /// No description provided for @evGoodFree.
+  ///
+  /// In en, this message translates to:
+  /// **'You took your free day. Rest is part of the plan.'**
+  String get evGoodFree;
+
+  /// No description provided for @evGoodMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'You took a minute for yourself.'**
+  String get evGoodMinute;
+
+  /// No description provided for @evMood.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your day?'**
+  String get evMood;
+
+  /// No description provided for @evWaterOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{ml} of {goal}'**
+  String evWaterOf(String ml, String goal);
+
+  /// No description provided for @evWaterAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {amount}'**
+  String evWaterAdd(String amount);
+
+  /// No description provided for @evMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged yet: {meal}'**
+  String evMeal(String meal);
+
+  /// No description provided for @evMealAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it'**
+  String get evMealAdd;
+
+  /// No description provided for @evWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'How hard was your workout?'**
+  String get evWorkout;
+
+  /// No description provided for @evTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get evTomorrow;
+
+  /// No description provided for @evNoPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get evNoPlan;
+
+  /// No description provided for @evFreeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Free day'**
+  String get evFreeDay;
+
+  /// No description provided for @evKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get evKeep;
+
+  /// No description provided for @evRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it a free day'**
+  String get evRest;
+
+  /// No description provided for @evMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {day}'**
+  String evMoveTo(String day);
+
+  /// No description provided for @evPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a workout'**
+  String get evPlan;
+
+  /// No description provided for @evIsFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow is a free day now'**
+  String get evIsFree;
+
+  /// No description provided for @evClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night'**
+  String get evClose;
+
+  /// No description provided for @evSkipLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything here is optional.'**
+  String get evSkipLine;
+
+  /// No description provided for @evRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in the evening'**
+  String get evRemind;
+
+  /// No description provided for @patTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What works for you'**
+  String get patTitle;
+
+  /// No description provided for @patSleepLift.
+  ///
+  /// In en, this message translates to:
+  /// **'{gap, select, more{After {hours} of sleep or more you lift {n}% more} less{After {hours} of sleep or more you lift {n}% less} same{You lift about the same after short and long nights} other{Sleep and lifting: too much up and down to say}}'**
+  String patSleepLift(String gap, String hours, String n);
+
+  /// No description provided for @patSleepRun.
+  ///
+  /// In en, this message translates to:
+  /// **'{gap, select, more{After {hours} of sleep or more you run {n}% faster} less{After {hours} of sleep or more you run {n}% slower} same{You run about the same after short and long nights} other{Sleep and running pace: too much up and down to say}}'**
+  String patSleepRun(String gap, String hours, String n);
+
+  /// No description provided for @patTrainMood.
+  ///
+  /// In en, this message translates to:
+  /// **'{gap, select, more{After training your mood is better than on other days} less{After training your mood is lower than on other days} same{Your mood is about the same with and without training} other{Training and mood: too much up and down to say}}'**
+  String patTrainMood(String gap);
+
+  /// No description provided for @patTimeLift.
+  ///
+  /// In en, this message translates to:
+  /// **'{gap, select, more{After 2 pm you lift {n}% more than earlier} less{Before 2 pm you lift {n}% more than later} same{Early or late, you lift about the same} other{Time of day and lifting: too much up and down to say}}'**
+  String patTimeLift(String gap, String n);
+
+  /// No description provided for @patRestLift.
+  ///
+  /// In en, this message translates to:
+  /// **'{gap, select, more{After a day without lifting you lift {n}% more} less{After a day without lifting you lift {n}% less} same{You lift about the same with and without a rest day before} other{Rest days and lifting: too much up and down to say}}'**
+  String patRestLift(String gap, String n);
+
+  /// No description provided for @patProteinLift.
+  ///
+  /// In en, this message translates to:
+  /// **'{gap, select, more{The day after enough protein you lift {n}% more} less{The day after enough protein you lift {n}% less} same{You lift about the same with more or less protein the day before} other{Protein and lifting: too much up and down to say}}'**
+  String patProteinLift(String gap, String n);
+
+  /// No description provided for @patWaterMood.
+  ///
+  /// In en, this message translates to:
+  /// **'{gap, select, more{On days with enough water your mood is better} less{On days with enough water your mood is lower} same{Your mood is about the same with more or less water} other{Water and mood: too much up and down to say}}'**
+  String patWaterMood(String gap);
+
+  /// No description provided for @patDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} days compared with {b} days'**
+  String patDays(int a, int b);
+
+  /// No description provided for @patOnNight.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} of sleep or more'**
+  String patOnNight(String hours);
+
+  /// No description provided for @patOffNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than {hours}'**
+  String patOffNight(String hours);
+
+  /// No description provided for @patOnTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'After training'**
+  String get patOnTrain;
+
+  /// No description provided for @patOffTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'No training that day'**
+  String get patOffTrain;
+
+  /// No description provided for @patOnLate.
+  ///
+  /// In en, this message translates to:
+  /// **'After 2 pm'**
+  String get patOnLate;
+
+  /// No description provided for @patOffLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Before 2 pm'**
+  String get patOffLate;
+
+  /// No description provided for @patOnRest.
+  ///
+  /// In en, this message translates to:
+  /// **'A day without lifting before'**
+  String get patOnRest;
+
+  /// No description provided for @patOffRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted the day before'**
+  String get patOffRest;
+
+  /// No description provided for @patOnProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein goal reached the day before'**
+  String get patOnProtein;
+
+  /// No description provided for @patOffProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein goal not reached'**
+  String get patOffProtein;
+
+  /// No description provided for @patOnWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water goal reached'**
+  String get patOnWater;
+
+  /// No description provided for @patOffWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water goal not reached'**
+  String get patOffWater;
+
+  /// No description provided for @patDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} day} other{{n} days}}'**
+  String patDayCount(int n);
+
+  /// No description provided for @patMoodAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'mood {n} of 5'**
+  String patMoodAvg(String n);
+
+  /// No description provided for @patLiftAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'{sign, select, up{{n}% above your usual} down{{n}% below your usual} other{like your usual}}'**
+  String patLiftAvg(String sign, String n);
+
+  /// No description provided for @patOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else can be the reason. This is not proof and not a health tip.'**
+  String get patOther;
+
+  /// No description provided for @patHow.
+  ///
+  /// In en, this message translates to:
+  /// **'The app looks at the last 180 days. It asks only a few fixed questions, needs 8 days on each side, and speaks of a difference only when it is large, steady and hard to explain by chance. Days without an entry are left out.'**
+  String get patHow;
+
+  /// No description provided for @patSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} more day} other{{n} more days}} and the app can compare: {what}'**
+  String patSoon(int n, String what);
+
+  /// No description provided for @patAskSleepLift.
+  ///
+  /// In en, this message translates to:
+  /// **'sleep and lifting'**
+  String get patAskSleepLift;
+
+  /// No description provided for @patAskSleepRun.
+  ///
+  /// In en, this message translates to:
+  /// **'sleep and running pace'**
+  String get patAskSleepRun;
+
+  /// No description provided for @patAskTrainMood.
+  ///
+  /// In en, this message translates to:
+  /// **'training and mood'**
+  String get patAskTrainMood;
+
+  /// No description provided for @patAskTimeLift.
+  ///
+  /// In en, this message translates to:
+  /// **'time of day and lifting'**
+  String get patAskTimeLift;
+
+  /// No description provided for @patAskRestLift.
+  ///
+  /// In en, this message translates to:
+  /// **'rest days and lifting'**
+  String get patAskRestLift;
+
+  /// No description provided for @patAskProteinLift.
+  ///
+  /// In en, this message translates to:
+  /// **'protein and lifting'**
+  String get patAskProteinLift;
+
+  /// No description provided for @patAskWaterMood.
+  ///
+  /// In en, this message translates to:
+  /// **'water and mood'**
+  String get patAskWaterMood;
+
+  /// No description provided for @factHardRow.
+  ///
+  /// In en, this message translates to:
+  /// **'You trained hard {n} days in a row.'**
+  String factHardRow(int n);
+
+  /// No description provided for @factHardWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'The last days were much more training than your usual.'**
+  String get factHardWeek;
+
+  /// No description provided for @rdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready score'**
+  String get rdTitle;
+
+  /// No description provided for @rdOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready score {n} of 100'**
+  String rdOf(int n);
+
+  /// No description provided for @rdAboutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready score about {n} of 100'**
+  String rdAboutOf(int n);
+
+  /// No description provided for @rdAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'about'**
+  String get rdAbout;
+
+  /// No description provided for @rdNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No number yet'**
+  String get rdNoNumber;
+
+  /// No description provided for @rdEased.
+  ///
+  /// In en, this message translates to:
+  /// **'One set less for each exercise and a bit lighter'**
+  String get rdEased;
+
+  /// No description provided for @rdTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Good day for the planned workout: {work}'**
+  String rdTrain(String work);
+
+  /// No description provided for @rdTrainOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Good day to train: {work}'**
+  String rdTrainOpen(String work);
+
+  /// No description provided for @rdTrainRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Good day for the planned run'**
+  String get rdTrainRun;
+
+  /// No description provided for @rdSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Train as planned, with the weights of last time: {work}'**
+  String rdSame(String work);
+
+  /// No description provided for @rdSameOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Train, but with the weights of last time: {work}'**
+  String rdSameOpen(String work);
+
+  /// No description provided for @rdSameSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it easy today: {work}'**
+  String rdSameSport(String work);
+
+  /// No description provided for @rdEasyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Train as planned, but go easy on {muscles}'**
+  String rdEasyOn(String muscles);
+
+  /// No description provided for @rdCareful.
+  ///
+  /// In en, this message translates to:
+  /// **'Train only what does not hurt'**
+  String get rdCareful;
+
+  /// No description provided for @rdComeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Good day to come back. Start a bit lighter: {work}'**
+  String rdComeBack(String work);
+
+  /// No description provided for @rdLightWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Your light week. Today: {work}'**
+  String rdLightWeek(String work);
+
+  /// No description provided for @rdLighter.
+  ///
+  /// In en, this message translates to:
+  /// **'Go lighter: one set less for each exercise'**
+  String get rdLighter;
+
+  /// No description provided for @rdLighterSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Go easy today, or half as long'**
+  String get rdLighterSport;
+
+  /// No description provided for @rdSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Better train something else today, not {muscles}'**
+  String rdSwap(String muscles);
+
+  /// No description provided for @rdRunShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep today\'s run short and easy'**
+  String get rdRunShort;
+
+  /// No description provided for @rdRunEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Run slowly today, or half as long'**
+  String get rdRunEasy;
+
+  /// No description provided for @rdFree.
+  ///
+  /// In en, this message translates to:
+  /// **'A free day. A walk is a nice extra'**
+  String get rdFree;
+
+  /// No description provided for @rdWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'A walk is enough today'**
+  String get rdWalk;
+
+  /// No description provided for @rdSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest today. The plan can wait'**
+  String get rdSick;
+
+  /// No description provided for @rdGoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get rdGoStart;
+
+  /// No description provided for @rdGoLighter.
+  ///
+  /// In en, this message translates to:
+  /// **'Start lighter'**
+  String get rdGoLighter;
+
+  /// No description provided for @rdGoSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick other muscles'**
+  String get rdGoSwap;
+
+  /// No description provided for @rdGoRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a run'**
+  String get rdGoRun;
+
+  /// No description provided for @rdGoWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a walk'**
+  String get rdGoWalk;
+
+  /// No description provided for @rdGoMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the plan to {day}'**
+  String rdGoMove(String day);
+
+  /// No description provided for @rdGoFeel.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel?'**
+  String get rdGoFeel;
+
+  /// No description provided for @rdWhySick.
+  ///
+  /// In en, this message translates to:
+  /// **'You said you are sick'**
+  String get rdWhySick;
+
+  /// No description provided for @rdWhyPain.
+  ///
+  /// In en, this message translates to:
+  /// **'You wrote about pain: {name}'**
+  String rdWhyPain(String name);
+
+  /// No description provided for @rdWhyPainOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You wrote about pain'**
+  String get rdWhyPainOnly;
+
+  /// No description provided for @rdWhySore.
+  ///
+  /// In en, this message translates to:
+  /// **'Still recovering: {muscles}'**
+  String rdWhySore(String muscles);
+
+  /// No description provided for @rdWhySaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You said still sore: {muscles}'**
+  String rdWhySaid(String muscles);
+
+  /// No description provided for @rdWhySlept.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} of sleep'**
+  String rdWhySlept(String time);
+
+  /// No description provided for @rdWhyGoodSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept well, {time}'**
+  String rdWhyGoodSleep(String time);
+
+  /// No description provided for @rdWhyBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} of sleep, not a calm night'**
+  String rdWhyBroken(String time);
+
+  /// No description provided for @rdWhyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} of sleep, your usual is {usual}'**
+  String rdWhyShort(String time, String usual);
+
+  /// No description provided for @rdWhyShortNights.
+  ///
+  /// In en, this message translates to:
+  /// **'Short nights lately, about {time}'**
+  String rdWhyShortNights(String time);
+
+  /// No description provided for @rdWhyRough.
+  ///
+  /// In en, this message translates to:
+  /// **'A rough night'**
+  String get rdWhyRough;
+
+  /// No description provided for @rdWhyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'You feel low'**
+  String get rdWhyLow;
+
+  /// No description provided for @rdWhyTired.
+  ///
+  /// In en, this message translates to:
+  /// **'You feel tired or sore'**
+  String get rdWhyTired;
+
+  /// No description provided for @rdWhyGoodMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good mood'**
+  String get rdWhyGoodMood;
+
+  /// No description provided for @rdWhyOkayMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood is okay'**
+  String get rdWhyOkayMood;
+
+  /// No description provided for @rdWhyRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles are rested'**
+  String get rdWhyRested;
+
+  /// No description provided for @rdWhyNearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles are mostly rested'**
+  String get rdWhyNearly;
+
+  /// No description provided for @rdWhyRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} hard days in a row'**
+  String rdWhyRow(int n);
+
+  /// No description provided for @rdWhyWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Much more training than usual'**
+  String get rdWhyWeek;
+
+  /// No description provided for @rdWhyCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Training as usual lately'**
+  String get rdWhyCalm;
+
+  /// No description provided for @rdWhyFull.
+  ///
+  /// In en, this message translates to:
+  /// **'A full week of training'**
+  String get rdWhyFull;
+
+  /// No description provided for @rdWhyRunOver.
+  ///
+  /// In en, this message translates to:
+  /// **'More running than usual'**
+  String get rdWhyRunOver;
+
+  /// No description provided for @rdWhyRunJump.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last run or the next one is a big step up'**
+  String get rdWhyRunJump;
+
+  /// No description provided for @rdWhyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days without a workout'**
+  String rdWhyBack(int n);
+
+  /// No description provided for @rdWhySickLately.
+  ///
+  /// In en, this message translates to:
+  /// **'You were sick in the last days'**
+  String get rdWhySickLately;
+
+  /// No description provided for @rdWhyInjury.
+  ///
+  /// In en, this message translates to:
+  /// **'You marked an injury'**
+  String get rdWhyInjury;
+
+  /// No description provided for @rdLogSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your sleep'**
+  String get rdLogSleep;
+
+  /// No description provided for @rdLogMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your mood'**
+  String get rdLogMood;
+
+  /// No description provided for @rdNeedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Log last night\'s sleep or your mood to see your number.'**
+  String get rdNeedOne;
+
+  /// No description provided for @rdNeedMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your mood to see your number.'**
+  String get rdNeedMood;
+
+  /// No description provided for @rdNeedSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add last night\'s sleep to see your number.'**
+  String get rdNeedSleep;
+
+  /// No description provided for @rdHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is made up'**
+  String get rdHow;
+
+  /// No description provided for @rdPartSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep last night'**
+  String get rdPartSleep;
+
+  /// No description provided for @rdPartMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood today'**
+  String get rdPartMood;
+
+  /// No description provided for @rdPartMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles'**
+  String get rdPartMuscles;
+
+  /// No description provided for @rdPartLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Training of the last days'**
+  String get rdPartLoad;
+
+  /// No description provided for @rdPartShare.
+  ///
+  /// In en, this message translates to:
+  /// **'counts {n}%'**
+  String rdPartShare(int n);
+
+  /// No description provided for @rdPartOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'not logged'**
+  String get rdPartOpen;
+
+  /// No description provided for @rdMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'What is not logged does not lower the number. It only makes it less sure, so it says \"about\".'**
+  String get rdMissing;
+
+  /// No description provided for @rdHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'The parts together give {n}. The advice comes first, so the number stays in its range: rest up to 34, lighter up to 54, as usual up to 74, good day from 75.'**
+  String rdHeld(int n);
+
+  /// No description provided for @rdBands.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest up to 34, lighter up to 54, as usual up to 74, good day from 75.'**
+  String get rdBands;
+
+  /// No description provided for @rdNoHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a training tip from what you logged, not a medical value.'**
+  String get rdNoHealth;
+
+  /// No description provided for @rdMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {day}'**
+  String rdMoved(String day);
+
+  /// No description provided for @evTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening minute'**
+  String get evTitle;
+
+  /// No description provided for @evRow.
+  ///
+  /// In en, this message translates to:
+  /// **'A minute for today?'**
+  String get evRow;
+
+  /// No description provided for @evNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Not today'**
+  String get evNotToday;
+
+  /// No description provided for @evNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'StrideLift: a minute for today?'**
+  String get evNoteTitle;
+
+  /// No description provided for @evRemindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One quiet reminder in the evening. Not on days you already closed.'**
+  String get evRemindHint;
+
   /// No description provided for @intTitle.
   ///
   /// In en, this message translates to:
