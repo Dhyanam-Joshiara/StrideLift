@@ -3356,3 +3356,6 @@ lvSwitch
 lvSwitchHint
 misWalkAny
 misMore
+loadsAutos
+loadsRice
+loadsEach

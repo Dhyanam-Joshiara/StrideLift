@@ -114,7 +114,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     }
     final now = _weekNow(today);
     if (now == null) return _newWeek(today) || changed;
-    if (now.items.any((m) => m.done == null && m.kind.moves) && missionCare == MissionCare.off) {
+    if (now.items.any((m) => m.done == null && m.kind.moves) && _careOff) {
       final facts = missionFacts(week: now.start);
       missionWeeks[now.start] = now.withItems(easeMissions(facts, now, before: _earlier(now.start)), eased: true);
       changed = true;
@@ -187,23 +187,29 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
 
   bool _bestedLast(DateTime from, DateTime to) {
     if (!_daysIn(from, to).any((d) => _sessionsOnDay(d).isNotEmpty)) return false;
-    final last = <String, LoggedExercise>{};
-    for (final s in sessions) {
-      final here = !s.dayKey.isBefore(from) && s.dayKey.isBefore(to);
+    LoggedExercise? earlier(int at, String id) {
+      for (var i = at - 1; i >= 0; i--) {
+        final e = sessions[i].exercises.where((e) => e.id == id && e.workingSets.isNotEmpty).lastOrNull;
+        if (e != null) return e;
+      }
+      return null;
+    }
+
+    for (var i = sessions.length - 1; i >= 0; i--) {
+      final s = sessions[i];
       if (!s.dayKey.isBefore(to)) continue;
+      if (s.dayKey.isBefore(from)) break;
       for (final e in s.exercises) {
-        if (isCardio(e.id) || !countsForMuscles(e.id)) continue;
-        final before = last[e.id];
-        if (here && before != null) {
-          for (final x in e.workingSets) {
-            if (x.reps <= 0) continue;
-            final same = [for (final y in before.workingSets) if (y.reps > 0 && y.weight >= x.weight - 0.01) y.reps];
-            if (same.isNotEmpty && x.reps > same.reduce(math.max) && !isAssisted(e.id)) return true;
-          }
-          double top(LoggedExercise l) => l.workingSets.fold(0.0, (a, x) => math.max(a, liftScore(e.id, x)));
-          if (top(before) > 0 && top(e) > top(before) + 0.01) return true;
+        if (isCardio(e.id) || !countsForMuscles(e.id) || e.workingSets.isEmpty) continue;
+        final before = earlier(i, e.id);
+        if (before == null) continue;
+        for (final x in e.workingSets) {
+          if (x.reps <= 0) continue;
+          final same = [for (final y in before.workingSets) if (y.reps > 0 && y.weight >= x.weight - 0.01) y.reps];
+          if (same.isNotEmpty && x.reps > same.reduce(math.max) && !isAssisted(e.id)) return true;
         }
-        if (e.workingSets.isNotEmpty) last[e.id] = e;
+        double top(LoggedExercise l) => l.workingSets.fold(0.0, (a, x) => math.max(a, liftScore(e.id, x)));
+        if (top(before) > 0 && top(e) > top(before) + 0.01) return true;
       }
     }
     return false;
@@ -263,12 +269,16 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
           .takeWhile((s) => !s.dayKey.isBefore(from))
           .any((s) => s.exercises.any((e) => e.sets.any((x) => mentionsPain(x.note))));
 
-  MissionCare get missionCare {
+  bool get _careOff {
     final today = todayDate();
     final lately = [for (var i = 0; i < 3; i++) shiftDays(today, -i)];
-    if (lately.any((d) => excusedCare.contains(dayOffOn(d)) || (moodOn(d)?.feltSick ?? false))) return MissionCare.off;
-    if (_painSince(shiftDays(today, -7)) || (planSafety?.has(HealthFact.pregnant) ?? false)) return MissionCare.off;
-    if (cycleOn && cycle.lifeOn(cycleToday) == CycleLife.pregnant) return MissionCare.off;
+    if (lately.any((d) => excusedCare.contains(dayOffOn(d)) || (moodOn(d)?.feltSick ?? false))) return true;
+    if (_painSince(shiftDays(today, -7)) || (planSafety?.has(HealthFact.pregnant) ?? false)) return true;
+    return cycleOn && cycle.lifeOn(cycleToday) == CycleLife.pregnant;
+  }
+
+  MissionCare get missionCare {
+    if (_careOff) return MissionCare.off;
     if (ready?.level == ReadyLevel.rest || trainingForm?.zone == FormZone.tooHard) return MissionCare.tired;
     return eatingCare || (planSafety?.has(HealthFact.heart) ?? false) ? MissionCare.steady : MissionCare.none;
   }

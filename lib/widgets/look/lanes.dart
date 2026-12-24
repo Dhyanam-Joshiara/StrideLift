@@ -253,18 +253,18 @@ class LaneStepper extends StatelessWidget {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 48),
                     child: Center(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: flat
-                            ? Row(
+                      child: flat
+                            ? FittedBox(fit: BoxFit.scaleDown, child: Row(
                                 children: [
                                   DisplayScale(child: number),
                                   const SizedBox(width: 6),
                                   word,
                                 ],
-                              )
-                            : Column(children: [number, word]),
-                      ),
+                              ))
+                            : Column(mainAxisSize: MainAxisSize.min, children: [
+                                FittedBox(fit: BoxFit.scaleDown, child: number),
+                                FittedBox(fit: BoxFit.scaleDown, child: word),
+                              ]),
                     ),
                   ),
                 ),
