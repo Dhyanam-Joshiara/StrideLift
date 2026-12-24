@@ -8,12 +8,12 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | | |
 |---|---|
-| Newest published version | 1.7.0 (23 December 2026) |
-| Being built | 1.8.0 |
+| Newest published version | 1.8.0 (24 December 2026) |
+| Being built | 1.9.0 |
 | Language | English only. Other languages stay in the code, hidden |
 | Goal | Track, motivate and grow better, for ordinary people |
 
-## Version 1.8.0: what was asked for
+## Version 1.8.0: what was asked for (published)
 
 | # | Wish | Status |
 |---|---|---|
@@ -70,18 +70,21 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.9.0: picked, starts after 1.8.0
+## Version 1.9.0: being built
 
 | # | Wish | Status |
 |---|---|---|
-| 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2) | Picked |
-| 2 | Auto-pause for walks and runs, with a switch (idea I3) | Picked |
-| 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4) | Picked |
+| 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2) | In progress |
+| 2 | Auto-pause for walks and runs, with a switch (idea I3) | In progress |
+| 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4) | In progress |
 
 ## Decisions
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | The barcode scanner uses only free, open parts, works on phones without Google services, and sends nothing but the barcode to Open Food Facts | The app stays free, open and private |
+| 24 Dec 2026 | A typed meal always shows the list first, nothing is logged before a tap | A wrong match must be easy to correct |
+| 24 Dec 2026 | Auto-pause is on for runs and rides, off for walks and hikes, with a switch for each | Weak GPS can mistake a slow walk for standing still |
 | 24 Dec 2026 | Body weight switched off in Food disappears from Food and reports only. Hidden by My plan for a health reason, it disappears everywhere | Tidying one page should not remove data from another |
 | 24 Dec 2026 | A calorie goal needs sex, age, height and weight | Otherwise it would rest on invented values |
 | 24 Dec 2026 | After a pain note, own progression rules wait too | Safety before a plan |
@@ -163,6 +166,7 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
+| 1.8.0 | Backups that survive removing the app, weight hints, missing muscle parts, progress reports, tours, 74 more foods, 32 findings fixed |
 | 1.7.0 | Easier for beginners, running plans, challenges, forgiving streaks, Indian sports, faster food logging |
 | 1.6.1 | The update window comes to the user by itself |
 | 1.6.0 | My plan, medals, tour, reminders, photos during runs, sharing. Friends written but off |
