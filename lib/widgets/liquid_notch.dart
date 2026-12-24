@@ -332,6 +332,11 @@ Future<void> showNotchToast(
   return request.done.future;
 }
 
+bool notchToastShowing(BuildContext context) {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  return overlay != null && _sessions[overlay]?.entry != null;
+}
+
 class _ToastRequest {
   _ToastRequest({
     required this.title,

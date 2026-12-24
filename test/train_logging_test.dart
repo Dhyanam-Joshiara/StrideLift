@@ -513,11 +513,15 @@ void main() {
         fit.saveAndExit();
         fit.startRoutine(fit.routineById(id)!);
         await pump(tester);
+        await tester.tap(find.textContaining(t.leftTitle));
+        await pump(tester);
+        await tester.pump(const Duration(milliseconds: 500));
         expect(find.text(t.leftFirst), findsOneWidget);
         await tester.ensureVisible(find.text(t.leftFirst));
         await tester.tap(find.text(t.leftFirst));
         await tester.pump(const Duration(milliseconds: 500));
         expect(fit.session!.exercises.first.id, shoulder);
+        await tester.pump(const Duration(milliseconds: 500));
         expect(find.text(t.leftFirst), findsNothing);
         fit.toggleSetAt(0, 0);
         fit.session!.autoEnded = true;

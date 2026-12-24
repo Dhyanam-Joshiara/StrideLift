@@ -15,6 +15,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/easy_plan_ask.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
@@ -527,6 +528,8 @@ class RoutinesScreen extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () async {
+        final easy = await askEasyPlan(sheet, template);
+        if (easy == null || !sheet.mounted) return;
         bool? schedule;
         if ((fit.splitId.isNotEmpty || fit.routinesRunWeek) && template.days.any((d) => d.weekday != null)) {
           schedule = await confirmNewWeek(sheet);
@@ -537,7 +540,7 @@ class RoutinesScreen extends StatelessWidget {
             fit.stopRoutineWeek();
           }
         }
-        final made = fit.applyTemplate(template, schedule: schedule);
+        final made = fit.applyTemplate(template, schedule: schedule, easy: easy);
         Navigator.pop(sheet);
         if (made == 0 || !context.mounted) return;
         showNotchToast(context, t.templateAdded(made),

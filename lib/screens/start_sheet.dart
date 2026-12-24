@@ -66,6 +66,10 @@ class StartSheet extends StatelessWidget {
                     _plannedCard(context, gc, r),
                     const SizedBox(height: 10),
                   ],
+                  if (day == null && fit.firstWorkoutDue) ...[
+                    _firstCard(context, gc),
+                    const SizedBox(height: 14),
+                  ],
                   _label(gc, day == null ? t.startMuscles : t.startMusclesPast),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     if (split != null && split.muscles.isNotEmpty && !kMuscleSets.values.any((m) => setEquals(m.toSet(), split.muscles.toSet())))
@@ -117,10 +121,16 @@ class StartSheet extends StatelessWidget {
             style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
       );
 
-  Widget _plannedCard(BuildContext context, GymColors gc, Routine r) {
+  Widget _firstCard(BuildContext context, GymColors gc) => _bigCard(context, gc, t.heroFirstStep(fit.liftCount + 1),
+      fit.liftCount == 0 ? t.heroFirst : t.firstPlanTitle, t.heroFirstMoves(fit.firstMoveIds.length), fit.startSuggested);
+
+  Widget _plannedCard(BuildContext context, GymColors gc, Routine r) => _bigCard(context, gc,
+      day == null ? t.todaysRoutine : t.plannedRoutine, fit.routineTitle(r), _detail(r), () => fit.startRoutine(r, on: day));
+
+  Widget _bigCard(BuildContext context, GymColors gc, String label, String title, String detail, VoidCallback start) {
     return Pressable(
       scale: 0.98,
-      onTap: () => _go(context, () => fit.startRoutine(r, on: day)),
+      onTap: () => _go(context, start),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -133,16 +143,16 @@ class StartSheet extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(day == null ? t.todaysRoutine : t.plannedRoutine,
+                Text(label,
                     style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.brass, letterSpacing: 1.4)),
                 const SizedBox(height: 6),
-                Text(fit.routineTitle(r),
+                Text(title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(18, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 2),
-                Text(_detail(r),
-                    maxLines: 1,
+                Text(detail,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ],

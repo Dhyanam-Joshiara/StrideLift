@@ -374,6 +374,7 @@ class HomeScreen extends StatelessWidget {
     final free = other || !isRoutine &&
         (did.muscles.isNotEmpty || (did.sports.isNotEmpty && (split?.muscles.isEmpty ?? rest != null)));
     final done = free || (rest == null && isRoutine && fit.pendingRoutinesOn(todayDate()).isEmpty);
+    final first = fit.firstWorkoutDue && !isRoutine && !done && split == null && rest == null;
     final logged = done ? logs : const <LoggedSession>[];
     final doneSession = logged.where((s) => routine != null && s.routineId == routine.id).firstOrNull ?? logged.firstOrNull;
     final plan = other ? fit.workPlannedOn(todayDate()) : split != null && did.muscles.isNotEmpty ? split : null;
@@ -382,6 +383,8 @@ class HomeScreen extends StatelessWidget {
     final summary = fit.daySummary(todayDate());
     final work = done
         ? did
+        : first
+        ? SplitDay(muscles: {for (final id in fit.firstMoveIds) ?fit.exerciseById(id)?.primary}.toList())
         : split ?? SplitDay(muscles: isRoutine ? fit.routineMuscleSets(routine).keys.toList() : focus.muscles);
     final subtitle = free
         ? [
@@ -417,6 +420,8 @@ class HomeScreen extends StatelessWidget {
             else if (today.length > 1)
               t.routineOfDay(today.indexOf(routine) + 1, today.length),
           ].join(' · ')
+        : first
+        ? t.heroFirstMoves(fit.firstMoveIds.length)
         : (fit.hasData
             ? focus.subtitle
             : t.firstSessionHint);
@@ -431,6 +436,8 @@ class HomeScreen extends StatelessWidget {
         ? (fit.rotating ? t.rotationTitle : t.weeklyPlan)
         : isRoutine
             ? t.todaysRoutine
+            : first
+            ? t.heroFirstStep(fit.liftCount + 1)
             : t.todaysFocus;
     final title = free
         ? didTitle(did)
@@ -444,6 +451,8 @@ class HomeScreen extends StatelessWidget {
         ? t.restDayShort
         : isRoutine
             ? fit.routineTitle(routine)
+            : first
+            ? (fit.liftCount == 0 ? t.heroFirst : t.firstPlanTitle)
             : sentenceCase(focus.title);
 
     final card = ClipRRect(
@@ -492,7 +501,7 @@ class HomeScreen extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(right: 72),
                     child: Text(title,
-                        maxLines: 2,
+                        maxLines: first ? 3 : 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(30,
                             weight: FontWeight.w800, color: Colors.white, height: 1.1)),
@@ -539,7 +548,9 @@ class HomeScreen extends StatelessWidget {
                             ? () => showStartSheet(context)
                             : isRoutine
                                 ? () => fit.startRoutine(routine)
-                                : () => fit.startMuscles(split?.muscles ?? focus.muscles),
+                                : split == null
+                                ? fit.startSuggested
+                                : () => fit.startMuscles(split.muscles),
                       ),
                     ),
                     if (isRoutine && !done && rest == null) ...[
@@ -558,6 +569,8 @@ class HomeScreen extends StatelessWidget {
                     if (done || !(off || rest != null))
                       _heroChip(mobilityIcon(!done), done ? t.mobCool : t.mobWarm,
                           () => showMobilitySheet(context, work, warm: !done)),
+                    if (first)
+                      _heroChip(PhosphorIconsRegular.listBullets, t.heroNormal, () => fit.startMuscles(focus.muscles)),
                     if (split != null)
                       for (final id in split.sports.skip(sportOnly && !done ? 1 : 0))
                         _heroChip(did.sports.contains(id) ? PhosphorIconsBold.check : loggableSportIcon(id),

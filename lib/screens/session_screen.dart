@@ -245,7 +245,7 @@ class SessionScreen extends StatelessWidget {
     ];
   }
 
-  List<Widget> _asks(BuildContext context, GymColors gc, {bool tight = false}) {
+  List<Widget> _asks(BuildContext context, GymColors gc) {
     if (fit.idleAsking) {
       return [
         _askCard(gc, PhosphorIconsRegular.clockCountdown, t.idleTitle, t.idleBody(fit.idleMinutes),
@@ -255,20 +255,12 @@ class SessionScreen extends StatelessWidget {
     }
     final left = fit.leftoverAsk;
     if (left.isEmpty) return const [];
-    if (tight) {
-      return [
-        SlimRow(
-            icon: PhosphorIconsRegular.listChecks,
-            text: t.leftSlim([for (final e in left) t.catalogName(e.id, e.name)].join(', ')),
-            onTap: () => _leftSheet(context, left)),
-        const SizedBox(height: 10),
-      ];
-    }
     return [
-      _askCard(gc, PhosphorIconsRegular.listChecks, t.leftTitle,
-          t.leftBody([for (final e in left) t.catalogName(e.id, e.name)].join(', ')),
-          (t.leftFirst, () => fit.answerLeftovers(true)), (t.leftPlan, () => fit.answerLeftovers(false))),
-      const SizedBox(height: 14),
+      SlimRow(
+          icon: PhosphorIconsRegular.listChecks,
+          text: t.leftSlim([for (final e in left) t.catalogName(e.id, e.name)].join(', ')),
+          onTap: () => _leftSheet(context, left)),
+      const SizedBox(height: 10),
     ];
   }
 
@@ -381,7 +373,8 @@ class SessionScreen extends StatelessWidget {
     final rows = math.min(3, ex?.sets.length ?? 0) * (tight ? 52.0 : 60.0);
     final hint = ex != null && !locked && _hints(exIdx);
     final notes = ex == null ? 0 : fit.lastSetNotes(ex.id, fit.nthInSession(ex)).length + (WorkoutNoteStrip.offers(ex.id, slot: ex.routineSlot) ? 1 : 0);
-    final fixed = room - 236 - 72 * scale - rows - (cells.isNotEmpty && !tight ? 54 : 0) - (coach ? 52 * scale : 0);
+    final extra = (cells.isNotEmpty && !tight ? 54 : 0) + (fit.leftoverAsk.isEmpty ? 0 : 58) + (s.deload ? 76 : 0);
+    final fixed = room - 236 - 72 * scale - rows - extra - (coach ? 52 * scale : 0);
     final pain = ex != null && fit.hintFor(exIdx)?.kind == AdviceKind.pain;
     final slim = tight || fixed - notes * 56 * scale < (pain ? 80 : 118) * scale;
     final free = fixed - (hint ? 150 * scale : 0);
@@ -408,7 +401,7 @@ class SessionScreen extends StatelessWidget {
       children: [
         _progressStrip(context, gc, s, locked),
         SizedBox(height: tight ? 10 : 14),
-        ..._asks(context, gc, tight: tight),
+        ..._asks(context, gc),
         if (topRow != null && !tight) ...[
           topRow,
           const SizedBox(height: 12),
@@ -560,7 +553,7 @@ class SessionScreen extends StatelessWidget {
       children: [
         _listStats(gc, s),
         SizedBox(height: tight ? 10 : 16),
-        ..._asks(context, gc, tight: tight),
+        ..._asks(context, gc),
         if (cells.isNotEmpty) ...[
           Row(children: cells),
           SizedBox(height: tight ? 10 : 14),
@@ -1035,7 +1028,6 @@ class SessionScreen extends StatelessWidget {
           color: gc.bgRaised2,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: gc.border),
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.28), blurRadius: 24, offset: const Offset(0, 8))],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(15),

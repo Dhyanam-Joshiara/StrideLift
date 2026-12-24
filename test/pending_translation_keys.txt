@@ -2454,3 +2454,11 @@ finishAskOpen
 finishAllSets
 finishOtherSets
 finishUntouched
+heroFirst
+heroFirstMoves
+heroNormal
+easyPlanTitle
+easyPlanBody
+easyPlanYes
+easyPlanNo
+heroFirstStep

@@ -1360,7 +1360,13 @@ class FitState extends FitCore
 
   Exercise? matchExerciseByName(String name) => matchExercise(name, allExercises);
 
-  int applyTemplate(ProgramTemplate template, {bool? schedule}) {
+  int barbellsIn(ProgramTemplate template) => {
+        for (final day in template.days)
+          for (final entry in day.entries)
+            if (matchExerciseByName(entry.name) case final e? when fitsHere(e) && withoutBarbell(e) != null) e.id,
+      }.length;
+
+  int applyTemplate(ProgramTemplate template, {bool? schedule, bool easy = false}) {
     final planWasEmpty = schedule ?? (weeklyPlan.isEmpty && splitId.isEmpty);
     var made = 0;
     final sameDay = <String, String>{};
@@ -1370,7 +1376,8 @@ class FitState extends FitCore
       for (final entry in day.entries) {
         final found = matchExerciseByName(entry.name);
         if (found == null) continue;
-        final ex = fitsHere(found) ? found : (alternativesHere(found, 1).firstOrNull ?? found);
+        final twin = easy ? withoutBarbell(found, taken: {...seen, for (final x in day.entries) ?matchExerciseByName(x.name)?.id}) : null;
+        final ex = twin ?? (fitsHere(found) ? found : (alternativesHere(found, 1).firstOrNull ?? found));
         if (!seen.add(ex.id)) continue;
         resolved.add((ex, entry));
       }

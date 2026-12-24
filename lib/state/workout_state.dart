@@ -42,6 +42,12 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     trainContinue();
   }
 
+  void startSuggested() {
+    if (_backToParked()) return;
+    startWorkout(suggestedFocus.muscles);
+    _review(first: firstWorkoutDue);
+  }
+
   void repeatSession(LoggedSession old, {DateTime? on}) {
     if (_backToParked()) return;
     final sets = <String, int>{};
@@ -81,14 +87,16 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
-  void trainContinue() {
+  void trainContinue() => _review(first: false);
+
+  void _review({required bool first}) {
     if (selectedMuscles.isEmpty) return;
     trainKind = null;
     trainStep = 'review';
     _forgetPicks();
     pickSeed.clear();
     sessionPicks.clear();
-    if (firstWorkoutDue && logDay == null) {
+    if (first && logDay == null) {
       _firstWorkout();
     } else {
       _suggest();
@@ -102,7 +110,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (!TrainingState.trainedAnswers.contains(answer)) return;
     trained = answer;
     _persist();
-    if (timedPlan) trainContinue();
+    if (timedPlan) _review(first: firstWorkoutDue);
     notifyListeners();
   }
 

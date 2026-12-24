@@ -297,6 +297,42 @@ void main() {
     });
   });
 
+  group('the page of a finished workout', () {
+    testWidgets('shows the new numbers at once', (tester) async {
+      final s = did(1, {press: three(12, 10), raise: three(12, 5)});
+      fit.openWorkout(s);
+      await open(tester, const Size(393, 852), 1);
+      expect(find.textContaining(t.setCount(6)), findsOneWidget);
+      fit.removeLoggedSet(s, s.exercises.first, 2);
+      await settle(tester);
+      expect(find.textContaining(t.setCount(5)), findsOneWidget);
+      fit.setLoggedReps(s.exercises.first, 0, 33);
+      await settle(tester);
+      expect(find.textContaining('33'), findsWidgets);
+      await close(tester);
+    });
+
+    testWidgets('closes when the workout is deleted, with a word', (tester) async {
+      final s = did(1, {press: three(12, 10)});
+      fit.resetRoute('history');
+      fit.openWorkout(s);
+      await open(tester, const Size(393, 852), 1);
+      expect(fit.route, 'workout');
+      await tester.tap(find.bySemanticsLabel(t.editEntry));
+      await settle(tester);
+      final undo = fit.deleteSession(s);
+      await settle(tester, 2);
+      expect(fit.route, 'workout', reason: 'the window on top is still open, Undo can bring it back');
+      Navigator.of(tester.element(find.byType(Scaffold).first)).popUntil((r) => r.isFirst);
+      await settle(tester);
+      expect(fit.route, 'history');
+      expect(find.text(t.workoutDeleted), findsOneWidget);
+      undo();
+      expect(fit.sessions, contains(s));
+      await close(tester);
+    });
+  });
+
   group('a lighter part is never heavier', () {
     SessionSet one() => fit.session!.exercises.single.sets.first;
 

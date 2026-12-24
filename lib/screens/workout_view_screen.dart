@@ -22,14 +22,54 @@ import 'progress_screen.dart';
 import 'session_photos.dart';
 import 'sticker_screen.dart';
 
-class WorkoutViewScreen extends StatelessWidget {
+class WorkoutViewScreen extends StatefulWidget {
   const WorkoutViewScreen({super.key});
+
+  @override
+  State<WorkoutViewScreen> createState() => _WorkoutViewScreenState();
+}
+
+class _WorkoutViewScreenState extends State<WorkoutViewScreen> {
+  bool _waiting = false;
+
+  LoggedSession? get _session => switch (fit.viewedSession) { final s? when fit.sessions.contains(s) => s, _ => null };
+
+  @override
+  void initState() {
+    super.initState();
+    fit.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    fit.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  void _leaveSoon() {
+    if (_waiting) return;
+    _waiting = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _waiting = false;
+      if (!mounted || _session != null || fit.route != 'workout' || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+      if (!notchToastShowing(context)) {
+        showNotchToast(context, t.workoutDeleted, icon: PhosphorIconsFill.trash, accent: context.gc.danger);
+      }
+      fit.popRoute();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final s = fit.viewedSession;
-    if (s == null || !fit.sessions.contains(s)) {
+    final s = _session;
+    ModalRoute.of(context);
+    if (s == null) {
+      _leaveSoon();
       return SheetPage(title: sentenceCase(t.historyTitle), onBack: fit.popRoute);
     }
     final records = fit.recordSets;
