@@ -143,6 +143,7 @@ mixin ActivityState on SplitState, FitCore, StatsState, RunState {
   }
 
   LoggedSession saveRun(RunResult r) {
+    if (r.stations.isNotEmpty) return _saveStations(r);
     final build = r.build;
     return _fileActivity(
       r.activity.exerciseId,
@@ -160,6 +161,54 @@ mixin ActivityState on SplitState, FitCore, StatsState, RunState {
       laps: r.laps,
       walks: r.walks,
     );
+  }
+
+  LoggedSession _saveStations(RunResult r) {
+    final build = r.build;
+    final runs = [
+      for (final l in r.laps)
+        if (l.kind != RunStepKind.station && l.sec >= 1 && l.meters >= 20)
+          LoggedSet(0, 0, sec: l.sec.round(), km: _round3(l.meters / 1000)),
+    ];
+    final byId = <String, List<LoggedSet>>{};
+    for (final l in r.laps) {
+      if (l.kind != RunStepKind.station || l.rep < 1 || l.rep > r.stations.length || l.sec < 1) continue;
+      final target = r.stations[l.rep - 1];
+      final far = modeOf(target.id) == 'cardio' && target.meters > 0;
+      (byId[target.id] ??= [])
+          .add(LoggedSet(target.reps, target.kg, sec: l.sec.round(), km: far ? target.meters / 1000 : null));
+    }
+    final runId = r.indoor ? 'running' : r.activity.exerciseId;
+    LoggedExercise named(String id, List<LoggedSet> sets) {
+      final ex = exerciseById(id);
+      return LoggedExercise(id, ex?.name ?? id, ex?.primary ?? 'quads', sets);
+    }
+
+    final entry = LoggedSession(
+      r.end,
+      r.end.difference(r.start).inSeconds.clamp(1, 48 * 3600),
+      [
+        if (runs.isNotEmpty) named(runId, runs),
+        for (final e in byId.entries) named(e.key, e.value),
+        if (runs.isEmpty && byId.isEmpty) named(runId, [LoggedSet(0, 0, sec: r.activeSec)]),
+      ],
+      name: t.rcMixName,
+      route: build == null ? null : RouteTrack(build.track.points, climb: build.track.climb),
+      run: RunDetails(laps: r.laps, stations: r.stations, shoe: shoeFor(runId)?.id),
+    );
+    _addActivity(entry);
+    return entry;
+  }
+
+  void _addActivity(LoggedSession entry) {
+    sessions
+      ..add(entry)
+      ..sort((a, b) => a.date.compareTo(b.date));
+    healthSave(entry);
+    persistNow();
+    _planChanged();
+    refreshAwards();
+    notifyListeners();
   }
 
   LoggedSession logActivity(String exerciseId, {required DateTime end, required int sec, double? km}) =>
@@ -185,14 +234,7 @@ mixin ActivityState on SplitState, FitCore, StatsState, RunState {
       route: route,
       run: run.isEmpty ? null : run,
     );
-    sessions
-      ..add(entry)
-      ..sort((a, b) => a.date.compareTo(b.date));
-    healthSave(entry);
-    persistNow();
-    _planChanged();
-    refreshAwards();
-    notifyListeners();
+    _addActivity(entry);
     return entry;
   }
 

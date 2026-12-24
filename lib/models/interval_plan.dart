@@ -151,7 +151,7 @@ class IntervalGuide {
       : steps = plan.steps,
         reps = plan.rounds,
         walks = plan.walks,
-        stations = plan.stations,
+        stations = [...plan.stations],
         indoor = plan.indoor,
         planned = plan.isGuided;
 
@@ -185,6 +185,8 @@ class IntervalGuide {
   RunStep? get next => index + 1 < steps.length ? steps[index + 1] : null;
 
   double leftSec(double sec) => math.max(0, (step?.sec ?? 0) - (sec - _fromSec));
+  bool get hasStations => stations.isNotEmpty;
+
   double leftMeters(double meters) => math.max(0, (step?.meters ?? 0) - (meters - _fromMeters));
 
   double progress(double sec, double meters) {
@@ -219,6 +221,15 @@ class IntervalGuide {
     _fromSec = sec;
     _fromMeters = meters;
     _close();
+  }
+
+  bool back() {
+    if (ends.isEmpty) return false;
+    ends.removeLast();
+    index = ends.lastOrNull?.step ?? 0;
+    _fromSec = ends.lastOrNull?.sec ?? 0;
+    _fromMeters = ends.lastOrNull?.meters ?? 0;
+    return true;
   }
 
   void _close() {

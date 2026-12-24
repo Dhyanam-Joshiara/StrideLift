@@ -5594,6 +5594,7 @@
   "rpDoneOn": "Done on {day}",
   "@rpDoneOn": {"placeholders": {"day": {"type": "String"}}},
   "rcStation": "Station",
+  "rcMixName": "Run and stations",
   "rcFaster5k": "A faster 5 km",
   "sleepRatedBad": "Bad",
   "coachBadNight": "Rough night",

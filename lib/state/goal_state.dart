@@ -172,7 +172,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
     );
   }
 
-  List<LoggedSession> get _goalRuns => [for (final s in runSessions) if (!s.deload && runSecOf(s) > 0 && runKmOf(s) > 0) s];
+  List<LoggedSession> get _goalRuns => [for (final s in plainRuns) if (!s.deload && runSecOf(s) > 0 && runKmOf(s) > 0) s];
 
   ({double sec, bool near})? _runTimeAt(LoggedSession s, double meters) {
     double? best;

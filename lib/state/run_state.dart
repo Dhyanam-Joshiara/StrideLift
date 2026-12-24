@@ -36,6 +36,11 @@ mixin RunState on SplitState, FitCore, StatsState {
   List<LoggedSession> get runSessions =>
       _remember('runSessions', () => [for (final s in sessions) if (isRunSession(s)) s]);
 
+  bool withStations(LoggedSession s) => s.run?.stations.isNotEmpty ?? false;
+
+  List<LoggedSession> get plainRuns =>
+      _remember('plainRuns', () => [for (final s in runSessions) if (!withStations(s)) s]);
+
   bool _sickOn(DateTime day) => const {'sick', 'injury'}.contains(daysOff[_dayId(day)]);
 
   void startRunProgram(RunPlan plan) {
@@ -214,7 +219,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   double? longestRunBefore(DateTime at, {int days = 30, LoggedSession? except}) {
     final from = shiftDays(dayOf(at), -days);
     double? best;
-    for (final s in runSessions) {
+    for (final s in plainRuns) {
       if (s == except || !s.date.isBefore(at) || s.dayKey.isBefore(from)) continue;
       final km = runKmOf(s);
       if (km > 0 && (best == null || km > best)) best = km;
@@ -225,7 +230,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   double? get usualRunPace {
     final from = shiftDays(todayDate(), -30);
     var km = 0.0, sec = 0;
-    for (final s in runSessions) {
+    for (final s in plainRuns) {
       if (s.dayKey.isBefore(from) || runKmOf(s) <= 0) continue;
       km += runKmOf(s);
       sec += runSecOf(s);
@@ -247,7 +252,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   }
 
   bool get ranFarLately {
-    final last = runSessions.lastOrNull;
+    final last = plainRuns.lastOrNull;
     if (last == null || daysBetween(last.dayKey, todayDate()) > 2 || raceOn(last.dayKey) != null) return false;
     final before = longestRunBefore(last.day, except: last);
     return before != null && runKmOf(last) > before * 1.1 + 0.05;
@@ -259,7 +264,7 @@ mixin RunState on SplitState, FitCore, StatsState {
 
   Map<int, double> effortsOf(LoggedSession s) {
     final track = s.route;
-    if (track == null || !isRunSession(s)) return const {};
+    if (track == null || !isRunSession(s) || withStations(s)) return const {};
     final km = runKmOf(s);
     return track.efforts ?? (_rough[track] ??= track.roughEfforts(km > 0 ? km * 1000 : track.length));
   }
@@ -316,7 +321,7 @@ mixin RunState on SplitState, FitCore, StatsState {
             take(RunFitness(effortLength(m), b.sec), b.session, m, b.approx);
           }
         }
-        for (final s in runSessions) {
+        for (final s in plainRuns) {
           if (s.route != null || s.dayKey.isBefore(from)) continue;
           final meters = runKmOf(s) * 1000, sec = runSecOf(s);
           if (meters < 1500 || meters > 42300 || sec <= 0) continue;

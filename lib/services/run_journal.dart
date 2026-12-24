@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
@@ -33,7 +34,11 @@ abstract class RunJournal {
   Future<void> clear();
 }
 
-class FileRunJournal implements RunJournal {
+abstract interface class StationJournal {
+  Future<void> station(int index, StationTarget target);
+}
+
+class FileRunJournal implements RunJournal, StationJournal {
   FileRunJournal({Future<Directory> Function()? dir}) : _dir = dir ?? getApplicationDocumentsDirectory;
 
   final Future<Directory> Function() _dir;
@@ -59,6 +64,9 @@ class FileRunJournal implements RunJournal {
 
   @override
   Future<void> step(int index, double fromSec, double fromMeters) => _line(['i', index, fromSec, fromMeters]);
+
+  @override
+  Future<void> station(int index, StationTarget target) => _line(['t', index, target.toJson()]);
 
   @override
   Future<void> sample(RouteSample s) => _line(['s', s.lat, s.lon, s.time!.millisecondsSinceEpoch, s.ele, s.seg]);
@@ -93,6 +101,7 @@ class FileRunJournal implements RunJournal {
     int? since;
     int? last;
     IntervalPlan? plan;
+    var stations = <StationTarget>[];
     var step = (0, 0.0, 0.0);
     final ends = <({int step, double sec, double meters})>[];
     for (final line in lines) {
@@ -104,9 +113,16 @@ class FileRunJournal implements RunJournal {
             since = last = (row[2] as num).toInt();
             start = DateTime.fromMillisecondsSinceEpoch(since);
             if (row.length > 3) plan = IntervalPlan.fromJson(row[3]);
+            stations = [...?plan?.stations];
           case 'i':
             step = ((row[1] as num).toInt(), (row[2] as num).toDouble(), (row[3] as num).toDouble());
-            ends.add((step: step.$1, sec: step.$2, meters: step.$3));
+            ends.removeWhere((e) => e.step >= step.$1);
+            if (step.$1 > 0) ends.add((step: step.$1, sec: step.$2, meters: step.$3));
+            if (since != null) last = math.max(last ?? 0, since + (step.$2 * 1000).round() - activeMs);
+          case 't':
+            final at = (row[1] as num).toInt();
+            final target = StationTarget.fromJson(row[2]);
+            if (target != null && at >= 0 && at < stations.length) stations[at] = target;
           case 's':
             last = (row[3] as num).toInt();
             samples.add(RouteSample((row[1] as num).toDouble(), (row[2] as num).toDouble(),
@@ -135,6 +151,9 @@ class FileRunJournal implements RunJournal {
     if (activity == null || start == null) return null;
     if (since != null && last != null && last > since) activeMs += last - since;
     return SavedRun(activity, start, samples, activeMs,
-        plan: plan, stepIndex: step.$1, stepSec: step.$2, stepMeters: step.$3, stepEnds: ends);
+        plan: plan == null || stations.isEmpty
+            ? plan
+            : IntervalPlan.guided(plan.parts, walks: plan.walks, stations: stations, indoor: plan.indoor),
+        stepIndex: step.$1, stepSec: step.$2, stepMeters: step.$3, stepEnds: ends);
   }
 }
