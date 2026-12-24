@@ -29,7 +29,7 @@ const _lateral = 'DsgkuIt';
 const _reverseFly = 'myfUsKf';
 
 LoggedSession _logged(int daysAgo, List<(String, int)> work, {int hoursAgo = 1}) => LoggedSession(
-    daysAgo == 0 ? DateTime.now().subtract(Duration(minutes: hoursAgo)) : atClock(shiftDays(todayDate(), -daysAgo), 12, 0), 0, [
+    atClock(shiftDays(todayDate(), -daysAgo), 12 - hoursAgo, 0), 0, [
       for (final (id, n) in work)
         LoggedExercise(id, fit.exerciseById(id)!.name, fit.exerciseById(id)!.primary, [for (var i = 0; i < n; i++) LoggedSet(10, 10)]),
     ]);
