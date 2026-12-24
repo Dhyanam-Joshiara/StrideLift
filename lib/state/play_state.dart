@@ -19,6 +19,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
   DateTime? _missionsHidden;
   int _missionHides = 0;
   int? _levelTold;
+  int? _levelGift;
   DateTime? _showSince;
   Object? _playSig;
 
@@ -34,6 +35,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
       if (_missionsHidden case final d?) 'hide': _dateId(d),
       if (_missionHides > 0) 'hides': _missionHides,
       'told': ?_levelTold,
+      if ((_levelGift ?? 0) > 0) 'gift': _levelGift,
       if (_showSince case final d?) 'since': _dateId(d),
     };
     return out.isEmpty ? null : out;
@@ -63,6 +65,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     _missionsHidden = DateTime.tryParse('${j['hide']}');
     _missionHides = j['hides'] is num ? (j['hides'] as num).toInt().clamp(0, hidesUntilQuiet) : 0;
     _levelTold = j['told'] is num ? (j['told'] as num).toInt().clamp(1, kLevels) : null;
+    _levelGift = j['gift'] is num ? (j['gift'] as num).toInt().clamp(0, pointsForLevel(kLevels)) : (_levelTold == null ? null : 0);
     _showSince = DateTime.tryParse('${j['since']}');
     _playSig = null;
   }
@@ -70,6 +73,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
   void clearLevels() {
     showWeekLog.clear();
     _levelTold = null;
+    _levelGift = 0;
     _showSince = null;
     _playSig = null;
   }
@@ -554,6 +558,10 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
       showWeekLog[w] = next;
       changed = true;
     }
+    if (_levelGift == null) {
+      _levelGift = welcomePoints(sessions.length, totalPoints(showWeekLog.values));
+      changed = changed || _levelGift! > 0;
+    }
     final level = this.level.level;
     final told = _levelTold;
     if (told == null || !levelsOn || !gamification || level - told >= 3) {
@@ -569,7 +577,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
       dayOffOn(day) == 'rest' ||
       (dayOffOn(day) == null && ((dayPickOn(day)?.isRest ?? false) || (_anyPlan && !rotating && !trainsOn(day))));
 
-  LevelView get level => LevelView(totalPoints(showWeekLog.values));
+  LevelView get level => LevelView(totalPoints(showWeekLog.values) + (_levelGift ?? 0));
 
   bool get showsLevel => gamification && levelsOn && onboarded;
 

@@ -8,6 +8,7 @@ const kPointsMission = 10;
 const kRestPerWeek = 2;
 const kRestAfterDays = 3;
 const kMissionsCounted = 3;
+const kWelcomeLevelMost = 25;
 
 int pointsForLevel(int level) {
   final n = level.clamp(1, kLevels) - 1;
@@ -21,6 +22,9 @@ int levelForPoints(int points) {
   }
   return level;
 }
+
+int welcomePoints(int workouts, int points) =>
+    math.max(0, pointsForLevel(math.min(1 + workouts ~/ 10, kWelcomeLevelMost)) - points);
 
 class LevelView {
   const LevelView(this.points);
