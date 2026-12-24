@@ -2663,3 +2663,13 @@ packWaitBusy
 packWaitMany
 packWaitDamaged
 packSection
+partRepeat
+partRepeatPlan
+partHadNone
+partHadLittle
+partHadHelp
+partHadLast
+partPlanNone
+partAddInstead
+partSee
+partSheetTitle

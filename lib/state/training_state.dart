@@ -376,7 +376,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
         final short = shortParts(partSets([for (final e in picks) ?partWork(e.id, pickPlans[e.id]?.sets ?? 3)]), week);
         final next = pickForParts([
           for (final e in queues[m]!)
-            if (!picks.contains(e) && (!moves.contains(movementOf(e).id) || mainParts(sharesOf(e)).any(short.contains))) e,
+            if (!picks.contains(e) && !_repeatsPart(picks, e, muscles) && (!moves.contains(movementOf(e).id) || mainParts(sharesOf(e)).any(short.contains))) e,
         ], sharesOf, short: short, muscle: m);
         if (next == null) continue;
         pickPlans[next.id] = _starterFor(next);
@@ -422,6 +422,13 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
       }
     }
     return [for (final e in picks) e.id];
+  }
+
+  bool _repeatsPart(List<Exercise> picks, Exercise e, List<String> muscles) {
+    final part = mainPart(sharesOf(e));
+    if (part == null) return false;
+    final work = [for (final x in [...picks, e]) ?partWork(x.id, pickPlans[x.id]?.sets ?? 3)];
+    return partRepeats(work, otherDay: (p) => !muscles.contains(p.muscle)).any((r) => r.part == part);
   }
 
   Exercise? _swapFor(String id, List<String> seeds, Set<String> picked, List<Exercise> pool) {
