@@ -6,6 +6,7 @@ import 'package:gymmane/screens/onboarding_screen.dart';
 import 'package:gymmane/screens/progress_screen.dart';
 import 'package:gymmane/screens/home_screen.dart';
 import 'package:gymmane/screens/settings_screen.dart';
+import 'package:gymmane/screens/tool_detail_screen.dart';
 import 'package:gymmane/models/interval_plan.dart';
 import 'package:gymmane/screens/run_plan_screen.dart';
 import 'package:gymmane/models/run_plan.dart';
@@ -264,6 +265,36 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 10));
     });
+  });
+
+  testWidgets('a calculator asks before it answers for an unknown person', (tester) async {
+    tester.view.physicalSize = const Size(640, 1280);
+    tester.view.devicePixelRatio = 2;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    fit.activeToolId = 'bmi';
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: Scaffold(body: ListenableBuilder(listenable: fit, builder: (_, _) => ToolDetailScreen()))));
+    expect(find.text('?'), findsOneWidget);
+    expect(find.textContaining('175'), findsNothing);
+    expect(find.text(t.notSetYet), findsNWidgets(2));
+    for (final typed in ['160', '60']) {
+      await tester.tap(find.text(t.notSetYet).first);
+      for (var n = 0; n < 8; n++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+      await tester.enterText(find.byType(TextField).last, typed);
+      await tester.tap(find.text(t.set));
+      for (var n = 0; n < 8; n++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
+    expect(find.text('?'), findsNothing);
+    expect(find.text('23.4'), findsOneWidget);
+    expect(fit.lacks('height'), isTrue, reason: 'a calculator does not write the profile');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 10));
   });
 }
 

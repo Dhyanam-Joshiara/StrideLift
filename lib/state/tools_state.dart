@@ -42,7 +42,29 @@ mixin ToolsState on FitCore {
 
   static const dotsLifts = ['qXTaZnJ', 'EIeI8Vf', 'ila4NZS'];
 
+  static const _toolFacts = {
+    'bmi': ['height', 'weight'],
+    'cal': ['sex', 'age', 'height', 'weight'],
+    'bf': ['sex', 'height'],
+    'dots': ['sex', 'weight'],
+    'wilks': ['sex', 'weight'],
+    'ffmi': ['sex', 'height', 'weight'],
+    'protein': ['weight'],
+    'water': ['weight'],
+  };
+
+  final Set<String> _toolGiven = {};
+
+  List<String> toolAsks(String? id) =>
+      [for (final f in _toolFacts[id] ?? const <String>[]) if (lacks(f) && !_toolGiven.contains('$id.$f')) f];
+
+  void giveTool(String id, String fact) {
+    _toolGiven.add('$id.$fact');
+    notifyListeners();
+  }
+
   void _seedCalculatorsFromProfile() {
+    _toolGiven.clear();
     calAge = profile.age;
     calHeight = profile.heightCm;
     calWeight = profile.weightKg;
