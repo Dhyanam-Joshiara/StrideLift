@@ -15,6 +15,7 @@ typedef RunWeekView = ({int index, DateTime monday, List<DatedRun> runs, List<Lo
 
 mixin RunState on SplitState, FitCore, StatsState {
   RunPlan? runProgram;
+  RacePlan? racePlan;
   final List<GoalRace> races = [];
   final List<Shoe> shoes = [];
   DateTime? _runPlanOff;
@@ -43,8 +44,11 @@ mixin RunState on SplitState, FitCore, StatsState {
 
   bool _sickOn(DateTime day) => const {'sick', 'injury'}.contains(daysOff[_dayId(day)]);
 
+  PlannedRun? raceRunOn(DateTime day) => null;
+
   void startRunProgram(RunPlan plan) {
     runProgram = plan;
+    racePlan = null;
     final race = plan.race;
     if (race != null && raceOn(race) == null) {
       races.add(GoalRace('r${DateTime.now().microsecondsSinceEpoch}', name: '', date: race, km: plan.goal.km));
@@ -140,13 +144,13 @@ mixin RunState on SplitState, FitCore, StatsState {
         return out;
       }, todayDate());
 
-  PlannedRun? runPlannedOn(DateTime day) => runProgram == null ? null : _runSchedule[dayOf(day)];
+  PlannedRun? runPlannedOn(DateTime day) => runProgram == null ? raceRunOn(dayOf(day)) : _runSchedule[dayOf(day)];
 
   bool get runDoneToday => runSessions.any((s) => s.dayKey == todayDate());
 
   PlannedRun? get runToday {
     final today = todayDate(), pick = dayPick;
-    if (runProgram == null || runDoneToday || dayOffOn(today) != null) return null;
+    if ((runProgram == null && racePlan == null) || runDoneToday || dayOffOn(today) != null) return null;
     if (pick == null) return runPlannedOn(today);
     return pick.sports.contains('outdoor-run') ? runPlannedOn(today) ?? _missedRun : null;
   }
@@ -207,6 +211,11 @@ mixin RunState on SplitState, FitCore, StatsState {
     if (plan != null && was != null && plan.race == was.date && was.date != race.date) {
       final fit = RunPlan.fitTo(plan.goal, todayDate(), race: race.date);
       runProgram = plan.copyWith(race: () => race.date, from: fit.from, first: fit.first);
+    }
+    final program = racePlan;
+    if (program != null && was != null && program.race == was.date && was.date != race.date) {
+      final fit = RacePlan.fitTo(program.kind, program.weeks, todayDate(), race: race.date);
+      racePlan = program.copyWith(race: () => race.date, from: fit.from, first: fit.first, weeks: fit.weeks);
     }
     _runChanged();
   }
@@ -384,10 +393,11 @@ mixin RunState on SplitState, FitCore, StatsState {
     notifyListeners();
   }
 
-  Map<String, dynamic>? runningJson() => runProgram == null && races.isEmpty && shoes.isEmpty
+  Map<String, dynamic>? runningJson() => runProgram == null && racePlan == null && races.isEmpty && shoes.isEmpty
       ? null
       : {
           if (runProgram != null) 'plan': runProgram!.toJson(),
+          if (racePlan != null) 'race': racePlan!.toJson(),
           if (races.isNotEmpty) 'races': [for (final r in races) r.toJson()],
           if (shoes.isNotEmpty) 'shoes': [for (final s in shoes) s.toJson()],
         };
@@ -396,6 +406,7 @@ mixin RunState on SplitState, FitCore, StatsState {
     final data = raw is Map ? raw : const {};
     List<Object?> list(String k) => data[k] is List ? data[k] as List : const [];
     runProgram = RunPlan.fromJson(data['plan']);
+    racePlan = runProgram == null ? RacePlan.fromJson(data['race']) : null;
     _runPlanOff = null;
     races
       ..clear()

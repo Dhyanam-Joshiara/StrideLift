@@ -104,6 +104,13 @@ void applyMoves<T>(Map<DateTime, T> out, List<(DateTime, DateTime)> moves, DateT
   }
 }
 
+Map<DateTime, bool> readEases(Object? raw) => {
+      for (final e in (raw is Map ? raw : const {}).entries)
+        if (DateTime.tryParse('${e.key}') case final d?) DateTime(d.year, d.month, d.day): e.value == true,
+    };
+
+Map<String, bool> easesJson(Map<DateTime, bool> eases) => {for (final e in eases.entries) dayText(e.key): e.value};
+
 String dayText(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
@@ -116,6 +123,7 @@ class RunPlan {
     this.race,
     this.level = 0,
     this.moves = const [],
+    this.eases = const {},
   });
 
   final RunGoal goal;
@@ -125,6 +133,7 @@ class RunPlan {
   final DateTime? race;
   final int level;
   final List<(DateTime, DateTime)> moves;
+  final Map<DateTime, bool> eases;
 
   static const slots = <int, List<RunKind>>{
     3: [RunKind.quality, RunKind.easy, RunKind.long],
@@ -150,7 +159,8 @@ class RunPlan {
           int? first,
           int? level,
           DateTime? Function()? race,
-          List<(DateTime, DateTime)>? moves}) =>
+          List<(DateTime, DateTime)>? moves,
+          Map<DateTime, bool>? eases}) =>
       RunPlan(
       goal: goal,
       days: days ?? this.days,
@@ -158,6 +168,7 @@ class RunPlan {
       first: first ?? this.first,
       level: level ?? this.level,
       moves: moves ?? this.moves,
+      eases: eases ?? this.eases,
       race: race == null ? this.race : race());
 
   static ({PlanStart start, DateTime from, int first, DateTime? better}) fitTo(RunGoal goal, DateTime today,
@@ -288,10 +299,19 @@ class RunPlan {
     }
     applyMoves(out, moves, monday,
         (d) => !sick(d) && !d.isBefore(from) && (race == null || d.isBefore(addDays(race!, -1))));
+    for (final MapEntry(key: day, value: rest) in eases.entries) {
+      final run = out[day];
+      if (run == null) continue;
+      rest ? out.remove(day) : out[day] = lighterRun(run, index);
+    }
     if (race != null && runMonday(race!) == monday) out[race!] = const PlannedRun(RunKind.race, []);
     final order = out.keys.toList()..sort();
     return [for (final d in order) (day: d, run: out[d]!)];
   }
+
+  PlannedRun lighterRun(PlannedRun run, int index) => beginner
+      ? ladderRun(math.max(0, index - 1))
+      : flat(RunKind.easy, math.min(35, math.max(20, _five(run.minutes * .6))));
 
   DateTime lastWeek(bool Function(DateTime day) sick) {
     var monday = this.monday;
@@ -310,6 +330,7 @@ class RunPlan {
         if (race != null) 'r': dayText(race!),
         if (level > 0) 'l': level,
         if (moves.isNotEmpty) 'm': movesJson(moves),
+        if (eases.isNotEmpty) 'e': easesJson(eases),
       };
 
   static RunPlan? fromJson(Object? raw) {
@@ -330,6 +351,7 @@ class RunPlan {
       race: race == null || goal == RunGoal.first5k ? null : DateTime(race.year, race.month, race.day),
       level: read('l', kRunLadder.length - 1),
       moves: readMoves(raw['m']),
+      eases: readEases(raw['e']),
     );
   }
 }

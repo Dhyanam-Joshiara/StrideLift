@@ -110,6 +110,7 @@ class RacePlan {
     this.doubles = false,
     this.missing = const {},
     this.moves = const [],
+    this.eases = const {},
   });
 
   final RaceKind kind;
@@ -123,6 +124,7 @@ class RacePlan {
   final bool doubles;
   final Set<Station> missing;
   final List<(DateTime, DateTime)> moves;
+  final Map<DateTime, bool> eases;
 
   static List<RaceSlot> slotsFor(RaceKind kind, int days) => (kind.tri ? kTriSlots : kStationSlots)[days]!;
   static List<int> usualDays(RaceKind kind, int days) => (kind.tri ? kTriDays : kStationDays)[days]!;
@@ -407,6 +409,11 @@ class RacePlan {
       }
     }
     applyMoves(out, moves, monday, (d) => !sick(d) && open(d));
+    for (final MapEntry(key: day, value: rest) in eases.entries) {
+      final session = out[day];
+      if (session == null) continue;
+      rest ? out.remove(day) : out[day] = session.easier ?? session;
+    }
     if (race != null && runMonday(race) == monday) out[race] = raceSession;
     final order = out.keys.toList()..sort();
     return [for (final d in order) (day: d, session: out[d]!)];
@@ -444,7 +451,8 @@ class RacePlan {
           DateTime? Function()? race,
           Set<Station>? missing,
           StationClass? stationClass,
-          List<(DateTime, DateTime)>? moves}) =>
+          List<(DateTime, DateTime)>? moves,
+          Map<DateTime, bool>? eases}) =>
       RacePlan(
         kind: kind,
         weeks: weeks ?? this.weeks,
@@ -457,6 +465,7 @@ class RacePlan {
         doubles: doubles,
         missing: missing ?? this.missing,
         moves: moves ?? this.moves,
+        eases: eases ?? this.eases,
       );
 
   Map<String, dynamic> toJson() => {
@@ -471,6 +480,7 @@ class RacePlan {
         if (doubles) 'two': true,
         if (missing.isNotEmpty) 'no': [for (final s in missing) s.name],
         if (moves.isNotEmpty) 'm': movesJson(moves),
+        if (eases.isNotEmpty) 'e': easesJson(eases),
       };
 
   static RacePlan? fromJson(Object? raw) {
@@ -496,6 +506,7 @@ class RacePlan {
       doubles: raw['two'] == true,
       missing: {for (final s in raw['no'] is List ? raw['no'] as List : const []) ?Station.values.asNameMap()[s]},
       moves: readMoves(raw['m']),
+      eases: readEases(raw['e']),
     );
   }
 }
