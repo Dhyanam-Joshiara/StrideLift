@@ -63,6 +63,22 @@ String readyTipText(ReadyScore r) {
   };
 }
 
+String readyShort(ReadyScore r) => switch (r.tip) {
+      ReadyTip.train => fit.readyWork.work == ReadyWork.run ? t.rdShortRun : t.rdShortTrain,
+      ReadyTip.same => t.rdShortSame,
+      ReadyTip.goEasyOn => t.rdShortEasyOn(readyMuscles(r.easyOn)),
+      ReadyTip.careful => t.rdShortCareful,
+      ReadyTip.comeBack => t.rdShortBack,
+      ReadyTip.lightWeek => t.rdShortLightWeek,
+      ReadyTip.lighter => t.rdShortLighter,
+      ReadyTip.swap => t.rdShortSwap,
+      ReadyTip.runShort => t.rdShortRunShort,
+      ReadyTip.runEasy => t.rdShortRunEasy,
+      ReadyTip.freeDay => t.rdShortFree,
+      ReadyTip.walk => t.rdShortWalk,
+      ReadyTip.sick => t.rdShortSick,
+    };
+
 String _noDot(String s) => s.endsWith('.') ? s.substring(0, s.length - 1) : s;
 
 String _factText(AdviceFact f) {
@@ -224,6 +240,72 @@ class ReadyRing extends StatelessWidget {
               ]),
             ),
           ),
+        ]),
+      ),
+    );
+  }
+}
+
+class ReadyLine extends StatelessWidget {
+  const ReadyLine({
+    super.key,
+    this.square = Colors.white,
+    this.onSquare = kTrack,
+    this.text = Colors.white,
+    this.soft = const Color(0xFFDCE5FF),
+  });
+
+  final Color square;
+  final Color onSquare;
+  final Color text;
+  final Color soft;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
+    final r = fit.ready;
+    if (r == null) return const SizedBox.shrink();
+    final n = r.number;
+    final tight = MediaQuery.textScalerOf(context).scale(10) >= 13 && MediaQuery.sizeOf(context).width < 360;
+    final under = readyAsk(r) ?? r.reasons.take(2).map(readyReasonText).join(' · ');
+    return Semantics(
+      button: true,
+      hint: t.rdHow,
+      child: Pressable(
+        scale: 0.98,
+        onTap: () => showReadySheet(context),
+        child: Row(children: [
+          Semantics(
+            label: n == null ? t.rdNoNumber : r.rough ? t.rdAboutOf(n) : t.rdOf(n),
+            excludeSemantics: true,
+            child: Container(
+              width: 54,
+              height: 54,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(color: square, borderRadius: BorderRadius.circular(16)),
+              child: n == null
+                  ? Icon(_look(context.gc, r.level).$1, size: 24, color: onSquare)
+                  : FittedBox(
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        if (r.rough) Text(t.rdAbout, style: AppTheme.f(12, weight: FontWeight.w700, color: onSquare, height: 1)),
+                        Text('$n', style: AppTheme.f(26, weight: FontWeight.w800, color: onSquare, height: 1.1)),
+                      ]),
+                    ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(readyShort(r), style: AppTheme.f(17, weight: FontWeight.w700, color: text, height: 1.25)),
+              if (!tight || n == null) ...[
+                const SizedBox(height: 2),
+                Text(under, style: AppTheme.f(14, weight: FontWeight.w500, color: soft, height: 1.3)),
+              ],
+            ]),
+          ),
+          const SizedBox(width: 8),
+          Icon(PhosphorIconsBold.caretRight, size: 14, color: text),
         ]),
       ),
     );

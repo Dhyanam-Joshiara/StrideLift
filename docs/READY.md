@@ -9,7 +9,7 @@ Periods and lifestyle notes are not used in any of the three, and never named.
 > **83** · Good day for the planned workout: Legs
 > Slept well, 7h 42m · Good mood · Muscles are rested · **Start**
 
-One card on Home until you have trained that day. It takes the place of the old advice card. Tap the card to see how the number is made. The rules are in `lib/models/ready_score.dart`, what goes in is collected in `lib/state/ready_state.dart`.
+Shown on Home until you have trained that day, in the place of the old advice card. A tap opens how the number is made. The rules are in `lib/models/ready_score.dart`, what goes in is collected in `lib/state/ready_state.dart`, what you see is in `lib/widgets/ready_card.dart` (`ReadyCard` with buttons, `ReadyLine` for the coloured top of Home).
 
 ## The number
 

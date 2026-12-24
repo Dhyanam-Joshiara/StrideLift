@@ -3255,3 +3255,17 @@ evIsFree
 evClose
 evSkipLine
 evRemind
+rdShortTrain
+rdShortRun
+rdShortSame
+rdShortEasyOn
+rdShortCareful
+rdShortBack
+rdShortLightWeek
+rdShortLighter
+rdShortSwap
+rdShortRunShort
+rdShortRunEasy
+rdShortFree
+rdShortWalk
+rdShortSick

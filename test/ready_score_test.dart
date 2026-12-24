@@ -11,6 +11,7 @@ import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/evening_reminder.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_colors.dart' show kTrack;
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/ready_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -343,6 +344,16 @@ void main() {
       await tester.tap(find.byType(ReadyRing));
       await settle();
       expect(find.text(t.rdTitle), findsOneWidget);
+      expect(find.text(t.rdNoHealth), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(backgroundColor: kTrack, body: ListView(padding: const EdgeInsets.all(16), children: const [ReadyLine()]))));
+      await settle();
+      expect(find.text(t.rdShortWalk), findsOneWidget);
+      await tester.tap(find.text(t.rdShortWalk));
+      await settle();
       expect(find.text(t.rdNoHealth), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
