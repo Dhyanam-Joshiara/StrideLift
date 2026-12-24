@@ -112,7 +112,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
         if (v > 0) (muscle: m, sets: v),
     ]..sort((x, y) => y.sets.compareTo(x.sets));
 
-    final weights = [for (final w in bodyweight) if (inside(w.date)) w]..sort((x, y) => x.date.compareTo(y.date));
+    final weights = [for (final w in bodyweight) if (showWeight && inside(w.date)) w]..sort((x, y) => x.date.compareTo(y.date));
 
     ReportFood? food;
     if (nutritionBeta) {
@@ -276,7 +276,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
   }
 
   String reportNutritionCsv(RangeReport r) {
-    final rows = StringBuffer('date,kcal,protein_g,carbs_g,fat_g,fiber_g,water_ml,foods\n');
+    final rows = StringBuffer('date,${showEnergy ? 'kcal,' : ''}protein_g,carbs_g,fat_g,fiber_g,water_ml,foods\n');
     for (final d in _reportDates(r)) {
       final list = entriesOn(d);
       final water = waterOn(d);
@@ -285,7 +285,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
       String n(double v) => v.toStringAsFixed(1).replaceFirst(RegExp(r'\.0$'), '');
       rows.writeln([
         NutritionState._dk(d),
-        m.kcal.round(),
+        if (showEnergy) m.kcal.round(),
         n(m.protein),
         n(m.carbs),
         n(m.fat),

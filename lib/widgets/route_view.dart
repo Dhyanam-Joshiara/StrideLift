@@ -78,7 +78,7 @@ class RouteStats {
 
   String? get energy {
     final e = exercise;
-    if (e == null) return null;
+    if (e == null || !fit.showEnergy) return null;
     final k = fit.cardioKcal(session, e);
     if (k == null) return null;
     return '${k.own ? '' : '≈ '}${fit.energyOf(k.active)} ${fit.energyUnit}';

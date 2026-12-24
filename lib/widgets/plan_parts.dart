@@ -192,7 +192,10 @@ class _PlanFoodsState extends State<PlanFoods> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(f.food.nameFor(appLanguage), style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
-                Text(t.epFoodLine(fit.amountLabel(f.grams, f.food.liquid), planEnergy(f.kcal)),
+                Text(
+                    fit.showEnergy
+                        ? t.epFoodLine(fit.amountLabel(f.grams, f.food.liquid), planEnergy(f.kcal))
+                        : fit.amountLabel(f.grams, f.food.liquid),
                     style: planBody(gc, size: 12)),
               ]),
             ),

@@ -12,7 +12,7 @@ class _HeroCard extends StatelessWidget {
     final burned = fit.burnedOn(day);
     final budget = fit.kcalBudgetOn(day);
     final left = fit.energyOf(budget) - fit.energyOf(total.kcal);
-    final known = fit.foodGoalKnown;
+    final known = fit.showFoodGoals;
     Widget side(IconData icon, Color color, String value, String label) => Expanded(
           child: Column(children: [
             Icon(icon, size: 16, color: color),
@@ -65,7 +65,7 @@ class _HeroCard extends StatelessWidget {
       radius: 16,
       padding: const EdgeInsets.fromLTRB(10, 16, 10, 18),
       child: Column(children: [
-        if (fit.restGoals != null) ...[
+        if (fit.restGoals != null && known) ...[
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             Icon(training ? PhosphorIconsFill.barbell : PhosphorIconsFill.bed,
                 size: 13, color: training ? gc.accent : gc.sage),
@@ -75,7 +75,7 @@ class _HeroCard extends StatelessWidget {
           ]),
           const SizedBox(height: 10),
         ],
-        if (fit.trackerOn(Tracker.calories) && !known)
+        if (fit.showEnergy && !known)
           Column(children: [
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -89,7 +89,7 @@ class _HeroCard extends StatelessWidget {
             const SizedBox(height: 2),
             Text(t.kcalEaten, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
           ])
-        else if (fit.trackerOn(Tracker.calories))
+        else if (fit.showEnergy)
           Row(children: [
             side(PhosphorIconsFill.forkKnife, gc.accent, '${fit.energyOf(total.kcal)}', t.kcalEaten),
             CalorieRing(
@@ -110,7 +110,7 @@ class _HeroCard extends StatelessWidget {
             side(PhosphorIconsFill.fire, gc.warn, '${fit.energyOf(burned)}', t.kcalBurned),
           ]),
         if (macros.isNotEmpty) ...[
-          if (fit.trackerOn(Tracker.calories)) const SizedBox(height: 20),
+          if (fit.showEnergy) const SizedBox(height: 20),
           Row(children: macros),
         ],
       ]),
@@ -2110,7 +2110,7 @@ class _WeightTile extends StatelessWidget {
     final recent = trend.reversed.take(7).toList().reversed.toList();
     final lines = <String>[
       if (latest != null && trend.length > 1) t.weightLastLine(fit.weightLabel(latest.kg)),
-      if (goal > 0) t.weightGoalLine(fit.weightLabel(goal)) else t.weightGoalNone,
+      if (goal > 0 && !fit.eatingCare) t.weightGoalLine(fit.weightLabel(goal)) else t.weightGoalNone,
       if (goal > 0)
         diff.abs() < 0.05
             ? t.weightGoalReached
@@ -2180,7 +2180,7 @@ class _WeekTile extends StatelessWidget {
       title: t.weekAverage,
       value: w == null ? '—' : '${fit.energyOf(w.kcal)}',
       unit: w == null ? '' : t.perDayUnit(fit.energyUnit),
-      lines: w == null ? [t.weekNoData] : [t.weekProteinAvg(w.protein), if (fit.foodGoalKnown) t.weekDaysOnTarget(w.kcalMet, w.days)],
+      lines: w == null ? [t.weekNoData] : [t.weekProteinAvg(w.protein), if (fit.showFoodGoals) t.weekDaysOnTarget(w.kcalMet, w.days)],
       chart: w == null
           ? null
           : ValueLineChart(

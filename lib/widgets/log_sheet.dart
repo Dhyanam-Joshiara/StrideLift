@@ -136,7 +136,9 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
       LogTile(PhosphorIconsRegular.forkKnife, t.navFood, open(() {
         fit.goNutritionTab();
         fit.setNutritionDay(day);
-      }), value: food.isEmpty ? null : '${groupedInt(fit.energyOf(food.kcal))} ${fit.energyUnit}'),
+      }), value: fit.showEnergy
+          ? (food.isEmpty ? null : '${groupedInt(fit.energyOf(food.kcal))} ${fit.energyUnit}')
+          : (fit.entriesOn(day).isEmpty ? null : t.foodLoggedCount(fit.entriesOn(day).length))),
       LogTile(PhosphorIconsRegular.drop, sentenceCase(t.waterLabel),
           inSheet ? open(waterSheet) : () => _oneGlass(context, day),
           value: water == 0 ? null : fit.waterLabel(water),
@@ -152,7 +154,9 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
         value: mood == null ? null : moodWord(mood.value)),
     LogTile(PhosphorIconsRegular.scales, sentenceCase(t.weightLabel),
         open(() => showLogBodyweightSheet(context, day: isToday ? null : day)),
-        value: weight == null ? null : fit.weightLabel(weight.kg)),
+        value: fit.showWeight
+            ? (weight == null ? null : fit.weightLabel(weight.kg))
+            : (weights.isEmpty ? null : t.savedShort)),
     LogTile(PhosphorIconsRegular.personSimpleRun, t.logRunSport,
         open(() => isToday ? fit.goRun() : showLogSportSheet(context, day: day)),
         value: sports.isEmpty ? null : sportName(sports.first),

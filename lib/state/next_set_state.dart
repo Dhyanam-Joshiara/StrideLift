@@ -98,7 +98,7 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
       muscle: daysSinceTrained()[muscle] == null ? null : muscleRecovery()[muscle],
       daysSinceMuscle: daysSinceTrained()[muscle],
       legLoad: muscleFamily(muscle) == 'legs' ? enduranceLegLoad() : 0,
-      weightPct: eating ? null : weightPaceSince(shiftDays(today, -21))?.pctPerWeek,
+      weightPct: eating || !showWeight ? null : weightPaceSince(shiftDays(today, -21))?.pctPerWeek,
       ateShare: eating || (energyPlan?.habits ?? false) ? null : _ateShare(yesterday),
       sick: days.take(3).contains('sick') || (mood?.tags.contains('unwell') ?? false),
       injured: days.contains('injury'),
@@ -107,7 +107,7 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
   }
 
   double? _ateShare(DateTime day) {
-    if (!nutritionGoalsSet) return null;
+    if (!nutritionGoalsSet || !showEnergy) return null;
     final goal = goalsFor(day).kcal;
     if (goal <= 0 || entriesOn(day).length < 3) return null;
     final share = totalOn(day).kcal / goal;

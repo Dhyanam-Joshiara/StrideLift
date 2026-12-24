@@ -147,7 +147,7 @@ mixin ChallengeState on FitCore, SplitState, SettingsState, StatsState, StepsSta
     final knownSports = _sportsIn(before.isEmpty ? _sessionsBetween(month, end) : before);
     final extras = <GoalKind>[
       if (_liftedIn(known).isNotEmpty) ...[GoalKind.newExercises, GoalKind.muscles],
-      if (months.isNotEmpty && _weighDays(months.last, month).isNotEmpty) GoalKind.weighIns,
+      if (showWeight && months.isNotEmpty && _weighDays(months.last, month).isNotEmpty) GoalKind.weighIns,
       if (knownSports.isNotEmpty && knownSports.length < kLoggableSports.length) GoalKind.newSport,
     ];
     final extraKind = extras.isEmpty ? GoalKind.newExercises : extras[turn % extras.length];

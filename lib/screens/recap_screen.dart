@@ -1089,7 +1089,7 @@ class _RecapScreenState extends State<RecapScreen> {
         if (f.water > 0)
           _chip(gc, Text(fit.waterValue(f.water), style: _num(30, gc.text)), '${t.recapFoodWaterLabel} · ${fit.waterUnit}',
               700)
-        else
+        else if (fit.showEnergy)
           _chip(gc, Text(group.formatDecimal(fit.energyOf(f.kcal)), style: _num(30, gc.text)),
               '${fit.energyUnit} · ${t.recapAvgLabel}', 700),
       ]),
@@ -1461,7 +1461,7 @@ RecapExtras recapExtras(MonthRecap recap) {
             days: logged,
             kcal: (kcal / logged).round(),
             protein: (protein / logged).round(),
-            goal: fit.activeGoals.protein,
+            goal: fit.eatingCare ? 0 : fit.activeGoals.protein,
             hit: hit,
             top: [for (final e in favs.take(5)) (name: e.key, photo: photos[e.key] ?? '', days: e.value)],
             star: favs.isEmpty || favs.first.value < 2 ? null : favs.first.key,

@@ -112,7 +112,7 @@ RepHeader _header(RangeReport r, ReportKind kind, DateTime now) {
     about: kind == ReportKind.summary
         ? ''
         : t.planBody(p.sex == 'female' ? t.female : t.male, p.age, fit.heightLabel(p.heightCm),
-            fit.weightLabel(kg > 0 ? kg : p.weightKg)),
+            fit.showWeight ? fit.weightLabel(kg > 0 ? kg : p.weightKg) : ''),
   );
 }
 
@@ -174,7 +174,7 @@ List<ReportBlock> _trainingSummary(RangeReport r) {
 }
 
 List<(String, String)> _foodAverages(ReportFood f) => [
-      (sentenceCase(t.kcalLabel), '${fit.energyOf(f.kcal)} ${fit.energyUnit}'),
+      if (fit.showEnergy) (sentenceCase(t.kcalLabel), fit.energyText(f.kcal)),
       (sentenceCase(t.macroProtein), '${f.protein.round()} g'),
       (sentenceCase(t.macroCarbs), '${f.carbs.round()} g'),
       (sentenceCase(t.macroFat), '${f.fat.round()} g'),
@@ -182,7 +182,7 @@ List<(String, String)> _foodAverages(ReportFood f) => [
     ];
 
 String _goalLine(NutritionGoals g) =>
-    '${fit.energyOf(g.kcal)} ${fit.energyUnit} · ${t.proteinLetter} ${g.protein} · ${t.carbsLetter} ${g.carbs} · ${t.fatLetter} ${g.fat} g';
+    '${fit.showEnergy ? '${fit.energyText(g.kcal)} · ' : ''}${t.proteinLetter} ${g.protein} · ${t.carbsLetter} ${g.carbs} · ${t.fatLetter} ${g.fat} g';
 
 List<ReportBlock> _nutritionSummary(RangeReport r) {
   final f = r.food;
@@ -203,16 +203,16 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
     RepSection(t.reportFood(f.days)),
     RepStats([
       RepStat('${f.days}/${r.days}', t.reportSessionsCol),
-      RepStat('${fit.energyOf(f.kcal)}', fit.energyUnit.toUpperCase()),
+      if (fit.showEnergy) RepStat('${fit.energyOf(f.kcal)}', fit.energyUnit.toUpperCase()),
       RepStat('${f.protein.round()} g', t.macroProtein.toUpperCase()),
       RepStat('${f.carbs.round()} g', t.macroCarbs.toUpperCase()),
       RepStat('${f.fat.round()} g', t.macroFat.toUpperCase()),
     ]),
     RepPairs([
-      if (fit.foodGoalKnown) (t.reportGoalsLabel, _goalLine(fit.activeGoals)),
-      if (rest != null) (t.reportGoalsRest, _goalLine(rest)),
-      if (fit.foodGoalKnown) ...[
-        (t.reportKcalOnTarget, '$onTarget / ${days.length}'),
+      if (fit.showFoodGoals) (t.reportGoalsLabel, _goalLine(fit.activeGoals)),
+      if (rest != null && fit.showFoodGoals) (t.reportGoalsRest, _goalLine(rest)),
+      if (fit.showFoodGoals) ...[
+        if (fit.showEnergy) (t.reportKcalOnTarget, '$onTarget / ${days.length}'),
         (t.reportProteinMet, '$protein / ${days.length}'),
       ],
       if (fiber > 0) (t.fiberLabel, '${(fiber / days.length).round()} g'),
@@ -220,7 +220,7 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
     ]),
     RepSection(t.reportDailyTotals),
     RepTable(
-      head: [t.reportDateCol, fit.energyUnit.toUpperCase(), t.proteinLetter, t.carbsLetter, t.fatLetter, t.waterLabel],
+      head: [t.reportDateCol, if (fit.showEnergy) fit.energyUnit.toUpperCase(), t.proteinLetter, t.carbsLetter, t.fatLetter, t.waterLabel],
       rows: [
         for (var d = r.from; !d.isAfter(r.to); d = shiftDays(d, 1))
           if (_hasFood(d))
@@ -229,7 +229,7 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
               final water = fit.waterOn(d);
               return [
                 t.shortDate(d),
-                '${fit.energyOf(m.kcal)}',
+                if (fit.showEnergy) '${fit.energyOf(m.kcal)}',
                 '${m.protein.round()}',
                 '${m.carbs.round()}',
                 '${m.fat.round()}',
@@ -237,7 +237,7 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
               ];
             }(),
       ],
-      widths: const [155, 80, 60, 60, 60, 100],
+      widths: [155, if (fit.showEnergy) 80, 60, 60, 60, 100],
     ),
   ];
   final names = {for (final s in fit.supplements) s.id: s.name};
@@ -365,9 +365,10 @@ String _foodLine(DateTime d) {
   final budget = fit.kcalBudgetOn(d);
   final water = fit.waterOn(d);
   return [
-    budget > 0
-        ? '${fit.energyOf(m.kcal)} / ${fit.energyOf(budget)} ${fit.energyUnit}'
-        : '${fit.energyOf(m.kcal)} ${fit.energyUnit}',
+    if (fit.showEnergy)
+      budget > 0
+          ? '${fit.energyOf(m.kcal)} / ${fit.energyOf(budget)} ${fit.energyUnit}'
+          : '${fit.energyOf(m.kcal)} ${fit.energyUnit}',
     _macros(m),
     if (water > 0) '${sentenceCase(t.waterLabel)} ${fit.waterLabel(water)}',
   ].join(' · ');
@@ -384,13 +385,13 @@ List<ReportBlock> _mealGroups(DateTime d) {
       if (entries.where((e) => e.meal == meal).toList() case final list when list.isNotEmpty)
         RepGroup(
           fit.mealLabel(meal),
-          trailing: '${fit.energyOf(list.fold(0.0, (s, e) => s + e.total.kcal))} ${fit.energyUnit}',
+          trailing: fit.energyText(list.fold(0.0, (s, e) => s + e.total.kcal)),
           lines: [
             for (final e in list)
               [
                 e.name.isEmpty ? t.quickAdd : e.name,
                 if (fit.servingLabel(e) case final s when s.isNotEmpty) s,
-                '${fit.energyOf(e.total.kcal)} ${fit.energyUnit}',
+                if (fit.showEnergy) fit.energyText(e.total.kcal),
                 _macros(e.total),
               ].join(' · '),
           ],
@@ -400,7 +401,7 @@ List<ReportBlock> _mealGroups(DateTime d) {
 
 List<String> _healthLines(DateTime d) {
   final out = <String>[];
-  final weights = [for (final w in fit.bodyweight) if (dayOf(w.date) == dayOf(d)) w];
+  final weights = [for (final w in fit.bodyweight) if (fit.showWeight && dayOf(w.date) == dayOf(d)) w];
   if (weights.isNotEmpty) out.add('${t.bodyweightLabel} ${fit.weightLabel(weights.last.kg)}');
   if (fit.stepsOn && fit.stepsOnDay(d) > 0) out.add('${t.homeCardSteps} ${fit.stepsOnDay(d)}');
   final shown = fit.healthMetrics;

@@ -92,7 +92,7 @@ mixin CareState on EnergyPlanState, WellnessState {
   }
 
   bool get waterSilent =>
-      ramadan || !nutritionBeta || !trackerOn(Tracker.water) || (fastStart != null && trackerOn(Tracker.fasting));
+      ramadanOn || !nutritionBeta || !trackerOn(Tracker.water) || (fastStart != null && trackerOn(Tracker.fasting));
 
   DateTime? get lastDrinkToday {
     final today = todayDate();
@@ -289,7 +289,7 @@ mixin CareState on EnergyPlanState, WellnessState {
       weeks: _insightWeeks,
       logged: foodLoggedDays,
       foodRules: foodInsightsAllowed,
-      calorieRules: trackerOn(Tracker.calories),
+      calorieRules: showEnergy,
       proteinRule: trackerOn(Tracker.protein) && !kidney,
       hidden: {
         for (final e in dismissedInsights.entries)

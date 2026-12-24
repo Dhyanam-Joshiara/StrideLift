@@ -470,16 +470,22 @@ class _MealCard extends StatelessWidget {
                         style: AppTheme.f(compact ? 18 : 22, weight: FontWeight.w800, color: gc.text)))
                 : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                RollingText('${fit.energyOf(total.kcal)}',
-                    style: AppTheme.f(compact ? 24 : 30, weight: FontWeight.w800, color: gc.text, height: 1.2)),
-                const SizedBox(width: 5),
-                Text(fit.energyUnit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
+                if (fit.showEnergy) ...[
+                  RollingText('${fit.energyOf(total.kcal)}',
+                      style: AppTheme.f(compact ? 24 : 30, weight: FontWeight.w800, color: gc.text, height: 1.2)),
+                  const SizedBox(width: 5),
+                  Text(fit.energyUnit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
+                ] else
+                  Text(shown.isEmpty ? t.nothingLogged : t.recipeItems(shown.length),
+                      style: AppTheme.f(compact ? 18 : 21, weight: FontWeight.w800, color: gc.text, height: 1.3)),
               ]))),
-              const SizedBox(height: 4),
-              Text(
-                shown.isEmpty ? t.nothingLogged : t.recipeItems(shown.length),
-                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary),
-              ),
+              if (fit.showEnergy) ...[
+                const SizedBox(height: 4),
+                Text(
+                  shown.isEmpty ? t.nothingLogged : t.recipeItems(shown.length),
+                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary),
+                ),
+              ],
               const SizedBox(height: 10),
               FittedBox(
                 fit: BoxFit.scaleDown,
@@ -624,7 +630,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
               OptionItem(
                 dayName(d),
                 icon: PhosphorIconsRegular.copy,
-                detail: _energy(fit.entriesOn(d).where((e) => e.meal == meal).fold(0.0, (s, e) => s + e.total.kcal)),
+                detail: _mealDetail(fit.entriesOn(d).where((e) => e.meal == meal)),
                 onTap: () {
                   final added = fit.copyMeal(d, meal);
                   Navigator.of(context).pop();
@@ -655,7 +661,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
               OptionItem(
                 dayName(d),
                 icon: PhosphorIconsRegular.calendarDots,
-                detail: _energy(fit.totalOn(d).kcal),
+                detail: _mealDetail(fit.entriesOn(d)),
                 onTap: () {
                   final added = fit.copyDay(d);
                   Navigator.of(context).pop();
@@ -709,9 +715,13 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
 
 String _detailOf(List<String> parts) => parts.where((x) => x.isNotEmpty).join(' · ');
 
+String _mealDetail(Iterable<FoodEntry> items) => fit.showEnergy
+    ? _energy(items.fold(0.0, (s, e) => s + e.total.kcal))
+    : t.recipeItems(items.length);
+
 String _dishDetail(Recipe r) => _detailOf([
       _energy(r.perServing.kcal),
-      if (r.servings > 1) t.perServingShort,
+      if (r.servings > 1 && fit.showEnergy) t.perServingShort,
       t.recipeItems(r.items.length),
     ]);
 
@@ -1095,8 +1105,10 @@ class _EntryRow extends StatelessWidget {
                 ),
               ]),
             ),
-            const SizedBox(width: 8),
-            Text(_energy(total.kcal), style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
+            if (fit.showEnergy) ...[
+              const SizedBox(width: 8),
+              Text(_energy(total.kcal), style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
+            ],
           ]),
         ),
       ),

@@ -65,7 +65,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 
 **Your usual sleep** is the middle value of the nights 3 to 30 days ago, if at least 5 are known. Until then 7 hours is used, and the card says so.
 
-**Food** below 50 percent of the goal, or fewer than 3 entries, looks like a day that was not logged completely, so it is ignored. Food and body weight are never used for people who told My plan about an eating disorder.
+**Food** below 50 percent of the goal, or fewer than 3 entries, looks like a day that was not logged completely, so it is ignored. Food and body weight are never used for people who told My plan about an eating disorder, or who hid calories or weight.
 
 **Place in the workout.** If the exercise comes 2 or more places later than last time, the hint stays at the same weight and says that a rep or two less is normal.
 

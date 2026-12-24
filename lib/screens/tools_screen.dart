@@ -11,6 +11,11 @@ import '../widgets/tool_art.dart';
 import 'tool_detail_screen.dart';
 import '../widgets/ui_kit.dart';
 
+List<ToolMeta> get _tools => [
+      for (final m in kToolMeta)
+        if ((m.id != 'cal' || fit.showEnergy) && (m.id != 'protein' || !fit.eatingCare)) m,
+    ];
+
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
 
@@ -33,7 +38,7 @@ class ToolsScreen extends StatelessWidget {
               title: t.tools,
               onBack: fit.backFromTools,
               titleSize: 22,
-              subtitle: t.calculatorsCount(kToolMeta.length),
+              subtitle: t.calculatorsCount(_tools.length),
             ),
             const SizedBox(height: 22),
             if (wide)
@@ -46,7 +51,7 @@ class ToolsScreen extends StatelessWidget {
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
                 mainAxisExtent: 128 + 24 * scale,
-                children: [for (final tool in kToolMeta) if (!_experts.contains(tool.id)) _card(gc, tool, scale)],
+                children: [for (final tool in _tools) if (!_experts.contains(tool.id)) _card(gc, tool, scale)],
               ),
             if (!wide) ...[
               Padding(
@@ -60,7 +65,7 @@ class ToolsScreen extends StatelessWidget {
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
                 mainAxisExtent: 128 + 24 * scale,
-                children: [for (final tool in kToolMeta) if (_experts.contains(tool.id)) _card(gc, tool, scale)],
+                children: [for (final tool in _tools) if (_experts.contains(tool.id)) _card(gc, tool, scale)],
               ),
             ],
           ],
@@ -70,7 +75,7 @@ class ToolsScreen extends StatelessWidget {
   }
 
   Widget _desktop(GymColors gc, double scale) {
-    final picked = kToolMeta.any((m) => m.id == fit.activeToolId) ? fit.activeToolId! : kToolMeta.first.id;
+    final picked = _tools.any((m) => m.id == fit.activeToolId) ? fit.activeToolId! : _tools.first.id;
     if (fit.activeToolId != picked) fit.activeToolId = picked;
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Expanded(
@@ -97,7 +102,7 @@ class ToolsScreen extends StatelessWidget {
                     mainAxisExtent: 82 * scale,
                   ),
                   children: [
-                    for (final tool in kToolMeta)
+                    for (final tool in _tools)
                       if (g.$2.contains(tool.id)) _row(gc, tool),
                   ],
                 ),

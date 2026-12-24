@@ -42,6 +42,24 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   DateTime _nutritionSetOn = todayDate();
   int _foodSeq = 0;
 
+  final Set<Tracker> hiddenByPlan = {};
+
+  @override
+  bool get showEnergy => trackerOn(Tracker.calories);
+
+  @override
+  bool get showWeight => trackerOn(Tracker.weight) || !(eatingCare || hiddenByPlan.contains(Tracker.weight));
+
+  bool get showFoodGoals => foodGoalKnown && !eatingCare;
+
+  bool get fastNeedsDoctor => false;
+
+  bool get mayFast => !eatingCare;
+
+  bool get ramadanOn => ramadan && mayFast;
+
+  String energyText(num kcal) => showEnergy ? ltr('${energyOf(kcal)} $energyUnit') : '';
+
   static String _dk(DateTime at) {
     final d = dayOf(at);
     return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -173,6 +191,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   NutritionGoals goalsFor(DateTime day) {
     final live = activeGoals;
+    if (eatingCare) return live.copyWith(kcal: 0, protein: 0, carbs: 0, fat: 0);
     final past = _pastGoals(day);
     final a = past == null
         ? live
@@ -443,6 +462,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   void setTracker(Tracker t, bool on) {
     if (on) {
+      hiddenByPlan.remove(t);
       trackers.add(t);
     } else {
       trackers.remove(t);
@@ -462,7 +482,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   String mealLabel(Meal m) {
     final custom = slotOf(m)?.name ?? '';
     if (custom.isNotEmpty) return custom;
-    if (ramadan && nutritionBeta && trackerOn(Tracker.fasting)) {
+    if (ramadanOn && nutritionBeta && trackerOn(Tracker.fasting)) {
       if (m == Meal.breakfast) return t.ramadanSuhoor;
       if (m == Meal.dinner) return t.ramadanIftar;
     }
@@ -614,7 +634,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   FoodEntry? logQuick(String name, Macros macros, {Meal? meal}) {
-    if (macros.isEmpty) return null;
+    if (macros.isEmpty && (showEnergy || name.trim().isEmpty)) return null;
     final e = FoodEntry(
       id: _newId('e'),
       at: _stampFor(nutritionDay),
@@ -2274,6 +2294,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   void startFast({DateTime? at}) {
+    if (!mayFast) return;
     final now = DateTime.now();
     var start = at ?? now;
     if (start.isAfter(now)) start = now;
@@ -2444,7 +2465,17 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     );
   }
 
+  void _restFast() {
+    final start = fastStart;
+    if (start == null) return;
+    fastStart = null;
+    final now = DateTime.now();
+    final length = now.difference(start);
+    if (length.inMinutes >= 10 && length.inHours <= 48) _keepFast(FastRecord(start, now, fastGoalHours));
+  }
+
   void _syncFast() {
+    if (!mayFast) _restFast();
     final start = fastStart, end = fastEndsAt;
     if (!nutritionBeta || !trackerOn(Tracker.fasting) || start == null || end == null) {
       ProgressReminder.instance.cancelFast();
@@ -2484,6 +2515,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         if (mealWeek.isNotEmpty) 'planWeek': mealWeek.map((k, v) => MapEntry('$k', v)),
         'trkKnown': [for (final t in Tracker.values) t.name],
         'trackers': [for (final t in Tracker.values) if (trackers.contains(t)) t.name],
+        if (hiddenByPlan.isNotEmpty) 'hid': [for (final t in hiddenByPlan) t.name],
         if (shakeFoodId.isNotEmpty) 'shake': shakeFoodId,
         'shakes': shakeFoods,
         if (foodGroups.isNotEmpty) 'groups': foodGroups.map((g) => g.toJson()).toList(),
@@ -2606,6 +2638,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         if (day != null && day >= 1 && day <= 7 && v is String && mealPlans.any((p) => p.id == v)) mealWeek[day] = v;
       });
     }
+    hiddenByPlan
+      ..clear()
+      ..addAll([for (final n in (j?['hid'] as List?) ?? const []) ?Tracker.values.asNameMap()[n]]);
     trackers.clear();
     final saved = j?['trackers'];
     if (saved is List) {

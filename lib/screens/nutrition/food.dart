@@ -448,7 +448,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       ]),
       if (_added.isNotEmpty) ...[const SizedBox(height: 14), _addedCard(gc)],
       if (q.isEmpty || _cat != null || _dishes || grouped) ...[const SizedBox(height: 14), _cats(gc)],
-      if (fit.aiOn && q.isEmpty && _cat == null && !grouped && !_dishes) ...[
+      if (fit.aiOn && fit.showEnergy && q.isEmpty && _cat == null && !grouped && !_dishes) ...[
         const SizedBox(height: 14),
         _FoodRow(
           leading: Container(
@@ -661,7 +661,7 @@ class _FoodTile extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             [
-              '${f.approx ? '≈ ' : ''}${_energy(one ? f.macros.kcal * f.portionGrams / f.grams : f.macros.kcal)}',
+              if (fit.showEnergy) '${f.approx ? '≈ ' : ''}${_energy(one ? f.macros.kcal * f.portionGrams / f.grams : f.macros.kcal)}',
               if (one) portionName(f.portion!) else if (f.isLibrary) '100 ${_unitOf(f.liquid)}',
             ].join(' · '),
             maxLines: 1,
@@ -932,7 +932,7 @@ class _ValueRows extends StatelessWidget {
             ),
         ]),
         const SizedBox(height: 4),
-        row(sentenceCase(t.kcalLabel), _energy(per.kcal), gc.text),
+        if (fit.showEnergy) row(sentenceCase(t.kcalLabel), _energy(per.kcal), gc.text),
         row(sentenceCase(t.macroProtein), '${_g(per.protein)} g', gc.protein),
         row(sentenceCase(t.macroCarbs), '${_g(per.carbs)} g', gc.carbs),
         row(sentenceCase(t.macroFat), '${_g(per.fat)} g', gc.fat),
@@ -1406,7 +1406,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
         else
           const SizedBox(height: 12),
         _macroSummary(context, total),
-        if (!picking && fit.foodGoalKnown && fit.trackerOn(Tracker.calories))
+        if (!picking && fit.showFoodGoals && fit.showEnergy)
           _LeftAfter(adding: total, replacing: widget.initial?.total),
         if (!picking) ...[
           const SizedBox(height: 12),
@@ -1442,7 +1442,9 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
             ? t.save
             : picking
                 ? t.prepAddIngredient
-                : t.logAmount(_energy(total.kcal)),
+                : fit.showEnergy
+                    ? t.logAmount(_energy(total.kcal))
+                    : t.logFood,
         onTap: _done,
       ),
     );
@@ -1548,7 +1550,7 @@ class _FoodFacts extends StatelessWidget {
         approx: f.approx,
         onEdit: onEdit,
       ),
-      if (sum > 0) ...[
+      if (sum > 0 && fit.showEnergy) ...[
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
@@ -1964,11 +1966,13 @@ class _MacroInputs extends StatelessWidget {
     final gc = context.gc;
     return Column(children: [
       Row(children: [
-        Expanded(
-          child: _NumberField(
-              label: fit.energyUnit.toUpperCase(), controller: kcal, color: gc.text, suffix: fit.energyUnit),
-        ),
-        const SizedBox(width: 8),
+        if (fit.showEnergy) ...[
+          Expanded(
+            child: _NumberField(
+                label: fit.energyUnit.toUpperCase(), controller: kcal, color: gc.text, suffix: fit.energyUnit),
+          ),
+          const SizedBox(width: 8),
+        ],
         Expanded(child: _NumberField(label: t.macroProtein, controller: protein, color: gc.protein)),
       ]),
       const SizedBox(height: 8),
@@ -1982,7 +1986,7 @@ class _MacroInputs extends StatelessWidget {
         builder: (context, _) {
           final est = fit.energyOf(_read(protein) * 4 + _read(carbs) * 4 + _read(fat) * 9);
           final typed = _read(kcal);
-          final off = est > 0 && (typed <= 0 || ((est - typed).abs() > 40 && (est - typed).abs() / est > 0.25));
+          final off = fit.showEnergy && est > 0 && (typed <= 0 || ((est - typed).abs() > 40 && (est - typed).abs() / est > 0.25));
           return AnimatedSize(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
@@ -2756,8 +2760,8 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
               : t.newFood,
           subtitle: widget.from != null ? t.editLibraryHint : null),
       const SizedBox(height: 16),
-      if (widget.food == null && widget.from == null && (fit.aiOn || CommunityApps.canScan)) ...[
-        if (fit.aiOn)
+      if (widget.food == null && widget.from == null && ((fit.aiOn && fit.showEnergy) || CommunityApps.canScan)) ...[
+        if (fit.aiOn && fit.showEnergy)
           _FoodRow(
             leading: Container(
               width: 38,
@@ -2771,7 +2775,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
             onTap: _fromAi,
           ),
         if (CommunityApps.canScan) ...[
-          if (fit.aiOn) const SizedBox(height: 8),
+          if (fit.aiOn && fit.showEnergy) const SizedBox(height: 8),
           _FoodRow(
             leading: Container(
               width: 38,

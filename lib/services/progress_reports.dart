@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import '../models/energy_plan.dart' show HealthFact;
 import '../models/nutrition.dart' show Tracker;
 import '../models/progress_report.dart';
 import '../state/fit_state.dart';
@@ -90,9 +89,9 @@ class ProgressReports extends ChangeNotifier {
   }
 
   static bool get mayShowWeight =>
-      fit.trackerOn(Tracker.weight) && !(fit.planSafety?.has(HealthFact.eating) ?? false);
+      fit.trackerOn(Tracker.weight) && !fit.eatingCare;
 
-  static bool get mayShowFood => fit.nutritionBeta && !(fit.planSafety?.has(HealthFact.eating) ?? false);
+  static bool get mayShowFood => fit.nutritionBeta && !fit.eatingCare;
 
   static ReportLog collect() {
     final workouts = <ReportWorkout>[];

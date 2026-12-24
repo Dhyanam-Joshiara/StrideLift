@@ -171,7 +171,7 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
       return _sheetFrame(context, [
         SheetTitle(t.weekAverage, subtitle: w == null ? t.weekNoData : t.weekLoggedDays(w.days)),
         const SizedBox(height: 18),
-        chartBox(
+        if (fit.showEnergy) chartBox(
           sentenceCase(t.kcalLabel),
           gc.accent,
           ValueLineChart(
@@ -202,14 +202,14 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
         const SizedBox(height: 18),
         if (w != null)
           ToolGroup([
-            ToolRow(label: t.weekAvgEnergy, control: _value(gc, _energy(w.kcal))),
+            if (fit.showEnergy) ToolRow(label: t.weekAvgEnergy, control: _value(gc, _energy(w.kcal))),
             ToolRow(label: t.weekAvgProtein, control: _value(gc, '${w.protein} g')),
-            if (fit.foodGoalKnown) ...[
-              ToolRow(label: t.weekEnergyOnTarget, control: _value(gc, '${w.kcalMet}/${w.days}')),
+            if (fit.showFoodGoals) ...[
+              if (fit.showEnergy) ToolRow(label: t.weekEnergyOnTarget, control: _value(gc, '${w.kcalMet}/${w.days}')),
               ToolRow(label: t.weekProteinOnTarget, control: _value(gc, '${w.proteinMet}/${w.days}')),
             ],
           ]),
-        if (fit.foodGoalKnown) ...[
+        if (fit.showFoodGoals && fit.showEnergy) ...[
           const SizedBox(height: 10),
           Text(t.weekOnTargetHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
         ],
@@ -317,7 +317,7 @@ class _PlanLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final goal = planGoalName(plan.goal);
-    final text = plan.habits || !fit.trackerOn(Tracker.calories)
+    final text = plan.habits || !fit.showEnergy
         ? goal
         : t.foodPlanLine(goal, '${groupedInt(fit.energyOf(fit.goalsFor(fit.nutritionDay).kcal))} ${fit.energyUnit}');
     return Semantics(
@@ -353,7 +353,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
       final gc = context.gc;
       final g = fit.activeGoals;
       final rest = fit.restGoals;
-      final known = fit.foodGoalKnown;
+      final known = fit.showFoodGoals;
 
       final unit = fit.energyUnit;
       Future<void> edit(String title, int current, void Function(int) apply) async {
@@ -377,7 +377,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
             ),
           );
       List<ToolRow> macroRows(NutritionGoals g, void Function(NutritionGoals) set) => [
-            row(sentenceCase(t.kcalLabel), '${fit.energyOf(g.kcal)} $unit',
+            if (fit.showEnergy) row(sentenceCase(t.kcalLabel), '${fit.energyOf(g.kcal)} $unit',
                 () => set(g.copyWith(kcal: (g.kcal - 50).clamp(800, 9000))),
                 () => set(g.copyWith(kcal: (g.kcal + 50).clamp(800, 9000))),
                 () => edit('${sentenceCase(t.kcalLabel)} ($unit)', fit.energyOf(g.kcal),
@@ -404,26 +404,28 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         OptionGroup([
           OptionItem(t.epTitle,
               icon: PhosphorIconsRegular.compass,
-              detail: known ? _planLine() : t.foodAskTitle,
+              detail: fit.foodGoalKnown ? _planLine() : t.foodAskTitle,
               trailing: Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
               onTap: () {
                 Navigator.of(context).pop();
                 fit.goPlan();
               }),
-          if (!known)
+          if (!fit.foodGoalKnown && fit.showEnergy)
             OptionItem(t.foodOwnNumber,
                 icon: PhosphorIconsRegular.pencilSimple,
                 detail: t.foodOwnNumberHint,
                 onTap: () => edit('${sentenceCase(t.kcalLabel)} ($unit)', 2000,
                     (v) => fit.setOwnCalories(fit.kcalFromShown(v.toDouble()).round().clamp(800, 9000)))),
         ]),
-        const SizedBox(height: 14),
-        Center(
-          child: SegToggle([
-            SegOption('kcal', !fit.useKj, () => fit.setUseKj(false)),
-            SegOption('kJ', fit.useKj, () => fit.setUseKj(true)),
-          ]),
-        ),
+        if (fit.showEnergy) ...[
+          const SizedBox(height: 14),
+          Center(
+            child: SegToggle([
+              SegOption('kcal', !fit.useKj, () => fit.setUseKj(false)),
+              SegOption('kJ', fit.useKj, () => fit.setUseKj(true)),
+            ]),
+          ),
+        ],
         const SizedBox(height: 16),
         if (known) ...[
           if (rest != null) label(t.trainingDays),
@@ -440,8 +442,8 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
           const SizedBox(height: 12),
         ],
         ToolGroup([
-          if (known) toggle(t.addBurnedLabel, fit.addBurned, fit.setAddBurned),
-          ToolRow(
+          if (known && fit.showEnergy) toggle(t.addBurnedLabel, fit.addBurned, fit.setAddBurned),
+          if (fit.showWeight && !fit.eatingCare) ToolRow(
             label: t.weightGoalLabel,
             control: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -450,8 +452,8 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
             ),
           ),
         ]),
-        if (known) const SizedBox(height: 10),
-        if (known) Text(fit.energyPlan == null ? t.addBurnedHint : t.epBurnedHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        if (known && fit.showEnergy) const SizedBox(height: 10),
+        if (known && fit.showEnergy) Text(fit.energyPlan == null ? t.addBurnedHint : t.epBurnedHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
         const SizedBox(height: 12),
         ToolGroup(_waterRows(context)),
         if (fit.trackerOn(Tracker.fiber) || fit.trackerOn(Tracker.sugarSodium) || fit.trackerOn(Tracker.minerals)) ...[
@@ -492,7 +494,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
                 textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
           ],
         ],
-        if (fit.bodyKnown) ...[
+        if (fit.bodyKnown && !fit.eatingCare) ...[
           const SizedBox(height: 16),
           GhostButton(label: t.goalsFromProfile, icon: PhosphorIconsBold.sparkle, onTap: fit.useSuggestedGoals),
           const SizedBox(height: 10),

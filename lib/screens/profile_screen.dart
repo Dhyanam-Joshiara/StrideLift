@@ -562,7 +562,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
       (PhosphorIconsRegular.timer, '${fit.trainedSpan.$1} ${fit.trainedSpan.$2}', ''),
       (PhosphorIconsRegular.trendUp, '${fit.liftedSpan.$1} ${fit.liftedSpan.$2}', ''),
       if (fit.gamification) (PhosphorIconsRegular.medal, t.levelShort(fit.athleteLevel), ''),
-      if (fit.weightKnown) (PhosphorIconsRegular.scales, fit.weightLabel(fit.profile.weightKg), ''),
+      if (fit.weightKnown && fit.showWeight) (PhosphorIconsRegular.scales, fit.weightLabel(fit.profile.weightKg), ''),
     ];
     return SizedBox(
       height: 36,

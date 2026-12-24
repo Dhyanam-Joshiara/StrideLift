@@ -23,10 +23,20 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     }
   }
 
+  static const _planHides = {Tracker.calories, Tracker.weight, Tracker.week};
+
+  @override
+  bool get eatingCare =>
+      planSafety?.has(HealthFact.eating) ?? ((energyPlan?.habits ?? false) && hiddenByPlan.contains(Tracker.calories));
+
+  @override
+  bool get fastNeedsDoctor => const [HealthFact.pregnant, HealthFact.diabetes].any((f) => planSafety?.has(f) ?? false);
+
   void setPlanSafety(PlanSafety safety) {
     _safety = safety;
     _safetyRead = true;
     Store.instance.setNote(_safetyNote, jsonEncode(safety.toJson()));
+    _syncFast();
     notifyListeners();
   }
 
@@ -166,7 +176,19 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
         _ => 'hold',
       };
 
+  void _planShows({required bool hide, required bool oldCare}) {
+    if (hide) {
+      hiddenByPlan.addAll(_planHides.intersection(trackers));
+      trackers.removeAll(_planHides);
+      return;
+    }
+    if (hiddenByPlan.isEmpty && oldCare && _planHides.intersection(trackers).isEmpty) hiddenByPlan.addAll(_planHides);
+    trackers.addAll(hiddenByPlan);
+    hiddenByPlan.clear();
+  }
+
   void useEnergyPlan(EnergyInput input, {PlanOption? option, bool hideNumbers = false}) {
+    final oldCare = eatingCare;
     keepGoalHistory(() {
       bodyKnown = true;
       final now = DateTime.now();
@@ -206,7 +228,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
       );
       weightGoalKg = habits ? 0 : _round3(input.safeTarget ?? 0);
       weightAim = habits ? '' : _aimOf(input.safeGoal);
-      if (hideNumbers) trackers.removeAll(const {Tracker.calories, Tracker.weight, Tracker.week});
+      _planShows(hide: hideNumbers, oldCare: oldCare);
       nutritionGoals = _planGoals(energyPlan!);
       nutritionGoalsSet = true;
     });

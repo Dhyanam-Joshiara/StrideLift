@@ -85,11 +85,8 @@ class _Summary extends StatelessWidget {
           ] else ...[
             _today(context, gc),
             gap,
-            _check(context, gc),
-            gap,
-            _why(gc),
-            gap,
-            _trend(context, gc),
+            if (fit.showEnergy) ...[_check(context, gc), gap, _why(gc), gap],
+            if (fit.showWeight) _trend(context, gc),
             if (notes.isNotEmpty) ...[gap, PlanNotes(notes)],
             if (!input.safety.has(HealthFact.kidney)) ...[
               gap,
@@ -137,13 +134,15 @@ class _Summary extends StatelessWidget {
         ]);
     return PlanCard(children: [
       Text(t.epToday, style: planBody(gc)),
-      const SizedBox(height: 2),
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: AlignmentDirectional.centerStart,
-        child: Text(planEnergy(fit.kcalBudgetOn(todayDate())),
-            style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.15)),
-      ),
+      if (fit.showEnergy) ...[
+        const SizedBox(height: 2),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(planEnergy(fit.kcalBudgetOn(todayDate())),
+              style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.15)),
+        ),
+      ],
       const SizedBox(height: 14),
       Wrap(spacing: 22, runSpacing: 12, children: [
         part(t.macroProtein, '${g.protein} g', gc.protein),
@@ -152,7 +151,7 @@ class _Summary extends StatelessWidget {
         part(t.fiberLabel, '${g.fiber} g', gc.sage),
         part(t.waterLabel, fit.waterLabel(g.waterMl), gc.water),
       ]),
-      if (fit.planEdited) ...[
+      if (fit.planEdited && fit.showEnergy) ...[
         const SizedBox(height: 14),
         Text(t.epEditedNote(planEnergy(plan.kcal)), style: planBody(gc, size: 12.5)),
         Align(
@@ -160,7 +159,7 @@ class _Summary extends StatelessWidget {
           child: LinkButton(t.epUsePlanNumbers, onTap: fit.usePlanGoals),
         ),
       ],
-      if (fit.addBurned) ...[
+      if (fit.addBurned && fit.showEnergy) ...[
         const SizedBox(height: 14),
         Text(t.epBurnedOn, style: planBody(gc, size: 12.5)),
         Align(

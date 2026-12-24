@@ -574,7 +574,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                       Text(t.dayNumber(dayNo),
                           style: AppTheme.s(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
                       const Spacer(),
-                      if (entry.weightKg != null)
+                      if (entry.weightKg != null && fit.showWeight)
                         Text(fit.weightLabel(entry.weightKg!),
                             style: AppTheme.s(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
                       Semantics(

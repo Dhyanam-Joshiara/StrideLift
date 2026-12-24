@@ -1,7 +1,7 @@
 part of '../nutrition_screen.dart';
 
 String _planSummary(MealPlan p) {
-  final lines = <String>['${p.name} · ${_energy(p.total.kcal)}'];
+  final lines = <String>[_detailOf([p.name, _energy(p.total.kcal)])];
   for (final slot in fit.mealSlots) {
     final items = p.itemsOf(slot.meal);
     if (items.isEmpty) continue;
@@ -37,7 +37,7 @@ void showMealPlanImportResult(BuildContext context, int n) {
   }
 }
 
-String _planDetail(MealPlan p) => '${_energy(p.total.kcal)} · ${t.recipeItems(p.items.length)}';
+String _planDetail(MealPlan p) => _detailOf([_energy(p.total.kcal), t.recipeItems(p.items.length)]);
 
 class _PlansSection extends StatelessWidget {
   const _PlansSection();
@@ -230,7 +230,7 @@ Future<void> _pickPlanForDay(BuildContext context, int weekday) {
           OptionItem(
             p.name,
             leading: FoodPlate(items: _plateOf(p.items), size: 34),
-            detail: _energy(p.total.kcal),
+            detail: _mealDetail(p.items),
             selected: p.id == current,
             onTap: () {
               HapticFeedback.selectionClick();
@@ -797,7 +797,7 @@ class _PlannedMeal extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
-            Text('${t.recipeItems(items.length)} · ${_energy(kcal)}',
+            Text(_detailOf([t.recipeItems(items.length), _energy(kcal)]),
                 style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
           ]),
         ),

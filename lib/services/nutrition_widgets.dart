@@ -36,6 +36,7 @@ class NutritionWidgets {
     final m = fit.totalOn(today);
     return [
       fit.nutritionBeta,
+      fit.showEnergy,
       fit.waterOn(today),
       m.kcal.round(),
       m.protein.round(),
@@ -177,6 +178,7 @@ class NutritionWidgets {
     }
 
     if (wants(kcal)) {
+      final hidden = fit.showEnergy ? off : off ?? t.widgetEnergyHidden;
       final kj = fit.useKj;
       int energy(num kcal) => (kj ? kcal * 4.184 : kcal).round();
       await _both(
@@ -190,7 +192,7 @@ class NutritionWidgets {
           fat: total.fat,
           goals: (g.protein, g.carbs, g.fat),
           unit: kj ? 'kJ' : 'kcal',
-          message: off,
+          message: hidden,
           size: kcalSize,
           framed: framed,
         ),
@@ -210,7 +212,7 @@ class NutritionWidgets {
           fat: 0,
           goals: (g.protein, g.carbs, g.fat),
           unit: kj ? 'kJ' : 'kcal',
-          message: off,
+          message: hidden,
           size: kcalSize,
           framed: framed,
         ),

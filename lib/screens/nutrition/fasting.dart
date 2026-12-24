@@ -22,6 +22,37 @@ Future<DateTime?> _pickFastStart(BuildContext context, DateTime initial) async {
   return at;
 }
 
+String get _fastAskText => (fit.planSafety?.has(HealthFact.pregnant) ?? false) ? t.fastAskPregnant : t.fastAskDiabetes;
+
+Future<bool> _askedDoctor(BuildContext context) async =>
+    !fit.fastNeedsDoctor ||
+    await askConfirm(context,
+        title: t.fastAskTitle, body: _fastAskText, confirmLabel: t.fastAskYes, cancelLabel: t.todayNotNow);
+
+class _FastingRests extends StatelessWidget {
+  const _FastingRests();
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return SoftCard(
+      radius: 16,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(PhosphorIconsRegular.heart, size: 20, color: gc.sage),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(t.fastCareTitle, style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
+            const SizedBox(height: 4),
+            Text(t.fastCareBody, style: AppTheme.s(13, color: gc.textSecondary, height: 1.45)),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
 class _FastingCard extends StatefulWidget {
   const _FastingCard();
 
@@ -46,6 +77,11 @@ class _FastingCardState extends State<_FastingCard> {
     super.dispose();
   }
 
+  Future<void> _start({DateTime? at}) async {
+    HapticFeedback.mediumImpact();
+    if (await _askedDoctor(context)) fit.startFast(at: at);
+  }
+
   Future<void> _editStart(BuildContext context) async {
     final at = await _pickFastStart(context, fit.fastStart ?? DateTime.now());
     if (at != null) fit.moveFastStart(at);
@@ -53,6 +89,7 @@ class _FastingCardState extends State<_FastingCard> {
 
   @override
   Widget build(BuildContext context) {
+    if (!fit.mayFast) return const _FastingRests();
     if (fit.ramadan) return _ramadan(context);
     final gc = context.gc;
     final start = fit.fastStart;
@@ -131,6 +168,10 @@ class _FastingCardState extends State<_FastingCard> {
             ]),
           ),
         ]),
+        if (fit.fastNeedsDoctor) ...[
+          const SizedBox(height: 12),
+          Text(_fastAskText, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+        ],
         const SizedBox(height: 14),
         if (start == null)
           Row(children: [
@@ -138,10 +179,7 @@ class _FastingCardState extends State<_FastingCard> {
               child: PrimaryButton(
                 label: t.fastStart,
                 height: 44,
-                onTap: () {
-                  HapticFeedback.mediumImpact();
-                  fit.startFast();
-                },
+                onTap: _start,
               ),
             ),
             if (meal != null && now.difference(meal).inMinutes >= 15) ...[
@@ -149,10 +187,7 @@ class _FastingCardState extends State<_FastingCard> {
               _Chip(
                 label: t.fastFromMeal(t.clockTime(meal)),
                 icon: PhosphorIconsBold.clockCounterClockwise,
-                onTap: () {
-                  HapticFeedback.mediumImpact();
-                  fit.startFast(at: meal);
-                },
+                onTap: () => _start(at: meal),
               ),
             ],
           ])
@@ -350,9 +385,9 @@ Widget _ramadanSection(BuildContext context) {
         icon: PhosphorIconsRegular.moonStars,
         detail: t.ramadanModeHint,
         trailing: TinySwitch(on: fit.ramadan),
-        onTap: () {
+        onTap: () async {
           HapticFeedback.selectionClick();
-          fit.setRamadan(!fit.ramadan);
+          if (fit.ramadan || await _askedDoctor(context)) fit.setRamadan(!fit.ramadan);
         },
       ),
     ]),

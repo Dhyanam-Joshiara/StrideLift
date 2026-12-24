@@ -58,6 +58,13 @@ abstract class FitCore extends ChangeNotifier {
 
   final List<LoggedSession> sessions = [];
   final List<BodyweightEntry> bodyweight = [];
+
+  bool get eatingCare => false;
+
+  bool get showEnergy => true;
+
+  bool get showWeight => true;
+
   final List<GymNote> notes = [];
   final List<NoteFolder> noteFolders = [];
   final List<BodyMeasure> measures = [];

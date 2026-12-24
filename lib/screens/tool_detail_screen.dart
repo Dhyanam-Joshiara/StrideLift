@@ -100,7 +100,7 @@ class ToolDetailScreen extends StatelessWidget {
 
         return (t.toolTitle('bmi'), fmt(fit.bmiVal), t.bmiCategory(fit.bmiCat));
       case 'cal':
-        return (t.toolTitle('cal'), '${fit.tdee} kcal', t.toolResultHint('cal'));
+        return (t.toolTitle('cal'), fit.showEnergy ? '${fit.tdee} kcal' : '', t.toolResultHint('cal'));
       case 'bf':
         return (t.toolTitle('bf'), '${fmt(fit.bfVal)}%', t.toolResultHint('bf'));
       case 'plate':

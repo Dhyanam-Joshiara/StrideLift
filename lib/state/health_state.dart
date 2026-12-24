@@ -361,14 +361,18 @@ mixin HealthState on FitCore, LibraryState {
     );
   }
 
-  List<HealthMetric> get healthMetrics => [for (final m in HealthMetric.values) if (healthShown.contains(m)) m];
+  List<HealthMetric> get _pickedMetrics => [for (final m in HealthMetric.values) if (healthShown.contains(m)) m];
+
+  bool _mayShow(HealthMetric m) => m != HealthMetric.activeKcal || showEnergy;
+
+  List<HealthMetric> get healthMetrics => [for (final m in _pickedMetrics) if (_mayShow(m)) m];
 
   List<HealthMetric> get healthTop {
-    final pinned = [for (final m in healthPinned) if (healthShown.contains(m)) m];
+    final pinned = [for (final m in healthPinned) if (healthShown.contains(m) && _mayShow(m)) m];
     if (pinned.isNotEmpty) return pinned;
     const preferred = [HealthMetric.sleep, HealthMetric.restingHr, HealthMetric.activeKcal];
     return [
-      ...[for (final m in preferred) if (healthShown.contains(m)) m],
+      ...[for (final m in preferred) if (healthShown.contains(m) && _mayShow(m)) m],
       ...[for (final m in healthMetrics) if (!preferred.contains(m)) m],
     ].take(3).toList();
   }
@@ -436,7 +440,7 @@ mixin HealthState on FitCore, LibraryState {
   }
 
   Map<String, dynamic> healthJson() => {
-        if (healthShown.isNotEmpty) 'on': [for (final m in healthMetrics) m.name],
+        if (healthShown.isNotEmpty) 'on': [for (final m in _pickedMetrics) m.name],
         if (healthPinned.isNotEmpty) 'pin': [for (final m in healthPinned) m.name],
         if (healthByDay.isNotEmpty) 'days': {for (final e in healthByDay.entries) e.key.name: e.value},
         if (hcWeights) 'w': true,
@@ -498,7 +502,7 @@ mixin HealthState on FitCore, LibraryState {
     final now = DateTime.now();
     final from = DateTime(now.year, now.month, now.day - healthDays + 1);
     final to = DateTime(now.year, now.month, now.day + 1);
-    for (final m in healthMetrics) {
+    for (final m in _pickedMetrics) {
       if (!granted.contains(m)) continue;
       final rows = await HealthMetrics.read(m, from, to);
       if (rows == null) {

@@ -53,7 +53,7 @@ These four steps are the app's own choice. They sit inside the ranges the Instit
 |---|---|
 | Under 18 | No cut and no plan numbers. Habits, and a word about a parent and a doctor |
 | Pregnant or breastfeeding | No cut and no plan numbers. Habits, and the doctor or midwife |
-| An eating disorder, now or in the past | No cut and no plan numbers. Habits, and an offer to hide calories and weight on Food |
+| An eating disorder, now or in the past | No cut and no plan numbers. Habits, and an offer to hide calories and weight in the whole app. See [hidden numbers](#hidden-numbers) |
 | BMI under 18.5 | Never a cut. Hold or gain |
 | Prefer not to say, or no answer | Never a cut. Hold, or a gentle gain |
 | Diabetes, kidney or heart disease | Only the gentle option, and "talk with your doctor first" |
@@ -69,6 +69,22 @@ These four steps are the app's own choice. They sit inside the ranges the Instit
 - The goals sheet and the weight goal field can still be edited freely. The app does not lock people out of their own numbers.
 
 **Where the answers live.** Health answers are kept in a separate note on the phone. They are not in backups, exports or server sync. They can be deleted on the plan page, and resetting the app removes them. A backup does hold the plan itself, including that it is a habits plan, but not why. After restoring on a new phone the app does not suggest eating less until the question is answered again.
+
+### Hidden numbers
+
+Calories are hidden when My plan hides them or when "Calories" is switched off in Food > Customize. Then no calorie number shows anywhere: food window, meals, dishes, search, Home, history, runs, reports, recap, shared texts, the CSV file and the home screen widget. The calorie calculator and the "ask an AI" helpers are not offered. Foods can be logged by name alone. The numbers are still saved, and Health Connect still gets them if you switched that on.
+
+Weight is hidden in the same places when My plan hid it. Switching off "Body weight" in Customize only removes the card on Food and the weight in progress reports, so people who tidy up the Food page keep their weight on Home and Progress.
+
+After "an eating disorder, now or in the past", hidden or not:
+
+- No gram targets for protein, carbs and fat, no "left to eat", no medals for protein targets.
+- A running fast ends (it is kept in the history) and no new one can start. The fasting card says why in one friendly sentence.
+- No medals or monthly goals for weighing while weight is hidden.
+
+With pregnancy or diabetes, the fasting card asks people to check with their doctor, and starting a fast needs a clear yes.
+
+Changing the answer in My plan brings back exactly what the plan had hidden. If a backup is restored on a new phone, the private answer is not in it, so the app stays careful until My plan is answered again. The code asks one place: `showEnergy`, `showWeight`, `showFoodGoals` and `mayFast` in `lib/state/nutrition_state.dart`.
 
 ## Checking the plan
 

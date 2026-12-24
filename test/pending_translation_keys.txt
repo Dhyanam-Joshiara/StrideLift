@@ -2426,3 +2426,12 @@ dishFor
 dishSodium
 spoonTea
 spoonTable
+fastCareTitle
+fastCareBody
+fastAskTitle
+fastAskPregnant
+fastAskDiabetes
+fastAskYes
+widgetEnergyHidden
+foodLoggedCount
+savedShort

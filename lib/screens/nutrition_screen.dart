@@ -10,7 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../brand.dart';
 import '../models/exercise.dart' show exerciseName;
-import '../models/energy_plan.dart' show EatStyle, FoodPlan;
+import '../models/energy_plan.dart' show EatStyle, FoodPlan, HealthFact;
 import '../models/insights.dart';
 import '../models/seasoning.dart';
 import '../models/shopping.dart';
@@ -91,7 +91,7 @@ String _amtUnit(bool liquid) => fit.isLb ? (liquid ? 'fl oz' : 'oz') : _unitOf(l
 
 String _amount(double grams, bool liquid) => fit.amountLabel(grams, liquid);
 
-String _energy(num kcal) => ltr('${fit.energyOf(kcal)} ${fit.energyUnit}');
+String _energy(num kcal) => fit.energyText(kcal);
 
 String portionName(PortionKind k, [int n = 1]) => switch (k) {
       PortionKind.unit => t.portionUnit(n),
@@ -236,7 +236,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
       if (on(Tracker.animal) || on(Tracker.fiber) || on(Tracker.sugarSodium) || on(Tracker.minerals)) _DetailGrid(),
       if (on(Tracker.quality)) _QualityCard(),
       if (on(Tracker.fats)) _FatTypesCard(),
-      if (on(Tracker.week)) _WeekTile(),
+      if (on(Tracker.week) && fit.showEnergy) _WeekTile(),
       if (on(Tracker.weight)) _WeightTile(),
     ];
     final header = Row(children: [
@@ -281,7 +281,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
           const _SearchBar(),
           if (on(Tracker.foods)) _FoodShelf(),
         ])),
-        if (on(Tracker.week)) (0, _WeekTile()),
+        if (on(Tracker.week) && fit.showEnergy) (0, _WeekTile()),
         for (final c in cards) (1, c),
         if (todayPlan != null) (2, _TodayPlanCard(plan: todayPlan)),
         if (on(Tracker.prep))
@@ -596,7 +596,8 @@ class _DayDot extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     const size = 38.0;
-    final pct = fit.kcalPctOn(day);
+    final pct = fit.showEnergy ? fit.kcalPctOn(day) : 0.0;
+    final logged = !fit.showEnergy && fit.entriesOn(day).isNotEmpty;
     final ringColor = pct > 1.1
         ? gc.danger
         : pct >= 0.9
@@ -617,7 +618,7 @@ class _DayDot extends StatelessWidget {
       child: selected || future
           ? Center(child: label)
           : Stack(alignment: Alignment.center, children: [
-              GoalRing(pct: (pct * 100).clamp(0, 100).toDouble(), size: size, color: ringColor),
+              GoalRing(pct: logged ? 100 : (pct * 100).clamp(0, 100).toDouble(), size: size, color: ringColor),
               label,
             ]),
     );
@@ -747,7 +748,7 @@ Widget _macroSummary(BuildContext context, Macros m) {
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
     child: Column(children: [
       Row(children: [
-        cell(fit.energyUnit.toUpperCase(), '${fit.energyOf(m.kcal)}', gc.text),
+        if (fit.showEnergy) cell(fit.energyUnit.toUpperCase(), '${fit.energyOf(m.kcal)}', gc.text),
         cell(t.macroProtein, '${_g(m.protein)} g', gc.protein),
         cell(t.macroCarbs, '${_g(m.carbs)} g', gc.carbs),
         cell(t.macroFat, '${_g(m.fat)} g', gc.fat),
@@ -767,8 +768,8 @@ Future<bool> _sureAmount(BuildContext context, {double grams = 0, bool liquid = 
     showNotchToast(context, t.foodTooMuch, icon: PhosphorIconsRegular.warningCircle, accent: context.gc.danger);
     return false;
   }
-  return looksRight(context,
-      title: t.highTitle, body: [if (grams > 0) _amount(grams, liquid), _energy(kcal)].join(', '));
+  final body = [if (grams > 0) _amount(grams, liquid), if (fit.showEnergy) _energy(kcal)].join(', ');
+  return body.isEmpty || await looksRight(context, title: t.highTitle, body: body);
 }
 
 void _loggedToast(BuildContext context, FoodEntry e) {

@@ -229,7 +229,9 @@ class _ReportSheetState extends State<ReportSheet> {
               line(PhosphorIconsRegular.scales, '${fit.weightLabel(r.weightFrom!)} → ${fit.weightLabel(r.weightTo!)}'),
             if (food != null && _kind != ReportKind.training)
               line(PhosphorIconsRegular.forkKnife,
-                  t.reportFoodLine('${fit.energyOf(food.kcal)} ${fit.energyUnit}', food.protein.round(), food.days)),
+                  fit.showEnergy
+                      ? t.reportFoodLine(fit.energyText(food.kcal), food.protein.round(), food.days)
+                      : '${sentenceCase(t.macroProtein)} ${food.protein.round()} g · ${t.reportDays(food.days)}'),
             if (lifting && (r.sleep != null || r.energy != null))
               line(PhosphorIconsRegular.moon, [
                 if (r.sleep != null) '${t.checkInSleep} ${decimalText(r.sleep!.toStringAsFixed(1))}',

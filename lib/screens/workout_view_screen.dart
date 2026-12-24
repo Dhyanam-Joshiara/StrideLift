@@ -158,7 +158,7 @@ class _ExerciseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final e = exercise;
-    final kcal = fit.cardioKcal(session, e);
+    final kcal = fit.showEnergy ? fit.cardioKcal(session, e) : null;
     var n = 0;
     return SoftCard(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),

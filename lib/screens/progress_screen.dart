@@ -309,10 +309,10 @@ class ProgressScreen extends StatelessWidget {
                 : _tile(
                     gc,
                     label: t.weightLabel,
-                    value: fit.weightValue(weight.kg),
-                    unit: fit.units,
+                    value: fit.showWeight ? fit.weightValue(weight.kg) : '—',
+                    unit: fit.showWeight ? fit.units : '',
                     note: t.shortDate(weight.date),
-                    chart: bw.length < 2
+                    chart: bw.length < 2 || !fit.showWeight
                         ? const SizedBox(height: 40)
                         : Sparkline(
                             values: [for (final v in bw) fit.toDisplayWeight(v)],
@@ -2796,7 +2796,7 @@ class _DaySheet extends StatelessWidget {
 
   Widget _loggedRow(BuildContext context, GymColors gc, LoggedSession s, LoggedExercise e) {
     final detail = fit.setsSummary(e.sets);
-    final kcal = fit.cardioKcal(s, e);
+    final kcal = fit.showEnergy ? fit.cardioKcal(s, e) : null;
     final records = fit.recordSets;
     final broke = [for (final st in e.workingSets) if (records.contains(st)) st];
     return Semantics(
@@ -3111,7 +3111,7 @@ void showEditLoggedSheet(BuildContext context, LoggedSession s, LoggedExercise e
 }
 
 Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, LoggedExercise e) {
-  final kcal = fit.cardioKcal(s, e);
+  final kcal = fit.showEnergy ? fit.cardioKcal(s, e) : null;
   final incline = e.incline ?? 0;
   Widget link(String label, VoidCallback onTap) => GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -3127,7 +3127,8 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        if (fit.showEnergy)
+          Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Icon(PhosphorIconsFill.fire, size: 18, color: gc.warn),
@@ -3175,7 +3176,8 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
           const SizedBox(height: 6),
           Text(t.kcalHowEstimated, style: AppTheme.s(11, color: gc.textTertiary, height: 1.35)),
         ],
-        Row(
+        if (fit.showEnergy)
+          Row(
           children: [
             link(t.kcalUseOwn, () async {
               final v = await askNumber(context,

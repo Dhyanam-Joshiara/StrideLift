@@ -235,7 +235,7 @@ List<Nudge> planNudges(MotivationSnapshot s) {
 String dayLineFor(DateTime day) {
   final pool = [
     for (final topic in NudgeTopic.values)
-      if (topic != NudgeTopic.food || !fit.ramadan)
+      if (topic != NudgeTopic.food || !fit.ramadanOn)
         for (final l in kGeneralNudges[topic]!)
         if (l.body('').length <= kDayLineMax) l,
   ];
@@ -277,7 +277,7 @@ MotivationSnapshot snapshotOf(FitState f, DateTime now, {Map<String, DateTime>? 
     now: now,
     every: f.nudgeEvery,
     minute: f.nudgeMin ?? autoNudgeMinute(f),
-    topics: {for (final x in f.nudgeTopics) if (x != NudgeTopic.food || !f.ramadan) x},
+    topics: {for (final x in f.nudgeTopics) if (x != NudgeTopic.food || !f.ramadanOn) x},
     trained: trained,
     lastTrained: lastTrained,
     dayOff: f.dayOffOn,

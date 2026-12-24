@@ -551,9 +551,16 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
 
   bool get festiveSeason => festiveSeasonOf(seasonNow()) != null;
 
+  bool _awardRests(AwardId id) => switch (id) {
+        AwardId.protein7 || AwardId.protein30 => eatingCare,
+        AwardId.weigh1 || AwardId.weighWeeks12 => !showWeight,
+        _ => false,
+      };
+
   bool awardShown(AwardId id) =>
       hasAward(id) ||
       switch (id) {
+        _ when _awardRests(id) => false,
         AwardId.winter => winterSeason,
         AwardId.birthday => profile.birthday != null,
         _ => true,
@@ -564,7 +571,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
   List<AwardId> closestAwards([int count = 3]) {
     final open = [
       for (final id in AwardId.values)
-        if (!hasAward(id) && !_notAimedFor.contains(id))
+        if (!hasAward(id) && !_notAimedFor.contains(id) && !_awardRests(id))
           (id: id, part: awardProgress(id), left: awardGoal(id) - awardValue(id)),
     ]..sort((a, b) {
         final part = b.part.compareTo(a.part);
@@ -645,7 +652,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
   void refreshAwards({bool silent = false}) {
     var won = false;
     for (final id in AwardId.values) {
-      if (hasAward(id) || awardValue(id) < awardGoal(id)) continue;
+      if (hasAward(id) || _awardRests(id) || awardValue(id) < awardGoal(id)) continue;
       awards[id.name] = DateTime.now();
       if (!gamification) {
         awardsSeen.add(id.name);

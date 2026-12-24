@@ -95,7 +95,7 @@ class _BatchCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 7),
-          Text('${_energy(b.per100.kcal)} · ${t.per100('g')}',
+          if (fit.showEnergy) Text('${_energy(b.per100.kcal)} · ${t.per100('g')}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
@@ -370,7 +370,7 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
         ),
       ],
       const SizedBox(height: 8),
-      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Wrap(alignment: WrapAlignment.center, children: [
         LinkButton(t.prepWeighLeft, onTap: _weigh, color: gc.textSecondary),
         LinkButton(t.prepEdit, onTap: () {
             Navigator.of(context).pop();
