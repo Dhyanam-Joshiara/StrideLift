@@ -13,7 +13,7 @@ class PastLift {
   final bool pain;
 }
 
-enum AdviceKind { firstUp, allUp, moreReps, same, lighter, back }
+enum AdviceKind { firstUp, allUp, moreReps, same, lighter, back, pain }
 
 enum AdviceFactKind {
   allReps,
@@ -21,6 +21,7 @@ enum AdviceFactKind {
   notAllReps,
   tryWorked,
   tryAgain,
+  tryShort,
   twoTries,
   bigStep,
   noStep,
@@ -167,7 +168,7 @@ class LiftSteps {
 }
 
 class NextSetAdvice {
-  const NextSetAdvice(this.kind, this.sets, {required this.base, this.reason, this.facts = const [], this.unknown = const [], this.fewerReps = false});
+  const NextSetAdvice(this.kind, this.sets, {required this.base, this.reason, this.facts = const [], this.unknown = const [], this.fewerReps = false, this.mixed = false});
 
   final AdviceKind kind;
   final List<LiftSet> sets;
@@ -176,6 +177,9 @@ class NextSetAdvice {
   final List<AdviceFact> facts;
   final List<Unknown> unknown;
   final bool fewerReps;
+  final bool mixed;
+
+  bool get asksMore => const {AdviceKind.firstUp, AdviceKind.allUp, AdviceKind.moreReps}.contains(kind);
 }
 
 ({int low, int high}) repRangeOf(int best) => switch (best) {
@@ -253,7 +257,7 @@ NextSetAdvice? adviseNextSets({
 
   final tiring = ready.tiring;
   final points = tiring.fold(0, (n, x) => n + x.points);
-  final held = [...ready.held, if (last.pain) _fact(AdviceFactKind.painNote)];
+  final held = ready.held;
   final moved = placeNow == null ? 0 : placeNow - last.place;
   final later = moved >= 2 ? _fact(AdviceFactKind.later, last.place, placeNow!) : null;
   final gap = daysSinceAny ?? last.daysAgo;
@@ -271,18 +275,37 @@ NextSetAdvice? adviseNextSets({
         ],
         unknown: unknown,
         fewerReps: fewerReps,
+        mixed: mixed,
       );
 
   int fewer(int reps, double share) => math.max(1, math.min(reps - 1, (reps * share).round()));
 
-  if (gap >= kBreakDays && last.daysAgo >= kBreakDays) {
-    final share = gap >= kVeryLongBreakDays ? 0.7 : (gap >= kLongBreakDays ? 0.8 : 0.9);
-    final why = _fact(AdviceFactKind.breakLong, gap);
-    final to = steps.repsOnly ? base : steps.near(base, share);
-    if (steps.repsOnly || _alike(to, base)) {
-      return say(AdviceKind.back, plan((s, _) => (reps: fewer(s.reps, share), kg: s.kg)), why, const [], fewerReps: true);
+  final back = gap >= kBreakDays && last.daysAgo >= kBreakDays;
+  final keep = gap >= kVeryLongBreakDays ? 0.7 : (gap >= kLongBreakDays ? 0.8 : 0.9);
+  PastSet usual(PastSet s, int i) => tried != null && i == 0 ? atBase.first : s;
+
+  if (last.pain) {
+    double less(double kg) {
+      if (steps.repsOnly) return kg;
+      final to = back ? steps.near(kg, keep) : steps.down(kg);
+      return steps.load(to) <= 0 ? kg : to;
     }
-    return say(AdviceKind.back, plan((s, _) => (reps: math.min(s.reps, high), kg: to)), why, const []);
+
+    final down = plan((s, i) {
+      final from = usual(s, i);
+      final kg = less(from.kg);
+      return _alike(kg, from.kg) ? (reps: math.max(1, from.reps - 2), kg: from.kg) : (reps: from.reps, kg: kg);
+    });
+    return say(AdviceKind.pain, down, _fact(AdviceFactKind.painNote), const [], fewerReps: sets.every((s) => _alike(less(s.kg), s.kg)));
+  }
+
+  if (back) {
+    final why = _fact(AdviceFactKind.breakLong, gap);
+    double to(double kg) => steps.repsOnly ? kg : steps.near(kg, keep);
+    if (_alike(to(base), base)) {
+      return say(AdviceKind.back, plan((s, i) => (reps: fewer(usual(s, i).reps, keep), kg: usual(s, i).kg)), why, const [], fewerReps: true);
+    }
+    return say(AdviceKind.back, plan((s, i) => (reps: math.min(usual(s, i).reps, high), kg: to(usual(s, i).kg))), why, const []);
   }
 
   if (points >= 2) {
@@ -290,10 +313,10 @@ NextSetAdvice? adviseNextSets({
     final down = steps.repsOnly ? base : steps.down(base);
     final drop = steps.repsOnly || steps.load(base) <= 0 ? 1.0 : (steps.load(base) - steps.load(down)).abs() / steps.load(base);
     if (_alike(down, base) || drop > 0.15) {
-      return say(AdviceKind.lighter, plan((s, _) => (reps: math.max(1, s.reps - 2), kg: _alike(s.kg, base) ? s.kg : base)), why, const [],
+      return say(AdviceKind.lighter, plan((s, i) => (reps: math.max(1, usual(s, i).reps - 2), kg: usual(s, i).kg)), why, const [],
           fewerReps: true);
     }
-    return say(AdviceKind.lighter, plan((s, _) => (reps: s.reps, kg: mixed ? steps.down(s.kg) : down)), why, const []);
+    return say(AdviceKind.lighter, plan((s, i) => (reps: usual(s, i).reps, kg: steps.down(usual(s, i).kg))), why, const []);
   }
 
   if (held.isNotEmpty) return say(AdviceKind.same, again, held.first, const []);
@@ -350,7 +373,10 @@ NextSetAdvice? adviseNextSets({
   }
   if (failed >= 2) return moreReps(_fact(AdviceFactKind.twoTries, up), [?big], cap: high + 8);
 
-  final reps = tried != null && tried.reps >= kFewestTryReps ? tried.reps + 1 : math.min(high, expectedReps(judged, up, steps.load));
+  final reps = tried != null ? tried.reps + 1 : math.min(high, expectedReps(judged, up, steps.load));
+  if (tried != null && reps < kFewestTryReps) {
+    return moreReps(_fact(AdviceFactKind.tryShort, tried.kg, tried.reps), [hit], cap: high + 8);
+  }
   if (reps < kFewestTryReps) return moreReps(big ?? _fact(AdviceFactKind.bigStep, share * 100), [hit], cap: high + 8);
 
   final why = tried != null
@@ -370,14 +396,14 @@ NextSetAdvice? easeRule({
   required bool goesUp,
   required LiftSteps steps,
   required Readiness ready,
-  bool pain = false,
 }) {
   if (planned.isEmpty || last.isEmpty) return null;
   final tiring = ready.tiring;
   final points = tiring.fold(0, (n, x) => n + x.points);
-  final held = [...ready.held, if (pain) _fact(AdviceFactKind.painNote)];
+  final held = ready.held;
   if (held.isEmpty && points == 0) return null;
   final base = planned.first.kg;
+  final mixed = {for (final s in planned) s.kg}.length > 1;
   final facts = [...held, for (final x in tiring) x.fact, ...ready.fine];
   final why = held.isNotEmpty && points < 2 ? held.first : tiring.first.fact;
   if (goesUp) {
@@ -385,15 +411,15 @@ NextSetAdvice? easeRule({
       for (var i = 0; i < planned.length; i++) last[math.min(i, last.length - 1)],
     ];
     if ([for (var i = 0; i < sets.length; i++) sets[i].reps == planned[i].reps && _alike(sets[i].kg, planned[i].kg)].every((x) => x)) return null;
-    return NextSetAdvice(AdviceKind.same, sets, base: baseWeightOf([for (final s in sets) (reps: s.reps, kg: s.kg, rpe: null)]), reason: why, facts: facts, unknown: ready.unknown);
+    return NextSetAdvice(AdviceKind.same, sets, base: baseWeightOf([for (final s in sets) (reps: s.reps, kg: s.kg, rpe: null)]), reason: why, facts: facts, unknown: ready.unknown, mixed: mixed);
   }
   if (points < 2) return null;
   final down = steps.repsOnly ? base : steps.down(base);
   final load = steps.load(base);
   if (steps.repsOnly || _alike(down, base) || load <= 0 || (load - steps.load(down)).abs() / load > 0.15) {
     return NextSetAdvice(AdviceKind.lighter, [for (final s in planned) (reps: math.max(1, s.reps - 2), kg: s.kg)],
-        base: base, reason: why, facts: facts, unknown: ready.unknown, fewerReps: true);
+        base: base, reason: why, facts: facts, unknown: ready.unknown, mixed: mixed, fewerReps: true);
   }
   return NextSetAdvice(AdviceKind.lighter, [for (final s in planned) (reps: s.reps, kg: steps.down(s.kg))],
-      base: base, reason: why, facts: facts, unknown: ready.unknown);
+      base: base, reason: why, facts: facts, unknown: ready.unknown, mixed: mixed);
 }

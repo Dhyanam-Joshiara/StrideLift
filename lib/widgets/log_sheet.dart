@@ -254,13 +254,13 @@ class _AddSheetState extends State<AddSheet> {
         if (routine != null && routine.exerciseIds.isNotEmpty) return fit.startRoutine(routine);
         final split = fit.activeSplit;
         if (split != null && !split.isRest) return startSplitDay(context, split);
-        fit.startMuscles(fit.suggestedFocus.muscles);
+        fit.startSuggested();
       });
 
   String get _todayTitle {
     final plan = planTitleOn(todayDate());
     if (plan.isNotEmpty && fit.trainsOn(todayDate())) return plan;
-    return musclesTitle(fit.suggestedFocus.muscles);
+    return fit.firstWorkoutDue ? t.heroFirst : musclesTitle(fit.suggestedFocus.muscles);
   }
 
   @override

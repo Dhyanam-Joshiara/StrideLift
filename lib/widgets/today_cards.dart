@@ -48,6 +48,8 @@ class CoachCard extends StatelessWidget {
         ? splitDayTitle(split)
         : routine != null && routine.exerciseIds.isNotEmpty
         ? fit.routineTitle(routine)
+        : fit.firstWorkoutDue
+        ? t.heroFirst
         : fit.suggestedFocus.muscles.map(t.muscle).join(', ');
     final (title, body, icon, tint) = switch (coach.load) {
       CoachLoad.rest => (t.coachRest, t.coachRestBody, PhosphorIconsFill.bed, gc.info),

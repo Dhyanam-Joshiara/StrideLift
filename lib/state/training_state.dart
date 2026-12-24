@@ -140,14 +140,16 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     return shown > 0 && stackFor(id) != null ? floorToStack(id, kg) : kg;
   }
 
+  List<String> get firstMoveIds => [
+        for (final choices in firstMoves)
+          ?choices.map(exerciseById).whereType<Exercise>().where((e) => !isArchived(e.id) && fitsHere(e)).firstOrNull?.id,
+      ];
+
   List<String> _firstPicks() {
     pickPlans.clear();
-    final out = <String>[];
-    for (final choices in firstMoves) {
-      final e = choices.map(exerciseById).whereType<Exercise>().where((e) => !isArchived(e.id) && fitsHere(e)).firstOrNull;
-      if (e == null) continue;
-      out.add(e.id);
-      pickPlans[e.id] = isTimed(e.id) ? (sets: 2, reps: 0, sec: 20, rest: 60) : (sets: 2, reps: 8, sec: null, rest: 60);
+    final out = firstMoveIds;
+    for (final id in out) {
+      pickPlans[id] = isTimed(id) ? (sets: 2, reps: 0, sec: 20, rest: 60) : (sets: 2, reps: 8, sec: null, rest: 60);
     }
     return out;
   }
@@ -280,6 +282,27 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   }
 
   bool get newToTheBar => liftCount < firstWorkouts && trained != 'regular';
+
+  Exercise? withoutBarbell(Exercise from, {Set<String> taken = const {}}) {
+    if (from.equipment != 'Barbell') return null;
+    final own = from.name.replaceFirst('Barbell', 'Dumbbell');
+    final move = movementOf(from).id;
+    int rank(Exercise e) {
+      if (e.name == own) return 0;
+      final gear = const ['Dumbbell', 'Machine', 'Cable', 'Kettlebell'].indexOf(e.equipment);
+      final staple = kStaples.indexOf(e.id);
+      if (gear < 0) return 90000;
+      return staple >= 0 ? 100 + staple : 10000 + gear;
+    }
+
+    final fits = [
+      for (final e in allExercises)
+        if (e.equipment != 'Barbell' && e.primary == from.primary && movementOf(e).id == move)
+          if (!taken.contains(e.id) && !isArchived(e.id) && fitsHere(e) && (e.difficulty != 'Advanced' || e.name == own)) e,
+    ];
+    if (fits.isEmpty) return null;
+    return fits.reduce((a, b) => rank(b) < rank(a) ? b : a);
+  }
 
   bool _heavyBar(Exercise e) => e.equipment == 'Barbell' && favorites[e.id] != true && exerciseHistory(e.id).isEmpty;
 

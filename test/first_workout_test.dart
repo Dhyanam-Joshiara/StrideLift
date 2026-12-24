@@ -209,16 +209,16 @@ void main() {
       fit.finishSession();
       fit.saveAndExit();
       expect(fit.liftCount, 1);
-      fit.startMuscles(const ['back']);
+      fit.startSuggested();
       expect((fit.askTrained, fit.trainKind), (false, 'first'));
       fit.showNormalPlan();
       expect(fit.trainKind, isNull);
-      expect(fit.pickSeed.map((id) => fit.exerciseById(id)!.primary), contains('back'));
+      expect(fit.pickSeed.map((id) => fit.exerciseById(id)!.primary).any(fit.suggestedFocus.muscles.contains), isTrue);
       fit.closeTrain();
       fit.sessions
         ..add(lift(2, 30))
         ..add(lift(1, 30));
-      fit.startMuscles(const ['back']);
+      fit.startSuggested();
       expect(fit.trainKind, isNull);
     });
 
@@ -370,7 +370,7 @@ void main() {
       await tester.pumpWidget(const GymManeApp());
       await settle(tester);
       expect(find.text(t.firstTimeLight), findsNothing);
-      await tester.tap(find.text(t.allSetsDone));
+      await tester.tap(find.text(t.tickAllExercises(2)));
       await settle(tester);
       now = now.add(const Duration(seconds: 2));
       await tester.tap(find.widgetWithText(PrimaryButton, titleCase(t.finishSession)));

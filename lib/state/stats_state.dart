@@ -642,8 +642,11 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
 
   void setLoggedReps(LoggedExercise e, int i, int reps) => _replaceLoggedSet(e, i, reps: reps.clamp(0, 999));
 
-  void setLoggedWeight(LoggedExercise e, int i, double kg) =>
-      _replaceLoggedSet(e, i, weight: _round3(kg.clamp(0, 1000)));
+  void setLoggedWeight(LoggedExercise e, int i, double kg) {
+    final to = _round3(kg.clamp(0, 1000));
+    final parts = e.sets.elementAtOrNull(i)?.parts ?? const <SetPart>[];
+    _replaceLoggedSet(e, i, weight: to, parts: parts.isEmpty ? null : partsUnder(to, parts, help: isAssisted(e.id)));
+  }
 
   void setLoggedSide(LoggedExercise e, int i, bool leftSide, int reps) {
     if (i < 0 || i >= e.sets.length || !e.sets[i].sided) return;
@@ -812,7 +815,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     final parts = [...e.sets[i].parts];
     final was = parts[at];
     parts[at] = (reps: (reps ?? was.reps).clamp(0, 999), weight: _round3((kg ?? was.weight).clamp(0, 1000).toDouble()));
-    _replaceLoggedSet(e, i, parts: parts);
+    _replaceLoggedSet(e, i, parts: partsUnder(e.sets[i].weight, parts, help: isAssisted(e.id)));
   }
 
   void bumpLoggedPartWeight(LoggedExercise e, int i, int at, int dir) {

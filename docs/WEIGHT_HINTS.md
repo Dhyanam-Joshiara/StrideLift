@@ -5,11 +5,11 @@ Before the first set of an exercise the workout page can show a small card:
 > Last time: 12.5 kg, 3 × 12. **Try 15 kg for the first set, about 5 reps. Then 12.5 kg.**
 > The next weight is 20% heavier, a big jump. So only one set.
 
-It is only a suggestion. Your numbers change when you tap **Use this**, and **Undo** brings them back. **Not today** hides it for this workout. **Why?** lists everything it looked at and what it did not know. You can turn it off in Settings, Training, Weight hints.
+It is only a suggestion. Your numbers change when you tap **Use this**, and **Undo** brings them back. **Not today** hides it for this workout. **Why?** lists everything it looked at and what it did not know. After **Use this**, or when you tick the first set, the card becomes one line. Tap the line to read the reasons again. On a small screen, or when the page is full, it starts as that one line, so your sets stay in sight. You can turn it off in Settings, Training, Weight hints.
 
 The rules are in `lib/models/next_set_advice.dart`. What goes into them is collected in `lib/state/next_set_state.dart`.
 
-## The six answers
+## The seven answers
 
 | Answer | When |
 |---|---|
@@ -19,6 +19,7 @@ The rules are in `lib/models/next_set_advice.dart`. What goes into them is colle
 | **The same as last time** | One thing says you are tired, or the exercise comes much later in the workout, or you did not do it for 28 days |
 | **A bit lighter** | Two or more things say you are tired, or one of them strongly |
 | **First time back** | No workout for 14 days or more |
+| **Go lighter or swap** | You wrote about pain the last time you did this exercise. This one comes before all others |
 
 It never goes up by more than one step, and it never goes up without a reason.
 
@@ -41,6 +42,8 @@ It never goes up by more than one step, and it never goes up without a reason.
 - One step is your own weight step in Settings, or the next pair of dumbbells or the next plate on the machine if you listed them. On assisted machines a step is less help.
 - The reps come from the Epley sum: `weight × (1 + reps / 30)`. For 12.5 kg × 12 that gives 17.5, so 15 kg should go about 5 times.
 - If fewer than **3 reps** are expected, the app asks for more reps first and does not suggest the weight.
+- After a try that was too heavy, the next target is **one rep more than that try**: 2 reps with 15 kg last time means about 3 now. After a try with only 1 rep it asks for more reps with your usual weight first.
+- **Different weights in one exercise** (40, 50, 60 kg): every set keeps its own weight. "Lighter" and "back after a break" also count from each set's own weight.
 - If the step is more than **10 percent**, the card says so. Small dumbbells often jump 20 to 50 percent.
 - A try "did not work" when it gave fewer than 3 reps, or no more reps than the try before. After **two** of those in the last 4 workouts the hint stays at your weight and adds reps, up to 8 more than the range.
 - Lighter parts of a set ("10 kg × 8, then 8 kg × 4") do not count as reaching the range. Only the first part does.
@@ -62,7 +65,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 
 - **0 points:** the normal rules above.
 - **1 point:** same as last time.
-- **2 or more:** one step lighter. If one step is more than 15 percent, the weight stays and each set gets 2 reps less.
+- **2 or more:** one step lighter. If one step is more than 15 percent, the weight stays and each set gets 2 reps fewer.
 
 **A night is more than its hours.** A night you rated Bad or Awful is a bad night, and the card never calls such sleep fine. The advice card on Home follows the same rule: "Slept well" needs 7 hours or more, a rating of Okay or better, and no "Woke up often" or "Nightmares". Without a rating only the hours are said, for example "7h 50m of sleep".
 
@@ -85,16 +88,32 @@ It is rounded to a weight you can load and never goes below the empty bar. If no
 ## When it never adds weight
 
 - A sick day in the last 3 days, or an injury day in the last 8 days, today included.
-- You wrote about pain in a set note the last time you did this exercise ("no pain" is understood).
 - You told My plan about a heart condition or a pregnancy.
+- You wrote about pain (see below).
 
-The card then says that the same again is a good plan. It gives no medical advice.
+The card then says that the same again is a good plan, or how to go lighter. It gives no medical advice.
+
+## Pain
+
+The app reads the notes of your sets from the last time you did the exercise, and the notes about this exercise in your notebook since that day. A note marked as pain always counts.
+
+- It knows words like pain, hurts, ache, injury, sprain, twinge, and Hindi words in both scripts: dard, dukh, chot, moch, taklif, दर्द, दुख, चोट, मोच, तकलीफ.
+- "No pain", "pain free", "dard nahi" and similar are understood. If a sentence is unclear, it counts as pain.
+- The card says: "You wrote about pain last time. Go lighter, or swap this exercise. Stop if it hurts."
+- **Go lighter** takes one step off every set, after the tap, with Undo. If there is no lighter weight, it takes 2 reps off.
+- **Swap** opens the list of other exercises.
+- Nothing asks for more in this exercise that day: no record line, no next target. If you write about pain during the workout, the record line goes at once.
+- If one of your own progression rules would go up, it stays at last time's numbers. Wave cycles keep their plan, but the card still offers to go lighter.
+
+## The record line
+
+"1 more rep would be a record at this weight" can stand under your next set. It always agrees with the hint. It is hidden for the whole workout when the hint says the same, lighter, or back after a break, after a note about pain, on sick and injury days, and in a light workout.
 
 ## One voice with progression rules
 
 The app already had progression rules (add weight, add reps, waves and more). They are off unless you turn them on.
 
-- **You turned a rule on:** the rule decides and fills in the numbers, as before. The hint is silent. It speaks only on a tired day or in the cases above, and then only to say that staying at last time's weight is fine. While it speaks, the rule's own "Next" line is hidden, so there is never a second target.
+- **You turned a rule on:** the rule decides and fills in the numbers, as before. The hint is silent. It speaks only on a tired day or in the cases above, to say that staying at last time's weight is fine. After a note about pain it offers to go lighter or swap. While it speaks, the rule's own "Next" line is hidden, so there is never a second target.
 - **You set the exercise to "by hand":** no hint.
 - **Light week or light workout, and workouts added later:** no hint.
 
