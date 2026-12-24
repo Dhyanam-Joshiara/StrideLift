@@ -75,7 +75,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | # | Wish | Status |
 |---|---|---|
 | 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2) | In progress |
-| 2 | Auto-pause for walks and runs, with a switch (idea I3) | In progress |
+| 2 | Auto-pause for walks and runs, with a switch (idea I3, [how](AUTO_PAUSE.md)) | Built. Tested with made-up tracks only, needs a real run |
 | 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4) | In progress |
 
 ## Decisions
@@ -133,6 +133,10 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
+| O24 | Check | Auto-pause with real GPS, and its notification, buzz and voice with the screen off | 1.9.0 |
+| O25 | Limit | Stops under 9 seconds are not noticed. Fastest times still include pauses, as before | 1.9.0 |
+| O26 | Change | The run page cuts the pace labels at 320 px, and the profile page is 2.5 px too wide with the largest text | 1.9.0 |
+| O27 | Change | Weak GPS counts too many metres for slow walkers: about 70 m on 500 m in a simulation | 1.9.0 |
 | O16 | Limit | Values for pickles, namkeen, bhujia, rusk, tinda, parwal, methi and amla were read from summaries, not from the official tables | 1.8.0 |
 | O17 | Change | My plan's own questions still show calories when a person hid them without a health reason | 1.8.0 |
 | O18 | Change | The watch adds ready-made plans without the question about barbells. The watch was never tested | 1.8.0 |

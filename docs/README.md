@@ -8,6 +8,7 @@
 | [`FRIENDS_SETUP.md`](FRIENDS_SETUP.md) | Turning on friends, groups and chat with a free Firebase project |
 | [`CALORIE_PLAN.md`](CALORIE_PLAN.md) | How My plan works out calories, its safety limits and sources |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
+| [`AUTO_PAUSE.md`](AUTO_PAUSE.md) | When a run pauses by itself, with the numbers |
 | [`BACKUPS.md`](BACKUPS.md) | How data stays safe, what is saved and how to get it back |
 | [`WEIGHT_HINTS.md`](WEIGHT_HINTS.md) | How the app suggests the next weight |
 | [`MUSCLE_PARTS.md`](MUSCLE_PARTS.md) | Which exercise counts for which part of a muscle |
