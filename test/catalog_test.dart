@@ -42,6 +42,7 @@ void main() {
         .map((f) => f.uri.pathSegments.last)
         .where((n) => n.endsWith('.txt'))
         .map((n) => n.substring(0, n.length - 4))
+        .where((n) => !n.endsWith('.f'))
         .toSet();
     expect(onDisk.difference(referenced), isEmpty);
     expect(referenced.difference(onDisk), isEmpty);

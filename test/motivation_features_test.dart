@@ -260,6 +260,11 @@ void main() {
       await tester.pumpWidget(const GymManeApp());
       await settle();
       expect(find.byType(HomeMotivationCards), findsOneWidget);
+      expect(fit.missionCardDue, isTrue);
+      expect(find.textContaining(t.chMonth), findsNothing);
+      fit.hideMissions();
+      await settle();
+      expect(find.text(t.misTitle), findsNothing);
       expect(find.textContaining(t.chMonth), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('streak-pill')));

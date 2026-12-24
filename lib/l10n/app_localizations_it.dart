@@ -17173,6 +17173,658 @@ class AppLocalizationsIt extends AppLocalizations {
   String get coachHardWeek => 'Hard week so far';
 
   @override
+  String get rdShortTrain => 'A good day to train';
+
+  @override
+  String get rdShortRun => 'A good day to run';
+
+  @override
+  String get rdShortSame => 'Train as last time';
+
+  @override
+  String rdShortEasyOn(String muscles) {
+    return 'Go easy on $muscles';
+  }
+
+  @override
+  String get rdShortCareful => 'Only what does not hurt';
+
+  @override
+  String get rdShortBack => 'A good day to come back';
+
+  @override
+  String get rdShortLightWeek => 'Your light week';
+
+  @override
+  String get rdShortLighter => 'Go lighter today';
+
+  @override
+  String get rdShortSwap => 'Other muscles today';
+
+  @override
+  String get rdShortRunShort => 'A short, easy run';
+
+  @override
+  String get rdShortRunEasy => 'Run slowly today';
+
+  @override
+  String get rdShortFree => 'A free day';
+
+  @override
+  String get rdShortWalk => 'A walk is enough';
+
+  @override
+  String get rdShortSick => 'Rest today';
+
+  @override
+  String get evGoodLabel => 'One good thing from today';
+
+  @override
+  String evGoodRecord(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You set $n new records today.',
+      one: 'You set a new record today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String evGoodBack(int n) {
+    return 'You came back after $n days.';
+  }
+
+  @override
+  String evGoodWeek(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '$n day');
+    return 'Your goal of $_temp0 this week is done.';
+  }
+
+  @override
+  String evGoodRun(String distance) {
+    return 'You ran $distance today.';
+  }
+
+  @override
+  String evGoodSets(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You did $n sets today.',
+      one: 'You did $n set today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String evGoodMinutes(int n) {
+    return 'You moved for $n minutes today.';
+  }
+
+  @override
+  String evGoodSteps(String n) {
+    return 'You walked $n steps today.';
+  }
+
+  @override
+  String get evGoodProtein => 'You reached your protein goal today.';
+
+  @override
+  String get evGoodWater => 'You drank enough water today.';
+
+  @override
+  String evGoodSlept(String time) {
+    return 'You slept well last night, $time.';
+  }
+
+  @override
+  String evGoodMeals(int n) {
+    return 'You kept track of $n meals today.';
+  }
+
+  @override
+  String get evGoodFree => 'You took your free day. Rest is part of the plan.';
+
+  @override
+  String get evGoodMinute => 'You took a minute for yourself.';
+
+  @override
+  String get evMood => 'How was your day?';
+
+  @override
+  String evWaterOf(String ml, String goal) {
+    return '$ml of $goal';
+  }
+
+  @override
+  String evWaterAdd(String amount) {
+    return 'Add $amount';
+  }
+
+  @override
+  String evMeal(String meal) {
+    return 'Nothing logged yet: $meal';
+  }
+
+  @override
+  String get evMealAdd => 'Add it';
+
+  @override
+  String get evWorkout => 'How hard was your workout?';
+
+  @override
+  String get evTomorrow => 'Tomorrow';
+
+  @override
+  String get evNoPlan => 'Nothing planned';
+
+  @override
+  String get evFreeDay => 'Free day';
+
+  @override
+  String get evKeep => 'Keep it';
+
+  @override
+  String get evRest => 'Make it a free day';
+
+  @override
+  String evMoveTo(String day) {
+    return 'Move to $day';
+  }
+
+  @override
+  String get evPlan => 'Plan a workout';
+
+  @override
+  String get evIsFree => 'Tomorrow is a free day now';
+
+  @override
+  String get evClose => 'Good night';
+
+  @override
+  String get evSkipLine => 'Everything here is optional.';
+
+  @override
+  String get evRemind => 'Remind me in the evening';
+
+  @override
+  String get patTitle => 'What works for you';
+
+  @override
+  String patSleepLift(String gap, String hours, String n) {
+    String _temp0 = intl.Intl.selectLogic(gap, {
+      'more': 'After $hours of sleep or more you lift $n% more',
+      'less': 'After $hours of sleep or more you lift $n% less',
+      'same': 'You lift about the same after short and long nights',
+      'other': 'Sleep and lifting: too much up and down to say',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String patSleepRun(String gap, String hours, String n) {
+    String _temp0 = intl.Intl.selectLogic(gap, {
+      'more': 'After $hours of sleep or more you run $n% faster',
+      'less': 'After $hours of sleep or more you run $n% slower',
+      'same': 'You run about the same after short and long nights',
+      'other': 'Sleep and running pace: too much up and down to say',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String patTrainMood(String gap) {
+    String _temp0 = intl.Intl.selectLogic(gap, {
+      'more': 'After training your mood is better than on other days',
+      'less': 'After training your mood is lower than on other days',
+      'same': 'Your mood is about the same with and without training',
+      'other': 'Training and mood: too much up and down to say',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String patTimeLift(String gap, String n) {
+    String _temp0 = intl.Intl.selectLogic(gap, {
+      'more': 'After 2 pm you lift $n% more than earlier',
+      'less': 'Before 2 pm you lift $n% more than later',
+      'same': 'Early or late, you lift about the same',
+      'other': 'Time of day and lifting: too much up and down to say',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String patRestLift(String gap, String n) {
+    String _temp0 = intl.Intl.selectLogic(gap, {
+      'more': 'After a day without lifting you lift $n% more',
+      'less': 'After a day without lifting you lift $n% less',
+      'same': 'You lift about the same with and without a rest day before',
+      'other': 'Rest days and lifting: too much up and down to say',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String patProteinLift(String gap, String n) {
+    String _temp0 = intl.Intl.selectLogic(gap, {
+      'more': 'The day after enough protein you lift $n% more',
+      'less': 'The day after enough protein you lift $n% less',
+      'same': 'You lift about the same with more or less protein the day before',
+      'other': 'Protein and lifting: too much up and down to say',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String patWaterMood(String gap) {
+    String _temp0 = intl.Intl.selectLogic(gap, {
+      'more': 'On days with enough water your mood is better',
+      'less': 'On days with enough water your mood is lower',
+      'same': 'Your mood is about the same with more or less water',
+      'other': 'Water and mood: too much up and down to say',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String patDays(int a, int b) {
+    return '$a days compared with $b days';
+  }
+
+  @override
+  String patOnNight(String hours) {
+    return '$hours of sleep or more';
+  }
+
+  @override
+  String patOffNight(String hours) {
+    return 'Less than $hours';
+  }
+
+  @override
+  String get patOnTrain => 'After training';
+
+  @override
+  String get patOffTrain => 'No training that day';
+
+  @override
+  String get patOnLate => 'After 2 pm';
+
+  @override
+  String get patOffLate => 'Before 2 pm';
+
+  @override
+  String get patOnRest => 'A day without lifting before';
+
+  @override
+  String get patOffRest => 'Lifted the day before';
+
+  @override
+  String get patOnProtein => 'Protein goal reached the day before';
+
+  @override
+  String get patOffProtein => 'Protein goal not reached';
+
+  @override
+  String get patOnWater => 'Water goal reached';
+
+  @override
+  String get patOffWater => 'Water goal not reached';
+
+  @override
+  String patDayCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '$n day');
+    return '$_temp0';
+  }
+
+  @override
+  String patMoodAvg(String n) {
+    return 'mood $n of 5';
+  }
+
+  @override
+  String patLiftAvg(String sign, String n) {
+    String _temp0 = intl.Intl.selectLogic(sign, {
+      'up': '$n% above your usual',
+      'down': '$n% below your usual',
+      'other': 'like your usual',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get patOther => 'Something else can be the reason. This is not proof and not a health tip.';
+
+  @override
+  String get patHow =>
+      'The app looks at the last 180 days. It asks only a few fixed questions, needs 8 days on each side, and speaks of a difference only when it is large, steady and hard to explain by chance. Days without an entry are left out.';
+
+  @override
+  String patSoon(int n, String what) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more days', one: '$n more day');
+    return '$_temp0 and the app can compare: $what';
+  }
+
+  @override
+  String get patAskSleepLift => 'sleep and lifting';
+
+  @override
+  String get patAskSleepRun => 'sleep and running pace';
+
+  @override
+  String get patAskTrainMood => 'training and mood';
+
+  @override
+  String get patAskTimeLift => 'time of day and lifting';
+
+  @override
+  String get patAskRestLift => 'rest days and lifting';
+
+  @override
+  String get patAskProteinLift => 'protein and lifting';
+
+  @override
+  String get patAskWaterMood => 'water and mood';
+
+  @override
+  String factHardRow(int n) {
+    return 'You trained hard $n days in a row.';
+  }
+
+  @override
+  String get factHardWeek => 'The last days were much more training than your usual.';
+
+  @override
+  String get rdTitle => 'Ready score';
+
+  @override
+  String rdOf(int n) {
+    return 'Ready score $n of 100';
+  }
+
+  @override
+  String rdAboutOf(int n) {
+    return 'Ready score about $n of 100';
+  }
+
+  @override
+  String get rdAbout => 'about';
+
+  @override
+  String get rdNoNumber => 'No number yet';
+
+  @override
+  String get rdEased => 'One set less for each exercise and a bit lighter';
+
+  @override
+  String rdTrain(String work) {
+    return 'Good day for the planned workout: $work';
+  }
+
+  @override
+  String rdTrainOpen(String work) {
+    return 'Good day to train: $work';
+  }
+
+  @override
+  String get rdTrainRun => 'Good day for the planned run';
+
+  @override
+  String rdSame(String work) {
+    return 'Train as planned, with the weights of last time: $work';
+  }
+
+  @override
+  String rdSameOpen(String work) {
+    return 'Train, but with the weights of last time: $work';
+  }
+
+  @override
+  String rdSameSport(String work) {
+    return 'Take it easy today: $work';
+  }
+
+  @override
+  String rdEasyOn(String muscles) {
+    return 'Train as planned, but go easy on $muscles';
+  }
+
+  @override
+  String get rdCareful => 'Train only what does not hurt';
+
+  @override
+  String rdComeBack(String work) {
+    return 'Good day to come back. Start a bit lighter: $work';
+  }
+
+  @override
+  String rdLightWeek(String work) {
+    return 'Your light week. Today: $work';
+  }
+
+  @override
+  String get rdLighter => 'Go lighter: one set less for each exercise';
+
+  @override
+  String get rdLighterSport => 'Go easy today, or half as long';
+
+  @override
+  String rdSwap(String muscles) {
+    return 'Better train something else today, not $muscles';
+  }
+
+  @override
+  String get rdRunShort => 'Keep today\'s run short and easy';
+
+  @override
+  String get rdRunEasy => 'Run slowly today, or half as long';
+
+  @override
+  String get rdFree => 'A free day. A walk is a nice extra';
+
+  @override
+  String get rdWalk => 'A walk is enough today';
+
+  @override
+  String get rdSick => 'Rest today. The plan can wait';
+
+  @override
+  String get rdGoStart => 'Start';
+
+  @override
+  String get rdGoLighter => 'Start lighter';
+
+  @override
+  String get rdGoSwap => 'Pick other muscles';
+
+  @override
+  String get rdGoRun => 'Start a run';
+
+  @override
+  String get rdGoWalk => 'Start a walk';
+
+  @override
+  String rdGoMove(String day) {
+    return 'Move the plan to $day';
+  }
+
+  @override
+  String get rdGoFeel => 'How do you feel?';
+
+  @override
+  String get rdWhySick => 'You said you are sick';
+
+  @override
+  String rdWhyPain(String name) {
+    return 'You wrote about pain: $name';
+  }
+
+  @override
+  String get rdWhyPainOnly => 'You wrote about pain';
+
+  @override
+  String rdWhySore(String muscles) {
+    return 'Still recovering: $muscles';
+  }
+
+  @override
+  String rdWhySaid(String muscles) {
+    return 'You said still sore: $muscles';
+  }
+
+  @override
+  String rdWhySlept(String time) {
+    return '$time of sleep';
+  }
+
+  @override
+  String rdWhyGoodSleep(String time) {
+    return 'Slept well, $time';
+  }
+
+  @override
+  String rdWhyBroken(String time) {
+    return '$time of sleep, not a calm night';
+  }
+
+  @override
+  String rdWhyShort(String time, String usual) {
+    return '$time of sleep, your usual is $usual';
+  }
+
+  @override
+  String rdWhyShortNights(String time) {
+    return 'Short nights lately, about $time';
+  }
+
+  @override
+  String get rdWhyRough => 'A rough night';
+
+  @override
+  String get rdWhyLow => 'You feel low';
+
+  @override
+  String get rdWhyTired => 'You feel tired or sore';
+
+  @override
+  String get rdWhyGoodMood => 'Good mood';
+
+  @override
+  String get rdWhyOkayMood => 'Mood is okay';
+
+  @override
+  String get rdWhyRested => 'Muscles are rested';
+
+  @override
+  String get rdWhyNearly => 'Muscles are mostly rested';
+
+  @override
+  String rdWhyRow(int n) {
+    return '$n hard days in a row';
+  }
+
+  @override
+  String get rdWhyWeek => 'Much more training than usual';
+
+  @override
+  String get rdWhyCalm => 'Training as usual lately';
+
+  @override
+  String get rdWhyFull => 'A full week of training';
+
+  @override
+  String get rdWhyRunOver => 'More running than usual';
+
+  @override
+  String get rdWhyRunJump => 'Your last run or the next one is a big step up';
+
+  @override
+  String rdWhyBack(int n) {
+    return '$n days without a workout';
+  }
+
+  @override
+  String get rdWhySickLately => 'You were sick in the last days';
+
+  @override
+  String get rdWhyInjury => 'You marked an injury';
+
+  @override
+  String get rdLogSleep => 'Log your sleep';
+
+  @override
+  String get rdLogMood => 'Log your mood';
+
+  @override
+  String get rdNeedOne => 'Log last night\'s sleep or your mood to see your number.';
+
+  @override
+  String get rdNeedMood => 'Add your mood to see your number.';
+
+  @override
+  String get rdNeedSleep => 'Add last night\'s sleep to see your number.';
+
+  @override
+  String get rdHow => 'How it is made up';
+
+  @override
+  String get rdPartSleep => 'Sleep last night';
+
+  @override
+  String get rdPartMood => 'Mood today';
+
+  @override
+  String get rdPartMuscles => 'Muscles';
+
+  @override
+  String get rdPartLoad => 'Training of the last days';
+
+  @override
+  String rdPartShare(int n) {
+    return 'counts $n%';
+  }
+
+  @override
+  String get rdPartOpen => 'not logged';
+
+  @override
+  String get rdMissing =>
+      'What is not logged does not lower the number. It only makes it less sure, so it says \"about\".';
+
+  @override
+  String rdHeld(int n) {
+    return 'The parts together give $n. The advice comes first, so the number stays in its range: rest up to 34, lighter up to 54, as usual up to 74, good day from 75.';
+  }
+
+  @override
+  String get rdBands => 'Rest up to 34, lighter up to 54, as usual up to 74, good day from 75.';
+
+  @override
+  String get rdNoHealth => 'This is a training tip from what you logged, not a medical value.';
+
+  @override
+  String rdMoved(String day) {
+    return 'Moved to $day';
+  }
+
+  @override
+  String get evTitle => 'Evening minute';
+
+  @override
+  String get evRow => 'A minute for today?';
+
+  @override
+  String get evNotToday => 'Not today';
+
+  @override
+  String get evNoteTitle => 'StrideLift: a minute for today?';
+
+  @override
+  String get evRemindHint => 'One quiet reminder in the evening. Not on days you already closed.';
+
+  @override
   String get intTitle => 'Guided intervals';
 
   @override
@@ -18625,6 +19277,412 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get chHide => 'Hide for this month';
+
+  @override
+  String misMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more', one: '1 more');
+    return '$_temp0';
+  }
+
+  @override
+  String misWalkAny(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Take a 10 minute walk on $n days',
+      one: 'Take a 10 minute walk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get misTitle => 'Three for this week';
+
+  @override
+  String misDone(int n, int total) {
+    return '$n of $total done';
+  }
+
+  @override
+  String misAllDone(String day) {
+    return 'All done. New ones on $day.';
+  }
+
+  @override
+  String misNew(String day) {
+    return 'New ones come on $day. A missed one just goes away.';
+  }
+
+  @override
+  String get misBoth =>
+      'What you do counts for both lists: three small things for the week, everything together for the month.';
+
+  @override
+  String get misHide => 'Hide for this week';
+
+  @override
+  String get misHidden => 'Hidden for this week';
+
+  @override
+  String get misHiddenWhere => 'You find them under Challenges';
+
+  @override
+  String get misShow => 'Show on Home';
+
+  @override
+  String get misEmpty => 'Your first three appear after your first entry.';
+
+  @override
+  String get misEased => 'Changed to easy ones. Rest comes first.';
+
+  @override
+  String get misWaits => 'Not today. Rest comes first.';
+
+  @override
+  String get misSwap => 'Swap for another';
+
+  @override
+  String get misSwapped => 'Swapped once already. New ones come next week.';
+
+  @override
+  String get misTicks => 'It ticks by itself. If it does not happen, it just goes away.';
+
+  @override
+  String misTier(String tier) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'easy': 'Easy',
+      'normal': 'Normal',
+      'stretch': 'A little more',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String misPart(int n, String part) {
+    return 'Do $n sets for the $part';
+  }
+
+  @override
+  String misRun(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Run $n times', one: 'Go for 1 run');
+    return '$_temp0';
+  }
+
+  @override
+  String misRunMore(int n) {
+    return 'Run $n times, 1 more than last week';
+  }
+
+  @override
+  String get misRep => 'Do 1 rep more than last time in any exercise';
+
+  @override
+  String get misFresh => 'Try 1 exercise you have not done yet';
+
+  @override
+  String get misBack => 'Do 1 workout, any size';
+
+  @override
+  String misWalk(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Take a 10 minute walk on $n days without training',
+      one: 'Take a 10 minute walk on a day without training',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String misMobility(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Stretch on $n days, 5 minutes is enough',
+      one: 'Stretch once, 5 minutes is enough',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String misRest(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Keep $n days free of training',
+      one: 'Keep 1 day free of training',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String misSleep(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Sleep 7 hours or more on $n nights',
+      one: 'Sleep 7 hours or more on 1 night',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String misSleepLog(int n) {
+    return 'Write down your sleep on $n days';
+  }
+
+  @override
+  String misMood(int n) {
+    return 'Say how you feel on $n days';
+  }
+
+  @override
+  String get misSore => 'Say how your muscles feel the day after training';
+
+  @override
+  String get misNote => 'Write 1 line in your journal';
+
+  @override
+  String misProtein(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Reach your protein goal on $n days',
+      one: 'Reach your protein goal on 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String misBreakfast(int n) {
+    return 'Log your breakfast on $n days';
+  }
+
+  @override
+  String misMeals(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Log breakfast, lunch and dinner on $n days',
+      one: 'Log breakfast, lunch and dinner on 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String misWater(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Reach your water goal on $n days',
+      one: 'Reach your water goal on 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String misWhyPart(int n) {
+    return 'It was last trained $n days ago.';
+  }
+
+  @override
+  String get misWhyPartNew => 'You have no exercise for it yet.';
+
+  @override
+  String misWhyRunMore(String km) {
+    return 'Short is fine. With all runs together stay under $km this week.';
+  }
+
+  @override
+  String get misWhyRun => 'The same as last week. Easy runs count.';
+
+  @override
+  String get misWhyRunPlan => 'These are the runs of your plan.';
+
+  @override
+  String get misWhyRep => 'The same weight and 1 more rep is enough.';
+
+  @override
+  String get misWhyFresh => 'A small change. Pick one you like.';
+
+  @override
+  String get misWhyBack => 'You were away for a while. Short and easy is a good start.';
+
+  @override
+  String get misWhyWalk => 'Easy movement between workouts. Speed does not matter.';
+
+  @override
+  String get misWhyMobility => 'You have not stretched in the last 4 weeks.';
+
+  @override
+  String get misWhyMobilityAgain => 'You did it before. Any stretching counts.';
+
+  @override
+  String get misWhyRest => 'You train a lot. A free day belongs to it.';
+
+  @override
+  String get misWhyRestCare => 'Take the time your body needs.';
+
+  @override
+  String misWhyDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You did it on $n of the last 28 days.',
+      one: 'You did it on 1 of the last 28 days.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get misWhySleepLog => 'After some nights the app can show you patterns.';
+
+  @override
+  String get misWhyMood => 'One tap a day. It shows you patterns later.';
+
+  @override
+  String get misWhySore => 'With your answer the recovery chart is not only an estimate.';
+
+  @override
+  String get misWhyNote => 'How it went, what worked, or anything else.';
+
+  @override
+  String get misWhyMeals => 'One full day shows more than many half days.';
+
+  @override
+  String get misGoPart => 'Add to my next workout';
+
+  @override
+  String misGoPartDone(String name) {
+    return '$name is in your next workout';
+  }
+
+  @override
+  String get misGoRun => 'Open runs and walks';
+
+  @override
+  String get misGoTrain => 'Start a workout';
+
+  @override
+  String get misGoFresh => 'See exercises';
+
+  @override
+  String get misGoMobility => 'Stretch now';
+
+  @override
+  String get misGoWell => 'Open sleep and mood';
+
+  @override
+  String get misGoFood => 'Open food';
+
+  @override
+  String get misGoNote => 'Open journal';
+
+  @override
+  String lvName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'l1': 'First step',
+      'l2': 'Warmed up',
+      'l3': 'Finding your feet',
+      'l4': 'Laces tied',
+      'l5': 'In the rhythm',
+      'l6': 'Steady hands',
+      'l7': 'A regular',
+      'l8': 'Good habit',
+      'l9': 'Solid ground',
+      'l10': 'Strong start',
+      'l11': 'Second wind',
+      'l12': 'Sure step',
+      'l13': 'Own pace',
+      'l14': 'Easy miles',
+      'l15': 'Halfway up the hill',
+      'l16': 'Firm grip',
+      'l17': 'Long breath',
+      'l18': 'Well balanced',
+      'l19': 'Quiet power',
+      'l20': 'Trail finder',
+      'l21': 'Deep roots',
+      'l22': 'Good company',
+      'l23': 'All weather',
+      'l24': 'Steady climber',
+      'l25': 'Calm and strong',
+      'l26': 'Long road',
+      'l27': 'Old hand',
+      'l28': 'Clear view',
+      'l29': 'Nearly at the top',
+      'l30': 'Here to stay',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String lvUp(int n, String name) {
+    return 'Level $n: $name';
+  }
+
+  @override
+  String get lvUpBody => 'For coming back and looking after yourself';
+
+  @override
+  String lvLeft(int n, int level) {
+    return '$n points to level $level';
+  }
+
+  @override
+  String lvNext(String name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String get lvTop => 'The highest level. Good that you are here.';
+
+  @override
+  String lvPoints(String n) {
+    return '$n points';
+  }
+
+  @override
+  String get lvHow => 'What gives points';
+
+  @override
+  String get lvActive => 'A workout, run or sport, any size';
+
+  @override
+  String get lvActiveHint => 'Once a day';
+
+  @override
+  String get lvRest => 'A rest day from your plan';
+
+  @override
+  String get lvRestHint => 'Up to 2 a week, after training';
+
+  @override
+  String get lvMission => 'A mission done';
+
+  @override
+  String get lvMissionHint => 'Up to 3 a week';
+
+  @override
+  String get lvGoal => 'A week with your own goal reached';
+
+  @override
+  String get lvGoalHint => 'Once a week';
+
+  @override
+  String get lvNever =>
+      'Heavy weights, long sessions, eating less and weighing give no points. Points are never taken away.';
+
+  @override
+  String get lvDiff =>
+      'Medals are for single achievements. Weeks in a row show your rhythm. Levels count how often you came back.';
+
+  @override
+  String get lvSwitch => 'Points and levels';
+
+  @override
+  String get lvSwitchHint => 'Off hides them. Medals stay.';
 
   @override
   String get chMetricWorkouts => 'Workouts';

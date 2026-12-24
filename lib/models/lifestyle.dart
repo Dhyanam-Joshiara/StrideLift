@@ -1,5 +1,9 @@
 import 'dart:math' as math;
 
+import 'two_sides.dart';
+
+export 'two_sides.dart';
+
 enum LifeKind {
   alcohol,
   cigarettes,
@@ -14,7 +18,7 @@ enum LifeKind {
 }
 
 const kLifeAge = 18;
-const kLifeSideDays = 8;
+const kLifeSideDays = kSideDays;
 const kLifeBackDays = 180;
 const kSleepGapMin = 20.0;
 const kMoodGap = 0.4;
@@ -88,41 +92,12 @@ LifeWeek lifeWeek(Iterable<LifeNote?> days) {
   return LifeWeek(total: total, atLeast: atLeast, free: free, open: open);
 }
 
-enum LifeGap { less, same, more, unclear }
+typedef LifeGap = SideGap;
 
-class LifeCompare {
-  const LifeCompare({required this.gap, required this.withAvg, required this.withoutAvg, required this.withDays, required this.withoutDays});
+typedef LifeCompare = SideCompare;
 
-  final LifeGap gap;
-  final double withAvg;
-  final double withoutAvg;
-  final int withDays;
-  final int withoutDays;
-
-  double get difference => withAvg - withoutAvg;
-}
-
-double _mean(List<double> v) => v.reduce((a, b) => a + b) / v.length;
-
-double _spread(List<double> v, double mean) =>
-    v.fold(0.0, (a, x) => a + (x - mean) * (x - mean)) / math.max(1, v.length - 1);
-
-LifeCompare? compareLife(List<double> on, List<double> off, {required double smallest}) {
-  if (on.length < kLifeSideDays || off.length < kLifeSideDays) return null;
-  final a = _mean(on);
-  final b = _mean(off);
-  final gap = a - b;
-  final unsure = 2 * math.sqrt(_spread(on, a) / on.length + _spread(off, b) / off.length);
-  final LifeGap answer;
-  if (gap.abs() >= smallest && gap.abs() >= unsure) {
-    answer = gap < 0 ? LifeGap.less : LifeGap.more;
-  } else if (gap.abs() < smallest) {
-    answer = LifeGap.same;
-  } else {
-    answer = LifeGap.unclear;
-  }
-  return LifeCompare(gap: answer, withAvg: a, withoutAvg: b, withDays: on.length, withoutDays: off.length);
-}
+LifeCompare? compareLife(List<double> on, List<double> off, {required double smallest}) =>
+    compareSides(on, off, smallest: smallest, fewest: kLifeSideDays);
 
 bool oftenMuch(List<LifeNote?> newestFirst) {
   final two = newestFirst.take(14).where((n) => (n?.amount ?? 0) >= kManyDrinks).length;

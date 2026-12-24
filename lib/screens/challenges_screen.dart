@@ -14,6 +14,7 @@ import '../widgets/challenge_text.dart';
 import '../widgets/glass.dart' show showAppSheet;
 import '../widgets/ui_kit.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/mission_card.dart' show MissionSection;
 import 'split_screen.dart' show PickChip;
 
 class ChallengesScreen extends StatelessWidget {
@@ -33,12 +34,18 @@ class ChallengesScreen extends StatelessWidget {
         children: [
           ScreenHeader(title: t.challengesTitle, onBack: () => fit.popRoute()),
           const SizedBox(height: 20),
+          if (fit.gamification) ...[
+            _heading(gc, t.misTitle),
+            const MissionSection(),
+            const SizedBox(height: 18),
+          ],
           _heading(gc, t.chMonth),
           if (plan == null)
             _note(gc, t.chFirstWorkout)
           else ...[
             if (fit.goalsDone(plan) == plan.goals.length) _gold(gc),
             for (final g in plan.goals) _goal(gc, plan, g),
+            if (fit.missionWeek != null) _note(gc, t.misBoth),
           ],
           const SizedBox(height: 18),
           _heading(gc, t.chOwn),

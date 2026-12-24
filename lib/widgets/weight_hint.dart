@@ -81,7 +81,7 @@ String hintFactText(String id, NextSetAdvice a, AdviceFact f) {
     AdviceFactKind.noStep => t.factNoStep,
     AdviceFactKind.sleptLess => !fit.knowsUsualSleep
         ? t.factSleptLessNoUsual(slept)
-        : fit.nightsKnown > 1
+        : fit.nightsKnown > 1 && f.a != fit.sleepHoursOn(todayDate())
             ? t.factSleptLessAvg(slept, usual)
             : t.factSleptLess(slept, usual),
     AdviceFactKind.sleptFine => t.factSleptFine(slept),
@@ -94,6 +94,8 @@ String hintFactText(String id, NextSetAdvice a, AdviceFact f) {
     AdviceFactKind.muscleTired => fit.saidFor(fit.exerciseById(id)?.primary ?? '') != null ? t.factMuscleSaid(muscle) : t.factMuscleTired(muscle),
     AdviceFactKind.muscleRested => t.factMuscleRested(f.a.round(), muscle),
     AdviceFactKind.legsBusy => t.factLegsBusy,
+    AdviceFactKind.hardRow => t.factHardRow(f.a.round()),
+    AdviceFactKind.hardWeek => t.factHardWeek,
     AdviceFactKind.losingFast => t.factLosingFast,
     AdviceFactKind.ateLittle => t.factAteLittle,
     AdviceFactKind.breakLong => t.factBreakLong(f.a.round()),

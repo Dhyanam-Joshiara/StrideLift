@@ -128,8 +128,10 @@ const everything = <String, Object?>{
   'running': {'shoes': [{'id': 's1', 'n': 'Blue', 'u': ['road'], 'm': true}]}, 'health': {'w': true, 'hr': true},
   'reportsOff': ['monthly'], 'parts': {'share': true, 'off': true},
   'soreness': {'a': [{'m': 'chest', 'at': '2026-05-02T09:00:00.000', 'v': 'sore', 'k': 1.2}], 'remind': true},
+  'evening': {'remind': true, 'at': 1200, 'done': '2026-05-02'},
   'goalDates': {'lift': false, 'race': false, 'rival': 'best', 'run': {'k': 5.0, 's': 1740}, 'offerOff': '2026-05-02T00:00:00.000'},
   'cycle': {'on': true, 'quiet': true, 'len': 29, 'per': 4, 'life': [{'d': '2026-03-01', 'v': 'copper'}], 'periods': [{'d': '2026-04-01', 'e': '2026-04-05'}], 'days': [{'d': '2026-04-01', 'f': 2, 's': ['cramps'], 'n': 'x'}]},
+  'play': {'bend': ['2026-05-03'], 'levels': false, 'home': false, 'hides': 2, 'gift': 40, 'told': 3, 'since': '2026-05-01'},
   'circuits': [{'id': 'c1', 'n': 'Core', 's': [{'e': 'EIeI8Vf', 'w': 30, 'r': 10}], 'rn': 3, 'rr': 60}],
 };
 

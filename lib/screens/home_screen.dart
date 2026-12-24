@@ -14,8 +14,10 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/entrance.dart';
+import '../widgets/evening_row.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
+import '../widgets/ready_card.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/run_plan_parts.dart';
 import '../widgets/scroll_away.dart';
@@ -31,6 +33,7 @@ import '../widgets/charts.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/log_sheet.dart';
 import '../widgets/look/look_icon.dart';
+import '../widgets/mission_card.dart' show MissionCard;
 import '../widgets/mobility_sheet.dart';
 import '../widgets/motivation_sheet.dart';
 import '../widgets/motivation_cards.dart';
@@ -92,9 +95,7 @@ class HomeScreen extends StatelessWidget {
       wraps.add(wrap);
     }
     if (hero) add(_cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9), (c) => FlowSlot(child: c));
-    if (soreCardDue) add(const SorenessCard(), (c) => FlowSlot(child: c));
-    if (fit.photoDue && !soreCardDue) add(_photoNudge(gc), (c) => FlowSlot(child: c));
-    if (raceCardDue) add(const RaceCard(), (c) => FlowSlot(child: c));
+    if (_extra(gc) case final extra?) add(extra, (c) => FlowSlot(child: c));
     for (final id in fit.homeOrderShown) {
       if (blocks[id] case final b? when b.isNotEmpty) {
         add(one(b), id == 'recommended' ? (c) => FlowSlot(span: 2, child: c) : (c) => FlowSlot(child: c));
@@ -153,9 +154,7 @@ class HomeScreen extends StatelessWidget {
       if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true)
         TourTarget('today',
             child: ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9))),
-      if (soreCardDue) _away(const SorenessCard()),
-      if (fit.photoDue && !soreCardDue) _away(_photoNudge(gc)),
-      if (raceCardDue) _away(const RaceCard()),
+      if (_extra(gc) case final extra?) _away(extra),
     ];
     final calendarFirst = fit.homeOrderShown.first == 'weekdays';
     final parts = <Widget>[
@@ -174,7 +173,7 @@ class HomeScreen extends StatelessWidget {
   Map<String, List<Widget>> _blockMap(
       BuildContext context, GymColors gc, List<Routine> routines, List<Exercise> recommended) {
     return <String, List<Widget>>{
-      'coach': [if (fit.coach != null && !fit.trainedToday) _away(const CoachCard())],
+      'coach': [if (fit.readyKnown && !fit.trainedToday) _away(const ReadyCard())],
       'weekdays': [TourTarget('calendar', child: _away(_weekCard(context, gc)))],
       'log': [
         TourTarget('log', child: _away(TileGrid(logTiles(context, todayDate())))),
@@ -720,6 +719,15 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget? _extra(GymColors gc) => switch (fit.homeExtraNow?.kind) {
+        HomeExtraKind.recovery => const SorenessCard(),
+        HomeExtraKind.evening => const EveningRow(),
+        HomeExtraKind.photo => _photoNudge(gc),
+        HomeExtraKind.raceDay || HomeExtraKind.race => const RaceCard(),
+        HomeExtraKind.missions => const MissionCard(),
+        null => null,
+      };
 
   Widget _photoNudge(GymColors gc) {
     return GestureDetector(

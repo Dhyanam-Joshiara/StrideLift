@@ -9,10 +9,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'body_map.dart';
 import 'liquid_notch.dart';
-import 'motivation_sheet.dart' show nudgeAskDue;
 import 'ui_kit.dart';
-
-bool get soreCardDue => fit.onboarded && !nudgeAskDue && fit.soreAskNow != null;
 
 String sorenessWord(Soreness s) => switch (s) {
       Soreness.fresh => t.soreFresh,

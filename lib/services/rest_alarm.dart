@@ -11,6 +11,7 @@ import '../l10n/l10n.dart';
 import '../models/recovery.dart';
 import 'headphones.dart';
 import 'idle_check.dart';
+import 'evening_reminder.dart';
 import 'motivation.dart';
 import 'supplement_reminder.dart';
 import 'well_reminders.dart';
@@ -140,6 +141,7 @@ class RestAlarm {
           SupplementReminder.instance.tapped(r.payload);
           Motivation.instance.tapped(r.payload);
           WellReminders.instance.tapped(r);
+          EveningReminder.instance.tapped(r);
           IdleCheck.instance.tapped(r);
         },
         onDidReceiveBackgroundNotificationResponse: notificationActionInBackground,

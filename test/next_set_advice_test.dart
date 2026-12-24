@@ -529,4 +529,15 @@ void main() {
       });
     }
   });
+
+  test('one night of four hours means lighter, also after a long night before', () {
+    int points(Readiness r) => r.tiring.fold(0, (n, x) => n + x.points);
+    const bad = Readiness(sleep: [4.2, 7.6], lastNight: 4.2, usualSleep: 7.5);
+    expect(points(bad), 2);
+    expect(bad.tiring.single.fact.a, 4.2);
+    expect(points(const Readiness(sleep: [4.8, 5.0], lastNight: 4.8, usualSleep: 5.0)), 2, reason: 'the average is under five hours');
+    expect(points(const Readiness(sleep: [4.8, 5.4], lastNight: 4.8, usualSleep: 5.0)), 0, reason: 'a normal night for this person');
+    expect(points(const Readiness(sleep: [5.5, 7.6], lastNight: 5.5, usualSleep: 7.5)), 0);
+    expect(points(const Readiness(sleep: [7.6], usualSleep: 7.5)), 0);
+  });
 }

@@ -1,9 +1,5 @@
 part of 'fit_state.dart';
 
-enum CoachLoad { rest, light, ready }
-
-enum CoachReason { shortSleep, badNight, goodSleep, sleptFor, sleptBroken, lowMood, tiredMuscles, freshMuscles, longStreak, bigLegs, runBuild, runLimit, runJump, hardWeek }
-
 mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   final List<SleepEntry> sleepLog = [];
   final List<MoodEntry> moods = [];
@@ -190,52 +186,20 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     return all.isEmpty ? null : all.reduce((a, b) => a + b) / all.length;
   }
 
-  int get trainingDaysInARow {
-    final days = {for (final s in sessions) s.dayKey};
-    var n = 0;
-    var day = todayDate();
-    if (!days.contains(day)) day = shiftDays(day, -1);
-    while (days.contains(day)) {
-      n++;
-      day = shiftDays(day, -1);
-    }
-    return n;
-  }
+  bool _hardDay(LoggedSession s) =>
+      !s.deload &&
+      s.exercises.any((e) =>
+          (_lifts(e) && e.workingSets.isNotEmpty) || kRunIds.contains(e.id) || (kSportMets[e.id] ?? 0) >= 5);
 
-  ({CoachLoad load, List<CoachReason> reasons})? get coach {
-    final now = todayDate();
-    final sleep = sleepHoursOn(now);
-    final mood = moodOn(now)?.value;
-    if (sessions.isEmpty && sleep == null && mood == null) return null;
-    final recovery = overallRecovery();
-    final run = runWeek;
-    final row = trainingDaysInARow;
-    final night = sleepOn(now);
-    final short = sleep != null && sleep < 6;
-    final rough = night?.rough ?? false;
-    final long = sleep != null && sleep >= 7 && !rough;
-    final low = mood != null && mood <= 2;
-    final hard = trainingForm?.zone == FormZone.tooHard;
-    final reasons = <CoachReason>[
-      if (short) CoachReason.shortSleep,
-      if (rough && !short) CoachReason.badNight,
-      if (low) CoachReason.lowMood,
-      if (row >= 6) CoachReason.longStreak,
-      if (hard) CoachReason.hardWeek,
-      if (recovery < 60) CoachReason.tiredMuscles,
-      if (enduranceLegLoad() >= 0.4) CoachReason.bigLegs,
-      if (run != null && run.usual > 0 && run.done > run.cap) CoachReason.runLimit,
-      if (runJumpAhead != null || ranFarLately) CoachReason.runJump,
-      if (long && (night?.praised ?? false)) CoachReason.goodSleep,
-      if (long && !(night?.praised ?? false)) (night?.calm ?? true) ? CoachReason.sleptFor : CoachReason.sleptBroken,
-      if (sessions.isNotEmpty && recovery >= 80) CoachReason.freshMuscles,
-      if (run != null && run.usual > 0 && run.done < run.usual) CoachReason.runBuild,
-    ];
-    final load = row >= 6 || recovery < 40 || ((short || rough) && low) || (sleep != null && sleep < 4)
-        ? CoachLoad.rest
-        : short || rough || low || hard || recovery < 60
-            ? CoachLoad.light
-            : CoachLoad.ready;
-    return (load: load, reasons: reasons.take(3).toList());
-  }
+  int get hardDaysInARow => _remember('hardRow', () {
+        final days = {for (final s in sessions) if (_hardDay(s)) s.dayKey};
+        var n = 0;
+        var day = todayDate();
+        if (!days.contains(day)) day = shiftDays(day, -1);
+        while (days.contains(day)) {
+          n++;
+          day = shiftDays(day, -1);
+        }
+        return n;
+      }, todayDate());
 }
