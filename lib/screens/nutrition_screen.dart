@@ -745,7 +745,11 @@ Widget _macroSummary(BuildContext context, Macros m, [Set<String> missing = cons
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: missing.contains(key)
-                  ? Text(t.notKnown, maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary))
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Text(t.notKnown,
+                          maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary)),
+                    )
                   : Text(value, maxLines: 1, style: AppTheme.f(17, weight: FontWeight.w800, color: color)),
             ),
           ),

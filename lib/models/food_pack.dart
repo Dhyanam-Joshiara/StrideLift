@@ -119,7 +119,7 @@ FoodPortion? servingPortion(String text, double grams) {
   final count = m == null ? 0 : int.parse(m.group(1)!);
   final piece = m == null ? pieceOf(words) : pieceOf(m.group(2)!);
   if (piece != null && (m == null || count > 0)) return FoodPortion(piece, grams / math.max(1, count));
-  final plain = words.length >= 3 && words.length <= 28 && RegExp(r'^\d*\s*[A-Za-z][A-Za-z /-]*$').hasMatch(words);
+  final plain = words.length >= 3 && words.length <= 28 && RegExp(r'^[A-Za-z0-9 ]*[A-Za-z][A-Za-z0-9 -]*$').hasMatch(words);
   return FoodPortion(plain ? words : kServingUnit, grams);
 }
 

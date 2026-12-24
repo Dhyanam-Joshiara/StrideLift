@@ -6,6 +6,7 @@ Future<String?> scanCode(BuildContext context) async {
   if (!PackScanner.supported) return _typeCode(context);
   var state = await PackScanner.state();
   if (!context.mounted) return null;
+  var refusals = 0;
   _ScanWay? way = _ScanWay.camera;
   if (!state.camera) {
     way = await _scanWays(context);
@@ -20,7 +21,8 @@ Future<String?> scanCode(BuildContext context) async {
           final said = await PackScanner.ask();
           if (!context.mounted) return null;
           if (said != CameraAnswer.allowed) {
-            way = await _scanWays(context, refused: true, blocked: said == CameraAnswer.blocked);
+            refusals++;
+            way = await _scanWays(context, refused: true, blocked: said == CameraAnswer.blocked || refusals > 1);
             continue;
           }
           state = (camera: true, allowed: true);
@@ -457,8 +459,10 @@ String packUnitName(String unit) => switch (unit) {
       kPackUnit => t.packUnitPack,
       kSingleUnit => t.packUnitSingle,
       kServingUnit => t.packUnitPortion,
-      _ => sentenceCase(unit),
+      _ => _capital(unit),
     };
+
+String _capital(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
 List<String> missingNames(FoodItem food) => [
       if (fit.showEnergy && food.missing.contains('k')) t.kcalLabel.toLowerCase(),
@@ -680,15 +684,15 @@ class _PackFormState extends State<_PackForm> {
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: SegToggle([
-              SegOption(sentenceCase(t.per100(unit)), !_portion, () => _setPortion(false)),
+              SegOption(_capital(t.per100(unit)), !_portion, () => _setPortion(false)),
               SegOption(t.packPerPortion, _portion, () => _setPortion(true)),
             ]),
           ),
         ),
         const SizedBox(height: 12),
-        _MacroInputs(kcal: _kcal, protein: _p, carbs: _c, fat: _f),
+        _MacroInputs(kcal: _kcal, protein: _p, carbs: _c, fat: _f, hint: '–'),
         const SizedBox(height: 8),
-        _NumberField(label: t.packPortionSize, controller: _size, color: gc.textTertiary, suffix: unit),
+        _NumberField(label: t.packPortionSize, controller: _size, color: gc.textTertiary, suffix: unit, hint: '–'),
         if (_problem.isNotEmpty) ...[
           const SizedBox(height: 10),
           Semantics(

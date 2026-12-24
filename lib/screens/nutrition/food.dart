@@ -1367,7 +1367,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(_food.name,
-                maxLines: 2,
+                maxLines: _food.code.isEmpty ? 2 : 3,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.15)),
             if (detail != null && detail.isNotEmpty) ...[
@@ -2037,7 +2037,9 @@ double _read(TextEditingController c) => double.tryParse(c.text.trim().replaceAl
 String _seed(double v) => v <= 0 ? '' : fmt((v * 10).round() / 10);
 
 class _MacroInputs extends StatelessWidget {
-  const _MacroInputs({required this.kcal, required this.protein, required this.carbs, required this.fat});
+  const _MacroInputs({required this.kcal, required this.protein, required this.carbs, required this.fat, this.hint = '0'});
+
+  final String hint;
 
   final TextEditingController kcal, protein, carbs, fat;
 
@@ -2049,17 +2051,17 @@ class _MacroInputs extends StatelessWidget {
         if (fit.showEnergy) ...[
           Expanded(
             child: _NumberField(
-                label: fit.energyUnit.toUpperCase(), controller: kcal, color: gc.text, suffix: fit.energyUnit),
+                label: fit.energyUnit.toUpperCase(), controller: kcal, color: gc.text, suffix: fit.energyUnit, hint: hint),
           ),
           const SizedBox(width: 8),
         ],
-        Expanded(child: _NumberField(label: t.macroProtein, controller: protein, color: gc.protein)),
+        Expanded(child: _NumberField(label: t.macroProtein, controller: protein, color: gc.protein, hint: hint)),
       ]),
       const SizedBox(height: 8),
       Row(children: [
-        Expanded(child: _NumberField(label: t.macroCarbs, controller: carbs, color: gc.carbs)),
+        Expanded(child: _NumberField(label: t.macroCarbs, controller: carbs, color: gc.carbs, hint: hint)),
         const SizedBox(width: 8),
-        Expanded(child: _NumberField(label: t.macroFat, controller: fat, color: gc.fat)),
+        Expanded(child: _NumberField(label: t.macroFat, controller: fat, color: gc.fat, hint: hint)),
       ]),
       ListenableBuilder(
         listenable: Listenable.merge([kcal, protein, carbs, fat]),
