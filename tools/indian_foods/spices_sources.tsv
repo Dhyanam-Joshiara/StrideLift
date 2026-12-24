@@ -74,4 +74,10 @@ a:boiled-kidney-beans	Boiled Kidney Beans	USDA SR28 16028 BEANS,KIDNEY,ALL TYPES
 a:boiled-lentils	Boiled Lentils	USDA SR28 16070 LENTILS,MATURE SEEDS,CKD,BLD,WO/SALT
 a:whey-protein	Whey Protein Powder	USDA SR Legacy FDC 173180, Beverages, Protein powder whey based, as quoted by nutrition sites (the USDA page could not be opened); sugar, sodium and fat types not taken; scoop of 30 g is a usual size, brands differ
 a:marie-biscuit	Marie Biscuit	Label of Britannia Marie Gold as listed on world.openfoodfacts.org product 8901063162426 and nearby packs; other listings differ, above all for sugar; fibre not listed; 6 g a biscuit is an estimate
+a:cola	Cola	USDA SR Legacy FDC 174852 cola, regular, as quoted by nutrition sites (the USDA page could not be opened)
+a:diet-cola	Diet Cola	USDA FoodData Central survey entry for diet cola, about 1 kcal per 100 g, as quoted by search results; sodium not taken
+a:lemon-soda	Lemon Soda	USDA SR Legacy FDC 173205 lemon-lime soda, energy 41 kcal as quoted by search results; carbohydrate and sugar worked out from the energy; sodium not taken
+a:orange-soda	Orange Soda	USDA SR Legacy FDC 174854 carbonated orange, as quoted by nutritionfactlabel.com and soba-app.com; sodium from fatsecret
+a:energy-drink	Energy Drink	Red Bull nutrition declaration per 100 ml on redbull.com; other energy drinks differ
+a:mango-drink	Packaged Mango Drink	Maaza per 100 ml on coca-cola.com/in; other mango drinks differ
 a:khoya	Khoya (Mawa)	Calculated from a typical recipe: whole-milk:500 = 100 g

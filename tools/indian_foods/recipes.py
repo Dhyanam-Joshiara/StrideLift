@@ -27,6 +27,7 @@ steamed-rice | Steamed Rice (Chawal) | चावल (भात) | bowl | 150 | 2
 steamed-brown-rice | Steamed Brown Rice | ब्राउन राइस | bowl | 150 | 270 | rice:d8b98a | brown-long-grain-rice:100
 jeera-rice | Jeera Rice | जीरा राइस | bowl | 150 | 285 | rice:fbf3dc:5b3a1c | rice:100 ghee:10 salt:1.5
 veg-pulao | Veg Pulao | वेज पुलाव | bowl | 150 | 360 | rice:f7e8b8:5a9a3c,e8862e | rice:100 pea:40 carrot:35 onion:30 ghee:12 salt:2.5
+veg-fried-rice | Veg Fried Rice | वेज फ्राइड राइस | bowl | 150 | 330 | rice:e8cf8a:5a9a3c | rice:100 carrot:40 cabbage:40 green-bean:25 spring-onion:15 vegetable-oil:14 soy-sauce:12 salt:1
 lemon-rice | Lemon Rice | लेमन राइस | bowl | 150 | 310 | rice:f6d44b:9c5a24 | rice:100 peanuts:15 vegetable-oil:12 salt:2.2
 curd-rice | Curd Rice | दही चावल | bowl | 150 | 430 | rice:fdfbf4:5a9a3c | rice:80 plain-yogurt:180 vegetable-oil:6 salt:2.5
 veg-biryani | Veg Biryani | वेज बिरयानी | bowl | 200 | 430 | rice:efb94c:5a9a3c,d9662b,8b3f1f | rice:100 potato:50 carrot:40 pea:30 onion:50 plain-yogurt:40 ghee:16 salt:3.2
@@ -56,6 +57,24 @@ soya-chunks | Soya Chunks Curry | सोया चंक्स करी | bowl 
 sprouts-salad | Moong Sprouts Salad | अंकुरित मूंग सलाद | bowl | 120 | 220 | bowl:d3dba0:5a9a3c,c0392b | bean-sprouts:140 onion:30 tomato:40 cucumber:20 salt:1.2
 green-salad | Green Salad | हरा सलाद | bowl | 120 | 260 | bowl:cfe3a8:4d8a38,c0392b | cucumber:100 tomato:70 onion:30 carrot:40 lettuce:12 lemon-juice:8 salt:0.8
 kachumber | Kachumber Salad | कचूमर | bowl | 120 | 250 | bowl:e8d9c0:c0392b,5a9a3c | cucumber:100 tomato:80 onion:60 lemon-juice:10 salt:1
+lauki-sabzi | Lauki Sabzi | लौकी की सब्ज़ी | bowl | 150 | 320 | bowl:bcd07a:e8efc8,c0392b | bottle-gourd:300 onion:40 tomato:50 vegetable-oil:12 salt:2.5
+karela-sabzi | Karela Sabzi | करेले की सब्ज़ी | bowl | 100 | 220 | bowl:6f7a2c:4d6a1c,c98a24 | bitter-gourd:260 onion:60 vegetable-oil:16 salt:2.5
+aloo-methi | Aloo Methi | आलू मेथी | bowl | 120 | 280 | bowl:8a8a2c:f2d488,4d6a1c | potato:200 fenugreek-leaves:120 vegetable-oil:14 salt:2.5
+palak-sabzi | Palak Sabzi | पालक की सब्ज़ी | bowl | 120 | 230 | bowl:3f6b2a:2f5520,f4ead0 | spinach:300 onion:40 garlic:6 vegetable-oil:12 salt:2
+tinda-sabzi | Tinda Sabzi | टिंडे की सब्ज़ी | bowl | 150 | 320 | bowl:c2b45a:a2bf74,c0392b | tinda:300 onion:40 tomato:60 vegetable-oil:13 salt:2.5
+turai-sabzi | Turai Sabzi | तोरी की सब्ज़ी | bowl | 150 | 290 | bowl:a9b85a:dbe4a8,c0392b | ridge-gourd:300 onion:40 tomato:50 vegetable-oil:12 salt:2.5
+shimla-mirch-sabzi | Shimla Mirch Sabzi | शिमला मिर्च की सब्ज़ी | bowl | 120 | 310 | bowl:5f8a2c:f2d488,3f7f35 | green-bell-pepper:220 potato:100 onion:40 vegetable-oil:14 salt:2.5
+gajar-matar | Gajar Matar | गाजर मटर | bowl | 120 | 290 | bowl:d8752a:e8641c,5a9a3c | carrot:220 pea:100 vegetable-oil:12 salt:2.3
+kaddu-sabzi | Kaddu Sabzi | कद्दू की सब्ज़ी | bowl | 150 | 270 | bowl:e08a22:f0a830,4d8a38 | pumpkin:300 vegetable-oil:12 sugar:6 salt:2.3
+arbi-sabzi | Arbi Sabzi | अरबी की सब्ज़ी | bowl | 120 | 270 | bowl:9a6b3c:d8c0a0,4d6a1c | taro-root:280 vegetable-oil:16 salt:2.5
+chana-saag | Chana Saag | चना साग | bowl | 150 | 380 | bowl:456b28:e3bd77,e3bd77 | spinach:200 boiled-chickpeas:150 onion:40 tomato:50 vegetable-oil:14 salt:3
+sarson-saag | Sarson ka Saag | सरसों का साग | bowl | 150 | 300 | bowl:4a7030:2f5520,f4ead0 | kale:220 spinach:120 onion:40 ghee:16 salt:2.5
+cold-coffee | Cold Coffee | कोल्ड कॉफ़ी | glass | 250 | 260 | glass:b98a5e | whole-milk:200 sugar:15 instant-espresso-powder:2 water:43
+protein-shake-milk | Protein Shake with Milk | प्रोटीन शेक दूध | glass | 280 | 280 | glass:e2cfa8 | whole-milk:250 whey-protein:30
+protein-shake-water | Protein Shake with Water | प्रोटीन शेक पानी | glass | 280 | 280 | glass:ece0c4 | water:250 whey-protein:30
+omelette | Omelette | ऑमलेट | unit | 110 | 110 | flat:f2c84b:2 | egg:100 onion:15 vegetable-oil:6 salt:0.8
+cheese-pizza | Cheese Pizza | चीज़ पिज़्ज़ा | slice | 95 | 95 | flat:f0c35a:2 | pizza-dough:60 tomato-sauce:15 mozzarella-cheese:28 olive-oil:2
+veg-pizza | Veg Pizza | वेज पिज़्ज़ा | slice | 110 | 110 | flat:e0a840:2 | pizza-dough:60 tomato-sauce:15 mozzarella-cheese:22 onion:10 green-bell-pepper:12 tomato:12 olive-oil:2
 roasted-chana | Roasted Chana | भुना चना | bowl | 30 | 100 | bowl:c99548:a8722e,a8722e | chickpeas:106 salt:0.8
 aloo-sabzi | Aloo Sabzi | आलू की सब्जी | bowl | 120 | 330 | bowl:e2a93c:f2d488,f2d488 | potato:260 onion:40 tomato:40 vegetable-oil:14 salt:2.6
 aloo-gobi | Aloo Gobi | आलू गोभी | bowl | 120 | 340 | bowl:dca63a:fbf3df,f2d488 | cauliflower:200 potato:130 onion:40 vegetable-oil:14 salt:2.6

@@ -76,9 +76,15 @@ OTHER = {
     'study-sabja': (328, 8.55, 58.3, 19.6, 28.85, 0, 0, 'Sweet basil seeds, University of Agricultural Sciences Bangalore 2023 (mail.uasbangalore.edu.in); other studies differ a lot; sodium not listed'),
     'usda-whey': (352, 78.13, 6.25, 1.56, 3.1, 0, 0, 'USDA SR Legacy FDC 173180, Beverages, Protein powder whey based, as quoted by nutrition sites (the USDA page could not be opened); sugar, sodium and fat types not taken; scoop of 30 g is a usual size, brands differ'),
     'label-marie': (445, 8.4, 78.9, 10.7, 0, 21.9, 320, 'Label of Britannia Marie Gold as listed on world.openfoodfacts.org product 8901063162426 and nearby packs; other listings differ, above all for sugar; fibre not listed; 6 g a biscuit is an estimate'),
+    'usda-cola': (42, 0, 10.6, 0, 0, 10.6, 4, 'USDA SR Legacy FDC 174852 cola, regular, as quoted by nutrition sites (the USDA page could not be opened)'),
+    'usda-diet-cola': (1, 0, 0.1, 0, 0, 0, 0, 'USDA FoodData Central survey entry for diet cola, about 1 kcal per 100 g, as quoted by search results; sodium not taken'),
+    'usda-lemon-soda': (41, 0, 10.2, 0, 0, 10.2, 0, 'USDA SR Legacy FDC 173205 lemon-lime soda, energy 41 kcal as quoted by search results; carbohydrate and sugar worked out from the energy; sodium not taken'),
+    'usda-orange-soda': (48, 0, 12.3, 0, 0, 12.3, 12, 'USDA SR Legacy FDC 174854 carbonated orange, as quoted by nutritionfactlabel.com and soba-app.com; sodium from fatsecret'),
+    'label-energy': (45, 0, 11, 0, 0, 11, 40, 'Red Bull nutrition declaration per 100 ml on redbull.com; other energy drinks differ'),
+    'label-mango-drink': (63, 0, 15.8, 0, 0, 14.9, 22, 'Maaza per 100 ml on coca-cola.com/in; other mango drinks differ'),
 }
 SATURATED = {'label-marie': 5.2, 'label-toned-milk': 2, 'uk-bombay-mix': 4, 'label-bhujia': 12.2, 'label-rusk': 3.7}
-LIQUID = {'coconut-water', 'toned-milk'}
+LIQUID = {'cola', 'diet-cola', 'lemon-soda', 'orange-soda', 'energy-drink', 'mango-drink', 'coconut-water', 'toned-milk'}
 
 # slug: (name, category, portion, grams, source, art, search words)
 FOODS = {
@@ -157,6 +163,12 @@ FOODS = {
     'boiled-lentils': ('Boiled Lentils', 'legume', 'bowl', 150, '16070', 'bowl:b98a4a', 'lentils,lentil,cooked lentils,boiled dal,उबली दाल'),
     'whey-protein': ('Whey Protein Powder', 'dairy', 'scoop', 30, 'usda-whey', 'powder:e9dcc0', 'whey,whey protein,protein powder,protein shake powder'),
     'marie-biscuit': ('Marie Biscuit', 'bakery', 'unit', 6, 'label-marie', 'rusk:e3b877', 'marie,marie biscuits,marie gold,biscuit,tea biscuit,मारी बिस्कुट'),
+    'cola': ('Cola', 'drink', 'glass', 250, 'usda-cola', 'glass:3a1a10', 'coke,coca cola,pepsi,thums up,cold drink,soft drink,कोल्ड ड्रिंक'),
+    'diet-cola': ('Diet Cola', 'drink', 'glass', 250, 'usda-diet-cola', 'glass:4a2a1c', 'diet coke,coke zero,pepsi black,zero sugar cola'),
+    'lemon-soda': ('Lemon Soda', 'drink', 'glass', 250, 'usda-lemon-soda', 'glass:e4ecb0', 'sprite,7up,7 up,limca,lemonade soda'),
+    'orange-soda': ('Orange Soda', 'drink', 'glass', 250, 'usda-orange-soda', 'glass:f39a2b', 'fanta,mirinda,orange cold drink'),
+    'energy-drink': ('Energy Drink', 'drink', 'glass', 250, 'label-energy', 'glass:d9c23a', 'red bull,redbull,monster,sting'),
+    'mango-drink': ('Packaged Mango Drink', 'drink', 'glass', 200, 'label-mango-drink', 'glass:f5b822', 'mango drink,frooti,maaza,slice mango,mango juice packet'),
     'khoya': ('Khoya (Mawa)', 'dairy', 'tbsp', 15, 'mix', 'salt:f0dcae', 'mawa,khoa,खोया,मावा'),
 }
 
@@ -232,6 +244,24 @@ KNOWN = {
     'plain-dal': ('', 'dal,daal,cooked dal,yellow dal,toor dal,arhar dal', '', 0),
     'masoor-dal': ('', 'cooked masoor dal,red lentil dal', '', 0),
     'upma': ('', 'sooji upma,rava upma', '', 0),
+    'lauki-sabzi': ('', 'lauki ki sabzi,ghiya sabzi,dudhi sabzi,लौकी की सब्ज़ी', '', 0),
+    'karela-sabzi': ('', 'karela fry,karele ki sabzi,bitter gourd fry,करेले की सब्ज़ी', '', 0),
+    'aloo-methi': ('', 'methi aloo,methi sabzi,methi ki sabzi,आलू मेथी', '', 0),
+    'palak-sabzi': ('', 'palak ki sabzi,spinach sabzi,पालक की सब्ज़ी', '', 0),
+    'tinda-sabzi': ('', 'tinde ki sabzi,tinda curry,टिंडे की सब्ज़ी', '', 0),
+    'turai-sabzi': ('', 'tori sabzi,turai ki sabzi,तोरी की सब्ज़ी', '', 0),
+    'shimla-mirch-sabzi': ('', 'capsicum sabzi,capsicum curry,aloo shimla mirch,शिमला मिर्च की सब्ज़ी', '', 0),
+    'gajar-matar': ('', 'carrot peas sabzi,गाजर मटर', '', 0),
+    'kaddu-sabzi': ('', 'pumpkin sabzi,kaddu ki sabzi,sitaphal sabzi,कद्दू की सब्ज़ी', '', 0),
+    'arbi-sabzi': ('', 'arbi ki sabzi,arvi sabzi,colocasia fry,अरबी की सब्ज़ी', '', 0),
+    'chana-saag': ('', 'chana palak,chickpea spinach curry,चना साग', '', 0),
+    'sarson-saag': ('', 'sarson ka saag,saag,सरसों का साग', '', 0),
+    'cabbage-sabzi': ('', 'patta gobi,patta gobhi,band gobi,पत्ता गोभी', '', 0),
+    'poriyal': ('', 'beans sabzi,french beans sabzi,beans ki sabzi', '', 0),
+    'omelette': ('', 'omelet,omlet,amlet,anda omelette,ऑमलेट', '', 0),
+    'cheese-pizza': ('', 'चीज़ पिज़्ज़ा', '', 0),
+    'veg-pizza': ('', 'vegetable pizza,वेज पिज़्ज़ा', '', 0),
+    'sparkling-water': ('', 'soda water,soda,club soda,plain soda,सोडा', '', 0),
     'ramen-noodles': ('', 'instant noodles,maggi,maggie noodles', '', 0),
     'whole-wheat-bread': ('', 'brown bread,atta bread,wheat bread', '', 0),
     'masala-chai': ('', 'chai,tea,milk tea', '', 0),
