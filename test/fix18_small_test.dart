@@ -72,7 +72,7 @@ void main() {
     fit.onboarded = true;
     fit.useSplit('ppl6');
     for (var d = 1; d <= 7; d++) {
-      fit.setSplitDay(d, const SplitDay(muscles: ['lats', 'back', 'biceps', 'forearms']));
+      fit.setSplitDay(d, const SplitDay(muscles: ['back', 'trapezius', 'biceps']));
     }
     await tester.pumpWidget(const GymManeApp());
     await tester.pump(const Duration(seconds: 1));
