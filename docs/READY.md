@@ -76,7 +76,7 @@ A card on Progress. At most three sentences, clear ones first, the newest on top
 - Only the last 180 days. A day without an entry is left out, never counted as "no".
 - **Getting stronger is not a pattern.** Each set or run is compared with your own trend in the 35 days around it. A day more than 15% off is ignored.
 - Light workouts and interval runs are left out.
-- Protein is not looked at for people with hidden food tips, a kidney or an eating disorder answer in My plan. Water is not looked at with a heart or kidney answer.
+- Protein is only looked at for adults with a calorie goal, and not with habits only, a kidney or an eating disorder answer in My plan. Water is not looked at with a heart or kidney answer.
 
 ## Not fooled by chance
 
