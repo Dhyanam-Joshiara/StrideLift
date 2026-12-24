@@ -2795,3 +2795,15 @@ lifeDeleted
 lifeHomeDone
 helpLifeQ
 helpLifeA
+callTeleManas
+callQuitline
+callDeaddiction
+callHint
+callFailed
+moodRemove
+moodRemoved
+sleepRemoved
+lifeKnowTitle
+lifeKnowAlcohol
+lifeKnowCigarettes
+lifeKnowWeed

@@ -7,7 +7,9 @@ import '../models/wellness.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'call_line.dart';
 import 'dialogs.dart';
+import 'liquid_notch.dart';
 import 'mood_face.dart';
 import 'ui_kit.dart';
 
@@ -200,8 +202,9 @@ class AnswerChip extends StatelessWidget {
 }
 
 class DayAnswers extends StatefulWidget {
-  const DayAnswers({super.key, required this.sleep, required this.value, required this.tags, required this.onChange});
+  const DayAnswers({super.key, required this.sleep, required this.value, required this.tags, required this.onChange, this.helpLine = true});
 
+  final bool helpLine;
   final bool sleep;
   final int? value;
   final List<String> tags;
@@ -295,10 +298,16 @@ class _DayAnswersState extends State<DayAnswers> {
         if (!widget.sleep && v == 1) ...[
           const SizedBox(height: 12),
           Text(t.moodKindLine, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+          if (widget.helpLine) const CallLine(HelpNumber.teleManas),
         ],
       ],
     ]);
   }
+}
+
+void removeMood(BuildContext context, MoodEntry mood) {
+  fit.deleteMood(mood);
+  showNotchToast(context, t.moodRemoved, action: t.undo, onTap: () => fit.restoreMood(mood));
 }
 
 String answersText(int value, List<String> tags, {required bool sleep}) => [

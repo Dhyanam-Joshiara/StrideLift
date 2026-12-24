@@ -16,6 +16,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_colors.dart';
 import 'package:gymmane/theme/mood_scale.dart';
+import 'package:gymmane/widgets/call_line.dart';
 import 'package:gymmane/widgets/day_answers.dart';
 import 'package:gymmane/widgets/log_sheet.dart';
 import 'package:gymmane/widgets/mood_face.dart';
@@ -152,6 +153,50 @@ void main() {
       fit.saveMood(2);
       expect(manyHeavyDays(fit.moods, todayDate()), isFalse);
     });
+  });
+
+  test('a mood and a night can be removed and brought back', () {
+    fit.saveMood(4, tags: ['calm'], note: 'x');
+    night(0, 7, quality: 3);
+    final mood = fit.moods.single;
+    final sleep = fit.sleepLog.single;
+    fit.deleteMood(mood);
+    fit.deleteSleep(sleep);
+    expect((fit.moods.length, fit.sleepLog.length), (0, 0));
+    fit.saveMood(1);
+    fit.restoreMood(mood);
+    fit.restoreSleep(sleep);
+    expect(fit.moods.single.toJson(), mood.toJson());
+    expect(fit.sleepLog.single.toJson(), sleep.toJson());
+  });
+
+  testWidgets('a help line only opens the phone app with its number, and says the number if there is none', (tester) async {
+    final opened = <String>[];
+    var works = true;
+    const channel = MethodChannel('plugins.flutter.io/url_launcher');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'launch' && works) opened.add((call.arguments as Map)['url'] as String);
+      return works;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    await tester.pumpWidget(MaterialApp(
+      theme: ThemeData(extensions: const [GymColors.light]),
+      home: Scaffold(body: Column(children: [for (final h in HelpNumber.values) CallLine(h)])),
+    ));
+    for (final h in HelpNumber.values) {
+      expect(h.label.replaceAll(' ', ''), contains(h.number));
+      expect(h.label, contains('India'));
+      await tester.tap(find.text(h.label));
+      await tester.pump();
+    }
+    expect(opened, ['tel:14416', 'tel:1800112356', 'tel:14446']);
+    works = false;
+    await tester.tap(find.text(HelpNumber.teleManas.label));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(t.callFailed('14416')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 10));
   });
 
   group('colours', () {
@@ -354,6 +399,12 @@ void main() {
       expect(fit.moodOn(todayDate())!.value, 1);
       expect(fit.moodOn(todayDate())!.tags, ['tired', 'lonely']);
 
+      expect(find.text(t.callTeleManas), findsOneWidget);
+      await tapOn(find.text(t.moodRemove));
+      expect(fit.moodOn(todayDate()), isNull);
+      await tapOn(find.text(t.undo));
+      expect(fit.moodOn(todayDate())!.tags, ['tired', 'lonely']);
+
       showMoodSheet(tester.element(find.byType(WellnessScreen)), ago(1));
       await settle();
       await tapOn(find.text(t.wellMood4).last);
@@ -376,6 +427,20 @@ void main() {
       expect(fit.lifeNote(LifeKind.alcohol, todayDate()), const LifeNote.yes(2));
       await tapOn(find.text(t.lifeRemove));
       expect(fit.lifeNote(LifeKind.alcohol, todayDate()), isNull);
+      final page = find.descendant(of: find.byType(LifestyleScreen), matching: find.byType(Scrollable)).first;
+      tester.state<ScrollableState>(page).position.jumpTo(0);
+      await settle();
+      await tester.scrollUntilVisible(find.text(t.lifeKnowTitle), 100, scrollable: page);
+      await settle();
+      await tapOn(find.text(t.lifeKnowTitle));
+      expect(find.text(t.lifeKnowAlcohol), findsOneWidget);
+      expect(find.text(t.lifeKnowWeed), findsNothing);
+      for (final (k, line) in [(LifeKind.alcohol, HelpNumber.deaddiction), (LifeKind.cigarettes, HelpNumber.quitline)]) {
+        showLifeHelpSheet(tester.element(find.byType(LifestyleScreen)), k);
+        await settle();
+        expect(find.text(line.label), findsOneWidget);
+        await tapOn(find.text('Done').last);
+      }
       showLifeAimSheet(tester.element(find.byType(LifestyleScreen)), LifeKind.alcohol);
       await settle();
       await tapOn(find.text(t.lifeAimFree));

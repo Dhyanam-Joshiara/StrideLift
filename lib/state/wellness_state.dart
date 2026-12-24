@@ -133,6 +133,14 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     _wellnessChanged();
   }
 
+  void restoreSleep(SleepEntry e) {
+    sleepLog
+      ..removeWhere((x) => x.id == e.id || x.day == e.day)
+      ..add(e)
+      ..sort((a, b) => a.wake.compareTo(b.wake));
+    _wellnessChanged();
+  }
+
   void setSleepGoal(int minutes) {
     sleepGoalMin = minutes.clamp(4 * 60, 12 * 60);
     _wellnessChanged();
@@ -159,6 +167,14 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
 
   void deleteMood(MoodEntry e) {
     moods.removeWhere((x) => x.id == e.id);
+    _wellnessChanged();
+  }
+
+  void restoreMood(MoodEntry e) {
+    moods
+      ..removeWhere((x) => x.id == e.id || x.day == e.day)
+      ..add(e)
+      ..sort((a, b) => a.date.compareTo(b.date));
     _wellnessChanged();
   }
 

@@ -8,6 +8,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/body_rulers.dart' show editAge;
+import '../widgets/call_line.dart';
 import '../widgets/day_answers.dart' show AnswerChip;
 import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
@@ -169,7 +170,9 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
                 for (final k in kinds) ...[_KindCard(k, _day, key: ValueKey(k)), const SizedBox(height: 12)],
                 const _Legend(),
                 if (kinds.any((k) => k.hasAim)) ...[
-                  const SizedBox(height: 26),
+                  const SizedBox(height: 6),
+                  _GoodToKnow(kinds),
+                  const SizedBox(height: 20),
                   Text(t.lifeSaysTitle, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
                   const SizedBox(height: 10),
                   _Says(kinds),
@@ -476,6 +479,58 @@ class _Legend extends StatelessWidget {
   }
 }
 
+class _GoodToKnow extends StatefulWidget {
+  const _GoodToKnow(this.kinds);
+
+  final List<LifeKind> kinds;
+
+  @override
+  State<_GoodToKnow> createState() => _GoodToKnowState();
+}
+
+class _GoodToKnowState extends State<_GoodToKnow> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Semantics(
+        button: true,
+        expanded: _open,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => setState(() => _open = !_open),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(children: [
+              const SizedBox(width: 4),
+              Icon(PhosphorIconsRegular.info, size: 16, color: gc.textSecondary),
+              const SizedBox(width: 6),
+              Flexible(child: Text(t.lifeKnowTitle, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary))),
+              const SizedBox(width: 6),
+              Icon(_open ? PhosphorIconsRegular.caretUp : PhosphorIconsRegular.caretDown, size: 13, color: gc.textSecondary),
+            ]),
+          ),
+        ),
+      ),
+      if (_open)
+        for (final k in widget.kinds)
+          if (k.hasAim)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+              child: Text(
+                  switch (k) {
+                    LifeKind.alcohol => t.lifeKnowAlcohol,
+                    LifeKind.cigarettes => t.lifeKnowCigarettes,
+                    _ => t.lifeKnowWeed,
+                  },
+                  style: AppTheme.f(13, weight: FontWeight.w500, color: gc.text, height: 1.4)),
+            ),
+    ]);
+  }
+}
+
 class _Says extends StatelessWidget {
   const _Says(this.kinds);
 
@@ -520,7 +575,10 @@ void showLifeHelpSheet(BuildContext context, LifeKind kind) => showAppSheet<void
           const SizedBox(height: 14),
           Text(t.lifeHelpBody, style: style),
           if (kind == LifeKind.alcohol) ...[const SizedBox(height: 12), Text(t.lifeAimDoctor, style: style)],
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
+          CallLine(kind == LifeKind.cigarettes ? HelpNumber.quitline : HelpNumber.deaddiction),
+          Text(t.callHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+          const SizedBox(height: 18),
           PrimaryButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),
         ]);
       },

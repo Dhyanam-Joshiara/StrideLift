@@ -53,9 +53,20 @@ They do not ask twice. "Alcohol" in the note of a night counts as Yes for the ev
 
 ## Help
 
-A small line "Talk to someone about this" shows for alcohol after 3 days with 6 or more drinks in 14 days, or alcohol on 6 of the last 7 days, and for cigarettes and weed when an aim is set. It opens one short text about a doctor or a trusted person. The limits are our own choice, not medical limits.
+A small line "Talk to someone about this" shows for alcohol after 3 days with 6 or more drinks in 14 days, or alcohol on 6 of the last 7 days, and for cigarettes and weed when an aim is set. It opens one short text about a doctor or a trusted person, and one phone line for people in India. The limits are our own choice, not medical limits.
 
-People who drink a lot every day are asked to see a doctor before they stop.
+| For | Line in India | Hours |
+|---|---|---|
+| Cigarettes | Tobacco quitline 1800 11 2356, free | not on the official page, so not in the app |
+| Alcohol, weed | De-addiction helpline 14446, free | not on the official page, so not in the app |
+
+A tap opens the phone app with the number filled in. It never calls by itself.
+
+For alcohol the text also says: "If you drink a lot every day, or shake, sweat or feel sick without alcohol, do not stop suddenly. See a doctor first."
+
+## Good to know
+
+One closed line under the days. Opened, it shows one fact for each thing you note, with its source. There is none for masturbation, because the NHS search showed no page about it.
 
 ## Privacy
 
@@ -64,15 +75,15 @@ People who drink a lot every day are asked to see a doctor before they stop.
 - "Delete all lifestyle notes" removes everything here and switches it off. "Alcohol" in sleep notes stays, because it belongs to sleep. Backups made before still contain the old notes.
 - If you sync several devices, the days of both are joined.
 
-## Sources, and what is missing
+## Sources
 
-The sites of WHO, NHS and the Indian ministries could not be opened while this was built. So the app has **no health facts and no phone numbers** here. Only search summaries were read:
+Opened on 24 December 2026:
 
-| What the summary said | Page to open and check |
-|---|---|
-| Stopping suddenly can be dangerous for people who depend on alcohol | nhs.uk/conditions/alcohol-misuse/treatment |
-| Tobacco quitline of India 1800 11 2356 | ntcp.mohfw.gov.in/national_tobacco_quit_line_services |
-| De-addiction helpline 14446 | pib.gov.in, Ministry of Social Justice and Empowerment |
-| Tele-MANAS 14416 | telemanas.mohfw.gov.in |
-
-The sentence about seeing a doctor before stopping is in the app as a careful precaution, based on that first summary only.
+| In the app | What the page says | Page |
+|---|---|---|
+| Do not stop suddenly | "It can be very dangerous to stop drinking suddenly if you're dependent on alcohol. If you get withdrawal symptoms, get medical help before you try to stop drinking." | nhs.uk/conditions/alcohol-use-disorder |
+| Alcohol and sleep | Lists "alcohol, caffeine or nicotine" among the most common causes of insomnia | nhs.uk/conditions/insomnia |
+| Help with stopping to smoke | "Counselling and medication can more than double a tobacco user's chance of successful quitting." | who.int, fact sheet Tobacco |
+| Weed and driving | "Cannabis slows thinking and reactions, and affects coordination, including the skills needed for safe driving." | who.int, Cannabis (drugs, psychoactive) |
+| Quitline | "To quit tobacco, call 1800 112 356 (toll free)" | ntcp.mohfw.gov.in/national_tobacco_quit_line_services |
+| De-addiction | "A Toll-free Helpline Number 14446 for de-addiction" | pib.gov.in, releases 2010097, 2085142 and 2244520 |
