@@ -87,7 +87,7 @@ class LiveRunCard extends StatelessWidget {
       builder: (context, _) {
         final run = RunTracker.instance;
         if (!run.active) return const SizedBox.shrink();
-        final detail = '${run.phase == RunPhase.paused ? t.runPaused : t.runRecording} · ${runDistanceText(run.km, activity: run.activity)} · ${routeClock(run.activeSec)}';
+        final detail = '${run.phase == RunPhase.paused || run.autoPaused ? t.runPaused : t.runRecording} · ${runDistanceText(run.km, activity: run.activity)} · ${routeClock(run.activeSec)}';
         return Semantics(
           button: true,
           child: Pressable(

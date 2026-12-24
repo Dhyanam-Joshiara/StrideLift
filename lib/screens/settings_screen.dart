@@ -46,6 +46,9 @@ import '../services/workout_import.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../services/run_tracker.dart' show RunActivity;
+import '../widgets/auto_pause_sheet.dart';
+import 'run_screen.dart' show runActivityName;
 import '../services/app_icon.dart';
 import '../services/nfc_tags.dart';
 import '../services/quick_tiles.dart';
@@ -572,6 +575,12 @@ class SettingsScreen extends StatelessWidget {
                     () => '${fit.idleMinutes}',
                     (v) => fit.setIdleMinutes(int.parse(v)),
                     rowHint: t.idleSettingHint,
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showAutoPauseSheet(context, runActivityName),
+                    child: _prefRow(gc, PhosphorIconsRegular.pauseCircle, t.apTitle,
+                        Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary), hint: _autoPauseSummary()),
                   ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -1220,6 +1229,7 @@ class SettingsScreen extends StatelessWidget {
         (t.weightHintsSetting, PhosphorIconsRegular.lightbulb),
         (t.partSetting, PhosphorIconsRegular.target),
         (t.idleSetting, PhosphorIconsRegular.clockCountdown),
+        (t.apTitle, PhosphorIconsRegular.pauseCircle),
         (t.countdownSetting, PhosphorIconsRegular.timer),
         (t.keepScreenOn, PhosphorIconsRegular.sun),
         if (HeartStrap.available) (t.hrStrapSetting, PhosphorIconsRegular.heartbeat),
@@ -1365,6 +1375,11 @@ class SettingsScreen extends StatelessWidget {
         }),
       ),
     ));
+  }
+
+  static String _autoPauseSummary() {
+    final on = [for (final a in RunActivity.values) if (fit.autoPauses(a.name)) runActivityName(a)];
+    return on.isEmpty ? t.apOff : t.apFor(on.join(', '));
   }
 
   Widget _choiceRow(

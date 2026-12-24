@@ -107,6 +107,15 @@ class _WorkoutViewScreenState extends State<WorkoutViewScreen> {
             index: 0,
             child: fit.routesOn && s.route != null ? RouteHeroCard(session: s, records: broke) : _Totals(session: s, records: broke),
           ),
+          if (movingAndTotal(s) case final line?) ...[
+            const SizedBox(height: 10),
+            Rise(
+              index: 0,
+              child: Text(line,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
+            ),
+          ],
           const SizedBox(height: 12),
           Rise(index: 1, child: SessionPhotos(s, key: ValueKey(s.date))),
           for (final card in runCards(s)) ...[const SizedBox(height: 12), Rise(index: 1, child: card)],

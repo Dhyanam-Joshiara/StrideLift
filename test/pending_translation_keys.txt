@@ -2536,13 +2536,11 @@ apTitle
 apHint
 apPaused
 apGoOn
-apClockPaused
 apSaidPaused
 apSaidGoing
 apFirst
 apChange
 apGotIt
-apOn
 apOff
 apFor
 apStillTitle
@@ -2550,3 +2548,4 @@ apStillBody
 apChannel
 apChannelWhy
 apMovingTotal
+apFinish

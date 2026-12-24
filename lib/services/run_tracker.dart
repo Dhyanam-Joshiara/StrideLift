@@ -92,6 +92,7 @@ class RunTracker extends ChangeNotifier {
   void Function(IntervalGuide guide)? onStep;
   IntervalGuide? guide;
   bool autoPaused = false;
+  bool everAutoPaused = false;
   bool askStill = false;
   void Function(bool paused)? onAuto;
   void Function()? onStill;
@@ -246,6 +247,7 @@ class RunTracker extends ChangeNotifier {
     _activeMs += from == null ? 0 : math.max(0, at.difference(from).inMilliseconds);
     _since = null;
     autoPaused = true;
+    everAutoPaused = true;
     _stoppedAt = at;
     while (samples.length > 1 && samples.last.seg == _seg && samples.last.time!.isAfter(since)) {
       final gone = samples.removeLast();
@@ -455,6 +457,7 @@ class RunTracker extends ChangeNotifier {
 
   void _clear() {
     autoPaused = false;
+    everAutoPaused = false;
     askStill = false;
     _asked = false;
     _stoppedAt = null;

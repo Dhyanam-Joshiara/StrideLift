@@ -20,6 +20,7 @@ import '../services/voice_coach.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/auto_pause_sheet.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/file_thumb.dart';
 import '../widgets/glass.dart';
@@ -106,6 +107,12 @@ class _RunScreenState extends State<RunScreen> {
       final (text, lang) = runVoice;
       unawaited(VoiceCoach.say(runStepSpoken(guide, text), lang));
     };
+    run.onAuto = (paused) {
+      HapticFeedback.vibrate();
+      final (text, lang) = runVoice;
+      if (fit.voiceCoach) unawaited(VoiceCoach.say(paused ? text.apSaidPaused : text.apSaidGoing, lang));
+    };
+    run.onStill = HapticFeedback.vibrate;
   }
 
   Future<void> _go(Future<RunPermission> Function() action) async {
@@ -270,6 +277,11 @@ class _RunScreenState extends State<RunScreen> {
                                 () => showIntervalSheet(context)),
                           if (_picked == RunActivity.run)
                             _link(gc, PhosphorIconsRegular.path, t.rpTitle, runPlanLine(), fit.goRunPlan),
+                          AutoPauseRow(
+                              activity: _picked,
+                              title: t.apTitle,
+                              detail: t.apHint,
+                              icon: PhosphorIconsRegular.pauseCircle),
                           _link(gc, mobilityIcon(true), t.mobWarm, t.mobFor(runActivityName(_picked)),
                               () => showMobilitySheet(context, SplitDay(sports: [_picked.exerciseId]), warm: true)),
                           _link(gc, PhosphorIconsRegular.chartLineUp, t.formTitle, formZoneText(fit.trainingForm?.zone ?? FormZone.learning).$1,
@@ -402,19 +414,28 @@ class _RunScreenState extends State<RunScreen> {
   Widget _live(GymColors gc) {
     final ride = run.activity == RunActivity.ride;
     final paused = run.phase == RunPhase.paused;
+    final auto = run.autoPaused;
     final waiting = run.samples.isEmpty;
     final (status, tint) = paused
         ? (t.runPaused, gc.warn)
-        : waiting
-            ? (t.runSearching, gc.warn)
-            : run.signalLost || (run.accuracy ?? 0) > RunTracker.maxAccuracy
-                ? (t.runGpsWeak, gc.warn)
-                : (t.runRecording, gc.sage);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        : auto
+            ? (t.apPaused, gc.warn)
+            : waiting
+                ? (t.runSearching, gc.warn)
+                : run.signalLost || (run.accuracy ?? 0) > RunTracker.maxAccuracy
+                    ? (t.runGpsWeak, gc.warn)
+                    : (t.runRecording, gc.sage);
+    final top = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
         Container(width: 9, height: 9, decoration: BoxDecoration(color: tint, shape: BoxShape.circle)),
         const SizedBox(width: 8),
-        Expanded(child: Text(status, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary))),
+        Expanded(
+          child: Semantics(
+            liveRegion: true,
+            child: Text(status,
+                style: AppTheme.f(13, weight: FontWeight.w700, color: auto ? gc.text : gc.textSecondary, height: 1.3)),
+          ),
+        ),
       ]),
       if (_problem != null) ...[const SizedBox(height: 12), _problemCard(gc, _problem!)],
       if (run.recovered) ...[
@@ -432,30 +453,43 @@ class _RunScreenState extends State<RunScreen> {
       ),
       const SizedBox(height: 14),
       Row(children: [
-        _stat(gc, t.runTime, routeClock(run.activeSec)),
+        _stat(gc, auto ? t.runPaused : t.runTime, routeClock(run.activeSec), color: auto ? gc.warn : null),
         const SizedBox(width: 10),
         _stat(gc, ride ? t.runSpeedNow : t.runPaceNow, runPaceText(run.recentSecPerKm, run.activity)),
         const SizedBox(width: 10),
         _stat(gc, ride ? t.runSpeedAvg : t.runPaceAvg, runPaceText(run.secPerKm, run.activity)),
       ]),
       const SizedBox(height: 14),
+      ..._autoCards(gc),
       if (run.guide != null) ...[IntervalBanner(run: run), const SizedBox(height: 14)],
       if (_past case final cap?) ...[
         Text(t.rpCapPassed(runLength(cap)),
             style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
         const SizedBox(height: 14),
       ],
+    ]);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Expanded(
-        child: RepaintBoundary(
-          child: Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
-            child: CustomPaint(
-              painter: LiveRoutePainter(run.samples, count: run.samples.length, color: routeLineColor(gc), head: gc.text),
-              child: const SizedBox.expand(),
+        child: CustomScrollView(slivers: [
+          SliverToBoxAdapter(child: top),
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 110),
+              child: RepaintBoundary(
+                child: Container(
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+                  child: CustomPaint(
+                    painter:
+                        LiveRoutePainter(run.samples, count: run.samples.length, color: routeLineColor(gc), head: gc.text),
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+              ),
             ),
           ),
-        ),
+        ]),
       ),
       const SizedBox(height: 20),
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -472,6 +506,61 @@ class _RunScreenState extends State<RunScreen> {
       ]),
     ]);
   }
+
+  List<Widget> _autoCards(GymColors gc) {
+    if (!run.autoPaused && !run.everAutoPaused) return const [];
+    final text = AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4);
+    if (run.askStill) {
+      return [
+        SoftCard(
+          padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(t.apStillTitle, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
+            const SizedBox(height: 4),
+            Text(t.apStillBody, style: text),
+            const SizedBox(height: 12),
+            GhostButton(label: t.apFinish, icon: PhosphorIconsRegular.stop, onTap: _finish),
+            const SizedBox(height: 8),
+            GhostButton(label: t.apGoOn, icon: PhosphorIconsRegular.play, onTap: run.goNow),
+          ]),
+        ),
+        const SizedBox(height: 14),
+      ];
+    }
+    return [
+      if (run.autoPaused) ...[
+        GhostButton(label: t.apGoOn, icon: PhosphorIconsRegular.play, onTap: run.goNow),
+        const SizedBox(height: 14),
+      ],
+      ListenableBuilder(
+        listenable: fit,
+        builder: (context, _) => fit.autoPauseHintSeen
+            ? const SizedBox()
+            : Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: SoftCard(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Text(t.apFirst, style: text),
+                    Wrap(alignment: WrapAlignment.end, spacing: 4, children: [
+                      _hintAction(gc, t.apChange, () {
+                        fit.seeAutoPauseHint();
+                        showAutoPauseSheet(context, runActivityName);
+                      }),
+                      _hintAction(gc, t.apGotIt, fit.seeAutoPauseHint),
+                    ]),
+                  ]),
+                ),
+              ),
+      ),
+    ];
+  }
+
+  Widget _hintAction(GymColors gc, String label, VoidCallback onTap) => TextButton(
+        onPressed: onTap,
+        style: TextButton.styleFrom(minimumSize: const Size(48, 44)),
+        child: Text(label, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.accent)),
+      );
 
   double? get _past {
     final cap = run.activity == RunActivity.run ? fit.runCap?.cap : null;
@@ -528,7 +617,7 @@ class _RunScreenState extends State<RunScreen> {
         },
       );
 
-  Widget _stat(GymColors gc, String label, String value) => Expanded(
+  Widget _stat(GymColors gc, String label, String value, {Color? color}) => Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(label,
               maxLines: 1,
@@ -540,7 +629,7 @@ class _RunScreenState extends State<RunScreen> {
             alignment: AlignmentDirectional.centerStart,
             child: Text(value,
                 maxLines: 1,
-                style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text)
+                style: AppTheme.f(21, weight: FontWeight.w800, color: color ?? gc.text)
                     .copyWith(fontFeatures: const [ui.FontFeature.tabularFigures()])),
           ),
         ]),

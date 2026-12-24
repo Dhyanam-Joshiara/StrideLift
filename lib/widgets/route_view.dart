@@ -7,6 +7,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/route_track.dart';
 import '../models/workout.dart';
+import '../services/run_tracker.dart' show RunActivity;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -98,6 +99,19 @@ String routeClock(int sec) {
   final h = sec ~/ 3600, m = (sec % 3600) ~/ 60, s = sec % 60;
   final ss = s.toString().padLeft(2, '0');
   return h > 0 ? '$h:${m.toString().padLeft(2, '0')}:$ss' : '$m:$ss';
+}
+
+int? movingSecOf(LoggedSession s) {
+  if (s.exercises.length != 1 || s.exercises.single.sets.length != 1) return null;
+  final id = s.exercises.single.id;
+  if (!RunActivity.values.any((a) => a.exerciseId == id)) return null;
+  final sec = s.exercises.single.sets.single.sec;
+  return sec == null || sec <= 0 || s.durationSec - sec < 2 ? null : sec;
+}
+
+String? movingAndTotal(LoggedSession s) {
+  final moving = movingSecOf(s);
+  return moving == null ? null : t.apMovingTotal(ltr(routeClock(moving)), ltr(routeClock(s.durationSec)));
 }
 
 class RouteShape {

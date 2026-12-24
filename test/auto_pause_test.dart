@@ -2,7 +2,13 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:gymmane/app/gymmane_app.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/screens/run_screen.dart';
+import 'package:gymmane/services/fit_export.dart';
+import 'package:gymmane/services/gpx_file.dart';
+import 'package:gymmane/widgets/route_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/auto_pause.dart';
 import 'package:gymmane/models/interval_plan.dart';
@@ -522,6 +528,134 @@ void main() {
       expect(again.kmSplits.length, 2);
       expect(again.kmSplits[1], closeTo(s.run.kmSplits[1], 4));
     });
+  });
+
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+  }
+
+  Future<void> tapOn(WidgetTester tester, Finder what) async {
+    await tester.ensureVisible(what);
+    await settle(tester);
+    await tester.tap(what);
+    await settle(tester);
+  }
+
+  for (final (size, scale) in [
+    (const Size(320, 640), 1.3),
+    (const Size(320, 640), 1.6),
+    (const Size(360, 780), 1.3),
+    (const Size(393, 852), 1.0),
+  ]) {
+    testWidgets('run pages with the automatic pause fit $size at $scale', (tester) async {
+      tester.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(() {
+        tester.view.reset();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      fit.onboarded = true;
+      fit.gamification = false;
+      final s = Sim();
+      RunTracker.instance = s.run;
+      fit.goRun();
+      await tester.pumpWidget(const GymManeApp());
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+
+      await tester.ensureVisible(find.text(t.apTitle));
+      await settle(tester);
+      await tapOn(tester, find.text(t.apTitle));
+      expect(fit.autoPauses('run'), isFalse);
+      await tapOn(tester, find.text(t.apTitle));
+      expect(fit.autoPauses('run'), isTrue);
+
+      await tapOn(tester, find.bySemanticsLabel(t.runStart));
+      final heard = <bool>[];
+      final said = s.run.onAuto!;
+      s.run.onAuto = (paused) {
+        heard.add(paused);
+        said(paused);
+      };
+      s.move(3, 60);
+      s.stand(60);
+      await settle(tester);
+      expect(heard, [true]);
+      expect(find.text(t.apPaused), findsOneWidget);
+      expect(find.text(t.runPaused), findsOneWidget);
+      expect(find.text(t.apFirst), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tapOn(tester, find.text(t.apChange));
+      expect(fit.autoPauseHintSeen, isTrue);
+      expect(find.text(runActivityName(RunActivity.hike)), findsWidgets);
+      expect(tester.takeException(), isNull);
+      Navigator.of(tester.element(find.text(t.apHint).last)).pop();
+      await settle(tester);
+      expect(find.text(t.apFirst), findsNothing);
+
+      s.stand(1800);
+      await settle(tester);
+      expect(find.text(t.apStillTitle), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tapOn(tester, find.text(t.apGoOn));
+      expect(s.run.autoPaused, isFalse);
+      expect(find.text(t.apPaused), findsNothing);
+
+      s.move(3, 60);
+      s.stand(40);
+      await settle(tester);
+      s.run.pause();
+      await settle(tester);
+      expect(find.text(t.runPaused), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      final saved = fit.saveRun(s.run.result()!);
+      await s.run.discard();
+      fit.openWorkout(saved);
+      await settle(tester);
+      expect(find.text(movingAndTotal(saved)!), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      fit.pushRoute('preferences/training');
+      await settle(tester);
+      tester.takeException();
+      await tester.scrollUntilVisible(find.text(t.apFor('Run, Ride')), 200, scrollable: find.byType(Scrollable).first);
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      await Scrollable.ensureVisible(tester.element(find.text(t.apTitle)), alignment: 0.5);
+      await settle(tester);
+      await tester.tap(find.text(t.apTitle));
+      await settle(tester);
+      expect(find.text(t.apHint), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 10));
+      RunTracker.instance = RunTracker();
+    });
+  }
+
+  test('the result line shows only when moving and total differ', () {
+    final end = DateTime(2026, 5, 4, 8);
+    expect(movingAndTotal(fit.logActivity('outdoor-run', end: end, sec: 1880, km: 5)), isNull);
+    final session = fit.sessions.single..durationSec = 2045;
+    expect(movingAndTotal(session), 'Moving 31:20, total 34:05');
+  });
+
+  test('a paused run exports its moving time to fit files', () async {
+    final s = Sim();
+    await s.start();
+    addTearDown(() => s.run.discard());
+    s.move(3, 300);
+    s.stand(120);
+    s.run.pause();
+    final session = fit.saveRun(s.run.result()!);
+    expect(gpxOf(session), contains('<trkpt'));
+    expect(workoutFit(session).length, greaterThan(100));
   });
 
   test('the choice is saved, in backups, and cleared by reset', () async {
