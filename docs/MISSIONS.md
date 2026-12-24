@@ -129,7 +129,7 @@ Missions and points are saved with your other data and are in backups. The last 
 
 ## Twelve weeks for six made-up people
 
-Made with the real app code. The first three weeks of the month rules (monthly challenge) are included. E is easy, N normal, S a little more. **done** means that the person did it. They did about two out of three. Points include the four weeks before.
+Made with the real app code. E is easy, N normal, S a little more. **done** means that the person did it. They did about two out of three. Points include the four weeks before.
 
 ### Beginner at home
 
