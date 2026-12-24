@@ -487,24 +487,23 @@ void main() {
 
   group('after the app was closed', () {
     late Directory dir;
-    setUp(() async => dir = await Directory.systemTemp.createTemp('autopause'));
+    late FileRunJournal written;
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('autopause');
+      written = FileRunJournal(dir: () async => dir);
+    });
     tearDown(() => dir.delete(recursive: true));
 
     Future<RunTracker> recovered(Sim s, DateTime now) async {
+      await written.read();
       final journal = FileRunJournal(dir: () async => dir);
-      final file = File('${dir.path}/live_run.jsonl');
-      var size = -1;
-      while (!await file.exists() || await file.length() != size) {
-        size = await file.exists() ? await file.length() : -1;
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      }
       final again = RunTracker(source: s.source, journal: journal, now: () => now, notice: (_, _) {});
       await again.recover();
       return again;
     }
 
     test('during an automatic pause', () async {
-      final s = Sim(journal: FileRunJournal(dir: () async => dir));
+      final s = Sim(journal: written);
       await s.start();
       addTearDown(() => s.run.discard());
       s.move(3, 300);
@@ -516,7 +515,7 @@ void main() {
     });
 
     test('after going on again', () async {
-      final s = Sim(journal: FileRunJournal(dir: () async => dir));
+      final s = Sim(journal: written);
       await s.start();
       addTearDown(() => s.run.discard());
       s.move(3, 400);

@@ -160,6 +160,7 @@ Found, but not decided or not solved yet.
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
 | O35 | Limit | Older app versions show 0 for values that 1.9.0 marks as not known | 1.9.0 |
 | O34 | Decision | Everyday foods still missing: aloo tikki, veg sandwich, veg burger, cornflakes, daliya, soup, khakhra, fafda, dahi vada, chole kulche, chowmein, spring roll, manchurian, makhana, dry fruits, rasmalai, mango, banana and strawberry shake, badam milk, lemon tea. Add them? | 1.9.0 |
+| O36 | Open | The first release build of 1.9.0 stopped at a test that read a file too early (`auto_pause_test`), so the release has no APK yet. The app is not affected, the test is fixed on main. The build has to be run again | 1.9.0 |
 | O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
 | O29 | Decision | Open Food Facts likes apps to give a contact email and fill in a short form about their use. Today the app sends only its name, version and public web address | 1.9.0 |
 | O30 | Limit | Android now asks for the camera permission before the first food, run or progress photo too, because the app has a camera screen of its own | 1.9.0 |
