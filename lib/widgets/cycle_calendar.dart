@@ -137,7 +137,7 @@ class _CycleCalendarState extends State<CycleCalendar> {
     final solid = !future && log.loggedBleeding(day);
     final phase = log.phaseOn(day, today: today);
     final pale = !solid && (phase == CyclePhase.period || log.expectedOn(day, today: today));
-    final egg = phase == CyclePhase.ovulation && !solid;
+    final egg = phase == CyclePhase.ovulation;
     final entry = log.days[day];
     final feel = entry != null && (entry.signs.isNotEmpty || entry.note.isNotEmpty);
     final red = cyclePhaseColor(gc, CyclePhase.period);
@@ -148,7 +148,7 @@ class _CycleCalendarState extends State<CycleCalendar> {
             : gc.text;
     final what = [
       if (solid) '${t.cycPeriod}, ${t.cycLogged}' else if (pale) '${t.cycPeriod}, ${t.cycEstimated}',
-      if (!solid && !pale && phase != null) '${cyclePhaseName(phase)}, ${t.cycEstimated}',
+      if (!pale && phase != null && phase != CyclePhase.period) '${cyclePhaseName(phase)}, ${t.cycEstimated}',
       if (entry?.flow case final f?) cycleFlowName(f),
       if (feel) ...[for (final s in CycleSign.values) if (entry.has(s)) cycleSignName(s)],
     ];
