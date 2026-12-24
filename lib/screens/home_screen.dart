@@ -490,7 +490,7 @@ class HomeScreen extends StatelessWidget {
                   ]),
                   const SizedBox(height: 4),
                   Padding(
-                    padding: const EdgeInsets.only(right: 72),
+                    padding: EdgeInsets.only(right: MediaQuery.sizeOf(context).width < 360 ? 0 : 72),
                     child: Text(title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
