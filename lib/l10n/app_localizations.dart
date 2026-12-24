@@ -12134,6 +12134,126 @@ abstract class AppLocalizations {
   /// **'What did you eat?'**
   String get searchFoodsPrompt;
 
+  /// No description provided for @mealLineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try: 2 roti, 1 katori dal'**
+  String get mealLineHint;
+
+  /// No description provided for @mealLineAddAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Add all: {foods}'**
+  String mealLineAddAll(String foods);
+
+  /// No description provided for @mealLineAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add: {foods}'**
+  String mealLineAdd(String foods);
+
+  /// No description provided for @mealLineRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the list before it is saved'**
+  String get mealLineRowHint;
+
+  /// No description provided for @mealLineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and log'**
+  String get mealLineTitle;
+
+  /// No description provided for @mealLineSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved until you tap Log.'**
+  String get mealLineSubtitle;
+
+  /// No description provided for @mealLineLog.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Log 1 food} other{Log {count} foods}}'**
+  String mealLineLog(int count);
+
+  /// No description provided for @mealLineLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 food logged} other{{count} foods logged}}'**
+  String mealLineLogged(int count);
+
+  /// No description provided for @mealLineUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this right?'**
+  String get mealLineUnsure;
+
+  /// No description provided for @mealLineChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get mealLineChange;
+
+  /// No description provided for @mealLineNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found: {words}'**
+  String mealLineNotFound(String words);
+
+  /// No description provided for @mealLineSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get mealLineSearch;
+
+  /// No description provided for @mealLineLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 not found, so it is left out} other{{count} not found, so they are left out}}'**
+  String mealLineLeftOut(int count);
+
+  /// No description provided for @mealLineDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get mealLineDay;
+
+  /// No description provided for @mealLinePickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get mealLinePickDay;
+
+  /// No description provided for @mealLineProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g protein'**
+  String mealLineProtein(String grams);
+
+  /// No description provided for @mealLineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to log.'**
+  String get mealLineEmpty;
+
+  /// No description provided for @mealLineForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget my food choices'**
+  String get mealLineForget;
+
+  /// No description provided for @mealLineForgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed meals go back to the usual matches.'**
+  String get mealLineForgetHint;
+
+  /// No description provided for @mealLineForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Food choices forgotten'**
+  String get mealLineForgot;
+
   /// No description provided for @portionPinch.
   ///
   /// In en, this message translates to:
@@ -24439,6 +24559,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start'**
   String get runStart;
+
+  /// No description provided for @apTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic pause'**
+  String get apTitle;
+
+  /// No description provided for @apHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops the clock when you stand still. Off during timed interval steps.'**
+  String get apHint;
+
+  /// No description provided for @apPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused by itself. Move to go on.'**
+  String get apPaused;
+
+  /// No description provided for @apGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get apGoOn;
+
+  /// No description provided for @apFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get apFinish;
+
+  /// No description provided for @apSaidPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get apSaidPaused;
+
+  /// No description provided for @apSaidGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Going on'**
+  String get apSaidGoing;
+
+  /// No description provided for @apFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'You stood still, so the clock stopped. It starts again when you move.'**
+  String get apFirst;
+
+  /// No description provided for @apChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get apChange;
+
+  /// No description provided for @apGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get apGotIt;
+
+  /// No description provided for @apOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get apOff;
+
+  /// No description provided for @apFor.
+  ///
+  /// In en, this message translates to:
+  /// **'On for {list}'**
+  String apFor(String list);
+
+  /// No description provided for @apStillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still running?'**
+  String get apStillTitle;
+
+  /// No description provided for @apStillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have been standing still for 30 minutes.'**
+  String get apStillBody;
+
+  /// No description provided for @apChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic pause'**
+  String get apChannel;
+
+  /// No description provided for @apChannelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows when a walk or run has paused by itself'**
+  String get apChannelWhy;
+
+  /// No description provided for @apMovingTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving {moving}, total {total}'**
+  String apMovingTotal(String moving, String total);
 
   /// No description provided for @runPause.
   ///

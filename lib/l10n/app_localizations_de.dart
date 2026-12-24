@@ -7092,6 +7092,98 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchFoodsPrompt => 'Was hast du gegessen?';
 
   @override
+  String get mealLineHint => 'Try: 2 roti, 1 katori dal';
+
+  @override
+  String mealLineAddAll(String foods) {
+    return 'Add all: $foods';
+  }
+
+  @override
+  String mealLineAdd(String foods) {
+    return 'Add: $foods';
+  }
+
+  @override
+  String get mealLineRowHint => 'Check the list before it is saved';
+
+  @override
+  String get mealLineTitle => 'Check and log';
+
+  @override
+  String get mealLineSubtitle => 'Nothing is saved until you tap Log.';
+
+  @override
+  String mealLineLog(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Log $count foods',
+      one: 'Log 1 food',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mealLineLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foods logged',
+      one: '1 food logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealLineUnsure => 'Is this right?';
+
+  @override
+  String get mealLineChange => 'Change';
+
+  @override
+  String mealLineNotFound(String words) {
+    return 'Not found: $words';
+  }
+
+  @override
+  String get mealLineSearch => 'Search';
+
+  @override
+  String mealLineLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not found, so they are left out',
+      one: '1 not found, so it is left out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealLineDay => 'Day';
+
+  @override
+  String get mealLinePickDay => 'Pick a date';
+
+  @override
+  String mealLineProtein(String grams) {
+    return '$grams g protein';
+  }
+
+  @override
+  String get mealLineEmpty => 'Nothing left to log.';
+
+  @override
+  String get mealLineForget => 'Forget my food choices';
+
+  @override
+  String get mealLineForgetHint => 'Typed meals go back to the usual matches.';
+
+  @override
+  String get mealLineForgot => 'Food choices forgotten';
+
+  @override
   String portionPinch(int count) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pinches', one: '1 pinch');
     return '$_temp0';
@@ -14206,6 +14298,61 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get runStart => 'Start';
+
+  @override
+  String get apTitle => 'Automatic pause';
+
+  @override
+  String get apHint => 'Stops the clock when you stand still. Off during timed interval steps.';
+
+  @override
+  String get apPaused => 'Paused by itself. Move to go on.';
+
+  @override
+  String get apGoOn => 'Go on';
+
+  @override
+  String get apFinish => 'Finish';
+
+  @override
+  String get apSaidPaused => 'Paused';
+
+  @override
+  String get apSaidGoing => 'Going on';
+
+  @override
+  String get apFirst => 'You stood still, so the clock stopped. It starts again when you move.';
+
+  @override
+  String get apChange => 'Change';
+
+  @override
+  String get apGotIt => 'Got it';
+
+  @override
+  String get apOff => 'Off';
+
+  @override
+  String apFor(String list) {
+    return 'On for $list';
+  }
+
+  @override
+  String get apStillTitle => 'Still running?';
+
+  @override
+  String get apStillBody => 'You have been standing still for 30 minutes.';
+
+  @override
+  String get apChannel => 'Automatic pause';
+
+  @override
+  String get apChannelWhy => 'Shows when a walk or run has paused by itself';
+
+  @override
+  String apMovingTotal(String moving, String total) {
+    return 'Moving $moving, total $total';
+  }
 
   @override
   String get runPause => 'Pause';
