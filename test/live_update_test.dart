@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -25,5 +26,7 @@ void main() {
     expect(find.text('Chest'), findsNothing);
 
     fit.route = 'home';
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 }
