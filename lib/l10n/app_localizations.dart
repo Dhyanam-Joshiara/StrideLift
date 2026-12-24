@@ -25649,7 +25649,7 @@ abstract class AppLocalizations {
   /// No description provided for @cycOvulationRange.
   ///
   /// In en, this message translates to:
-  /// **'perhaps {range}'**
+  /// **'estimated {range}'**
   String cycOvulationRange(String range);
 
   /// No description provided for @cycRange.
@@ -25964,17 +25964,11 @@ abstract class AppLocalizations {
   /// **'About the same in every phase'**
   String get cycPatSame;
 
-  /// No description provided for @cycPatDiff.
-  ///
-  /// In en, this message translates to:
-  /// **'{high} {a}, {low} {b}'**
-  String cycPatDiff(String high, String a, String low, String b);
-
   /// No description provided for @cycPatMostly.
   ///
   /// In en, this message translates to:
-  /// **'Mostly in: {phase}'**
-  String cycPatMostly(String phase);
+  /// **'Mostly in'**
+  String get cycPatMostly;
 
   /// No description provided for @cycPatAny.
   ///
@@ -26033,7 +26027,7 @@ abstract class AppLocalizations {
   /// No description provided for @cycOvulationLong.
   ///
   /// In en, this message translates to:
-  /// **'An egg leaves the ovary, for most people 10 to 16 days before the next period. The app counts back from the expected period and shows five days. The real day can be outside of them.'**
+  /// **'An egg leaves the ovary, for most people 10 to 16 days before the next period. The app counts back from the expected period. The more your cycles vary, the wider the range, and the real day can still be outside of it.'**
   String get cycOvulationLong;
 
   /// No description provided for @cycLutealLong.

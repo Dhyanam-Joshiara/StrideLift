@@ -15233,7 +15233,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String cycOvulationRange(String range) {
-    return 'perhaps $range';
+    return 'estimated $range';
   }
 
   @override
@@ -15420,14 +15420,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cycPatSame => 'About the same in every phase';
 
   @override
-  String cycPatDiff(String high, String a, String low, String b) {
-    return '$high $a, $low $b';
-  }
-
-  @override
-  String cycPatMostly(String phase) {
-    return 'Mostly in: $phase';
-  }
+  String get cycPatMostly => 'Mostly in';
 
   @override
   String get cycPatAny => 'In no phase more than in others';
@@ -15464,7 +15457,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cycOvulationLong =>
-      'An egg leaves the ovary, for most people 10 to 16 days before the next period. The app counts back from the expected period and shows five days. The real day can be outside of them.';
+      'An egg leaves the ovary, for most people 10 to 16 days before the next period. The app counts back from the expected period. The more your cycles vary, the wider the range, and the real day can still be outside of it.';
 
   @override
   String get cycLutealLong =>

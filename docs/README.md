@@ -14,6 +14,9 @@
 | [`WEIGHT_HINTS.md`](WEIGHT_HINTS.md) | How the app suggests the next weight |
 | [`MOOD_AND_SLEEP.md`](MOOD_AND_SLEEP.md) | What each face asks, and the colours of the scale |
 | [`LIFESTYLE.md`](LIFESTYLE.md) | The private notes on alcohol, smoking and more |
+| [`CYCLE.md`](CYCLE.md) | The period log: phases, estimates, limits and sources |
+| [`RECOVERY.md`](RECOVERY.md) | What the app asks after a workout, and how the recovery chart works |
+| [`GOALS.md`](GOALS.md) | Goal dates, and how "beat your last time" compares |
 | [`MUSCLE_PARTS.md`](MUSCLE_PARTS.md) | Which exercise counts for which part of a muscle |
 | [`ONE_LINE_MEALS.md`](ONE_LINE_MEALS.md) | What the app understands when you type a whole meal |
 | [`REPORTS.md`](REPORTS.md) | Weekly, monthly and 3 to 12 month reports |

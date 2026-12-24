@@ -77,14 +77,14 @@ Asked for on 24 December 2026.
 | # | Wish | Status |
 |---|---|---|
 | 1 | See on the muscle picture which part of a muscle is worked, not only as text ([all parts](MUSCLE_PARTS.md)) | Built: 29 areas on both bodies, with a list of worked and unworked parts. Waiting for the full test |
-| 2 | After the same part three times in a day, suggest another part. Check why the app stayed silent | Being built |
+| 2 | After the same part three times in a day, suggest another part. Check why the app stayed silent | Built. It stayed silent because the tip stood below the edge of a normal phone screen, and because it looked at one workout at a time. Waiting for the full test |
 | 3 | A real woman's body for women, so they are comfortable and see their own muscles | Built: a new woman's body everywhere in the app. The 473 exercise drawings still show men, see O39 |
-| 4 | Period log with all phases (period, follicular, ovulation, luteal) | Being built |
+| 4 | Period log with all phases (period, follicular, ovulation, luteal) ([how](CYCLE.md)) | Built, waiting for the full test |
 | 5 | Lifestyle block: alcohol, cigarettes, weed, masturbation ([how](LIFESTYLE.md)) | Built, waiting for the full test |
 | 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear ([all answers](MOOD_AND_SLEEP.md)) | Built, waiting for the full test |
-| 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming | Being built |
+| 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming ([how](RECOVERY.md)) | Built, waiting for the full test |
 | 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
-| 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time first, the others after points 2, 6 and 7, because they use those answers |
+| 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time are built ([how](GOALS.md)). The other five are being built |
 | 10 | A better design | A today's look sharpened, B one thing now, C race day are drawn. The owner asked for more, about hybrid athletes and with more icons: D plate and track, E line map, F scoreboard and 39 own icons are ready. Waiting for the owner's pick |
 
 ## Version 1.9.0: published
@@ -118,6 +118,10 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | Lifestyle, cycle, written notes and own words never go to the watch. A test stops new kinds of data until somebody decides | A screen on the wrist is seen by others |
+| 24 Dec 2026 | Help numbers are for India, open the dialler and never call by themselves. Only numbers an official page confirms | A wrong number would be worse than none |
+| 24 Dec 2026 | At most one line per exercise: a missing part comes before "ahead of last time" | The sets must stay visible |
+| 24 Dec 2026 | On tired or painful days nothing compares you with last time | No pressure when the body needs rest |
 | 24 Dec 2026 | The scale from 1 to 5 goes from red to green, with a different face and a word on each step | Everyone understands it, and it works without colour |
 | 24 Dec 2026 | Lifestyle compares sleep and mood only after 8 days on each side. Masturbation is only noted | Fewer days are chance, and there is nothing to judge |
 | 24 Dec 2026 | Cycle, lifestyle and their notes never appear in shared pictures, reports, the plan text for an AI, Health Connect or notifications | They are the most private things in the app |
@@ -183,8 +187,10 @@ Found, but not decided or not solved yet.
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
 | O39 | Decision | The 473 exercise drawings show men. A woman's version means drawing each one again by hand. Start with the 50 most used? | 1.10.0 |
 | O40 | Change | The same part is called "Top of the back" in one place and "Upper back" in another | 1.10.0 |
-| O37 | Check | No health facts and no help numbers in Lifestyle and mood yet, because the official pages could not be opened while building | 1.10.0 |
-| O38 | Change | A logged mood can be changed but not deleted | 1.10.0 |
+| O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
+| O42 | Limit | Goal dates: with simulated people about 1 range in 4 was wrong. The app says "an estimate, not a promise" | 1.10.0 |
+| O43 | Check | On a real phone: opening the dialler with a help number, the reminders for recovery and period, the voice against the last run | 1.10.0 |
+| O44 | Change | "Normal" is cut off in the recovery settings with the largest text. Choosing only "Lower back" gives a workout with one exercise | 1.10.0 |
 | O35 | Limit | Older app versions show 0 for values that 1.9.0 marks as not known | 1.9.0 |
 | O34 | Decision | Everyday foods still missing: aloo tikki, veg sandwich, veg burger, cornflakes, daliya, soup, khakhra, fafda, dahi vada, chole kulche, chowmein, spring roll, manchurian, makhana, dry fruits, rasmalai, mango, banana and strawberry shake, badam milk, lemon tea. Add them? | 1.9.0 |
 | O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
