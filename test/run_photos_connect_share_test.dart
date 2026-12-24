@@ -239,7 +239,9 @@ void main() {
       expect(files(), 1);
       await p.take(run);
       p.discard(run.startedAt, keep: false);
-      await pumpEventQueue();
+      for (var i = 0; i < 100 && files() > 1; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
       expect(fit.moments, hasLength(1));
       expect(files(), 1);
       await run.discard();
