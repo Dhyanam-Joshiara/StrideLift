@@ -80,7 +80,7 @@ class MissionCard extends StatelessWidget {
                           onTap: fit.showMissions);
                     },
                     child: SizedBox.square(
-                        dimension: 48, child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary)),
+                        dimension: 48, child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textSecondary)),
                   ),
                 ),
               ]),
@@ -288,7 +288,7 @@ class MissionSheet extends StatelessWidget {
                   Expanded(
                     child: Text(exerciseName(pick), style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
                   ),
-                  Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                  Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textSecondary),
                 ]),
               ),
             ],
@@ -313,7 +313,7 @@ class MissionSheet extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: Text(t.misSwapped,
-                    textAlign: TextAlign.center, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary)),
+                    textAlign: TextAlign.center, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ),
           ]);
         },

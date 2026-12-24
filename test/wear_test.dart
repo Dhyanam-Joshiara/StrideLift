@@ -94,7 +94,7 @@ const _onWatch = {
   'place', 'places', 'planExtras', 'planId', 'planMoves', 'plateBar', 'profile', 'progress', 'quickPass', 'recovery',
   'recoverySpeed', 'repHold', 'repsOnly', 'repsOnlyOff', 'rest', 'restGlow', 'rotation', 'rotationIds',
   'rotationNext', 'rotationRest', 'routeColor', 'routeStyle', 'routes', 'routines', 'rpe', 'runPlan', 'running',
-  'savedPlans', 'sessions', 'showFocus', 'showRecs', 'showRoutineRow', 'showWeek', 'sideRest', 'split', 'stacks',
+  'savedPlans', 'sessions', 'showFocus', 'showRecs', 'showRoutineRow', 'showWeek', 'sideRest', 'soreness', 'split', 'stacks',
   'stepKg', 'stepLb', 'strapId', 'strapName', 'streakGoal', 'textSize', 'theme', 'toastSound', 'trainAgain',
   'trainAt', 'trainSmart', 'training', 'typeNum', 'units', 'voice', 'voiceLang', 'wGlass', 'wOpacity', 'warmup',
   'warmupRamp', 'wearHeart', 'weekStart', 'weeklyPlan', 'wellness',
