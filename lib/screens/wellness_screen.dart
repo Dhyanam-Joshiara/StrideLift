@@ -199,6 +199,7 @@ class WellnessScreen extends StatelessWidget {
             ]),
           ),
           const SizedBox(width: 10),
+          const SizedBox(width: 10),
           Text(hoursText(e.hours), style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
           const SizedBox(width: 8),
           Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
