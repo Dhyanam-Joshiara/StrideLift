@@ -306,6 +306,9 @@ void main() {
     await open(tester);
     showAddFoodSheet(ctx(tester), Meal.lunch);
     await settle(tester);
+    expect(find.textContaining(t.packWaitDamaged), findsNothing, reason: 'folded until opened');
+    await tester.tap(find.textContaining(t.packWaitTitle.toUpperCase()));
+    await settle(tester);
     for (final x in [t.packWaitOffline, t.packWaitDamaged, t.packWaitUnknown, t.packWaitMany]) {
       expect(find.text('${t.nutritionToday} · $x'), findsOneWidget, reason: x);
     }
