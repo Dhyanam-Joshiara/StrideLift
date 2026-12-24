@@ -74,7 +74,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 | # | Wish | Status |
 |---|---|---|
-| 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2) | In progress |
+| 1 | Type a meal in one line: "2 roti, 1 katori dal, curd" becomes a list to check and save (idea I2, [how](ONE_LINE_MEALS.md)) | Built. A few wrong matches are being fixed |
 | 2 | Auto-pause for walks and runs, with a switch (idea I3, [how](AUTO_PAUSE.md)) | Built. Tested with made-up tracks only, needs a real run |
 | 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4) | In progress |
 
@@ -82,6 +82,8 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | In a typed meal, an unsure match is marked "Is this right?" and an unknown word is shown as not found | A guess that looks certain would spoil the diary |
+| 24 Dec 2026 | In a typed meal, a number from 20 up without a unit means grams | Nobody eats 200 pieces of paneer |
 | 24 Dec 2026 | The barcode scanner uses only free, open parts, works on phones without Google services, and sends nothing but the barcode to Open Food Facts | The app stays free, open and private |
 | 24 Dec 2026 | A typed meal always shows the list first, nothing is logged before a tap | A wrong match must be easy to correct |
 | 24 Dec 2026 | Auto-pause is on for runs and rides, off for walks and hikes, with a switch for each | Weak GPS can mistake a slow walk for standing still |
