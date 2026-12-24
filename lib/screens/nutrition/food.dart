@@ -1881,7 +1881,7 @@ Macros _macrosOf(
 }
 
 Future<void> showQuickAddSheet(BuildContext context, Meal meal, {AiFoodPick? pick}) =>
-    _sheet<void>(context, (_) => _QuickAddSheet(meal: meal, pick: pick));
+    _sheet<void>(context, (_) => _QuickAddSheet(meal: meal, pick: pick), keep: true);
 
 Future<void> showScannerInfo(BuildContext context) => _sheet<void>(context, (sheet) {
       final gc = sheet.gc;
@@ -1982,8 +1982,27 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
     setState(() => _per100 = on);
   }
 
+  Future<void> _log() async {
+    var macros = _macrosOf(_kcal, _p, _c, _f);
+    var grams = 0.0;
+    if (_per100) {
+      grams = _read(_amount) * (fit.isLb ? _ozOf(false) : 1);
+      macros = grams > 0 ? macros * (grams / 100) : Macros.zero;
+    }
+    if (!await _sureAmount(context, grams: grams, kcal: macros.kcal) || !mounted) return;
+    final e = fit.logQuick(_name.text, macros, meal: _meal);
+    if (e == null) {
+      HapticFeedback.heavyImpact();
+      return;
+    }
+    Navigator.of(context).pop();
+    _loggedToast(context, e);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_name, _kcal, _p, _c, _f, _amount], read: () => [for (final c in [_name, _kcal, _p, _c, _f, _amount]) c.text].join('|'), onSave: _log, child: _form(context));
+
+  Widget _form(BuildContext context) {
     return _sheetFrame(context, [
       SheetTitle(t.quickAdd, subtitle: t.quickAddHint),
       const SizedBox(height: 18),
@@ -1994,10 +2013,16 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
           child: Text(_per100 ? t.per100(_unitOf(false)).toUpperCase() : t.perServing,
               style: AppTheme.f(10.5, weight: FontWeight.w700, color: context.gc.textTertiary, letterSpacing: 1.4)),
         ),
-        SegToggle([
-          SegOption(t.perServingShort, !_per100, () => _setPer100(false)),
-          SegOption('100 ${_unitOf(false)}', _per100, () => _setPer100(true)),
-        ], hPad: 11, vPad: 5, fontSize: 11.5),
+        Flexible(
+          flex: 2,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SegToggle([
+              SegOption(t.perServingShort, !_per100, () => _setPer100(false)),
+              SegOption('100 ${_unitOf(false)}', _per100, () => _setPer100(true)),
+            ], hPad: 11, vPad: 5, fontSize: 11.5),
+          ),
+        ),
       ]),
       const SizedBox(height: 8),
       _MacroInputs(kcal: _kcal, protein: _p, carbs: _c, fat: _f),
@@ -2019,25 +2044,7 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
       const SizedBox(height: 12),
       _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)),
       const SizedBox(height: 18),
-      PrimaryButton(
-        label: t.logFood,
-        onTap: () async {
-          var macros = _macrosOf(_kcal, _p, _c, _f);
-          var grams = 0.0;
-          if (_per100) {
-            grams = _read(_amount) * (fit.isLb ? _ozOf(false) : 1);
-            macros = grams > 0 ? macros * (grams / 100) : Macros.zero;
-          }
-          if (!await _sureAmount(context, grams: grams, kcal: macros.kcal) || !context.mounted) return;
-          final e = fit.logQuick(_name.text, macros, meal: _meal);
-          if (e == null) {
-            HapticFeedback.heavyImpact();
-            return;
-          }
-          Navigator.of(context).pop();
-          _loggedToast(context, e);
-        },
-      ),
+      PrimaryButton(label: t.logFood, onTap: _log),
     ]);
   }
 }
@@ -2086,7 +2093,7 @@ Future<FoodItem?> showFoodEditor(
   AiFoodPick? pick,
 }) =>
     _sheet<FoodItem?>(
-        context, (_) => _FoodEditor(food: food, from: from, meal: meal, asShake: asShake, name: name, pick: pick));
+        context, (_) => _FoodEditor(food: food, from: from, meal: meal, asShake: asShake, name: name, pick: pick), keep: true);
 
 class _PhotoChoice extends StatelessWidget {
   const _PhotoChoice({
@@ -2572,7 +2579,9 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_name, _serving, _grams, _kcal, _p, _c, _f, _fi, _su, _na, _chol, _sat, _trans, _mono, _poly, _fe, _ka], read: () => [_photo, for (final c in [_name, _serving, _grams, _kcal, _p, _c, _f, _fi, _su, _na, _chol, _sat, _trans, _mono, _poly, _fe, _ka]) c.text].join('|'), onSave: _save, canSave: () => _name.text.trim().isNotEmpty, child: _form(context));
+
+  Widget _form(BuildContext context) {
     final gc = context.gc;
     return _sheetFrame(context, [
       SheetTitle(widget.food != null
@@ -2672,10 +2681,16 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           child: Text(_per100 ? t.per100(_unitOf(_liquid)).toUpperCase() : t.perServing,
               style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
         ),
-        SegToggle([
-          SegOption(t.perServingShort, !_per100, () => _setPer100(false)),
-          SegOption('100 ${_unitOf(_liquid)}', _per100, () => _setPer100(true)),
-        ], hPad: 11, vPad: 5, fontSize: 11.5),
+        Flexible(
+          flex: 2,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SegToggle([
+              SegOption(t.perServingShort, !_per100, () => _setPer100(false)),
+              SegOption('100 ${_unitOf(_liquid)}', _per100, () => _setPer100(true)),
+            ], hPad: 11, vPad: 5, fontSize: 11.5),
+          ),
+        ),
       ]),
       const SizedBox(height: 8),
       _MacroInputs(kcal: _kcal, protein: _p, carbs: _c, fat: _f),

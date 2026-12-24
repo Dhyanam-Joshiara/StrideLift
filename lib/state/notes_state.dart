@@ -281,6 +281,8 @@ mixin NotesState on FitCore, LibraryState {
     pushRoute('note-edit');
   }
 
+  bool Function()? noteBack;
+
   void closeNoteEditor() {
     editingNoteId = null;
     popRoute();

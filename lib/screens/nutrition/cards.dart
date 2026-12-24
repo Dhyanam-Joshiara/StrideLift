@@ -1551,6 +1551,7 @@ Future<void> showSupplementEditor(BuildContext context, {Supplement? supp, Strin
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      keep: true,
       builder: (_) => _SupplementEditor(supp: supp, name: name),
     );
 
@@ -1742,7 +1743,9 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_name, _amount, _stock], read: () => [_photo, _name.text, _amount.text, _stock.text].join('|'), onSave: _save, canSave: () => _name.text.trim().isNotEmpty, child: _form(context));
+
+  Widget _form(BuildContext context) {
     final gc = context.gc;
     Widget option(String photo) {
       final selected = photo == _photo;

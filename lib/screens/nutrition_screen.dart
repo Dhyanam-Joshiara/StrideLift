@@ -40,6 +40,7 @@ import '../widgets/tour_target.dart';
 import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/keep_typed.dart';
 import '../widgets/weight_check.dart' show looksRight;
 import '../widgets/when_row.dart';
 import '../services/file_share.dart';
@@ -682,8 +683,9 @@ Widget _sheetSlivers(BuildContext context, List<Widget> slivers, {double heightF
   );
 }
 
-Future<T?> _sheet<T>(BuildContext context, WidgetBuilder builder) => showAppSheet<T>(
+Future<T?> _sheet<T>(BuildContext context, WidgetBuilder builder, {bool keep = false}) => showAppSheet<T>(
       context: context,
+      keep: keep,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (sheet) => _LiveSheet(builder: builder),

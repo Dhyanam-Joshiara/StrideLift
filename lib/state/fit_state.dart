@@ -1883,6 +1883,7 @@ class FitState extends FitCore
 
   bool handleBack() {
     if (route == 'plan' && (planBack?.call() ?? false)) return true;
+    if (route == 'note-edit' && (noteBack?.call() ?? false)) return true;
     switch (route) {
       case 'exercise-detail':
         closeExerciseDetail();

@@ -70,6 +70,7 @@ class _MemoRow extends StatelessWidget {
 
 Future<void> showMemoSheet(BuildContext context, Meal meal) => showAppSheet<void>(
       context: context,
+      keep: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => MemoSheet(meal: meal, day: fit.nutritionDay),
@@ -131,8 +132,16 @@ class _MemoSheetState extends State<MemoSheet> {
     if (picked != null && mounted) setState(() => _minute = picked.hour * 60 + picked.minute);
   }
 
+  void _save() {
+    _saved = true;
+    fit.saveMemo(widget.day, widget.meal, photo: _photo, note: _note.text, minute: _minute);
+    Navigator.of(context).pop();
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_note], read: () => '$_photo|${_note.text}', onSave: _save, child: _form(context));
+
+  Widget _form(BuildContext context) {
     final gc = context.gc;
     final image = _memoImage(_photo, 160);
     return AppSheet(children: [
@@ -183,14 +192,7 @@ class _MemoSheetState extends State<MemoSheet> {
         ),
       ),
       const SizedBox(height: 16),
-      PrimaryButton(
-        label: t.save,
-        onTap: () {
-          _saved = true;
-          fit.saveMemo(widget.day, widget.meal, photo: _photo, note: _note.text, minute: _minute);
-          Navigator.of(context).pop();
-        },
-      ),
+      PrimaryButton(label: t.save, onTap: _save),
       if (_old != null)
         Center(
           child: LinkButton(t.memoDelete, color: gc.danger, onTap: () async {

@@ -17,6 +17,7 @@ import '../widgets/recovery_art.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/keep_typed.dart';
 import '../widgets/when_row.dart';
 import 'recovery_player.dart';
 
@@ -396,6 +397,7 @@ Future<void> showRecoverySheet(BuildContext context, String kind, {RecoveryEntry
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
+    keep: true,
     builder: (_) => _RecoverySheet(kind: live?.kind ?? kind, entry: entry),
   );
 }
@@ -736,7 +738,9 @@ class _RecoverySheetState extends State<_RecoverySheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_note], read: () => _mode == _Mode.setup ? _note.text : widget.entry?.note ?? '', child: _page(context));
+
+  Widget _page(BuildContext context) {
     final gc = context.gc;
     final body = switch (_mode) {
       _Mode.setup => _setup(gc),

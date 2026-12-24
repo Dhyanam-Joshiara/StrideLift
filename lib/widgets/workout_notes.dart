@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
+import 'keep_typed.dart';
 
 class WorkoutNoteStrip extends StatelessWidget {
   const WorkoutNoteStrip({super.key, required this.exerciseId, this.slot, this.onDark = false});
@@ -199,6 +200,7 @@ Future<void> showWorkoutNoteEditor(BuildContext context, String exerciseId, {Gym
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      keep: true,
       builder: (_) => _WorkoutNoteEditor(exerciseId: exerciseId, note: note),
     );
 
@@ -298,7 +300,9 @@ class _WorkoutNoteEditorState extends State<_WorkoutNoteEditor> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_text], read: () => _text.text, onSave: _save, canSave: () => _text.text.trim().isNotEmpty, child: _form(context));
+
+  Widget _form(BuildContext context) {
     final gc = context.gc;
     return _sheetBox(context, [
       SheetTitle(widget.note == null ? t.newNote : t.editNote, subtitle: _exerciseTitle(widget.exerciseId)),

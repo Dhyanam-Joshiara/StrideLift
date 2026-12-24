@@ -42,6 +42,7 @@ import '../widgets/set_kind.dart';
 import '../widgets/strength_level_card.dart';
 import '../widgets/tour_target.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/keep_typed.dart';
 import 'nutrition_screen.dart' show InsightCard;
 import 'session_photos.dart';
 import 'share_sheet.dart';
@@ -954,6 +955,7 @@ void showLogBodyweightSheet(BuildContext context, {DateTime? day}) {
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,
+    keep: true,
     builder: (_) => _LogBodyweightSheet(start: start, day: day),
   );
 }
@@ -2940,7 +2942,9 @@ class _LogBodyweightSheetState extends State<_LogBodyweightSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(watch: [_note], read: () => _note.text, onSave: _save, child: _form(context));
+
+  Widget _form(BuildContext context) {
     final gc = context.gc;
     final big = AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1.1);
     return AppSheet(children: [
