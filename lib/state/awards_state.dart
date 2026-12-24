@@ -650,6 +650,8 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
       awards[id.name] = DateTime.now();
       if (!gamification) {
         awardsSeen.add(id.name);
+      } else if (!silent && !_didSomething) {
+        awardsSeen.add(id.name);
       } else if (!silent) {
         pendingAwards.add(id);
       }
@@ -678,7 +680,23 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
 
   DateTime? partyDay;
 
-  bool get partyDue => partyDay != todayDate() && pendingAwards.any((id) => id != AwardId.firstStep);
+  bool wonToday(AwardId id) {
+    final at = awards[id.name];
+    return at == null || dayOf(at) == todayDate();
+  }
+
+  bool get partyDue => partyDay != todayDate() && pendingAwards.any((id) => id != AwardId.firstStep && wonToday(id));
+
+  bool get _didSomething =>
+      sessions.isNotEmpty ||
+      foodLog.isNotEmpty ||
+      waterLog.isNotEmpty ||
+      sleepLog.isNotEmpty ||
+      moods.isNotEmpty ||
+      recovery.isNotEmpty ||
+      measures.isNotEmpty ||
+      shots.isNotEmpty ||
+      bodyweight.length > 1;
 
   void markParty() {
     partyDay = todayDate();

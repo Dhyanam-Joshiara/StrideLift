@@ -503,7 +503,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   AwardId? get _bigMedal =>
-      fit.pendingAwards.where((id) => id != AwardId.firstStep).firstOrNull ?? fit.nextCelebration;
+      fit.pendingAwards.where((id) => id != AwardId.firstStep && fit.wonToday(id)).firstOrNull ?? fit.nextCelebration;
 
   void _tellMedals() {
     final ids = List.of(fit.pendingAwards);

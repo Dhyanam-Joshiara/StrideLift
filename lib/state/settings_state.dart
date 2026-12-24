@@ -396,7 +396,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   void completeOnboarding() {
     onboarded = true;
-    refreshAwards();
+    refreshAwards(silent: true);
     persistNow();
     notifyListeners();
   }

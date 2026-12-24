@@ -373,6 +373,37 @@ void main() {
       await tester.pump(const Duration(seconds: 10));
     });
   });
+
+  group('medals', () {
+    test('finishing the start earns quiet medals only', () {
+      fit.gamification = true;
+      fit.onboarded = false;
+      fit.updateProfile(weightDelta: -10);
+      fit.addBodyweight(65);
+      fit.completeOnboarding();
+      expect(fit.awardCount, greaterThan(0));
+      expect(fit.pendingAwards, isEmpty);
+      expect(fit.nextCelebration, isNull);
+      expect(fit.partyDue, isFalse);
+    });
+
+    test('nothing is praised before something was done', () {
+      fit.gamification = true;
+      fit.refreshAwards();
+      expect(fit.pendingAwards, isEmpty);
+      fit.logActivity('yoga', end: DateTime.now(), sec: 1800);
+      expect(fit.pendingAwards, isNotEmpty);
+      expect(fit.partyDue, isTrue);
+    });
+
+    test('a medal from days ago does not fill the screen', () {
+      fit.gamification = true;
+      fit.pendingAwards.add(AwardId.firstWorkout);
+      fit.awards[AwardId.firstWorkout.name] = DateTime.now().subtract(const Duration(days: 3));
+      expect(fit.partyDue, isFalse);
+      expect(fit.nextCelebration, AwardId.firstWorkout, reason: 'it is still told in a small message');
+    });
+  });
 }
 
 class _Held extends StatelessWidget {
