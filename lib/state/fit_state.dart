@@ -57,9 +57,11 @@ import '../models/beat_last.dart';
 import '../models/best_efforts.dart';
 import '../models/goal_date.dart';
 import '../models/run_details.dart';
+import '../models/run_fuel.dart';
 import '../models/run_plan.dart';
 import '../models/run_rival.dart';
 import '../models/split.dart';
+import '../models/usual_meal.dart';
 import '../models/wellness.dart';
 import '../models/workout.dart';
 import '../services/guide.dart';
@@ -121,6 +123,7 @@ part 'nutrition_state.dart';
 part 'pack_state.dart';
 part 'patterns_state.dart';
 part 'places_state.dart';
+part 'plate_state.dart';
 part 'play_state.dart';
 part 'ready_state.dart';
 part 'recovery_state.dart';
@@ -141,7 +144,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState {
+    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, PlateState {
   FitState() {
     setLoad = loadOf;
   }
@@ -300,6 +303,7 @@ class FitState extends FitCore
       loadCare(data['care']);
       loadCycle(data['cycle']);
       loadEvening(data['evening']);
+      loadPlate(data['plate']);
       loadPlay(data['play']);
       runPlan = IntervalPlan.fromJson(data['runPlan']);
       loadRunning(data['running']);
@@ -906,6 +910,7 @@ class FitState extends FitCore
         'care': careJson(),
         'cycle': ?cycleJson(),
         'evening': ?eveningJson(),
+        'plate': ?plateJson(),
         'play': ?playJson(),
         'split': ?splitJson(),
         'parts': ?partsJson(),
@@ -1007,6 +1012,7 @@ class FitState extends FitCore
     loadCare(null);
     loadCycle(null);
     loadEvening(null);
+    loadPlate(null);
     syncEveningReminder();
     loadPlay(null);
     runPlan = null;
@@ -1274,6 +1280,7 @@ class FitState extends FitCore
     loadCare(map['care']);
     loadCycle(map['cycle']);
     loadEvening(map['evening']);
+    loadPlate(map['plate']);
     loadPlay(map['play']);
     runPlan = IntervalPlan.fromJson(map['runPlan']);
     loadRunning(map['running']);
