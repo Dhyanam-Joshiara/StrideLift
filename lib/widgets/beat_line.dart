@@ -83,10 +83,10 @@ class BeatLine extends StatelessWidget {
           final both = TextSpan(children: [main, TextSpan(text: ' · $then', style: quiet)]);
           final painter = TextPainter(
               text: both, textDirection: Directionality.of(context), textScaler: MediaQuery.textScalerOf(context), maxLines: 1)
-            ..layout(maxWidth: box.maxWidth);
+            ..layout(maxWidth: box.maxWidth * 0.94);
           final fits = !painter.didExceedMaxLines;
           painter.dispose();
-          return Text.rich(fits ? both : main);
+          return fits ? Text.rich(both, maxLines: 1, overflow: TextOverflow.ellipsis) : Text.rich(main);
         }),
       ),
     ]);
