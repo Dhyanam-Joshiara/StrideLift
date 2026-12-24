@@ -100,7 +100,8 @@ List<String> silentMistakes(LineBook book, String raw) {
         .replaceAll(RegExp(r'\[[^\]]*\]\s*[^:]*:'), ' ')
         .replaceAll(RegExp(r'(?<![^\s,;])\d{1,2}[\).](?=\s)'), ' ')
         .replaceAll(RegExp(r'\b(less|kam|extra|zyada)\s+(sugar|cheeni|ghee|mirch)\b'), ' ')
-        .replaceAll(RegExp(r'\d+ \d/\d|\d*[½¼¾]'), ' ');
+        .replaceAll(RegExp(r'\d+ \d/\d|\d*[½¼¾]'), ' ')
+        .replaceAll(RegExp(r'\b1\s+(?=[a-z]+\s+\d+\s*(ml|g)\b)'), ' ');
     final named = {for (final i in items) ...i.key.split(' ')};
     final ids = [for (final m in matches) if (m.found) m.ids.first];
     for (final word in text.split(RegExp(r'[^\p{L}\p{M}]+', unicode: true))) {
