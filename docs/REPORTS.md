@@ -39,7 +39,7 @@ The app stays silent for a period with almost no data:
 
 - Workouts and time, compared with the whole month before. The comparison is left out if you started logging partway through that month.
 - Runs and distance.
-- Weeks in a row: weeks with at least one workout, counted back from the end of the period.
+- Weeks in a row: the same count as on Home, taken at the end of the period. Weeks with a workout or a check-in count; a rest pass or a week off (illness, travel, injury) keeps the count going without adding to it. The report says when a rest pass was used.
 - Best improvement: the exercise whose best single lift grew the most (in percent) compared with the month before.
 - Favourite muscles: the three muscles with the most working sets.
 - Weight: first and last entry of the month. Only with two or more entries.
@@ -75,7 +75,10 @@ The app stays silent for a period with almost no data:
 - Weight is never shown if you switched the weight tracker off, or told My plan about an eating disorder.
 - Food days are never shown if you told My plan about an eating disorder or switched food off. Calories are never shown in any report.
 - Medals are left out if you switched medals off.
-- When numbers went down, the report says it was a quieter time. That is all.
+- Month report: with fewer workouts than the month before it says it was a quieter month.
+- 3 months and more: "The last weeks were quieter than the first" only when the last 28 days had at least a quarter fewer workouts than the first 28, also after leaving out the weakest week, light weeks and weeks with a day off for illness, travel or injury. A smaller drop only gets "Some weeks were calmer than others".
+- These words come after the results, never first. If a lift or your pace improved, only the neutral line is shown.
+- In the monthly bars, a last month that is not over is drawn pale and labelled "not full yet".
 - The share picture never includes body weight or sleep.
 
 ## Limits

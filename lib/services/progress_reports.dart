@@ -124,7 +124,8 @@ class ProgressReports extends ChangeNotifier {
           lifts: lifts,
           runKm: km,
           runSec: sec,
-          timedKm: timedKm));
+          timedKm: timedKm,
+          light: s.deload));
     }
     final sleepDays = {for (final e in fit.sleepLog) e.day};
     return ReportLog(
@@ -135,6 +136,9 @@ class ProgressReports extends ChangeNotifier {
       },
       food: mayShowFood ? {for (final e in fit.foodLog) dayOf(e.at)} : const {},
       other: {for (final m in fit.moods) m.day},
+      checkins: fit.checkinDays,
+      excused: fit.excusedDays,
+      passCap: fit.restPassCapOn,
       medals: fit.gamification
           ? [
               for (final id in AwardId.values)

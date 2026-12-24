@@ -2423,3 +2423,9 @@ bkNoSpace
 bkNoSpaceHint
 importUnchanged
 alarmKept
+repPassUsed
+repCalm
+repNotFull
+recapInKicker
+recapFreshIn
+recapForgotIn

@@ -49,16 +49,20 @@ mixin StreakState on FitCore, StatsState, SettingsState {
         for (final d in {..._byDay.keys, ..._checkinDays})
           if (!d.isAfter(today)) weekStartOf(d),
       };
-      final excused = <DateTime>{};
-      for (final e in daysOff.entries) {
-        if (!excusedReasons.contains(e.value)) continue;
-        final p = e.key.split('-').map(int.tryParse).toList();
-        if (p.length != 3 || p.contains(null)) continue;
-        excused.add(weekStartOf(DateTime(p[0]!, p[1]!, p[2]!)));
-      }
+      final excused = {for (final d in excusedDays) weekStartOf(d)};
       return computeWeekStreak(trained: trained, excused: excused, current: weekStartDate, capOn: _capOn);
     }, (today, weekStartDay, Object.hashAll(restPassLog)));
   }
+
+  Set<DateTime> get excusedDays => {
+        for (final e in daysOff.entries)
+          if (excusedReasons.contains(e.value))
+            if (DateTime.tryParse(e.key) case final d?) dayOf(d),
+      };
+
+  Set<DateTime> get checkinDays => {..._checkinDays};
+
+  int restPassCapOn(DateTime week) => _capOn(week);
 
   int get shownStreak => streakWeeks ? weekStreak.current : currentStreak;
 

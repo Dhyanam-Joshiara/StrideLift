@@ -1,8 +1,12 @@
+import 'week_streak.dart';
+
 enum ProgressKind { weekly, monthly, milestone }
 
 class ReportWorkout {
   const ReportWorkout(this.day,
-      {this.seconds = 0, this.muscles = const {}, this.lifts = const {}, this.runKm = 0, this.runSec = 0, this.timedKm = 0});
+      {this.seconds = 0, this.muscles = const {}, this.lifts = const {}, this.runKm = 0, this.runSec = 0, this.timedKm = 0, this.light = false});
+
+  final bool light;
 
   final DateTime day;
   final int seconds;
@@ -21,7 +25,14 @@ class ReportLog {
     this.food = const {},
     this.other = const {},
     this.medals = const [],
+    this.checkins = const {},
+    this.excused = const {},
+    this.passCap,
   });
+
+  final Set<DateTime> checkins;
+  final Set<DateTime> excused;
+  final int Function(DateTime week)? passCap;
 
   final List<ReportWorkout> workouts;
   final List<(DateTime, double)> weights;
@@ -90,7 +101,14 @@ class ProgressReport {
     this.next,
     this.nextMuscle,
     this.quieter = false,
+    this.calmer = false,
+    this.passed = 0,
+    this.lastBarOpen = false,
   });
+
+  final bool calmer;
+  final int passed;
+  final bool lastBarOpen;
 
   final ProgressPeriod period;
   final int workouts;
@@ -220,6 +238,26 @@ bool isFresh(ProgressPeriod p, DateTime today, int weekStartDay) => switch (p.ki
   return (show: fresh.reduce((a, b) => b.rank > a.rank ? b : a), covered: fresh);
 }
 
+bool _clearlyFewer(List<ReportWorkout> earlier, DateTime earlierEnd, List<ReportWorkout> later, DateTime laterEnd, Set<DateTime> excused) {
+  if (later.length > earlier.length * 0.75) return false;
+  List<int> counts(List<ReportWorkout> list, DateTime end) {
+    final out = <int>[];
+    for (var k = 0; k < kWindowDays ~/ 7; k++) {
+      final a = addDays(end, -7 * (k + 1)), b = addDays(end, -7 * k);
+      final week = [for (final w in list) if (_inside(w.day, a, b)) w];
+      if (week.any((w) => w.light) || excused.any((d) => _inside(d, a, b))) continue;
+      out.add(week.length);
+    }
+    return out;
+  }
+
+  final before = counts(earlier, earlierEnd), now = counts(later, laterEnd)..sort();
+  if (before.isEmpty || now.length < 2) return false;
+  now.removeAt(0);
+  double mean(List<int> l) => l.fold(0, (a, b) => a + b) / l.length;
+  return mean(now) <= mean(before) * 0.75;
+}
+
 ProgressReport buildReport(ReportLog log, ProgressPeriod p, {int weekStartDay = DateTime.monday}) {
   final from = p.from, to = p.to;
   List<ReportWorkout> between(DateTime a, DateTime b) =>
@@ -254,6 +292,7 @@ ProgressReport buildReport(ReportLog log, ProgressPeriod p, {int weekStartDay = 
   ({String id, double then, double now})? best;
   ({double then, double now})? pace;
   var quieter = false;
+  var calmer = false;
 
   if (p.kind == ProgressKind.monthly) {
     final prevFrom = DateTime(from.year, from.month - 1);
@@ -276,7 +315,8 @@ ProgressReport buildReport(ReportLog log, ProgressPeriod p, {int weekStartDay = 
 
     final a = paceOf(early), b = paceOf(late);
     if (a != null && b != null) pace = (then: a, now: b);
-    quieter = early.isNotEmpty && late.length < early.length;
+    quieter = _clearlyFewer(early, addDays(from, kWindowDays), late, to, log.excused);
+    calmer = !quieter && late.length < early.length;
   }
 
   final muscles = <String, int>{};
@@ -312,14 +352,22 @@ ProgressReport buildReport(ReportLog log, ProgressPeriod p, {int weekStartDay = 
           .length,
   ];
 
-  final trainedWeeks = {for (final w in log.workouts) if (w.day.isBefore(to)) weekStartOf(w.day, weekStartDay)};
-  var week = weekStartOf(addDays(to, -1), weekStartDay);
-  if (!trainedWeeks.contains(week)) week = addDays(week, -7);
-  var inRow = 0;
-  while (trainedWeeks.contains(week)) {
-    inRow++;
-    week = addDays(week, -7);
+  Set<DateTime> weeksOf(Iterable<DateTime> days) => {for (final d in days) if (d.isBefore(to)) weekStartOf(d, weekStartDay)};
+  final run = computeWeekStreak(
+    trained: weeksOf([for (final w in log.workouts) w.day, ...log.checkins]),
+    excused: weeksOf(log.excused),
+    current: weekStartOf(addDays(to, -1), weekStartDay),
+    capOn: log.passCap ?? (_) => 1,
+  );
+  var passed = 0;
+  for (final week in run.weeks.reversed) {
+    if (week.state == WeekMarkState.missed) break;
+    if (week.state == WeekMarkState.pass) passed++;
   }
+  final open = bucketStarts.isNotEmpty &&
+      milestone &&
+      p.months > 3 &&
+      DateTime(bucketStarts.last.year, bucketStarts.last.month + 1).isAfter(to);
 
   ({int rested, int short})? habit;
   if (milestone) {
@@ -367,7 +415,10 @@ ProgressReport buildReport(ReportLog log, ProgressPeriod p, {int weekStartDay = 
     runKm: list.fold(0.0, (a, w) => a + w.runKm),
     weights: weights,
     medals: [for (final m in log.medals) if (_inside(m.$1, from, to)) m.$2],
-    weeksInARow: inRow,
+    weeksInARow: run.current,
+    passed: passed,
+    calmer: calmer,
+    lastBarOpen: open,
     buckets: buckets,
     bucketStarts: bucketStarts,
     lifts: lifts,
