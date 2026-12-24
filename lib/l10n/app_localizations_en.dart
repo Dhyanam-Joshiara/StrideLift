@@ -6705,7 +6705,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchFoodsHint => 'Search foods';
 
   @override
-  String get searchFoodsEmpty => 'Search over 500 foods with photos, or add your own.';
+  String get searchFoodsEmpty =>
+      'Search over 500 foods with photos, add your own, or type a whole meal: 2 roti, dal, curd.';
 
   @override
   String searchFoodsNone(String query) {
@@ -7055,7 +7056,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchFoodsPrompt => 'What did you eat?';
 
   @override
-  String get mealLineHint => 'Try: 2 roti, 1 katori dal';
+  String mealLineHint(String example) {
+    return 'Or type the whole meal: $example';
+  }
+
+  @override
+  String get mealLineExample => '2 roti, 1 katori dal, curd';
+
+  @override
+  String mealLineAddTo(String meal, String day) {
+    return 'Add to $meal, $day';
+  }
+
+  @override
+  String mealLineAddedTo(String meal, String day) {
+    return 'Added to $meal, $day. Anything else?';
+  }
 
   @override
   String mealLineAddAll(String foods) {

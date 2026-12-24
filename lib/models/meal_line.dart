@@ -77,7 +77,7 @@ const _fillers = {
   'homemade', 'home', 'made', 'today', 'of', 'the', 'also', 'just', 'about', 'around', 'approx', 'khaya', 'khayi',
   'khaye', 'liya', 'piya', 'maine', 'aaj', 'thoda', 'thodi', 'little', 'me', 'mein', 'ka', 'ki', 'ke', 'ko', 'only',
   'more', 'bhi', 'was', 'meal', 'canteen', 'office', 'hostel', 'mess', 'late', 'night', 'si', 'sa', 'team', 'party',
-  'workout', 'gym', 'kal', 'wala', 'wali', 'खाया', 'की', 'के', 'का', 'में', 'आज',
+  'workout', 'gym', 'kal', 'extra', 'zyada', 'wala', 'wali', 'खाया', 'की', 'के', 'का', 'में', 'आज',
 };
 
 const kStateWords = {
@@ -278,13 +278,16 @@ const _omelettes = {'omelette', 'omelet', 'omlet', 'amlet', 'omlette', 'ऑम�
 const _eggWords = {'egg', 'eggs', 'anda', 'ande'};
 
 List<String> _omelette(List<String> words) {
-  final at = words.indexWhere(_omelettes.contains);
+  final fried = words.indexWhere((w) => w == 'bhurji');
+  final egg = fried > 0 && _eggWords.contains(words[fried - 1]);
+  final at = egg ? fried : words.indexWhere(_omelettes.contains);
   if (at < 0) return words;
+  final name = egg ? const ['egg'] : const <String>[];
   double? eggs(String w) => _figure(w) ?? _numbers[w];
   String half(double n) => '${n / 2 == (n / 2).roundToDouble() ? (n / 2).round() : n / 2}';
   if (at >= 2 && _eggWords.contains(words[at - 1])) {
     if (eggs(words[at - 2]) case final n? when n >= 1 && n <= 8) {
-      return [...words.sublist(0, at - 2), half(n), ...words.sublist(at)];
+      return [...words.sublist(0, at - 2), half(n), ...name, ...words.sublist(at)];
     }
   }
   var i = at + 1;

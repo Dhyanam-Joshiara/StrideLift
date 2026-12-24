@@ -11525,7 +11525,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchFoodsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Search over 500 foods with photos, or add your own.'**
+  /// **'Search over 500 foods with photos, add your own, or type a whole meal: 2 roti, dal, curd.'**
   String get searchFoodsEmpty;
 
   /// No description provided for @searchFoodsNone.
@@ -12137,8 +12137,26 @@ abstract class AppLocalizations {
   /// No description provided for @mealLineHint.
   ///
   /// In en, this message translates to:
-  /// **'Try: 2 roti, 1 katori dal'**
-  String get mealLineHint;
+  /// **'Or type the whole meal: {example}'**
+  String mealLineHint(String example);
+
+  /// No description provided for @mealLineExample.
+  ///
+  /// In en, this message translates to:
+  /// **'2 roti, 1 katori dal, curd'**
+  String get mealLineExample;
+
+  /// No description provided for @mealLineAddTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {meal}, {day}'**
+  String mealLineAddTo(String meal, String day);
+
+  /// No description provided for @mealLineAddedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {meal}, {day}. Anything else?'**
+  String mealLineAddedTo(String meal, String day);
 
   /// No description provided for @mealLineAddAll.
   ///
