@@ -29,7 +29,7 @@ class HomeMotivationCards extends StatelessWidget {
             u.offer ||
             (Guide.instance.active && Guide.instance.hintFor('home') != null);
         if (waiting) return const SizedBox.shrink();
-        final card = _backup(context) ?? _challenge(context);
+        final card = _backup(context) ?? _cycle(context) ?? _challenge(context);
         return card == null ? const SizedBox.shrink() : Padding(padding: const EdgeInsets.only(bottom: 14), child: card);
       },
     );
@@ -59,6 +59,15 @@ class HomeMotivationCards extends StatelessWidget {
           fit.pushRoute('preferences/data');
         });
   }
+
+  Widget? _cycle(BuildContext context) => !fit.cycleOfferDue
+      ? null
+      : _card(context,
+          icon: PhosphorIconsRegular.circleDashed,
+          title: t.cycOffer,
+          closeLabel: t.motAskNo,
+          onClose: fit.declineCycle,
+          onTap: fit.goCycle);
 
   Widget? _challenge(BuildContext context) {
     if (!fit.gamification || fit.challengeCardHidden) return null;

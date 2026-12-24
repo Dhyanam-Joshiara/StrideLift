@@ -105,6 +105,7 @@ class HomeCardsPanel extends StatelessWidget {
 String _blockLabel(String id) => switch (id) {
       'coach' => t.coachTitle,
       'log' => t.homeCardLog,
+      'cycle' => t.cycTitle,
       'weekdays' => t.homeOrderWeekdays,
       'steps' => t.homeCardSteps,
       'week' => t.homeCardWeek,
@@ -117,7 +118,7 @@ void _showOrderSheet(BuildContext context) {
   final gc = context.gc;
   var order = [
     for (final id in fit.homeOrderShown)
-      if (id != 'steps' || (fit.stepsOn && fit.stepsAvailable)) id,
+      if ((id != 'steps' || (fit.stepsOn && fit.stepsAvailable)) && (id != 'cycle' || fit.cycleOn)) id,
   ];
   showAppSheet<void>(
     context: context,

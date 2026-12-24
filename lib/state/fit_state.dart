@@ -24,6 +24,7 @@ import '../models/challenge.dart';
 import '../models/muscle_parts.dart';
 import '../models/week_streak.dart';
 import '../models/circuit.dart';
+import '../models/cycle.dart';
 import '../models/day_clock.dart';
 import '../models/measure.dart';
 import '../models/next_set_advice.dart';
@@ -55,6 +56,7 @@ import '../services/guide.dart';
 import '../services/progress_reports.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
+import '../services/cycle_reminder.dart';
 import '../services/device_kind.dart';
 import '../services/exercise_match.dart';
 import '../services/food_library.dart';
@@ -88,6 +90,7 @@ part 'challenge_state.dart';
 part 'circuit_state.dart';
 part 'detailed_muscle_state.dart';
 part 'energy_plan_state.dart';
+part 'cycle_state.dart';
 part 'fit_core.dart';
 part 'gym_pass_state.dart';
 part 'health_state.dart';
@@ -118,7 +121,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState, MealLineState, AutoPauseState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState, MealLineState, AutoPauseState, CycleState {
   FitState() {
     setLoad = loadOf;
   }
@@ -137,7 +140,7 @@ class FitState extends FitCore
     }
   }
 
-  static const _soundChannels = ['motivation', 'train_reminder', 'supplement_reminder', 'fasting', 'progress_photo', 'measures', 'water_reminder', 'bed_reminder'];
+  static const _soundChannels = ['motivation', 'train_reminder', 'supplement_reminder', 'fasting', 'progress_photo', 'measures', 'water_reminder', 'bed_reminder', CycleReminder.channel];
 
   Future<void> setNotifSound(SoundGroup g, String uri, {String name = ''}) async {
     if (uri.isEmpty) {
@@ -159,6 +162,7 @@ class FitState extends FitCore
       NotifSound.channelOf('motivation', SoundGroup.other),
       NotifSound.channelOf('water_reminder', SoundGroup.food),
       NotifSound.channelOf('bed_reminder', SoundGroup.other),
+      NotifSound.channelOf(CycleReminder.channel, SoundGroup.other),
     });
     syncWellReminders(force: true);
     switch (g) {
@@ -170,6 +174,7 @@ class FitState extends FitCore
       case SoundGroup.other:
         syncPhotoReminder();
         syncMeasureReminder();
+        syncCycleNote(force: true);
         Motivation.instance.sync();
     }
   }
@@ -271,6 +276,7 @@ class FitState extends FitCore
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
       loadCare(data['care']);
+      loadCycle(data['cycle']);
       runPlan = IntervalPlan.fromJson(data['runPlan']);
       loadRunning(data['running']);
       loadSplit(data['split']);
@@ -864,6 +870,7 @@ class FitState extends FitCore
         'recovery': recoveryJson(),
         'wellness': wellnessJson(),
         'care': careJson(),
+        'cycle': ?cycleJson(),
         'split': ?splitJson(),
         'parts': ?partsJson(),
         if (runPlan != null) 'runPlan': runPlan!.toJson(),
@@ -898,7 +905,7 @@ class FitState extends FitCore
 
   bool get hasRecords => [
         sessions, routines, customExercises, notes, bodyweight, measures, shots, moments, foodLog, foods, waterLog,
-        supplements, recovery, sleepLog, moods,
+        supplements, recovery, sleepLog, moods, cycle.periods,
       ].any((list) => list.isNotEmpty);
 
   void clearWorkouts() {
@@ -959,6 +966,7 @@ class FitState extends FitCore
     loadRecovery(null);
     loadWellness(null);
     loadCare(null);
+    loadCycle(null);
     runPlan = null;
     loadRunning(null);
     loadSplit(null);
@@ -1216,6 +1224,7 @@ class FitState extends FitCore
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
     loadCare(map['care']);
+    loadCycle(map['cycle']);
     runPlan = IntervalPlan.fromJson(map['runPlan']);
     loadRunning(map['running']);
     loadSplit(map['split']);

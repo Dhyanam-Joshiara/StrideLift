@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'log', 'coach', 'steps', 'folders', 'week', 'routines', 'recommended'];
+const List<String> kHomeBlocks = ['weekdays', 'log', 'cycle', 'coach', 'steps', 'folders', 'week', 'routines', 'recommended'];
 const int kHomeLayout = 2;
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {

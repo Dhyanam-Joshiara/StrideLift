@@ -25,6 +25,7 @@ import '../widgets/today_cards.dart';
 import '../widgets/tour_target.dart';
 import '../widgets/track_lanes.dart';
 import '../widgets/calendar_card.dart';
+import '../widgets/cycle_parts.dart' show CycleHomeCard;
 import '../widgets/charts.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/log_sheet.dart';
@@ -171,6 +172,7 @@ class HomeScreen extends StatelessWidget {
       'coach': [if (fit.coach != null && !fit.trainedToday) _away(const CoachCard())],
       'weekdays': [TourTarget('calendar', child: _away(_weekCard(context, gc)))],
       'log': [TourTarget('log', child: _away(TileGrid(logTiles(context, todayDate()))))],
+      'cycle': [if (fit.cycleOn) _away(const CycleHomeCard())],
       'steps': [
             if (fit.stepsOn && fit.stepsAvailable) _away(StepsCard()),
       ],
@@ -230,6 +232,7 @@ class HomeScreen extends StatelessWidget {
         LogTile(PhosphorIconsRegular.calculator, _tc(t.tools), fit.goTools),
         LogTile(PhosphorIconsRegular.notebook, _tc(t.journal), fit.goNotes),
         LogTile(PhosphorIconsRegular.moonStars, t.wellTitle, fit.goWellness),
+        if (fit.cycleForMe) LogTile(PhosphorIconsRegular.circleDashed, t.cycTitle, fit.goCycle),
         if (fit.gamification) LogTile(PhosphorIconsRegular.flagBanner, t.challengesTitle, fit.goChallenges),
         if (Social.instance.available) LogTile(PhosphorIconsRegular.usersThree, t.socFriends, goFriends),
         if (fit.routesOn) LogTile(PhosphorIconsRegular.mapTrifold, _tc(t.routesBeta), fit.goRoutes),

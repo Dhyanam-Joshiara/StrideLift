@@ -967,6 +967,13 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
+                    onTap: fit.goCycle,
+                    child: _prefRow(gc, PhosphorIconsRegular.circleDashed, t.cycTitle,
+                        Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
+                        hint: t.cycSettingHint),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: fit.togglePass,
                     child: _prefRow(gc, PhosphorIconsRegular.qrCode, t.gymPass,
                         TinySwitch(on: fit.passOn), hint: t.gymPassSettingHint),
@@ -1271,6 +1278,7 @@ class SettingsScreen extends StatelessWidget {
         if (onAndroid) (t.connectHealthTitle, PhosphorIconsRegular.plugsConnected),
         (t.gamificationSetting, PhosphorIconsRegular.medal),
         (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
+        (t.cycTitle, PhosphorIconsRegular.circleDashed),
         (t.gymPass, PhosphorIconsRegular.qrCode),
       ]),
       if (onMobile)

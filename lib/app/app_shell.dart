@@ -12,6 +12,7 @@ import '../catalog/awards.dart';
 import '../l10n/l10n.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
+import '../screens/cycle_screen.dart';
 import '../screens/compare_screen.dart';
 import '../screens/exercise_detail_screen.dart';
 import '../screens/exercises_screen.dart';
@@ -937,6 +938,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return const EnergyPlanScreen();
       case 'wellness':
         return const WellnessScreen();
+      case 'cycle':
+        return const CycleScreen();
       case 'health':
         return const HealthScreen();
       case 'tips':

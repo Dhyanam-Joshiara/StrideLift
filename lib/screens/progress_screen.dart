@@ -1244,6 +1244,12 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary),
                   ),
                 ],
+                if (fit.cycleWeightLine) ...[
+                  const SizedBox(height: 6),
+                  Text(t.cycWeight,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                ],
                 const SizedBox(height: 16),
                 Center(
                   child: FittedBox(
