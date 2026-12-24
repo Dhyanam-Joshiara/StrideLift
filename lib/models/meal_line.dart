@@ -698,11 +698,18 @@ LineAmount foodAmount(FoodItem f, LineItem item, {({double count, bool grams})? 
       return f.byWeight ? weight(many * 1000) : counted(1, rough: true);
     default:
   }
-  if (!f.byWeight) return counted(many);
+  if (!f.byWeight) {
+    final same = n == null && unit == null && usual != null && !usual.grams;
+    return counted(same ? usual.count * item.size : many);
+  }
   if (unit == null) {
     if (n == null) {
       if (usual != null) {
-        if (usual.grams) return weight(usual.count * item.size);
+        if (usual.grams) {
+          final parts = one > 0 ? usual.count / one * 4 : 0.0;
+          if (parts >= 1 && (parts - parts.round()).abs() < 0.02) return counted(parts.round() / 4 * item.size);
+          return weight(usual.count * item.size);
+        }
         if (one > 0) return counted(usual.count * item.size);
       }
       if (one > 0) {

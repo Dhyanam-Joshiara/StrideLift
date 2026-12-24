@@ -79,6 +79,20 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         const SizedBox(height: 6),
         Text(t.vesselMotionHint,
             textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        if (fit.lineChoices.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          GhostButton(
+            label: t.mealLineForget,
+            icon: PhosphorIconsRegular.arrowCounterClockwise,
+            onTap: () {
+              fit.forgetLineChoices();
+              showNotchToast(context, t.mealLineForgot, icon: PhosphorIconsFill.checkCircle, accent: gc.sage);
+            },
+          ),
+          const SizedBox(height: 6),
+          Text(t.mealLineForgetHint,
+              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        ],
         label(t.mealsOfDay),
         ToolGroup([
           for (var i = 0; i < slots.length; i++)

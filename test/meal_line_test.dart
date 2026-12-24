@@ -1,6 +1,14 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/screens/nutrition_screen.dart';
+import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gymmane/models/meal_line.dart';
 import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/services/food_library.dart';
@@ -36,6 +44,43 @@ List<(String, String)> lineTable(String path) => [
         if (l.trim().isNotEmpty) (l.split(RegExp(r'\t| \| '))[0], l.split(RegExp(r'\t| \| ')).elementAtOrNull(1) ?? ''),
     ];
 
+const eight = '2 roti, 1 katori dal, curd, 1 bowl rice, aloo sabzi, 2 papad, 1 glass chaas, gulab jamun';
+
+Future<void> open(WidgetTester tester, {Size size = const Size(393, 852), double text = 1}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  tester.platformDispatcher.textScaleFactorTestValue = text;
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+  await tester.pumpWidget(const GymManeApp());
+  await tester.pump(const Duration(milliseconds: 500));
+  showAddFoodSheet(tester.element(find.byType(Scaffold).first), Meal.lunch);
+  await settle(tester);
+}
+
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+Future<void> typeLine(WidgetTester tester, String text) async {
+  await tester.enterText(find.byType(TextField).first, text);
+  await settle(tester);
+}
+
+Future<void> tapOn(WidgetTester tester, Finder finder) async {
+  await Scrollable.ensureVisible(tester.element(finder.first), alignment: 0.5);
+  await tester.pump(const Duration(milliseconds: 200));
+  await tester.tap(finder.first);
+  await settle(tester);
+}
+
+Future<void> close(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.pump(const Duration(seconds: 10));
+}
+
 void main() {
   setUpAll(() {
     FoodLibrary.parse(File('assets/data/foods.tsv').readAsStringSync());
@@ -51,5 +96,245 @@ void main() {
         if (describeLine(book, line) != expected) '$line\n    want $expected\n    got  ${describeLine(book, line)}',
     ];
     expect(wrong, isEmpty, reason: '${wrong.length} of ${rows.length}\n${wrong.join('\n')}');
+  });
+
+  group('rules', () {
+    test('a meal word gives its own group, the sheet meal is used otherwise', () {
+      final items = LineBook().parse('breakfast: poha\nlunch: 2 roti\ndal');
+      expect([for (final i in items) i.meal?.id], ['breakfast', 'lunch', 'lunch']);
+      expect(LineBook().parse('2 roti').single.meal, isNull);
+      expect(LineBook().parse('tiffin 2 idli', mealNames: {'Tiffin': const Meal('m1')}).single.meal, const Meal('m1'));
+    });
+
+    test('do is a number only where an amount can stand', () {
+      final book = LineBook(own: [('f1', 'Do pyaza')]);
+      expect(book.parse('do roti').single.number, 2);
+      expect(book.parse('do pyaza').single.number, isNull);
+      expect(book.parse('dosa').single.number, isNull);
+      expect(book.parse('dahi').single.number, isNull);
+    });
+
+    test('own foods and own dishes come first when the name is the same', () {
+      final book = LineBook(own: [('f1', 'Dal'), ('r1', 'Mum thali')]);
+      expect(book.match('dal').ids.first, 'f1');
+      expect(book.match('dal').sure, isTrue);
+      expect(book.parse('2 mum thali and roti').map((i) => i.text), ['mum thali', 'roti']);
+      expect(book.match('mum thali').ids.first, 'r1');
+    });
+
+    test('a learned choice wins and a vanished one is skipped', () {
+      expect(LineBook(learned: {'dal': 'a:dal-makhani'}).match('daal').ids.first, 'a:dal-makhani');
+      expect(LineBook(learned: {'dal': 'f9'}).match('dal').ids.first, 'a:plain-dal');
+    });
+
+    test('nonsense and very long text stay calm', () {
+      final book = LineBook();
+      expect(book.parse(''), isEmpty);
+      expect(book.parse('!!!! 😀😀 ....'), isEmpty);
+      expect(book.parse('roti, ' * 500).length, lessThanOrEqualTo(kLineMaxItems));
+      expect(book.parse('a' * 5000).length, 1);
+      for (final odd in ['1/0 roti', '999999999 roti', 'x', 'and and and', ': :', '2x', '½', 'with']) {
+        for (final i in book.parse(odd)) {
+          book.match(i.text);
+        }
+      }
+    });
+
+    test('eight foods are read quickly', () {
+      final warm = LineBook();
+      for (final i in warm.parse(eight)) {
+        warm.match(i.text);
+      }
+      final first = Stopwatch()..start();
+      final book = LineBook();
+      final items = book.parse(eight);
+      for (final i in items) {
+        book.match(i.text);
+      }
+      first.stop();
+      final again = Stopwatch()..start();
+      for (var n = 0; n < 20; n++) {
+        for (final i in book.parse(eight)) {
+          book.match(i.text);
+        }
+      }
+      again.stop();
+      expect(items.length, 8);
+      stdout.writeln('eight foods: first ${first.elapsedMilliseconds} ms, '
+          'each further key ${(again.elapsedMicroseconds / 20 / 1000).toStringAsFixed(1)} ms');
+      expect(first.elapsedMilliseconds, lessThan(600));
+    });
+  });
+
+  group('the page', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.onboarded = true;
+      fit.gamification = false;
+      fit.setLanguage('en');
+    });
+
+    testWidgets('nothing is saved before the tap, and undo takes it back', (tester) async {
+      await open(tester);
+      await typeLine(tester, '2 roti, 1 katori dal, curd');
+      expect(find.text('Add all: 2 Roti (Chapati), 1 katori Plain Dal, Dahi (Curd)'), findsOneWidget);
+      expect(find.textContaining('Nothing found'), findsNothing);
+      await tapOn(tester, find.textContaining('Add all'));
+      expect(find.text('Check and log'), findsOneWidget);
+      expect(find.text('2 pieces'), findsOneWidget);
+      expect(fit.foodLog, isEmpty);
+      await tapOn(tester, find.text('Log 3 foods'));
+      expect(fit.foodLog.map((e) => e.foodId), ['a:roti', 'a:plain-dal', 'a:dahi']);
+      expect(fit.foodLog.first.totalGrams, 80);
+      expect(fit.foodLog.every((e) => e.meal == Meal.lunch), isTrue);
+      expect(find.text(t.foodAdded), findsOneWidget);
+      await tapOn(tester, find.text(t.undo));
+      expect(fit.foodLog, isEmpty);
+      expect(find.text(t.foodAdded), findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('one plain food does not offer the list', (tester) async {
+      await open(tester);
+      for (final q in ['roti', 'dal chawal', 'roti with ghee', 'paneer butter masala', 'zzqq ffgg']) {
+        await typeLine(tester, q);
+        expect(find.textContaining('Add all'), findsNothing, reason: q);
+        expect(find.textContaining('Add: '), findsNothing, reason: q);
+      }
+      await typeLine(tester, 'poha for breakfast');
+      expect(find.text('Add: Poha'), findsOneWidget);
+      await typeLine(tester, '2 roti');
+      expect(find.text('Add: 2 Roti (Chapati)'), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('a changed match is remembered, kept in backups and can be forgotten', (tester) async {
+      await open(tester);
+      await typeLine(tester, '2 roti, 1 dal');
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.text('Change').last);
+      await tapOn(tester, find.text('Dal Tadka'));
+      expect(fit.lineChoices, isEmpty);
+      await tapOn(tester, find.text('Log 2 foods'));
+      expect(fit.foodLog.last.foodId, 'a:dal-tadka');
+      expect(fit.lineChoices, {'dal': 'a:dal-tadka'});
+      expect(fit.lineBook().match('daal').ids.first, 'a:dal-tadka');
+      final saved = fit.toJson();
+      fit.resetAllData();
+      expect(fit.lineChoices, isEmpty);
+      fit.tryApplyBackup(saved);
+      expect(fit.lineChoices, {'dal': 'a:dal-tadka'});
+      fit.forgetLineChoices();
+      expect(fit.lineBook().match('dal').ids.first, 'a:plain-dal');
+      await close(tester);
+    });
+
+    testWidgets('not found is said, left out and never guessed', (tester) async {
+      await open(tester);
+      await typeLine(tester, '2 roti, zzqq ffgg');
+      await tapOn(tester, find.textContaining('Add all'));
+      expect(find.text('Not found: zzqq ffgg'), findsOneWidget);
+      expect(find.text(t.mealLineLeftOut(1)), findsOneWidget);
+      await tapOn(tester, find.text('Log 1 food'));
+      expect(fit.foodLog.single.foodId, 'a:roti');
+      await close(tester);
+    });
+
+    testWidgets('search fills a row that was not found', (tester) async {
+      await open(tester);
+      await typeLine(tester, '2 roti, zzqq');
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.text('Search'));
+      await tester.enterText(find.byType(TextField).last, 'banana');
+      await settle(tester);
+      await tapOn(tester, find.text('Banana').first);
+      expect(find.text('Log 2 foods'), findsOneWidget);
+      await tapOn(tester, find.text('Log 2 foods'));
+      expect(fit.foodLog.map((e) => e.foodId), ['a:roti', 'a:banana']);
+      expect(fit.lineChoices, {'zzqq': 'a:banana'});
+      await close(tester);
+    });
+
+    testWidgets('amounts can be stepped, the meal and the day changed', (tester) async {
+      await open(tester);
+      await typeLine(tester, 'breakfast: 2 idli, chai');
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.bySemanticsLabel(t.increase));
+      expect(find.text('2.5 pieces'), findsOneWidget);
+      await tapOn(tester, find.text(t.mealBreakfast));
+      await tapOn(tester, find.text(t.mealDinner));
+      await tapOn(tester, find.text(t.nutritionToday).last);
+      await tapOn(tester, find.text(t.nutritionYesterday).last);
+      await tapOn(tester, find.text('Log 2 foods'));
+      expect(fit.foodLog.every((e) => e.meal == Meal.dinner), isTrue);
+      expect(dayOf(fit.foodLog.first.at), shiftDays(todayDate(), -1));
+      expect(fit.foodLog.first.servings * fit.foodLog.first.grams, 100);
+      await close(tester);
+    });
+
+    testWidgets('the usual amount is used when none is typed', (tester) async {
+      final roti = FoodLibrary.byId('a:roti')!.item('en');
+      for (var i = 0; i < 3; i++) {
+        fit.logFood(roti, servings: 1.2);
+      }
+      fit.logFood(roti, servings: 0.4);
+      expect(fit.usualAmount('a:roti'), (count: 120.0, grams: true));
+      await open(tester);
+      await typeLine(tester, 'roti, curd');
+      await tapOn(tester, find.textContaining('Add all'));
+      expect(find.text('3 pieces'), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('own dishes are logged by servings', (tester) async {
+      final part = fit.entryFor(FoodLibrary.byId('a:roti')!.item('en'), servings: 0.8);
+      final dish = fit.saveRecipe('Mum thali', [part])!;
+      await open(tester);
+      await typeLine(tester, '2 mum thali, curd');
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.text('Log 2 foods'));
+      expect(fit.foodLog.first.foodId, dish.id);
+      expect(fit.foodLog.first.servings, 2);
+      expect(fit.foodLog.first.isDish, isTrue);
+      await close(tester);
+    });
+
+    testWidgets('no calories anywhere when they are hidden', (tester) async {
+      fit.setTracker(Tracker.calories, false);
+      await open(tester);
+      await typeLine(tester, '2 roti, 1 katori dal');
+      expect(find.textContaining('kcal'), findsNothing);
+      await tapOn(tester, find.textContaining('Add all'));
+      expect(find.textContaining('kcal'), findsNothing);
+      expect(find.textContaining('g protein'), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('the example comes and goes in the empty search field', (tester) async {
+      await open(tester);
+      expect(find.text(t.searchFoodsHint), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      expect(find.text(t.mealLineHint), findsOneWidget);
+      await close(tester);
+    });
+
+    for (final (size, scale) in [(const Size(320, 640), 1.3), (const Size(320, 640), 1.6), (const Size(360, 780), 1.3)]) {
+      testWidgets('fits ${size.width.round()}x${size.height.round()} at text $scale', (tester) async {
+        await open(tester, size: size, text: scale);
+        await typeLine(tester, '$eight, zzqq ffgg');
+        expect(tester.takeException(), isNull);
+        await tapOn(tester, find.textContaining('Add all'));
+        expect(tester.takeException(), isNull);
+        await tapOn(tester, find.descendant(of: find.byType(SheetScroll).last, matching: find.text('Change')));
+        expect(tester.takeException(), isNull);
+        expect(find.text(t.newFood), findsNWidgets(2), reason: 'the other matches are open');
+        await tapOn(tester, find.text('Log 8 foods'));
+        expect(tester.takeException(), isNull);
+        expect(fit.foodLog.length, 8);
+        await close(tester);
+      });
+    }
   });
 }

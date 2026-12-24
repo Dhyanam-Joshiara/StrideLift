@@ -12,6 +12,7 @@ import '../brand.dart';
 import '../models/exercise.dart' show exerciseName;
 import '../models/energy_plan.dart' show EatStyle, FoodPlan, HealthFact;
 import '../models/insights.dart';
+import '../models/meal_line.dart';
 import '../models/seasoning.dart';
 import '../models/shopping.dart';
 import '../widgets/local_image.dart';
@@ -63,6 +64,7 @@ part 'nutrition/supp_progress.dart';
 part 'nutrition/insights.dart';
 part 'nutrition/shopping.dart';
 part 'nutrition/memo.dart';
+part 'nutrition/line.dart';
 
 String mealInSentence(Meal m) {
   final name = mealName(m);
