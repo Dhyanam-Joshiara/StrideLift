@@ -28850,6 +28850,132 @@ abstract class AppLocalizations {
   /// **'Also working'**
   String get targetHelpers;
 
+  /// No description provided for @areaName.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, chestMiddle{middle chest} chestUpper{upper chest} chestLower{lower chest} shoulderFront{front of the shoulder} shoulderSide{side of the shoulder} shoulderBack{back of the shoulder} backSides{sides of the back} backMiddle{middle of the back} backLower{lower back} backTop{top of the back} bicepsFront{front of the upper arm} bicepsSide{side of the upper arm} forearm{forearm} tricepsLong{inner back of the upper arm} tricepsOuter{outer back of the upper arm} tricepsInner{back of the arm, near the elbow} thighMid{middle of the front thigh} thighOut{outer side of the front thigh} thighIn{front thigh, above the knee} thighInner{inner thigh} backThighOut{outer back of the thigh} backThighIn{inner back of the thigh} glutes{glutes} hipSide{side of the hip} calfOut{outer calf} calfIn{inner calf} calfDeep{lower calf} absFront{front of the belly} absSide{sides of the belly} other{muscle}}'**
+  String areaName(String id);
+
+  /// No description provided for @areaReal.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, chestMiddle{Pectoralis major, sternocostal part} chestUpper{Pectoralis major, clavicular part} chestLower{Pectoralis major, abdominal part} shoulderFront{Anterior deltoid} shoulderSide{Lateral deltoid} shoulderBack{Posterior deltoid} backSides{Latissimus dorsi, teres major} backMiddle{Middle and lower trapezius, rhomboids} backLower{Erector spinae} backTop{Upper trapezius} bicepsFront{Biceps brachii} bicepsSide{Brachialis} forearm{Brachioradialis, wrist flexors and extensors} tricepsLong{Triceps brachii, long head} tricepsOuter{Triceps brachii, lateral head} tricepsInner{Triceps brachii, medial head} thighMid{Rectus femoris} thighOut{Vastus lateralis} thighIn{Vastus medialis} thighInner{Hip adductors} backThighOut{Biceps femoris} backThighIn{Semitendinosus, semimembranosus} glutes{Gluteus maximus} hipSide{Gluteus medius} calfOut{Gastrocnemius, lateral head} calfIn{Gastrocnemius, medial head} calfDeep{Soleus} absFront{Rectus abdominis} absSide{Abdominal obliques} other{}}'**
+  String areaReal(String id);
+
+  /// No description provided for @areaMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Works most'**
+  String get areaMost;
+
+  /// No description provided for @areaHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps'**
+  String get areaHelps;
+
+  /// No description provided for @areaNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Little or no work'**
+  String get areaNone;
+
+  /// No description provided for @areaMostLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, works most here'**
+  String areaMostLine(String name);
+
+  /// No description provided for @areaHelpsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, helps here'**
+  String areaHelpsLine(String name);
+
+  /// No description provided for @areaNoneLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, little or no work here'**
+  String areaNoneLine(String name);
+
+  /// No description provided for @areaSetsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {sets}'**
+  String areaSetsLine(String name, String sets);
+
+  /// No description provided for @areaSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{sets, select, 1{1 set} other{{sets} sets}}'**
+  String areaSets(String sets);
+
+  /// No description provided for @areaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a part to see its name. Double tap to zoom.'**
+  String get areaHint;
+
+  /// No description provided for @areaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscle}, {n, plural, =1{1 part} other{{n} parts}}'**
+  String areaTitle(String muscle, int n);
+
+  /// No description provided for @areaUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Underneath, not on the picture: {names}'**
+  String areaUnder(String names);
+
+  /// No description provided for @areaBorders.
+  ///
+  /// In en, this message translates to:
+  /// **'The borders between the parts are simplified.'**
+  String get areaBorders;
+
+  /// No description provided for @areaOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See the parts on the body'**
+  String get areaOpen;
+
+  /// No description provided for @figureShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get figureShow;
+
+  /// No description provided for @figureMan.
+  ///
+  /// In en, this message translates to:
+  /// **'Man'**
+  String get figureMan;
+
+  /// No description provided for @figureWoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Woman'**
+  String get figureWoman;
+
+  /// No description provided for @figureAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get figureAuto;
+
+  /// No description provided for @figureSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Body picture'**
+  String get figureSetting;
+
+  /// No description provided for @figureSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic follows the sex in your profile. This changes only the picture.'**
+  String get figureSettingHint;
+
   /// No description provided for @updateTitle.
   ///
   /// In en, this message translates to:

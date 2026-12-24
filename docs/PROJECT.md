@@ -76,16 +76,16 @@ Asked for on 24 December 2026.
 
 | # | Wish | Status |
 |---|---|---|
-| 1 | See on the muscle picture which part of a muscle is worked, not only as text | Being built |
+| 1 | See on the muscle picture which part of a muscle is worked, not only as text ([all parts](MUSCLE_PARTS.md)) | Built: 29 areas on both bodies, with a list of worked and unworked parts. Waiting for the full test |
 | 2 | After the same part three times in a day, suggest another part. Check why the app stayed silent | Being built |
-| 3 | A real woman's body for women, so they are comfortable and see their own muscles | Being built. The drawing for women exists, but looks nearly the same as the one for men |
+| 3 | A real woman's body for women, so they are comfortable and see their own muscles | Built: a new woman's body everywhere in the app. The 473 exercise drawings still show men, see O39 |
 | 4 | Period log with all phases (period, follicular, ovulation, luteal) | Being built |
 | 5 | Lifestyle block: alcohol, cigarettes, weed, masturbation ([how](LIFESTYLE.md)) | Built, waiting for the full test |
 | 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear ([all answers](MOOD_AND_SLEEP.md)) | Built, waiting for the full test |
 | 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming | Being built |
 | 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
 | 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time first, the others after points 2, 6 and 7, because they use those answers |
-| 10 | A better design | A today's look sharpened, B one thing now, C race day are drawn. The owner asked for more, about hybrid athletes and with more icons: D, E, F are being drawn |
+| 10 | A better design | A today's look sharpened, B one thing now, C race day are drawn. The owner asked for more, about hybrid athletes and with more icons: D plate and track, E line map, F scoreboard and 39 own icons are ready. Waiting for the owner's pick |
 
 ## Version 1.9.0: published
 
@@ -181,6 +181,8 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
+| O39 | Decision | The 473 exercise drawings show men. A woman's version means drawing each one again by hand. Start with the 50 most used? | 1.10.0 |
+| O40 | Change | The same part is called "Top of the back" in one place and "Upper back" in another | 1.10.0 |
 | O37 | Check | No health facts and no help numbers in Lifestyle and mood yet, because the official pages could not be opened while building | 1.10.0 |
 | O38 | Change | A logged mood can be changed but not deleted | 1.10.0 |
 | O35 | Limit | Older app versions show 0 for values that 1.9.0 marks as not known | 1.9.0 |

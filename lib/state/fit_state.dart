@@ -429,6 +429,7 @@ class FitState extends FitCore
     highRefresh = data['hz'] as bool? ?? !(calmMotion && !blurOn);
     if (highRefresh) DeviceKind.setHighRefresh(true);
     showMiniBody = data['miniBody'] as bool? ?? true;
+    bodyFigure = const {'male', 'female'}.contains(data['figure']) ? data['figure'] as String : '';
     askCheckIn = data['checkIn'] as bool? ?? true;
     typeNumbers = data['typeNum'] as bool? ?? false;
     aiOn = data['ai'] as bool? ?? true;
@@ -753,6 +754,7 @@ class FitState extends FitCore
         if (fineOn) 'fine': true,
         'hz': highRefresh,
         if (!showMiniBody) 'miniBody': false,
+        if (bodyFigure.isNotEmpty) 'figure': bodyFigure,
         if (!askCheckIn) 'checkIn': false,
         if (typeNumbers) 'typeNum': true,
         if (!aiOn) 'ai': false,
@@ -968,6 +970,7 @@ class FitState extends FitCore
     loadRunning(null);
     loadSplit(null);
     loadParts(null);
+    bodyFigure = '';
     recoveryLive = null;
     syncRecoveryNotice();
     loadHealth(null);

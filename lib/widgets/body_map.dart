@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -5,6 +7,7 @@ import 'package:flutter/semantics.dart';
 import '../catalog/body_art.dart';
 import '../catalog/body_svg.dart';
 import '../l10n/l10n.dart';
+import '../models/body_areas.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import 'muscle_colors.dart';
@@ -12,7 +15,7 @@ import 'svg_icon.dart';
 
 const double kBodyAspect = bodyViewH / bodyViewW;
 
-BodyArt get currentBody => bodyArtFor(fit.profile.sex);
+BodyArt get currentBody => bodyArtFor(fit.figure);
 
 String? muscleAt(Offset p) {
   final art = currentBody;
@@ -28,33 +31,39 @@ String? muscleAt(Offset p) {
 
 void paintBodyBase(Canvas canvas, BodyArt art, Color lite) {
   final paint = Paint()..isAntiAlias = true;
-  final cut = art.head.isNotEmpty;
-  if (cut) {
-    canvas.save();
-    canvas.clipRect(Rect.fromLTRB(-bodyViewW, art.headCut, bodyViewW * 2, bodyViewH * 2));
-  }
   for (final d in art.lite) {
     canvas.drawPath(svgPath(d), paint..color = lite);
   }
-  if (cut) {
-    canvas.restore();
-    for (final d in art.head) {
-      canvas.drawPath(svgPath(d), paint..color = lite);
-    }
+  for (final d in art.hair) {
+    canvas.drawPath(svgPath(d), paint..color = hairColor(lite));
   }
 }
 
-final Map<String, Path> _muscleClips = {};
+Color hairColor(Color lite) => lite.a < 1
+    ? lite
+    : lite.computeLuminance() < 0.3
+        ? Color.lerp(lite, const Color(0xFFFFFFFF), 0.3)!
+        : Color.lerp(lite, const Color(0xFF101828), 0.3)!;
 
-void clipMuscles(Canvas canvas, BodyArt art) {
-  if (art.headInner.isEmpty) return;
-  canvas.clipPath(_muscleClips.putIfAbsent(art.id, () {
-    final p = Path()..addRect(Rect.fromLTRB(-bodyViewW, art.headCut, bodyViewW * 2, bodyViewH * 2));
-    for (final d in art.headInner) {
-      p.addPath(svgPath(d), Offset.zero);
+BodyArea? areaAt(Offset p, {BodyArt? art, Rect view = kBodyBoth}) {
+  final body = art ?? currentBody;
+  if (!view.contains(p)) return null;
+  BodyArea? at(Offset p) {
+    for (final a in BodyArea.values) {
+      if (body.areaPaths(a).any((d) => svgPath(d).contains(p))) return a;
     }
-    return p;
-  }));
+    return null;
+  }
+
+  final hit = at(p);
+  if (hit != null || body.fills.values.any((v) => v.any((d) => svgPath(d).contains(p)))) return hit;
+  for (final r in const [2.0, 4.0]) {
+    for (var i = 0; i < 8; i++) {
+      final near = at(p + Offset.fromDirection(i * math.pi / 4, r));
+      if (near != null) return near;
+    }
+  }
+  return null;
 }
 
 Color idleMuscle(GymColors gc) => Color.lerp(gc.bgRaised2, gc.textSecondary, 0.32)!;
@@ -310,7 +319,7 @@ class _MuscleNodes extends CustomPainter {
 }
 
 class BodyPainter extends CustomPainter {
-  BodyPainter({required this.gc, required this.color, required this.token, this.outline, this.crop, this.quiet = false, BodyArt? art})
+  BodyPainter({required this.gc, required this.color, required this.token, this.outline, this.crop, this.quiet = false, this.areas = const {}, this.focus = const {}, BodyArt? art})
       : art = art ?? currentBody;
 
   final BodyArt art;
@@ -320,6 +329,8 @@ class BodyPainter extends CustomPainter {
   final String token;
   final String? outline;
   final Rect? crop;
+  final Map<BodyArea, Color> areas;
+  final Set<BodyArea> focus;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -334,27 +345,44 @@ class BodyPainter extends CustomPainter {
         canvas.drawPath(svgPath(d), Paint()..color = c..style = PaintingStyle.fill..isAntiAlias = true);
 
     paintBodyBase(canvas, art, bodyLite);
-    canvas.save();
-    clipMuscles(canvas, art);
     for (final entry in art.fills.entries) {
       final c = color(entry.key);
       for (final d in entry.value) {
         fill(d, c);
       }
     }
-
-    final id = outline;
-    if (id != null) {
-      final stroke = Paint()
-        ..color = gc.text
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..isAntiAlias = true;
-      for (final d in art.fills[id] ?? const <String>[]) {
-        canvas.drawPath(svgPath(d), stroke);
+    for (final e in areas.entries) {
+      for (final d in art.areaPaths(e.key)) {
+        fill(d, e.value);
       }
     }
-    canvas.restore();
+    if (areas.isNotEmpty) {
+      final seam = Paint()
+        ..color = bodyLite
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.9;
+      final near = {for (final a in areas.keys) a.muscle};
+      for (final a in BodyArea.values) {
+        if (!near.contains(a.muscle)) continue;
+        for (final d in art.areas[a.name] ?? const <String>[]) {
+          canvas.drawPath(svgPath(d), seam);
+        }
+      }
+    }
+
+    final id = outline;
+    final ringed = [
+      if (id != null) ...art.fills[id] ?? const <String>[],
+      for (final a in focus) ...art.areaPaths(a),
+    ];
+    final stroke = Paint()
+      ..color = gc.text
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = focus.isEmpty ? 2.5 : 1.4
+      ..isAntiAlias = true;
+    for (final d in ringed) {
+      canvas.drawPath(svgPath(d), stroke);
+    }
   }
 
   @override
@@ -364,6 +392,8 @@ class BodyPainter extends CustomPainter {
       old.outline != outline ||
       old.crop != crop ||
       old.quiet != quiet ||
+      !mapEquals(old.areas, areas) ||
+      !setEquals(old.focus, focus) ||
       old.art != art;
 }
 
@@ -402,18 +432,20 @@ class BodyUntrainedMap extends StatelessWidget {
 final Map<String, Rect> _zoneViews = {};
 
 Rect bodyViewFor(List<String> muscles) => _zoneViews.putIfAbsent('${currentBody.id}${muscles.join(',')}', () {
-      var front = false, back = false;
+      var front = 0.0, back = 0.0;
       for (final id in muscles) {
         for (final d in currentBody.fills[id] ?? const <String>[]) {
-          if (svgPath(d).getBounds().center.dx < bodySplitX) {
-            front = true;
+          final box = svgPath(d).getBounds();
+          if (box.center.dx < bodySplitX) {
+            front += box.width * box.height;
           } else {
-            back = true;
+            back += box.width * box.height;
           }
         }
       }
-      if (front == back) return kBodyBoth;
-      return front ? kBodyFront : kBodyBack;
+      if (front > back * 8) return kBodyFront;
+      if (back > front * 8) return kBodyBack;
+      return kBodyBoth;
     });
 
 class BodyZoneArt extends StatelessWidget {

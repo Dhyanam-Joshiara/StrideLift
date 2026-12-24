@@ -16757,6 +16757,153 @@ class AppLocalizationsNl extends AppLocalizations {
   String get targetHelpers => 'Also working';
 
   @override
+  String areaName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'chestMiddle': 'middle chest',
+      'chestUpper': 'upper chest',
+      'chestLower': 'lower chest',
+      'shoulderFront': 'front of the shoulder',
+      'shoulderSide': 'side of the shoulder',
+      'shoulderBack': 'back of the shoulder',
+      'backSides': 'sides of the back',
+      'backMiddle': 'middle of the back',
+      'backLower': 'lower back',
+      'backTop': 'top of the back',
+      'bicepsFront': 'front of the upper arm',
+      'bicepsSide': 'side of the upper arm',
+      'forearm': 'forearm',
+      'tricepsLong': 'inner back of the upper arm',
+      'tricepsOuter': 'outer back of the upper arm',
+      'tricepsInner': 'back of the arm, near the elbow',
+      'thighMid': 'middle of the front thigh',
+      'thighOut': 'outer side of the front thigh',
+      'thighIn': 'front thigh, above the knee',
+      'thighInner': 'inner thigh',
+      'backThighOut': 'outer back of the thigh',
+      'backThighIn': 'inner back of the thigh',
+      'glutes': 'glutes',
+      'hipSide': 'side of the hip',
+      'calfOut': 'outer calf',
+      'calfIn': 'inner calf',
+      'calfDeep': 'lower calf',
+      'absFront': 'front of the belly',
+      'absSide': 'sides of the belly',
+      'other': 'muscle',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String areaReal(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'chestMiddle': 'Pectoralis major, sternocostal part',
+      'chestUpper': 'Pectoralis major, clavicular part',
+      'chestLower': 'Pectoralis major, abdominal part',
+      'shoulderFront': 'Anterior deltoid',
+      'shoulderSide': 'Lateral deltoid',
+      'shoulderBack': 'Posterior deltoid',
+      'backSides': 'Latissimus dorsi, teres major',
+      'backMiddle': 'Middle and lower trapezius, rhomboids',
+      'backLower': 'Erector spinae',
+      'backTop': 'Upper trapezius',
+      'bicepsFront': 'Biceps brachii',
+      'bicepsSide': 'Brachialis',
+      'forearm': 'Brachioradialis, wrist flexors and extensors',
+      'tricepsLong': 'Triceps brachii, long head',
+      'tricepsOuter': 'Triceps brachii, lateral head',
+      'tricepsInner': 'Triceps brachii, medial head',
+      'thighMid': 'Rectus femoris',
+      'thighOut': 'Vastus lateralis',
+      'thighIn': 'Vastus medialis',
+      'thighInner': 'Hip adductors',
+      'backThighOut': 'Biceps femoris',
+      'backThighIn': 'Semitendinosus, semimembranosus',
+      'glutes': 'Gluteus maximus',
+      'hipSide': 'Gluteus medius',
+      'calfOut': 'Gastrocnemius, lateral head',
+      'calfIn': 'Gastrocnemius, medial head',
+      'calfDeep': 'Soleus',
+      'absFront': 'Rectus abdominis',
+      'absSide': 'Abdominal obliques',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get areaMost => 'Works most';
+
+  @override
+  String get areaHelps => 'Helps';
+
+  @override
+  String get areaNone => 'Little or no work';
+
+  @override
+  String areaMostLine(String name) {
+    return '$name, works most here';
+  }
+
+  @override
+  String areaHelpsLine(String name) {
+    return '$name, helps here';
+  }
+
+  @override
+  String areaNoneLine(String name) {
+    return '$name, little or no work here';
+  }
+
+  @override
+  String areaSetsLine(String name, String sets) {
+    return '$name, $sets';
+  }
+
+  @override
+  String areaSets(String sets) {
+    String _temp0 = intl.Intl.selectLogic(sets, {'1': '1 set', 'other': '$sets sets'});
+    return '$_temp0';
+  }
+
+  @override
+  String get areaHint => 'Tap a part to see its name. Double tap to zoom.';
+
+  @override
+  String areaTitle(String muscle, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n parts', one: '1 part');
+    return '$muscle, $_temp0';
+  }
+
+  @override
+  String areaUnder(String names) {
+    return 'Underneath, not on the picture: $names';
+  }
+
+  @override
+  String get areaBorders => 'The borders between the parts are simplified.';
+
+  @override
+  String get areaOpen => 'See the parts on the body';
+
+  @override
+  String get figureShow => 'Show';
+
+  @override
+  String get figureMan => 'Man';
+
+  @override
+  String get figureWoman => 'Woman';
+
+  @override
+  String get figureAuto => 'Automatic';
+
+  @override
+  String get figureSetting => 'Body picture';
+
+  @override
+  String get figureSettingHint => 'Automatic follows the sex in your profile. This changes only the picture.';
+
+  @override
   String get updateTitle => 'App update';
 
   @override

@@ -354,6 +354,20 @@ class SettingsScreen extends StatelessWidget {
               fit.setTextSize,
               hint: t.textSizeHint,
             ),
+            _choiceRow(
+              context,
+              gc,
+              PhosphorIconsRegular.person,
+              t.figureSetting,
+              [
+                ('', t.figureAuto, PhosphorIconsRegular.person),
+                ('male', t.figureMan, PhosphorIconsRegular.person),
+                ('female', t.figureWoman, PhosphorIconsRegular.person),
+              ],
+              () => fit.bodyFigure,
+              fit.setBodyFigure,
+              hint: t.figureSettingHint,
+            ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: fit.toggleAi,
@@ -1216,6 +1230,7 @@ class SettingsScreen extends StatelessWidget {
         if (AppIcon.available) (t.appIcon, PhosphorIconsRegular.appWindow),
         (t.perfSetting, PhosphorIconsRegular.lightning),
         (t.textSizeSetting, PhosphorIconsRegular.textAa),
+        (t.figureSetting, PhosphorIconsRegular.person),
         (t.aiSetting, PhosphorIconsRegular.sparkle),
       ]),
       _Category('training', PhosphorIconsRegular.barbell, _sectionTitle('training'), [

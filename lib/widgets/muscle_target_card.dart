@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/body_areas.dart';
 import '../models/exercise.dart';
+import '../models/muscle_parts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'body_map.dart';
+import 'muscle_explorer.dart';
+import 'part_hints.dart' show joinParts;
 import 'ui_kit.dart';
 import 'zoom_view.dart';
 
@@ -17,21 +21,31 @@ String muscleGroupLabel(String muscle) => switch (muscleGroup(muscle)) {
       _ => t.muscle(muscle),
     };
 
+String upperFirst(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
 Color helperColor(BuildContext context) {
   final gc = context.gc;
   return Theme.of(context).brightness == Brightness.dark ? gc.accent : Color.lerp(idleMuscle(gc), gc.ember, 0.45)!;
 }
 
-Color Function(String) targetColors(BuildContext context, String primary, List<String> helpers) {
+Color Function(String) targetColors(BuildContext context, String primary, List<String> helpers, [AreaWork work = const {}]) {
   final gc = context.gc;
   final idle = idleMuscle(gc);
   final helper = helperColor(context);
-  return (id) => id == primary
-      ? gc.ember
-      : helpers.contains(id)
-          ? helper
-          : idle;
+  final split = {for (final a in work.keys) a.muscle};
+  return (id) {
+    final color = id == primary
+        ? gc.ember
+        : helpers.contains(id)
+            ? helper
+            : idle;
+    return split.contains(id) ? Color.lerp(idle, color, 0.12)! : color;
+  };
 }
+
+Map<BodyArea, Color> targetAreas(BuildContext context, AreaWork work) => {
+      for (final e in work.entries) e.key: e.value >= kMainShare ? context.gc.ember : helperColor(context),
+    };
 
 class TargetLegend extends StatelessWidget {
   const TargetLegend({super.key, required this.primary, required this.helpers});
@@ -71,10 +85,13 @@ Widget _targetRow(GymColors gc, Color color, String label, String value) => Row(
     );
 
 class MuscleTargetCard extends StatelessWidget {
-  const MuscleTargetCard({super.key, required this.primary, required this.secondary, this.onEdit});
+  const MuscleTargetCard(
+      {super.key, required this.primary, required this.secondary, this.shares = const {}, this.targets = const [], this.onEdit});
 
   final String primary;
   final List<String> secondary;
+  final PartShares shares;
+  final List<String> targets;
   final VoidCallback? onEdit;
 
   static Widget _grow(bool grow, Widget child) => grow ? Expanded(child: child) : child;
@@ -85,6 +102,11 @@ class MuscleTargetCard extends StatelessWidget {
     final main = gc.ember;
     final helper = helperColor(context);
     final helpers = [for (final m in secondary) if (m != primary) m];
+    final work = areaWork(shares, targets);
+    final best = [for (final e in shares.entries) if (e.value >= kMainShare) e.key];
+    void open() => work.isEmpty
+        ? openTargetBody(context, primary: primary, helpers: helpers)
+        : openMuscleExplorer(context, primary: primary, helpers: helpers, shares: shares, targets: targets);
     return SoftCard(
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(14, 16, 8, 16),
@@ -99,9 +121,9 @@ class MuscleTargetCard extends StatelessWidget {
               excludeSemantics: true,
               child: Pressable(
                 scale: 0.97,
-                onTap: () => openTargetBody(context, primary: primary, helpers: helpers),
+                onTap: open,
                 child: GestureDetector(
-                  onLongPress: () => openTargetBody(context, primary: primary, helpers: helpers),
+                  onLongPress: open,
                   child: Stack(children: [
                     RepaintBoundary(
                       child: CustomPaint(
@@ -109,7 +131,8 @@ class MuscleTargetCard extends StatelessWidget {
                         painter: BodyPainter(
                           gc: gc,
                           token: 'target $primary ${helpers.join(' ')}',
-                          color: targetColors(context, primary, helpers),
+                          color: targetColors(context, primary, helpers, work),
+                          areas: targetAreas(context, work),
                         ),
                       ),
                     ),
@@ -134,7 +157,7 @@ class MuscleTargetCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(muscleGroupLabel(primary), style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 12),
-                _targetRow(gc, main, t.targetMain, muscleLabel(primary)),
+                _targetRow(gc, main, t.targetMain, best.isEmpty ? muscleLabel(primary) : upperFirst(joinParts(best))),
                 const SizedBox(height: 2),
                 Semantics(
                   button: onEdit != null,

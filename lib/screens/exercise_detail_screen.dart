@@ -189,7 +189,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       ],
       const SizedBox(height: 16),
       MuscleTargetCard(
-          primary: ex.primary, secondary: ex.secondary, onEdit: () => _editSecondary(context, ex.id)),
+          primary: ex.primary, secondary: ex.secondary, shares: fit.sharesOf(ex), targets: fit.detailedTargetsOf(ex.id), onEdit: () => _editSecondary(context, ex.id)),
       const SizedBox(height: 16),
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
