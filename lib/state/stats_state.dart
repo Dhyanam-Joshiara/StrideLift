@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState, TimelineState {
+mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState, SettingsState, TimelineState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
     final pool = kExercises.where((e) => e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e));
@@ -755,7 +755,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     final r = muscleRecovery();
     final known = [for (final m in muscles) ?r[m]];
     final base = known.isEmpty ? 1.0 : known.reduce((a, b) => a + b) / known.length;
-    return (base - (legs ? enduranceLegLoad() : 0)).clamp(0.0, 1.0);
+    return (base - (legs && !muscles.any((m) => saidFor(m) != null) ? enduranceLegLoad() : 0)).clamp(0.0, 1.0);
   }
 
   double? lastIncline(String id) {
@@ -1476,7 +1476,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     'obliques': 36,
   };
 
-  static const double _fullFatigue = 8;
+  static const double _fullFatigue = kFullFatigue;
   static const double _readyToTrain = 0.6;
 
   static const recoverySpeeds = [0.75, 1.0, 1.4];
@@ -1516,9 +1516,6 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     notifyListeners();
   }
 
-  double _tau(String muscle, double dose) =>
-      (_recoveryHours[muscle] ?? 48) / 3 * (0.8 + 0.04 * dose).clamp(0.8, 1.5) * recoverySpeeds[recoverySpeed];
-
   Map<String, double> get _topOneRm => _remember('topOneRm', () {
         final out = <String, double>{};
         for (final s in sessions) {
@@ -1540,9 +1537,8 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return hard * volume * load;
   }
 
-  Map<String, double> muscleFatigue({DateTime? now}) {
-    final at = now ?? DateTime.now();
-    final out = <String, double>{};
+  Map<String, List<MuscleLoad>> muscleLoads(DateTime at) {
+    final out = <String, List<MuscleLoad>>{};
     final tops = _topOneRm;
     for (final s in sessions) {
       final hours = at.difference(s.date).inMinutes / 60;
@@ -1558,10 +1554,40 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
         }
       }
       for (final d in dose.entries) {
-        out[d.key] = (out[d.key] ?? 0) + d.value * math.exp(-hours / _tau(d.key, d.value));
+        (out[d.key] ??= []).add((at: s.date, dose: d.value));
       }
     }
     return out;
+  }
+
+  double muscleFatigueLeft(String muscle, DateTime at,
+          {required List<MuscleLoad> loads, SoreAnswer? said, double factor = 1}) =>
+      fatigueLeft(at,
+          loads: loads,
+          said: said,
+          usualHours: (_recoveryHours[muscle] ?? 48).toDouble(),
+          speed: recoverySpeeds[recoverySpeed] * soreSpeedOf(muscle) * factor);
+
+  Map<String, double> muscleFatigue({DateTime? now}) {
+    final at = now ?? DateTime.now();
+    final loads = muscleLoads(at);
+    final out = <String, double>{};
+    for (final m in {...loads.keys, for (final a in soreAnswers) a.muscle}) {
+      out[m] = muscleFatigueLeft(m, at, loads: loads[m] ?? const [], said: soreAnswerBefore(m, at));
+    }
+    return out;
+  }
+
+  SoreAnswer? saidFor(String muscle, {DateTime? now}) {
+    final at = now ?? DateTime.now();
+    final a = soreAnswerBefore(muscle, at);
+    if (a == null || daysBetween(dayOf(a.at), dayOf(at)) > kSaidDays) return null;
+    return (muscleLoads(at)[muscle] ?? const []).any((l) => l.at.isAfter(a.at)) ? null : a;
+  }
+
+  Set<String> workedMuscles({DateTime? now}) {
+    final at = now ?? DateTime.now();
+    return {for (final e in muscleLoads(at).entries) if (kMuscles.any((m) => m.id == e.key)) e.key};
   }
 
   int? _hoursUntil(String muscle, double limit, DateTime at) {

@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import 'muscle_colors.dart';
+import 'recovery_hatch.dart';
 import 'svg_icon.dart';
 
 const double kBodyAspect = bodyViewH / bodyViewW;
@@ -186,24 +187,31 @@ Color recoveryColor(GymColors gc, double recovered) {
   return Color.lerp(gc.warn, fresh, (v - 0.5) / 0.5)!;
 }
 
+Color estimateColor(GymColors gc, double recovered) => Color.lerp(recoveryColor(gc, recovered), idleMuscle(gc), 0.4)!;
+
 class BodyRecoveryMap extends StatelessWidget {
-  const BodyRecoveryMap({super.key, required this.recovery, this.focus, this.onTap});
+  const BodyRecoveryMap({super.key, required this.recovery, this.said = const {}, this.worked = const {}, this.focus, this.onTap});
 
   final Map<String, double> recovery;
+  final Set<String> said;
+  final Set<String> worked;
   final String? focus;
   final ValueChanged<String>? onTap;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return _BodyCanvas(
-      onTap: onTap,
-      chosen: {?focus},
-      painter: BodyPainter(
-        gc: gc,
-        token: 'r${heatToken(recovery)}',
-        color: (id) => recoveryColor(gc, recovery[id] ?? 1),
-        outline: focus,
+    return CustomPaint(
+      foregroundPainter: RecoveryHatch(gc: gc, muscles: worked.difference(said)),
+      child: _BodyCanvas(
+        onTap: onTap,
+        chosen: {?focus},
+        painter: BodyPainter(
+          gc: gc,
+          token: 'r${heatToken(recovery)}|${said.join(',')}',
+          color: (id) => said.contains(id) ? recoveryColor(gc, recovery[id] ?? 1) : estimateColor(gc, recovery[id] ?? 1),
+          outline: focus,
+        ),
       ),
     );
   }

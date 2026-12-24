@@ -33,6 +33,7 @@ import '../models/nutrition.dart';
 import '../models/seasoning.dart';
 import '../models/insights.dart';
 import '../models/shopping.dart';
+import '../models/soreness.dart';
 import '../models/starter_load.dart';
 import '../models/well_times.dart';
 import '../services/well_reminders.dart';
@@ -72,6 +73,7 @@ import '../services/rest_alarm.dart';
 import '../services/run_photos.dart';
 import '../services/social/social.dart';
 import '../services/run_tracker.dart';
+import '../services/soreness_reminder.dart';
 import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
@@ -106,6 +108,7 @@ part 'report_state.dart';
 part 'routines_state.dart';
 part 'run_state.dart';
 part 'settings_state.dart';
+part 'soreness_state.dart';
 part 'split_state.dart';
 part 'stats_state.dart';
 part 'streak_state.dart';
@@ -118,7 +121,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState, MealLineState, AutoPauseState {
+    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, MealLineState, AutoPauseState {
   FitState() {
     setLoad = loadOf;
   }
@@ -275,6 +278,7 @@ class FitState extends FitCore
       loadRunning(data['running']);
       loadSplit(data['split']);
       loadParts(data['parts']);
+      loadSoreness(data['soreness']);
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       loadChallenges(data['challenges']);
@@ -866,6 +870,7 @@ class FitState extends FitCore
         'care': careJson(),
         'split': ?splitJson(),
         'parts': ?partsJson(),
+        'soreness': ?sorenessJson(),
         if (runPlan != null) 'runPlan': runPlan!.toJson(),
         'running': ?runningJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
@@ -963,6 +968,8 @@ class FitState extends FitCore
     loadRunning(null);
     loadSplit(null);
     loadParts(null);
+    loadSoreness(null);
+    syncSoreReminder();
     recoveryLive = null;
     syncRecoveryNotice();
     loadHealth(null);
@@ -1220,6 +1227,7 @@ class FitState extends FitCore
     loadRunning(map['running']);
     loadSplit(map['split']);
     loadParts(map['parts']);
+    loadSoreness(map['soreness']);
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     loadChallenges(map['challenges']);

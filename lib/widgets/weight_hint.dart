@@ -91,7 +91,7 @@ String hintFactText(String id, NextSetAdvice a, AdviceFact f) {
     AdviceFactKind.lowMood => t.factLowMood,
     AdviceFactKind.goodMood => t.factGoodMood,
     AdviceFactKind.feltTired => t.factFeltTired,
-    AdviceFactKind.muscleTired => t.factMuscleTired(muscle),
+    AdviceFactKind.muscleTired => fit.saidFor(fit.exerciseById(id)?.primary ?? '') != null ? t.factMuscleSaid(muscle) : t.factMuscleTired(muscle),
     AdviceFactKind.muscleRested => t.factMuscleRested(f.a.round(), muscle),
     AdviceFactKind.legsBusy => t.factLegsBusy,
     AdviceFactKind.losingFast => t.factLosingFast,
