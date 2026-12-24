@@ -2430,3 +2430,7 @@ weightRange
 noWeeklyGoal
 setGoalShort
 toolNeedsFacts
+sportPickFirst
+lengthHours
+lengthMinutes
+lengthSeconds

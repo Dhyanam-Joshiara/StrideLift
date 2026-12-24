@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -1016,6 +1017,48 @@ class Kicker extends StatelessWidget {
       Text(text, style: AppTheme.f(size, weight: FontWeight.w600, color: color, letterSpacing: spacing));
 }
 
+class _HoldTap extends StatefulWidget {
+  const _HoldTap({required this.onTap, required this.repeat, required this.child});
+
+  final VoidCallback onTap;
+  final bool repeat;
+  final Widget child;
+
+  @override
+  State<_HoldTap> createState() => _HoldTapState();
+}
+
+class _HoldTapState extends State<_HoldTap> {
+  Timer? _timer;
+
+  void _start() {
+    var ticks = 0;
+    _timer = Timer.periodic(const Duration(milliseconds: 110), (_) {
+      ticks++;
+      for (var i = 0; i < (ticks > 12 ? 5 : 1); i++) {
+        widget.onTap();
+      }
+    });
+  }
+
+  void _stop() => _timer?.cancel();
+
+  @override
+  void dispose() {
+    _stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+        onTap: widget.onTap,
+        onLongPressStart: widget.repeat ? (_) => _start() : null,
+        onLongPressEnd: widget.repeat ? (_) => _stop() : null,
+        onLongPressCancel: widget.repeat ? _stop : null,
+        child: widget.child,
+      );
+}
+
 class StepperControl extends StatelessWidget {
   const StepperControl({
     super.key,
@@ -1029,6 +1072,7 @@ class StepperControl extends StatelessWidget {
     this.gap = 14,
     this.fontSize = 16,
     this.btnRadius = 8,
+    this.repeat = false,
   });
 
   final String value;
@@ -1041,12 +1085,14 @@ class StepperControl extends StatelessWidget {
   final double gap;
   final double fontSize;
   final double btnRadius;
+  final bool repeat;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    Widget btn(String glyph, VoidCallback onTap) => GestureDetector(
+    Widget btn(String glyph, VoidCallback onTap) => _HoldTap(
           onTap: onTap,
+          repeat: repeat,
           child: Container(
             width: btnSize,
             height: btnSize,

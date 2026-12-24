@@ -5,6 +5,7 @@ import 'package:gymmane/models/profile.dart';
 import 'package:gymmane/screens/onboarding_screen.dart';
 import 'package:gymmane/screens/progress_screen.dart';
 import 'package:gymmane/screens/home_screen.dart';
+import 'package:gymmane/screens/log_sport_sheet.dart';
 import 'package:gymmane/screens/settings_screen.dart';
 import 'package:gymmane/screens/tool_detail_screen.dart';
 import 'package:gymmane/models/interval_plan.dart';
@@ -16,6 +17,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/weight_check.dart';
+import 'package:gymmane/widgets/rolling_text.dart';
 import 'package:gymmane/widgets/today_cards.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -34,6 +36,12 @@ void main() {
   void night(double hours, {int? quality, List<String> tags = const []}) {
     final wake = todayDate().add(const Duration(hours: 7));
     fit.saveSleep(bed: wake.subtract(Duration(minutes: (hours * 60).round())), wake: wake, quality: quality, tags: tags);
+  }
+
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
   }
 
   String card() => [for (final r in fit.coach!.reasons) coachReasonText(r)].join(' · ');
@@ -295,6 +303,75 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 10));
+  });
+
+  group('typing the time of a run', () {
+    Finder shows(String v) => find.byWidgetPredicate((w) => w is RollingText && w.text == v);
+
+    Future<void> open(WidgetTester tester, Size size) async {
+      tester.view.physicalSize = size * 2;
+      tester.view.devicePixelRatio = 2;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: Scaffold(body: Builder(builder: (context) => TextButton(onPressed: () => showLogSportSheet(context), child: const Text('open'))))));
+      await tester.tap(find.text('open'));
+      await settle(tester);
+    }
+
+    for (final size in const [Size(320, 640), Size(360, 780)]) {
+      testWidgets('32:40 can be entered at ${size.width}', (tester) async {
+        await open(tester, size);
+        await tester.ensureVisible(find.text(t.runLogSave));
+        await tester.tap(find.text(t.runLogSave));
+        await settle(tester);
+        expect(fit.sessions, isEmpty, reason: 'no sport is chosen for them');
+        await tester.ensureVisible(find.text(t.catalogName('outdoor-run', fit.exerciseById('outdoor-run')!.name)));
+        await tester.tap(find.text(t.catalogName('outdoor-run', fit.exerciseById('outdoor-run')!.name)));
+        await settle(tester);
+        await tester.ensureVisible(shows(t.wellHours(1, 0)));
+        await tester.tap(shows(t.wellHours(1, 0)));
+        await settle(tester);
+        final boxes = find.byType(TextField);
+        await tester.enterText(boxes.at(boxes.evaluate().length - 3), '0');
+        await tester.enterText(boxes.at(boxes.evaluate().length - 2), '32');
+        await tester.enterText(boxes.at(boxes.evaluate().length - 1), '40');
+        await tester.tap(find.text(t.set));
+        await settle(tester);
+        expect(shows('32:40'), findsOneWidget);
+        await tester.ensureVisible(find.text('+'));
+        await tester.tap(find.text('+'));
+        await settle(tester);
+        expect(shows('33:40'), findsOneWidget);
+        await tester.tap(find.text('–'));
+        await settle(tester);
+        final hold = await tester.startGesture(tester.getCenter(find.text('+')));
+        await tester.pump(const Duration(seconds: 2));
+        await hold.up();
+        await settle(tester);
+        expect(shows('32:40'), findsNothing);
+        await tester.tap(find.text('–'));
+        await settle(tester);
+        await tester.ensureVisible(find.text(t.runLogSave));
+        await tester.tap(find.text(t.runLogSave));
+        await settle(tester);
+        expect(fit.sessions.single.exercises.single.sets.single.sec! % 60, 40);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 10));
+      });
+    }
+
+    testWidgets('the sport used last is chosen', (tester) async {
+      fit.logActivity('yoga', end: DateTime.now(), sec: 1800);
+      await open(tester, const Size(360, 780));
+      await tester.ensureVisible(find.text(t.runLogSave));
+      await tester.tap(find.text(t.runLogSave));
+      await settle(tester);
+      expect([for (final x in fit.sessions) x.exercises.single.id], ['yoga', 'yoga']);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 10));
+    });
   });
 }
 

@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
+import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -61,8 +62,8 @@ class LogSportSheet extends StatefulWidget {
 
 class _LogSportSheetState extends State<LogSportSheet> {
   final _distance = TextEditingController();
-  late String _id = widget.sport ?? 'football';
-  int _minutes = 60;
+  late String? _id = widget.sport ?? _lastUsed();
+  int _sec = 3600;
   late DateTime _end = switch (widget.day) {
     final day? when day != todayDate() => atClock(day, 19, 0),
     _ => DateTime.now(),
@@ -74,9 +75,36 @@ class _LogSportSheetState extends State<LogSportSheet> {
     super.dispose();
   }
 
+  static String? _lastUsed() {
+    LoggedSession? best;
+    for (final s in fit.sessions) {
+      if (s.route == null && s.exercises.length == 1 && kLoggableSports.contains(s.exercises.single.id)) {
+        if (best == null || s.date.isAfter(best.date)) best = s;
+      }
+    }
+    return best?.exercises.single.id;
+  }
+
   void _bump(int by) {
     HapticFeedback.selectionClick();
-    setState(() => _minutes = math.max(5, math.min(24 * 60, _minutes + by)));
+    setState(() => _sec = math.max(60, math.min(24 * 3600, _sec + by)));
+  }
+
+  String get _length {
+    final h = _sec ~/ 3600, m = _sec ~/ 60 % 60, s = _sec % 60;
+    String two(int v) => v.toString().padLeft(2, '0');
+    if (s == 0) return t.wellHours(h, m);
+    return ltr(h > 0 ? '$h:${two(m)}:${two(s)}' : '$m:${two(s)}');
+  }
+
+  Future<void> _typeLength() async {
+    final typed = await showAppSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _LengthSheet(sec: _sec),
+    );
+    if (typed != null && typed > 0 && mounted) setState(() => _sec = math.min(24 * 3600, typed));
   }
 
   Future<void> _pickEnd() async {
@@ -91,11 +119,13 @@ class _LogSportSheetState extends State<LogSportSheet> {
   }
 
   void _save() {
+    final id = _id;
+    if (id == null) return;
     final typed = double.tryParse(_distance.text.trim().replaceAll(',', '.'));
-    final km = !_withDistance.contains(_id) || typed == null
+    final km = !_withDistance.contains(id) || typed == null
         ? null
-        : fit.fromDisplayKmFor(_id, typed).clamp(0.0, 2000.0);
-    fit.logActivity(_id, end: _end, sec: _minutes * 60, km: km);
+        : fit.fromDisplayKmFor(id, typed).clamp(0.0, 2000.0);
+    fit.logActivity(id, end: _end, sec: _sec, km: km);
     HapticFeedback.mediumImpact();
     final gc = context.gc;
     showNotchToast(context, t.runLogged, icon: PhosphorIconsRegular.check, accent: gc.sage);
@@ -140,9 +170,11 @@ class _LogSportSheetState extends State<LogSportSheet> {
       Row(children: [
         Expanded(child: Text(t.runLogDuration, style: label)),
         StepperControl(
-          value: t.wellHours(_minutes ~/ 60, _minutes % 60),
-          onDec: () => _bump(-5),
-          onInc: () => _bump(5),
+          value: _length,
+          onDec: () => _bump(-60),
+          onInc: () => _bump(60),
+          onEdit: _typeLength,
+          repeat: true,
           btnSize: 44,
           btnRadius: 14,
           minWidth: 84,
@@ -158,7 +190,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
           decoration: InputDecoration(
             labelText: t.runLogDistance,
             labelStyle: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary),
-            suffixText: fit.distanceUnitFor(_id),
+            suffixText: fit.distanceUnitFor(_id!),
             filled: true,
             fillColor: gc.bgRaised2,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -184,7 +216,85 @@ class _LogSportSheetState extends State<LogSportSheet> {
         ),
       ),
       const SizedBox(height: 18),
-      PrimaryButton(label: t.runLogSave, onTap: _save),
+      if (_id == null) ...[
+        Text(t.sportPickFirst,
+            textAlign: TextAlign.center, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+        const SizedBox(height: 8),
+      ],
+      Opacity(opacity: _id == null ? 0.4 : 1, child: PrimaryButton(label: t.runLogSave, onTap: _id == null ? null : _save)),
+    ]);
+  }
+}
+
+class _LengthSheet extends StatefulWidget {
+  const _LengthSheet({required this.sec});
+
+  final int sec;
+
+  @override
+  State<_LengthSheet> createState() => _LengthSheetState();
+}
+
+class _LengthSheetState extends State<_LengthSheet> {
+  late final _boxes = [
+    for (final v in [widget.sec ~/ 3600, widget.sec ~/ 60 % 60, widget.sec % 60]) TextEditingController(text: '$v'),
+  ];
+
+  @override
+  void dispose() {
+    for (final c in _boxes) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _done() {
+    final v = [for (final c in _boxes) int.tryParse(c.text) ?? 0];
+    Navigator.of(context).pop(v[0] * 3600 + v[1] * 60 + v[2]);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final names = [t.lengthHours, t.lengthMinutes, t.lengthSeconds];
+    return AppSheet(children: [
+      SheetTitle(t.runLogDuration),
+      const SizedBox(height: 16),
+      Row(children: [
+        for (final (i, c) in _boxes.indexed) ...[
+          if (i > 0) const SizedBox(width: 10),
+          Expanded(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(names[i], style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+              ),
+              const SizedBox(height: 6),
+              Semantics(
+                label: names[i],
+                child: TextField(
+                  controller: c,
+                  autofocus: i == 1,
+                  textAlign: TextAlign.center,
+                  keyboardType: TextInputType.number,
+                  textInputAction: i < 2 ? TextInputAction.next : TextInputAction.done,
+                  onTap: () => c.selection = TextSelection(baseOffset: 0, extentOffset: c.text.length),
+                  onSubmitted: i < 2 ? null : (_) => _done(),
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
+                  style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text),
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: gc.bgRaised2,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  ),
+                ),
+              ),
+            ]),
+          ),
+        ],
+      ]),
+      const SizedBox(height: 18),
+      PrimaryButton(label: t.set, onTap: _done),
     ]);
   }
 }
