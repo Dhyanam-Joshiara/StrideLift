@@ -19029,6 +19029,411 @@ class AppLocalizationsTr extends AppLocalizations {
   String get strengthTitle => 'Strength level';
 
   @override
+  String gdRange(int low, int high) {
+    return 'At this pace in $low to $high weeks.';
+  }
+
+  @override
+  String gdOpen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'At this pace in $n weeks or more.',
+      one: 'At this pace in $n week or more.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gdClose => 'You are close. It can happen any day now.';
+
+  @override
+  String get gdLater => 'At this pace this takes longer than half a year. A nearer goal on the way can help.';
+
+  @override
+  String get gdAway => 'At the moment it is not getting closer.';
+
+  @override
+  String gdStale(int n) {
+    return 'Not done for $n weeks. Do it again and the date comes back.';
+  }
+
+  @override
+  String gdStaleWeight(int n) {
+    return 'Not weighed for $n weeks. Weigh in again and the date comes back.';
+  }
+
+  @override
+  String gdFewLift(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Not enough yet for a date. $n more days with this exercise.',
+      one: 'Not enough yet for a date. $n more day with this exercise.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gdFewRun(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Not enough yet for a date. $n more runs.',
+      one: 'Not enough yet for a date. $n more run.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gdFewWeight(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Not enough yet for a date. $n more weigh-ins.',
+      one: 'Not enough yet for a date. $n more weigh-in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gdRest => 'No rush. Your goal waits for you.';
+
+  @override
+  String get gdTooFast => 'This is faster than My plan goes. Slower is easier on your body and your muscles.';
+
+  @override
+  String get gdRefused => 'This goal is outside the range My plan uses, so there is no date.';
+
+  @override
+  String get gdAfterBreak => 'Counted since you came back.';
+
+  @override
+  String gdGuessed(String distance) {
+    return 'Estimated from your runs at other distances. Run $distance once to make it surer.';
+  }
+
+  @override
+  String get gdStepTwice => 'What can help: do it on two days a week.';
+
+  @override
+  String get gdStepRep => 'What can help: one more rep per set before you add weight.';
+
+  @override
+  String get gdStepPush => 'What can help: one more easy set.';
+
+  @override
+  String get gdStepRunMore => 'What can help: one more easy run a week.';
+
+  @override
+  String get gdStepRunFast => 'What can help: a few faster minutes in one run a week.';
+
+  @override
+  String get gdStepWeigh =>
+      'Weight goes up and down. Weighing at the same time of day shows the direction sooner.';
+
+  @override
+  String get gdFoot => 'An estimate from your last weeks, not a promise.';
+
+  @override
+  String get gdReached => 'You did it';
+
+  @override
+  String get gdNext => 'Next one?';
+
+  @override
+  String get gdEnough => 'Not now';
+
+  @override
+  String get gdHold => 'Hold it here';
+
+  @override
+  String get gdReachedWeight => 'Holding it is a goal too.';
+
+  @override
+  String gdMaxLabel(String weight) {
+    return '$weight estimated max';
+  }
+
+  @override
+  String get gdMaxShort => 'Estimated max';
+
+  @override
+  String get gdWeightReps => 'Weight and reps';
+
+  @override
+  String get gdReps => 'Reps';
+
+  @override
+  String gdUnder(String distance, String time) {
+    return '$distance under $time';
+  }
+
+  @override
+  String gdRunFar(String distance) {
+    return 'Run $distance';
+  }
+
+  @override
+  String get gdBody => 'Body weight';
+
+  @override
+  String get gdRun => 'Run';
+
+  @override
+  String get gdOffer => 'A goal to look forward to?';
+
+  @override
+  String get gdSet => 'Set this goal';
+
+  @override
+  String get gdOther => 'Other goal';
+
+  @override
+  String gdMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more goals', one: '$n more goal');
+    return '$_temp0';
+  }
+
+  @override
+  String get gdAll => 'Your goals';
+
+  @override
+  String get gdAdd => 'Add a goal';
+
+  @override
+  String get gdAddSub => 'Just above what you do today. Change it as you like.';
+
+  @override
+  String get gdNoSpot => 'Do an exercise or a run first. Then a goal can start from there.';
+
+  @override
+  String get gdTime => 'Time';
+
+  @override
+  String get gdDistance => 'Distance';
+
+  @override
+  String gdDid(String day) {
+    return 'You already did this on $day. A little more?';
+  }
+
+  @override
+  String gdTooLow(String weight) {
+    return 'My plan does not go below $weight for your height.';
+  }
+
+  @override
+  String get gdNoLoss => 'My plan does not suggest losing weight for you.';
+
+  @override
+  String get beatLastTime => 'last time';
+
+  @override
+  String get beatToday => 'earlier today';
+
+  @override
+  String beatRepsAhead(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reps', one: '$n rep');
+    return '$_temp0 ahead of $day';
+  }
+
+  @override
+  String beatRepsBehind(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reps', one: '$n rep');
+    return '$day had $_temp0 more';
+  }
+
+  @override
+  String beatSecAhead(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n seconds', one: '$n second');
+    return '$_temp0 ahead of $day';
+  }
+
+  @override
+  String beatSecBehind(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n seconds', one: '$n second');
+    return '$day had $_temp0 more';
+  }
+
+  @override
+  String beatLevel(String day) {
+    return 'Level with $day';
+  }
+
+  @override
+  String beatAhead(String day) {
+    return 'Ahead of $day';
+  }
+
+  @override
+  String beatBehind(String day) {
+    return '$day was a little ahead';
+  }
+
+  @override
+  String beatAheadBy(String day, String change) {
+    return 'Ahead of $day, $change';
+  }
+
+  @override
+  String beatLevelBy(String day, String change) {
+    return 'Level with $day, $change';
+  }
+
+  @override
+  String beatHeavierFewer(String day, String change) {
+    return '$change than $day, fewer reps';
+  }
+
+  @override
+  String beatOnlyBy(String day, String change) {
+    return '$change than $day';
+  }
+
+  @override
+  String beatHeavier(String kg) {
+    return '$kg heavier';
+  }
+
+  @override
+  String beatLighter(String kg) {
+    return '$kg lighter';
+  }
+
+  @override
+  String beatLessHelp(String kg) {
+    return '$kg less help';
+  }
+
+  @override
+  String beatMoreHelp(String kg) {
+    return '$kg more help';
+  }
+
+  @override
+  String beatThisSet(int n, String set) {
+    return 'Set $n then: $set';
+  }
+
+  @override
+  String beatTotalReps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reps', one: '$n rep');
+    return '$_temp0 ahead of last time';
+  }
+
+  @override
+  String get beatTotalLevel => 'Level with last time';
+
+  @override
+  String beatTotalBehind(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reps', one: '$n rep');
+    return 'Last time had $_temp0 more';
+  }
+
+  @override
+  String beatTotalSome(int n, int all) {
+    return 'Ahead in $n of $all exercises';
+  }
+
+  @override
+  String get beatTotalLess => 'Last time had a little more';
+
+  @override
+  String get beatTotalSub => 'The same sets compared, exercise by exercise.';
+
+  @override
+  String get beatTotalCalm => 'That happens. One workout says little.';
+
+  @override
+  String get beatSetting => 'Beat your last time';
+
+  @override
+  String get beatSettingHint =>
+      'Shows in a workout how your sets compare with last time. Stays quiet on tired or painful days.';
+
+  @override
+  String get rivalSetting => 'Run along with your last run';
+
+  @override
+  String get rivalSettingHint =>
+      'Shows and says while you run how far you are ahead or behind. Stays quiet on tired days.';
+
+  @override
+  String get rivalTitle => 'Run along with';
+
+  @override
+  String get rivalLast => 'Your last run';
+
+  @override
+  String get rivalBest => 'Your best run of this length';
+
+  @override
+  String get rivalNone => 'Nobody';
+
+  @override
+  String get rivalNoneHint => 'Just run';
+
+  @override
+  String get rivalLastRun => 'your last run';
+
+  @override
+  String get rivalBestRun => 'your best run';
+
+  @override
+  String rivalAhead(String m, String day) {
+    return '$m ahead of $day';
+  }
+
+  @override
+  String rivalBehind(String m, String day) {
+    return '$day is $m ahead';
+  }
+
+  @override
+  String rivalDoneAhead(String distance, String time, String day) {
+    return '$distance done, $time faster than $day';
+  }
+
+  @override
+  String rivalDoneLevel(String distance, String day) {
+    return '$distance done, the same time as $day';
+  }
+
+  @override
+  String rivalDoneBehind(String distance, String time, String day) {
+    return '$distance done. $day was $time faster';
+  }
+
+  @override
+  String get rivalWait => 'Waiting for GPS';
+
+  @override
+  String rivalSaidAhead(int n, String day) {
+    return '$n metres ahead of $day.';
+  }
+
+  @override
+  String rivalSaidBehind(int n, String day) {
+    return '$day is $n metres ahead.';
+  }
+
+  @override
+  String rivalSaidAheadYd(int n, String day) {
+    return '$n yards ahead of $day.';
+  }
+
+  @override
+  String rivalSaidBehindYd(int n, String day) {
+    return '$day is $n yards ahead.';
+  }
+
+  @override
+  String rivalSaidLevel(String day) {
+    return 'Level with $day.';
+  }
+
+  @override
   String get strengthNovice => 'Novice';
 
   @override

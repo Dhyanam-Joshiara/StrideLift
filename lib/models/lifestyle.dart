@@ -44,20 +44,20 @@ class LifeNote {
   int get hashCode => Object.hash(yes, amount);
 }
 
-enum AimKind { most, free }
+enum LifeAimKind { most, free }
 
 class LifeAim {
   const LifeAim(this.kind, this.target);
 
-  final AimKind kind;
+  final LifeAimKind kind;
   final int target;
 
   List<Object> toJson() => [kind.name, target];
 
   static LifeAim? fromJson(Object? v) {
     if (v is! List || v.length != 2 || v[1] is! num) return null;
-    final kind = AimKind.values.where((k) => k.name == v[0]).firstOrNull;
-    return kind == null ? null : LifeAim(kind, (v[1] as num).toInt().clamp(1, kind == AimKind.free ? 7 : 200));
+    final kind = LifeAimKind.values.where((k) => k.name == v[0]).firstOrNull;
+    return kind == null ? null : LifeAim(kind, (v[1] as num).toInt().clamp(1, kind == LifeAimKind.free ? 7 : 200));
   }
 }
 

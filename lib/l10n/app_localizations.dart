@@ -32654,6 +32654,576 @@ abstract class AppLocalizations {
   /// **'Strength level'**
   String get strengthTitle;
 
+  /// No description provided for @gdRange.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace in {low} to {high} weeks.'**
+  String gdRange(int low, int high);
+
+  /// No description provided for @gdOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{At this pace in {n} week or more.} other{At this pace in {n} weeks or more.}}'**
+  String gdOpen(int n);
+
+  /// No description provided for @gdClose.
+  ///
+  /// In en, this message translates to:
+  /// **'You are close. It can happen any day now.'**
+  String get gdClose;
+
+  /// No description provided for @gdLater.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace this takes longer than half a year. A nearer goal on the way can help.'**
+  String get gdLater;
+
+  /// No description provided for @gdAway.
+  ///
+  /// In en, this message translates to:
+  /// **'At the moment it is not getting closer.'**
+  String get gdAway;
+
+  /// No description provided for @gdStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done for {n} weeks. Do it again and the date comes back.'**
+  String gdStale(int n);
+
+  /// No description provided for @gdStaleWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Not weighed for {n} weeks. Weigh in again and the date comes back.'**
+  String gdStaleWeight(int n);
+
+  /// No description provided for @gdFewLift.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Not enough yet for a date. {n} more day with this exercise.} other{Not enough yet for a date. {n} more days with this exercise.}}'**
+  String gdFewLift(int n);
+
+  /// No description provided for @gdFewRun.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Not enough yet for a date. {n} more run.} other{Not enough yet for a date. {n} more runs.}}'**
+  String gdFewRun(int n);
+
+  /// No description provided for @gdFewWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Not enough yet for a date. {n} more weigh-in.} other{Not enough yet for a date. {n} more weigh-ins.}}'**
+  String gdFewWeight(int n);
+
+  /// No description provided for @gdRest.
+  ///
+  /// In en, this message translates to:
+  /// **'No rush. Your goal waits for you.'**
+  String get gdRest;
+
+  /// No description provided for @gdTooFast.
+  ///
+  /// In en, this message translates to:
+  /// **'This is faster than My plan goes. Slower is easier on your body and your muscles.'**
+  String get gdTooFast;
+
+  /// No description provided for @gdRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal is outside the range My plan uses, so there is no date.'**
+  String get gdRefused;
+
+  /// No description provided for @gdAfterBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted since you came back.'**
+  String get gdAfterBreak;
+
+  /// No description provided for @gdGuessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from your runs at other distances. Run {distance} once to make it surer.'**
+  String gdGuessed(String distance);
+
+  /// No description provided for @gdStepTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'What can help: do it on two days a week.'**
+  String get gdStepTwice;
+
+  /// No description provided for @gdStepRep.
+  ///
+  /// In en, this message translates to:
+  /// **'What can help: one more rep per set before you add weight.'**
+  String get gdStepRep;
+
+  /// No description provided for @gdStepPush.
+  ///
+  /// In en, this message translates to:
+  /// **'What can help: one more easy set.'**
+  String get gdStepPush;
+
+  /// No description provided for @gdStepRunMore.
+  ///
+  /// In en, this message translates to:
+  /// **'What can help: one more easy run a week.'**
+  String get gdStepRunMore;
+
+  /// No description provided for @gdStepRunFast.
+  ///
+  /// In en, this message translates to:
+  /// **'What can help: a few faster minutes in one run a week.'**
+  String get gdStepRunFast;
+
+  /// No description provided for @gdStepWeigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight goes up and down. Weighing at the same time of day shows the direction sooner.'**
+  String get gdStepWeigh;
+
+  /// No description provided for @gdFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate from your last weeks, not a promise.'**
+  String get gdFoot;
+
+  /// No description provided for @gdReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You did it'**
+  String get gdReached;
+
+  /// No description provided for @gdNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next one?'**
+  String get gdNext;
+
+  /// No description provided for @gdEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get gdEnough;
+
+  /// No description provided for @gdHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold it here'**
+  String get gdHold;
+
+  /// No description provided for @gdReachedWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Holding it is a goal too.'**
+  String get gdReachedWeight;
+
+  /// No description provided for @gdMaxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight} estimated max'**
+  String gdMaxLabel(String weight);
+
+  /// No description provided for @gdMaxShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated max'**
+  String get gdMaxShort;
+
+  /// No description provided for @gdWeightReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight and reps'**
+  String get gdWeightReps;
+
+  /// No description provided for @gdReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get gdReps;
+
+  /// No description provided for @gdUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} under {time}'**
+  String gdUnder(String distance, String time);
+
+  /// No description provided for @gdRunFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Run {distance}'**
+  String gdRunFar(String distance);
+
+  /// No description provided for @gdBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Body weight'**
+  String get gdBody;
+
+  /// No description provided for @gdRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get gdRun;
+
+  /// No description provided for @gdOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'A goal to look forward to?'**
+  String get gdOffer;
+
+  /// No description provided for @gdSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this goal'**
+  String get gdSet;
+
+  /// No description provided for @gdOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other goal'**
+  String get gdOther;
+
+  /// No description provided for @gdMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} more goal} other{{n} more goals}}'**
+  String gdMore(int n);
+
+  /// No description provided for @gdAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goals'**
+  String get gdAll;
+
+  /// No description provided for @gdAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a goal'**
+  String get gdAdd;
+
+  /// No description provided for @gdAddSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Just above what you do today. Change it as you like.'**
+  String get gdAddSub;
+
+  /// No description provided for @gdNoSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Do an exercise or a run first. Then a goal can start from there.'**
+  String get gdNoSpot;
+
+  /// No description provided for @gdTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get gdTime;
+
+  /// No description provided for @gdDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get gdDistance;
+
+  /// No description provided for @gdDid.
+  ///
+  /// In en, this message translates to:
+  /// **'You already did this on {day}. A little more?'**
+  String gdDid(String day);
+
+  /// No description provided for @gdTooLow.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan does not go below {weight} for your height.'**
+  String gdTooLow(String weight);
+
+  /// No description provided for @gdNoLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan does not suggest losing weight for you.'**
+  String get gdNoLoss;
+
+  /// No description provided for @beatLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'last time'**
+  String get beatLastTime;
+
+  /// No description provided for @beatToday.
+  ///
+  /// In en, this message translates to:
+  /// **'earlier today'**
+  String get beatToday;
+
+  /// No description provided for @beatRepsAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} rep} other{{n} reps}} ahead of {day}'**
+  String beatRepsAhead(int n, String day);
+
+  /// No description provided for @beatRepsBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} had {n, plural, one{{n} rep} other{{n} reps}} more'**
+  String beatRepsBehind(int n, String day);
+
+  /// No description provided for @beatSecAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} second} other{{n} seconds}} ahead of {day}'**
+  String beatSecAhead(int n, String day);
+
+  /// No description provided for @beatSecBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} had {n, plural, one{{n} second} other{{n} seconds}} more'**
+  String beatSecBehind(int n, String day);
+
+  /// No description provided for @beatLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level with {day}'**
+  String beatLevel(String day);
+
+  /// No description provided for @beatAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead of {day}'**
+  String beatAhead(String day);
+
+  /// No description provided for @beatBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} was a little ahead'**
+  String beatBehind(String day);
+
+  /// No description provided for @beatAheadBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead of {day}, {change}'**
+  String beatAheadBy(String day, String change);
+
+  /// No description provided for @beatLevelBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Level with {day}, {change}'**
+  String beatLevelBy(String day, String change);
+
+  /// No description provided for @beatHeavierFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} than {day}, fewer reps'**
+  String beatHeavierFewer(String day, String change);
+
+  /// No description provided for @beatOnlyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} than {day}'**
+  String beatOnlyBy(String day, String change);
+
+  /// No description provided for @beatHeavier.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} heavier'**
+  String beatHeavier(String kg);
+
+  /// No description provided for @beatLighter.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} lighter'**
+  String beatLighter(String kg);
+
+  /// No description provided for @beatLessHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} less help'**
+  String beatLessHelp(String kg);
+
+  /// No description provided for @beatMoreHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} more help'**
+  String beatMoreHelp(String kg);
+
+  /// No description provided for @beatThisSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n} then: {set}'**
+  String beatThisSet(int n, String set);
+
+  /// No description provided for @beatTotalReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} rep} other{{n} reps}} ahead of last time'**
+  String beatTotalReps(int n);
+
+  /// No description provided for @beatTotalLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level with last time'**
+  String get beatTotalLevel;
+
+  /// No description provided for @beatTotalBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time had {n, plural, one{{n} rep} other{{n} reps}} more'**
+  String beatTotalBehind(int n);
+
+  /// No description provided for @beatTotalSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead in {n} of {all} exercises'**
+  String beatTotalSome(int n, int all);
+
+  /// No description provided for @beatTotalLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time had a little more'**
+  String get beatTotalLess;
+
+  /// No description provided for @beatTotalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The same sets compared, exercise by exercise.'**
+  String get beatTotalSub;
+
+  /// No description provided for @beatTotalCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'That happens. One workout says little.'**
+  String get beatTotalCalm;
+
+  /// No description provided for @beatSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat your last time'**
+  String get beatSetting;
+
+  /// No description provided for @beatSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows in a workout how your sets compare with last time. Stays quiet on tired or painful days.'**
+  String get beatSettingHint;
+
+  /// No description provided for @rivalSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Run along with your last run'**
+  String get rivalSetting;
+
+  /// No description provided for @rivalSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows and says while you run how far you are ahead or behind. Stays quiet on tired days.'**
+  String get rivalSettingHint;
+
+  /// No description provided for @rivalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run along with'**
+  String get rivalTitle;
+
+  /// No description provided for @rivalLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last run'**
+  String get rivalLast;
+
+  /// No description provided for @rivalBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best run of this length'**
+  String get rivalBest;
+
+  /// No description provided for @rivalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get rivalNone;
+
+  /// No description provided for @rivalNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Just run'**
+  String get rivalNoneHint;
+
+  /// No description provided for @rivalLastRun.
+  ///
+  /// In en, this message translates to:
+  /// **'your last run'**
+  String get rivalLastRun;
+
+  /// No description provided for @rivalBestRun.
+  ///
+  /// In en, this message translates to:
+  /// **'your best run'**
+  String get rivalBestRun;
+
+  /// No description provided for @rivalAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} ahead of {day}'**
+  String rivalAhead(String m, String day);
+
+  /// No description provided for @rivalBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} is {m} ahead'**
+  String rivalBehind(String m, String day);
+
+  /// No description provided for @rivalDoneAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} done, {time} faster than {day}'**
+  String rivalDoneAhead(String distance, String time, String day);
+
+  /// No description provided for @rivalDoneLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} done, the same time as {day}'**
+  String rivalDoneLevel(String distance, String day);
+
+  /// No description provided for @rivalDoneBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} done. {day} was {time} faster'**
+  String rivalDoneBehind(String distance, String time, String day);
+
+  /// No description provided for @rivalWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for GPS'**
+  String get rivalWait;
+
+  /// No description provided for @rivalSaidAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} metres ahead of {day}.'**
+  String rivalSaidAhead(int n, String day);
+
+  /// No description provided for @rivalSaidBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} is {n} metres ahead.'**
+  String rivalSaidBehind(int n, String day);
+
+  /// No description provided for @rivalSaidAheadYd.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} yards ahead of {day}.'**
+  String rivalSaidAheadYd(int n, String day);
+
+  /// No description provided for @rivalSaidBehindYd.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} is {n} yards ahead.'**
+  String rivalSaidBehindYd(int n, String day);
+
+  /// No description provided for @rivalSaidLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level with {day}.'**
+  String rivalSaidLevel(String day);
+
   /// No description provided for @strengthNovice.
   ///
   /// In en, this message translates to:

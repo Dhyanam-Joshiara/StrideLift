@@ -31,7 +31,7 @@ String lifeAmountText(LifeKind k, double v) => switch (k) {
       _ => t.lifeTimes(v.round()),
     };
 
-String lifeAimText(LifeKind k, LifeAim a) => a.kind == AimKind.free
+String lifeAimText(LifeKind k, LifeAim a) => a.kind == LifeAimKind.free
     ? t.lifeAimFreeOf(t.lifeFreeDays(a.target))
     : t.lifeAimMostOf(lifeAmountText(k, a.target.toDouble()));
 
@@ -603,7 +603,7 @@ class _AimSheet extends StatelessWidget {
     final start = kind == LifeKind.cigarettes ? 20 : 4;
     void move(int by) {
       final a = aim!;
-      fit.setLifeAim(kind, LifeAim(a.kind, (a.target + by).clamp(1, a.kind == AimKind.free ? 7 : 200)));
+      fit.setLifeAim(kind, LifeAim(a.kind, (a.target + by).clamp(1, a.kind == LifeAimKind.free ? 7 : 200)));
     }
 
     return AppSheet(children: [
@@ -612,9 +612,9 @@ class _AimSheet extends StatelessWidget {
       OptionGroup([
         OptionItem(t.lifeAimNone, selected: aim == null, onTap: () => fit.setLifeAim(kind, null)),
         OptionItem(t.lifeAimMost,
-            selected: aim?.kind == AimKind.most, onTap: () => fit.setLifeAim(kind, LifeAim(AimKind.most, start))),
+            selected: aim?.kind == LifeAimKind.most, onTap: () => fit.setLifeAim(kind, LifeAim(LifeAimKind.most, start))),
         OptionItem(t.lifeAimFree,
-            selected: aim?.kind == AimKind.free, onTap: () => fit.setLifeAim(kind, const LifeAim(AimKind.free, 4))),
+            selected: aim?.kind == LifeAimKind.free, onTap: () => fit.setLifeAim(kind, const LifeAim(LifeAimKind.free, 4))),
       ]),
       if (aim != null) ...[
         const SizedBox(height: 16),

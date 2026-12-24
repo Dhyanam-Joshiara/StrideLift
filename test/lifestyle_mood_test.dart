@@ -273,8 +273,8 @@ void main() {
       fit.setLifeNote(LifeKind.alcohol, ago(0), const LifeNote.yes(1.5));
       fit.setLifeNote(LifeKind.weed, ago(1), const LifeNote.no());
       fit.setLifeNote(LifeKind.masturbation, ago(1), const LifeNote.yes());
-      fit.setLifeAim(LifeKind.cigarettes, const LifeAim(AimKind.most, 20));
-      fit.setLifeAim(LifeKind.masturbation, const LifeAim(AimKind.most, 1));
+      fit.setLifeAim(LifeKind.cigarettes, const LifeAim(LifeAimKind.most, 20));
+      fit.setLifeAim(LifeKind.masturbation, const LifeAim(LifeAimKind.most, 1));
       fit.setLifeOnHome(false);
       final raw = fit.exportJson();
       fit.resetAllData();
@@ -338,7 +338,7 @@ void main() {
       for (var i = 0; i < 6; i++) {
         fit.setLifeNote(LifeKind.alcohol, ago(i), const LifeNote.yes(1));
       }
-      fit.setLifeAim(LifeKind.cigarettes, const LifeAim(AimKind.free, 3));
+      fit.setLifeAim(LifeKind.cigarettes, const LifeAim(LifeAimKind.free, 3));
       expect(LifeKind.values.where(fit.lifeHelpDue), [LifeKind.alcohol, LifeKind.cigarettes]);
     });
 
@@ -445,7 +445,7 @@ void main() {
       showLifeAimSheet(tester.element(find.byType(LifestyleScreen)), LifeKind.alcohol);
       await settle();
       await tapOn(find.text(t.lifeAimFree));
-      expect(fit.lifeAim(LifeKind.alcohol)!.kind, AimKind.free);
+      expect(fit.lifeAim(LifeKind.alcohol)!.kind, LifeAimKind.free);
       await tapOn(find.text('Done').last);
 
       fit.setLifeNote(LifeKind.alcohol, ago(1), const LifeNote.yes(2));
