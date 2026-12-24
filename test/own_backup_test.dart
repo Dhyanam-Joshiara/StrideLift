@@ -128,6 +128,9 @@ const everything = <String, Object?>{
   'running': {'shoes': [{'id': 's1', 'n': 'Blue', 'u': ['road'], 'm': true}]}, 'health': {'w': true, 'hr': true},
   'reportsOff': ['monthly'], 'parts': {'share': true, 'off': true},
   'soreness': {'a': [{'m': 'chest', 'at': '2026-05-02T09:00:00.000', 'v': 'sore', 'k': 1.2}], 'remind': true},
+  'goalDates': {'lift': false, 'race': false, 'rival': 'best'},
+  'cycle': {'on': true, 'quiet': true, 'asked': true, 'len': 30, 'per': 4, 'periods': [{'d': '2026-05-01', 'e': '2026-05-04'}]},
+  'play': {'bend': ['2026-05-03'], 'levels': false, 'home': false, 'hides': 2, 'since': '2026-05-01'},
   'circuits': [{'id': 'c1', 'n': 'Core', 's': [{'e': 'EIeI8Vf', 'w': 30, 'r': 10}], 'rn': 3, 'rr': 60}],
 };
 
