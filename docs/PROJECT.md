@@ -118,6 +118,8 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | The final design is shown to the owner before anything is built in the new look | Asked for by the owner |
+| 24 Dec 2026 | For 1.10.0 ten agents try the app as new users of different ages and needs. What they find (bugs, UI and UX) is fixed without asking first, then the version is made final | Asked for by the owner. For later versions the old rule stays: report first |
 | 24 Dec 2026 | The new design is a mix: one strong idea per screen, not all at once. The line belongs mainly to running | Picked by the owner. Everything at once would be clutter |
 | 24 Dec 2026 | Lifestyle, cycle, written notes and own words never go to the watch. A test stops new kinds of data until somebody decides | A screen on the wrist is seen by others |
 | 24 Dec 2026 | Help numbers are for India, open the dialler and never call by themselves. Only numbers an official page confirms | A wrong number would be worse than none |
