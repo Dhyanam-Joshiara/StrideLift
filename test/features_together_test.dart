@@ -192,7 +192,7 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('a new person gets the tour first and then a small medal message', (tester) async {
+  testWidgets('a new person gets the tour and no medal for just starting', (tester) async {
     fit.onboarded = false;
     fit.gamification = true;
     fit.nudgesOn = false;
@@ -208,13 +208,12 @@ void main() {
     expect(find.text(t.medalToast), findsNothing);
     expect(find.byType(NudgeAskCard), findsNothing);
     await tester.binding.handlePopRoute();
-    var told = false;
     for (var i = 0; i < 40; i++) {
       await tester.pump(const Duration(milliseconds: 250));
-      told = told || find.text(t.medalToast).evaluate().isNotEmpty;
+      expect(find.text(t.medalToast), findsNothing);
       expect(find.byType(AwardCelebration), findsNothing);
     }
-    expect(told, isTrue);
+    expect(fit.hasAward(AwardId.firstStep), isTrue);
     await close(tester);
   });
 
