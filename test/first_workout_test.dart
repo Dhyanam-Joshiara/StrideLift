@@ -370,7 +370,7 @@ void main() {
       await tester.pumpWidget(const GymManeApp());
       await settle(tester);
       expect(find.text(t.firstTimeLight), findsNothing);
-      await tester.tap(find.text(t.allSetsDone));
+      await tester.tap(find.text(t.tickAllExercises(2)));
       await settle(tester);
       now = now.add(const Duration(seconds: 2));
       await tester.tap(find.widgetWithText(PrimaryButton, titleCase(t.finishSession)));

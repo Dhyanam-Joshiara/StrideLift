@@ -1,9 +1,6 @@
 part of 'fit_state.dart';
 
-mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, EnergyPlanState, TrainingState, WorkoutState {
-  static final _painWords =
-      RegExp(r'(?<!\b(?:no|without|zero)\s)\b(?:pain\w*|hurts?|hurting|aches?|aching|injur\w*|twinge)\b', caseSensitive: false);
-
+mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionState, EnergyPlanState, TrainingState, WorkoutState {
   int _liftsIn(Iterable<String> ids) => ids.where(countsForMuscles).length;
 
   List<PastLift> _pastOf(String id) {
@@ -17,8 +14,9 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
       }
       if (homes.length == wanted.length) break;
     }
+    final sore = painLately(id);
     return [
-      for (final h in want)
+      for (final (i, h) in want.indexed)
         if (homes[h.ex] case final home?)
           PastLift(
             [
@@ -26,7 +24,7 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
             ],
             place: 1 + _liftsIn([for (final e in home.exercises.takeWhile((e) => !identical(e, h.ex))) e.id]),
             daysAgo: math.max(0, daysBetween(dayOf(home.date), today)),
-            pain: h.ex.sets.any((s) => _painWords.hasMatch(s.note)),
+            pain: i == 0 && sore,
           ),
     ];
   }
@@ -147,14 +145,37 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
 
   List<LiftSet> _nowSets(SessionExercise e) => [for (final st in e.sets) if (st.counts) (reps: st.weakReps, kg: st.weight)];
 
-  NextSetAdvice? hintFor(int exIdx) {
-    if (!_hintable(exIdx)) return null;
+  @override
+  bool painLately(String id) {
+    final h = exerciseHistory(id);
+    if (h.isNotEmpty && h.first.ex.sets.any((s) => mentionsPain(s.note))) return true;
+    final since = h.isEmpty ? shiftDays(todayDate(), -7) : dayOf(h.first.date);
+    return notesFor(id).any((n) => !dayOf(n.date).isBefore(since) && (n.kind == NoteKind.pain || (n.kind != NoteKind.plan && mentionsPain(n.text))));
+  }
+
+  bool _painNow(SessionExercise e) =>
+      painLately(e.id) || (session?.exercises ?? const <SessionExercise>[]).any((x) => x.id == e.id && x.sets.any((s) => mentionsPain(s.note)));
+
+  NextSetAdvice? hintFor(int exIdx) => _hintable(exIdx) ? _adviceFor(exIdx) : null;
+
+  NextSetAdvice? usedHintFor(int exIdx) {
+    final s = session;
+    final e = s?.exercises.elementAtOrNull(exIdx);
+    if (s == null || e == null || !weightHints || s.manual || s.complete || s.deload || !e.hasUndone) return null;
+    if (nthInSession(e) > 0 || _ownWay(e.id)) return null;
+    final used = s.hintsUsed.contains(e.id);
+    if (!used && (s.hintsDone.contains(e.id) || !e.sets.any((st) => st.done))) return null;
+    return _adviceFor(exIdx);
+  }
+
+  NextSetAdvice? _adviceFor(int exIdx) {
     final s = session!;
     final e = s.exercises[exIdx];
-    final past = _remember(('pastLifts', e.id), () => _pastOf(e.id), (todayDate(), sidedRepsIn(e)));
+    if (modeOf(e.id).isNotEmpty) return null;
+    final past = _remember(('pastLifts', e.id), () => _pastOf(e.id), (todayDate(), sidedRepsIn(e), painLately(e.id)));
     if (past.isEmpty) return null;
     final ready = readinessFor(e.primary, energyNow: s.energy);
-    if (hasProgress(e.id)) {
+    if (hasProgress(e.id) && !past.first.pain) {
       final move = nextTarget(e.id)?.move;
       if (move == null || move == NextMove.deload || move == NextMove.addSet) return null;
       return easeRule(
@@ -163,15 +184,7 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
         goesUp: move == NextMove.up || move == NextMove.reps,
         steps: stepsFor(e.id),
         ready: ready,
-        pain: past.first.pain,
       );
-    }
-    final today = todayDate();
-    int? since;
-    for (final x in sessions.reversed) {
-      if (!x.exercises.any((y) => countsForMuscles(y.id) && !isCardio(y.id))) continue;
-      since = math.max(0, daysBetween(x.dayKey, today));
-      break;
     }
     final advice = adviseNextSets(
       past: past,
@@ -179,12 +192,32 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
       ready: ready,
       count: _nowSets(e).length,
       placeNow: 1 + _liftsIn([for (final x in s.exercises.take(exIdx)) x.id]),
-      daysSinceAny: since,
+      daysSinceAny: _daysSinceLift,
       range: _plannedRange(e),
     );
     if (advice == null) return null;
     final plain = advice.reason == null || const [AdviceFactKind.notAllReps, AdviceFactKind.allReps, AdviceFactKind.noStep].contains(advice.reason!.kind);
     return advice.kind == AdviceKind.same && plain ? null : advice;
+  }
+
+  int? get _daysSinceLift {
+    final today = todayDate();
+    for (final x in sessions.reversed) {
+      if (x.exercises.any((y) => countsForMuscles(y.id) && !isCardio(y.id))) return math.max(0, daysBetween(x.dayKey, today));
+    }
+    return null;
+  }
+
+  @override
+  bool holdsMore(int exIdx) {
+    final s = session;
+    final e = s?.exercises.elementAtOrNull(exIdx);
+    if (s == null || e == null) return false;
+    if (s.deload || _painNow(e)) return true;
+    final ready = readinessFor(e.primary, energyNow: s.energy);
+    if (ready.holdsBack) return true;
+    if (hasProgress(e.id)) return ready.tiring.isNotEmpty || (_daysSinceLift ?? 0) >= kBreakDays;
+    return !(_adviceFor(exIdx)?.asksMore ?? true);
   }
 
   ({int low, int high})? _plannedRange(SessionExercise e) {
@@ -201,7 +234,7 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
     if (s == null || s.complete) return false;
     if (s.hintsUsed.contains(id)) return true;
     final at = s.exercises.indexWhere((e) => e.id == id);
-    return at >= 0 && hintFor(at) != null;
+    return at >= 0 && (hintFor(at) != null || (nextTarget(id)?.up ?? false) && holdsMore(at));
   }
 
   bool hintChanges(int exIdx, NextSetAdvice advice) {
@@ -219,7 +252,7 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
     if (advice == null || s == null) return null;
     final e = s.exercises[exIdx];
     final work = [for (final st in e.sets) if (st.counts) st];
-    final before = [for (final st in work) (st: st, reps: st.reps, right: st.repsR, kg: st.weight, goal: st.goal)];
+    final before = [for (final st in work) (st: st, reps: st.reps, right: st.repsR, kg: st.weight, goal: st.goal, parts: [...st.parts])];
     for (final (i, st) in work.indexed) {
       final to = advice.sets[math.min(i, advice.sets.length - 1)];
       st
@@ -227,6 +260,7 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
         ..weight = to.kg
         ..goal = null;
       if (st.repsR != null) st.repsR = to.reps;
+      _fitParts(e.id, st);
     }
     s.hintsDone.add(e.id);
     s.hintsUsed.add(e.id);
@@ -239,7 +273,8 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
           ..reps = b.reps
           ..repsR = b.right
           ..weight = b.kg
-          ..goal = b.goal;
+          ..goal = b.goal
+          ..parts.setAll(0, b.parts.take(b.st.parts.length));
       }
       s.hintsDone.remove(e.id);
       s.hintsUsed.remove(e.id);

@@ -249,8 +249,8 @@ void main() {
       past: [lift(60, [8, 8, 8], pain: true)],
       steps: grid(2.5, least: 20),
       ready: nothing,
-      kind: AdviceKind.same,
-      sets: [(reps: 8, kg: 60), (reps: 8, kg: 60), (reps: 8, kg: 60)],
+      kind: AdviceKind.pain,
+      sets: [(reps: 8, kg: 57.5), (reps: 8, kg: 57.5), (reps: 8, kg: 57.5)],
       why: AdviceFactKind.painNote,
     ),
     (
@@ -487,7 +487,24 @@ void main() {
           fit.startWithExercise(press);
           await tester.pump(const Duration(seconds: 1));
           expect(find.byType(WeightHintCard), findsOneWidget);
-          expect(find.text(t.hintEnergyAsk), findsOneWidget);
+          expect(find.text(t.slimEnergy), findsOneWidget);
+          if (find.text(t.hintWhy).evaluate().isEmpty) {
+            await tester.tap(find.text(hintShort(press, fit.hintFor(0)!)));
+            await tester.pump();
+            await tester.pump(const Duration(seconds: 1));
+            expect(find.text(t.hintUse), findsOneWidget);
+            expect(tester.takeException(), isNull);
+            await tester.ensureVisible(find.text(t.hintUse));
+            await tester.pump();
+            await tester.tap(find.text(t.hintUse));
+            await tester.pump(const Duration(seconds: 1));
+            expect(now().first, (5, 15.0));
+            expect(tester.takeException(), isNull);
+            await tester.pump(const Duration(seconds: 6));
+            fit.discardSession();
+            await tester.pump(const Duration(seconds: 1));
+            continue;
+          }
           await tester.ensureVisible(find.text(t.hintWhy));
           await tester.pump();
           await tester.tap(find.text(t.hintWhy));

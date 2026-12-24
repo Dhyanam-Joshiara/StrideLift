@@ -35,6 +35,7 @@ import '../models/well_times.dart';
 import '../services/well_reminders.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
+import '../models/pain_words.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/interval_plan.dart';

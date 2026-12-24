@@ -215,9 +215,13 @@ void main() {
         fit.setSessionLayout(layout);
         fit.startWithExercise(press);
         await tester.pump(const Duration(seconds: 1));
-        await tester.ensureVisible(find.text(t.wentLighterInSet(1)));
-        await tester.pump();
-        await tester.tap(find.text(t.wentLighterInSet(1)));
+        expect(find.text(t.wentLighterInSet(1)), findsNothing, reason: 'nothing lifted yet');
+        fit.toggleSet(0, 0);
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        expect(find.text(t.wentLighterInSet(1)), findsNothing, reason: 'the rest bar asks');
+        await tester.tap(find.text(t.lighterAsk(1)));
         await tester.pump(const Duration(milliseconds: 400));
         expect(find.text(t.partThen), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -226,7 +230,9 @@ void main() {
         await tester.tap(find.bySemanticsLabel(t.removePart));
         await tester.pump(const Duration(milliseconds: 400));
         expect(fit.session!.exercises.single.sets.first.parts, isEmpty);
+        fit.skipRest();
         await tester.pump(const Duration(seconds: 5));
+        expect(find.text(t.wentLighterInSet(1)), findsOneWidget);
         fit.discardSession();
         await tester.pump(const Duration(seconds: 1));
       }

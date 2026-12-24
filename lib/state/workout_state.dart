@@ -30,6 +30,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     pushRoute('train');
   }
 
+  bool painLately(String id);
+
+  bool holdsMore(int exIdx);
+
   void startFocusWorkout() => startWorkout(suggestedFocus.muscles);
 
   void startMuscles(List<String> muscles, {DateTime? on}) {
@@ -751,6 +755,15 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   ({List<SessionSet> sets, double weightKg, int reps, NextMove move})? _nextPlan(String id, [int nth = 0]) {
     final plan = _rulePlan(id, nth);
     if (plan == null) return null;
+    if (const {NextMove.up, NextMove.reps, NextMove.addSet}.contains(plan.move) && painLately(id)) {
+      final last = lastSetsFor(id, nth).where((l) => l.counts).toList();
+      return (
+        sets: [for (final l in last) SessionSet(l.reps, l.weight, false)],
+        weightKg: isAssisted(id) ? last.map((l) => l.weight).reduce(math.min) : last.map((l) => l.weight).reduce(math.max),
+        reps: last.first.reps,
+        move: NextMove.hold,
+      );
+    }
     final cap = progressRule(id).maxRpe;
     if (cap <= 0 || plan.move == NextMove.wave || (plan.move != NextMove.up && plan.move != NextMove.addSet)) return plan;
     final last = lastSetsFor(id, nth).where((l) => l.counts).toList();
@@ -1398,17 +1411,39 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   bool get anySetDone => session != null && _anyDone(session!);
 
-  void doneAllSets() {
+  bool _openIn(SessionExercise e) => e.sets.any((st) => !st.done && _hasNumbers(st));
+
+  List<int> get openExercises => [
+        for (final (i, e) in (session?.exercises ?? const <SessionExercise>[]).indexed)
+          if (_openIn(e)) i,
+      ];
+
+  List<SessionExercise> get untouchedExercises =>
+      [for (final e in session?.exercises ?? const <SessionExercise>[]) if (_openIn(e) && !e.sets.any((st) => st.done)) e];
+
+  void doneExercise(int exIdx) {
     final s = session;
-    if (s == null || s.complete) return;
+    if (s == null || s.complete || exIdx < 0 || exIdx >= s.exercises.length) return;
+    _tickAll([s.exercises[exIdx]]);
+    final open = openExercises;
+    if (open.isEmpty) return;
+    s.currentIndex = open.firstWhere((i) => i > exIdx, orElse: () => open.first);
+    _persist();
+    notifyListeners();
+  }
+
+  VoidCallback? doneAllSets() => _tickAll(session?.exercises ?? const []);
+
+  VoidCallback? _tickAll(List<SessionExercise> exercises) {
+    final s = session;
+    if (s == null || s.complete) return null;
     _advanceTimer?.cancel();
-    for (final e in s.exercises) {
-      for (final st in e.sets) {
-        if (st.done || !_hasNumbers(st)) continue;
-        st
-          ..half = false
-          ..done = true;
-      }
+    final at = s.currentIndex;
+    final ticked = [for (final e in exercises) for (final st in e.sets) if (!st.done && _hasNumbers(st)) st];
+    for (final st in ticked) {
+      st
+        ..half = false
+        ..done = true;
     }
     if (s.restRemaining != null) skipRest();
     if (_anyDone(s)) {
@@ -1419,6 +1454,34 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     _touch();
     _persist();
     notifyListeners();
+    if (ticked.isEmpty) return null;
+    return () {
+      if (!identical(s, session) || s.complete) return;
+      for (final st in ticked) {
+        st.done = false;
+      }
+      if (at < s.exercises.length) s.currentIndex = at;
+      _persist();
+      notifyListeners();
+    };
+  }
+
+  ({int ex, int set})? get restLighter {
+    final s = session;
+    final from = _restFrom;
+    if (s == null || from == null || sessionLocked || s.restSwitch || s.restRemaining == null || !from.done) return null;
+    for (final (i, e) in s.exercises.indexed) {
+      final j = e.sets.indexWhere((st) => identical(st, from));
+      if (j >= 0) return canGoLighter(e.id, from) ? (ex: i, set: j) : null;
+    }
+    return null;
+  }
+
+  void restGoLighter() {
+    final at = restLighter;
+    if (at == null) return;
+    _focusExercise(at.ex);
+    goLighter(at.ex, at.set);
   }
 
   void toggleSet(int exIdx, int setIdx) {
@@ -1499,6 +1562,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       st.reps = prev.reps;
     }
     st.weight = prev.weight;
+    _fitParts(s.exercises[exIdx].id, st);
     if (prev.sec != null) st.sec = prev.sec;
     if (prev.km != null) st.km = prev.km;
     _persist();
@@ -1778,7 +1842,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final ex = s?.exercises[exIdx];
     if (!setHints || s == null || s.manual || ex == null) return null;
     if (setIdx != ex.sets.indexWhere((st) => !st.done)) return null;
-    return repsToRecord(ex.id, ex.sets[setIdx].logged, _doneBefore(ex, setIdx));
+    final more = repsToRecord(ex.id, ex.sets[setIdx].logged, _doneBefore(ex, setIdx));
+    return more == null || holdsMore(exIdx) ? null : more;
   }
 
   int? _changeRestAfter(int exIdx, {int? closing}) {
@@ -2377,6 +2442,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final ex = session?.exercises.elementAtOrNull(exIdx);
     final st = setIdx < 0 ? null : ex?.sets.elementAtOrNull(setIdx);
     if (ex == null || st == null || !canGoLighter(ex.id, st)) return null;
+    _advanceTimer?.cancel();
     final part = lighterPart(ex.id, st.parts.isEmpty ? st.weakReps : st.parts.last.reps, st.parts.isEmpty ? st.weight : st.parts.last.weight);
     st.parts.add(part);
     _touch();
@@ -2386,12 +2452,20 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   void setPart(int exIdx, int setIdx, int at, {int? reps, double? kg}) {
-    final parts = session?.exercises.elementAtOrNull(exIdx)?.sets.elementAtOrNull(setIdx)?.parts;
-    if (parts == null || at < 0 || at >= parts.length) return;
-    final was = parts[at];
-    parts[at] = (reps: (reps ?? was.reps).clamp(0, 999), weight: _round3((kg ?? was.weight).clamp(0, 1000).toDouble()));
+    final ex = session?.exercises.elementAtOrNull(exIdx);
+    final st = ex?.sets.elementAtOrNull(setIdx);
+    if (ex == null || st == null || at < 0 || at >= st.parts.length) return;
+    final was = st.parts[at];
+    st.parts[at] = (reps: (reps ?? was.reps).clamp(0, 999), weight: _round3((kg ?? was.weight).clamp(0, 1000).toDouble()));
+    _fitParts(ex.id, st);
     _persist();
     notifyListeners();
+  }
+
+  void _fitParts(String id, SessionSet st) {
+    if (st.parts.isEmpty) return;
+    final fit = partsUnder(st.weight, st.parts, help: isAssisted(id));
+    st.parts.setAll(0, fit);
   }
 
   void bumpPartWeight(int exIdx, int setIdx, int at, int dir) {
@@ -2584,6 +2658,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   void setSessionWeight(int exIdx, int setIdx, double kg) {
     _carry(exIdx, setIdx, (st) => st.weight, (st, v) => st.weight = v, _round3(kg.clamp(0, 1000)));
+    final ex = session!.exercises[exIdx];
+    for (final st in ex.sets.skip(setIdx)) {
+      _fitParts(ex.id, st);
+    }
     _persist();
     notifyListeners();
   }
@@ -3306,7 +3384,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     for (final e in entry.exercises) {
       final next = nextStepIn(routine, e.id);
       if (next == null || done.contains(next) || levelStay.contains(e.id) || isArchived(next)) continue;
-      if ((levelSeen[e.id] ?? 0) > now || modeOf(e.id).isNotEmpty) continue;
+      if ((levelSeen[e.id] ?? 0) > now || modeOf(e.id).isNotEmpty || painLately(e.id)) continue;
       final from = exerciseById(e.id);
       final to = exerciseById(next);
       if (from == null || to == null) continue;

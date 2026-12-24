@@ -35,6 +35,19 @@ List<SetPart> setPartsFrom(Object? raw) => [
             (reps: (p['r'] as num).toInt().clamp(0, 999), weight: (p['w'] as num).toDouble().clamp(0, 1000).toDouble()),
     ];
 
+List<SetPart> partsUnder(double kg, List<SetPart> parts, {bool help = false}) {
+  final out = <SetPart>[];
+  for (final p in parts) {
+    if (help ? p.weight < kg : p.weight > kg) {
+      out.add((reps: p.reps, weight: kg));
+    } else {
+      out.add(p);
+      kg = p.weight;
+    }
+  }
+  return out;
+}
+
 List<Map<String, dynamic>> setPartsJson(List<SetPart> parts) => [for (final p in parts) {'r': p.reps, 'w': p.weight}];
 
 class LoggedSet {

@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'exercise_media.dart';
 import 'exercise_preview.dart';
+import 'glass.dart';
 import 'liquid_notch.dart';
 import 'ui_kit.dart';
 import 'weight_hint.dart';
@@ -219,30 +220,31 @@ class _PartPick extends StatelessWidget {
   }
 }
 
-class BroughtPartNote extends StatelessWidget {
-  const BroughtPartNote(this.part, {super.key});
-
-  final NextPart part;
-
-  @override
-  Widget build(BuildContext context) {
-    final e = fit.exerciseById(part.id);
-    if (e == null) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: SoftCard(
-        radius: 14,
-        padding: const EdgeInsets.fromLTRB(16, 14, 12, 2),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _Line(icon: PhosphorIconsRegular.clockClockwise, text: t.partBrought(exerciseName(e), partName(part.part))),
-          Wrap(alignment: WrapAlignment.spaceBetween, children: [
-            LinkButton(t.partKeep, onTap: fit.keepBrought, size: 12.5),
-            LinkButton(t.partRemove, onTap: fit.removeBrought, size: 12.5, color: context.gc.textSecondary),
-          ]),
-        ]),
+void showBroughtSheet(BuildContext context) {
+  final part = fit.broughtPart;
+  final e = part == null ? null : fit.exerciseById(part.id);
+  if (part == null || e == null) return;
+  showAppSheet<void>(
+    context: context,
+    backgroundColor: Colors.transparent,
+    isScrollControlled: true,
+    builder: (sheet) => AppSheet(children: [
+      SheetTitle(t.broughtTitle, subtitle: t.partBrought(exerciseName(e), partName(part.part))),
+      const SizedBox(height: 18),
+      PrimaryButton(
+          label: t.partKeep,
+          onTap: () {
+            Navigator.pop(sheet);
+            fit.keepBrought();
+          }),
+      Center(
+        child: LinkButton(t.partRemove, color: context.gc.textSecondary, onTap: () {
+          Navigator.pop(sheet);
+          fit.removeBrought();
+        }),
       ),
-    );
-  }
+    ]),
+  );
 }
 
 class PartNextCard extends StatelessWidget {

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/next_set_advice.dart' show AdviceKind;
 import '../models/split.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
@@ -92,38 +93,32 @@ class SessionScreen extends StatelessWidget {
           child: s.manual ? _manualBar(context, gc, s) : _liveBar(context, gc, locked),
         ),
         Expanded(
-          child: Stack(children: [
-            Positioned.fill(
-              child: NotificationListener<ScrollNotification>(
-                onNotification: (_) => true,
-                child: fit.listLayout
-                    ? _CardScroll(
-                        key: const ValueKey('list'),
-                        index: 0,
-                        fresh: _fresh(s),
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, _dockSpace),
-                        builder: (context, warm, _) => _listActive(context, gc, s, warm),
-                      )
-                    : _CardScroll(
-                        key: const ValueKey('cards'),
-                        index: s.currentIndex,
-                        fresh: _fresh(s),
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, _dockSpace),
-                        builder: (context, warm, room) => _active(context, gc, warm, room),
-                      ),
-              ),
-            ),
-            Positioned(left: 12, right: 12, bottom: 8, child: _dock(context, gc, s)),
-          ]),
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (_) => true,
+            child: fit.listLayout
+                ? _CardScroll(
+                    key: const ValueKey('list'),
+                    index: 0,
+                    fresh: _fresh(s),
+                    builder: (context, warm, room) => _listActive(context, gc, s, warm, room),
+                  )
+                : _CardScroll(
+                    key: const ValueKey('cards'),
+                    index: s.currentIndex,
+                    fresh: _fresh(s),
+                    builder: (context, warm, room) => _active(context, gc, warm, room),
+                  ),
+          ),
         ),
+        _dock(context, gc, s),
         _actionBar(context, gc, s, locked),
       ]),
     );
   }
 
-  static const _dockSpace = 92.0;
-
-  Widget _dock(BuildContext context, GymColors gc, WorkoutSession s) => AnimatedSwitcher(
+  Widget _dock(BuildContext context, GymColors gc, WorkoutSession s) {
+    Widget seat(Widget child) => Padding(padding: const EdgeInsets.fromLTRB(12, 4, 12, 8), child: child);
+    final dock = AnimatedSwitcher(
         duration: const Duration(milliseconds: 260),
         switchInCurve: Curves.easeOutCubic,
         switchOutCurve: Curves.easeInCubic,
@@ -132,22 +127,27 @@ class SessionScreen extends StatelessWidget {
           child: FadeTransition(opacity: a, child: child),
         ),
         child: fit.holding && fit.holdEx >= 0
-            ? KeyedSubtree(key: const ValueKey('hold'), child: _ticking(() => _holdDock(gc)))
+            ? KeyedSubtree(key: const ValueKey('hold'), child: seat(_ticking(() => _holdDock(gc))))
             : s.restRemaining != null
-                ? KeyedSubtree(key: const ValueKey('rest'), child: _restDock(context, gc, s))
+                ? KeyedSubtree(key: const ValueKey('rest'), child: seat(_restDock(context, gc, s)))
                 : const SizedBox(key: ValueKey('none'), width: double.infinity),
       );
+    if (MediaQuery.disableAnimationsOf(context)) return dock;
+    return AnimatedSize(
+        duration: const Duration(milliseconds: 220), curve: Curves.easeOutCubic, alignment: Alignment.topCenter, child: dock);
+  }
 
   Widget _actionBar(BuildContext context, GymColors gc, WorkoutSession s, bool locked) {
     final list = fit.listLayout;
     final here = s.currentIndex.clamp(0, math.max(0, s.exercises.length - 1)).toInt();
     final at = !list || s.exercises.isEmpty || s.exercises[here].hasUndone ? here : fit.pendingAfter(here) ?? here;
     final ex = s.exercises.elementAtOrNull(at);
-    final next = list && !s.manual && (ex?.hasUndone ?? false) ? fit.nextSetText : null;
+    final next = !list || !(ex?.hasUndone ?? false) ? null : (s.manual ? t.catalogName(ex!.id, ex.name) : fit.nextSetText);
+    final open = s.manual ? fit.openExercises.length : 0;
     final main = _mainAction(context, gc, s, ex, at, locked);
     return Container(
       decoration: BoxDecoration(color: gc.bg, border: Border(top: BorderSide(color: gc.border))),
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+      padding: EdgeInsets.fromLTRB(16, 10, 16, open > 1 ? 2 : 12),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (next != null) ...[
           Text(next,
@@ -168,8 +168,23 @@ class SessionScreen extends StatelessWidget {
             _circleBtn(gc, Ic.chevronRightBold, t.nextExercise, fit.nextExercise,
                 enabled: !locked && here < s.exercises.length - 1),
           ]),
+        if (open > 1) Center(child: LinkButton(t.tickAllExercises(open), onTap: () => _tickAll(context, gc))),
       ]),
     );
+  }
+
+  void _tickAll(BuildContext context, GymColors gc) {
+    final names = [for (final i in fit.openExercises) fit.session!.exercises[i]].map((e) => t.catalogName(e.id, e.name)).toList();
+    final undo = fit.doneAllSets();
+    if (undo == null) return;
+    HapticFeedback.mediumImpact();
+    showNotchToast(context, t.tickedExercises(names.length),
+        subtitle: names.join(', '),
+        icon: PhosphorIconsFill.checkCircle,
+        accent: gc.sage,
+        action: t.undo,
+        onTap: undo,
+        duration: const Duration(seconds: 6));
   }
 
   static bool _fresh(WorkoutSession s) => !s.manual && !s.exercises.any((e) => e.sets.any((x) => x.done));
@@ -179,7 +194,58 @@ class SessionScreen extends StatelessWidget {
         sports: {for (final e in s.exercises) if (!fit.countsForMuscles(e.id)) e.id}.toList(),
       );
 
-  List<Widget> _asks(GymColors gc) {
+  void _leftSheet(BuildContext context, List<SessionExercise> left) => showAppSheet<void>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isScrollControlled: true,
+        builder: (sheet) {
+          void answer(bool first) {
+            Navigator.pop(sheet);
+            fit.answerLeftovers(first);
+          }
+
+          return AppSheet(children: [
+            SheetTitle(t.leftTitle, subtitle: t.leftBody([for (final e in left) t.catalogName(e.id, e.name)].join(', '))),
+            const SizedBox(height: 18),
+            PrimaryButton(label: t.leftFirst, onTap: () => answer(true)),
+            Center(child: LinkButton(t.leftPlan, onTap: () => answer(false))),
+          ]);
+        },
+      );
+
+  List<Widget> _topCells(BuildContext context, WorkoutSession s, bool warm) {
+    final work = _work(s);
+    final asks = fit.asksEnergyAt(_hintSpot(s));
+    final brought = !fit.idleAsking && fit.leftoverAsk.isEmpty && fit.broughtPart != null;
+    final warms = warm && movesFor(work, warm: true).isNotEmpty;
+    if (warms && !asks && !brought) return [Expanded(child: MobilityRow(work, warm: true))];
+    final cells = [
+      if (warms)
+        SlimRow(cell: true, icon: mobilityIcon(true), text: t.slimWarm, onTap: () => showMobilitySheet(context, work, warm: true)),
+      if (asks)
+        SlimRow(
+            cell: true,
+            icon: PhosphorIconsRegular.smiley,
+            text: t.slimEnergy,
+            semantic: t.hintEnergyAsk,
+            onTap: () => showEnergySheet(context)),
+      if (brought)
+        SlimRow(
+            cell: true,
+            icon: PhosphorIconsRegular.clockClockwise,
+            text: t.slimAdded,
+            semantic: t.broughtTitle,
+            onTap: () => showBroughtSheet(context)),
+    ];
+    return [
+      for (final (i, cell) in cells.indexed) ...[
+        if (i > 0) const SizedBox(width: 6),
+        Expanded(child: cell),
+      ],
+    ];
+  }
+
+  List<Widget> _asks(BuildContext context, GymColors gc, {bool tight = false}) {
     if (fit.idleAsking) {
       return [
         _askCard(gc, PhosphorIconsRegular.clockCountdown, t.idleTitle, t.idleBody(fit.idleMinutes),
@@ -188,7 +254,16 @@ class SessionScreen extends StatelessWidget {
       ];
     }
     final left = fit.leftoverAsk;
-    if (left.isEmpty) return [if (fit.broughtPart case final part?) BroughtPartNote(part)];
+    if (left.isEmpty) return const [];
+    if (tight) {
+      return [
+        SlimRow(
+            icon: PhosphorIconsRegular.listChecks,
+            text: t.leftSlim([for (final e in left) t.catalogName(e.id, e.name)].join(', ')),
+            onTap: () => _leftSheet(context, left)),
+        const SizedBox(height: 10),
+      ];
+    }
     return [
       _askCard(gc, PhosphorIconsRegular.listChecks, t.leftTitle,
           t.leftBody([for (final e in left) t.catalogName(e.id, e.name)].join(', ')),
@@ -235,7 +310,7 @@ class SessionScreen extends StatelessWidget {
         RecordWord.farthest => t.recFarthest,
       };
 
-  Widget _deloadNote(GymColors gc) {
+  Widget _deloadNote(GymColors gc, {bool tight = false}) {
     final auto = fit.session?.lightened ?? false;
     return Container(
         padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
@@ -249,11 +324,13 @@ class SessionScreen extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
-              const SizedBox(height: 2),
-              Text(auto ? t.deloadNowHint : t.lightSessionNote,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+              if (!tight) ...[
+                const SizedBox(height: 2),
+                Text(auto ? t.deloadNowHint : t.lightSessionNote,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+              ],
             ]),
           ),
           if (fit.canSkipDeload || !auto)
@@ -299,18 +376,22 @@ class SessionScreen extends StatelessWidget {
     final second = _secondAction(gc, ex, exIdx, mode, repsOnly);
     final tight = room < 540;
     final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
-    final warmUp = warm && !locked;
+    final cells = locked ? const <Widget>[] : _topCells(context, s, warm);
     final coach = ex != null && _coaches(ex);
     final rows = math.min(3, ex?.sets.length ?? 0) * (tight ? 52.0 : 60.0);
     final hint = ex != null && !locked && _hints(exIdx);
-    final free = room - 236 - 72 * scale - rows - (warmUp && !tight ? 64 : 0) - (coach ? 52 * scale : 0) - (hint ? 150 * scale : 0);
+    final notes = ex == null ? 0 : fit.lastSetNotes(ex.id, fit.nthInSession(ex)).length + (WorkoutNoteStrip.offers(ex.id, slot: ex.routineSlot) ? 1 : 0);
+    final fixed = room - 236 - 72 * scale - rows - (cells.isNotEmpty && !tight ? 54 : 0) - (coach ? 52 * scale : 0);
+    final pain = ex != null && fit.hintFor(exIdx)?.kind == AdviceKind.pain;
+    final slim = tight || fixed - notes * 56 * scale < (pain ? 80 : 118) * scale;
+    final free = fixed - (hint ? 150 * scale : 0);
     final demo = ex == null
         ? 'off'
         : fit.demoSize == 'large' && free < 100
             ? 'small'
             : fit.demoSize;
     final line = coach ? Padding(padding: const EdgeInsets.symmetric(horizontal: _rowPad), child: _firstTimeLine(gc, ex)) : null;
-    final warmRow = warmUp ? MobilityRow(_work(s), warm: true) : null;
+    final topRow = cells.isEmpty ? null : Row(children: cells);
     Widget picture(double height) => _guard(
           locked,
           Semantics(
@@ -326,15 +407,15 @@ class SessionScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _progressStrip(context, gc, s, locked),
-        const SizedBox(height: 14),
-        ..._asks(gc),
-        if (warmRow != null && !tight) ...[
-          warmRow,
-          const SizedBox(height: 14),
+        SizedBox(height: tight ? 10 : 14),
+        ..._asks(context, gc, tight: tight),
+        if (topRow != null && !tight) ...[
+          topRow,
+          const SizedBox(height: 12),
         ],
         if (s.deload) ...[
-          _deloadNote(gc),
-          const SizedBox(height: 14),
+          _deloadNote(gc, tight: tight),
+          SizedBox(height: tight ? 8 : 14),
         ],
         _ExerciseStage(
           index: exIdx,
@@ -354,8 +435,8 @@ class SessionScreen extends StatelessWidget {
               const SizedBox(height: 4),
               _exerciseExtras(context, gc, ex, locked, tight, hint),
               if (hint) ...[
-                const SizedBox(height: 12),
-                WeightHintCard(exIdx, key: ValueKey('hint-${ex.id}')),
+                SizedBox(height: slim ? 8 : 12),
+                WeightHintCard(exIdx, key: ValueKey('hint-${ex.id}'), slim: slim),
               ],
               if (demo == 'large') ...[
                 const SizedBox(height: 12),
@@ -364,7 +445,7 @@ class SessionScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        SizedBox(height: tight ? 10 : 14),
         _ExerciseStage(
           index: exIdx,
           child: Container(
@@ -413,9 +494,9 @@ class SessionScreen extends StatelessWidget {
             ),
           ),
         ),
-        if (warmRow != null && tight) ...[
+        if (topRow != null && tight) ...[
           const SizedBox(height: 14),
-          warmRow,
+          topRow,
         ],
         const SizedBox(height: 16),
         const PartHint(),
@@ -469,25 +550,27 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  Widget _listActive(BuildContext context, GymColors gc, WorkoutSession s, bool warm) {
+  Widget _listActive(BuildContext context, GymColors gc, WorkoutSession s, bool warm, double room) {
     final locked = fit.sessionLocked && !s.manual;
+    final tight = room < 540;
+    final cells = locked ? const <Widget>[] : _topCells(context, s, warm);
     final coached = s.exercises.where((e) => fit.barWeightNote(e.id) != null).firstOrNull ?? s.exercises.where(_coaches).firstOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _listStats(gc, s),
-        const SizedBox(height: 16),
-        ..._asks(gc),
-        if (warm && !locked) ...[
-          MobilityRow(_work(s), warm: true),
-          const SizedBox(height: 14),
+        SizedBox(height: tight ? 10 : 16),
+        ..._asks(context, gc, tight: tight),
+        if (cells.isNotEmpty) ...[
+          Row(children: cells),
+          SizedBox(height: tight ? 10 : 14),
         ],
         if (s.deload) ...[
-          _deloadNote(gc),
+          _deloadNote(gc, tight: tight),
           const SizedBox(height: 12),
         ],
         for (var i = 0; i < s.exercises.length; i++) ...[
-          _listExercise(context, gc, s, i, locked, coach: identical(s.exercises[i], coached)),
+          _listExercise(context, gc, s, i, locked, coach: identical(s.exercises[i], coached), slim: tight),
           SizedBox(height: s.exercises[i].linkedNext && i < s.exercises.length - 1 ? 4 : 12),
         ],
         const SizedBox(height: 6),
@@ -537,7 +620,7 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  Widget _listExercise(BuildContext context, GymColors gc, WorkoutSession s, int i, bool locked, {bool coach = false}) {
+  Widget _listExercise(BuildContext context, GymColors gc, WorkoutSession s, int i, bool locked, {bool coach = false, bool slim = false}) {
     final ex = s.exercises[i];
     final def = fit.exerciseById(ex.id);
     final mode = fit.modeOf(ex.id);
@@ -647,7 +730,7 @@ class SessionScreen extends StatelessWidget {
           if (!locked && _hintSpot(s) == i && _hints(i))
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
-              child: WeightHintCard(i, key: ValueKey('hint-${ex.id}'), flat: true),
+              child: WeightHintCard(i, key: ValueKey('hint-${ex.id}'), flat: true, slim: slim),
             ),
           const SizedBox(height: 12),
           Padding(
@@ -946,8 +1029,8 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  Widget _dockFrame(GymColors gc, {required double progress, required Color tint, required Widget child}) => Container(
-        height: 68,
+  Widget _dockFrame(GymColors gc, {required double progress, required Color tint, required Widget child, Widget? foot}) => Container(
+        height: foot == null ? 68 : 112,
         decoration: BoxDecoration(
           color: gc.bgRaised2,
           borderRadius: BorderRadius.circular(16),
@@ -966,7 +1049,9 @@ class SessionScreen extends StatelessWidget {
                 child: ColoredBox(color: tint.withValues(alpha: 0.16)),
               ),
             ),
-            Positioned.fill(child: child),
+            Positioned.fill(
+              child: foot == null ? child : Column(children: [Expanded(child: child), foot]),
+            ),
           ]),
         ),
       );
@@ -1010,8 +1095,10 @@ class SessionScreen extends StatelessWidget {
         child: _ticking(() {
           final left = s.restRemaining ?? 0;
           final total = fit.restTotal <= 0 ? 1 : fit.restTotal;
+          final lighter = fit.restLighter;
           return _dockFrame(
             gc,
+            foot: lighter == null ? null : _restLighter(gc, lighterAsk(lighter.ex, lighter.set)),
             progress: left / total,
             tint: gc.accent,
             child: Padding(
@@ -1044,6 +1131,35 @@ class SessionScreen extends StatelessWidget {
             ),
           );
         }),
+      );
+
+  Widget _restLighter(GymColors gc, String label) => Semantics(
+        button: true,
+        label: label,
+        hint: t.wentLighterInfo,
+        excludeSemantics: true,
+        child: Pressable(
+          scale: 0.98,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            fit.restGoLighter();
+          },
+          child: Container(
+            height: 44,
+            decoration: BoxDecoration(color: Colors.transparent, border: Border(top: BorderSide(color: gc.border))),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(PhosphorIconsBold.arrowBendDownRight, size: 13, color: gc.accent),
+              const SizedBox(width: 7),
+              Flexible(
+                child: Text(label,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(13, weight: FontWeight.w700, color: gc.accent, height: 1.1)),
+              ),
+            ]),
+          ),
+        ),
       );
 
   Widget _holdDock(GymColors gc) {
@@ -1173,7 +1289,8 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  bool _hints(int exIdx) => !fit.idleAsking && fit.leftoverAsk.isEmpty && WeightHintCard.shows(exIdx);
+  bool _hints(int exIdx) =>
+      !fit.idleAsking && fit.leftoverAsk.isEmpty && (WeightHintCard.shows(exIdx) || WeightHintCard.folded(exIdx));
 
   int _hintSpot(WorkoutSession s) {
     final here = s.currentIndex.clamp(0, math.max(0, s.exercises.length - 1)).toInt();
@@ -1188,8 +1305,9 @@ class SessionScreen extends StatelessWidget {
         _guard(
           locked,
           Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            Text(muscleLabel(ex?.primary ?? ''),
-                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+            if (!tight)
+              Text(muscleLabel(ex?.primary ?? ''),
+                  style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
             if (def != null) _howTo(context, gc, def),
             if (ex != null && !fit.sessionPaused && fit.session?.manual != true)
               _chip(gc, tight ? null : t.swapShort, PhosphorIconsRegular.arrowsLeftRight, t.swapExercise,
@@ -1217,7 +1335,7 @@ class SessionScreen extends StatelessWidget {
           const SizedBox(height: 8),
           LastSetNotes(exerciseId: ex.id, nth: fit.nthInSession(ex)),
         ],
-        if (ex != null && !(hint && fit.hintFor(fit.session!.currentIndex) != null) && fit.lastSummaryFor(ex.id, fit.nthInSession(ex)) != null) ...[
+        if (ex != null && !hint && fit.lastSummaryFor(ex.id, fit.nthInSession(ex)) != null) ...[
           const SizedBox(height: 10),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -1971,9 +2089,10 @@ class SessionScreen extends StatelessWidget {
   }
 
   int? _lighterAt(SessionExercise ex) {
-    final open = ex.sets.indexWhere((x) => !x.done);
-    final at = open < 0 ? ex.sets.length - 1 : open;
-    return at >= 0 && fit.canGoLighter(ex.id, ex.sets[at]) ? at : null;
+    final at = ex.sets.lastIndexWhere((x) => x.done && x.counts);
+    if (at < 0 || !fit.canGoLighter(ex.id, ex.sets[at])) return null;
+    final resting = fit.restLighter;
+    return resting != null && resting.set == at && identical(fit.session!.exercises[resting.ex], ex) ? null : at;
   }
 
   static String lighterWord(String id, bool again) => fit.isAssisted(id)
@@ -1981,6 +2100,14 @@ class SessionScreen extends StatelessWidget {
       : (again ? t.wentLighterAgain : t.wentLighter);
 
   static String lighterInSet(String id, int n) => fit.isAssisted(id) ? t.moreHelpInSet(n) : t.wentLighterInSet(n);
+
+  static String lighterAsk(int exIdx, int j) {
+    final e = fit.session!.exercises[exIdx];
+    final ask = fit.isAssisted(e.id)
+        ? t.helpAsk(j + 1)
+        : (e.sets[j].parts.isEmpty ? t.lighterAsk(j + 1) : t.lighterAskAgain(j + 1));
+    return exIdx == fit.session!.currentIndex ? ask : '${t.catalogName(e.id, e.name)}: $ask';
+  }
 
   Widget _lighterAction(GymColors gc, int exIdx, int j, {bool list = false}) {
     final label = lighterInSet(fit.session!.exercises[exIdx].id, j + 1);
@@ -2082,7 +2209,15 @@ class SessionScreen extends StatelessWidget {
                 unit: fit.unitsFor(id),
                 typedDecimals: true,
                 typeFirst: true,
-                onSave: (v) => fit.setPart(exIdx, j, p, kg: fit.fromShownFor(id, v)),
+                onSave: (v) {
+                  final kg = fit.fromShownFor(id, v);
+                  fit.setPart(exIdx, j, p, kg: kg);
+                  final got = st.parts.elementAtOrNull(p)?.weight ?? kg;
+                  if ((got - kg).abs() < 0.01 || !context.mounted) return;
+                  final most = ltr('${fit.weightValueFor(id, got)} ${fit.unitsFor(id)}');
+                  showNotchToast(context, fit.isAssisted(id) ? t.partCappedHelp(most) : t.partCapped(most),
+                      icon: PhosphorIconsRegular.info, accent: gc.accent);
+                },
               ),
             ),
           ),
@@ -2642,7 +2777,12 @@ class SessionScreen extends StatelessWidget {
         PrimaryButton(label: label, icon: icon, height: 54, onTap: () => fit.tapMain(action));
     Widget finish() => _guard(locked, button(t.finishSession, () => askFinishWorkout(context)));
 
-    if (s.manual) return fit.openSets > 0 ? button(t.allSetsDone, fit.doneAllSets) : finish();
+    if (s.manual) {
+      final open = fit.openExercises;
+      if (open.isEmpty) return finish();
+      if (open.contains(exIdx)) return button(t.exerciseDone, () => fit.doneExercise(exIdx));
+      return button(t.nextExercise, () => fit.goToExercise(open.firstWhere((i) => i > exIdx, orElse: () => open.first)));
+    }
     final pending = ex == null ? -1 : ex.sets.indexWhere((st) => !st.done);
     if (pending >= 0 && ex != null) {
       final st = ex.sets[pending];
@@ -3680,6 +3820,7 @@ Future<void> askFinishWorkout(BuildContext context) async {
   final some = fit.anySetDone;
   if (some && open == 0) return fit.finishSession();
   final gc = context.gc;
+  final names = [for (final e in fit.untouchedExercises) t.catalogName(e.id, e.name)];
   final answer = await showAppSheet<String>(
     context: context,
     backgroundColor: Colors.transparent,
@@ -3687,18 +3828,25 @@ Future<void> askFinishWorkout(BuildContext context) async {
     builder: (sheet) {
       void pick(String v) => Navigator.of(sheet).pop(v);
       return AppSheet(children: [
-        SheetTitle(open == 0 ? t.nothingSavedTitle : t.finishAskTitle,
+        SheetTitle(open == 0 ? t.nothingSavedTitle : (some ? t.finishAskOpen : t.finishAskTitle),
             subtitle: some ? t.finishAskSome(open) : t.finishAskNone),
         const SizedBox(height: 18),
-        if (open > 0) ...[
-          PrimaryButton(label: t.finishAskAll, onTap: () => pick('all')),
-          const SizedBox(height: 10),
-        ],
         if (some) ...[
-          GhostButton(label: t.finishAskTicked, icon: PhosphorIconsRegular.check, onTap: () => pick('ticked')),
+          PrimaryButton(label: t.finishAskTicked, onTap: () => pick('ticked')),
+          const SizedBox(height: 10),
+        ] else if (open > 0) ...[
+          PrimaryButton(label: t.finishAllSets(open), onTap: () => pick('all')),
           const SizedBox(height: 10),
         ],
         GhostButton(label: t.keepTraining, icon: PhosphorIconsRegular.arrowCounterClockwise, onTap: () => pick('back')),
+        if (some) ...[
+          const SizedBox(height: 6),
+          Center(child: LinkButton(t.finishOtherSets(open), color: gc.textSecondary, onTap: () => pick('all'))),
+          if (names.isNotEmpty)
+            Text(t.finishUntouched(names.join(', ')),
+                textAlign: TextAlign.center,
+                style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+        ],
         if (!some) Center(child: LinkButton(t.finishAskLeave, color: gc.danger, onTap: () => pick('leave'))),
       ]);
     },
@@ -3716,11 +3864,10 @@ Future<void> askFinishWorkout(BuildContext context) async {
 }
 
 class _CardScroll extends StatefulWidget {
-  const _CardScroll({super.key, required this.index, required this.fresh, required this.padding, required this.builder});
+  const _CardScroll({super.key, required this.index, required this.fresh, required this.builder});
 
   final int index;
   final bool fresh;
-  final EdgeInsets padding;
   final Widget Function(BuildContext context, bool warm, double room) builder;
 
   @override
@@ -3730,6 +3877,17 @@ class _CardScroll extends StatefulWidget {
 class _CardScrollState extends State<_CardScroll> {
   final _scroll = ScrollController();
   late bool _warm = widget.fresh;
+  double _room = 0;
+  Widget? _page;
+  Size? _screen;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final screen = MediaQuery.sizeOf(context);
+    if (screen != _screen) _room = 0;
+    _screen = screen;
+  }
 
   @override
   void didUpdateWidget(_CardScroll old) {
@@ -3751,13 +3909,15 @@ class _CardScrollState extends State<_CardScroll> {
   }
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) => SingleChildScrollView(
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        _room = math.max(_room, box.maxHeight);
+        if (fit.sessionOpen) _page = widget.builder(context, _warm, _room);
+        return SingleChildScrollView(
           controller: _scroll,
-          padding: widget.padding,
-          child: widget.builder(context, _warm, box.maxHeight),
-        ),
-      );
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+          child: _page,
+        );
+      });
 }
 
 class _ExerciseStage extends StatefulWidget {
@@ -3782,12 +3942,12 @@ class _ExerciseStageState extends State<_ExerciseStage> {
     _dir = widget.index > old.index ? 1 : -1;
     if (!widget.haptic) return;
     HapticFeedback.selectionClick();
-    if (widget.autoMoves != old.autoMoves) _announce();
+    if (widget.autoMoves != old.autoMoves) WidgetsBinding.instance.addPostFrameCallback((_) => _announce());
   }
 
   void _announce() {
     final ex = fit.currentExercise;
-    if (ex == null) return;
+    if (ex == null || !mounted) return;
     final gc = context.gc;
     final kind = fit.inJumpSet ? t.jumpSet : t.superset;
     final where = fit.inSuperset ? '$kind · ${fit.sessionProgressLabel}' : fit.sessionProgressLabel;
