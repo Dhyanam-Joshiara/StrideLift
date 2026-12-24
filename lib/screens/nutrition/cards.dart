@@ -2200,6 +2200,11 @@ Color _dayTone(GymColors gc, double value, double goal) {
   return gc.accent;
 }
 
+String _weekGaps(int days, int kcalDays, int proteinDays) => [
+      if (fit.showEnergy && kcalDays < days) t.kcalLabel.toLowerCase(),
+      if (fit.trackerOn(Tracker.protein) && proteinDays < days) t.macroProtein.toLowerCase(),
+    ].join(', ');
+
 class _WeekTile extends StatelessWidget {
   const _WeekTile();
 
@@ -2219,6 +2224,7 @@ class _WeekTile extends StatelessWidget {
       lines: w == null ? [t.weekNoData] : [
               if (w.proteinDays > 0) t.weekProteinAvg(w.protein),
               if (fit.showFoodGoals && w.kcalDays > 0) t.weekDaysOnTarget(w.kcalMet, w.kcalDays),
+              if (_weekGaps(w.days, w.kcalDays, w.proteinDays) case final names when names.isNotEmpty) t.gapAverage(names),
             ],
       chart: w == null
           ? null

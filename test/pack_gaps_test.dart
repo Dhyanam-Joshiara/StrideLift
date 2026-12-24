@@ -314,4 +314,15 @@ void main() {
     }
     await close(tester);
   });
+
+  testWidgets('the week card says why a day is left out', (tester) async {
+    final bar = fit.saveFood(name: 'Mystery Bar', grams: 40, macros: const Macros(carbs: 20, fat: 5), missing: {'k', 'p'});
+    fit.logFood(bar, servings: 1, meal: Meal.snacks);
+    await open(tester);
+    final note = find.text(t.gapAverage('${t.kcalLabel.toLowerCase()}, ${t.macroProtein.toLowerCase()}'));
+    await tester.scrollUntilVisible(note, 300, scrollable: find.byType(Scrollable).first, maxScrolls: 60);
+    expect(note, findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
 }

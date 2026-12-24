@@ -159,7 +159,7 @@ Found, but not decided or not solved yet.
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
 | O35 | Limit | Older app versions show 0 for values that 1.9.0 marks as not known | 1.9.0 |
-| O34 | Decision | Everyday foods still missing: aloo tikki, veg sandwich, cornflakes, khakhra and dahi bhalla. Add them? | 1.9.0 |
+| O34 | Decision | Everyday foods still missing: aloo tikki, veg sandwich, cornflakes, khakhra, dahi vada and dahi bhalla, chowmein, spring roll, mango shake, lemon tea. Add them? | 1.9.0 |
 | O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
 | O29 | Decision | Open Food Facts likes apps to give a contact email and fill in a short form about their use. Today the app sends only its name, version and public web address | 1.9.0 |
 | O30 | Limit | Android now asks for the camera permission before the first food, run or progress photo too, because the app has a camera screen of its own | 1.9.0 |
