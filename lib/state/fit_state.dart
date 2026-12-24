@@ -79,6 +79,7 @@ import '../screens/log_sport_sheet.dart' show kLoggableSports;
 export '../models/day_clock.dart';
 
 part 'activity_state.dart';
+part 'auto_pause_state.dart';
 part 'awards_state.dart';
 part 'care_state.dart';
 part 'challenge_state.dart';
@@ -113,7 +114,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState {
+    with SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, CircuitState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, NextSetState, AutoPauseState {
   FitState() {
     setLoad = loadOf;
   }
@@ -309,6 +310,7 @@ class FitState extends FitCore
   }
 
   void _loadToggles(Map<String, dynamic> data) {
+    _loadAutoPause(data);
     demoSize = data['demo'] as String? ?? 'large';
     demoLoop = data['demoLoop'] as String? ?? 'always';
     sessionLayout = data['layout'] == 'list' ? 'list' : 'cards';
@@ -752,6 +754,7 @@ class FitState extends FitCore
         if (widgetOpacity != 35) 'wOpacity': widgetOpacity,
         if (!muscleTune) 'mTune': false,
         if (voiceCoach) 'voice': true,
+        ..._autoPauseJson(),
         if (voiceLang != null) 'voiceLang': voiceLang,
         if (nfcTag) 'nfc': true,
         if (deloadEvery > 0) 'deload': deloadEvery,
@@ -921,6 +924,7 @@ class FitState extends FitCore
   }
 
   void resetAllData() {
+    _loadAutoPause(const {});
     _saveDebounce?.cancel();
     _sessionTimer?.cancel();
     _restTimer?.cancel();

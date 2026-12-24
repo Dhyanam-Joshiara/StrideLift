@@ -48,6 +48,9 @@ class MemoryJournal implements RunJournal {
   @override
   Future<void> sample(RouteSample s) async {}
   @override
+  Future<void> auto({required DateTime at, DateTime? stoppedAt}) async {}
+
+  @override
   Future<void> mark({required bool paused, required DateTime at}) async {}
   @override
   Future<SavedRun?> read() async => saved;

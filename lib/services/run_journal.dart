@@ -28,6 +28,7 @@ abstract class RunJournal {
   Future<void> step(int index, double fromSec, double fromMeters);
   Future<void> sample(RouteSample s);
   Future<void> mark({required bool paused, required DateTime at});
+  Future<void> auto({required DateTime at, DateTime? stoppedAt});
   Future<SavedRun?> read();
   Future<void> clear();
 }
@@ -64,6 +65,11 @@ class FileRunJournal implements RunJournal {
 
   @override
   Future<void> mark({required bool paused, required DateTime at}) => _line([paused ? 'p' : 'r', at.millisecondsSinceEpoch]);
+
+  @override
+  Future<void> auto({required DateTime at, DateTime? stoppedAt}) => _line(stoppedAt == null
+      ? ['g', at.millisecondsSinceEpoch]
+      : ['q', at.millisecondsSinceEpoch, stoppedAt.millisecondsSinceEpoch]);
 
   @override
   Future<void> clear() => _then((f) async {
@@ -111,7 +117,15 @@ class FileRunJournal implements RunJournal {
             final at = (row[1] as num).toInt();
             if (since != null && at > since) activeMs += at - since;
             since = null;
-          case 'r':
+          case 'q':
+            final at = (row[1] as num).toInt();
+            final stopped = (row[2] as num).toInt();
+            if (since != null && at > since) activeMs += at - since;
+            since = null;
+            while (samples.length > 1 && samples.last.time!.millisecondsSinceEpoch > stopped) {
+              samples.removeLast();
+            }
+          case 'r' || 'g':
             since = last = (row[1] as num).toInt();
         }
       } catch (_) {

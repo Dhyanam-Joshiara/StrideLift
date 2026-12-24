@@ -4,13 +4,14 @@ import 'package:geolocator/geolocator.dart';
 enum RunPermission { granted, denied, blocked, serviceOff, approximate }
 
 class RunFix {
-  const RunFix(this.lat, this.lon, this.time, {this.accuracy = 0, this.altitude});
+  const RunFix(this.lat, this.lon, this.time, {this.accuracy = 0, this.altitude, this.speed});
 
   final double lat;
   final double lon;
   final DateTime time;
   final double accuracy;
   final double? altitude;
+  final double? speed;
 }
 
 abstract class RunSource {
@@ -71,6 +72,7 @@ class GpsRunSource implements RunSource {
             p.longitude,
             p.timestamp.toLocal(),
             accuracy: p.accuracy,
+            speed: p.speed > 0 || p.speedAccuracy > 0 ? p.speed : null,
             altitude: p.altitudeAccuracy > 0 && p.altitudeAccuracy < 30 ? p.altitude : null,
           ));
 }
