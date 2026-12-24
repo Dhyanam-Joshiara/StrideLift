@@ -7,6 +7,7 @@ import '../models/auto_pause.dart';
 import '../models/interval_plan.dart';
 import '../models/route_track.dart';
 import '../models/run_details.dart';
+import '../models/run_rival.dart';
 import '../state/fit_state.dart';
 import 'run_journal.dart';
 import 'run_notice.dart';
@@ -91,6 +92,7 @@ class RunTracker extends ChangeNotifier {
   void Function(int count, int seconds, bool miles)? onSplit;
   void Function(IntervalGuide guide)? onStep;
   IntervalGuide? guide;
+  RivalRace? race;
   bool autoPaused = false;
   bool everAutoPaused = false;
   bool askStill = false;
@@ -123,6 +125,14 @@ class RunTracker extends ChangeNotifier {
   int get activeSec => _elapsedMs ~/ 1000;
 
   double get km => meters / 1000;
+
+  bool get rivalWaits {
+    final last = _lastFixAt;
+    if (phase != RunPhase.running || autoPaused) return samples.isEmpty;
+    return samples.isEmpty || signalLost || last == null || _now().difference(last).inSeconds > 12;
+  }
+
+  RivalStand? get rivalStand => race?.update(meters, activeSec, lost: rivalWaits);
 
   double? get secPerKm => meters < 50 || activeSec == 0 ? null : activeSec / km;
 
@@ -456,6 +466,7 @@ class RunTracker extends ChangeNotifier {
   }
 
   void _clear() {
+    race = null;
     autoPaused = false;
     everAutoPaused = false;
     askStill = false;

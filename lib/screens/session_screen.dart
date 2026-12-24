@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../widgets/beat_line.dart';
+import '../widgets/goal_cards.dart';
 import '../widgets/race_sheet.dart';
 import '../widgets/body_map.dart';
 import 'package:flutter/services.dart';
@@ -427,7 +429,7 @@ class SessionScreen extends StatelessWidget {
                 _exerciseTitle(gc, ex, tight),
               const SizedBox(height: 4),
               _exerciseExtras(context, gc, ex, locked, tight, hint),
-              if (hint) ...[
+              if (hint && !(tight && !WeightHintCard.shows(exIdx) && fit.beatFor(exIdx)?.stand != null)) ...[
                 SizedBox(height: slim ? 8 : 12),
                 WeightHintCard(exIdx, key: ValueKey('hint-${ex.id}'), slim: slim),
               ],
@@ -724,6 +726,11 @@ class SessionScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
               child: WeightHintCard(i, key: ValueKey('hint-${ex.id}'), flat: true, slim: slim),
+            ),
+          if (fit.beatFor(i) case final beat? when beat.stand != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+              child: BeatLine(i, beat, short: true),
             ),
           const SizedBox(height: 12),
           Padding(
@@ -1292,6 +1299,7 @@ class SessionScreen extends StatelessWidget {
   }
 
   Widget _exerciseExtras(BuildContext context, GymColors gc, SessionExercise? ex, bool locked, bool tight, bool hint) {
+    final exIdx = fit.session!.currentIndex;
     final def = ex == null ? null : fit.exerciseById(ex.id);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1329,7 +1337,12 @@ class SessionScreen extends StatelessWidget {
           const SizedBox(height: 8),
           LastSetNotes(exerciseId: ex.id, nth: fit.nthInSession(ex)),
         ],
-        if (ex != null && !hint && fit.lastSummaryFor(ex.id, fit.nthInSession(ex)) != null) ...[
+        if (ex != null)
+          if (fit.beatFor(exIdx) case final beat? when !hint || beat.stand != null) ...[
+            const SizedBox(height: 6),
+            BeatLine(exIdx, beat),
+          ],
+        if (ex != null && !hint && fit.beatFor(exIdx) == null && fit.lastSummaryFor(ex.id, fit.nthInSession(ex)) != null) ...[
           const SizedBox(height: 10),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -1346,8 +1359,9 @@ class SessionScreen extends StatelessWidget {
               Icon(PhosphorIconsRegular.caretRight, size: 11, color: gc.textTertiary),
             ]),
           ),
-          if (!fit.hintSpeaksFor(ex.id) && fit.nextTargetLabel(ex.id) != null) _nextRow(gc, ex.id),
         ],
+        if (ex != null && !hint && !fit.hintSpeaksFor(ex.id) && fit.lastSummaryFor(ex.id, fit.nthInSession(ex)) != null && fit.nextTargetLabel(ex.id) != null)
+          _nextRow(gc, ex.id),
       ],
     );
   }
@@ -1377,7 +1391,7 @@ class SessionScreen extends StatelessWidget {
                       RollingText(t.liftedSoFar(fit.liftedLabel(fit.sessionVolumeKg)),
                           style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.2)),
                     ],
-                    if (fit.raceDelta case final delta?) ...[
+                    if (fit.fairRaceDelta case final delta?) ...[
                       const SizedBox(width: 8),
                       RaceChip(delta: delta, onTap: locked ? null : () => showRaceSheet(context)),
                     ],
@@ -2873,7 +2887,7 @@ class SessionScreen extends StatelessWidget {
     final prs = fit.gamification ? fit.summaryPrs : 0;
     final streak = fit.streakWeeks ? 0 : fit.currentStreak;
     final goalHit = fit.goalPct >= 100;
-    final vsLast = fit.summaryVsLast;
+    final vsLast = fit.beatLift ? null : fit.summaryVsLast;
     final vol = fit.summaryVolumeKg;
     final sets = fit.session?.summarySets ?? 0;
     final next = fit.nextRoutineToday;
@@ -2912,6 +2926,11 @@ class SessionScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Rise(index: 2, child: _autoEndedNote(gc, fit.session!.lastDoneAt ?? fit.filedSession?.date ?? DateTime.now())),
             ],
+            if (fit.beatLift && fit.summaryBeat != null && fit.filedSession != null) ...[
+              const SizedBox(height: 10),
+              Rise(index: 2, child: BeatTotalCard(fit.summaryBeat!)),
+            ],
+            if (fit.filedSession case final filed?) ReachedGoals(filed),
             if ((vsLast != null && prs == 0) || fit.summaryFirstTime) ...[
               const SizedBox(height: 10),
               Rise(

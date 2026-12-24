@@ -262,24 +262,24 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
     return low != null && kg >= low && mayCutCalories;
   }
 
-  double get _weightSpeed {
+  double _weightSpeed(double target) {
     final input = planInput();
-    if (weightGoalKg >= _nutritionWeight) return 0.005;
+    if (target >= _nutritionWeight) return 0.005;
     final medical = const [HealthFact.diabetes, HealthFact.kidney, HealthFact.heart].any((f) => planSafety?.has(f) ?? false);
     if (input.bmi < 20 || medical) return 0.0025;
     if (input.age >= EnergyInput.olderAge) return 0.005;
     return input.bmi >= 30 ? 0.01 : 0.0075;
   }
 
-  GoalView? weightView() {
-    final target = weightGoalKg;
+  GoalView? weightView([double? wish]) {
+    final target = wish ?? weightGoalKg;
     if (target <= 0 || bodyweight.isEmpty || !weightAimAllowed) return null;
     final sorted = [...bodyweight]..sort((a, b) => a.date.compareTo(b.date));
     final last = sorted.last;
     final near = [for (final b in sorted) if (daysBetween(dayOf(b.date), dayOf(last.date)) < 7) b.kg];
     final now = middleOf(near);
-    final aim = effectiveWeightAim;
-    final there = switch (aim) {
+    final aim = wish == null ? effectiveWeightAim : '';
+    final there = wish == null && switch (aim) {
       'lose' => now <= target + 0.05,
       'gain' => now >= target - 0.05,
       _ => (now - target).abs() <= target * 0.01,
@@ -295,7 +295,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
         days: [for (final b in sorted) (day: dayOf(b.date), value: b.kg)],
         target: target,
         today: todayDate(),
-        rules: GoalRules(up: target >= now, fastest: _weightSpeed, oddShare: 0.04, middle: true, warnsFast: true),
+        rules: GoalRules(up: target >= now, fastest: _weightSpeed(target), oddShare: 0.04, middle: true, warnsFast: true),
       ),
       share: way < 0.1 ? 1 : (1 - (now - target).abs() / way).clamp(0.0, 1.0),
     );
@@ -443,6 +443,14 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
     return modeOf(e.id).isNotEmpty && readinessFor(e.primary, energyNow: session!.energy).tiring.isNotEmpty;
   }
 
+  int _fairSign(String id, LoggedSet now, LoggedSet then) {
+    final by = compareSets(id, now, then) ?? 0;
+    if (by == 0 || (now.weight - then.weight).abs() < 0.25 || now.reps <= 0 || then.reps <= 0) return by;
+    double score(LoggedSet s) => loadOf(id, s.weight, DateTime.now()) * (1 + s.reps / 30);
+    final a = score(now), b = score(then);
+    return b > 0 && (a / b - 1).abs() < 0.04 ? 0 : by;
+  }
+
   BeatLast? _standOf(SessionExercise e, List<LoggedSet> then) {
     final now = _plainSets([for (final s in e.sets) if (s.done) s.logged]);
     final help = isAssisted(e.id);
@@ -453,7 +461,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
       if (now[i].sided != then[i].sided) return null;
     }
     return beatLast(
-      [for (var i = 0; i < n; i++) read(now[i].main, compareSets(e.id, now[i].main, then[i].main) ?? 0)],
+      [for (var i = 0; i < n; i++) read(now[i].main, _fairSign(e.id, now[i].main, then[i].main))],
       [for (var i = 0; i < n; i++) read(then[i].main, 0)],
     );
   }

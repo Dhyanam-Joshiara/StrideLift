@@ -1225,6 +1225,7 @@ class FitState extends FitCore
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     if (map.containsKey('motivation')) loadMotivation(map['motivation']);
     if (map.containsKey('training')) loadTraining(map['training']);
+    loadGoals(map['goalDates']);
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());
     loadCare(map['care']);

@@ -11,6 +11,7 @@ import '../l10n/l10n.dart';
 import '../models/split.dart';
 import '../models/interval_plan.dart';
 import '../models/route_track.dart';
+import '../models/run_rival.dart';
 import '../services/host.dart';
 import '../services/media_store.dart';
 import '../services/run_photos.dart';
@@ -27,6 +28,7 @@ import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart' show routeClock, routeLineColor;
 import '../widgets/mobility_sheet.dart';
+import '../widgets/rival_bar.dart';
 import '../widgets/run_plan_parts.dart';
 import '../widgets/shoe_sheet.dart';
 import '../widgets/ui_kit.dart';
@@ -93,13 +95,16 @@ class _RunScreenState extends State<RunScreen> {
     super.initState();
     RunScreen.next = null;
     if (run.active) unawaited(photos.restore(run));
+    if (run.recovered) _race(run.activity);
     run.onSplit = (count, sec, miles) {
       if (miles != fit.isMiFor(run.activity.exerciseId)) return;
       HapticFeedback.mediumImpact();
       final (text, lang) = runVoice;
       if (fit.voiceCoach) {
+        final stand = run.rivalStand;
+        final also = stand == null ? '' : ' ${rivalSaid(run.race!.rival, stand, text, miles: miles)}';
         unawaited(VoiceCoach.say(
-            miles ? text.runMileSpoken(count, routeClock(sec)) : text.runKmSpoken(count, routeClock(sec)), lang));
+            '${miles ? text.runMileSpoken(count, routeClock(sec)) : text.runKmSpoken(count, routeClock(sec))}$also'.trimRight(), lang));
       }
     };
     run.onStep = (guide) {
@@ -141,10 +146,16 @@ class _RunScreenState extends State<RunScreen> {
   void _start() => _go(() async {
         final result =
             await run.start(_picked, title: runActivityName(_picked), text: t.runNotifText, plan: _plan);
+        if (result == RunPermission.granted) _race(_picked);
         final guide = run.guide;
         if (guide != null && result == RunPermission.granted) run.onStep?.call(guide);
         return result;
       });
+
+  void _race(RunActivity a) {
+    final rival = run.guide != null || run.race != null ? null : fit.rivalFor(a.exerciseId);
+    if (rival != null) run.race = RivalRace(rival);
+  }
 
   void _resume() => _go(() => run.resume(title: runActivityName(run.activity), text: t.runNotifText));
 
@@ -277,6 +288,11 @@ class _RunScreenState extends State<RunScreen> {
                                 () => showIntervalSheet(context)),
                           if (_picked == RunActivity.run)
                             _link(gc, PhosphorIconsRegular.path, t.rpTitle, runPlanLine(), fit.goRunPlan),
+                          if (_plan == null && fit.rivalsFor(_picked.exerciseId) != null)
+                            _link(gc, PhosphorIconsRegular.users, t.rivalTitle, switch (fit.rivalFor(_picked.exerciseId)) {
+                              final r? => rivalLine(r),
+                              _ => t.rivalNone,
+                            }, () => showRivalSheet(context, _picked.exerciseId)),
                           AutoPauseRow(
                               activity: _picked,
                               title: t.apTitle,
@@ -460,6 +476,7 @@ class _RunScreenState extends State<RunScreen> {
         _stat(gc, ride ? t.runSpeedAvg : t.runPaceAvg, runPaceText(run.secPerKm, run.activity)),
       ]),
       const SizedBox(height: 14),
+      if (run.rivalStand != null) ...[RivalBar(run), const SizedBox(height: 14)],
       ..._autoCards(gc),
       if (run.guide != null) ...[IntervalBanner(run: run), const SizedBox(height: 14)],
       if (_past case final cap?) ...[

@@ -9,6 +9,7 @@ import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/progress_shot.dart';
 import '../models/exercise.dart' show exerciseName;
+import '../models/insights.dart' show InsightKind;
 import '../models/workout.dart';
 import '../services/food_library.dart' show foldText;
 import '../services/media_store.dart';
@@ -40,6 +41,7 @@ import '../widgets/nutrition_art.dart' show ValueLineChart;
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/set_kind.dart';
+import '../widgets/goal_cards.dart';
 import '../widgets/strength_level_card.dart';
 import '../widgets/tour_target.dart';
 import '../widgets/ui_kit.dart';
@@ -66,7 +68,12 @@ class ProgressScreen extends StatelessWidget {
     final split = fit.muscleSplit;
     final prs = fit.personalRecords;
     final bw = fit.bodyweightSeries;
-    final noticed = fit.insightsAbout(training: true);
+    final goal = progressGoal(context);
+    final goalId = goal == null ? null : fit.goalViews.firstOrNull?.id;
+    final noticed = [
+      for (final i in fit.insightsAbout(training: true))
+        if (i.kind != InsightKind.stalled || i.exerciseId != goalId) i,
+    ];
     final header = Row(
       children: [
         Expanded(
@@ -84,6 +91,7 @@ class ProgressScreen extends StatelessWidget {
     final cards = <Widget>[
       if (fit.sessions.isEmpty) _setupCard(context, gc),
       _heroRow(context, gc, change, bw),
+      ?goal,
       if (noticed.isNotEmpty) InsightCard(noticed, training: true),
       TourTarget('progress-calendar', child: _consistency(context, gc)),
       _totals(gc),
@@ -137,6 +145,7 @@ class ProgressScreen extends StatelessWidget {
             ],
             _heroRow(context, gc, change, bw),
             const SizedBox(height: 12),
+            if (goal != null) ...[goal, const SizedBox(height: 12)],
             if (noticed.isNotEmpty) ...[InsightCard(noticed, training: true), const SizedBox(height: 12)],
             TourTarget('progress-calendar', child: _consistency(context, gc)),
             const SizedBox(height: 12),

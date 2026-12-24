@@ -558,6 +558,18 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
+                    onTap: fit.toggleBeatLift,
+                    child: _prefRow(gc, PhosphorIconsRegular.arrowUp, t.beatSetting,
+                        TinySwitch(on: fit.beatLift), hint: t.beatSettingHint),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: fit.toggleBeatRun,
+                    child: _prefRow(gc, PhosphorIconsRegular.users, t.rivalSetting,
+                        TinySwitch(on: fit.beatRun), hint: t.rivalSettingHint),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: () => fit.setPartHints(!fit.partHints),
                     child: _prefRow(gc, PhosphorIconsRegular.target, t.partSetting,
                         TinySwitch(on: fit.partHints), hint: t.partSettingHint),
@@ -1234,6 +1246,8 @@ class SettingsScreen extends StatelessWidget {
         (t.autoHold, PhosphorIconsRegular.hourglassMedium),
         (t.setHintsSetting, PhosphorIconsRegular.trophy),
         (t.weightHintsSetting, PhosphorIconsRegular.lightbulb),
+        (t.beatSetting, PhosphorIconsRegular.arrowUp),
+        (t.rivalSetting, PhosphorIconsRegular.users),
         (t.partSetting, PhosphorIconsRegular.target),
         (t.idleSetting, PhosphorIconsRegular.clockCountdown),
         (t.apTitle, PhosphorIconsRegular.pauseCircle),

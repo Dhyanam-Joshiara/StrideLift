@@ -5,7 +5,7 @@ Before the first set of an exercise the workout page can show a small card:
 > Last time: 12.5 kg, 3 × 12. **Try 15 kg for the first set, about 5 reps. Then 12.5 kg.**
 > The next weight is 20% heavier, a big jump. So only one set.
 
-It is only a suggestion. Your numbers change when you tap **Use this**, and **Undo** brings them back. **Not today** hides it for this workout. **Why?** lists everything it looked at and what it did not know. After **Use this**, or when you tick the first set, the card becomes one line. Tap the line to read the reasons again. On a small screen, or when the page is full, it starts as that one line, so your sets stay in sight. You can turn it off in Settings, Training, Weight hints.
+It is only a suggestion. Your numbers change when you tap **Use this**, and **Undo** brings them back. **Not today** hides it for this workout. **Why?** lists everything it looked at and what it did not know. After **Use this**, or when you tick the first set, the card becomes one line. Tap the line to read the reasons again. On a small screen, or when the page is full, it starts as that one line, so your sets stay in sight. On a very small screen the comparison with last time takes its place after the first set ([how](GOALS.md)). You can turn it off in Settings, Training, Weight hints.
 
 The rules are in `lib/models/next_set_advice.dart`. What goes into them is collected in `lib/state/next_set_state.dart`.
 

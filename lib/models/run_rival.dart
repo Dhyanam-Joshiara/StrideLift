@@ -31,14 +31,14 @@ class RunRival {
       final d = geoMeters(a.lat, a.lon, b.lat, b.lon);
       final s = (b.t! - a.t!).toDouble();
       final rests = s <= 0 || d / s < 0.4;
-      if (rests && s > 0) continue;
+      if (rests) continue;
       dist.add(dist.last + d);
       time.add(time.last + math.max(0, s));
     }
     if (dist.last <= 0 || time.last <= 0) return RunRival(date: date, meters: meters, sec: sec, best: best);
     final kd = meters / dist.last, kt = sec / time.last;
     return RunRival(
-        date: date, meters: meters, sec: sec, best: best, dist: [for (final d in dist) d * kd], time: [for (final s in time) s * kt]);
+        date: date, meters: meters, sec: sec, best: best, dist: [for (final d in dist.take(dist.length - 1)) d * kd, meters], time: [for (final s in time.take(time.length - 1)) s * kt, sec.toDouble()]);
   }
 
   double get secPerKm => sec / (meters / 1000);

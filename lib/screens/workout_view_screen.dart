@@ -10,6 +10,7 @@ import '../services/route_import.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/goal_cards.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
 import '../widgets/liquid_notch.dart';
@@ -116,6 +117,7 @@ class _WorkoutViewScreenState extends State<WorkoutViewScreen> {
                   style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
             ),
           ],
+          ReachedGoals(s),
           const SizedBox(height: 12),
           Rise(index: 1, child: SessionPhotos(s, key: ValueKey(s.date))),
           for (final card in runCards(s)) ...[const SizedBox(height: 12), Rise(index: 1, child: card)],
