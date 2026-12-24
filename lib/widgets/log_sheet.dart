@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/nutrition.dart' show gapText;
 import '../screens/log_sport_sheet.dart';
 import '../screens/nutrition_screen.dart' show scanAndLog, showWaterSheet;
 import '../screens/progress_screen.dart' show showLogBodyweightSheet;
@@ -137,7 +138,9 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
         fit.goNutritionTab();
         fit.setNutritionDay(day);
       }), value: fit.showEnergy
-          ? (food.isEmpty ? null : '${groupedInt(fit.energyOf(food.kcal))} ${fit.energyUnit}')
+          ? (food.isEmpty && food.knows('k')
+              ? null
+              : '${gapText(groupedInt(fit.energyOf(food.kcal)), food.kcal, !food.knows('k'))} ${fit.energyUnit}')
           : (fit.entriesOn(day).isEmpty ? null : t.foodLoggedCount(fit.entriesOn(day).length))),
       LogTile(PhosphorIconsRegular.drop, sentenceCase(t.waterLabel),
           inSheet ? open(waterSheet) : () => _oneGlass(context, day),

@@ -35,14 +35,24 @@ Codes that a shop prints itself, for example for loose vegetables or meat by wei
 - The camera picture stays in the phone's memory for a moment, is never saved and never sent.
 - Only the **barcode number** goes to Open Food Facts, together with the name, version and public web address of the app, as they ask every app to do. As with any website, they see the internet address of your connection. No name, no account, no food diary.
 - The very first time, the app asks before it goes online. "No, stay offline" is respected.
-- The switch is in Settings and in Food, Customize: **Look up products on the internet**. With it off, scanning still works for packs you saved or typed yourself.
+- The switch is in Settings and in Food, Customize, under "Packs and internet": **Look up products on the internet**. With it off, scanning still works for packs you saved or typed yourself.
 - At most 10 questions a minute are sent. Open Food Facts allows 15.
 
 ## When there is no internet
 
-The app says so, keeps the barcode, and offers "Add it yourself" with the barcode already attached. Saved barcodes wait under "Scanned packs" in the food search. When you open that page again, up to five of them are tried again, at most every five minutes. You can remove one with the cross.
+The app says so, keeps the barcode, and offers "Add it yourself" with the barcode already attached. Saved barcodes wait under "Scanned packs" in the food search, with the day and what really happened:
 
-A very slow connection stops after 12 seconds and is treated the same way.
+| It says | What happened |
+|---|---|
+| No internet. Will try again. | There was no connection |
+| Internet too slow. Will try again. | No answer after 12 seconds |
+| The food list was busy. Tap to try again. | Open Food Facts could not answer |
+| Too many at once. Try in a minute. | More than 10 packs in one minute |
+| The answer could not be read. Tap to try again. | For example the login page of a hotel wifi |
+| Not on the list yet. Tap to add it yourself. | Open Food Facts does not know the pack or its numbers |
+| Found. Tap to add it. | A later try worked |
+
+When you open that page again, up to five of them are tried again, at most every five minutes. Packs that are not on the list are not asked again by themselves. You can remove one with the cross.
 
 ## Where the numbers come from
 
@@ -60,9 +70,29 @@ What the app does with an answer:
 | Pack up to 600 g or 1 litre | portion "Pack", so half a pack is one tap |
 | "6 x 330 ml" | portion "Single pack", 330 ml |
 | Sold in ml or litres | counted as a drink, in ml |
-| A number that is not there | **not known**, never 0. It is not counted, and the page says so |
+| A number that is not there | **not known**, never 0. See below |
 
 The English name is used when there is one, with the brand after it.
+
+## When the pack does not give a value
+
+A pack often leaves something out, for example protein. Then nobody knows the number, and 0 would be wrong. So the app uses two short signs everywhere:
+
+- **?** means not known. In the diary: "P ? C 30 F 5".
+- **42+** means at least 42. You see it on totals that contain such a food: the meal, the day, your own dishes, saved meals, meal plans, prepared food and widgets.
+
+These signs were chosen because they fit on the smallest phone with the largest text. The day and each dish explain them once: "1 food has no value for protein. + means at least." Tap that line to see which food it is and to **fill the number in** from the pack.
+
+What the app does with such days:
+
+- Week, month and report averages leave the day out for that value, and say so. "Days on target" counts only days that are known, or that reached the protein goal anyway.
+- Tips never call such a day low in protein or calories, and the weight suggestions treat its calories as unknown.
+- "Remaining" calories become "Left at most".
+- Copy as text and reports use the same signs. The food table (CSV) leaves the cell empty when nothing is known. If a total is only a minimum, an extra last column `at_least` names it.
+- Health Connect gets no number at all for a value that is not known.
+- Fiber, sugar, sodium and saturated fat work the same way for scanned packs. The day mentions them only if you track them.
+
+The mark is stored with each logged food. It stays when you delete the pack, and it is part of backups and of the sync between devices. Older versions of the app can read the data; they show 0 for such a value, as before.
 
 ## Why numbers can be wrong
 
@@ -81,7 +111,7 @@ Tap **Wrong numbers?** on the portion page, copy the numbers from the pack and s
 
 Corrections stay on your phone. They are not sent to Open Food Facts. If you want to fix a pack for everybody, tap "Data from Open Food Facts" and correct it there.
 
-Meals that you logged before a correction keep the numbers they had.
+If this pack is already in your diary, a dish, a saved meal, a meal plan or prepared food, the app asks once whether to use the new numbers there too. It changes nothing without your yes, and you can undo it. If you changed a logged food by hand, that food keeps your values, and only the missing ones are filled in.
 
 ## Backups
 

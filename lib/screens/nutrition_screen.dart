@@ -738,21 +738,25 @@ class _LiveSheetState extends State<_LiveSheet> {
   }
 }
 
-Widget _macroSummary(BuildContext context, Macros m, [Set<String> missing = const {}]) {
+Widget _macroSummary(BuildContext context, Macros m) {
   final gc = context.gc;
+  final missing = m.missing;
   Widget cell(String label, String key, String value, Color color) => Expanded(
         child: Column(children: [
           SizedBox(
             height: missing.isEmpty ? null : MediaQuery.textScalerOf(context).scale(22),
-            child: FittedBox(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: missing.contains(key)
+              child: missing.contains(key) && m.valueOf(key) <= 0
                   ? Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                       child: Text(t.notKnown,
                           maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary)),
                     )
                   : Text(value, maxLines: 1, style: AppTheme.f(17, weight: FontWeight.w800, color: color)),
+              ),
             ),
           ),
           const SizedBox(height: 2),
@@ -767,10 +771,10 @@ Widget _macroSummary(BuildContext context, Macros m, [Set<String> missing = cons
     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
     child: Column(children: [
       Row(children: [
-        if (fit.showEnergy) cell(fit.energyUnit.toUpperCase(), 'k', '${fit.energyOf(m.kcal)}', gc.text),
-        cell(t.macroProtein, 'p', '${_g(m.protein)} g', gc.protein),
-        cell(t.macroCarbs, 'c', '${_g(m.carbs)} g', gc.carbs),
-        cell(t.macroFat, 'f', '${_g(m.fat)} g', gc.fat),
+        if (fit.showEnergy) cell(fit.energyUnit.toUpperCase(), 'k', gapText('${fit.energyOf(m.kcal)}', m.kcal, !m.knows('k')), gc.text),
+        cell(t.macroProtein, 'p', '${gapText(_g(m.protein), m.protein, !m.knows('p'))} g', gc.protein),
+        cell(t.macroCarbs, 'c', '${gapText(_g(m.carbs), m.carbs, !m.knows('c'))} g', gc.carbs),
+        cell(t.macroFat, 'f', '${gapText(_g(m.fat), m.fat, !m.knows('f'))} g', gc.fat),
       ]),
       if (m.hasExtras || (fit.trackerOn(Tracker.minerals) && m.hasMinerals)) ...[
         const SizedBox(height: 10),

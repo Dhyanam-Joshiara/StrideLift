@@ -1,7 +1,7 @@
 part of '../nutrition_screen.dart';
 
 String _planSummary(MealPlan p) {
-  final lines = <String>[_detailOf([p.name, _energy(p.total.kcal)])];
+  final lines = <String>[_detailOf([p.name, fit.energyOfMacros(p.total)])];
   for (final slot in fit.mealSlots) {
     final items = p.itemsOf(slot.meal);
     if (items.isEmpty) continue;
@@ -37,7 +37,7 @@ void showMealPlanImportResult(BuildContext context, int n) {
   }
 }
 
-String _planDetail(MealPlan p) => _detailOf([_energy(p.total.kcal), t.recipeItems(p.items.length)]);
+String _planDetail(MealPlan p) => _detailOf([fit.energyOfMacros(p.total), t.recipeItems(p.items.length)]);
 
 class _PlansSection extends StatelessWidget {
   const _PlansSection();
@@ -451,7 +451,7 @@ class _PlanEditorState extends State<_PlanEditor> {
                       maxLines: 1, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
                 ]),
               ),
-              Text(_energy(e.total.kcal), style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.text)),
+              Text(fit.energyOfMacros(e.total), style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.text)),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => _remove(e),
@@ -502,6 +502,7 @@ class _PlanEditorState extends State<_PlanEditor> {
       ]),
       const SizedBox(height: 14),
       _macroSummary(context, total),
+      _GapNote(plan.items),
       const SizedBox(height: 18),
       _kicker(gc, t.planDaysQuestion.toUpperCase()),
       const SizedBox(height: 8),
@@ -582,7 +583,7 @@ class _PlanEditorState extends State<_PlanEditor> {
         const SizedBox(width: 6),
         Expanded(child: _kicker(gc, mealName(slot.meal).toUpperCase())),
         if (plan.itemsOf(slot.meal).isNotEmpty)
-          Text(_energy(plan.itemsOf(slot.meal).fold(Macros.zero, (s, e) => s + e.total).kcal),
+          Text(fit.energyOfMacros(plan.itemsOf(slot.meal).fold(Macros.zero, (s, e) => s + e.total)),
               style: AppTheme.f(12, weight: FontWeight.w800, color: gc.textSecondary)),
       ]),
       const SizedBox(height: 8),

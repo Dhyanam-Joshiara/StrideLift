@@ -455,7 +455,7 @@ class _MealLineSheetState extends State<_MealLineSheet> {
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text, height: 1.2)),
               if (fit.showEnergy)
-                Text(_energy(e.total.kcal),
+                Text(fit.energyOfMacros(e.total),
                     style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               if (r.unsure)
                 Text(t.mealLineUnsure, style: AppTheme.f(12, weight: FontWeight.w800, color: gc.warn)),
@@ -514,8 +514,8 @@ class _MealLineSheetState extends State<_MealLineSheet> {
     final missing = _rows.length - ready.length;
     final meals = <Meal>{for (final r in _rows) r.meal};
     final sum = [
-      if (fit.showEnergy) _energy(total.kcal),
-      t.mealLineProtein(_g(total.protein)),
+      if (fit.showEnergy) fit.energyOfMacros(total),
+      t.mealLineProtein(fit.gramsOf(total, 'p')),
     ].join(' · ');
     return _sheetFrame(
       context,
@@ -614,7 +614,7 @@ class _LineSearchState extends State<_LineSearch> {
               : FoodPlate(items: _plateOf(x.dish!.items), size: 38, photo: x.dish!.photo),
           title: x.name,
           detail: x.food != null
-              ? [if (fit.showEnergy) _energy(x.food!.macros.kcal), if (x.food!.byWeight) '${fmt(x.food!.grams)} ${_unitOf(x.food!.liquid)}']
+              ? [if (fit.showEnergy) fit.energyOfMacros(x.food!.macros), if (x.food!.byWeight) '${fmt(x.food!.grams)} ${_unitOf(x.food!.liquid)}']
                   .join(' · ')
               : _dishDetail(x.dish!),
           onTap: () => Navigator.of(context).pop(x),

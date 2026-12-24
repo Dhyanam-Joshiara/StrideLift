@@ -230,8 +230,13 @@ class _ReportSheetState extends State<ReportSheet> {
             if (food != null && _kind != ReportKind.training)
               line(PhosphorIconsRegular.forkKnife,
                   fit.showEnergy
+                          && !food.unknown.contains('k') && !food.unknown.contains('p')
                       ? t.reportFoodLine(fit.energyText(food.kcal), food.protein.round(), food.days)
-                      : '${sentenceCase(t.macroProtein)} ${food.protein.round()} g · ${t.reportDays(food.days)}'),
+                      : [
+                          if (fit.showEnergy && !food.unknown.contains('k')) fit.energyText(food.kcal),
+                          if (!food.unknown.contains('p')) '${sentenceCase(t.macroProtein)} ${food.protein.round()} g',
+                          t.reportDays(food.days),
+                        ].join(' · ')),
             if (lifting && (r.sleep != null || r.energy != null))
               line(PhosphorIconsRegular.moon, [
                 if (r.sleep != null) '${t.checkInSleep} ${decimalText(r.sleep!.toStringAsFixed(1))}',

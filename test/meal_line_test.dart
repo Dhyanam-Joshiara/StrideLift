@@ -462,4 +462,17 @@ void main() {
       });
     }
   });
+
+  testWidgets('a food without known values is not shown as 0 in a typed meal', (tester) async {
+    fit.saveFood(name: 'Zebra Bar', grams: 40, liquid: false, macros: const Macros(carbs: 20, fat: 5), missing: {'k', 'p'});
+    await open(tester);
+    await typeLine(tester, '2 roti, 1 zebra bar');
+    await tapOn(tester, find.textContaining('Add all'));
+    expect(find.text('Zebra Bar'), findsWidgets);
+    expect(find.textContaining('?'), findsWidgets);
+    expect(find.textContaining('+ kcal'), findsWidgets);
+    expect(find.text('0 kcal'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
 }

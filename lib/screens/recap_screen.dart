@@ -1077,20 +1077,20 @@ class _RecapScreenState extends State<RecapScreen> {
         ),
       ] else ...[
         _bigRow([
-          _Count(f.protein.toDouble(), style: _num(96, gc.text)),
+          f.proteinKnown ? _Count(f.protein.toDouble(), style: _num(96, gc.text)) : Text('?', style: _num(96, gc.text)),
           _unit('g', 96, tone),
         ]),
         Text(f.goal > 0 ? t.recapFoodProtein(f.goal) : t.recapFoodProteinLabel, style: AppTheme.f(18, weight: FontWeight.w800, color: gc.textSecondary)),
       ],
       const SizedBox(height: 22),
       Row(children: [
-        if (star != null)
+        if (star != null && f.proteinKnown)
           _chip(gc, _Count(f.protein.toDouble(), style: _num(30, gc.text), delay: 400), t.recapFoodProteinLabel, 400),
-        if (f.goal > 0) _chip(gc, Text('${f.hit}/${f.days}', style: _num(30, gc.text)), t.recapFoodGoalDays, 550),
+        if (f.goal > 0 && f.hitDays > 0) _chip(gc, Text('${f.hit}/${f.hitDays}', style: _num(30, gc.text)), t.recapFoodGoalDays, 550),
         if (f.water > 0)
           _chip(gc, Text(fit.waterValue(f.water), style: _num(30, gc.text)), '${t.recapFoodWaterLabel} · ${fit.waterUnit}',
               700)
-        else if (fit.showEnergy)
+        else if (fit.showEnergy && f.kcalKnown)
           _chip(gc, Text(group.formatDecimal(fit.energyOf(f.kcal)), style: _num(30, gc.text)),
               '${fit.energyUnit} · ${t.recapAvgLabel}', 700),
       ]),
@@ -1270,6 +1270,9 @@ typedef RecapExtras = ({
     int protein,
     int goal,
     int hit,
+    int hitDays,
+    bool kcalKnown,
+    bool proteinKnown,
     List<({String name, String photo, int days})> top,
     String? star,
     int starTimes,
@@ -1382,6 +1385,7 @@ RecapExtras recapExtras(MonthRecap recap) {
 
   var logged = 0, hit = 0, waterDays = 0, water = 0;
   var kcal = 0.0, protein = 0.0;
+  var kcalDays = 0, proteinDays = 0, hitDays = 0;
   final foods = <String, int>{};
   final photos = <String, String>{};
   if (fit.nutritionBeta) {
@@ -1395,11 +1399,18 @@ RecapExtras recapExtras(MonthRecap recap) {
       if (entries.isEmpty) continue;
       logged++;
       final m = fit.totalOn(d);
-      kcal += m.kcal;
-      protein += m.protein;
+      if (m.knows('k')) {
+        kcalDays++;
+        kcal += m.kcal;
+      }
+      if (m.knows('p')) {
+        proteinDays++;
+        protein += m.protein;
+      }
       final goal = fit.goalsFor(d).protein;
       final reached = goal > 0 && m.protein >= goal;
       if (reached) hit++;
+      if (reached || m.knows('p')) hitDays++;
       for (final e in entries) {
         if ((photos[e.name] ?? '').isEmpty) photos[e.name] = fit.photoForEntry(e);
       }
@@ -1460,8 +1471,11 @@ RecapExtras recapExtras(MonthRecap recap) {
         ? null
         : (
             days: logged,
-            kcal: (kcal / logged).round(),
-            protein: (protein / logged).round(),
+            kcal: kcalDays == 0 ? 0 : (kcal / kcalDays).round(),
+            protein: proteinDays == 0 ? 0 : (protein / proteinDays).round(),
+            hitDays: hitDays,
+            kcalKnown: kcalDays > 0,
+            proteinKnown: proteinDays > 0,
             goal: fit.eatingCare ? 0 : fit.activeGoals.protein,
             hit: hit,
             top: [for (final e in favs.take(5)) (name: e.key, photo: photos[e.key] ?? '', days: e.value)],

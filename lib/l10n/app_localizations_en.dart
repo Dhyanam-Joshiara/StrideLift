@@ -13287,13 +13287,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packWaitTitle => 'Scanned packs';
 
   @override
-  String get packWaiting => 'Waiting for the internet. Tap to try now.';
+  String get packWaiting => 'Not found yet. Tap to try again.';
 
   @override
   String get packWaitFound => 'Found. Tap to add it.';
 
   @override
-  String get packWaitUnknown => 'Not in the list. Tap to add it yourself.';
+  String get packWaitUnknown => 'Not on the list yet. Tap to add it yourself.';
 
   @override
   String packForget(String code) {
@@ -13305,6 +13305,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packSwitchHint => 'Sends only the barcode to Open Food Facts';
+
+  @override
+  String gapNote(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foods have',
+      one: '1 food has',
+    );
+    return '$_temp0 no value for $names. + means at least.';
+  }
+
+  @override
+  String get gapTitle => 'Not known yet';
+
+  @override
+  String get gapHint => 'Fill in a number from the pack and it counts from then on.';
+
+  @override
+  String gapRow(String names) {
+    return 'No value for $names';
+  }
+
+  @override
+  String get gapFill => 'Fill it in';
+
+  @override
+  String get gapMost => 'Left at most';
+
+  @override
+  String get gapLegend => '+ means at least, ? means not known.';
+
+  @override
+  String gapAverage(String names) {
+    return 'Days with a missing value are left out of the average for $names.';
+  }
+
+  @override
+  String get packUpdateTitle => 'Use the new numbers there too?';
+
+  @override
+  String packUpdateBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This food is in $count logged or saved meals',
+      one: 'This food is in 1 logged or saved meal',
+    );
+    return '$_temp0 with the old numbers.';
+  }
+
+  @override
+  String get packUpdateYes => 'Use them';
+
+  @override
+  String get packUpdateNo => 'Leave as it was';
+
+  @override
+  String get packUpdated => 'New numbers used everywhere';
+
+  @override
+  String get packMany => 'Too many packs at once';
+
+  @override
+  String get packWaitOffline => 'No internet. Will try again.';
+
+  @override
+  String get packWaitSlow => 'Internet too slow. Will try again.';
+
+  @override
+  String get packWaitBusy => 'The food list was busy. Tap to try again.';
+
+  @override
+  String get packWaitMany => 'Too many at once. Try in a minute.';
+
+  @override
+  String get packWaitDamaged => 'The answer could not be read. Tap to try again.';
+
+  @override
+  String get packSection => 'Packs and internet';
 
   @override
   String get scannerKicker => 'Read the barcode instead of typing';

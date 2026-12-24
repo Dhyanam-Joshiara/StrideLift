@@ -184,7 +184,7 @@ void main() {
       expect(fit.mealLabel(Meal.dinner), 'Dinner');
       final food = fit.saveFood(name: 'Whey', serving: '30 g', macros: const Macros(kcal: 120, protein: 24));
       final e = fit.logFood(food, servings: 2, meal: Meal.snacks);
-      expect(fit.servingLabel(e), '2 × 30 g');
+      expect(fit.servingLabel(e), '60 g');
       expect(fit.amountLabel(150, false), '150 g');
       fit.setUnits('lb');
       expect(fit.amountLabel(150, false), '5.3 oz');

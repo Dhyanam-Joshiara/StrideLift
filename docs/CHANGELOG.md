@@ -8,6 +8,8 @@ Logging food takes seconds, and the clock waits for you at the traffic light.
 2. **Barcode scanner** inside the app. No second app needed. A pack found once works without internet. Missing values say "not known", odd numbers are pointed out, and you can correct them. [How it works](BARCODES.md)
 3. **Automatic pause:** runs and rides pause when you stand still and go on when you move. Walks and hikes too, if you switch it on. [How it works](AUTO_PAUSE.md)
 4. A finished run shows moving time and total time when they differ.
+5. A value a pack does not give is shown as "?", and a total with such a food as "42+". It is never counted as 0 without a word, and you can fill it in later.
+6. 29 more foods: lauki, karela, methi and other everyday sabzis, pizza, cold coffee, protein shakes and soft drinks.
 
 ## 1.8.0
 

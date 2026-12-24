@@ -27,7 +27,9 @@ class Insight {
 }
 
 class FoodDay {
-  const FoodDay(this.day, {required this.kcal, required this.protein, required this.kcalGoal, required this.proteinGoal, this.training = false});
+  const FoodDay(this.day, {required this.kcal, required this.protein, required this.kcalGoal, required this.proteinGoal, this.training = false, this.proteinKnown = true});
+
+  final bool proteinKnown;
 
   final DateTime day;
   final double kcal;
@@ -107,8 +109,9 @@ List<Insight> buildInsights({
     }
   }
 
-  if (foodRules && proteinRule && food.length >= 7) {
-    final last = food.sublist(food.length - 7);
+  final sure = [for (final d in food) if (d.proteinKnown) d];
+  if (foodRules && proteinRule && sure.length >= 7) {
+    final last = sure.sublist(sure.length - 7);
     final got = _mean([for (final d in last) d.protein]);
     final goal = _mean([for (final d in last) d.proteinGoal.toDouble()]);
     if (goal > 0 && got < goal * 0.85) {

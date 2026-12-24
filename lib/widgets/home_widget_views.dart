@@ -8,6 +8,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import 'body_map.dart';
 import 'muscle_colors.dart';
+import '../models/nutrition.dart' show gapText;
 import 'nutrition_art.dart';
 import 'ui_kit.dart';
 
@@ -833,6 +834,7 @@ class KcalWidgetView extends StatelessWidget {
     required this.goals,
     required this.unit,
     this.message,
+    this.missing = const {},
     this.size = const Size(320, 150),
     this.framed = true,
   });
@@ -841,6 +843,7 @@ class KcalWidgetView extends StatelessWidget {
   final int kcal;
   final int goal;
   final double protein, carbs, fat;
+  final Set<String> missing;
   final (int, int, int) goals;
   final String unit;
   final String? message;
@@ -852,7 +855,7 @@ class KcalWidgetView extends StatelessWidget {
     final left = goal - kcal;
     final ring = size.height - 30;
     final text = message;
-    Widget macro(IconData icon, String label, double value, int target, Color color) => Column(
+    Widget macro(IconData icon, String label, String key, double value, int target, Color color) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
@@ -865,7 +868,7 @@ class KcalWidgetView extends StatelessWidget {
                     style: TextStyle(
                         fontFamily: _kBody, fontSize: 10.5, fontWeight: FontWeight.w700, color: gc.textSecondary)),
               ),
-              Text('${value.round()}',
+              Text(gapText('${value.round()}', value, missing.contains(key)),
                   style: TextStyle(fontFamily: _kDisplay, fontSize: 11, fontWeight: FontWeight.w800, color: gc.text)),
               Text(target > 0 ? ' / $target g' : ' g',
                   style: TextStyle(
@@ -897,7 +900,7 @@ class KcalWidgetView extends StatelessWidget {
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text('${goal > 0 ? left.abs() : kcal}',
+                      child: Text(goal > 0 ? '${left.abs()}' : gapText('$kcal', kcal, missing.contains('k')),
                           style: TextStyle(
                               fontFamily: _kDisplay,
                               fontSize: 25,
@@ -905,7 +908,14 @@ class KcalWidgetView extends StatelessWidget {
                               fontWeight: FontWeight.w800,
                               color: left < 0 && goal > 0 ? gc.danger : gc.text)),
                     ),
-                    Text(goal <= 0 ? t.kcalEaten : left < 0 ? t.kcalOver : sentenceCase(t.kcalRemaining),
+                    Text(
+                        goal <= 0
+                            ? t.kcalEaten
+                            : left < 0
+                                ? t.kcalOver
+                                : missing.contains('k')
+                                    ? t.gapMost
+                                    : sentenceCase(t.kcalRemaining),
                         style: TextStyle(
                             fontFamily: _kBody, fontSize: 9.5, fontWeight: FontWeight.w700, color: gc.textSecondary)),
                   ]),
@@ -922,7 +932,7 @@ class KcalWidgetView extends StatelessWidget {
                           children: [
                             Icon(PhosphorIconsFill.fire, size: 15, color: gc.warn),
                             const SizedBox(width: 4),
-                            Text('$kcal',
+                            Text(gapText('$kcal', kcal, missing.contains('k')),
                                 style: TextStyle(
                                     fontFamily: _kDisplay, fontSize: 18, fontWeight: FontWeight.w800, color: gc.text)),
                             Flexible(
@@ -936,9 +946,9 @@ class KcalWidgetView extends StatelessWidget {
                                       color: gc.textTertiary)),
                             ),
                           ])),
-                      macro(PhosphorIconsFill.egg, t.macroProtein, protein, goals.$1, gc.protein),
-                      macro(PhosphorIconsFill.grains, t.macroCarbs, carbs, goals.$2, gc.carbs),
-                      macro(PhosphorIconsFill.drop, t.macroFat, fat, goals.$3, gc.fat),
+                      macro(PhosphorIconsFill.egg, t.macroProtein, 'p', protein, goals.$1, gc.protein),
+                      macro(PhosphorIconsFill.grains, t.macroCarbs, 'c', carbs, goals.$2, gc.carbs),
+                      macro(PhosphorIconsFill.drop, t.macroFat, 'f', fat, goals.$3, gc.fat),
                     ],
                   ),
                 ),

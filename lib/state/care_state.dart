@@ -245,8 +245,9 @@ mixin CareState on EnergyPlanState, WellnessState {
     return [
       for (var i = 1; i <= 28; i++)
         if (shiftDays(today, -i) case final d when entriesOn(d).isNotEmpty)
-          if ((totalOn(d), goalsFor(d)) case (final total, final goal))
+          if ((totalOn(d), goalsFor(d)) case (final total, final goal) when total.knows('k'))
             FoodDay(d,
+                proteinKnown: total.knows('p'),
                 kcal: total.kcal, protein: total.protein, kcalGoal: goal.kcal, proteinGoal: goal.protein, training: isTrainingDay(d)),
     ];
   }

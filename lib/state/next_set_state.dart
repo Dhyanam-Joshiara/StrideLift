@@ -109,7 +109,9 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     if (!nutritionGoalsSet || !showEnergy) return null;
     final goal = goalsFor(day).kcal;
     if (goal <= 0 || entriesOn(day).length < 3) return null;
-    final share = totalOn(day).kcal / goal;
+    final total = totalOn(day);
+    if (!total.knows('k')) return null;
+    final share = total.kcal / goal;
     return share < 0.5 ? null : share;
   }
 

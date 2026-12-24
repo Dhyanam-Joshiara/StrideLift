@@ -279,8 +279,8 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     final least = activeGoals.kcal / 2;
     final totals = <double>[];
     for (var d = dayOf(from); d.isBefore(today); d = shiftDays(d, 1)) {
-      final kcal = totalOn(d).kcal;
-      if (kcal >= least) totals.add(kcal);
+      final total = totalOn(d);
+      if (total.kcal >= least && total.knows('k')) totals.add(total.kcal);
     }
     return totals.isEmpty ? null : (kcal: (totals.reduce((a, b) => a + b) / totals.length).round(), days: totals.length);
   }

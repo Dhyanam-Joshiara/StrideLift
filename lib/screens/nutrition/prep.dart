@@ -95,7 +95,7 @@ class _BatchCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 7),
-          if (fit.showEnergy) Text('${_energy(b.per100.kcal)} · ${t.per100('g')}',
+          if (fit.showEnergy) Text('${fit.energyOfMacros(b.per100)} · ${t.per100('g')}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
@@ -191,7 +191,7 @@ class _BatchEditorState extends State<_BatchEditor> {
                 Text(
                   [
                     _servingLine(_items[i], fit.foodById(_items[i].foodId)),
-                    _energy(_items[i].total.kcal),
+                    fit.energyOfMacros(_items[i].total),
                   ].where((x) => x.isNotEmpty).join(' · '),
                   style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
                 ),
@@ -214,6 +214,7 @@ class _BatchEditorState extends State<_BatchEditor> {
       if (_items.isNotEmpty) ...[
         const SizedBox(height: 14),
         _macroSummary(context, total),
+        _GapNote(_items, onFilled: (ids, now, before) => setState(() => _items.setAll(0, fit.withNumbers([..._items], ids, now, before)))),
       ],
       const SizedBox(height: 18),
       PrimaryButton(label: t.save, onTap: _save),
@@ -308,6 +309,7 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
         Text(t.prepFinished, textAlign: TextAlign.center, style: AppTheme.s(13, color: gc.textSecondary))
       else ...[
         _macroSummary(context, b.per100 * (_take / 100)),
+        _GapNote(b.items),
         const SizedBox(height: 14),
         Center(
           child: SegToggle([

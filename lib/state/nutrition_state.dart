@@ -330,11 +330,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
 
   double get nutritionWeightKg => _nutritionWeight;
 
-  ({int days, int kcal, int protein, int kcalMet, int proteinMet})? weekNutrition([DateTime? anyDay]) {
+  ({int days, int kcal, int protein, int kcalMet, int proteinMet, int kcalDays, int proteinDays})? weekNutrition([DateTime? anyDay]) {
     final ref = anyDay ?? nutritionDay;
     final start = weekStartOf(ref);
     final today = todayDate();
-    var days = 0, kcalMet = 0, proteinMet = 0;
+    var days = 0, kcalMet = 0, proteinMet = 0, kcalDays = 0, proteinDays = 0;
     var kcal = 0.0, protein = 0.0;
     for (var i = 0; i < 7; i++) {
       final d = shiftDays(start, i);
@@ -343,18 +343,26 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
       final goal = goalsFor(d);
       final budget = kcalBudgetOn(d);
       days++;
-      kcal += total.kcal;
-      protein += total.protein;
-      if (budget > 0 && (total.kcal - budget).abs() <= budget * 0.1) kcalMet++;
+      if (total.knows('k')) {
+        kcalDays++;
+        kcal += total.kcal;
+      }
+      if (total.knows('p')) {
+        proteinDays++;
+        protein += total.protein;
+      }
+      if (total.knows('k') && budget > 0 && (total.kcal - budget).abs() <= budget * 0.1) kcalMet++;
       if (goal.protein > 0 && total.protein >= goal.protein * 0.9) proteinMet++;
     }
     if (days == 0) return null;
     return (
       days: days,
-      kcal: (kcal / days).round(),
-      protein: (protein / days).round(),
+      kcal: kcalDays == 0 ? 0 : (kcal / kcalDays).round(),
+      protein: proteinDays == 0 ? 0 : (protein / proteinDays).round(),
       kcalMet: kcalMet,
       proteinMet: proteinMet,
+      kcalDays: kcalDays,
+      proteinDays: proteinDays,
     );
   }
 
@@ -514,7 +522,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
     }
     final serving = foodById(e.foodId)?.serving ?? '';
     if (serving.isEmpty) return e.servings == 1 ? '' : '${fmt(e.servings)} ×';
-    return '${e.servings == 1 ? '' : '${fmt(e.servings)} × '}$serving';
+    return servingText(serving, e.servings);
   }
 
   String dishServings(double n) => n == 1 ? t.dishOneServing : t.dishServings(fmt(n));
@@ -613,10 +621,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
     }
     final today = entriesOn(nutritionDay);
     final eaten = totalOn(nutritionDay);
-    final leftK = math.max(0.0, goals.kcal - eaten.kcal);
-    final leftP = math.max(0.0, goals.protein - eaten.protein);
-    final leftC = math.max(0.0, goals.carbs - eaten.carbs);
-    final leftF = math.max(0.0, goals.fat - eaten.fat);
+    double left(String key, num goal) => eaten.knows(key) ? math.max(0.0, goal - eaten.valueOf(key)) : 0;
+    final leftK = left('k', goals.kcal);
+    final leftP = left('p', goals.protein);
+    final leftC = left('c', goals.carbs);
+    final leftF = left('f', goals.fat);
     if (day) {
       return (kcal: goals.kcal, protein: goals.protein, carbs: goals.carbs, fat: goals.fat, leftKcal: leftK.round(), leftProtein: leftP.round());
     }
@@ -974,6 +983,125 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   }
 
   FoodItem? foodByCode(String code) => ownByCode(code) ?? packByCode(code);
+
+  FoodItem? currentFood(String id) {
+    final food = foodById(id);
+    return food == null || food.code.isEmpty ? food : foodByCode(food.code) ?? food;
+  }
+
+  Macros? _newNumbers(FoodEntry e, FoodItem now, List<FoodItem> before) {
+    if (e.grams > 0 != now.byWeight) return null;
+    Macros scaled(FoodItem f) => e.grams > 0 ? f.macros * (e.grams / f.grams) : f.macros;
+    final next = scaled(now);
+    if (e.per.sameNumbers(next)) return null;
+    final untouched = before.any((f) => f.byWeight == e.grams > 0 && e.per.sameNumbers(scaled(f)));
+    if (untouched) return next;
+    final filled = e.per.filledFrom(next);
+    return identical(filled, e.per) ? null : filled;
+  }
+
+  List<FoodItem> numbersBefore(String code) => [?ownByCode(code), if (code.isNotEmpty) ?packByCode(code)];
+
+  FoodEntry? _renewed(FoodEntry e, Set<String> ids, FoodItem now, List<FoodItem> before) {
+      if (e.isDish) {
+        final parts = [for (final p in e.parts) _renewed(p, ids, now, before)];
+        if (parts.every((p) => p == null)) return null;
+        final all = [for (final (i, p) in parts.indexed) p ?? e.parts[i]];
+        return e.copyWith(parts: all, per: all.fold<Macros>(Macros.zero, (s, p) => s + p.total));
+      }
+      if (!ids.contains(e.foodId)) return null;
+      final per = _newNumbers(e, now, before);
+      return per == null ? null : e.copyWith(per: per, foodId: now.id);
+  }
+
+  List<FoodEntry> withNumbers(List<FoodEntry> items, Set<String> ids, FoodItem now, List<FoodItem> before) =>
+      [for (final e in items) _renewed(e, ids, now, before) ?? e];
+
+  int useNumbers(Set<String> ids, FoodItem now, {List<FoodItem> before = const [], bool dry = false}) {
+    FoodEntry? renew(FoodEntry e) => _renewed(e, ids, now, before);
+    List<FoodEntry>? renewAll(List<FoodEntry> items) {
+      final next = [for (final e in items) renew(e)];
+      return next.every((e) => e == null) ? null : [for (final (i, e) in next.indexed) e ?? items[i]];
+    }
+
+    var count = 0;
+    for (var i = 0; i < batches.length; i++) {
+      final items = renewAll(batches[i].items);
+      if (items == null) continue;
+      count++;
+      if (dry) continue;
+      final was = batches[i].per100;
+      batches[i] = batches[i].copyWith(items: items);
+      for (var k = 0; k < foodLog.length; k++) {
+        final e = foodLog[k];
+        if (e.foodId == batches[i].id && e.per.sameNumbers(was)) foodLog[k] = e.copyWith(per: batches[i].per100);
+      }
+    }
+    for (var i = 0; i < foodLog.length; i++) {
+      final next = renew(foodLog[i]);
+      if (next == null) continue;
+      count++;
+      if (!dry) foodLog[i] = next;
+    }
+    for (var i = 0; i < recipes.length; i++) {
+      final items = renewAll(recipes[i].items);
+      if (items == null) continue;
+      count++;
+      if (!dry) recipes[i] = recipes[i].copyWith(items: items);
+    }
+    for (var i = 0; i < mealPlans.length; i++) {
+      final items = renewAll(mealPlans[i].items);
+      if (items == null) continue;
+      count++;
+      if (!dry) mealPlans[i] = mealPlans[i].copyWith(items: items);
+    }
+    if (!dry && count > 0) {
+      _persist();
+      notifyListeners();
+    }
+    return count;
+  }
+
+  VoidCallback rememberNumbers() {
+    final log = {for (final e in foodLog) e.id: e};
+    final dishes = {for (final r in recipes) r.id: r.items};
+    final plans = {for (final p in mealPlans) p.id: p.items};
+    final cooked = {for (final b in batches) b.id: b.items};
+    return () {
+      for (var i = 0; i < foodLog.length; i++) {
+        final was = log[foodLog[i].id];
+        if (was != null) foodLog[i] = foodLog[i].copyWith(per: was.per, foodId: was.foodId, parts: was.parts);
+      }
+      for (var i = 0; i < recipes.length; i++) {
+        recipes[i] = recipes[i].copyWith(items: dishes[recipes[i].id]);
+      }
+      for (var i = 0; i < mealPlans.length; i++) {
+        mealPlans[i] = mealPlans[i].copyWith(items: plans[mealPlans[i].id]);
+      }
+      for (var i = 0; i < batches.length; i++) {
+        batches[i] = batches[i].copyWith(items: cooked[batches[i].id]);
+      }
+      _persist();
+      notifyListeners();
+    };
+  }
+
+  String energyOfMacros(Macros m) =>
+      showEnergy ? ltr('${gapText('${energyOf(m.kcal)}', m.kcal, !m.knows('k'))} $energyUnit') : '';
+
+  String gramsOf(Macros m, String key) => gapText('${m.valueOf(key).round()}', m.valueOf(key), !m.knows(key));
+
+  Set<String> get _shownNumbers => {
+        if (showEnergy) 'k',
+        if (trackerOn(Tracker.protein)) 'p',
+        if (trackerOn(Tracker.carbs)) 'c',
+        if (trackerOn(Tracker.fat)) 'f',
+        if (trackerOn(Tracker.fiber)) 'fi',
+        if (trackerOn(Tracker.sugarSodium)) ...{'su', 'na'},
+        if (trackerOn(Tracker.fats)) 'sa',
+      };
+
+  Set<String> gapsOn(DateTime day) => totalOn(day).missing.intersection(_shownNumbers);
 
   FoodItem? foodById(String id) {
     for (final f in foods) {
@@ -1652,13 +1780,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
           serving: serving.trim(),
           grams: grams,
           liquid: liquid,
-          macros: macros,
+          macros: macros.lacking(missing ??
+              {for (final k in {...old.missing, ...macros.missing}) if (macros.valueOf(k) <= 0) k}),
           cookedYield: cookedYield,
           cat: () => cat,
           water: water.clamp(0, 5000),
           group: groupId,
           code: code,
-          missing: missing ?? old.missing.difference(macros.toJson().keys.toSet()),
           portions: portions);
       _persist();
       notifyListeners();
@@ -1672,12 +1800,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
       grams: grams,
       liquid: liquid,
       cookedYield: cookedYield,
-      macros: macros,
+      macros: missing == null ? macros : macros.lacking(missing),
       cat: cat,
       water: water.clamp(0, 5000),
       group: groupId,
       code: code ?? '',
-      missing: missing ?? const {},
       portions: portions ?? const [],
     );
     foods.add(food);
@@ -1997,17 +2124,17 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
       'at': e.at.millisecondsSinceEpoch,
       'name': e.name,
       'meal': e.meal.id,
-      'kcal': m.kcal,
-      'protein': m.protein,
-      'carbs': m.carbs,
-      'fat': m.fat,
-      'fiber': m.fiber,
-      'sugar': m.sugar,
-      'sat': m.sat,
+      if (m.knows('k')) 'kcal': m.kcal,
+      if (m.knows('p')) 'protein': m.protein,
+      if (m.knows('c')) 'carbs': m.carbs,
+      if (m.knows('f')) 'fat': m.fat,
+      if (m.knows('fi')) 'fiber': m.fiber,
+      if (m.knows('su')) 'sugar': m.sugar,
+      if (m.knows('sa')) 'sat': m.sat,
       'trans': m.trans,
       'mono': m.mono,
       'poly': m.poly,
-      'sodium': m.sodium,
+      if (m.knows('na')) 'sodium': m.sodium,
       'chol': m.chol,
       'iron': m.iron,
       'potassium': m.potassium,

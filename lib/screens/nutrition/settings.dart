@@ -62,7 +62,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
           toggle(Tracker.plans, PhosphorIconsRegular.calendarBlank, gc.accent, t.mealPlansTitle),
           toggle(Tracker.foods, PhosphorIconsRegular.bookmarkSimple, gc.accent, t.myFoods),
         ]),
-        label(t.trackersScreen),
+        label(t.packSection),
         ToolGroup([
           ToolRow(
             label: t.packSwitch,
@@ -75,6 +75,11 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
               child: TinySwitch(on: fit.packLookup),
             ),
           ),
+        ]),
+        const SizedBox(height: 6),
+        Text(t.packSwitchHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        label(t.trackersScreen),
+        ToolGroup([
           ToolRow(
             label: t.vesselMotion,
             control: GestureDetector(
@@ -200,7 +205,7 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
           sentenceCase(t.kcalLabel),
           gc.accent,
           ValueLineChart(
-            values: [for (final d in days) open(d) ? null : fit.energyOf(fit.totalOn(d).kcal).toDouble()],
+            values: [for (final d in days) open(d) || !fit.totalOn(d).knows('k') ? null : fit.energyOf(fit.totalOn(d).kcal).toDouble()],
             labels: labels,
             format: (v) => '${v.round()}',
             color: gc.accent,
@@ -215,7 +220,7 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
           sentenceCase(t.macroProtein),
           gc.protein,
           ValueLineChart(
-            values: [for (final d in days) open(d) ? null : fit.totalOn(d).protein.roundToDouble()],
+            values: [for (final d in days) open(d) || !fit.totalOn(d).knows('p') ? null : fit.totalOn(d).protein.roundToDouble()],
             labels: labels,
             format: (v) => '${v.round()}',
             color: gc.protein,
@@ -227,13 +232,23 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
         const SizedBox(height: 18),
         if (w != null)
           ToolGroup([
-            if (fit.showEnergy) ToolRow(label: t.weekAvgEnergy, control: _value(gc, _energy(w.kcal))),
-            ToolRow(label: t.weekAvgProtein, control: _value(gc, '${w.protein} g')),
+            if (fit.showEnergy) ToolRow(label: t.weekAvgEnergy, control: _value(gc, w.kcalDays == 0 ? t.notKnown : _energy(w.kcal))),
+            ToolRow(label: t.weekAvgProtein, control: _value(gc, w.proteinDays == 0 ? t.notKnown : '${w.protein} g')),
             if (fit.showFoodGoals) ...[
-              if (fit.showEnergy) ToolRow(label: t.weekEnergyOnTarget, control: _value(gc, '${w.kcalMet}/${w.days}')),
-              ToolRow(label: t.weekProteinOnTarget, control: _value(gc, '${w.proteinMet}/${w.days}')),
+              if (fit.showEnergy) ToolRow(label: t.weekEnergyOnTarget, control: _value(gc, '${w.kcalMet}/${w.kcalDays}')),
+              ToolRow(label: t.weekProteinOnTarget, control: _value(gc, '${w.proteinMet}/${math.max(w.proteinMet, w.proteinDays)}')),
             ],
           ]),
+        if (w != null && (w.proteinDays < w.days || (fit.showEnergy && w.kcalDays < w.days))) ...[
+          const SizedBox(height: 10),
+          Text(
+              t.gapAverage([
+                if (fit.showEnergy && w.kcalDays < w.days) t.kcalLabel.toLowerCase(),
+                if (w.proteinDays < w.days) t.macroProtein.toLowerCase(),
+              ].join(', ')),
+              textAlign: TextAlign.center,
+              style: AppTheme.s(12, color: gc.textSecondary, height: 1.4)),
+        ],
         if (fit.showFoodGoals && fit.showEnergy) ...[
           const SizedBox(height: 10),
           Text(t.weekOnTargetHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),

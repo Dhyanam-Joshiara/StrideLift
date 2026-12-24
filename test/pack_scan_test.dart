@@ -225,10 +225,15 @@ void main() {
       expect(of('1/2 cup (120 g)', 120)!.name, kServingUnit);
       expect(of('about 12 chips (28 g)', 28)!.name, 'about 12 chips');
       expect(of('x', 0), isNull);
-      expect(packUnitText('biscuit', 1), '1 biscuit');
-      expect(packUnitText('biscuit', 3), '3 biscuits');
-      expect(packUnitText(kPackUnit, 0.5), 'Half pack');
-      expect(packUnitText(kPackUnit, 1), 'Whole pack');
+      String at(String unit, double n, {double grams = 30, bool liquid = false}) => packUnitText(FoodPortion(unit, grams), n, liquid: liquid);
+      expect([for (final n in [0.5, 1.0, 3.0]) at('biscuit', n)], ['½ biscuit', '1 biscuit', '3 biscuits']);
+      expect([for (final n in [0.5, 1.0, 1.5, 2.0]) at(kPackUnit, n)], ['Half pack', 'Whole pack', '1½ packs', '2 packs']);
+      expect([for (final n in [0.5, 1.0, 2.0]) at(kServingUnit, n, grams: 250, liquid: true)], ['125 ml', '250 ml', '500 ml']);
+      expect([at(kSingleUnit, 1), at(kServingUnit, 1, grams: 0), at(kServingUnit, 2, grams: 0)], ['1 single pack', '1 portion', '2 portions']);
+      expect([at('about 12 chips', 1), at('about 12 chips', 2)], ['about 12 chips', '2 × about 12 chips']);
+      expect([for (final n in [0.5, 1.0, 2.0]) servingText('1 bar', n)], ['0.5 bar', '1 bar', '2 bars']);
+      expect([servingText('250 ml', 1), servingText('250 ml', 2), servingText('bar', 1)], ['250 ml', '500 ml', '1 bar']);
+      expect([servingText('1 scoop (30 g)', 1), servingText('handful', 1), servingText('handful', 2)], ['1 scoop (30 g)', '1 handful', '2 × handful']);
     });
   });
 
@@ -258,8 +263,9 @@ void main() {
       expect(await with_((_) async => http.Response('<html>Sign in to the wifi</html>', 200)), PackFind.damaged);
       expect(await with_((_) async => http.Response('{"code":"89', 200)), PackFind.damaged);
       expect([for (final w in fit.waitingCodes) w.code], [biscuitCode]);
+      expect(fit.waitingCodes.single.why, 'damaged');
       expect(await with_((_) async => json(unknown, 404)), PackFind.unknown);
-      expect(fit.waitingCodes, isEmpty);
+      expect(fit.waitingCodes.single.unknown, isTrue);
     });
 
     testWidgets('slow internet ends by itself', (tester) async {
@@ -528,7 +534,7 @@ void main() {
         }), biscuitCode);
         fit.keepPack(odd);
         fit.waitForCode('96385074');
-        fit.waitForCode(colaCode, unknown: true);
+        fit.waitForCode(colaCode, why: WaitingCode.unknownWhy);
         await open(tester, size: size, text: text);
         showAddFoodSheet(ctx(tester), Meal.lunch);
         await settle(tester);
@@ -545,7 +551,7 @@ void main() {
         showAddFoodSheet(ctx(tester), Meal.lunch);
         await settle(tester);
         await tap(tester, find.textContaining(t.packWaitTitle.toUpperCase()));
-        expect(find.text(t.packWaitUnknown), findsOneWidget);
+        expect(find.textContaining(t.packWaitUnknown), findsOneWidget);
         Navigator.of(ctx(tester)).popUntil((r) => r.isFirst);
         await settle(tester);
         showShoppingSheet(ctx(tester));

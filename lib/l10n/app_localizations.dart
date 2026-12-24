@@ -22841,7 +22841,7 @@ abstract class AppLocalizations {
   /// No description provided for @packWaiting.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for the internet. Tap to try now.'**
+  /// **'Not found yet. Tap to try again.'**
   String get packWaiting;
 
   /// No description provided for @packWaitFound.
@@ -22853,7 +22853,7 @@ abstract class AppLocalizations {
   /// No description provided for @packWaitUnknown.
   ///
   /// In en, this message translates to:
-  /// **'Not in the list. Tap to add it yourself.'**
+  /// **'Not on the list yet. Tap to add it yourself.'**
   String get packWaitUnknown;
 
   /// No description provided for @packForget.
@@ -22873,6 +22873,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sends only the barcode to Open Food Facts'**
   String get packSwitchHint;
+
+  /// No description provided for @gapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food has} other{{count} foods have}} no value for {names}. + means at least.'**
+  String gapNote(int count, String names);
+
+  /// No description provided for @gapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known yet'**
+  String get gapTitle;
+
+  /// No description provided for @gapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in a number from the pack and it counts from then on.'**
+  String get gapHint;
+
+  /// No description provided for @gapRow.
+  ///
+  /// In en, this message translates to:
+  /// **'No value for {names}'**
+  String gapRow(String names);
+
+  /// No description provided for @gapFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill it in'**
+  String get gapFill;
+
+  /// No description provided for @gapMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Left at most'**
+  String get gapMost;
+
+  /// No description provided for @gapLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'+ means at least, ? means not known.'**
+  String get gapLegend;
+
+  /// No description provided for @gapAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with a missing value are left out of the average for {names}.'**
+  String gapAverage(String names);
+
+  /// No description provided for @packUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the new numbers there too?'**
+  String get packUpdateTitle;
+
+  /// No description provided for @packUpdateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This food is in 1 logged or saved meal} other{This food is in {count} logged or saved meals}} with the old numbers.'**
+  String packUpdateBody(int count);
+
+  /// No description provided for @packUpdateYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Use them'**
+  String get packUpdateYes;
+
+  /// No description provided for @packUpdateNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave as it was'**
+  String get packUpdateNo;
+
+  /// No description provided for @packUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'New numbers used everywhere'**
+  String get packUpdated;
+
+  /// No description provided for @packMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many packs at once'**
+  String get packMany;
+
+  /// No description provided for @packWaitOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Will try again.'**
+  String get packWaitOffline;
+
+  /// No description provided for @packWaitSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet too slow. Will try again.'**
+  String get packWaitSlow;
+
+  /// No description provided for @packWaitBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The food list was busy. Tap to try again.'**
+  String get packWaitBusy;
+
+  /// No description provided for @packWaitMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many at once. Try in a minute.'**
+  String get packWaitMany;
+
+  /// No description provided for @packWaitDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer could not be read. Tap to try again.'**
+  String get packWaitDamaged;
+
+  /// No description provided for @packSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Packs and internet'**
+  String get packSection;
 
   /// No description provided for @scannerKicker.
   ///
