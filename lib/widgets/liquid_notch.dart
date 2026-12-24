@@ -301,6 +301,25 @@ class _LiquidPainter extends CustomPainter {
 
 final _sessions = Expando<_ToastSession>('notch toasts');
 
+OverlayState? _overlayFor(BuildContext context) {
+  if (context.mounted) {
+    final above = Overlay.maybeOf(context, rootOverlay: true);
+    if (above != null) return above;
+  }
+  OverlayState? found;
+  void look(Element e) {
+    if (found != null) return;
+    if (e case StatefulElement(state: final OverlayState overlay)) {
+      found = overlay;
+    } else {
+      e.visitChildren(look);
+    }
+  }
+
+  WidgetsBinding.instance.rootElement?.visitChildren(look);
+  return found;
+}
+
 Future<void> showNotchToast(
   BuildContext context,
   String title, {
@@ -312,9 +331,11 @@ Future<void> showNotchToast(
   Duration? duration,
   bool sound = true,
 }) {
-  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  final overlay = _overlayFor(context);
+  assert(overlay != null, throw FlutterError('No overlay to show the message "$title"'));
+  if (overlay == null) return Future.value();
+  final from = context.mounted && Overlay.maybeOf(context, rootOverlay: true) == overlay ? context : overlay.context;
   final words = '$title ${subtitle ?? ''}'.trim().split(RegExp(r'\s+')).length;
-  if (overlay == null || !context.mounted) return Future.value();
   final request = _ToastRequest(
     title: title,
     subtitle: subtitle,
@@ -322,9 +343,9 @@ Future<void> showNotchToast(
     accent: accent,
     action: action,
     onTap: onTap,
-    duration: duration ?? Duration(milliseconds: math.max(2200, 900 + words * 330)),
-    themes: InheritedTheme.capture(from: context, to: overlay.context),
-    reducedMotion: MediaQuery.maybeOf(context)?.disableAnimations ?? false,
+    duration: duration ?? Duration(milliseconds: math.max(action == null ? 2200 : 5000, 900 + words * 330)),
+    themes: InheritedTheme.capture(from: from, to: overlay.context),
+    reducedMotion: MediaQuery.maybeOf(from)?.disableAnimations ?? false,
   );
   final session = _sessions[overlay] ??= _ToastSession(overlay);
   session.show(request);
