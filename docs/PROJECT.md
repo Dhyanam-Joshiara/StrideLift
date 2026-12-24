@@ -78,6 +78,25 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | 2 | Auto-pause for walks and runs, with a switch (idea I3, [how](AUTO_PAUSE.md)) | Built. Tested with made-up tracks only, needs a real run |
 | 3 | Barcode scanner inside the app, instead of sending people to another app (idea I4, [how](BARCODES.md)) | Built. Needs a real camera and the real food list |
 
+## Findings of the new user test of 1.9.0
+
+One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed meals were right (84 percent), and the barcode answers were handled well. **None of these is changed yet: the owner picks.**
+
+| # | What | How bad |
+|---|---|---|
+| G1 | A cooking word after an amount becomes a food: "2 eggs 100g paneer roasted" adds a papad without a warning, "chicken breast 150g boiled" adds rice | High |
+| G2 | Values a pack does not give are "not known" on its page, but count as 0 in the diary, the day total and own dishes, without a note | High |
+| G3 | "coke" becomes Sponge Cake. The food list has no soft drinks | High |
+| G4 | "bread butter 2 slice" gives 2 slices of butter, "peanut butter 2 tbsp on 2 brown bread" gives 1 tablespoon, and numbered lists are read as amounts | Medium |
+| G5 | "chai biscuit", "coffee without sugar" and "veg fried rice and manchurian" find nothing at all | Medium |
+| G6 | "cold coffee", "pizza slice", "protein shake" and "omelette 2 egg" are read wrongly (was O33) | Medium |
+| G7 | No cooked dish for lauki, karela, methi, palak, tinda, turai and capsicum, so "2 roti lauki" says not found (was O32) | Medium |
+| G8 | People may not notice that a whole meal can be typed: the example in the search box changes every 4 seconds | Medium |
+| G9 | After logging a typed meal for yesterday's dinner, the page still says "Add to lunch" | Low |
+| G10 | On a very small phone with Extra large text the search box shows only the last 3 words | Low |
+| G11 | Small texts: "1 x 1 bar", "Waiting for the internet" although the internet worked, the switch for the lookup sits under "Screen" | Low |
+| G12 | A changed amount is lost when going back from the list, and a corrected match is remembered even after Undo | Low |
+
 ## Decisions
 
 | Date | Decision | Why |
@@ -137,8 +156,6 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
-| O32 | Decision | The food list has no cooked dish for lauki, karela, methi, palak, tinda, turai and capsicum. "2 roti lauki" says "Not found" for the lauki. Add these sabzis? | 1.9.0 |
-| O33 | Change | In a typed meal "cold coffee", "pizza slice", "protein shake" and "omelette 2 egg" are still read wrongly | 1.9.0 |
 | O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
 | O29 | Decision | Open Food Facts likes apps to give a contact email and fill in a short form about their use. Today the app sends only its name, version and public web address | 1.9.0 |
 | O30 | Limit | Android now asks for the camera permission before the first food, run or progress photo too, because the app has a camera screen of its own | 1.9.0 |
