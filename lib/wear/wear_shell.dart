@@ -468,7 +468,7 @@ class WearHome extends StatelessWidget {
     final planned = fit.todayRoutine;
     final canStart = planned != null && planned.exerciseIds.isNotEmpty;
     return WearPage(children: [
-      Center(child: _WeekRing(gc: gc, done: fit.daysDoneThisWeek, goal: fit.weeklyTarget)),
+      Center(child: _WeekRing(gc: gc, done: fit.daysDoneThisWeek, goal: fit.hasWeeklyGoal ? fit.weeklyTarget : 0)),
       if (fit.currentStreak > 0) ...[
         const SizedBox(height: 8),
         Center(
@@ -536,7 +536,7 @@ class _WeekRing extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text('$done/$goal', style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text)),
+                child: Text(goal > 0 ? '$done/$goal' : '$done', style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text)),
               ),
             ),
           ),
@@ -931,7 +931,7 @@ class WearSettings extends StatelessWidget {
       const SizedBox(height: 12),
       _label(gc, t.weeklyGoal),
       _WearStepper(
-        value: '${fit.profile.weeklyGoal}',
+        value: fit.hasWeeklyGoal ? '${fit.profile.weeklyGoal}' : '-',
         onDec: fit.profile.weeklyGoal > 1 ? () => fit.updateProfile(weeklyGoalDelta: -1) : null,
         onInc: fit.profile.weeklyGoal < 7 ? () => fit.updateProfile(weeklyGoalDelta: 1) : null,
       ),

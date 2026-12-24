@@ -262,7 +262,9 @@ class _PlanCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final plan = fit.energyPlan;
     final fresh = plan == null;

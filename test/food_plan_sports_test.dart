@@ -88,7 +88,9 @@ void main() {
     });
 
     test('facts bring the number, and it survives a backup', () {
-      fit.updateProfile(sex: 'female');
+      fit.updateProfile(sex: 'female', ageDelta: 0, heightDelta: 0);
+      expect(fit.kcalBudgetOn(todayDate()), 0);
+      fit.updateProfile(weightDelta: 0);
       expect(fit.kcalBudgetOn(todayDate()), greaterThan(1000));
       final saved = fit.toJson();
       fit.resetAllData();
@@ -99,6 +101,7 @@ void main() {
       final unknown = fit.toJson();
       expect(fit.tryApplyBackup({...unknown}), isTrue);
       expect(fit.bodyKnown, isFalse);
+      (unknown['profile'] as Map).remove('open');
       expect(fit.tryApplyBackup({...unknown}..remove('bodyKnown')), isTrue);
       expect(fit.bodyKnown, isTrue);
     });
@@ -393,7 +396,7 @@ void main() {
       await tap(tester, find.widgetWithText(PickChip, t.nutritionYesterday));
       await tester.tap(find.byIcon(PhosphorIconsBold.pencilSimple).last);
       await settle(tester);
-      await tester.enterText(find.byType(TextField).last, '99999');
+      await tester.enterText(find.byType(TextField).last, '300');
       await tap(tester, find.text(t.set));
       await tap(tester, find.text(titleCase(t.save)));
       expect(find.text(t.highTitle), findsOneWidget);

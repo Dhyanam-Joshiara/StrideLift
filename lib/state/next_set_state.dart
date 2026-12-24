@@ -92,6 +92,7 @@ mixin NextSetState on FitCore, StatsState, WellnessState, NutritionState, Energy
     return Readiness(
       sleep: [?_nightOn(today), ?_nightOn(yesterday)],
       usualSleep: _usualSleep,
+      roughNight: switch (sleepOn(today)) { final n? when n.rough => n.quality, _ => null },
       energy: usesYesterday ? switch (energyOn(yesterday)) { final e? => soft(e), null => null } : now,
       mood: usesYesterday ? (before == null ? null : soft(before.value)) : mood?.value,
       feltTired: const ['tired', 'sore'].any((x) => mood?.tags.contains(x) ?? false),

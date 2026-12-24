@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
+import '../models/sanity.dart';
 import '../state/fit_state.dart';
 import 'ruler_picker.dart';
 import 'weight_check.dart';
@@ -69,8 +70,8 @@ Future<double?> askBodyWeight(BuildContext context, double kg) async {
   final v = await askRuler(context,
       title: t.weightLabel,
       value: (fit.toDisplayWeight(kg) * 2).round() / 2,
-      min: fit.isLb ? 66 : 30,
-      max: fit.isLb ? 550 : 250,
+      min: fit.isLb ? 55 : kMinBodyKg,
+      max: fit.isLb ? 772 : kMaxBodyKg,
       step: fit.isLb ? 1 : 0.5,
       majorEvery: 10,
       unit: fit.units);

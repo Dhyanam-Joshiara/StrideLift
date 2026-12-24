@@ -1,5 +1,6 @@
 const String kDefaultName = 'Athlete';
 const String kDefaultHandle = 'athlete';
+const kBodyFacts = ['sex', 'age', 'height', 'weight'];
 
 class Profile {
   Profile({
@@ -18,8 +19,12 @@ class Profile {
     this.banner = '',
     this.since,
     List<String>? medals,
+    Set<String>? open,
   })  : born = birthday?.year ?? born ?? DateTime.now().year - age,
-        medals = medals ?? [];
+        medals = medals ?? [],
+        open = open ?? {};
+
+  factory Profile.unknown() => Profile(weeklyGoal: 0, open: {...kBodyFacts});
 
   String name;
   String sex;
@@ -66,6 +71,7 @@ class Profile {
   String banner;
   DateTime? since;
   List<String> medals;
+  final Set<String> open;
 
   Map<String, dynamic> toJson() => {
         'name': name,
@@ -83,6 +89,7 @@ class Profile {
         if (banner.isNotEmpty) 'banner': banner,
         if (since != null) 'since': since!.toIso8601String(),
         if (medals.isNotEmpty) 'medals': medals,
+        'open': [...open],
       };
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
         name: (j['name'] as String?) ?? kDefaultName,
@@ -100,5 +107,6 @@ class Profile {
         banner: (j['banner'] as String?) ?? '',
         since: DateTime.tryParse((j['since'] as String?) ?? ''),
         medals: [for (final m in (j['medals'] as List?) ?? const []) '$m'],
+        open: {for (final f in (j['open'] is List ? j['open'] as List : const [])) if (kBodyFacts.contains(f)) f as String},
       );
 }

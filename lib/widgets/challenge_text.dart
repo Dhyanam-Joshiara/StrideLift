@@ -19,7 +19,7 @@ String goalProgress(MonthPlan plan, MonthGoal g) {
   final value = fit.goalValue(plan, g.kind);
   final shown = value > g.target ? g.target.toDouble() : value;
   return switch (g.kind) {
-    GoalKind.volume => t.chProgress(fit.volumeValue(shown), fit.volumeLabel(g.target.toDouble())),
+    GoalKind.volume => t.chProgress(fit.volumeValue(shown, like: g.target.toDouble()), fit.volumeLabel(g.target.toDouble())),
     GoalKind.km => t.chProgress(fit.distanceValue(shown), fit.distanceLabel(g.target.toDouble())),
     _ => t.chProgress('${shown.floor()}', '${g.target}'),
   };

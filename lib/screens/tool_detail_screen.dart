@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/sanity.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -9,6 +10,7 @@ import '../widgets/activity_guide.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/weight_check.dart';
 import 'places_screen.dart';
 
 class ToolDetailScreen extends StatelessWidget {
@@ -21,6 +23,7 @@ class ToolDetailScreen extends StatelessWidget {
     final gc = context.gc;
     final id = fit.activeToolId;
     final meta = _meta(id);
+    final asks = fit.toolAsks(id);
     final body = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -43,15 +46,17 @@ class ToolDetailScreen extends StatelessWidget {
                 style: AppTheme.f(10.5,
                     weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.6)),
             const SizedBox(height: 8),
-            Text(meta.$2,
+            Text(asks.isEmpty ? meta.$2 : '?',
                 textAlign: TextAlign.center,
                 style: AppTheme.f(40, weight: FontWeight.w800, color: gc.text)),
             const SizedBox(height: 8),
-            Text(meta.$3, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary), textAlign: TextAlign.center),
+            Text(asks.isEmpty ? meta.$3 : t.toolNeedsFacts, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary), textAlign: TextAlign.center),
           ]),
         ),
         const SizedBox(height: 18),
-        ..._grouped(_inputs(context, gc, id)),
+        ..._grouped([
+          for (final w in _inputs(context, gc, id)) w is ToolRow ? _asked(context, gc, id!, asks, w) : w,
+        ]),
       ],
     );
     if (embedded) return body;
@@ -63,6 +68,100 @@ class ToolDetailScreen extends StatelessWidget {
         child: body,
       ),
     );
+  }
+
+  ToolRow _asked(BuildContext context, GymColors gc, String id, List<String> asks, ToolRow row) {
+    final fact = row.label == t.sexLabel
+        ? 'sex'
+        : row.label == t.ageLabel
+            ? 'age'
+            : row.label == t.heightLabel
+                ? 'height'
+                : row.label == t.weightLabel || row.label == t.bodyweight
+                    ? 'weight'
+                    : null;
+    if (fact == null || !asks.contains(fact)) return row;
+    if (fact == 'sex') {
+      void pick(String v) {
+        switch (id) {
+          case 'cal':
+            fit.setCalSex(v);
+          case 'bf':
+            fit.setBfSex(v);
+          case 'ffmi':
+            fit.setFfmiSex(v);
+          default:
+            fit.setDotsSex(v);
+        }
+        fit.giveTool(id, fact);
+      }
+
+      return ToolRow(
+        label: row.label,
+        control: SegToggle([
+          SegOption(t.male, false, () => pick('male')),
+          SegOption(t.female, false, () => pick('female')),
+        ]),
+      );
+    }
+    return ToolRow(
+      label: row.label,
+      control: Semantics(
+        button: true,
+        label: '${row.label}, ${t.notSetYet}',
+        excludeSemantics: true,
+        child: Pressable(
+          onTap: () => _askFact(context, id, fact, row.label),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44, minWidth: 88),
+            child: Center(
+              widthFactor: 1,
+              child: Text(t.notSetYet, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.accent)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _weightOr(BuildContext context, double v, void Function(double kg) apply) {
+    final kg = fit.fromDisplayWeight(v);
+    bodyWeightOk(kg) ? apply(kg) : refuseBodyWeight(context);
+  }
+
+  Future<void> _askFact(BuildContext context, String id, String fact, String title) async {
+    final v = await askNumber(context, title: title, initial: '', decimal: fact != 'age');
+    if (v == null || v <= 0) return;
+    final kg = fit.fromDisplayWeight(v);
+    if (fact == 'weight' && !bodyWeightOk(kg)) {
+      if (context.mounted) await refuseBodyWeight(context);
+      return;
+    }
+    switch ('$id.$fact') {
+      case 'bmi.height':
+        fit.bumpBmiHeight(fit.fromDisplayCm(v) - fit.bmiHeight);
+      case 'bmi.weight':
+        fit.bumpBmiWeight(kg - fit.bmiWeight);
+      case 'cal.age':
+        fit.bumpCalAge(v.round() - fit.calAge);
+      case 'cal.height':
+        fit.bumpCalHeight(fit.fromDisplayCm(v) - fit.calHeight);
+      case 'cal.weight':
+        fit.bumpCalWeight(kg - fit.calWeight);
+      case 'bf.height':
+        fit.bumpBfHeight(fit.fromDisplayCm(v) - fit.bfHeight);
+      case 'dots.weight' || 'wilks.weight':
+        fit.bumpDotsBody(kg - fit.dotsBody);
+      case 'ffmi.height':
+        fit.bumpFfmiHeight(fit.fromDisplayCm(v) - fit.ffmiHeight);
+      case 'ffmi.weight':
+        fit.bumpFfmiWeight(kg - fit.ffmiWeight);
+      case 'protein.weight':
+        fit.bumpProtWeight(kg - fit.protWeight);
+      case 'water.weight':
+        fit.bumpWaterWeight(kg - fit.waterWeight);
+    }
+    fit.giveTool(id, fact);
   }
 
   List<Widget> _grouped(List<Widget> items) {
@@ -141,7 +240,7 @@ class ToolDetailScreen extends StatelessWidget {
         return [
           ToolRow(label: t.heightLabel, control: StepperControl(value: fit.heightLabel(fit.bmiHeight), onDec: () => fit.bumpBmiHeight(-fit.heightStep), onInc: () => fit.bumpBmiHeight(fit.heightStep), onEdit: () => _editNumber(context, title: t.heightLabel, current: fit.toDisplayCm(fit.bmiHeight), decimal: true, apply: (v) => fit.bumpBmiHeight(fit.fromDisplayCm(v) - fit.bmiHeight)))),
           const SizedBox(height: 10),
-          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.bmiWeight)} ${fit.units}'), onDec: () => fit.bumpBmiWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpBmiWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.bmiWeight), decimal: true, apply: (v) => fit.bumpBmiWeight(fit.fromDisplayWeight(v) - fit.bmiWeight)))),
+          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.bmiWeight)} ${fit.units}'), onDec: () => fit.bumpBmiWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpBmiWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.bmiWeight), decimal: true, apply: (v) => _weightOr(context, v, (kg) => fit.bumpBmiWeight(kg - fit.bmiWeight))))),
         ];
       case 'cal':
         return [
@@ -157,11 +256,11 @@ class ToolDetailScreen extends StatelessWidget {
           const SizedBox(height: 10),
           ToolRow(label: t.heightLabel, control: StepperControl(value: fit.heightLabel(fit.calHeight), onDec: () => fit.bumpCalHeight(-fit.heightStep), onInc: () => fit.bumpCalHeight(fit.heightStep), onEdit: () => _editNumber(context, title: t.heightLabel, current: fit.toDisplayCm(fit.calHeight), decimal: true, apply: (v) => fit.bumpCalHeight(fit.fromDisplayCm(v) - fit.calHeight)))),
           const SizedBox(height: 10),
-          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.calWeight)} ${fit.units}'), onDec: () => fit.bumpCalWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpCalWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.calWeight), decimal: true, apply: (v) => fit.bumpCalWeight(fit.fromDisplayWeight(v) - fit.calWeight)))),
+          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.calWeight)} ${fit.units}'), onDec: () => fit.bumpCalWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpCalWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.calWeight), decimal: true, apply: (v) => _weightOr(context, v, (kg) => fit.bumpCalWeight(kg - fit.calWeight))))),
           const SizedBox(height: 10),
           _activityCard(gc),
           const SizedBox(height: 10),
-          _macros(gc),
+          if (fit.toolAsks(id).isEmpty) _macros(gc),
         ];
       case 'bf':
         final male = fit.bfSex == 'male';
@@ -248,7 +347,7 @@ class ToolDetailScreen extends StatelessWidget {
             ]),
           ),
           ToolRow(label: t.heightLabel, control: StepperControl(value: fit.heightLabel(fit.ffmiHeight), onDec: () => fit.bumpFfmiHeight(-fit.heightStep), onInc: () => fit.bumpFfmiHeight(fit.heightStep), onEdit: () => _editNumber(context, title: t.heightLabel, current: fit.toDisplayCm(fit.ffmiHeight), decimal: true, apply: (v) => fit.bumpFfmiHeight(fit.fromDisplayCm(v) - fit.ffmiHeight)))),
-          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.ffmiWeight)} ${fit.units}'), onDec: () => fit.bumpFfmiWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpFfmiWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.ffmiWeight), decimal: true, apply: (v) => fit.bumpFfmiWeight(fit.fromDisplayWeight(v) - fit.ffmiWeight)))),
+          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.ffmiWeight)} ${fit.units}'), onDec: () => fit.bumpFfmiWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpFfmiWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.ffmiWeight), decimal: true, apply: (v) => _weightOr(context, v, (kg) => fit.bumpFfmiWeight(kg - fit.ffmiWeight))))),
           ToolRow(label: t.ffmiBodyFat, control: StepperControl(value: '${fmt(fit.ffmiBf)}%', minWidth: 52, onDec: () => fit.bumpFfmiBf(-0.5), onInc: () => fit.bumpFfmiBf(0.5), onEdit: () => _editNumber(context, title: t.ffmiBodyFat, current: fit.ffmiBf, decimal: true, apply: (v) => fit.bumpFfmiBf(v - fit.ffmiBf)))),
           _note(gc, '${t.ffmiLeanLine(fit.weightLabel(fit.ffmiLean))}\n${t.ffmiExplain}'),
         ];
@@ -262,12 +361,12 @@ class ToolDetailScreen extends StatelessWidget {
               SegOption(t.paceGain, fit.protGoal == 'gain', () => fit.setProtGoal('gain')),
             ]),
           ),
-          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.protWeight)} ${fit.units}'), onDec: () => fit.bumpProtWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpProtWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.protWeight), decimal: true, apply: (v) => fit.bumpProtWeight(fit.fromDisplayWeight(v) - fit.protWeight)))),
+          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.protWeight)} ${fit.units}'), onDec: () => fit.bumpProtWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpProtWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.protWeight), decimal: true, apply: (v) => _weightOr(context, v, (kg) => fit.bumpProtWeight(kg - fit.protWeight))))),
           _note(gc, t.proteinExplain),
         ];
       case 'water':
         return [
-          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.waterWeight)} ${fit.units}'), onDec: () => fit.bumpWaterWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpWaterWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.waterWeight), decimal: true, apply: (v) => fit.bumpWaterWeight(fit.fromDisplayWeight(v) - fit.waterWeight)))),
+          ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.waterWeight)} ${fit.units}'), onDec: () => fit.bumpWaterWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpWaterWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.waterWeight), decimal: true, apply: (v) => _weightOr(context, v, (kg) => fit.bumpWaterWeight(kg - fit.waterWeight))))),
           ToolRow(label: t.waterTrainingLabel, control: StepperControl(value: ltr('${fit.waterMinutes} min'), minWidth: 64, onDec: () => fit.bumpWaterMinutes(-15), onInc: () => fit.bumpWaterMinutes(15), onEdit: () => _editNumber(context, title: t.waterTrainingLabel, current: fit.waterMinutes.toDouble(), decimal: false, apply: (v) => fit.bumpWaterMinutes(v.round() - fit.waterMinutes)))),
           _note(gc, t.waterExplain),
         ];

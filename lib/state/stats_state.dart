@@ -46,9 +46,11 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   }
 
   void addBodyweight(double kg, {String note = '', DateTime? at}) {
+    if (!bodyWeightOk(kg)) return;
     final when = at ?? DateTime.now();
     final newest = !(latestBodyweight?.date.isAfter(when) ?? false);
     bodyweight.add(BodyweightEntry(when, _round3(kg), note: note.trim()));
+    profile.open.remove('weight');
     if (newest) profile.weightKg = _round3(kg);
     _seedCalculatorsFromProfile();
     _persist();
@@ -104,8 +106,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   (String, String) get trainedSpan {
     final secs = sessions.fold<int>(0, (n, s) => n + s.durationSec);
     final hours = secs ~/ 3600;
-    if (hours < 48) return ('$hours', t.unitHours);
-    return ('${hours ~/ 24}', t.unitDays);
+    return (groupedInt(hours), t.unitHours);
   }
 
   (String, String) liftedSpanOf(double kg) {
@@ -1042,11 +1043,13 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return _sessionsOnDay(todayDate()).fold(0, (a, s) => a + s.setCount);
   }
 
+  bool get hasWeeklyGoal => profile.weeklyGoal > 0;
+
   int get weeklyTarget => profile.weeklyGoal <= 0 ? 4 : profile.weeklyGoal;
 
   int get daysDoneThisWeek => [for (var i = 0; i < 7; i++) isDayDone(i)].where((d) => d).length;
 
-  int get goalPct => ((daysDoneThisWeek / weeklyTarget) * 100).round().clamp(0, 100);
+  int get goalPct => hasWeeklyGoal ? ((daysDoneThisWeek / weeklyTarget) * 100).round().clamp(0, 100) : 0;
 
   double headlineWeight(LoggedExercise e) {
     if (!isAssisted(e.id)) return e.topWeight;
@@ -1714,12 +1717,15 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
     return out.join(' · ');
   }
 
-  String setsSummary(List<LoggedSet> sets) =>
-      sets.map((s) => s.rpe == null ? loggedSetLabel(s) : '${loggedSetLabel(s)} ${effortTag(s.rpe!)}').join(' · ');
+  String setsSummary(List<LoggedSet> sets, {bool unit = false}) => sets.map((s) {
+        final label = loggedSetLabel(s, unit: unit);
+        return s.rpe == null ? label : '$label ${effortTag(s.rpe!)}';
+      }).join(' · ');
 
-  String loggedSetLabel(LoggedSet s, {String? id}) {
+  String loggedSetLabel(LoggedSet s, {String? id, bool unit = false}) {
     if (s.parts.isNotEmpty) {
-      return '${loggedSetLabel(s.main, id: id)}, ${t.setThen(lighterLine(s.parts, id: id, unit: false).replaceAll(' × ', '×'))}';
+      final then = lighterLine(s.parts, id: id, unit: unit);
+      return '${loggedSetLabel(s.main, id: id, unit: unit)}, ${t.setThen(unit ? then : then.replaceAll(' × ', '×'))}';
     }
     final km = s.km ?? 0;
     final sec = s.sec;
@@ -1730,7 +1736,8 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
       return s.weight > 0 ? '$w × ${durationLabel(sec)}' : durationLabel(sec);
     }
     if (s.weight <= 0) return s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps} ${t.repsCol.toLowerCase()}';
-    return s.sided ? '$w×${t.sidesReps(s.left!, s.right!)}' : '$w×${s.reps}';
+    final reps = s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps}';
+    return unit ? ltr('$w ${id == null ? units : unitsFor(id)} × $reps') : '$w×$reps';
   }
 
   String? strengthExerciseId;
@@ -2112,7 +2119,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
   ({double ratio, int level, double toNext})? relativeStrength(String id) {
     final lift = kStrengthLifts[id];
     final body = latestBodyweight?.kg ?? profile.weightKg;
-    if (lift == null || body <= 0) return null;
+    if (lift == null || body <= 0 || lacks('weight') || lacks('sex') || lacks('age')) return null;
     final since = DateTime.now().subtract(const Duration(days: 90));
     var best = 0.0;
     for (final h in exerciseHistory(id)) {
@@ -2186,7 +2193,7 @@ mixin StatsState on FitCore, SplitState, ToolsState, LibraryState, SettingsState
       !isRepsOnly(id) &&
       !isAssisted(id) &&
       exerciseById(id)?.equipment != 'Bodyweight' &&
-      (bodyweight.isNotEmpty || profile.weightKg > 0);
+      !lacks('weight');
 
   List<({DateTime date, double value})> exerciseTrend(String id, {int days = 0, bool relative = false}) {
     final from = days <= 0 ? null : shiftDays(todayDate(), -(days - 1));

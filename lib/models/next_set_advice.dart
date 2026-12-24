@@ -25,6 +25,7 @@ enum AdviceFactKind {
   bigStep,
   noStep,
   sleptLess,
+  badNight,
   sleptFine,
   lowEnergy,
   goodEnergy,
@@ -71,6 +72,7 @@ class Readiness {
   const Readiness({
     this.sleep = const [],
     this.usualSleep,
+    this.roughNight,
     this.energy,
     this.mood,
     this.feltTired = false,
@@ -86,6 +88,7 @@ class Readiness {
 
   final List<double> sleep;
   final double? usualSleep;
+  final int? roughNight;
   final int? energy;
   final int? mood;
   final bool feltTired;
@@ -117,7 +120,9 @@ class Readiness {
       if (hours != null && (hours <= sleepNeed - kVeryShortSleepBy || hours < kVeryShortSleep))
         (points: 2, fact: _fact(AdviceFactKind.sleptLess, hours, sleepNeed))
       else if (hours != null && hours <= sleepNeed - kShortSleepBy)
-        (points: 1, fact: _fact(AdviceFactKind.sleptLess, hours, sleepNeed)),
+        (points: 1, fact: _fact(AdviceFactKind.sleptLess, hours, sleepNeed))
+      else if (roughNight case final q?)
+        (points: 1, fact: _fact(AdviceFactKind.badNight, q)),
       if (energy case final e? when e <= 2)
         (points: e == 1 ? 2 : 1, fact: _fact(AdviceFactKind.lowEnergy, e))
       else if (energy == null)
@@ -133,7 +138,7 @@ class Readiness {
   }
 
   List<AdviceFact> get fine => [
-        if (slept case final h? when h > sleepNeed - kShortSleepBy && h >= kVeryShortSleep)
+        if (slept case final h? when roughNight == null && h > sleepNeed - kShortSleepBy && h >= kVeryShortSleep)
           _fact(AdviceFactKind.sleptFine, h, sleepNeed),
         if (energy case final e? when e >= 4) _fact(AdviceFactKind.goodEnergy, e),
         if (energy == null)

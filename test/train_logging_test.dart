@@ -507,6 +507,7 @@ void main() {
           fit.toggleRoutineExercise(id, e);
         }
         fit.bodyweight.add(BodyweightEntry(ago(days: 2), 80));
+        fit.bodyKnown = true;
         fit.startRoutine(fit.routineById(id)!);
         fit.toggleSetAt(0, 0);
         fit.finishSession();

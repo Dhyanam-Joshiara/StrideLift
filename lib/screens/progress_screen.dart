@@ -15,6 +15,7 @@ import '../services/media_store.dart';
 import '../services/progress_reports.dart';
 import '../widgets/progress_report_view.dart';
 import '../state/fit_state.dart';
+import '../models/sanity.dart';
 import '../widgets/weight_check.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
@@ -286,12 +287,12 @@ class ProgressScreen extends StatelessWidget {
               gc,
               label: t.tileVolume30,
               value: fit.volumeValue(fit.volume30dKg),
-              unit: fit.volumeUnit,
+              unit: fit.volumeUnit(fit.volume30dKg),
               badge: change == null ? null : _delta(gc, change),
               chart: fit.sessions.isEmpty
                   ? const SizedBox(height: 40)
                   : Sparkline(
-                      values: [for (final v in fit.volumeChartPoints) fit.toDisplayWeight(v) / 1000],
+                      values: [for (final v in fit.volumeChartPoints) fit.toDisplayWeight(v) / (fit.toDisplayWeight(fit.volume30dKg) < 1000 ? 1 : 1000)],
                       height: 40,
                       color: gc.textSecondary,
                       scale: fmt,
@@ -390,7 +391,8 @@ class ProgressScreen extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerEnd,
-                child: Text(t.weekOfGoal(fit.daysDoneThisWeek, fit.weeklyTarget),
+                child: Text(
+                    fit.hasWeeklyGoal ? t.weekOfGoal(fit.daysDoneThisWeek, fit.weeklyTarget) : t.noWeeklyGoal,
                     maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
               ),
             ),
@@ -984,6 +986,10 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
       decimal: true,
     );
     if (v == null) return;
+    if (v > 0 && !bodyWeightOk(fit.fromDisplayWeight(v))) {
+      if (mounted) await refuseBodyWeight(context);
+      return;
+    }
     fit.setWeightGoal(v <= 0 ? 0 : fit.fromDisplayWeight(v));
   }
 
@@ -2795,7 +2801,7 @@ class _DaySheet extends StatelessWidget {
   }
 
   Widget _loggedRow(BuildContext context, GymColors gc, LoggedSession s, LoggedExercise e) {
-    final detail = fit.setsSummary(e.sets);
+    final detail = fit.setsSummary(e.sets, unit: true);
     final kcal = fit.showEnergy ? fit.cardioKcal(s, e) : null;
     final records = fit.recordSets;
     final broke = [for (final st in e.workingSets) if (records.contains(st)) st];
@@ -3584,7 +3590,9 @@ class _BalanceCardState extends State<_BalanceCard> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final data = fit.structuralBalance;
     if (data == null) return const SizedBox.shrink();

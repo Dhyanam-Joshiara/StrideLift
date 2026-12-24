@@ -392,7 +392,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
   _AwardTally get _tally {
     final born = profile.birthday;
     final today = todayDate();
-    return _remember('awardTally', () => _countSessions(born), (born, weekStartDay, weeklyTarget, today));
+    return _remember('awardTally', () => _countSessions(born), (born, weekStartDay, profile.weeklyGoal, today));
   }
 
   _AwardTally _countSessions(DateTime? born) {
@@ -451,6 +451,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
     final target = math.min(weeklyTarget, 7);
     final current = weekStartDate;
     for (final e in weeks.entries) {
+      if (!hasWeeklyGoal) continue;
       if (e.value >= target) out.goalWeeks++;
       if (e.key.isBefore(current) && e.value >= math.min(target, 6) && e.value <= 6) out.restWeeks++;
     }
@@ -656,6 +657,8 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
       awards[id.name] = DateTime.now();
       if (!gamification) {
         awardsSeen.add(id.name);
+      } else if (!silent && !_didSomething) {
+        awardsSeen.add(id.name);
       } else if (!silent) {
         pendingAwards.add(id);
       }
@@ -684,7 +687,23 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
 
   DateTime? partyDay;
 
-  bool get partyDue => partyDay != todayDate() && pendingAwards.any((id) => id != AwardId.firstStep);
+  bool wonToday(AwardId id) {
+    final at = awards[id.name];
+    return at == null || dayOf(at) == todayDate();
+  }
+
+  bool get partyDue => partyDay != todayDate() && pendingAwards.any((id) => id != AwardId.firstStep && wonToday(id));
+
+  bool get _didSomething =>
+      sessions.isNotEmpty ||
+      foodLog.isNotEmpty ||
+      waterLog.isNotEmpty ||
+      sleepLog.isNotEmpty ||
+      moods.isNotEmpty ||
+      recovery.isNotEmpty ||
+      measures.isNotEmpty ||
+      shots.isNotEmpty ||
+      bodyweight.length > 1;
 
   void markParty() {
     partyDay = todayDate();

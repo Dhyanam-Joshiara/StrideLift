@@ -72,22 +72,17 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     planDraft = raw is Map ? PlanDraft.fromJson(raw['draft']) : null;
   }
 
-  bool get weightKnown => bodyKnown || bodyweight.isNotEmpty;
+  bool get weightKnown => !lacks('weight');
 
   void saveFirstWeight([double? kg]) {
     final v = kg ?? profile.weightKg;
-    if (!bodyKnown || bodyweight.isNotEmpty || v <= 0) return;
+    if (lacks('weight') || bodyweight.isNotEmpty || v <= 0) return;
     addBodyweight(v);
   }
 
   void confirmBody(double kg) {
     bodyKnown = true;
     if (bodyweight.isEmpty) return saveFirstWeight(kg);
-    _planSaved();
-  }
-
-  void bodyStillOpen() {
-    bodyKnown = false;
     _planSaved();
   }
 

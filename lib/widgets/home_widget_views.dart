@@ -410,7 +410,7 @@ class WeekWidgetView extends StatelessWidget {
                                 height: 1,
                                 fontWeight: FontWeight.w800,
                                 color: gc.text)),
-                        Text('/$goal',
+                        if (goal > 0) Text('/$goal',
                             style: TextStyle(
                                 fontFamily: _kDisplay,
                                 fontSize: 16,

@@ -219,7 +219,7 @@ class HomeWidgetBridge {
           'WeekWidgetProvider',
           weekKey,
           weekSize,
-          (gc) => WeekWidgetView(gc: gc, done: week, goal: fit.weeklyTarget, size: weekSize, framed: framed),
+          (gc) => WeekWidgetView(gc: gc, done: week, goal: fit.hasWeeklyGoal ? fit.weeklyTarget : 0, size: weekSize, framed: framed),
         ),
         (
           'WeekWidgetProvider',
@@ -228,7 +228,7 @@ class HomeWidgetBridge {
           (gc) => WeekWidgetView(
                 gc: gc,
                 done: List.filled(7, false),
-                goal: fit.weeklyTarget,
+                goal: fit.hasWeeklyGoal ? fit.weeklyTarget : 0,
                 size: weekSize,
                 framed: framed,
               ),

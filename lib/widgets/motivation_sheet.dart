@@ -77,7 +77,9 @@ class NudgeAskCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     return SoftCard(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),

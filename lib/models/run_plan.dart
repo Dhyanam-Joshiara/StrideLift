@@ -305,11 +305,17 @@ List<T?> matchRuns<T>(List<DatedRun> planned, List<({DateTime day, int minutes, 
     left.removeWhere((d) => d.day == p.day);
   }
   left.sort((a, b) => a.day.compareTo(b.day));
+  final taken = {for (final p in planned) p.day};
   for (final d in left) {
-    final open = [for (var i = 0; i < planned.length; i++) if (out[i] == null && planned[i].run.kind != RunKind.race) i];
-    final missed = open.where((i) => planned[i].day.isBefore(d.day)).firstOrNull;
-    final early = open.where((i) => d.minutes >= planned[i].run.minutes * 0.8).firstOrNull;
-    final at = missed ?? early;
+    if (taken.contains(d.day)) continue;
+    final at = [
+      for (var i = 0; i < planned.length; i++)
+        if (out[i] == null &&
+            planned[i].run.kind != RunKind.race &&
+            daysApart(planned[i].day, d.day).abs() == 1 &&
+            d.minutes >= planned[i].run.minutes * 0.8)
+          i,
+    ].firstOrNull;
     if (at != null) out[at] = d.run;
   }
   return out;

@@ -129,11 +129,11 @@ DateFormat _dates(DateFormat Function(String locale) build) {
 }
 
 extension GymL10n on AppLocalizations {
-  String finishHeadline({required int prs, required int streak, required bool goalHit}) {
+  String finishHeadline({required int prs, required int streak, required bool goalHit, bool first = false}) {
     if (prs > 0) return finishHeadlinePr;
     if (goalHit) return finishHeadlineGoal;
     if (streak >= 3) return finishHeadlineStreak;
-    return finishHeadlineDefault;
+    return first ? finishHeadlineFirst : finishHeadlineDefault;
   }
 
   String finishBody({required int prs, required int streak, required bool goalHit}) {

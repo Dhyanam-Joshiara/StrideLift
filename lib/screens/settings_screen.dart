@@ -2647,7 +2647,8 @@ class _ProfileSheet extends StatefulWidget {
 }
 
 class _ProfileSheetState extends State<_ProfileSheet> {
-  late final TextEditingController _name = TextEditingController(text: fit.profile.name);
+  late final TextEditingController _name =
+      TextEditingController(text: fit.profile.name == kDefaultName ? '' : fit.profile.name);
   late final TextEditingController _handle = TextEditingController(text: fit.profile.handle);
 
   @override
@@ -2714,16 +2715,27 @@ class _ProfileSheetState extends State<_ProfileSheet> {
             const SizedBox(height: 12),
             _group(gc, [
               _row(gc, t.sexLabel, SegToggle([
-                SegOption(t.male, p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
-                SegOption(t.female, p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
-              ])),
-              _stepRow(gc, t.ageLabel, '${p.age}', () => _up(() => fit.updateProfile(ageDelta: -1)), () => _up(() => fit.updateProfile(ageDelta: 1)), edit: editAge),
-              _stepRow(gc, t.heightLabel, fit.heightLabel(p.heightCm), () => _up(() => fit.updateProfile(heightDelta: -fit.heightStep)), () => _up(() => fit.updateProfile(heightDelta: fit.heightStep)), edit: editHeight),
-              _stepRow(gc, t.weightLabel, fit.weightLabel(p.weightKg),
-                  () => _up(() => fit.updateProfile(weightDelta: -fit.fromDisplayWeight(fit.isLb ? 1 : 0.5))),
-                  () => _up(() => fit.updateProfile(weightDelta: fit.fromDisplayWeight(fit.isLb ? 1 : 0.5))),
-                  edit: editBodyWeight),
-              _stepRow(gc, t.weeklyGoal, '${p.weeklyGoal}×', () => _up(() => fit.updateProfile(weeklyGoalDelta: -1)), () => _up(() => fit.updateProfile(weeklyGoalDelta: 1))),
+                SegOption(t.male, !fit.lacks('sex') && p.sex == 'male', () => _up(() => fit.updateProfile(sex: 'male'))),
+                SegOption(t.female, !fit.lacks('sex') && p.sex == 'female', () => _up(() => fit.updateProfile(sex: 'female'))),
+              ]), note: fit.lacks('sex') ? t.notSetYet : null),
+              if (fit.lacks('age'))
+                _openRow(gc, t.ageLabel, editAge)
+              else
+                _stepRow(gc, t.ageLabel, '${p.age}', () => _up(() => fit.updateProfile(ageDelta: -1)), () => _up(() => fit.updateProfile(ageDelta: 1)), edit: editAge),
+              if (fit.lacks('height'))
+                _openRow(gc, t.heightLabel, editHeight)
+              else
+                _stepRow(gc, t.heightLabel, fit.heightLabel(p.heightCm), () => _up(() => fit.updateProfile(heightDelta: -fit.heightStep)), () => _up(() => fit.updateProfile(heightDelta: fit.heightStep)), edit: editHeight),
+              if (fit.lacks('weight'))
+                _openRow(gc, t.weightLabel, editBodyWeight)
+              else
+                _stepRow(gc, t.weightLabel, fit.weightLabel(p.weightKg),
+                    () => _up(() => fit.updateProfile(weightDelta: -fit.fromDisplayWeight(fit.isLb ? 1 : 0.5))),
+                    () => _up(() => fit.updateProfile(weightDelta: fit.fromDisplayWeight(fit.isLb ? 1 : 0.5))),
+                    edit: editBodyWeight),
+              _stepRow(gc, t.weeklyGoal, p.weeklyGoal > 0 ? '${p.weeklyGoal}×' : t.notSetYet, () => _up(() {
+                if (p.weeklyGoal > 0) fit.updateProfile(weeklyGoalDelta: -1);
+              }), () => _up(() => fit.updateProfile(weeklyGoalDelta: 1))),
             ]),
             const SizedBox(height: 18),
             Padding(padding: const EdgeInsetsDirectional.only(start: 4), child: _label(gc, t.activityLabel)),
@@ -2893,14 +2905,48 @@ class _ProfileSheetState extends State<_ProfileSheet> {
       Text(t.toUpperCase(),
           style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4));
 
-  Widget _row(GymColors gc, String label, Widget control) {
+  Widget _openRow(GymColors gc, String label, Future<void> Function(BuildContext) edit) => _row(
+      gc,
+      label,
+      Semantics(
+        button: true,
+        label: '$label, ${t.notSetYet}',
+        excludeSemantics: true,
+        child: Pressable(
+          onTap: () async {
+            await edit(context);
+            if (mounted) setState(() {});
+          },
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44, minWidth: 88),
+            child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.end, children: [
+              Text(t.notSetYet, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textTertiary)),
+              const SizedBox(width: 6),
+              Icon(PhosphorIconsBold.plus, size: 14, color: gc.accent),
+            ]),
+          ),
+        ),
+      ));
+
+  Widget _row(GymColors gc, String label, Widget control, {String? note}) {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
-      child: Row(
-        children: [
-          Expanded(child: Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text))),
-          control,
-        ],
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          runAlignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 6,
+          children: [
+            Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
+              if (note != null) Text(note, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+            ]),
+            FittedBox(fit: BoxFit.scaleDown, child: control),
+          ],
+        ),
       ),
     );
   }

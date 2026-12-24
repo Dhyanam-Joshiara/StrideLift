@@ -165,6 +165,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   bool _finishing = false;
 
+  static const _goalPage = 6;
+
   Future<void> _finishTo(VoidCallback go) async {
     await _finish();
     go();
@@ -385,14 +387,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _bottomBar(GymColors gc) {
-    final next = PrimaryButton(
+    final waiting = _index == _goalPage && !fit.hasWeeklyGoal;
+    final next = Opacity(opacity: waiting ? 0.4 : 1, child: PrimaryButton(
       label: _index == _last
           ? t.welcomeStart
           : _index == 3 && fit.profile.photo.isEmpty
               ? t.onbPhotoLater
               : t.next,
-      onTap: () => _index == _last ? _finish() : _go(_index + 1),
-    );
+      onTap: waiting ? null : () => _index == _last ? _finish() : _go(_index + 1),
+    ));
     final bar = Padding(
       padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 32) : const EdgeInsets.fromLTRB(24, 8, 24, 22),
       child: Row(
@@ -1007,14 +1010,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Center(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 MediaQuery.withNoTextScaling(
-                  child: RollingText('$goal',
+                  child: RollingText(goal > 0 ? '$goal' : '?',
                       style: AppTheme.d(h * 0.3, weight: FontWeight.w800, color: gc.text, height: 1.4)),
                 ),
                 SizedBox(
                   width: h * 0.58,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(t.perWeek(goal).replaceFirst('$goal', '').trim().toUpperCase(),
+                    child: Text(t.perWeek(goal == 0 ? 2 : goal).replaceFirst('${goal == 0 ? 2 : goal}', '').trim().toUpperCase(),
                         textAlign: TextAlign.center,
                         style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
                   ),
@@ -1075,7 +1078,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       hero: (h) {
         final kg = fit.units == 'kg';
         return Column(mainAxisSize: MainAxisSize.min, children: [
-          Ltr(child: Row(
+          FittedBox(fit: BoxFit.scaleDown, child: Ltr(child: Row(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
@@ -1092,7 +1095,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     style: AppTheme.f(h * 0.15, weight: FontWeight.w800, color: gc.ember)),
               ),
             ],
-          )),
+          ))),
         ]);
       },
       child: Row(

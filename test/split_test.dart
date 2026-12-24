@@ -70,13 +70,13 @@ void main() {
 
   test('split and pick survive a restart and a backup, bad data does not crash', () {
     fit.useSplit('mix');
-    fit.pickToday(const SplitDay(sports: ['badminton']));
+    fit.pickToday(const SplitDay(sports: ['surfing']));
     fit.persistNow();
     final saved = fit.toJson();
     fit.loadSplit(null);
     fit.loadFromStore();
     expect((fit.splitId, fit.splitWeek.length), ('mix', 6));
-    expect(fit.dayPick, const SplitDay(sports: ['badminton']));
+    expect(fit.dayPick, const SplitDay(sports: ['surfing']));
     fit.resetAllData();
     expect(fit.splitWeek, isEmpty);
     fit.tryApplyBackup(saved);

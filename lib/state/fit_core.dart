@@ -54,7 +54,7 @@ abstract class FitCore extends ChangeNotifier {
   final List<String> _routeStack = [];
   final Map<String, bool> favorites = {};
 
-  Profile profile = Profile();
+  Profile profile = Profile.unknown();
 
   final List<LoggedSession> sessions = [];
   final List<BodyweightEntry> bodyweight = [];
@@ -64,6 +64,12 @@ abstract class FitCore extends ChangeNotifier {
   bool get showEnergy => true;
 
   bool get showWeight => true;
+
+  bool lacks(String fact) => profile.open.contains(fact) && !(fact == 'weight' && bodyweight.isNotEmpty);
+
+  bool get bodyKnown => !kBodyFacts.any(lacks);
+
+  set bodyKnown(bool known) => known ? profile.open.clear() : profile.open.addAll(kBodyFacts);
 
   final List<GymNote> notes = [];
   final List<NoteFolder> noteFolders = [];
@@ -435,7 +441,9 @@ abstract class FitCore extends ChangeNotifier {
     _persist();
     notifyListeners();
   }
-  String get volumeUnit => isLb ? 'k lb' : 't';
+  bool _lightLifting(double kg) => toDisplayWeight(kg) < 1000;
+
+  String volumeUnit(double kg) => _lightLifting(kg) ? units : (isLb ? 'k lb' : 't');
 
   int minutesOf(int sec) => sec <= 0 ? 0 : math.max(1, (sec / 60).round());
 
@@ -444,12 +452,13 @@ abstract class FitCore extends ChangeNotifier {
     return '${v >= 1000 ? groupedInt(v.round()) : fmt(_roundWeight(v))} $units';
   }
 
-  String volumeValue(double kg) {
+  String volumeValue(double kg, {double? like}) {
+    if (_lightLifting(like ?? kg)) return groupedInt(toDisplayWeight(kg).round());
     final v = _round1(toDisplayWeight(kg) / 1000);
     return v >= 1000 ? groupedInt(v.round()) : fmt(v);
   }
 
-  String volumeLabel(double kg) => '${volumeValue(kg)} $volumeUnit';
+  String volumeLabel(double kg) => '${volumeValue(kg)} ${volumeUnit(kg)}';
 
   static const _kmPerMile = 1.609344;
 

@@ -267,8 +267,6 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
-  bool bodyKnown = false;
-
   void markBodyKnown() {
     if (bodyKnown) return;
     bodyKnown = true;
@@ -287,12 +285,15 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     int? weeklyGoalDelta,
   }) {
     if (name != null) profile.name = name.trim();
-    if (sex != null || ageDelta != null || birthday != null || heightDelta != null || weightDelta != null) bodyKnown = true;
+    if (sex != null) profile.open.remove('sex');
+    if (ageDelta != null || birthday != null) profile.open.remove('age');
+    if (heightDelta != null) profile.open.remove('height');
+    if (weightDelta != null) profile.open.remove('weight');
     if (sex != null) profile.sex = sex;
     if (ageDelta != null) profile.age = (profile.age + ageDelta).clamp(10, 90);
     if (birthday != null) profile.setBirthday(birthday);
     if (heightDelta != null) profile.heightCm = _clamp(profile.heightCm + heightDelta, 100, 250);
-    if (weightDelta != null) profile.weightKg = _clamp(profile.weightKg + weightDelta, 30, 250);
+    if (weightDelta != null) profile.weightKg = _clamp(profile.weightKg + weightDelta, kMinBodyKg, kMaxBodyKg);
     if (activity != null) profile.activity = activity;
     if (weeklyGoalDelta != null) profile.weeklyGoal = (profile.weeklyGoal + weeklyGoalDelta).clamp(1, 14);
     _seedCalculatorsFromProfile();
@@ -395,7 +396,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   void completeOnboarding() {
     onboarded = true;
-    refreshAwards();
+    refreshAwards(silent: true);
     persistNow();
     notifyListeners();
   }

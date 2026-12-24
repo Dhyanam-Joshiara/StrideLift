@@ -81,8 +81,8 @@ void main() {
 
   test('a bad bodyweight entry can be deleted and the profile heals', () {
     fit.addBodyweight(75);
-    fit.addBodyweight(750);
-    expect(fit.profile.weightKg, 750);
+    fit.addBodyweight(300);
+    expect(fit.profile.weightKg, 300);
 
     fit.deleteBodyweight(fit.latestBodyweight!);
     expect(fit.bodyweight.length, 1);

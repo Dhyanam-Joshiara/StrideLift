@@ -160,7 +160,7 @@ class ShareCard extends StatelessWidget {
         _stats([
           (t.shareSessionsLabel, '${fit.totalSessions}', null),
           (t.statTrained, fit.trainedSpan.$1, fit.trainedSpan.$2),
-          (t.shareVolumeLabel, fit.volumeValue(fit.volume30dKg), fit.volumeUnit),
+          (t.shareVolumeLabel, fit.volumeValue(fit.volume30dKg), fit.volumeUnit(fit.volume30dKg)),
         ]),
         const SizedBox(height: 20),
       ],

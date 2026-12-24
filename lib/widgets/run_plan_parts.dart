@@ -126,7 +126,9 @@ class RaceCard extends StatelessWidget {
   const RaceCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final race = fit.raceCard;
     if (race == null) return const SizedBox.shrink();

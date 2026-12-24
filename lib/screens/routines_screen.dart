@@ -569,7 +569,7 @@ class RoutinesScreen extends StatelessWidget {
                   Text(t.templateBlurb(template.id),
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                   const SizedBox(height: 4),
-                  Text(t.dayCount(template.days.length),
+                  Text(const {'stronglifts', 'startingstrength'}.contains(template.id) ? t.programAlternate : t.dayCount(template.days.length),
                       style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
                 ],
               ),

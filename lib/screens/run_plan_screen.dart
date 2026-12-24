@@ -407,17 +407,19 @@ class _Plan extends StatelessWidget {
           [t.rpDoneOf(done.length, week.runs.length), if (minutes > 0) t.rpMinutesOf(ran, minutes)].join(' · '),
           style: planBody(gc, size: 13)),
       const SizedBox(height: 6),
-      for (final (i, r) in week.runs.indexed) _row(gc, r, week.done[i] != null, () {
+      for (final (i, r) in week.runs.indexed) _row(gc, r, week.done[i]?.dayKey, () {
         final s = week.done[i];
         if (s != null) fit.openWorkout(s);
       }),
     ]);
   }
 
-  Widget _row(GymColors gc, DatedRun r, bool done, VoidCallback open) {
+  Widget _row(GymColors gc, DatedRun r, DateTime? ran, VoidCallback open) {
     final today = r.day == todayDate();
+    final done = ran != null;
+    final other = ran == null || ran == r.day ? null : t.rpDoneOn(t.weekday(ran.weekday));
     return Semantics(
-      label: '${t.weekday(r.day.weekday)}, ${plannedRunTitle(r.run)}, ${done ? t.rpDone : t.rpPlanned}',
+      label: '${t.weekday(r.day.weekday)}, ${plannedRunTitle(r.run)}, ${other ?? (done ? t.rpDone : t.rpPlanned)}',
       button: done,
       excludeSemantics: true,
       child: Pressable(
@@ -437,8 +439,11 @@ class _Plan extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(plannedRunTitle(r.run),
-                  style: AppTheme.f(14.5, weight: today ? FontWeight.w800 : FontWeight.w600, color: gc.text)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Text(plannedRunTitle(r.run),
+                    style: AppTheme.f(14.5, weight: today ? FontWeight.w800 : FontWeight.w600, color: gc.text)),
+                if (other != null) Text(other, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+              ]),
             ),
             const SizedBox(width: 8),
             Icon(done ? PhosphorIconsFill.checkCircle : PhosphorIconsRegular.circle,

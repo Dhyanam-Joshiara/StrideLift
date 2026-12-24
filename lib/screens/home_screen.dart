@@ -641,7 +641,7 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: _stat(gc, t.volume, fit.volumeValue(fit.volumeThisWeekKg),
-                      unit: fit.volumeUnit),
+                      unit: fit.volumeUnit(fit.volumeThisWeekKg)),
                 ),
                 Expanded(child: _stat(gc, t.statSets, '${fit.weekSetCount}')),
                 Expanded(child: _stat(gc, t.prs, '${fit.prsThisWeek}')),
@@ -655,7 +655,7 @@ class HomeScreen extends StatelessWidget {
               children: [
                 GoalRing(pct: fit.goalPct.toDouble(), size: 44),
                 const SizedBox(height: 7),
-                Text(t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget),
+                Text(fit.hasWeeklyGoal ? t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget) : t.setGoalShort,
                     style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary)),
               ],
             ),
@@ -782,9 +782,11 @@ void showWeeklyGoalSheet(BuildContext context) {
             const SizedBox(height: 20),
             Center(
               child: StepperControl(
-                value: t.perWeek(fit.profile.weeklyGoal),
+                value: fit.hasWeeklyGoal ? t.perWeek(fit.profile.weeklyGoal) : t.notSetYet,
                 minWidth: 148,
-                onDec: () => setSheet(() => fit.updateProfile(weeklyGoalDelta: -1)),
+                onDec: () => setSheet(() {
+                  if (fit.hasWeeklyGoal) fit.updateProfile(weeklyGoalDelta: -1);
+                }),
                 onInc: () => setSheet(() => fit.updateProfile(weeklyGoalDelta: 1)),
               ),
             ),

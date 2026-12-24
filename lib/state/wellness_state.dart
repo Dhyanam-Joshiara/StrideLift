@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 enum CoachLoad { rest, light, ready }
 
-enum CoachReason { shortSleep, goodSleep, lowMood, tiredMuscles, freshMuscles, longStreak, bigLegs, runBuild, runLimit, runJump, hardWeek }
+enum CoachReason { shortSleep, badNight, goodSleep, sleptFor, sleptBroken, lowMood, tiredMuscles, freshMuscles, longStreak, bigLegs, runBuild, runLimit, runJump, hardWeek }
 
 mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   final List<SleepEntry> sleepLog = [];
@@ -157,11 +157,15 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     final recovery = overallRecovery();
     final run = runWeek;
     final row = trainingDaysInARow;
+    final night = sleepOn(now);
     final short = sleep != null && sleep < 6;
+    final rough = night?.rough ?? false;
+    final long = sleep != null && sleep >= 7 && !rough;
     final low = mood != null && mood <= 2;
     final hard = trainingForm?.zone == FormZone.tooHard;
     final reasons = <CoachReason>[
       if (short) CoachReason.shortSleep,
+      if (rough && !short) CoachReason.badNight,
       if (low) CoachReason.lowMood,
       if (row >= 6) CoachReason.longStreak,
       if (hard) CoachReason.hardWeek,
@@ -169,13 +173,14 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
       if (enduranceLegLoad() >= 0.4) CoachReason.bigLegs,
       if (run != null && run.usual > 0 && run.done > run.cap) CoachReason.runLimit,
       if (runJumpAhead != null || ranFarLately) CoachReason.runJump,
-      if (sleep != null && sleep >= 7) CoachReason.goodSleep,
+      if (long && (night?.praised ?? false)) CoachReason.goodSleep,
+      if (long && !(night?.praised ?? false)) (night?.calm ?? true) ? CoachReason.sleptFor : CoachReason.sleptBroken,
       if (sessions.isNotEmpty && recovery >= 80) CoachReason.freshMuscles,
       if (run != null && run.usual > 0 && run.done < run.usual) CoachReason.runBuild,
     ];
-    final load = row >= 6 || recovery < 40 || (short && low) || (sleep != null && sleep < 4)
+    final load = row >= 6 || recovery < 40 || ((short || rough) && low) || (sleep != null && sleep < 4)
         ? CoachLoad.rest
-        : short || low || hard || recovery < 60
+        : short || rough || low || hard || recovery < 60
             ? CoachLoad.light
             : CoachLoad.ready;
     return (load: load, reasons: reasons.take(3).toList());

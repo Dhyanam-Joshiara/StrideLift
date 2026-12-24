@@ -110,11 +110,12 @@ void main() {
 
   test('volume is summarised in the active unit', () {
     fit.setUnits('kg');
-    expect(fit.volumeUnit, 't');
+    expect(fit.volumeUnit(12400), 't');
+    expect(fit.volumeLabel(700), '700 kg');
     expect(fit.volumeLabel(12400), '12.4 t');
 
     fit.setUnits('lb');
-    expect(fit.volumeUnit, 'k lb');
+    expect(fit.volumeUnit(12400), 'k lb');
     expect(fit.volumeLabel(12400), '27.3 k lb');
   });
 

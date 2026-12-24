@@ -36,6 +36,7 @@ import '../models/well_times.dart';
 import '../services/well_reminders.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
+import '../models/sanity.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/interval_plan.dart';
@@ -202,7 +203,7 @@ class FitState extends FitCore
       _loadToggles(data);
       alarmAskedAt = (data['alarmAskedAt'] as num?)?.toInt();
       onboarded = data['onboarded'] as bool? ?? false;
-      bodyKnown = data['bodyKnown'] as bool? ?? onboarded;
+      if ((data['profile'] as Map?)?['open'] == null) bodyKnown = data['bodyKnown'] as bool? ?? onboarded;
       favorites
         ..clear()
         ..addAll(((data['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
@@ -1031,7 +1032,7 @@ class FitState extends FitCore
     favorites.clear();
     sessionPicks.clear();
     selectedMuscles.clear();
-    profile = Profile();
+    profile = Profile.unknown();
     showFocus = true;
     showRecommended = false;
     textSize = 'normal';
@@ -1077,7 +1078,6 @@ class FitState extends FitCore
     loadTraining(null);
     Motivation.instance.forget();
     onboarded = false;
-    bodyKnown = false;
     Guide.instance.reset();
     ProgressReports.instance.reset();
     Store.instance.setNote('onboarding', '');
@@ -1154,7 +1154,7 @@ class FitState extends FitCore
     if (map['exPins'] case final List pins) exPins = [...pins.whereType<String>()];
     _loadToggles(map);
     onboarded = map['onboarded'] as bool? ?? onboarded;
-    bodyKnown = map['bodyKnown'] as bool? ?? true;
+    if ((map['profile'] as Map?)?['open'] == null) bodyKnown = map['bodyKnown'] as bool? ?? true;
     favorites
       ..clear()
       ..addAll(((map['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
@@ -1461,8 +1461,8 @@ class FitState extends FitCore
     final lines = <String>[
       'StrideLift · ${activePlace?.name ?? t.placeAll}',
       t.planAboutMe,
-      '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
-      '- ${t.planDays(weeklyTarget)}',
+      if (bodyKnown) '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
+      if (hasWeeklyGoal) '- ${t.planDays(weeklyTarget)}',
       if (sessions.isEmpty) '- ${t.planNoHistory}' else '- ${t.planHistory(recent)}',
       if (records.isNotEmpty) '- ${t.planBestLifts}: ${records.map((r) => '${r.name} ${recordLabel(r)}').join('; ')}',
       t.planAskFirst,
@@ -1790,7 +1790,7 @@ class FitState extends FitCore
     var added = 0;
     var fats = 0;
     for (final w in parsed) {
-      if (w.kg <= 0) continue;
+      if (!bodyWeightOk(w.kg)) continue;
       if (w.fat != null && fatSeen.add(_dayKey(w.date))) {
         measures.add(BodyMeasure(w.date, 'bodyfat', (w.fat! * 10).round() / 10));
         fats++;

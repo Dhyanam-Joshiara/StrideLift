@@ -87,7 +87,7 @@ void main() {
       fit.sessions.add(lift('bench', 'chest', 6));
       sleep(0, 8);
       expect(fit.coach!.load, CoachLoad.ready);
-      expect(fit.coach!.reasons, contains(CoachReason.goodSleep));
+      expect(fit.coach!.reasons, contains(CoachReason.sleptFor));
     });
 
     test('short sleep lightens, short sleep and low mood rest', () {

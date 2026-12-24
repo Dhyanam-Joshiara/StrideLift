@@ -13,12 +13,17 @@ import 'glass.dart';
 import 'liquid_notch.dart';
 import 'ui_kit.dart';
 
+Iterable<String> _stockNames(String label) => [
+      label,
+      ?RegExp(r'\((.+)\)').firstMatch(label)?.group(1),
+    ].map((name) => normalizeDetailedLabel(name).toLowerCase());
+
 Map<String, String> detailedCustomLabelNames(Map<String, String> labels) {
   if (labels.isEmpty) return labels;
   String key(String label) => normalizeDetailedLabel(label).toLowerCase();
 
   final counts = <String, int>{};
-  final stock = {for (final target in DetailedTarget.values) key(target.label)};
+  final stock = {for (final target in DetailedTarget.values) ..._stockNames(target.label)};
   for (final label in labels.values) {
     counts.update(key(label), (count) => count + 1, ifAbsent: () => 1);
   }
@@ -193,7 +198,7 @@ class _DetailedTargetPickerState extends State<_DetailedTargetPicker> {
   String? _taken(String name, {String? except}) {
     final key = normalizeDetailedLabel(name).toLowerCase();
     for (final target in DetailedTarget.values) {
-      if (normalizeDetailedLabel(target.label).toLowerCase() == key) return target.id;
+      if (_stockNames(target.label).contains(key)) return target.id;
     }
     final labels = {...fit.detailedLabels, ..._staged};
     for (final entry in labels.entries) {

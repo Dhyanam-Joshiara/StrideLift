@@ -548,7 +548,9 @@ class _MealGrid extends StatelessWidget {
   const _MealGrid();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final meals = fit.mealsShown;
     return LayoutBuilder(builder: (context, box) {
       final n = (box.maxWidth / 250).floor().clamp(1, meals.length);

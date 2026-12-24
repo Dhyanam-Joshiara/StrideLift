@@ -31,21 +31,44 @@ Future<bool?> _ask(BuildContext context, {required String title, String body = '
 Future<bool> looksRight(BuildContext context, {required String title, String body = ''}) async =>
     await _ask(context, title: title, body: body, yes: t.wrongFix, no: t.wrongKeep) == false;
 
+Future<void> refuseBodyWeight(BuildContext context) => showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) => AppSheet(children: [
+        SheetTitle(t.weightCheckTitle),
+        const SizedBox(height: 10),
+        Text(t.weightRange(fit.weightLabel(kMinBodyKg), fit.weightLabel(kMaxBodyKg)),
+            textAlign: TextAlign.center,
+            style: AppTheme.f(14, weight: FontWeight.w500, color: sheet.gc.textSecondary, height: 1.45)),
+        const SizedBox(height: 18),
+        PrimaryButton(label: t.wrongFix, onTap: () => Navigator.of(sheet).pop()),
+      ]),
+    );
+
 Future<double?> checkedWeight(BuildContext context, double kg, {bool weighIn = false}) async {
-  if (fit.weightConfirmed(kg)) return kg;
-  final other = unitSlipKg(kg, fit.profile.heightCm, lb: fit.isLb);
-  if (other != null) {
+  final possible = bodyWeightOk(kg);
+  if (possible && fit.weightConfirmed(kg)) return kg;
+  final other = fit.lacks('height') ? null : unitSlipKg(kg, fit.profile.heightCm, lb: fit.isLb);
+  if (other != null && bodyWeightOk(other)) {
     final typed = fit.weightValue(kg);
     final meant = '$typed ${fit.isLb ? 'kg' : 'lb'}';
     final yes = await _ask(context,
         title: t.wrongUnit(meant), yes: t.wrongUnitYes(meant), no: t.wrongUnitNo('$typed ${fit.units}'));
     if (yes == null) return null;
     if (yes) return other;
-    fit.keepWeight(kg);
-    return kg;
+    if (possible) {
+      fit.keepWeight(kg);
+      return kg;
+    }
   }
-  if (kg < 25 || kg > 250) {
-    final sure = await looksRight(context, title: kg < 25 ? t.lowTitle : t.highTitle, body: fit.weightLabel(kg));
+  if (!context.mounted) return null;
+  if (!possible) {
+    await refuseBodyWeight(context);
+    return null;
+  }
+  if (kg > 250) {
+    final sure = await looksRight(context, title: t.highTitle, body: fit.weightLabel(kg));
     if (!sure) return null;
     fit.keepWeight(kg);
     return kg;

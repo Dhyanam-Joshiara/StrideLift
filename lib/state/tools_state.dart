@@ -42,7 +42,29 @@ mixin ToolsState on FitCore {
 
   static const dotsLifts = ['qXTaZnJ', 'EIeI8Vf', 'ila4NZS'];
 
+  static const _toolFacts = {
+    'bmi': ['height', 'weight'],
+    'cal': ['sex', 'age', 'height', 'weight'],
+    'bf': ['sex', 'height'],
+    'dots': ['sex', 'weight'],
+    'wilks': ['sex', 'weight'],
+    'ffmi': ['sex', 'height', 'weight'],
+    'protein': ['weight'],
+    'water': ['weight'],
+  };
+
+  final Set<String> _toolGiven = {};
+
+  List<String> toolAsks(String? id) =>
+      [for (final f in _toolFacts[id] ?? const <String>[]) if (lacks(f) && !_toolGiven.contains('$id.$f')) f];
+
+  void giveTool(String id, String fact) {
+    _toolGiven.add('$id.$fact');
+    notifyListeners();
+  }
+
   void _seedCalculatorsFromProfile() {
+    _toolGiven.clear();
     calAge = profile.age;
     calHeight = profile.heightCm;
     calWeight = profile.weightKg;
@@ -308,13 +330,13 @@ mixin ToolsState on FitCore {
 
   void bumpBmiHeight(double d) { bmiHeight = _clamp(bmiHeight + d, 100, 250); notifyListeners(); }
 
-  void bumpBmiWeight(double d) { bmiWeight = _clamp(bmiWeight + d, 30, 250); notifyListeners(); }
+  void bumpBmiWeight(double d) { bmiWeight = _clamp(bmiWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void bumpCalAge(int d) { calAge = _clamp(calAge + d.toDouble(), 10, 90).round(); notifyListeners(); }
 
   void bumpCalHeight(double d) { calHeight = _clamp(calHeight + d, 100, 250); notifyListeners(); }
 
-  void bumpCalWeight(double d) { calWeight = _clamp(calWeight + d, 30, 250); notifyListeners(); }
+  void bumpCalWeight(double d) { calWeight = _clamp(calWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void setCalSex(String s) { calSex = s; notifyListeners(); }
 
@@ -405,7 +427,7 @@ mixin ToolsState on FitCore {
 
   void setDotsSex(String s) { dotsSex = s; notifyListeners(); }
 
-  void bumpDotsBody(double d) { dotsBody = _clamp(dotsBody + d, 30, 250); notifyListeners(); }
+  void bumpDotsBody(double d) { dotsBody = _clamp(dotsBody + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void bumpDotsSquat(double d) { dotsSquat = _clamp(dotsSquat + d, 0, null); notifyListeners(); }
 
@@ -433,7 +455,7 @@ mixin ToolsState on FitCore {
 
   void bumpFfmiHeight(double d) { ffmiHeight = _clamp(ffmiHeight + d, 100, 250); notifyListeners(); }
 
-  void bumpFfmiWeight(double d) { ffmiWeight = _clamp(ffmiWeight + d, 30, 300); notifyListeners(); }
+  void bumpFfmiWeight(double d) { ffmiWeight = _clamp(ffmiWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void bumpFfmiBf(double d) { ffmiBf = _clamp(ffmiBf + d, 3, 60); notifyListeners(); }
 
@@ -453,9 +475,9 @@ mixin ToolsState on FitCore {
 
   void setProtGoal(String g) { protGoal = g; notifyListeners(); }
 
-  void bumpProtWeight(double d) { protWeight = _clamp(protWeight + d, 30, 300); notifyListeners(); }
+  void bumpProtWeight(double d) { protWeight = _clamp(protWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
-  void bumpWaterWeight(double d) { waterWeight = _clamp(waterWeight + d, 30, 300); notifyListeners(); }
+  void bumpWaterWeight(double d) { waterWeight = _clamp(waterWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 
   void bumpWaterMinutes(int d) { waterMinutes = (waterMinutes + d).clamp(0, 300); notifyListeners(); }
 }

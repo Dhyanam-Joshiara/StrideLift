@@ -2,6 +2,10 @@ import 'day_clock.dart';
 
 const kSleepTags = ['woke', 'nightmares', 'snoring', 'screen', 'meal', 'alcohol'];
 
+const kBrokenSleepTags = ['woke', 'nightmares'];
+
+bool badNight(int? quality) => quality != null && quality <= 2;
+
 const kMoodTags = ['energised', 'calm', 'focused', 'stressed', 'tired', 'sore', 'anxious', 'unwell'];
 
 class SleepEntry {
@@ -16,6 +20,9 @@ class SleepEntry {
 
   int get minutes => wake.difference(bed).inMinutes;
   double get hours => minutes / 60;
+  bool get rough => badNight(quality);
+  bool get calm => !rough && !tags.any(kBrokenSleepTags.contains);
+  bool get praised => quality != null && quality! >= 3 && calm;
   DateTime get day => DateTime(wake.year, wake.month, wake.day);
 
   Map<String, dynamic> toJson() => {
