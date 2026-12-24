@@ -10,6 +10,7 @@ import '../models/wellness.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/call_line.dart';
 import '../widgets/day_answers.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
@@ -68,11 +69,16 @@ class WellnessScreen extends StatelessWidget {
                   sleep: false,
                   value: mood?.value,
                   tags: mood?.tags ?? const [],
+                  helpLine: !fit.heavyDays,
                   onChange: (v, tags) => fit.saveMood(v!, tags: tags),
                 ),
                 if (mood != null) ...[
                   const SizedBox(height: 12),
                   _MoodNote(key: ValueKey(mood.id), entry: mood),
+                  const SizedBox(height: 4),
+                  Center(
+                    child: LinkButton(t.moodRemove, color: gc.textSecondary, onTap: () => removeMood(context, mood)),
+                  ),
                 ],
               ]),
             ),
@@ -459,7 +465,7 @@ class HeavyDaysCard extends StatelessWidget {
     final gc = context.gc;
     return SoftCard(
       borderColor: Colors.transparent,
-      padding: const EdgeInsets.fromLTRB(16, 6, 6, 16),
+      padding: const EdgeInsets.fromLTRB(16, 6, 6, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Icon(PhosphorIconsRegular.handHeart, size: 20, color: gc.accent),
@@ -480,6 +486,8 @@ class HeavyDaysCard extends StatelessWidget {
           child: Text(t.moodHeavyBody,
               style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
         ),
+        const SizedBox(height: 6),
+        const CallLine(HelpNumber.teleManas),
       ]),
     );
   }
@@ -627,8 +635,10 @@ class _SleepSheetState extends State<SleepSheet> {
           bg: gc.bgRaised2,
           fg: gc.danger,
           onTap: () {
+            final page = Navigator.of(context).context;
             fit.deleteSleep(entry);
             Navigator.of(context).pop();
+            showNotchToast(page, t.sleepRemoved, action: t.undo, onTap: () => fit.restoreSleep(entry));
           },
         ),
       ],

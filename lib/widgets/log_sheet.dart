@@ -188,8 +188,15 @@ void showMoodSheet(BuildContext context, DateTime day) => showAppSheet<void>(
             if (mood != null) ...[
               const SizedBox(height: 16),
               PrimaryButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),
-            ],
-            const SizedBox(height: 4),
+              const SizedBox(height: 4),
+              Center(
+                child: LinkButton(t.moodRemove, color: sheet.gc.textSecondary, onTap: () {
+                  Navigator.of(sheet).pop();
+                  removeMood(context, mood);
+                }),
+              ),
+            ] else
+              const SizedBox(height: 4),
             Center(
               child: LinkButton(t.logMoodMore, onTap: () {
                 Navigator.of(sheet).pop();

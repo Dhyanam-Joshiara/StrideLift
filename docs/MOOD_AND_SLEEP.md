@@ -74,10 +74,21 @@ The disc against its card is 5.0 to 11.5 in dark. In light it is only 1.4 to 3.3
 
 ## On hard days
 
-- Step 1 for mood shows one quiet line: "Some days are heavy. Talking to someone you trust can help."
-- If the last 5 logged moods are all step 1, all within 10 days, and the newest is from today or yesterday, a calm card on Sleep & mood suggests talking to someone you trust or a doctor. Closing it hides it for 14 days. It never shows on Home and never as a notification.
+- Step 1 for mood shows one quiet line: "Some days are heavy. Talking to someone you trust can help." Below it is a small link: "In India: call Tele-MANAS 14416, free, day and night". It opens the phone app with the number filled in and never calls by itself. If there is no phone app, the number is shown.
+- If the last 5 logged moods are all step 1, all within 10 days, and the newest is from today or yesterday, a calm card on Sleep & mood suggests talking to someone you trust or a doctor, with the Tele-MANAS line. Closing it hides it for 14 days. It never shows on Home and never as a notification.
 - The number 5 is our own choice, not a medical limit. The app does not diagnose.
+
+## Removing
+
+A mood can be removed on Sleep & mood and in the sheet of any day. A night can be deleted in its sheet. Both offer Undo.
 
 ## Sources
 
-None of the answers is a health claim. India's free number Tele-MANAS (14416) is **not** in the app: the official pages (telemanas.mohfw.gov.in, pib.gov.in) could not be opened while this was built, only a search summary that named the number. It can be added after somebody opens the official page.
+None of the answers is a health claim. The one phone number comes from pages opened on 24 December 2026:
+
+| What | Page |
+|---|---|
+| Tele-MANAS: "A toll-free, 24/7 helpline number (14416) has been set up across the country", choice of language | Ministry of Health and Family Welfare, pib.gov.in, release 1866498 (10 October 2022) |
+| Toll-free 14416 confirmed again | pib.gov.in, release 2022057 (2024) |
+
+The service's own site, telemanas.mohfw.gov.in, could not be opened: its security certificate did not check out, and we did not switch the check off.
