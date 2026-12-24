@@ -33,7 +33,9 @@ Faster runs change between 1 min repeats, 8 to 10 min blocks and 3 min repeats. 
 
 The plan adds a run to the day, it never replaces a split, a routine or a day you picked yourself, and it leaves nothing behind when it ends. If you pick something else for a day without a run, that day has no run.
 
-- A run on the planned day counts for it. Another run in the same week counts for a missed one, or for a later one if it lasts at least 80% as long.
+- A run on the planned day counts for it.
+- A run one day before or after a planned run counts for it instead, when the day you ran had no run of its own and you ran at least 80% as long. The plan then says, for example, "Done on Wednesday".
+- Any other run does not tick a day. A run before the plan's first day does not count.
 - Missed runs are just open circles.
 - Illness or injury in the calendar moves that day's run to the next free day of the week as an easy run.
 - Three such days in a week: without a race date the week is repeated. With one, the next week is 20% shorter and has no faster run.

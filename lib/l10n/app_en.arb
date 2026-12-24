@@ -5123,6 +5123,8 @@
   "wellBed": "Fell asleep",
   "wellWake": "Woke up",
   "wellQuality": "How well did you sleep?",
+  "rpDoneOn": "Done on {day}",
+  "@rpDoneOn": {"placeholders": {"day": {"type": "String"}}},
   "sleepRatedBad": "Bad",
   "coachBadNight": "Rough night",
   "coachSleptFor": "{time} of sleep",

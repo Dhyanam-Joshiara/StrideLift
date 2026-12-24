@@ -85,12 +85,17 @@ mixin RunState on SplitState, FitCore, StatsState {
     final index = plan?.weekOn(monday, _sickOn);
     if (plan == null || index == null) return null;
     final runs = plan.weekRuns(monday, _sickOn);
-    final start = plan.from.isAfter(monday) ? plan.from : monday;
+    final before = shiftDays(monday, -7), after = shiftDays(monday, 7);
+    final earlier = plan.weekOn(before, _sickOn) == null ? const <DatedRun>[] : plan.weekRuns(before, _sickOn);
+    final later = plan.weekOn(after, _sickOn) == null ? const <DatedRun>[] : plan.weekRuns(after, _sickOn);
+    final from = shiftDays(before, -1);
+    final done = matchRuns([...earlier, ...runs, ...later],
+        _ranBetween(plan.from.isAfter(from) ? plan.from : from, shiftDays(monday, 15)));
     return (
       index: index,
       monday: monday,
       runs: runs,
-      done: matchRuns(runs, _ranBetween(start, shiftDays(monday, 7))),
+      done: done.sublist(earlier.length, earlier.length + runs.length),
     );
   }
 
