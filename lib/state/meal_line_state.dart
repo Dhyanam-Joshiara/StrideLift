@@ -26,6 +26,20 @@ mixin MealLineState on FitCore, NutritionState {
     notifyListeners();
   }
 
+  void takeBackLine(Map<String, String?> before) {
+    for (final e in before.entries) {
+      final old = e.value;
+      if (old == null) {
+        lineChoices.remove(e.key);
+      } else {
+        lineChoices[e.key] = old;
+      }
+    }
+    if (lineUses > 0) lineUses--;
+    _persist();
+    notifyListeners();
+  }
+
   void forgetLineChoices() {
     lineChoices.clear();
     _persist();
@@ -60,6 +74,7 @@ mixin MealLineState on FitCore, NutritionState {
     if (added.isEmpty) return added;
     foodLog.addAll(added);
     added.forEach(_takeFrom);
+    lineUses++;
     _foodByDay = null;
     _persist();
     notifyListeners();

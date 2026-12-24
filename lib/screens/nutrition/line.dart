@@ -128,45 +128,54 @@ class _LineRow extends StatelessWidget {
   }
 }
 
-class _LineHints extends StatefulWidget {
-  const _LineHints({required this.controller, required this.builder});
+class _LineOffer extends StatelessWidget {
+  const _LineOffer({required this.onTap});
 
-  final TextEditingController controller;
-  final Widget Function(String hint) builder;
+  final ValueChanged<String> onTap;
 
   @override
-  State<_LineHints> createState() => _LineHintsState();
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap(t.mealLineExample);
+        },
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(t.mealLineHint(t.mealLineExample),
+                  style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _LineHintsState extends State<_LineHints> {
-  Timer? _timer;
-  bool _example = false;
+class _LineDraft {
+  String? text;
+  List<_Pick>? rows;
+  DateTime? day;
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _timer?.cancel();
-    _timer = MediaQuery.disableAnimationsOf(context)
-        ? null
-        : Timer.periodic(const Duration(seconds: 4), (_) {
-            if (mounted && widget.controller.text.isEmpty) setState(() => _example = !_example);
-          });
+  void clear() {
+    text = null;
+    rows = null;
+    day = null;
   }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => widget.builder(_example ? t.mealLineHint : t.searchFoodsHint);
 }
 
-typedef LineLogged = List<(FoodEntry, String)>;
+typedef LineLogged = ({List<(FoodEntry, String)> foods, Map<String, String?> learned});
 
-Future<LineLogged?> showMealLineSheet(BuildContext context, String text, Meal meal) =>
-    _sheet<LineLogged>(context, (_) => _MealLineSheet(text: text, meal: meal), keep: true);
+Future<LineLogged?> _showMealLineSheet(BuildContext context, String text, Meal meal, _LineDraft draft) =>
+    _sheet<LineLogged>(context, (_) => _MealLineSheet(text: text, meal: meal, draft: draft), keep: true);
 
 class _Pick {
   _Pick(this.item, this.match, this.meal) {
@@ -195,10 +204,11 @@ class _Pick {
 }
 
 class _MealLineSheet extends StatefulWidget {
-  const _MealLineSheet({required this.text, required this.meal});
+  const _MealLineSheet({required this.text, required this.meal, required this.draft});
 
   final String text;
   final Meal meal;
+  final _LineDraft draft;
 
   @override
   State<_MealLineSheet> createState() => _MealLineSheetState();
@@ -207,11 +217,15 @@ class _MealLineSheet extends StatefulWidget {
 class _MealLineSheetState extends State<_MealLineSheet> {
   late final LineBook _book = fit.lineBook();
   late final List<_Pick> _rows = () {
+    final draft = widget.draft;
+    if (draft.text == widget.text && draft.rows != null) return draft.rows!;
+    draft.clear();
     final items = _book.parse(widget.text, mealNames: fit.lineMealNames);
     final matches = _book.matchAll(items);
-    return [for (final (n, i) in items.indexed) _Pick(i, matches[n], i.meal ?? widget.meal)];
+    draft.text = widget.text;
+    return draft.rows = [for (final (n, i) in items.indexed) _Pick(i, matches[n], i.meal ?? widget.meal)];
   }();
-  DateTime _day = fit.nutritionDay;
+  late DateTime _day = (widget.draft.text == widget.text ? widget.draft.day : null) ?? fit.nutritionDay;
 
   List<_Pick> get _ready => [for (final r in _rows) if (r.target != null) r];
 
@@ -237,7 +251,7 @@ class _MealLineSheetState extends State<_MealLineSheet> {
     final today = todayDate();
     final v = await _choose<int>(t.mealLineDay, [(t.nutritionToday, 0), (t.nutritionYesterday, -1), (t.mealLinePickDay, 1)]);
     if (v == null || !mounted) return;
-    if (v <= 0) return setState(() => _day = shiftDays(today, v));
+    if (v <= 0) return setState(() => widget.draft.day = _day = shiftDays(today, v));
     final floor = shiftDays(today, -90);
     final d = await showDatePicker(
       context: context,
@@ -245,7 +259,7 @@ class _MealLineSheetState extends State<_MealLineSheet> {
       firstDate: _day.isBefore(floor) ? _day : floor,
       lastDate: today,
     );
-    if (d != null && mounted) setState(() => _day = dayOf(d));
+    if (d != null && mounted) setState(() => widget.draft.day = _day = dayOf(d));
   }
 
   Future<void> _pickMeal(Meal from) async {
@@ -298,12 +312,17 @@ class _MealLineSheetState extends State<_MealLineSheet> {
       final e = r.entry;
       if (!await _sureAmount(context, grams: e.totalGrams, liquid: e.liquid, kcal: e.total.kcal) || !mounted) return;
     }
+    final learned = <String, String?>{};
     for (final r in ready) {
-      if (r.changed) fit.learnLineChoice(r.item.key, r.target!.id);
+      if (!r.changed) continue;
+      learned.putIfAbsent(r.item.key, () => fit.lineChoices[r.item.key]);
+      fit.learnLineChoice(r.item.key, r.target!.id);
     }
     HapticFeedback.lightImpact();
     final added = fit.logLine([for (final r in ready) r.entry], _day);
-    Navigator.of(context).pop([for (final (i, r) in ready.indexed) (added[i], _lineCount(r.target!, r.amount!))]);
+    widget.draft.clear();
+    Navigator.of(context)
+        .pop((foods: [for (final (i, r) in ready.indexed) (added[i], _lineCount(r.target!, r.amount!))], learned: learned));
   }
 
   Widget _chip(GymColors gc, String label, IconData icon, VoidCallback onTap) => Semantics(

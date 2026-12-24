@@ -2640,3 +2640,6 @@ tipScanTitle
 tipScanBody
 tipPauseTitle
 tipPauseBody
+mealLineExample
+mealLineAddTo
+mealLineAddedTo

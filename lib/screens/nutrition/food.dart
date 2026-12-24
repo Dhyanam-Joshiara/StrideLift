@@ -59,6 +59,9 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
   final _query = TextEditingController();
   final _focus = FocusNode();
   final _line = _LineFinder();
+  final _draft = _LineDraft();
+  late Meal _meal = widget.meal;
+  final _inputKey = GlobalKey();
   FoodCat? _cat;
   String? _group;
   bool _dishes = false;
@@ -68,11 +71,17 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
   void initState() {
     super.initState();
     if (widget.focus) WidgetsBinding.instance.addPostFrameCallback((_) => _focus.requestFocus());
+    _focus.addListener(_focused);
     if (fit.waitingCodes.isNotEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => PackLookup.instance.retryWaiting());
+  }
+
+  void _focused() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    _focus.removeListener(_focused);
     _query.dispose();
     _focus.dispose();
     _scroll.dispose();
@@ -108,28 +117,50 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
     setState(() => _added.removeAt(i));
   }
 
+  bool _moved = false;
+
   Future<void> _checkLine(String text) async {
     _focus.unfocus();
-    final logged = await showMealLineSheet(context, text, widget.meal);
-    if (logged == null || logged.isEmpty || !mounted) return;
-    for (final (e, amount) in logged) {
+    final logged = await _showMealLineSheet(context, text, _meal, _draft);
+    if (logged == null || logged.foods.isEmpty || !mounted) return;
+    final wasDay = fit.nutritionDay, wasMeal = _meal, wasMoved = _moved;
+    final last = logged.foods.last.$1;
+    final day = dayOf(last.at);
+    if (day != wasDay) fit.setNutritionDay(day);
+    _meal = last.meal;
+    _moved = wasMoved || day != wasDay || last.meal != wasMeal;
+    for (final (e, amount) in logged.foods) {
       _keepGoing(e.name, amount, [e]);
     }
-    final ids = {for (final (e, _) in logged) e.id};
-    showNotchToast(context, t.mealLineLogged(logged.length),
+    final ids = {for (final (e, _) in logged.foods) e.id};
+    showNotchToast(context, t.mealLineLogged(ids.length),
         icon: PhosphorIconsFill.forkKnife, accent: context.gc.accent, action: t.undo, onTap: () {
       for (final id in ids) {
         fit.removeEntry(id);
       }
-      if (mounted) setState(() => _added.removeWhere((a) => a.ids.any(ids.contains)));
+      fit.takeBackLine(logged.learned);
+      if (day != wasDay) fit.setNutritionDay(wasDay);
+      if (mounted) {
+        setState(() {
+          _added.removeWhere((a) => a.ids.any(ids.contains));
+          _meal = wasMeal;
+          _moved = wasMoved;
+        });
+      }
     });
+  }
+
+  String get _dayWord {
+    final word = _dayName(fit.nutritionDay);
+    final today = todayDate();
+    return fit.nutritionDay == today || fit.nutritionDay == shiftDays(today, -1) ? word.toLowerCase() : word;
   }
 
   Future<void> _open(FoodItem f, {bool more = false}) async {
     await FoodSticker.warm(context, f.photo);
     if (!mounted) return;
     final typing = _focus.hasFocus;
-    final done = await showLogFoodSheet(context, f, widget.meal,
+    final done = await showLogFoodSheet(context, f, _meal,
         onPick: widget.onPick, more: more, cooking: widget.cooking, onLogged: (e, amount) => _keepGoing(e.name, amount, [e]));
     if (widget.onPick != null) return _closeIf(done);
     if (done == true && typing && mounted) _focus.requestFocus();
@@ -142,7 +173,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
   }
 
   Future<void> _openCode(String code) async {
-    final done = await openPack(context, code, widget.meal,
+    final done = await openPack(context, code, _meal,
         onPick: widget.onPick, cooking: widget.cooking, onLogged: (e, amount) => _keepGoing(e.name, amount, [e], scanned: true));
     if (widget.onPick != null) _closeIf(done);
   }
@@ -160,16 +191,16 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
   Future<void> _openRecipe(Recipe r) async {
     final pick = widget.onPick;
     if (pick == null) {
-      await showRecipeSheet(context, r, widget.meal,
+      await showRecipeSheet(context, r, _meal,
           onLogged: (added) => _keepGoing(r.name, fit.dishServings(added.first.servings), added));
       return;
     }
     Navigator.of(context).pop();
     HapticFeedback.lightImpact();
-    if (!widget.cooking) return pick(fit.dishEntry(r, meal: widget.meal));
+    if (!widget.cooking) return pick(fit.dishEntry(r, meal: _meal));
     for (final e in r.items) {
       for (final l in e.leaves) {
-        pick(l.copyWith(meal: widget.meal));
+        pick(l.copyWith(meal: _meal));
       }
     }
   }
@@ -397,7 +428,10 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
           child: Row(children: [
             Icon(PhosphorIconsFill.checkCircle, size: 17, color: gc.sage),
             const SizedBox(width: 8),
-            Expanded(child: Text(t.foodAdded, style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text))),
+            Expanded(
+              child: Text(_moved ? t.mealLineAddedTo(mealInSentence(_meal), _dayWord) : t.foodAdded,
+                  style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
+            ),
           ]),
         ),
         const SizedBox(height: 4),
@@ -434,6 +468,71 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
         onTap: () => _openRecipe(r),
       );
 
+  Widget _searchBar(GymColors gc, String q) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final tight = MediaQuery.sizeOf(context).width / scale < 230;
+    final wide = tight && (q.isNotEmpty || _focus.hasFocus);
+    Widget input = _SearchInput(
+      key: _inputKey,
+      controller: _query,
+      focus: _focus,
+      hint: t.searchFoodsHint,
+      onChanged: (_) => setState(() {}),
+      compact: wide,
+    );
+    if (tight) input = MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: input);
+    final buttons = [
+      RoundAction(
+        label: t.scanRow,
+        size: 48,
+        onTap: _scan,
+        child: Icon(PhosphorIconsRegular.barcode, size: 21, color: gc.text),
+      ),
+      const SizedBox(width: 8),
+      RoundAction(
+        label: t.newFood,
+        size: 48,
+        onTap: () => _create(q),
+        child: Icon(PhosphorIconsBold.plus, size: 19, color: gc.text),
+      ),
+    ];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        Expanded(child: input),
+        if (!wide) ...[const SizedBox(width: 8), ...buttons],
+      ]),
+      if (wide) ...[const SizedBox(height: 8), Row(mainAxisAlignment: MainAxisAlignment.end, children: buttons)],
+    ]);
+  }
+
+  bool _showWaiting = false;
+
+  List<Widget> _waiting(GymColors gc) {
+    final count = fit.waitingCodes.length;
+    return [
+      const SizedBox(height: 10),
+      Semantics(
+        button: true,
+        expanded: _showWaiting,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => setState(() => _showWaiting = !_showWaiting),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(children: [
+              Icon(PhosphorIconsRegular.barcode, size: 18, color: gc.textSecondary),
+              const SizedBox(width: 10),
+              Expanded(child: _kicker(gc, '${t.packWaitTitle.toUpperCase()} · $count')),
+              Icon(_showWaiting ? PhosphorIconsBold.caretUp : PhosphorIconsBold.caretDown,
+                  size: 13, color: gc.textTertiary),
+            ]),
+          ),
+        ),
+      ),
+      if (_showWaiting) _WaitingPacks(onOpen: _openCode),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
@@ -465,38 +564,23 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       controller: _scroll,
       footer: _added.isEmpty ? null : PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop()),
       context, [
-      SheetTitle(picking ? t.prepAddIngredient : t.addToMeal(mealInSentence(widget.meal))),
+      SheetTitle(picking
+          ? t.prepAddIngredient
+          : _moved
+              ? t.mealLineAddTo(mealInSentence(_meal), _dayWord)
+              : t.addToMeal(mealInSentence(_meal))),
       const SizedBox(height: 14),
-      Row(children: [
-        Expanded(
-          child: _LineHints(
-            controller: _query,
-            builder: (hint) => _SearchInput(
-              controller: _query,
-              focus: _focus,
-              hint: hint,
-              onChanged: (_) => setState(() {}),
-            ),
-          ),
+      _searchBar(gc, q),
+      if (!picking && q.isEmpty && _cat == null && !grouped && !_dishes && fit.lineUses < 2)
+        _LineOffer(
+          onTap: (example) => setState(() {
+            _query.text = example;
+            _query.selection = TextSelection.collapsed(offset: example.length);
+          }),
         ),
-        const SizedBox(width: 8),
-        RoundAction(
-          label: t.scanRow,
-          size: 48,
-          onTap: _scan,
-          child: Icon(PhosphorIconsRegular.barcode, size: 21, color: gc.text),
-        ),
-        const SizedBox(width: 8),
-        RoundAction(
-          label: t.newFood,
-          size: 48,
-          onTap: () => _create(q),
-          child: Icon(PhosphorIconsBold.plus, size: 19, color: gc.text),
-        ),
-      ]),
       if (line != null) ...[const SizedBox(height: 14), _LineRow(line: line, onTap: () => _checkLine(q))],
       if (_added.isNotEmpty) ...[const SizedBox(height: 14), _addedCard(gc)],
-      if (!browsing && fit.waitingCodes.isNotEmpty) _WaitingPacks(onOpen: _openCode),
+      if (!browsing && fit.waitingCodes.isNotEmpty) ..._waiting(gc),
       if (q.isEmpty || _cat != null || _dishes || grouped) ...[const SizedBox(height: 14), _cats(gc)],
       if (fit.aiOn && fit.showEnergy && q.isEmpty && _cat == null && !grouped && !_dishes) ...[
         const SizedBox(height: 14),
@@ -512,7 +596,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
           badge: BetaTag(t.sectionBeta, small: true),
           onTap: () {
             Navigator.of(context).pop();
-            showMealAiSheet(context, widget.meal, onPick: widget.onPick);
+            showMealAiSheet(context, _meal, onPick: widget.onPick);
           },
         ),
       ],
@@ -530,7 +614,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
             detail: t.dishNewHint,
             onTap: () {
               Navigator.of(context).pop();
-              showDishEditor(context, meal: widget.meal);
+              showDishEditor(context, meal: _meal);
             },
           ),
         for (final r in recipes) _recipeRow(r),
@@ -595,7 +679,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
           icon: PhosphorIconsBold.lightning,
           onTap: () {
             Navigator.of(context).pop();
-            showQuickAddSheet(context, widget.meal);
+            showQuickAddSheet(context, _meal);
           },
         ),
     ]);
@@ -603,7 +687,10 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
 }
 
 class _SearchInput extends StatelessWidget {
-  const _SearchInput({required this.controller, required this.focus, required this.hint, required this.onChanged});
+  const _SearchInput(
+      {super.key, required this.controller, required this.focus, required this.hint, required this.onChanged, this.compact = false});
+
+  final bool compact;
 
   final TextEditingController controller;
   final FocusNode? focus;
@@ -615,11 +702,13 @@ class _SearchInput extends StatelessWidget {
     final gc = context.gc;
     return Container(
       constraints: const BoxConstraints(minHeight: 48),
-      padding: const EdgeInsets.only(left: 16, right: 6),
+      padding: EdgeInsets.only(left: compact ? 14 : 16, right: compact ? 2 : 6),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(24)),
       child: Row(children: [
-        Icon(PhosphorIconsBold.magnifyingGlass, size: 16, color: gc.textSecondary),
-        const SizedBox(width: 10),
+        if (!compact) ...[
+          Icon(PhosphorIconsBold.magnifyingGlass, size: 16, color: gc.textSecondary),
+          const SizedBox(width: 10),
+        ],
         Expanded(
           child: TextField(
             controller: controller,

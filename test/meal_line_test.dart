@@ -78,6 +78,8 @@ Future<void> tapOn(WidgetTester tester, Finder finder) async {
   await settle(tester);
 }
 
+Finder inSheet(Finder f) => find.descendant(of: find.byType(SheetScroll).last, matching: f);
+
 Future<void> close(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox());
   await tester.pump(const Duration(seconds: 10));
@@ -360,11 +362,86 @@ void main() {
       await close(tester);
     });
 
-    testWidgets('the example comes and goes in the empty search field', (tester) async {
+    testWidgets('the whole meal line is offered at once and goes after two uses', (tester) async {
       await open(tester);
-      expect(find.text(t.searchFoodsHint), findsOneWidget);
-      await tester.pump(const Duration(seconds: 5));
-      expect(find.text(t.mealLineHint), findsOneWidget);
+      final offer = find.text('Or type the whole meal: 2 roti, 1 katori dal, curd');
+      expect(offer, findsOneWidget);
+      await tapOn(tester, offer);
+      expect(find.textContaining('Add all'), findsOneWidget);
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.text('Log 3 foods'));
+      expect(offer, findsOneWidget);
+      await typeLine(tester, '2 idli, chai');
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.text('Log 2 foods'));
+      expect(offer, findsNothing);
+      final saved = fit.toJson();
+      fit.resetAllData();
+      fit.tryApplyBackup(saved);
+      expect(fit.lineUses, 2);
+      await close(tester);
+    });
+
+    testWidgets('after another day and meal the page says where it went and stays there', (tester) async {
+      await open(tester);
+      await typeLine(tester, '2 idli, chai');
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.text(t.mealLunch));
+      await tapOn(tester, find.text(t.mealDinner));
+      await tapOn(tester, find.text(t.nutritionToday).last);
+      await tapOn(tester, find.text(t.nutritionYesterday).last);
+      await tapOn(tester, find.text('Log 2 foods'));
+      expect(find.text('Added to dinner, yesterday. Anything else?'), findsOneWidget);
+      expect(find.text('Add to dinner, yesterday'), findsOneWidget);
+      await typeLine(tester, '2 roti, curd');
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.text('Log 2 foods'));
+      expect(fit.foodLog.every((e) => e.meal == Meal.dinner), isTrue);
+      expect(fit.foodLog.every((e) => dayOf(e.at) == shiftDays(todayDate(), -1)), isTrue);
+      await close(tester);
+    });
+
+    testWidgets('changes stay when going back, and undo forgets what was learned', (tester) async {
+      await open(tester);
+      await typeLine(tester, '2 roti, 1 dal');
+      await tapOn(tester, find.textContaining('Add all'));
+      await tapOn(tester, find.bySemanticsLabel(t.increase));
+      await tapOn(tester, inSheet(find.text('Change')).last);
+      await tapOn(tester, find.text('Dal Tadka'));
+      Navigator.of(tester.element(find.text('Check and log'))).pop();
+      await settle(tester);
+      await tapOn(tester, find.textContaining('Add all'));
+      expect(find.text('2.5 pieces'), findsOneWidget);
+      expect(find.text('Dal Tadka'), findsOneWidget);
+      await tapOn(tester, find.text('Log 2 foods'));
+      expect(fit.lineChoices, {'dal': 'a:dal-tadka'});
+      await tapOn(tester, find.text(t.undo));
+      expect(fit.foodLog, isEmpty);
+      expect(fit.lineChoices, isEmpty);
+      expect(fit.lineUses, 0);
+      await close(tester);
+    });
+
+    testWidgets('at 320 wide with the largest text the typed line has room', (tester) async {
+      await open(tester, size: const Size(320, 640), text: 1.6);
+      await typeLine(tester, '2 roti, 1 katori dal, curd');
+      final field = tester.getSize(find.byType(TextField).first).width;
+      final size = tester.widget<TextField>(find.byType(TextField).first).style!.fontSize!;
+      final scaler = MediaQuery.textScalerOf(tester.element(find.byType(EditableText).first));
+      expect(field, greaterThanOrEqualTo(20 * scaler.scale(size) * 0.53));
+      expect(find.bySemanticsLabel(t.scanRow), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await close(tester);
+    });
+
+    testWidgets('waiting barcodes fold into one row', (tester) async {
+      for (final code in ['8901063162426', '8901063162600', '8901063023901']) {
+        fit.waitForCode(code);
+      }
+      await open(tester);
+      expect(find.text('8901063162426'), findsNothing);
+      await tapOn(tester, find.textContaining(t.packWaitTitle.toUpperCase()));
+      expect(find.text('8901063162426'), findsOneWidget);
       await close(tester);
     });
 

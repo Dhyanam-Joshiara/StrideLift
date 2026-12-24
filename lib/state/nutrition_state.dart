@@ -17,6 +17,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   final List<Batch> batches = [];
   final List<String> favoriteFoods = [];
   final Map<String, String> lineChoices = {};
+  int lineUses = 0;
   final List<MealPlan> mealPlans = [];
   final Map<int, String> mealWeek = {};
   final List<MealSlot> mealSlots = [...kDefaultMeals];
@@ -2537,6 +2538,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
         if (archivedSupps.isNotEmpty) 'suppArch': archivedSupps.toList(),
         if (favoriteFoods.isNotEmpty) 'fav': favoriteFoods,
         if (lineChoices.isNotEmpty) 'line': {...lineChoices},
+        if (lineUses > 0) 'lineUses': lineUses,
         if (batches.isNotEmpty) 'batches': batches.map((b) => b.toJson()).toList(),
         'meals': mealSlots.map((m) => m.toJson()).toList(),
         if (mealPlans.isNotEmpty) 'plans': mealPlans.map((p) => p.toJson()).toList(),
@@ -2658,6 +2660,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
         for (final e in (j?['line'] is Map ? j!['line'] as Map : const {}).entries)
           if (e.key is String && e.value is String) e.key as String: e.value as String,
       });
+    lineUses = ((j?['lineUses'] as num?)?.toInt() ?? 0).clamp(0, 1000);
     final slots = list('meals').map(MealSlot.fromJson).nonNulls.toList();
     final ids = <String>{};
     mealSlots
