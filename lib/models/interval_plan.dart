@@ -2,7 +2,26 @@ import 'dart:math' as math;
 
 import 'run_details.dart';
 
-enum RunStepKind { warmup, work, rest, cooldown }
+enum RunStepKind { warmup, work, rest, cooldown, station }
+
+class StationTarget {
+  const StationTarget(this.id, {this.meters = 0, this.reps = 0, this.sec = 0, this.kg = 0});
+
+  final String id;
+  final int meters;
+  final int reps;
+  final int sec;
+  final double kg;
+
+  List<Object> toJson() => [id, meters, reps, sec, kg];
+
+  static StationTarget? fromJson(Object? raw) {
+    if (raw is! List || raw.length < 5 || raw[0] is! String || raw.skip(1).take(4).any((x) => x is! num)) return null;
+    int read(int i) => (raw[i] as num).toInt().clamp(0, 100000);
+    return StationTarget(raw[0] as String,
+        meters: read(1), reps: read(2), sec: read(3), kg: (raw[4] as num).toDouble().clamp(0, 1000).toDouble());
+  }
+}
 
 class RunStep {
   const RunStep(this.kind, {this.sec = 0, this.meters = 0, this.rep = 0});
@@ -11,6 +30,8 @@ class RunStep {
   final int sec;
   final int meters;
   final int rep;
+
+  bool get open => meters <= 0 && sec <= 0;
 }
 
 class IntervalPlan {
@@ -24,9 +45,11 @@ class IntervalPlan {
     this.coolSec = 300,
     this.parts = const [],
     this.walks = false,
+    this.stations = const [],
+    this.indoor = false,
   });
 
-  const IntervalPlan.guided(this.parts, {this.walks = false})
+  const IntervalPlan.guided(this.parts, {this.walks = false, this.stations = const [], this.indoor = false})
       : id = guidedId,
         warmSec = 0,
         reps = 0,
@@ -39,6 +62,8 @@ class IntervalPlan {
 
   final List<RunStep> parts;
   final bool walks;
+  final List<StationTarget> stations;
+  final bool indoor;
   final String id;
   final int warmSec;
   final int reps;
@@ -86,6 +111,8 @@ class IntervalPlan {
           'id': id,
           'p': [for (final s in parts) [s.kind.index, s.sec, s.meters, s.rep]],
           if (walks) 'walk': true,
+          if (stations.isNotEmpty) 'st': [for (final s in stations) s.toJson()],
+          if (indoor) 'in': true,
         }
       : {
           'id': id,
@@ -102,10 +129,14 @@ class IntervalPlan {
       final parts = [
         for (final p in raw['p'] is List ? raw['p'] as List : const [])
           if (p is List && p.length > 3 && p.every((x) => x is int) && p[0] >= 0 && p[0] < RunStepKind.values.length)
-            if ((p[1] as int) > 0 || (p[2] as int) > 0)
+            if ((p[1] as int) > 0 || (p[2] as int) > 0 || p[0] == RunStepKind.station.index)
               RunStep(RunStepKind.values[p[0] as int], sec: p[1] as int, meters: p[2] as int, rep: p[3] as int),
       ];
-      return parts.isEmpty ? null : IntervalPlan.guided(parts, walks: raw['walk'] == true);
+      final stations = [for (final s in raw['st'] is List ? raw['st'] as List : const []) ?StationTarget.fromJson(s)];
+      final known = parts.every((s) => s.kind != RunStepKind.station || (s.rep > 0 && s.rep <= stations.length));
+      return parts.isEmpty || !known
+          ? null
+          : IntervalPlan.guided(parts, walks: raw['walk'] == true, stations: stations, indoor: raw['in'] == true);
     }
     final base = presets.where((p) => p.id == raw['id']).firstOrNull;
     if (base == null) return null;
@@ -120,11 +151,15 @@ class IntervalGuide {
       : steps = plan.steps,
         reps = plan.rounds,
         walks = plan.walks,
+        stations = plan.stations,
+        indoor = plan.indoor,
         planned = plan.isGuided;
 
   final List<RunStep> steps;
   final int reps;
   final bool walks;
+  final List<StationTarget> stations;
+  final bool indoor;
   final bool planned;
   final List<({int step, double sec, double meters})> ends = [];
   int index = 0;
@@ -145,6 +180,8 @@ class IntervalGuide {
 
   bool get finished => index >= steps.length;
   RunStep? get step => finished ? null : steps[index];
+  StationTarget? stationOf(RunStep? s) =>
+      s?.kind == RunStepKind.station ? stations.elementAtOrNull(s!.rep - 1) : null;
   RunStep? get next => index + 1 < steps.length ? steps[index + 1] : null;
 
   double leftSec(double sec) => math.max(0, (step?.sec ?? 0) - (sec - _fromSec));
@@ -153,6 +190,7 @@ class IntervalGuide {
   double progress(double sec, double meters) {
     final s = step;
     if (s == null) return 1;
+    if (s.open) return 0;
     final done = s.meters > 0 ? (meters - _fromMeters) / s.meters : (sec - _fromSec) / s.sec;
     return done.clamp(0.0, 1.0);
   }
@@ -161,6 +199,7 @@ class IntervalGuide {
     final before = index;
     while (!finished) {
       final s = steps[index];
+      if (s.open || (indoor && s.meters > 0)) break;
       if (s.meters > 0) {
         if (meters - _fromMeters < s.meters) break;
         _fromMeters += s.meters;

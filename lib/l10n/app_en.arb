@@ -5593,6 +5593,8 @@
   "@weightRange": {"placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}},
   "rpDoneOn": "Done on {day}",
   "@rpDoneOn": {"placeholders": {"day": {"type": "String"}}},
+  "rcStation": "Station",
+  "rcFaster5k": "A faster 5 km",
   "sleepRatedBad": "Bad",
   "coachBadNight": "Rough night",
   "coachSleptFor": "{time} of sleep",

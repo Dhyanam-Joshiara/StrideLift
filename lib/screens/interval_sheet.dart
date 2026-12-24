@@ -35,6 +35,7 @@ String runStepName(RunStepKind k, {AppLocalizations? text, bool walks = false}) 
       RunStepKind.work => (text ?? t).intWork,
       RunStepKind.rest => (text ?? t).intEasy,
       RunStepKind.cooldown => (text ?? t).intCool,
+      RunStepKind.station => (text ?? t).rcStation,
     };
 
 String runStepSpoken(IntervalGuide g, AppLocalizations text) {

@@ -29,7 +29,7 @@ void main() {
   });
 
   test('almost every exercise ships an illustration', () {
-    final sinArte = kExercises.where((e) => e.art.isEmpty).map((e) => e.name).toList();
+    final sinArte = kExercises.where((e) => e.art.isEmpty && !kSportIcons.containsKey(e.id)).map((e) => e.name).toList();
     expect(sinArte.length, lessThan(kExercises.length ~/ 20),
         reason: 'demasiados ejercicios sin ilustración: $sinArte');
   });

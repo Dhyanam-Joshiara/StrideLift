@@ -36,7 +36,11 @@ String distanceName(double km) {
   return runLength(km);
 }
 
-String runGoalName(RunGoal g) => g == RunGoal.first5k ? t.rpGoal5k : distanceName(g.km);
+String runGoalName(RunGoal g) => switch (g) {
+      RunGoal.first5k => t.rpGoal5k,
+      RunGoal.faster5k => t.rcFaster5k,
+      _ => distanceName(g.km),
+    };
 
 String raceName(GoalRace r) => r.name.isEmpty ? distanceName(r.km) : r.name;
 

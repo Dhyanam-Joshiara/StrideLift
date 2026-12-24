@@ -3109,3 +3109,5 @@ rivalSaidBehind
 rivalSaidAheadYd
 rivalSaidBehindYd
 rivalSaidLevel
+rcStation
+rcFaster5k
