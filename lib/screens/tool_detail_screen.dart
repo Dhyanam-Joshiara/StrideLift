@@ -260,7 +260,7 @@ class ToolDetailScreen extends StatelessWidget {
           const SizedBox(height: 10),
           _activityCard(gc),
           const SizedBox(height: 10),
-          _macros(gc),
+          if (fit.toolAsks(id).isEmpty) _macros(gc),
         ];
       case 'bf':
         final male = fit.bfSex == 'male';

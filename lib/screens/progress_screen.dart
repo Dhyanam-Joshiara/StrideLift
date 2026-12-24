@@ -292,7 +292,7 @@ class ProgressScreen extends StatelessWidget {
               chart: fit.sessions.isEmpty
                   ? const SizedBox(height: 40)
                   : Sparkline(
-                      values: [for (final v in fit.volumeChartPoints) fit.toDisplayWeight(v) / 1000],
+                      values: [for (final v in fit.volumeChartPoints) fit.toDisplayWeight(v) / (fit.toDisplayWeight(fit.volume30dKg) < 1000 ? 1 : 1000)],
                       height: 40,
                       color: gc.textSecondary,
                       scale: fmt,

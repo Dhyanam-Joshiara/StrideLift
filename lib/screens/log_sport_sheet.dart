@@ -237,7 +237,9 @@ class _LengthSheet extends StatefulWidget {
 
 class _LengthSheetState extends State<_LengthSheet> {
   late final _boxes = [
-    for (final v in [widget.sec ~/ 3600, widget.sec ~/ 60 % 60, widget.sec % 60]) TextEditingController(text: '$v'),
+    for (final v in [widget.sec ~/ 3600, widget.sec ~/ 60 % 60, widget.sec % 60])
+      TextEditingController.fromValue(
+          TextEditingValue(text: '$v', selection: TextSelection(baseOffset: 0, extentOffset: '$v'.length))),
   ];
 
   @override
