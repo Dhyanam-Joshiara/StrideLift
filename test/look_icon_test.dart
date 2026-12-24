@@ -7,8 +7,8 @@ import 'package:path_drawing/path_drawing.dart';
 
 void main() {
   test('all icons stay inside the 24 grid and have one solid part', () {
-    expect(LookIcons.all, hasLength(54));
-    expect(LookIcons.all.values.toSet(), hasLength(54));
+    expect(LookIcons.all, hasLength(61));
+    expect(LookIcons.all.values.toSet(), hasLength(61));
     for (final MapEntry(:key, :value) in LookIcons.all.entries) {
       expect(value.solid.isEmpty, key == 'swap', reason: key);
       for (final d in [value.line, if (value.solid.isNotEmpty) value.solid]) {
