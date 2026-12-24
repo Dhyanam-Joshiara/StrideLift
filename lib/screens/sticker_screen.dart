@@ -1025,6 +1025,10 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
   }
 }
 
+@visibleForTesting
+Widget stickerForTest(LoggedSession session, int look, {Color color = Colors.white, bool byMuscle = false, bool showDate = true, bool streak = false}) =>
+    _Sticker(byMuscle: byMuscle, session: session, prs: 3, streak: streak, layout: look, showDate: showDate, color: color);
+
 class _Sticker extends StatelessWidget {
   const _Sticker({
     required this.byMuscle,
@@ -1060,7 +1064,7 @@ class _Sticker extends StatelessWidget {
           .copyWith(shadows: _shadow, fontFeatures: const [ui.FontFeature.tabularFigures()]);
 
   String get _dateLine {
-    final d = session.date;
+    final d = session.day;
     return '${t.longDate(d)} · ${t.clockTime(d)}';
   }
 
@@ -1141,7 +1145,7 @@ class _Sticker extends StatelessWidget {
 
   Widget _title({TextAlign align = TextAlign.left, double size = 19}) => Text(_heading.toUpperCase(),
       textAlign: align,
-      maxLines: 2,
+      maxLines: 5,
       overflow: TextOverflow.ellipsis,
       style: _s(size, FontWeight.w900, spacing: 0.3, height: 1.08));
 
@@ -1160,7 +1164,11 @@ class _Sticker extends StatelessWidget {
         children: [
           Text(label.toUpperCase(), style: _s(9.5, FontWeight.w700, alpha: 0.7, spacing: 1.5)),
           const SizedBox(height: 2),
-          Text(value, maxLines: 1, style: _s(size, FontWeight.w900)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Ltr(child: Text(value, maxLines: 1, softWrap: false, style: _s(size, FontWeight.w900))),
+          ),
         ],
       );
 
@@ -1193,7 +1201,7 @@ class _Sticker extends StatelessWidget {
       Column(crossAxisAlignment: align, mainAxisSize: MainAxisSize.min, children: [
         Text(label, maxLines: 1, style: _s(10.5, FontWeight.w600, alpha: 0.82, height: 1.15)),
         const SizedBox(height: 2),
-        Ltr(child: Text(value, maxLines: 1, style: _s(size, FontWeight.w700, height: 1.1))),
+        FittedBox(fit: BoxFit.scaleDown, child: Ltr(child: Text(value, maxLines: 1, softWrap: false, style: _s(size, FontWeight.w700, height: 1.1)))),
       ]);
 
   Widget _grid(List<(String, String)> items, {double size = 18, double gap = 12}) => Column(
@@ -1267,7 +1275,7 @@ class _Sticker extends StatelessWidget {
             _mark(size: 10),
             if (showDate) ...[
               const SizedBox(width: 10),
-              Flexible(child: Text(_dateLine, maxLines: 1, overflow: TextOverflow.ellipsis, style: _s(10.5, FontWeight.w600, alpha: 0.7))),
+              Flexible(child: Text(_dateLine, maxLines: 2, style: _s(10.5, FontWeight.w600, alpha: 0.7))),
             ],
           ]),
         ]);
@@ -1295,7 +1303,9 @@ class _Sticker extends StatelessWidget {
           const SizedBox(height: 14),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: _stat(t.duration, _duration, size: 24)),
+            const SizedBox(width: 12),
             Expanded(child: _stat(t.volume, _volume, size: 24)),
+            const SizedBox(width: 12),
             Expanded(child: _stat(t.setsCaps, _sets, size: 24)),
           ]),
           if (prs > 0) ...[const SizedBox(height: 10), _prs()],
@@ -1325,6 +1335,7 @@ class _Sticker extends StatelessWidget {
           const SizedBox(height: 16),
           Row(children: [
             Expanded(child: _stat(t.duration, _duration, size: 26)),
+            const SizedBox(width: 12),
             Expanded(child: _stat(t.volume, _volume, size: 26)),
           ]),
           const SizedBox(height: 14),
@@ -1350,6 +1361,10 @@ class _Sticker extends StatelessWidget {
               const SizedBox(width: 10),
               Text(_best(e), style: _s(12.5, FontWeight.w700, alpha: 0.8)),
             ])),
+            if (shareChain(e) case final chain?) ...[
+              const SizedBox(height: 2),
+              Align(alignment: Alignment.centerRight, child: Text(chain, textAlign: TextAlign.right, style: _s(12, FontWeight.w600, alpha: 0.75))),
+            ],
             const SizedBox(height: 7),
           ],
           if (more > 0) ...[
@@ -1370,12 +1385,11 @@ class _Sticker extends StatelessWidget {
             _mark(size: 11),
             if (showDate) ...[
               const SizedBox(width: 10),
-              Flexible(child: Text(_dateLine, maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: _s(11, FontWeight.w600, alpha: 0.7))),
+              Flexible(child: Text(_dateLine, maxLines: 2, style: _s(11, FontWeight.w600, alpha: 0.7))),
             ],
           ]),
           const SizedBox(height: 8),
-          Text(_heading.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: _s(15, FontWeight.w900, spacing: 0.3)),
+          Text(_heading.toUpperCase(), maxLines: 3, overflow: TextOverflow.ellipsis, style: _s(15, FontWeight.w900, spacing: 0.3)),
           const SizedBox(height: 10),
           Row(children: [
             Expanded(child: _stat(t.duration, _duration, size: 21)),
@@ -1403,7 +1417,7 @@ class _Sticker extends StatelessWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
               Expanded(child: stats),
               const SizedBox(width: 12),
-              _body(196),
+              _body(166),
             ])
           else
             stats,
@@ -1419,6 +1433,7 @@ class _Sticker extends StatelessWidget {
   }
 
   String _best(LoggedExercise e) {
+    if (shareChainIsBest(e)) return '';
     final sets = e.workingSets.isEmpty ? e.sets : e.workingSets;
     if (sets.isEmpty) return '';
     final top = sets.reduce((a, b) => a.weight * (a.reps + 1) >= b.weight * (b.reps + 1) ? a : b);
@@ -1528,8 +1543,7 @@ class _Sticker extends StatelessWidget {
             _mark(size: 11),
             if (showDate) ...[
               const SizedBox(width: 10),
-              Flexible(child: Text(t.longDate(session.dayKey), maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: _s(11, FontWeight.w600, alpha: 0.7))),
+              Flexible(child: Text(t.longDate(session.dayKey), maxLines: 2, style: _s(11, FontWeight.w600, alpha: 0.7))),
             ],
           ]),
           const SizedBox(height: 10),

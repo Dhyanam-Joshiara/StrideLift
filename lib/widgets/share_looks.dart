@@ -183,6 +183,26 @@ class ShareFacts {
   }
 }
 
+LoggedSet? _chainSet(LoggedExercise e) {
+  LoggedSet? out;
+  for (final x in e.workingSets.isEmpty ? e.sets : e.workingSets) {
+    if (x.parts.isEmpty || x.weight <= 0) continue;
+    if (out == null || x.weight * (x.reps + 1) > out.weight * (out.reps + 1)) out = x;
+  }
+  return out;
+}
+
+bool shareChainIsBest(LoggedExercise e) {
+  final chain = _chainSet(e);
+  if (chain == null) return false;
+  return (e.workingSets.isEmpty ? e.sets : e.workingSets).every((x) => x.weight * (x.reps + 1) <= chain.weight * (chain.reps + 1));
+}
+
+String? shareChain(LoggedExercise e) {
+  final set = _chainSet(e);
+  return set == null ? null : ltr([for (final p in set.pieces) '${fit.weightLabel(p.weight)} × ${p.reps}'].join(' + '));
+}
+
 class ShareLook extends StatelessWidget {
   const ShareLook({
     super.key,
@@ -412,7 +432,7 @@ class ShareLook extends StatelessWidget {
             const SizedBox(height: 6),
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               for (final (i, x) in e.sets.take(14).indexed) ...[
-                if (i > 0) const SizedBox(width: 7),
+                if (i > 0) SizedBox(width: e.sets.length > 9 ? 2 : 7),
                 () {
                   final grow = shareStep(at, start + 0.06 + i * 0.03, start + 0.36 + i * 0.03, Curves.easeOutCubic);
                   return Column(mainAxisSize: MainAxisSize.min, children: [
@@ -429,8 +449,10 @@ class ShareLook extends StatelessWidget {
                       opacity: grow,
                       child: SizedBox(
                         width: 18,
-                        child: Text(x.reps > 0 ? '${x.reps}' : '·',
-                            textAlign: TextAlign.center, maxLines: 1, style: _mono(8.5, alpha: 0.7, height: 1)),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(x.reps > 0 ? '${x.reps}' : '·', maxLines: 1, softWrap: false, style: _mono(8.5, alpha: 0.7, height: 1)),
+                        ),
                       ),
                     ),
                   ]);
@@ -604,7 +626,7 @@ class ShareLook extends StatelessWidget {
       ],
       const SizedBox(height: 16),
       Row(children: [
-        Expanded(child: Text(facts.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: _wide(13, weight: 760))),
+        Expanded(child: Text(facts.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: _wide(13, weight: 760))),
         if (showDate) Text('${t.shortDate(facts.start)}  ${facts.clock}', style: _mono(9.5, alpha: 0.75)),
       ]),
       const SizedBox(height: 14),
@@ -666,7 +688,7 @@ class ShareLook extends StatelessWidget {
       const SizedBox(height: 10),
       Ltr(
         child: Row(children: [
-          Expanded(child: Text(facts.title.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: _wide(10, weight: 700, alpha: 0.85))),
+          Expanded(child: Text(facts.title.toUpperCase(), maxLines: 3, overflow: TextOverflow.ellipsis, style: _wide(10, weight: 700, alpha: 0.85))),
           if (showDate) Text(_dateLine.toUpperCase(), style: _wide(9.5, weight: 600, alpha: 0.75, spacing: 0.8)),
         ]),
       ),
@@ -684,18 +706,22 @@ class ShareLook extends StatelessWidget {
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-      Text(facts.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: _mono(13, bold: true)),
+      Text(facts.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: _mono(13, bold: true)),
       if (showDate) Text(_dateLine, style: _mono(10, alpha: 0.7)),
       const SizedBox(height: 12),
       for (final e in lifts)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 3),
           child: Ltr(
-            child: Row(children: [
-              Expanded(child: Text(t.catalogName(e.id, e.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: _mono(10.5))),
-              const SizedBox(width: 10),
-              SizedBox(width: 58, child: Text(sets(e), maxLines: 1, style: _mono(10.5, alpha: 0.75))),
-              SizedBox(width: 76, child: Text(facts.best(e), textAlign: TextAlign.right, style: _mono(10.5, bold: true))),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+              Row(children: [
+                Expanded(child: Text(t.catalogName(e.id, e.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: _mono(10.5))),
+                const SizedBox(width: 10),
+                SizedBox(width: 52, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(sets(e), maxLines: 1, softWrap: false, style: _mono(10.5, alpha: 0.75)))),
+                const SizedBox(width: 6),
+                SizedBox(width: 92, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: Text(shareChainIsBest(e) ? '' : facts.best(e), maxLines: 1, softWrap: false, style: _mono(10.5, bold: true)))),
+              ]),
+              if (shareChain(e) case final chain?) Text(chain, textAlign: TextAlign.right, style: _mono(10, alpha: 0.85)),
             ]),
           ),
         ),
@@ -943,7 +969,7 @@ class ShareLook extends StatelessWidget {
       _fade(
         head,
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Expanded(child: Text(facts.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: _mono(13.5, bold: true))),
+          Expanded(child: Text(facts.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: _mono(13.5, bold: true))),
           if (showDate) Text('${facts.weekday}, ${facts.clock}', style: _mono(11, alpha: 0.75)),
         ]),
       ),
@@ -1015,7 +1041,7 @@ class ShareLook extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(facts.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: _mono(12.5, bold: true)),
+              Text(facts.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: _mono(12.5, bold: true)),
               Ltr(child: Text('${s.distance} ${s.unit} · ${s.pace.replaceAll(' ', '')}', style: _mono(10.5, alpha: 0.8))),
             ]),
           ),
@@ -1173,7 +1199,7 @@ class ShareLook extends StatelessWidget {
       _fade(
         shareStep(at, 0, 0.25),
         Row(children: [
-          Expanded(child: Text(facts.title.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: _wide(11, weight: 800, spacing: 0.6))),
+          Expanded(child: Text(facts.title.toUpperCase(), maxLines: 3, overflow: TextOverflow.ellipsis, style: _wide(11, weight: 800, spacing: 0.6))),
           const SizedBox(width: 10),
           Text(t.volume, style: _wide(9.5, weight: 650, alpha: 0.75, spacing: 1.2)),
         ]),
@@ -1261,7 +1287,7 @@ class ShareLook extends StatelessWidget {
       _fade(
         shareStep(at, 0, 0.25),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Expanded(child: Text(facts.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: _mono(13.5, bold: true))),
+          Expanded(child: Text(facts.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: _mono(13.5, bold: true))),
           if (showDate) Text('${facts.weekday}, ${facts.clock}', style: _mono(11, alpha: 0.75)),
         ]),
       ),
