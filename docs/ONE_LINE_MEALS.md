@@ -1,6 +1,6 @@
 # Type a meal in one line
 
-Type what you ate in the food search, for example `2 roti, 1 katori dal, curd`. A row appears on top: "Add all: ...". Tap it, check the list, then tap "Log". Nothing is saved before that tap. Everything happens on the phone: no internet and no AI.
+Type what you ate in the food search, for example `2 roti, 1 katori dal, curd`. Under the search box it says "Or type the whole meal: ..." (tap it to try; it goes away after you used it twice). A row appears on top: "Add all: ...". Tap it, check the list, then tap "Log". Nothing is saved before that tap. Everything happens on the phone: no internet and no AI.
 
 ## When the row appears
 
@@ -13,13 +13,15 @@ A plain search such as `roti`, `dal chawal` or `roti with ghee` works as before.
 
 | Part | Examples |
 |---|---|
-| Between foods | comma, "and", "aur", "with", "+", "&", "then", or just the next number (`2 roti 1 dal 1 curd`) |
+| Between foods | "on", "over", "in" (except "tuna in water"), comma, "and", "aur", "with", "+", "&", "then", or just the next number (`2 roti 1 dal 1 curd`) |
 | Numbers | `2`, `1.5`, `1/2`, `½`, `1 1/2`, `one and a half`, `half`, `a`, `ek`, `do`, `teen`, `aadha`, `dedh`, `dhai`, `a dozen`, `2x`, `x2` |
 | Where the number is | before the food (`2 roti`) or after it (`roti 2`) |
 | Weight and volume | g, gm, gram, kg, ml, l, litre |
 | Kitchen units | piece, slice, cup, glass, bowl, katori, plate, spoon, chammach, tsp, tbsp, handful, mutthi, pinch, scoop, packet |
 | Sizes | small (three quarters), medium, large or big (one and a half) |
 | Meals | breakfast, lunch, dinner, snacks, nashta, subah, dopahar, raat, and your own meal names |
+| List numbers | `1) 2) 3)`, `1. 2. 3.` and `-` at the start are not amounts; a copied chat header is dropped |
+| Cooking words | boiled, roasted, fried, grilled, raw, fresh, hot, cold, plain, tandoori, ubla and so on |
 | Ignored words | "I had", "for", "some", "homemade", "maine", "khaya" and the like |
 | Languages | English, Hindi words in English letters, and the common Hindi words in Devanagari |
 
@@ -31,9 +33,21 @@ Spoken text from the keyboard's microphone has no commas. It still works, becaus
 
 **"and" and "with".** "and" splits, unless the whole phrase is your own dish, or one half is not a food by itself. "with" keeps a name that exists as one food or dish ("roti with ghee"). If you wrote 2 or more in front of a ready plate, it is split, so `2 roti and sabzi` means two roti and one sabzi.
 
+**Cooking words.** A word like boiled or roasted is never a food of its own. It stays with the food next to it. If there is such a form ("boiled egg", "roasted chana", "cold coffee") it is chosen, otherwise the word is ignored. After "fried" or "tandoori" is ignored, the match is marked.
+
+**"X without sugar"** takes the food without sugar if there is one, otherwise X, marked.
+
+**Amounts that belong elsewhere.** A unit goes to the food that is measured that way: in `bread butter 2 slice` the slices are bread, and butter gets its usual spoon.
+
+**Omelette.** `omelette 2 egg` or `2 egg omelette` is one omelette of 2 eggs.
+
 **"do" (two).** It counts only when it stands as a whole word where a number can stand. "do roti" is two roti. "dosa" and "dahi" are untouched, and "do pyaza" is read as a name.
 
 **Which food a number belongs to.** If the line starts with a number, numbers belong to the food after them. If it ends with a number, to the food before them. A bare number between a piece food and a bowl food goes to the piece food (`chapati 3 sabzi` is three chapati).
+
+**Certain or asked.** A match is shown without a question only when every typed word is part of the food's names or is a known filler word. Everything else says "Is this right?".
+
+**Spelling.** A word of up to four letters must be exact or a listed spelling, so "coke" never becomes cake.
 
 **Which food is meant.** In this order:
 
@@ -46,7 +60,7 @@ If nothing fits, the row says **Not found** with "Search" and "New food". It is 
 
 **Small words and other names.** A typed word must be a whole word of the food's name, its beginning (at most two letters short), a known spelling, or one typing mistake with the same first letter. A normal food word is never "corrected" into another one.
 
-**Vegetables.** `bhindi`, `gobi`, `baingan`, `cabbage`, beans, `matar` mean the cooked dish (Bhindi Masala, Aloo Gobi and so on). Vegetables usually eaten raw (tomato, cucumber, onion, carrot, lettuce and the like, also broccoli and corn) stay plain, and so does anything you call raw, boiled, steamed or roasted. There is no dish yet for lauki, karela, methi, palak, tinda, turai, capsicum and others: next to roti, rice or paratha these say "Not found" instead of guessing the raw vegetable.
+**Vegetables.** `bhindi`, `gobi`, `baingan`, `cabbage`, beans, `matar` mean the cooked dish (Bhindi Masala, Aloo Gobi and so on). Vegetables usually eaten raw (tomato, cucumber, onion, carrot, lettuce and the like, also broccoli and corn) stay plain, and so does anything you call raw, boiled, steamed or roasted. There are home-style sabzis (moderate oil) for lauki, karela, methi, palak, tinda, turai, capsicum, pumpkin, arbi and more. A vegetable with no dish says "Not found" next to roti, rice or paratha.
 
 **Dry or cooked.** A weight of oats, rice, pasta, dal, poha or quinoa up to 80 g is read as dry, above that as cooked. It says "Is this right?" and the other one is the first choice under "Change". "raw", "dry" or "cooked" in the text settles it. A katori or bowl is always cooked.
 
@@ -60,6 +74,10 @@ If nothing fits, the row says **Not found** with "Search" and "New food". It is 
 - No amount: the amount you logged most often for this food among the last 10 times. If you never logged it, one usual portion.
 - Guessed amounts are marked "Is this right?" too.
 
+## Going back and undo
+
+Amounts and choices you changed stay when you go back and open the list again, as long as the text is the same. "Undo" removes the foods and also forgets what was learned from them. After logging to another day or meal, the page stays on that day and meal and says so.
+
 ## Learning
 
 When you pick a different food for some words and then log, those words choose that food next time. The last 200 choices are kept, saved with your data and backups. Food settings (Customize) has "Forget my food choices".
@@ -68,6 +86,8 @@ When you pick a different food for some words and then log, those words choose t
 
 - It does not know foods that are not in the list or among your own. Whey and Marie biscuit values are typical ones, brands differ.
 - `2-3 roti` is read as 3.
+- Cold drink brands are only search words; values are for a typical drink of that kind.
+- Words the app does not know in the middle of a food name can still give a wrong match or "Not found".
 - "half fry" and "half boiled" are not read as half.
 - Gluten, brand names and cooking oil you did not type are not added.
 - The keyboard's key says Search, so it cannot type a new line. Pasted lines work.

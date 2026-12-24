@@ -76,7 +76,8 @@ const _fillers = {
   'i', 'had', 'have', 'having', 'has', 'ate', 'eaten', 'eat', 'drank', 'took', 'for', 'at', 'in', 'my', 'some', //
   'homemade', 'home', 'made', 'today', 'of', 'the', 'also', 'just', 'about', 'around', 'approx', 'khaya', 'khayi',
   'khaye', 'liya', 'piya', 'maine', 'aaj', 'thoda', 'thodi', 'little', 'me', 'mein', 'ka', 'ki', 'ke', 'ko', 'only',
-  'more', 'bhi', 'was', 'meal', 'canteen', 'office', 'hostel', 'खाया', 'की', 'के', 'का', 'में', 'आज',
+  'more', 'bhi', 'was', 'meal', 'canteen', 'office', 'hostel', 'mess', 'late', 'night', 'si', 'sa', 'team', 'party',
+  'workout', 'gym', 'kal', 'wala', 'wali', 'खाया', 'की', 'के', 'का', 'में', 'आज',
 };
 
 const kStateWords = {
@@ -118,6 +119,8 @@ const _generic = {
   'arbi': ['a:arbi-sabzi', 'a:taro-root'],
   'saag': ['a:sarson-saag', 'a:chana-saag'],
   'thali': ['d:veg-thali', 'd:chicken-thali'],
+  'protein with water': ['a:protein-shake-water'],
+  'protein with milk': ['a:protein-shake-milk'],
   'pizza': ['a:cheese-pizza', 'a:veg-pizza', 'd:pizza'],
   'protein shake': ['a:protein-shake-milk', 'a:protein-shake-water'],
   'sabzi': ['a:aloo-sabzi', 'a:mixed-veg', 'a:cabbage-sabzi', 'a:bhindi-masala', 'a:aloo-gobi'],
@@ -209,7 +212,7 @@ const kMealWords = {
   'breakfast': Meal.breakfast, 'brekkie': Meal.breakfast, 'nashta': Meal.breakfast, 'nashte': Meal.breakfast, //
   'naashta': Meal.breakfast, 'नाश्ता': Meal.breakfast, 'नाश्ते': Meal.breakfast, 'lunch': Meal.lunch,
   'dinner': Meal.dinner, 'supper': Meal.dinner, 'snack': Meal.snacks, 'snacks': Meal.snacks, 'subah': Meal.breakfast,
-  'सुबह': Meal.breakfast, 'dopahar': Meal.lunch, 'दोपहर': Meal.lunch, 'raat': Meal.dinner, 'रात': Meal.dinner,
+  'shaam': Meal.snacks, 'शाम': Meal.snacks, 'सुबह': Meal.breakfast, 'dopahar': Meal.lunch, 'दोपहर': Meal.lunch, 'raat': Meal.dinner, 'रात': Meal.dinner,
 };
 
 final Map<String, String> _canonical = () {
@@ -254,6 +257,9 @@ List<String> _words(String line) {
     start = start.replaceAll(RegExp(r'(?<![^\s,;])\d{1,2}\.(?=\s)'), ' $_sep ');
   }
   var s = start
+      .replaceAll(RegExp(r'\b(pre|post)[\s-]+(workout|gym)\b'), ' ')
+      .replaceAll(RegExp(r'\b(less|kam|extra|zyada)\s+(namak|salt|sugar|cheeni|oil|tel|ghee|mirch)\b'), ' ')
+      .replaceAll(RegExp(r'\b(namak|salt|sugar|cheeni|oil|tel|ghee|mirch)\s+(kam|zyada)\b'), ' ')
       .replaceAllMapped(RegExp(r'[०-९]'), (m) => '${m[0]!.codeUnitAt(0) - 0x0966}')
       .replaceAllMapped(RegExp(r'[½¼¾]'), (m) => ' ${m[0]} ')
       .replaceAllMapped(RegExp(r'(\d+)\s*[-–]\s*(\d+)(?![\d/])'), (m) => ' ~${m[2]} ')
@@ -514,14 +520,24 @@ List<String> _split(List<String> words, bool Function(String key) known, bool Fu
       pieces.removeAt(k);
     }
   }
-  if (found < 2 || describes) return [words.join(' ')];
+  final headed = const {'khichdi', 'paratha'}.contains(lineKey(words.last));
+  if (found < 2 || describes || headed) return [words.join(' ')];
   return [for (final p in pieces) p.$1.join(' ')];
 }
 
 void _attachStates(List<Object> segment, List<_Built> built) {
   for (var i = segment.length - 1; i >= 0; i--) {
     final e = segment[i];
-    if (e is! _Name || !_onlyState(e.words)) continue;
+    if (e is! _Name) continue;
+    final lead = e.words.takeWhile(kStateWords.contains).length;
+    if (lead > 0 && lead + 1 < e.words.length && (e.words[lead] == 'and' || e.words[lead] == 'with')) {
+      final before = segment.sublist(0, i).whereType<_Name>().lastOrNull;
+      if (before != null) {
+        before.words.addAll(e.words.sublist(0, lead));
+        e.words.removeRange(0, lead + 1);
+      }
+    }
+    if (!_onlyState(e.words)) continue;
     _Name? near(int by) {
       for (var k = i + by; k >= 0 && k < segment.length; k += by) {
         final n = segment[k];
@@ -927,6 +943,12 @@ class LineBook {
     final typed = foldText(text);
     var found = _found(typed);
     final plain = [for (final w in splitWords(typed)) singularWord(w)].join(' ');
+    final head = key.split(' ').last;
+    final headOnly = found.isEmpty &&
+        !_library.containsKey(key) &&
+        key != head &&
+        const {'khichdi', 'paratha'}.contains(head);
+    if (headOnly) return LineMatch(match(head).ids);
     if (found.isEmpty && plain != typed) found = _found(plain);
     if (found.isEmpty && key != plain) found = _found(key);
     if (found.isEmpty && plain.contains('vegetable')) found = _found(plain.replaceAll('vegetable', 'veg'));
