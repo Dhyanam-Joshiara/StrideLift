@@ -85,7 +85,7 @@ Asked for on 24 December 2026.
 | 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear | Being built |
 | 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming | Being built |
 | 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
-| 9 | Ideas that make people want to come back | Ready: I11 to I17 under [ideas](#ideas-waiting-for-a-decision), waiting for the owner |
+| 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time first, the others after points 2, 6 and 7, because they use those answers |
 | 10 | A better design | Drafts for the owner to pick from |
 
 ## Version 1.9.0: published
@@ -217,13 +217,13 @@ Found in other open source apps in December 2026 and checked against our code. T
 | I8 (picked for 1.10.0) | Period log | Periods and symptoms next to energy and training | Idea from drip | Medium | Very private. Optional, never shared, no fertility predictions |
 | I9 | Calcium and B12 | Shows likely gaps, useful for vegetarians. Iron and potassium can be tracked today | Idea from OpenNutriTracker | Large | Reliable numbers for Indian dishes are hard to find |
 | I10 | Bluetooth weighing scale | Step on the scale and the weight is logged | [openScale](https://github.com/oliexdev/openScale), GPL-3.0 | Large | Few people own one, and it cannot be tested without the scale |
-| I11 | Ready score | One number from 0 to 100 each morning from sleep, mood and recovery answers, with the reason and what to do today | Own idea, builds on today's advice card | Small | Must say "not enough yet" when data is missing |
-| I12 | What works for you | Own patterns: "After 7 hours of sleep you lift 6 percent more" | Own idea | Medium | Needs weeks of data, and is never a proof |
-| I13 | Goal date | "At this pace you bench 60 kg in about 5 weeks", also for 5 km and body weight | Own idea | Medium | A range, never a promise. Hidden for people with hidden numbers |
-| I14 | Beat your last time | Your last workout or run goes along live: 2 reps ahead, 40 m behind | Own idea | Medium | Off on tired or painful days |
-| I15 | Three small missions a week | Made from what is missing: "Train the upper chest", "Sleep 7 hours twice" | Own idea, builds on challenges | Medium | Always reachable, no loss when missed |
-| I16 | Levels for showing up | Points for coming back, not for lifting heavy, so beginners can win too | Own idea, next to the medals | Medium | Could feel like too much with medals and streaks |
-| I17 | Evening minute | One page closes the day: mood, water, missing meal, plan for tomorrow | Own idea | Small | One quiet reminder at most |
+| I11 (picked for 1.10.0) | Ready score | One number from 0 to 100 each morning from sleep, mood and recovery answers, with the reason and what to do today | Own idea, builds on today's advice card | Small | Must say "not enough yet" when data is missing |
+| I12 (picked for 1.10.0) | What works for you | Own patterns: "After 7 hours of sleep you lift 6 percent more" | Own idea | Medium | Needs weeks of data, and is never a proof |
+| I13 (picked for 1.10.0) | Goal date | "At this pace you bench 60 kg in about 5 weeks", also for 5 km and body weight | Own idea | Medium | A range, never a promise. Hidden for people with hidden numbers |
+| I14 (picked for 1.10.0) | Beat your last time | Your last workout or run goes along live: 2 reps ahead, 40 m behind | Own idea | Medium | Off on tired or painful days |
+| I15 (picked for 1.10.0) | Three small missions a week | Made from what is missing: "Train the upper chest", "Sleep 7 hours twice" | Own idea, builds on challenges | Medium | Always reachable, no loss when missed |
+| I16 (picked for 1.10.0) | Levels for showing up | Points for coming back, not for lifting heavy, so beginners can win too | Own idea, next to the medals | Medium | Could feel like too much with medals and streaks |
+| I17 (picked for 1.10.0) | Evening minute | One page closes the day: mood, water, missing meal, plan for tomorrow | Own idea | Small | One quiet reminder at most |
 
 Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://github.com/LiamMorrow/LiftLog), [wger](https://github.com/wger-project/flutter)), sleep recording with the microphone, and AI photo logging that needs a paid key.
 
