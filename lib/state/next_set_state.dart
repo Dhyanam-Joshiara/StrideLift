@@ -96,7 +96,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
       feltTired: (sleepOn(today) == null ? mood?.feltTired : mood?.feltTiredAwake) ?? false,
       muscle: daysSinceTrained()[muscle] == null ? null : muscleRecovery()[muscle],
       daysSinceMuscle: daysSinceTrained()[muscle],
-      legLoad: muscleFamily(muscle) == 'legs' ? enduranceLegLoad() : 0,
+      legLoad: muscleFamily(muscle) == 'legs' && saidFor(muscle) == null ? enduranceLegLoad() : 0,
       weightPct: eating || !showWeight ? null : weightPaceSince(shiftDays(today, -21))?.pctPerWeek,
       ateShare: eating || (energyPlan?.habits ?? false) ? null : _ateShare(yesterday),
       sick: days.take(3).contains('sick') || (mood?.feltSick ?? false),

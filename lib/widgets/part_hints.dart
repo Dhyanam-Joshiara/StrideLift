@@ -35,12 +35,21 @@ String joinParts(List<MusclePart> parts) {
   return t.partAnd(heads.take(heads.length - 1).join(', '), heads.last);
 }
 
-String partLine(PartOffer offer) {
+String partLine(PartOffer offer, {bool plan = false}) {
   final gap = offer.gap;
-  final at = offer.swapAt;
-  if (at != null) {
-    final same = gap.repeated.map(fit.exerciseById).nonNulls.map((e) => mainPart(fit.sharesOf(e))).nonNulls.first;
-    return t.partHintSwap(gap.repeated.length, partName(same), partName(gap.missing));
+  if (offer.repeat case final r?) {
+    final missing = partName(r.missing);
+    final many = r.missing == MusclePart.glutes ? 2 : 1;
+    final first = plan ? t.partRepeatPlan('n${r.count}', partName(r.part)) : t.partRepeat('n${r.count}', partName(r.part));
+    final last = offer.last;
+    final rest = last != null
+        ? t.partHadLast(many, missing, t.weekdayInline(last.weekday))
+        : switch (r.need) {
+            PartNeed.none => plan ? t.partPlanNone(many, missing) : t.partHadNone(missing),
+            PartNeed.little => t.partHadLittle(missing),
+            PartNeed.helped => t.partHadHelp(missing),
+          };
+    return '$first $rest';
   }
   final done = gap.done.take(2).toList();
   return t.partHintAdd(done.length == 1 && done.first != MusclePart.glutes ? 1 : 2, _upper(joinParts(done)), partName(gap.missing));
@@ -51,25 +60,110 @@ void _never(BuildContext context) {
   showNotchToast(context, t.partOffToast, icon: PhosphorIconsRegular.bellSlash, accent: context.gc.accent);
 }
 
+typedef PartAsk = ({
+  PartOffer? Function() offer,
+  Exercise? Function(PartOffer) from,
+  void Function(PartOffer, Exercise, bool add) take,
+  void Function(PartOffer) refuse,
+  bool plan,
+});
+
+final PartAsk _inSession = (
+  offer: () => fit.partOffer,
+  from: (o) => fit.exerciseById(fit.session?.exercises.elementAtOrNull(o.swapAt ?? 9999)?.id ?? ''),
+  take: (o, e, add) => fit.takePart(o, e, add: add),
+  refuse: fit.refuseParts,
+  plan: false,
+);
+
+final PartAsk _whenAdding = (
+  offer: () => fit.partOfferWhenAdding,
+  from: (_) => null,
+  take: (o, e, add) => fit.takePart(o, e, add: add),
+  refuse: fit.refuseParts,
+  plan: false,
+);
+
+final PartAsk _inPicks = (
+  offer: () => fit.partOfferForPicks,
+  from: (o) => fit.exerciseById(fit.sessionPicks.elementAtOrNull(o.swapAt ?? 9999) ?? ''),
+  take: (o, e, add) => fit.takePartInPicks(o, e, add: add),
+  refuse: fit.refuseParts,
+  plan: false,
+);
+
+PartAsk _inRoutine(String id) => (
+      offer: () => switch (fit.routineById(id)) { final r? => fit.partOfferForRoutine(r), null => null },
+      from: (o) => fit.routineExercises(fit.routineById(id)!).elementAtOrNull(o.swapAt ?? 9999),
+      take: (o, e, add) => fit.takePartInRoutine(fit.routineById(id)!, o, e, add: add),
+      refuse: (o) => fit.refusePartInRoutine(fit.routineById(id)!, o),
+      plan: true,
+    );
+
+class PartPlanLine extends StatelessWidget {
+  const PartPlanLine({super.key, this.routineId, this.color, this.padding = EdgeInsets.zero});
+
+  final String? routineId;
+  final Color? color;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: fit,
+        builder: (context, _) {
+          final ask = routineId == null ? _inPicks : _inRoutine(routineId!);
+          final offer = ask.offer();
+          if (offer == null) return const SizedBox.shrink();
+          return Padding(padding: padding, child: _slim(context, ask, offer, color));
+        },
+      );
+}
+
+Widget _slim(BuildContext context, PartAsk ask, PartOffer offer, Color? color) => SlimRow(
+      icon: PhosphorIconsRegular.target,
+      text: partLine(offer, plan: ask.plan),
+      lines: 6,
+      color: color,
+      onTap: () => _showPartSheet(context, ask, offer),
+    );
+
+void _showPartSheet(BuildContext context, PartAsk ask, PartOffer offer) => showAppSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (sheet) => AppSheet(children: [
+        SheetTitle(t.partSheetTitle, subtitle: partLine(offer, plan: ask.plan)),
+        const SizedBox(height: 18),
+        _PartBody(ask: ask, offer: offer, onDone: () => Navigator.pop(sheet)),
+      ]),
+    );
+
 class PartHint extends StatelessWidget {
-  const PartHint({super.key, this.adding = false, this.onTaken});
+  const PartHint({super.key, this.adding = false, this.slim = false, this.flat = false, this.padding = EdgeInsets.zero, this.onTaken});
 
   final bool adding;
+  final bool slim;
+  final bool flat;
+  final EdgeInsets padding;
   final VoidCallback? onTaken;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: fit,
         builder: (context, _) {
-          final offer = adding ? fit.partOfferWhenAdding : (_weightSpeaks ? null : fit.partOffer);
+          final ask = adding ? _whenAdding : _inSession;
+          final offer = !adding && _weightSpeaks ? null : ask.offer();
+          final box = offer == null
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: padding,
+                  child: slim
+                      ? _slim(context, ask, offer, flat ? context.gc.bgRaised2 : null)
+                      : _card(context, ask, offer),
+                );
+          if (MediaQuery.disableAnimationsOf(context)) return box;
           return AnimatedSize(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            alignment: Alignment.topCenter,
-            child: offer == null
-                ? const SizedBox(width: double.infinity)
-                : Padding(padding: EdgeInsets.only(bottom: adding ? 14 : 12), child: _card(context, offer)),
-          );
+              duration: const Duration(milliseconds: 220), curve: Curves.easeOutCubic, alignment: Alignment.topCenter, child: box);
         },
       );
 
@@ -79,52 +173,83 @@ class PartHint extends StatelessWidget {
     return WeightHintCard.shows(s.currentIndex.clamp(0, s.exercises.length - 1));
   }
 
-  Widget _card(BuildContext context, PartOffer offer) {
+  Widget _card(BuildContext context, PartAsk ask, PartOffer offer) => SoftCard(
+        radius: 14,
+        color: adding || flat ? context.gc.bgRaised2 : null,
+        padding: const EdgeInsets.fromLTRB(16, 14, 12, 4),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _Line(icon: PhosphorIconsRegular.target, text: partLine(offer, plan: ask.plan)),
+          SizedBox(height: ask.from(offer) == null ? 10 : 2),
+          _PartBody(ask: ask, offer: offer, brief: !adding, onDone: onTaken),
+        ]),
+      );
+}
+
+class _PartBody extends StatelessWidget {
+  const _PartBody({required this.ask, required this.offer, this.brief = false, this.onDone});
+
+  final PartAsk ask;
+  final PartOffer offer;
+  final bool brief;
+  final VoidCallback? onDone;
+
+  @override
+  Widget build(BuildContext context) {
     final gc = context.gc;
-    final swap = offer.swapAt != null;
-    final from = swap ? fit.session?.exercises.elementAtOrNull(offer.swapAt!) : null;
-    return SoftCard(
-      radius: 14,
-      color: adding ? gc.bgRaised2 : null,
-      padding: const EdgeInsets.fromLTRB(16, 14, 12, 4),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _Line(icon: swap ? PhosphorIconsRegular.arrowsLeftRight : PhosphorIconsRegular.target, text: partLine(offer)),
-        if (from != null)
-          Padding(
-            padding: const EdgeInsets.only(left: 28, top: 2),
-            child: Text(t.partSwapFrom(t.catalogName(from.id, from.name)),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-          ),
-        const SizedBox(height: 10),
-        for (final e in offer.picks)
-          _PartPick(
-            ex: e,
-            detail: swap ? t.equipment(e.equipment) : t.partSetsMin(offer.sets, offer.minutes),
-            action: swap ? t.partSwap : t.partAdd,
-            onTap: () {
-              HapticFeedback.mediumImpact();
-              fit.takePart(offer, e);
-              onTaken?.call();
-            },
-          ),
-        _Refuse(onNever: () => _never(context)),
-      ]),
-    );
+    final from = ask.from(offer);
+    void take(Exercise e, {bool add = false}) {
+      HapticFeedback.mediumImpact();
+      ask.take(offer, e, add);
+      onDone?.call();
+    }
+
+    final links = [
+      if (from != null && !brief) LinkButton(t.partAddInstead, onTap: () => take(offer.picks.first, add: true), size: 12.5),
+      LinkButton(t.partNotNow, onTap: () {
+        ask.refuse(offer);
+        if (!brief) onDone?.call();
+      }, size: 12.5),
+      if (brief)
+        LinkButton(t.partSee, onTap: () => _showPartSheet(context, ask, offer), size: 12.5)
+      else
+        LinkButton(t.partNever, onTap: () {
+          _never(context);
+          onDone?.call();
+        }, size: 12.5, color: gc.textSecondary),
+    ];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (from != null)
+        Padding(
+          padding: EdgeInsets.only(left: brief ? 28 : 0, bottom: 10),
+          child: Text(t.partSwapFrom(exerciseName(from)),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+        ),
+      for (final e in brief ? offer.picks.take(1) : offer.picks)
+        _PartPick(
+          ex: e,
+          brief: brief,
+          detail: from != null || ask.plan ? t.equipment(e.equipment) : t.partSetsMin(offer.sets, offer.minutes),
+          action: from != null ? t.partSwap : t.partAdd,
+          onTap: () => take(e),
+        ),
+      Wrap(alignment: WrapAlignment.spaceBetween, children: links),
+    ]);
   }
 }
 
 class _Refuse extends StatelessWidget {
-  const _Refuse({required this.onNever});
+  const _Refuse({required this.onNever, required this.onNo});
 
   final VoidCallback onNever;
+  final VoidCallback onNo;
 
   @override
   Widget build(BuildContext context) => Wrap(
         alignment: WrapAlignment.spaceBetween,
         children: [
-          LinkButton(t.partNotNow, onTap: fit.refuseParts, size: 12.5),
+          LinkButton(t.partNotNow, onTap: onNo, size: 12.5),
           LinkButton(t.partNever, onTap: onNever, size: 12.5, color: context.gc.textSecondary),
         ],
       );
@@ -148,9 +273,10 @@ class _Line extends StatelessWidget {
 }
 
 class _PartPick extends StatelessWidget {
-  const _PartPick({required this.ex, required this.detail, required this.action, required this.onTap});
+  const _PartPick({required this.ex, required this.detail, required this.action, required this.onTap, this.brief = false});
 
   final Exercise ex;
+  final bool brief;
   final String detail;
   final String action;
   final VoidCallback onTap;
@@ -178,7 +304,7 @@ class _PartPick extends StatelessWidget {
                 style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text, height: 1.2)),
             const SizedBox(height: 2),
             Text(detail, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
-            Semantics(
+            if (!brief) Semantics(
               button: true,
               label: t.a11yHowTo(name),
               excludeSemantics: true,
@@ -278,7 +404,7 @@ class PartNextCard extends StatelessWidget {
                     child: LinkButton(t.partUndo, onTap: () => fit.dropNextPart(saved.id), size: 12.5),
                   ),
                 ] else ...[
-                  _Line(icon: PhosphorIconsRegular.target, text: t.partNextBody(partName(offer!.gap.missing))),
+                  _Line(icon: PhosphorIconsRegular.target, text: offer!.repeat == null ? t.partNextBody(partName(offer.gap.missing)) : partLine(offer)),
                   const SizedBox(height: 10),
                   _PartPick(
                     ex: e,
@@ -289,7 +415,7 @@ class PartNextCard extends StatelessWidget {
                       fit.savePartForNext(offer, e);
                     },
                   ),
-                  _Refuse(onNever: () => _never(context)),
+                  _Refuse(onNever: () => _never(context), onNo: () => fit.refuseParts(offer)),
                 ],
               ]),
             ),

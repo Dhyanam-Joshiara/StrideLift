@@ -1960,6 +1960,66 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String partRepeat(String count, String same) {
+    String _temp0 = intl.Intl.selectLogic(count, {
+      'n3': 'Three',
+      'n4': 'Four',
+      'n5': 'Five',
+      'n6': 'Six',
+      'other': 'Several',
+    });
+    return '$_temp0 exercises for the $same today.';
+  }
+
+  @override
+  String partRepeatPlan(String count, String same) {
+    String _temp0 = intl.Intl.selectLogic(count, {
+      'n3': 'Three',
+      'n4': 'Four',
+      'n5': 'Five',
+      'n6': 'Six',
+      'other': 'Several',
+    });
+    return '$_temp0 exercises for the $same.';
+  }
+
+  @override
+  String partHadNone(String missing) {
+    return 'The $missing had none yet.';
+  }
+
+  @override
+  String partHadLittle(String missing) {
+    return 'The $missing got only a little.';
+  }
+
+  @override
+  String partHadHelp(String missing) {
+    return 'The $missing only helped.';
+  }
+
+  @override
+  String partHadLast(int count, String missing, String day) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'were', one: 'was');
+    return 'The $missing $_temp0 last on $day.';
+  }
+
+  @override
+  String partPlanNone(int count, String missing) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'have', one: 'has');
+    return 'The $missing $_temp0 none.';
+  }
+
+  @override
+  String get partAddInstead => 'Add, keep all';
+
+  @override
+  String get partSee => 'See exercises';
+
+  @override
+  String get partSheetTitle => 'Another part?';
+
+  @override
   String partHintSwap(int count, String same, String missing) {
     return '$count exercises work the $same. Swap one for the $missing?';
   }
@@ -4642,8 +4702,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryFresh => 'Fresh';
 
   @override
-  String get recoveryHint =>
-      'Tap a muscle to see how recovered it is. Recent sets weigh more, and harder ones (by RPE) more still.';
+  String get recoveryHint => 'Tap a muscle to see how it is doing, or to say how it feels.';
 
   @override
   String recoveryPct(int pct) {
@@ -12998,7 +13057,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoverySpeedTitle => 'Your recovery';
 
   @override
-  String get recoverySpeedHint => 'If the map says a muscle is ready and it still feels sore, pick Slow.';
+  String get recoverySpeedHint =>
+      'This is where the estimate starts. Your answers fine-tune it for each muscle.';
 
   @override
   String get recoverySpeedLabel => 'How fast you recover';
@@ -13014,7 +13074,152 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryHowItWorks =>
-      'It counts every set with its reps, how heavy it was for you (compared with your best on that exercise) and the effort you log: a set to failure tires more than one with 3 reps in reserve, and a long session takes longer to clear.';
+      'Your answer counts most. When you say how a muscle feels, the chart starts from there and goes up again with time. A new workout for that muscle makes it an estimate again.\n\nWithout an answer the app estimates: the more sets, the harder and the more recent, the less recovered. It cannot feel what you feel.\n\nFrom several answers it slowly learns how fast each of your muscles recovers. One unusual day changes little.\n\nSoreness is only a hint. You decide if you train.';
+
+  @override
+  String soreAskOne(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'chest': 'How does your chest feel today?',
+      'back': 'How does your back feel today?',
+      'shoulders': 'How do your shoulders feel today?',
+      'arms': 'How do your arms feel today?',
+      'core': 'How does your belly feel today?',
+      'other': 'How do your legs feel today?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String soreAskMany(String groups) {
+    return 'How do your $groups feel today?';
+  }
+
+  @override
+  String soreGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'chest': 'chest',
+      'back': 'back',
+      'shoulders': 'shoulders',
+      'arms': 'arms',
+      'core': 'belly',
+      'other': 'legs',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String soreAskMuscle(String muscle) {
+    return 'How does it feel today: $muscle?';
+  }
+
+  @override
+  String get soreAfterOne => 'One day after your workout';
+
+  @override
+  String get soreAfterTwo => 'Two days after your workout';
+
+  @override
+  String get soreAll => 'All';
+
+  @override
+  String get soreFresh => 'Fresh';
+
+  @override
+  String get soreLittle => 'A little sore';
+
+  @override
+  String get soreSore => 'Sore';
+
+  @override
+  String get soreVery => 'Very sore';
+
+  @override
+  String get soreSkip => 'Skip';
+
+  @override
+  String get sorePain => 'It hurts, not muscle soreness';
+
+  @override
+  String get soreSaved => 'Saved. The recovery chart uses it.';
+
+  @override
+  String soreYouSaidToday(String word) {
+    return 'You said today: $word';
+  }
+
+  @override
+  String soreYouSaidOn(String day, String word) {
+    return 'You said on $day: $word';
+  }
+
+  @override
+  String get soreYouSaidShort => 'You said';
+
+  @override
+  String get soreEstimate => 'Estimate';
+
+  @override
+  String get soreEstimateWhy => 'Estimated from your last workouts. You have not said how it feels.';
+
+  @override
+  String get soreEstimateRest => 'Estimate: no workout for it in the last days.';
+
+  @override
+  String get soreKnownNone => 'All of it is an estimate. You have not said how you feel.';
+
+  @override
+  String soreKnownSome(int n, int total) {
+    return '$n of $total worked muscles from your answers, the rest is an estimate.';
+  }
+
+  @override
+  String soreKnownAll(int total) {
+    return 'From your answers for all $total worked muscles.';
+  }
+
+  @override
+  String get soreTell => 'How does it feel?';
+
+  @override
+  String get soreChange => 'Change';
+
+  @override
+  String get soreAskSetting => 'Ask how my muscles feel';
+
+  @override
+  String get soreAskSettingHint => 'One question on the first and second day after a workout';
+
+  @override
+  String get soreRemind => 'Remind me to answer';
+
+  @override
+  String get soreRemindHint => 'A quiet notification at 10 in the morning, only on those days';
+
+  @override
+  String get soreNoteTitle => 'How do your muscles feel?';
+
+  @override
+  String get soreNoteBody => 'One tap keeps your recovery chart right.';
+
+  @override
+  String soreLearned(String list) {
+    return 'Learned from your answers: $list';
+  }
+
+  @override
+  String soreLearnedSlow(String muscle) {
+    return '$muscle slower';
+  }
+
+  @override
+  String soreLearnedFast(String muscle) {
+    return '$muscle faster';
+  }
+
+  @override
+  String factMuscleSaid(String muscle) {
+    return 'You said it is sore: $muscle.';
+  }
 
   @override
   String get trendChange => 'Change in this period';

@@ -303,7 +303,7 @@ void main() {
       _tick(0, 1);
       final offer = fit.partOffer!;
       expect(offer.swapAt, 2);
-      expect(partLine(offer), '3 exercises work the middle chest. Swap one for the upper chest?');
+      expect(partLine(offer), 'Three exercises for the middle chest today. The upper chest had none yet.');
       fit.takePart(offer, offer.picks.first);
       expect(fit.session!.exercises, hasLength(3));
       expect(fit.session!.exercises.first.sets.every((s) => s.done), isTrue);
@@ -399,11 +399,19 @@ void main() {
       }
 
       await settle();
-      expect(find.text(t.partNotNow), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text(partLine(fit.partOffer!)));
+      if (find.text(t.partNotNow).evaluate().isEmpty) {
+        await tester.tap(find.text(partLine(fit.partOffer!)));
+      } else {
+        await tester.tap(find.text(t.partSee));
+      }
+      await settle();
+      expect(find.text(t.partNotNow), findsWidgets);
       expect(find.text(t.partHow), findsWidgets);
       expect(tester.takeException(), isNull);
-      await tester.ensureVisible(find.text(t.partNotNow));
-      await tester.tap(find.text(t.partNotNow));
+      await tester.ensureVisible(find.text(t.partNotNow).last);
+      await tester.tap(find.text(t.partNotNow).last);
       await settle();
       expect(find.text(t.partNotNow), findsNothing);
       fit.saveAndExit();

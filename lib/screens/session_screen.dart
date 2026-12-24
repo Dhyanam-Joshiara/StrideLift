@@ -377,7 +377,9 @@ class SessionScreen extends StatelessWidget {
     final fixed = room - 236 - 72 * scale - rows - extra - (coach ? 52 * scale : 0);
     final pain = ex != null && fit.hintFor(exIdx)?.kind == AdviceKind.pain;
     final slim = tight || fixed - notes * 56 * scale < (pain ? 80 : 118) * scale;
-    final free = fixed - (hint ? 150 * scale : 0);
+    final part = !locked && ex != null && !WeightHintCard.shows(exIdx) && fit.partOffer != null;
+    final partSlim = tight || fixed - (hint ? 52 * scale : 0) < 150 * scale;
+    final free = fixed - (hint ? 150 * scale : 0) - (part ? (partSlim ? 60 : 170) * scale : 0);
     final demo = ex == null
         ? 'off'
         : fit.demoSize == 'large' && free < 100
@@ -431,6 +433,7 @@ class SessionScreen extends StatelessWidget {
                 SizedBox(height: slim ? 8 : 12),
                 WeightHintCard(exIdx, key: ValueKey('hint-${ex.id}'), slim: slim),
               ],
+              if (!locked) PartHint(slim: partSlim, padding: EdgeInsets.only(top: slim ? 8 : 12)),
               if (demo == 'large') ...[
                 const SizedBox(height: 12),
                 picture(free.clamp(100, 170)),
@@ -492,7 +495,6 @@ class SessionScreen extends StatelessWidget {
           topRow,
         ],
         const SizedBox(height: 16),
-        const PartHint(),
         _guard(
           locked,
           Row(
@@ -567,7 +569,6 @@ class SessionScreen extends StatelessWidget {
           SizedBox(height: s.exercises[i].linkedNext && i < s.exercises.length - 1 ? 4 : 12),
         ],
         const SizedBox(height: 6),
-        const PartHint(),
         _guard(
           locked,
           GhostButton(
@@ -725,6 +726,8 @@ class SessionScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
               child: WeightHintCard(i, key: ValueKey('hint-${ex.id}'), flat: true, slim: slim),
             ),
+          if (!locked && _hintSpot(s) == i)
+            PartHint(slim: true, flat: true, padding: const EdgeInsets.fromLTRB(8, 8, 8, 0)),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),

@@ -7,6 +7,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
+import '../models/exercise.dart' show kMuscles;
 import '../models/progress_shot.dart';
 import '../models/exercise.dart' show exerciseName;
 import '../models/workout.dart';
@@ -40,7 +41,9 @@ import '../widgets/part_hints.dart';
 import '../widgets/nutrition_art.dart' show ValueLineChart;
 import '../widgets/rolling_text.dart';
 import '../widgets/ruler_picker.dart';
+import '../widgets/recovery_hatch.dart';
 import '../widgets/set_kind.dart';
+import '../widgets/soreness_card.dart';
 import '../widgets/strength_level_card.dart';
 import '../widgets/tour_target.dart';
 import '../widgets/ui_kit.dart';
@@ -1537,6 +1540,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
   int _days = 7;
   String? _focus;
   bool _list = false;
+  String? _tell;
 
   void _setDays(int d) => setState(() {
         _days = d;
@@ -1847,6 +1851,9 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
   Widget _recoveryCard(GymColors gc) {
     final recovery = fit.muscleRecovery();
     final overall = fit.overallRecovery();
+    final worked = fit.workedMuscles();
+    final said = {for (final m in kMuscles) if (fit.saidFor(m.id) != null) m.id};
+    final both = worked.union(said).length;
     final tired = fit.stillRecovering();
     final focus = _focus;
     return SoftCard(
@@ -1857,6 +1864,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         children: [
           _header(gc),
           const SizedBox(height: 14),
+          const SorenessCard(flat: true, padding: EdgeInsets.only(bottom: 16)),
           Row(children: [
             SizedBox(
               width: 46,
@@ -1886,6 +1894,16 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.s(12, color: gc.textSecondary)),
+                  if (both > 0) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                        said.isEmpty
+                            ? t.soreKnownNone
+                            : said.length >= both
+                                ? t.soreKnownAll(both)
+                                : t.soreKnownSome(said.length, both),
+                        style: AppTheme.s(12, color: gc.textSecondary, height: 1.3)),
+                  ],
                 ],
               ),
             ),
@@ -1893,6 +1911,8 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
           const SizedBox(height: 16),
           BodyRecoveryMap(
             recovery: recovery,
+            said: said,
+            worked: worked,
             focus: focus,
             onTap: (id) => setState(() => _focus = focus == id ? null : id),
           ),
@@ -1915,6 +1935,15 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
             const SizedBox(width: 8),
             Text(t.recoveryFresh, style: AppTheme.s(11, color: gc.textTertiary)),
           ]),
+          const SizedBox(height: 10),
+          Wrap(spacing: 18, runSpacing: 6, children: [
+            for (final (label, hatched) in [(t.soreYouSaidShort, false), (t.soreEstimate, true)])
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                HatchSwatch(color: hatched ? estimateColor(gc, 0.5) : recoveryColor(gc, 0.5), hatched: hatched),
+                const SizedBox(width: 7),
+                Text(label, style: AppTheme.s(11.5, color: gc.textSecondary)),
+              ]),
+          ]),
           const SizedBox(height: 14),
           AnimatedSize(
             duration: const Duration(milliseconds: 260),
@@ -1934,6 +1963,8 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
   }
 
   Widget _recoveryReadout(GymColors gc, String id, double value) {
+    final answer = fit.saidFor(id);
+    final asking = _tell == id || answer == null && fit.workedMuscles().contains(id);
     final toMid = value < 0.5 ? fit.hoursUntilRecovery(id, 0.5) : null;
     final toReady = value < 0.8 ? fit.hoursUntilRecovery(id, 0.8) : null;
     final (label, color) = value < 0.5
@@ -1944,14 +1975,17 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     String when(int h) => h < 48 ? '$h h' : '${(h / 24).round()} ${t.unitDays}';
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
-        Text(t.muscle(id), style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-        const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(100)),
-          child: Text(label, style: AppTheme.f(11, weight: FontWeight.w700, color: color)),
+        Expanded(
+          child: Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Text(t.muscle(id), style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(100)),
+              child: Text(label, style: AppTheme.f(11, weight: FontWeight.w700, color: color)),
+            ),
+          ]),
         ),
-        const Spacer(),
+        const SizedBox(width: 8),
         Text('${(value * 100).round()}%', style: AppTheme.d(20, weight: FontWeight.w800, color: gc.text)),
       ]),
       const SizedBox(height: 10),
@@ -2007,6 +2041,39 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         ),
         _browse(gc, id),
       ]),
+      const SizedBox(height: 4),
+      Row(children: [
+        Expanded(
+          child: Text(
+            answer != null
+                ? soreSaidLine(answer)
+                : fit.workedMuscles().contains(id)
+                    ? t.soreEstimateWhy
+                    : t.soreEstimateRest,
+            style: AppTheme.f(12.5, weight: FontWeight.w600, color: answer != null ? gc.text : gc.textSecondary, height: 1.35),
+          ),
+        ),
+        if (!asking) LinkButton(answer != null ? t.soreChange : t.soreTell, size: 12.5, onTap: () => setState(() => _tell = id)),
+      ]),
+      if (asking) ...[
+        const SizedBox(height: 10),
+        if (answer == null) ...[
+          Text(t.soreTell, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+          const SizedBox(height: 8),
+        ],
+        SorePick(
+          value: answer != null && dayOf(answer.at) == todayDate() ? answer.value : null,
+          onPick: (v) {
+            HapticFeedback.selectionClick();
+            fit.answerSoreness([id], v);
+            setState(() => _tell = null);
+          },
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: LinkButton(t.sorePain, size: 12.5, color: gc.textSecondary, onTap: () => fit.writePain([id])),
+        ),
+      ],
     ]);
   }
 

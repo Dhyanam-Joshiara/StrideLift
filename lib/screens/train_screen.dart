@@ -16,6 +16,7 @@ import '../widgets/exercise_preview.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/part_hints.dart';
 import '../widgets/ui_kit.dart';
 import 'exercises_screen.dart' show showCreateExerciseSheet;
 
@@ -83,7 +84,7 @@ class _TrainScreenState extends State<TrainScreen> {
               children: [
                 Positioned.fill(
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(20, 20, 20, review ? 112 : 12),
+                    padding: EdgeInsets.fromLTRB(20, 20, 20, review ? (fit.partOfferForPicks == null ? 112 : 180) : 12),
                     child: asking ? _trainedAsk(gc) : first && review ? _firstPlan(context, gc) : review ? _review(context, gc) : _select(context, gc),
                   ),
                 ),
@@ -177,12 +178,15 @@ class _TrainScreenState extends State<TrainScreen> {
     final n = fit.sessionPicks.length;
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 8, 20, 14 + MediaQuery.of(context).padding.bottom),
-      child: PrimaryButton(
-        label: n == 0 ? t.pickAnExercise : '${t.startCount(n)} · ${t.pdfMinutes(fit.trainMinutes).toUpperCase()}',
-        bg: n == 0 ? gc.bgRaised2 : gc.ember,
-        fg: n == 0 ? gc.textTertiary : gc.onEmber,
-        onTap: fit.startSession,
-      ),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        const PartPlanLine(padding: EdgeInsets.only(bottom: 8)),
+        PrimaryButton(
+          label: n == 0 ? t.pickAnExercise : '${t.startCount(n)} · ${t.pdfMinutes(fit.trainMinutes).toUpperCase()}',
+          bg: n == 0 ? gc.bgRaised2 : gc.ember,
+          fg: n == 0 ? gc.textTertiary : gc.onEmber,
+          onTap: fit.startSession,
+        ),
+      ]),
     );
   }
 

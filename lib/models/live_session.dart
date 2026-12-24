@@ -129,6 +129,7 @@ class WorkoutSession {
   List<String> leftFrom = const [];
   int? energy;
   bool energySkipped = false;
+  bool partsNo = false;
   String? barNote;
   final Set<String> hintsDone = {};
   final Set<String> hintsUsed = {};
@@ -171,6 +172,7 @@ class WorkoutSession {
         if (leftFrom.isNotEmpty) 'lf': leftFrom,
         if (energy != null) 'en': energy,
         if (energySkipped) 'es': true,
+        if (partsNo) 'pn': true,
         if (barNote != null) 'bn': barNote,
         if (hintsDone.isNotEmpty) 'hd': hintsDone.toList(),
         if (hintsUsed.isNotEmpty) 'hu': hintsUsed.toList(),
@@ -200,6 +202,7 @@ class WorkoutSession {
     ..leftFrom = ((j['lf'] as List?) ?? const []).whereType<String>().toList()
     ..energy = (j['en'] as num?)?.toInt().clamp(1, 5)
     ..energySkipped = j['es'] == true
+    ..partsNo = j['pn'] == true
     ..barNote = j['bn'] as String?
     ..hintsDone.addAll(((j['hd'] as List?) ?? const []).whereType<String>())
     ..hintsUsed.addAll(((j['hu'] as List?) ?? const []).whereType<String>());

@@ -329,7 +329,7 @@ class PartGap {
 bool partShort(MusclePart part, Map<MusclePart, double> now, Map<MusclePart, double> week) =>
     (now[part] ?? 0) < kPartDone && (now[part] ?? 0) + (week[part] ?? 0) < kPartWeek;
 
-PartGap? partGap(List<PartWork> work, {Map<MusclePart, double> week = const {}}) {
+PartGap? partGap(List<PartWork> work, {Map<MusclePart, double> week = const {}, bool Function(MusclePart part)? otherDay}) {
   final counted = [for (final w in work) if (w.sets > 0 && w.shares.isNotEmpty) w];
   final now = partSets(counted);
   PartGap? best;
@@ -338,7 +338,7 @@ PartGap? partGap(List<PartWork> work, {Map<MusclePart, double> week = const {}})
   for (final g in trained) {
     final mine = [for (final w in counted) if (g.muscles.contains(w.primary)) w];
     if (mine.length < 2) continue;
-    final missing = [for (final p in g.parts) if (p.needed && partShort(p, now, week)) p]
+    final missing = [for (final p in g.parts) if (p.needed && partShort(p, now, week) && !(otherDay?.call(p) ?? false)) p]
       ..sort((a, b) => ((now[a] ?? 0) + (week[a] ?? 0)).compareTo((now[b] ?? 0) + (week[b] ?? 0)));
     final done = [for (final p in g.parts) if ((now[p] ?? 0) >= kPartDone) p];
     if (missing.isEmpty || done.isEmpty) continue;
@@ -372,4 +372,65 @@ T? pickForParts<T>(List<T> queue, PartShares Function(T) shares, {required Set<M
     if (mainParts(shares(e)).any(wanted.contains)) return e;
   }
   return queue.firstOrNull;
+}
+
+
+enum PartNeed { none, little, helped }
+
+class PartRepeat {
+  const PartRepeat({required this.part, required this.count, required this.ids, required this.missing, required this.need});
+
+  final MusclePart part;
+  final int count;
+  final List<String> ids;
+  final MusclePart missing;
+  final PartNeed need;
+}
+
+Map<MusclePart, List<String>> mainHits(Iterable<PartWork> work) {
+  final out = <MusclePart, List<String>>{};
+  for (final w in work) {
+    if (w.sets <= 0) continue;
+    final part = mainPart(w.shares);
+    if (part != null) (out[part] ??= []).add(w.id);
+  }
+  return out;
+}
+
+List<PartRepeat> partRepeats(
+  List<PartWork> today, {
+  Map<MusclePart, double> week = const {},
+  Set<MusclePart> mainLately = const {},
+  bool Function(MusclePart part)? elsewhere,
+  bool Function(MusclePart part)? otherDay,
+}) {
+  final hits = mainHits(today);
+  final now = partSets(today);
+  final mains = {for (final w in today) if (w.sets > 0) ...mainParts(w.shares)};
+  final often = [for (final e in hits.entries) if (e.value.length >= kPartRepeats) e]
+    ..sort((a, b) => b.value.length.compareTo(a.value.length));
+  final out = <PartRepeat>[];
+  for (final MapEntry(key: part, value: ids) in often) {
+    final found = <({MusclePart part, PartNeed need, int rank})>[];
+    for (final p in part.group.parts) {
+      if (!p.needed || p == part || (otherDay?.call(p) ?? false)) continue;
+      final own = p.muscle == part.muscle;
+      final sets = now[p] ?? 0;
+      if (sets < kPartDone) {
+        if (!own && (sets + (week[p] ?? 0) >= kPartWeek || (elsewhere?.call(p) ?? false))) continue;
+        found.add((part: p, need: sets > 0 ? PartNeed.little : PartNeed.none, rank: own ? 0 : 2));
+      } else if (own && !mains.contains(p) && !mainLately.contains(p)) {
+        found.add((part: p, need: PartNeed.helped, rank: 1));
+      }
+    }
+    found.sort((a, b) {
+      if (a.rank != b.rank) return a.rank.compareTo(b.rank);
+      final by = ((now[a.part] ?? 0) + (week[a.part] ?? 0)).compareTo((now[b.part] ?? 0) + (week[b.part] ?? 0));
+      return by != 0 ? by : a.part.index.compareTo(b.part.index);
+    });
+    for (final f in found) {
+      out.add(PartRepeat(part: part, count: ids.length, ids: ids, missing: f.part, need: f.need));
+    }
+  }
+  return out;
 }

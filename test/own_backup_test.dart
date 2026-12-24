@@ -127,6 +127,7 @@ const everything = <String, Object?>{
   'split': {'id': 'custom', 'w': {'2': {'m': ['chest']}}}, 'runPlan': {'id': 'plan', 'p': [[0, 300, 0, 0]], 'walk': true},
   'running': {'shoes': [{'id': 's1', 'n': 'Blue', 'u': ['road'], 'm': true}]}, 'health': {'w': true, 'hr': true},
   'reportsOff': ['monthly'], 'parts': {'share': true, 'off': true},
+  'soreness': {'a': [{'m': 'chest', 'at': '2026-05-02T09:00:00.000', 'v': 'sore', 'k': 1.2}], 'remind': true},
   'circuits': [{'id': 'c1', 'n': 'Core', 's': [{'e': 'EIeI8Vf', 'w': 30, 'r': 10}], 'rn': 3, 'rr': 60}],
 };
 

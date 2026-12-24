@@ -19,6 +19,7 @@ import '../widgets/glass.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/run_plan_parts.dart';
 import '../widgets/scroll_away.dart';
+import '../widgets/soreness_card.dart';
 import '../widgets/steps_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/today_cards.dart';
@@ -90,7 +91,8 @@ class HomeScreen extends StatelessWidget {
       wraps.add(wrap);
     }
     if (hero) add(_cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9), (c) => FlowSlot(child: c));
-    if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(child: c));
+    if (soreCardDue) add(const SorenessCard(), (c) => FlowSlot(child: c));
+    if (fit.photoDue && !soreCardDue) add(_photoNudge(gc), (c) => FlowSlot(child: c));
     if (raceCardDue) add(const RaceCard(), (c) => FlowSlot(child: c));
     for (final id in fit.homeOrderShown) {
       if (blocks[id] case final b? when b.isNotEmpty) {
@@ -150,7 +152,8 @@ class HomeScreen extends StatelessWidget {
       if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true)
         TourTarget('today',
             child: ScrollAway(radius: 16, child: _cap(_hero(context, gc), 9, radius: 16, from: 0.5, depth: 0.9))),
-      if (fit.photoDue) _away(_photoNudge(gc)),
+      if (soreCardDue) _away(const SorenessCard()),
+      if (fit.photoDue && !soreCardDue) _away(_photoNudge(gc)),
       if (raceCardDue) _away(const RaceCard()),
     ];
     final calendarFirst = fit.homeOrderShown.first == 'weekdays';

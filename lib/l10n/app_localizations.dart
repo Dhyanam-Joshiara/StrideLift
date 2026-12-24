@@ -3470,6 +3470,66 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{{done} is done.} other{{done} are done.}} Add one for the {missing}?'**
   String partHintAdd(int count, String done, String missing);
 
+  /// No description provided for @partRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, select, n3{Three} n4{Four} n5{Five} n6{Six} other{Several}} exercises for the {same} today.'**
+  String partRepeat(String count, String same);
+
+  /// No description provided for @partRepeatPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, select, n3{Three} n4{Four} n5{Five} n6{Six} other{Several}} exercises for the {same}.'**
+  String partRepeatPlan(String count, String same);
+
+  /// No description provided for @partHadNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The {missing} had none yet.'**
+  String partHadNone(String missing);
+
+  /// No description provided for @partHadLittle.
+  ///
+  /// In en, this message translates to:
+  /// **'The {missing} got only a little.'**
+  String partHadLittle(String missing);
+
+  /// No description provided for @partHadHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The {missing} only helped.'**
+  String partHadHelp(String missing);
+
+  /// No description provided for @partHadLast.
+  ///
+  /// In en, this message translates to:
+  /// **'The {missing} {count, plural, =1{was} other{were}} last on {day}.'**
+  String partHadLast(int count, String missing, String day);
+
+  /// No description provided for @partPlanNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The {missing} {count, plural, =1{has} other{have}} none.'**
+  String partPlanNone(int count, String missing);
+
+  /// No description provided for @partAddInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Add, keep all'**
+  String get partAddInstead;
+
+  /// No description provided for @partSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See exercises'**
+  String get partSee;
+
+  /// No description provided for @partSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Another part?'**
+  String get partSheetTitle;
+
   /// No description provided for @partHintSwap.
   ///
   /// In en, this message translates to:
@@ -7931,7 +7991,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap a muscle to see how recovered it is. Recent sets weigh more, and harder ones (by RPE) more still.'**
+  /// **'Tap a muscle to see how it is doing, or to say how it feels.'**
   String get recoveryHint;
 
   /// No description provided for @recoveryPct.
@@ -22307,7 +22367,7 @@ abstract class AppLocalizations {
   /// No description provided for @recoverySpeedHint.
   ///
   /// In en, this message translates to:
-  /// **'If the map says a muscle is ready and it still feels sore, pick Slow.'**
+  /// **'This is where the estimate starts. Your answers fine-tune it for each muscle.'**
   String get recoverySpeedHint;
 
   /// No description provided for @recoverySpeedLabel.
@@ -22337,8 +22397,218 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryHowItWorks.
   ///
   /// In en, this message translates to:
-  /// **'It counts every set with its reps, how heavy it was for you (compared with your best on that exercise) and the effort you log: a set to failure tires more than one with 3 reps in reserve, and a long session takes longer to clear.'**
+  /// **'Your answer counts most. When you say how a muscle feels, the chart starts from there and goes up again with time. A new workout for that muscle makes it an estimate again.\n\nWithout an answer the app estimates: the more sets, the harder and the more recent, the less recovered. It cannot feel what you feel.\n\nFrom several answers it slowly learns how fast each of your muscles recovers. One unusual day changes little.\n\nSoreness is only a hint. You decide if you train.'**
   String get recoveryHowItWorks;
+
+  /// No description provided for @soreAskOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, chest{How does your chest feel today?} back{How does your back feel today?} shoulders{How do your shoulders feel today?} arms{How do your arms feel today?} core{How does your belly feel today?} other{How do your legs feel today?}}'**
+  String soreAskOne(String group);
+
+  /// No description provided for @soreAskMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How do your {groups} feel today?'**
+  String soreAskMany(String groups);
+
+  /// No description provided for @soreGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, chest{chest} back{back} shoulders{shoulders} arms{arms} core{belly} other{legs}}'**
+  String soreGroup(String group);
+
+  /// No description provided for @soreAskMuscle.
+  ///
+  /// In en, this message translates to:
+  /// **'How does it feel today: {muscle}?'**
+  String soreAskMuscle(String muscle);
+
+  /// No description provided for @soreAfterOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One day after your workout'**
+  String get soreAfterOne;
+
+  /// No description provided for @soreAfterTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Two days after your workout'**
+  String get soreAfterTwo;
+
+  /// No description provided for @soreAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get soreAll;
+
+  /// No description provided for @soreFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh'**
+  String get soreFresh;
+
+  /// No description provided for @soreLittle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little sore'**
+  String get soreLittle;
+
+  /// No description provided for @soreSore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sore'**
+  String get soreSore;
+
+  /// No description provided for @soreVery.
+  ///
+  /// In en, this message translates to:
+  /// **'Very sore'**
+  String get soreVery;
+
+  /// No description provided for @soreSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get soreSkip;
+
+  /// No description provided for @sorePain.
+  ///
+  /// In en, this message translates to:
+  /// **'It hurts, not muscle soreness'**
+  String get sorePain;
+
+  /// No description provided for @soreSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The recovery chart uses it.'**
+  String get soreSaved;
+
+  /// No description provided for @soreYouSaidToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You said today: {word}'**
+  String soreYouSaidToday(String word);
+
+  /// No description provided for @soreYouSaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'You said on {day}: {word}'**
+  String soreYouSaidOn(String day, String word);
+
+  /// No description provided for @soreYouSaidShort.
+  ///
+  /// In en, this message translates to:
+  /// **'You said'**
+  String get soreYouSaidShort;
+
+  /// No description provided for @soreEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get soreEstimate;
+
+  /// No description provided for @soreEstimateWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from your last workouts. You have not said how it feels.'**
+  String get soreEstimateWhy;
+
+  /// No description provided for @soreEstimateRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate: no workout for it in the last days.'**
+  String get soreEstimateRest;
+
+  /// No description provided for @soreKnownNone.
+  ///
+  /// In en, this message translates to:
+  /// **'All of it is an estimate. You have not said how you feel.'**
+  String get soreKnownNone;
+
+  /// No description provided for @soreKnownSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} worked muscles from your answers, the rest is an estimate.'**
+  String soreKnownSome(int n, int total);
+
+  /// No description provided for @soreKnownAll.
+  ///
+  /// In en, this message translates to:
+  /// **'From your answers for all {total} worked muscles.'**
+  String soreKnownAll(int total);
+
+  /// No description provided for @soreTell.
+  ///
+  /// In en, this message translates to:
+  /// **'How does it feel?'**
+  String get soreTell;
+
+  /// No description provided for @soreChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get soreChange;
+
+  /// No description provided for @soreAskSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask how my muscles feel'**
+  String get soreAskSetting;
+
+  /// No description provided for @soreAskSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One question on the first and second day after a workout'**
+  String get soreAskSettingHint;
+
+  /// No description provided for @soreRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to answer'**
+  String get soreRemind;
+
+  /// No description provided for @soreRemindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet notification at 10 in the morning, only on those days'**
+  String get soreRemindHint;
+
+  /// No description provided for @soreNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do your muscles feel?'**
+  String get soreNoteTitle;
+
+  /// No description provided for @soreNoteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap keeps your recovery chart right.'**
+  String get soreNoteBody;
+
+  /// No description provided for @soreLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'Learned from your answers: {list}'**
+  String soreLearned(String list);
+
+  /// No description provided for @soreLearnedSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscle} slower'**
+  String soreLearnedSlow(String muscle);
+
+  /// No description provided for @soreLearnedFast.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscle} faster'**
+  String soreLearnedFast(String muscle);
+
+  /// No description provided for @factMuscleSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You said it is sore: {muscle}.'**
+  String factMuscleSaid(String muscle);
 
   /// No description provided for @trendChange.
   ///

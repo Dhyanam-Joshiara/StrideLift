@@ -207,36 +207,63 @@ class _MuscleRecoverySheet extends StatelessWidget {
 
     return ListenableBuilder(
       listenable: fit,
-      builder: (context, _) => Container(
-        padding: sheetPad(context),
-        decoration: sheetDecoration(gc),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SheetHandle(),
-            const SizedBox(height: 18),
-            SheetTitle(t.recoverySpeedTitle, subtitle: t.recoverySpeedHint),
-            const SizedBox(height: 22),
-            label(t.recoverySpeedLabel),
-            Align(alignment: AlignmentDirectional.centerStart, child: SegToggle([
-              for (final (i, name) in [t.recoverySpeedFast, t.recoverySpeedNormal, t.recoverySpeedSlow].indexed)
-                SegOption(name, fit.recoverySpeed == i, () => pick(() => fit.setRecoverySpeed(i))),
-            ])),
-            const SizedBox(height: 22),
-            label(t.effortSetting),
-            Align(alignment: AlignmentDirectional.centerStart, child: SegToggle([
-              SegOption(t.restOff, fit.effortMode.isEmpty, () => pick(() => fit.setEffortMode(''))),
-              SegOption('RPE', fit.effortMode == 'rpe', () => pick(() => fit.setEffortMode('rpe'))),
-              SegOption('RIR', fit.effortMode == 'rir', () => pick(() => fit.setEffortMode('rir'))),
-            ])),
-            const SizedBox(height: 16),
-            Text(t.recoveryHowItWorks, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.45)),
-            const SizedBox(height: 22),
-            PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop()),
-          ],
-        ),
-      ),
+      builder: (context, _) => AppSheet(children: [
+        SheetTitle(t.recoverySpeedTitle, subtitle: t.recoverySpeedHint),
+        const SizedBox(height: 22),
+        label(t.recoverySpeedLabel),
+        Align(alignment: AlignmentDirectional.centerStart, child: SegToggle([
+          for (final (i, name) in [t.recoverySpeedFast, t.recoverySpeedNormal, t.recoverySpeedSlow].indexed)
+            SegOption(name, fit.recoverySpeed == i, () => pick(() => fit.setRecoverySpeed(i))),
+        ])),
+        const SizedBox(height: 22),
+        label(t.effortSetting),
+        Align(alignment: AlignmentDirectional.centerStart, child: SegToggle([
+          SegOption(t.restOff, fit.effortMode.isEmpty, () => pick(() => fit.setEffortMode(''))),
+          SegOption('RPE', fit.effortMode == 'rpe', () => pick(() => fit.setEffortMode('rpe'))),
+          SegOption('RIR', fit.effortMode == 'rir', () => pick(() => fit.setEffortMode('rir'))),
+        ])),
+        const SizedBox(height: 10),
+        _switchRow(gc, t.soreAskSetting, t.soreAskSettingHint, fit.soreAsk, () => pick(() => fit.setSoreAsk(!fit.soreAsk))),
+        if (fit.soreReminderOffered)
+          _switchRow(gc, t.soreRemind, t.soreRemindHint, fit.soreRemind, () => pick(() => fit.setSoreRemind(!fit.soreRemind))),
+        if (_learned case final list when list.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(t.soreLearned(list.join(', ')), style: AppTheme.s(12.5, color: gc.text, height: 1.45)),
+        ],
+        const SizedBox(height: 16),
+        Text(t.recoveryHowItWorks, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.45)),
+        const SizedBox(height: 22),
+        PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop()),
+      ]),
     );
   }
+
+  static List<String> get _learned => [
+        for (final m in kMuscles)
+          if (fit.soreAnswers.where((a) => a.muscle == m.id && a.off != 1).length >= 3)
+            if (fit.soreSpeedOf(m.id) case final k when k > 1.1 || k < 0.91)
+              k > 1 ? t.soreLearnedSlow(t.muscle(m.id)) : t.soreLearnedFast(t.muscle(m.id)),
+      ];
+
+  Widget _switchRow(GymColors gc, String title, String hint, bool on, VoidCallback onTap) => Semantics(
+        toggled: on,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 60),
+            child: Row(children: [
+              Expanded(
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+                  const SizedBox(height: 2),
+                  Text(hint, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                ]),
+              ),
+              const SizedBox(width: 12),
+              TinySwitch(on: on),
+            ]),
+          ),
+        ),
+      );
 }

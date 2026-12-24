@@ -17,6 +17,7 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/glass.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/part_hints.dart';
 import '../widgets/progression_sheet.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/svg_icon.dart';
@@ -313,6 +314,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             child: Text(t.addFromList, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textTertiary)),
           )
         else ...[
+          PartPlanLine(routineId: routine.id, padding: const EdgeInsets.only(bottom: 12)),
           Text(t.setsPlannedHint, style: AppTheme.f(11, weight: FontWeight.w500, color: gc.textTertiary)),
           const SizedBox(height: 8),
         ],

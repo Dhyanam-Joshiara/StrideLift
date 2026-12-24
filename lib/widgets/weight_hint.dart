@@ -91,7 +91,7 @@ String hintFactText(String id, NextSetAdvice a, AdviceFact f) {
     AdviceFactKind.lowMood => t.factLowMood,
     AdviceFactKind.goodMood => t.factGoodMood,
     AdviceFactKind.feltTired => t.factFeltTired,
-    AdviceFactKind.muscleTired => t.factMuscleTired(muscle),
+    AdviceFactKind.muscleTired => fit.saidFor(fit.exerciseById(id)?.primary ?? '') != null ? t.factMuscleSaid(muscle) : t.factMuscleTired(muscle),
     AdviceFactKind.muscleRested => t.factMuscleRested(f.a.round(), muscle),
     AdviceFactKind.legsBusy => t.factLegsBusy,
     AdviceFactKind.losingFast => t.factLosingFast,
@@ -218,7 +218,7 @@ void useHintFrom(BuildContext context, int exIdx) {
 }
 
 class SlimRow extends StatelessWidget {
-  const SlimRow({super.key, required this.icon, required this.text, required this.onTap, this.tint, this.color, this.semantic, this.cell = false});
+  const SlimRow({super.key, required this.icon, required this.text, required this.onTap, this.tint, this.color, this.semantic, this.cell = false, this.lines = 2});
 
   final IconData icon;
   final String text;
@@ -226,6 +226,7 @@ class SlimRow extends StatelessWidget {
   final Color? tint;
   final Color? color;
   final bool cell;
+  final int lines;
   final VoidCallback onTap;
 
   @override
@@ -246,7 +247,7 @@ class SlimRow extends StatelessWidget {
           child: Row(children: [
             Icon(icon, size: 18, color: tint ?? gc.accent),
             SizedBox(width: cell ? 7 : 10),
-            Expanded(child: cell ? FitText(text, style: style) : Text(text, maxLines: 2, overflow: TextOverflow.ellipsis, style: style)),
+            Expanded(child: cell ? FitText(text, style: style) : Text(text, maxLines: lines, overflow: TextOverflow.ellipsis, style: style)),
             if (!cell) ...[
               const SizedBox(width: 6),
               Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),

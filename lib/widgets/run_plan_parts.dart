@@ -16,6 +16,7 @@ import '../theme/app_theme.dart';
 import 'dialogs.dart';
 import 'glass.dart';
 import 'motivation_sheet.dart' show nudgeAskDue;
+import 'soreness_card.dart' show soreCardDue;
 import 'route_view.dart' show routeClock;
 import 'split_names.dart' show sportName;
 import 'ui_kit.dart';
@@ -119,7 +120,7 @@ bool get raceCardDue {
   final race = fit.raceCard;
   if (race == null) return false;
   if (race.date == todayDate()) return true;
-  return !nudgeAskDue && !fit.photoDue && !RunTracker.instance.active;
+  return !nudgeAskDue && !fit.photoDue && !soreCardDue && !RunTracker.instance.active;
 }
 
 class RaceCard extends StatelessWidget {
