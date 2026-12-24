@@ -138,7 +138,7 @@ mixin CycleState on CareState {
     final today = cycleToday;
     for (final a in cycle.alerts(today: today, age: _cycleAge)) {
       final seen = _cycleSeen[a.name];
-      if (seen == null || cycleDays(seen, today) >= kNoteRestDays || seen.isAfter(today)) return a;
+      if (seen == null || cycleDays(seen, today) >= (a == CycleAlert.pregnantBleeding ? 1 : kNoteRestDays) || seen.isAfter(today)) return a;
     }
     return null;
   }

@@ -281,7 +281,9 @@ String cycleHeadline() {
   if (p == null) return t.cycTitle;
   final day = t.cycDay(cycleDays(p.start, today) + 1);
   final phase = log.phaseOn(today, today: today);
-  return phase == null ? day : '$day · ${cyclePhaseName(phase)}';
+  if (phase == null) return day;
+  final name = cyclePhaseName(phase);
+  return phase == CyclePhase.period ? '$day · $name' : '$day · $name, ${t.cycEstimated}';
 }
 
 class CycleHomeCard extends StatelessWidget {
