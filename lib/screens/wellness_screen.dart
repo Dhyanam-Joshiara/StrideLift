@@ -10,58 +10,21 @@ import '../models/wellness.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../widgets/dialogs.dart';
+import '../widgets/day_answers.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/log_sheet.dart' show showMoodSheet;
+import '../widgets/mood_face.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
 
-String moodWord(int v) => switch (v) {
-      1 => t.wellMood1,
-      2 => t.wellMood2,
-      3 => t.wellMood3,
-      4 => t.wellMood4,
-      _ => t.wellMood5,
-    };
+export '../widgets/day_answers.dart' show MoodPicker, moodWord, sleepWord, moodTagName, sleepTagName;
 
-String sleepWord(int v) => v == 2 ? t.sleepRatedBad : moodWord(v);
-
-IconData moodIcon(int v, {bool fill = false}) => switch (v) {
-      1 => fill ? PhosphorIconsFill.smileyXEyes : PhosphorIconsRegular.smileyXEyes,
-      2 => fill ? PhosphorIconsFill.smileySad : PhosphorIconsRegular.smileySad,
-      3 => fill ? PhosphorIconsFill.smileyMeh : PhosphorIconsRegular.smileyMeh,
-      4 => fill ? PhosphorIconsFill.smiley : PhosphorIconsRegular.smiley,
-      _ => fill ? PhosphorIconsFill.smileyWink : PhosphorIconsRegular.smileyWink,
-    };
-
-Color moodColor(GymColors gc, int v) => switch (v) {
-      1 => gc.danger,
-      2 => gc.warn,
-      3 => gc.brass,
-      4 => gc.info,
-      _ => gc.sage,
-    };
-
-String moodTagName(String id) => switch (id) {
-      'energised' => t.moodTagEnergised,
-      'calm' => t.moodTagCalm,
-      'focused' => t.moodTagFocused,
-      'stressed' => t.moodTagStressed,
-      'tired' => t.moodTagTired,
-      'sore' => t.moodTagSore,
-      'anxious' => t.moodTagAnxious,
-      _ => t.moodTagUnwell,
-    };
-
-String sleepTagName(String id) => switch (id) {
-      'woke' => t.sleepTagWoke,
-      'nightmares' => t.sleepTagNightmares,
-      'snoring' => t.sleepTagSnoring,
-      'screen' => t.sleepTagScreen,
-      'meal' => t.sleepTagMeal,
-      'alcohol' => t.sleepTagAlcohol,
-      _ => id,
+IconData moodIcon(int v) => switch (v) {
+      1 || 2 => PhosphorIconsRegular.smileySad,
+      3 => PhosphorIconsRegular.smileyMeh,
+      _ => PhosphorIconsRegular.smiley,
     };
 
 String hoursText(double hours) {
@@ -69,57 +32,13 @@ String hoursText(double hours) {
   return t.wellHours(m ~/ 60, m % 60);
 }
 
-class MoodPicker extends StatelessWidget {
-  const MoodPicker({super.key, required this.value, required this.onPick, this.word = moodWord});
-
-  final int? value;
-  final ValueChanged<int> onPick;
-  final String Function(int v) word;
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    return Row(children: [
-      for (var i = 1; i <= 5; i++)
-        Expanded(
-          child: Semantics(
-            button: true,
-            selected: value == i,
-            label: word(i),
-            child: Pressable(
-              scale: 0.88,
-              onTap: () {
-                HapticFeedback.selectionClick();
-                onPick(i);
-              },
-              child: SizedBox(
-                height: 62,
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(moodIcon(i, fill: value == i), size: 32, color: value == i ? moodColor(gc, i) : gc.textSecondary),
-                  const SizedBox(height: 4),
-                  ExcludeSemantics(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(word(i),
-                          maxLines: 1,
-                          style: AppTheme.f(11.5,
-                              weight: FontWeight.w700, color: value == i ? gc.text : gc.textSecondary)),
-                    ),
-                  ),
-                ]),
-              ),
-            ),
-          ),
-        ),
-    ]);
-  }
-}
-
 class WellnessScreen extends StatelessWidget {
   const WellnessScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final today = todayDate();
     final mood = fit.moodOn(today);
@@ -144,17 +63,20 @@ class WellnessScreen extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text(t.wellMoodAsk, style: heading),
                 const SizedBox(height: 10),
-                MoodPicker(value: mood?.value, onPick: (v) => fit.saveMood(v)),
+                DayAnswers(
+                  key: ValueKey(today),
+                  sleep: false,
+                  value: mood?.value,
+                  tags: mood?.tags ?? const [],
+                  onChange: (v, tags) => fit.saveMood(v!, tags: tags),
+                ),
                 if (mood != null) ...[
-                  const SizedBox(height: 12),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
-                    for (final tag in kMoodTags) _tag(gc, mood, tag),
-                  ]),
                   const SizedBox(height: 12),
                   _MoodNote(key: ValueKey(mood.id), entry: mood),
                 ],
               ]),
             ),
+            if (fit.heavyDays) ...[const SizedBox(height: 12), const HeavyDaysCard()],
             const SizedBox(height: 12),
             SoftCard(
               borderColor: Colors.transparent,
@@ -212,34 +134,46 @@ class WellnessScreen extends StatelessWidget {
                 child: Column(children: [for (final e in recent) _night(context, gc, e)]),
               ),
             ],
+            if (fit.moods.isNotEmpty) ...[
+              const SizedBox(height: 26),
+              Text(t.wellRecentMoods, style: heading),
+              const SizedBox(height: 10),
+              SoftCard(
+                borderColor: Colors.transparent,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                child: Column(children: [for (final m in fit.moods.reversed.take(30)) _mood(context, gc, m)]),
+              ),
+            ],
           ]),
         ),
       ),
     );
   }
 
-  Widget _tag(GymColors gc, MoodEntry mood, String tag) {
-    final on = mood.tags.contains(tag);
-    return Semantics(
-      button: true,
-      selected: on,
-      child: Pressable(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          fit.saveMood(mood.value, tags: on ? [for (final x in mood.tags) if (x != tag) x] : [...mood.tags, tag]);
-        },
-        child: Container(
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(color: on ? gc.accentSoft : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(moodTagName(tag),
-                style: AppTheme.f(13, weight: FontWeight.w700, color: on ? gc.accent : gc.textSecondary)),
-          ]),
+  Widget _mood(BuildContext context, GymColors gc, MoodEntry m) => Semantics(
+        button: true,
+        child: Pressable(
+          scale: 0.98,
+          onTap: () => showMoodSheet(context, m.day),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 11),
+            child: Row(children: [
+              MoodFace(m.value, size: 26),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(t.shortDate(m.day), style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                  const SizedBox(height: 2),
+                  Text(answersText(m.value, m.tags, sleep: false),
+                      style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
+            ]),
+          ),
         ),
-      ),
-    );
-  }
+      );
 
   Widget _night(BuildContext context, GymColors gc, SleepEntry e) {
     String at(DateTime d) => TimeOfDay.fromDateTime(d).format(context);
@@ -249,6 +183,8 @@ class WellnessScreen extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 11),
         child: Row(children: [
+          if (e.quality case final q?) MoodFace(q, size: 26) else const SizedBox(width: 26),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t.shortDate(e.day), style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
@@ -262,6 +198,8 @@ class WellnessScreen extends StatelessWidget {
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
             ]),
           ),
+          const SizedBox(width: 10),
+          const SizedBox(width: 10),
           Text(hoursText(e.hours), style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
           const SizedBox(width: 8),
           Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
@@ -500,7 +438,7 @@ class WellnessChart extends StatelessWidget {
                     height: 18,
                     child: mood == null
                         ? null
-                        : FittedBox(child: Icon(moodIcon(mood, fill: true), size: 17, color: moodColor(gc, mood))),
+                        : FittedBox(child: MoodFace(mood, size: 18)),
                   ),
                   const SizedBox(height: 4),
                   Text('${d.day}', style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textSecondary)),
@@ -510,6 +448,40 @@ class WellnessChart extends StatelessWidget {
           }),
         ),
     ]);
+  }
+}
+
+class HeavyDaysCard extends StatelessWidget {
+  const HeavyDaysCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return SoftCard(
+      borderColor: Colors.transparent,
+      padding: const EdgeInsets.fromLTRB(16, 6, 6, 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Icon(PhosphorIconsRegular.handHeart, size: 20, color: gc.accent),
+          const SizedBox(width: 10),
+          Expanded(child: Text(t.moodHeavyTitle, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text))),
+          Semantics(
+            button: true,
+            label: t.moodHeavyClose,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: fit.closeHeavyDays,
+              child: SizedBox.square(dimension: 44, child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary)),
+            ),
+          ),
+        ]),
+        Padding(
+          padding: const EdgeInsets.only(right: 10),
+          child: Text(t.moodHeavyBody,
+              style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+        ),
+      ]),
+    );
   }
 }
 
@@ -537,36 +509,10 @@ class _SleepSheetState extends State<SleepSheet> {
   late TimeOfDay _wake;
   late int? _quality = widget.entry?.quality;
   late final _note = TextEditingController(text: widget.entry?.note ?? '');
-  late final Set<String> _tags = {...?widget.entry?.tags};
-
-  Future<void> _addTag() async {
-    final name = await askText(context, title: t.sleepTagAdd);
-    if (name == null || !mounted) return;
-    final tag = fit.addSleepTag(name);
-    if (tag.isNotEmpty) setState(() => _tags.add(tag));
-  }
-
-  Widget _chip(GymColors gc, String label, bool on, VoidCallback onTap) => Semantics(
-        button: true,
-        selected: on,
-        child: Pressable(
-          onTap: () {
-            HapticFeedback.selectionClick();
-            onTap();
-          },
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(color: on ? gc.accentSoft : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Flexible(
-                child: Text(label,
-                    style: AppTheme.f(13, weight: FontWeight.w700, color: on ? gc.accent : gc.textSecondary)),
-              ),
-            ]),
-          ),
-        ),
-      );
+  late List<String> _tags = [
+    ...?widget.entry?.tags,
+    if (widget.entry == null && fit.drankBefore(widget.day ?? todayDate())) 'alcohol',
+  ];
 
   @override
   void initState() {
@@ -654,14 +600,15 @@ class _SleepSheetState extends State<SleepSheet> {
       const SizedBox(height: 14),
       Text(t.wellQuality, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
       const SizedBox(height: 8),
-      MoodPicker(word: sleepWord, value: _quality, onPick: (v) => setState(() => _quality = v == _quality ? null : v)),
-      const SizedBox(height: 14),
-      Wrap(spacing: 8, runSpacing: 8, children: [
-        for (final tag in {...kSleepTags, ...fit.ownSleepTags, ..._tags})
-          _chip(gc, sleepTagName(tag), _tags.contains(tag),
-              () => setState(() => _tags.contains(tag) ? _tags.remove(tag) : _tags.add(tag))),
-        _chip(gc, '+ ${t.sleepTagAdd}', false, _addTag),
-      ]),
+      DayAnswers(
+        sleep: true,
+        value: _quality,
+        tags: _tags,
+        onChange: (v, tags) => setState(() {
+          _quality = v;
+          _tags = tags;
+        }),
+      ),
       const SizedBox(height: 14),
       TextField(
         controller: _note,

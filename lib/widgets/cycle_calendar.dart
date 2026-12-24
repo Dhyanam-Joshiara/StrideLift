@@ -142,7 +142,7 @@ class _CycleCalendarState extends State<CycleCalendar> {
     final feel = entry != null && (entry.signs.isNotEmpty || entry.note.isNotEmpty);
     final red = cyclePhaseColor(gc, CyclePhase.period);
     final fg = solid
-        ? (ThemeData.estimateBrightnessForColor(red) == Brightness.dark ? Colors.white : const Color(0xFF0B1220))
+        ? (red.computeLuminance() < 0.18 ? Colors.white : kInk)
         : future && !pale
             ? gc.textSecondary
             : gc.text;

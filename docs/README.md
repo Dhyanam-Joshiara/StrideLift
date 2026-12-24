@@ -12,6 +12,8 @@
 | [`AUTO_PAUSE.md`](AUTO_PAUSE.md) | When a run pauses by itself, with the numbers |
 | [`BACKUPS.md`](BACKUPS.md) | How data stays safe, what is saved and how to get it back |
 | [`WEIGHT_HINTS.md`](WEIGHT_HINTS.md) | How the app suggests the next weight |
+| [`MOOD_AND_SLEEP.md`](MOOD_AND_SLEEP.md) | What each face asks, and the colours of the scale |
+| [`LIFESTYLE.md`](LIFESTYLE.md) | The private notes on alcohol, smoking and more |
 | [`MUSCLE_PARTS.md`](MUSCLE_PARTS.md) | Which exercise counts for which part of a muscle |
 | [`ONE_LINE_MEALS.md`](ONE_LINE_MEALS.md) | What the app understands when you type a whole meal |
 | [`REPORTS.md`](REPORTS.md) | Weekly, monthly and 3 to 12 month reports |

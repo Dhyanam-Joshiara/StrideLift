@@ -58,7 +58,7 @@ class _CycleSetup extends StatefulWidget {
 }
 
 class _CycleSetupState extends State<_CycleSetup> {
-  late CycleLife? _life = fit.cycle.lives.isEmpty ? null : fit.cycle.life;
+  late CycleLife? _fits = fit.cycle.lives.isEmpty ? null : fit.cycle.life;
   late DateTime? _last = fit.cycle.periods.lastOrNull?.start;
   bool _noLast = false;
   late int? _length = fit.cycle.length;
@@ -77,7 +77,7 @@ class _CycleSetupState extends State<_CycleSetup> {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final life = _life;
+    final life = _fits;
     final today = fit.cycleToday;
     return _page('cycle-setup', [
       ScreenHeader(title: t.cycTitle, onBack: fit.popRoute, titleSize: 22),
@@ -86,7 +86,7 @@ class _CycleSetupState extends State<_CycleSetup> {
       const SizedBox(height: 20),
       Text(t.cycSetupLife, style: _heading(gc)),
       const SizedBox(height: 10),
-      CycleLifePick(value: life, onPick: (l) => setState(() => _life = l)),
+      CycleLifePick(value: life, onPick: (l) => setState(() => _fits = l)),
       if (life != null) ...[
         const SizedBox(height: 22),
         Text(life.predicts ? t.cycSetupLast : t.cycSetupLastBleed, style: _heading(gc)),

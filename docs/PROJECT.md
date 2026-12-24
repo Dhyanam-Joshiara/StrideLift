@@ -8,8 +8,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | | |
 |---|---|
-| Newest published version | 1.8.0 (24 December 2026) |
-| Published, files missing | 1.9.0 (24 December 2026). The build has to be started again, see O36 |
+| Newest published version | 1.9.0 (24 December 2026) |
 | Being built | 1.10.0 |
 | Language | English only. Other languages stay in the code, hidden |
 | Goal | Track, motivate and grow better, for ordinary people |
@@ -81,12 +80,12 @@ Asked for on 24 December 2026.
 | 2 | After the same part three times in a day, suggest another part. Check why the app stayed silent | Being built |
 | 3 | A real woman's body for women, so they are comfortable and see their own muscles | Being built. The drawing for women exists, but looks nearly the same as the one for men |
 | 4 | Period log with all phases (period, follicular, ovulation, luteal) | Being built |
-| 5 | Lifestyle block: alcohol, cigarettes, weed, masturbation | Being built |
-| 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear | Being built |
+| 5 | Lifestyle block: alcohol, cigarettes, weed, masturbation ([how](LIFESTYLE.md)) | Built, waiting for the full test |
+| 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear ([all answers](MOOD_AND_SLEEP.md)) | Built, waiting for the full test |
 | 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming | Being built |
-| 8 | The own profile picture in the bottom bar | Being built |
-| 9 | Ideas that make people want to come back | List for the owner to pick from |
-| 10 | A better design | Drafts for the owner to pick from |
+| 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
+| 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time first, the others after points 2, 6 and 7, because they use those answers |
+| 10 | A better design | A today's look sharpened, B one thing now, C race day are drawn. The owner asked for more, about hybrid athletes and with more icons: D plate and track, E line map, F scoreboard and 39 own icons are ready. Waiting for the owner's pick |
 
 ## Version 1.9.0: published
 
@@ -119,6 +118,8 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | The scale from 1 to 5 goes from red to green, with a different face and a word on each step | Everyone understands it, and it works without colour |
+| 24 Dec 2026 | Lifestyle compares sleep and mood only after 8 days on each side. Masturbation is only noted | Fewer days are chance, and there is nothing to judge |
 | 24 Dec 2026 | Cycle, lifestyle and their notes never appear in shared pictures, reports, the plan text for an AI, Health Connect or notifications | They are the most private things in the app |
 | 24 Dec 2026 | The period log may show an estimated ovulation, always called an estimate and never offered as birth control | Picked by the owner. Before, idea I8 left it out |
 | 24 Dec 2026 | The lifestyle block is off until switched on, only from 18 years, each part on its own | Nobody should be asked about this without wanting it |
@@ -180,9 +181,10 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
+| O37 | Check | No health facts and no help numbers in Lifestyle and mood yet, because the official pages could not be opened while building | 1.10.0 |
+| O38 | Change | A logged mood can be changed but not deleted | 1.10.0 |
 | O35 | Limit | Older app versions show 0 for values that 1.9.0 marks as not known | 1.9.0 |
 | O34 | Decision | Everyday foods still missing: aloo tikki, veg sandwich, veg burger, cornflakes, daliya, soup, khakhra, fafda, dahi vada, chole kulche, chowmein, spring roll, manchurian, makhana, dry fruits, rasmalai, mango, banana and strawberry shake, badam milk, lemon tea. Add them? | 1.9.0 |
-| O36 | Open | The first release build of 1.9.0 stopped at a test that read a file too early (`auto_pause_test`), so the release has no APK yet. The app is not affected, the test is fixed on main. The build has to be run again | 1.9.0 |
 | O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
 | O29 | Decision | Open Food Facts likes apps to give a contact email and fill in a short form about their use. Today the app sends only its name, version and public web address | 1.9.0 |
 | O30 | Limit | Android now asks for the camera permission before the first food, run or progress photo too, because the app has a camera screen of its own | 1.9.0 |
@@ -217,6 +219,13 @@ Found in other open source apps in December 2026 and checked against our code. T
 | I8 (picked for 1.10.0) | Period log | Periods and symptoms next to energy and training | Idea from drip | Medium | Very private. Optional, never shared, no fertility predictions |
 | I9 | Calcium and B12 | Shows likely gaps, useful for vegetarians. Iron and potassium can be tracked today | Idea from OpenNutriTracker | Large | Reliable numbers for Indian dishes are hard to find |
 | I10 | Bluetooth weighing scale | Step on the scale and the weight is logged | [openScale](https://github.com/oliexdev/openScale), GPL-3.0 | Large | Few people own one, and it cannot be tested without the scale |
+| I11 (picked for 1.10.0) | Ready score | One number from 0 to 100 each morning from sleep, mood and recovery answers, with the reason and what to do today | Own idea, builds on today's advice card | Small | Must say "not enough yet" when data is missing |
+| I12 (picked for 1.10.0) | What works for you | Own patterns: "After 7 hours of sleep you lift 6 percent more" | Own idea | Medium | Needs weeks of data, and is never a proof |
+| I13 (picked for 1.10.0) | Goal date | "At this pace you bench 60 kg in about 5 weeks", also for 5 km and body weight | Own idea | Medium | A range, never a promise. Hidden for people with hidden numbers |
+| I14 (picked for 1.10.0) | Beat your last time | Your last workout or run goes along live: 2 reps ahead, 40 m behind | Own idea | Medium | Off on tired or painful days |
+| I15 (picked for 1.10.0) | Three small missions a week | Made from what is missing: "Train the upper chest", "Sleep 7 hours twice" | Own idea, builds on challenges | Medium | Always reachable, no loss when missed |
+| I16 (picked for 1.10.0) | Levels for showing up | Points for coming back, not for lifting heavy, so beginners can win too | Own idea, next to the medals | Medium | Could feel like too much with medals and streaks |
+| I17 (picked for 1.10.0) | Evening minute | One page closes the day: mood, water, missing meal, plan for tomorrow | Own idea | Small | One quiet reminder at most |
 
 Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://github.com/LiamMorrow/LiftLog), [wger](https://github.com/wger-project/flutter)), sleep recording with the microphone, and AI photo logging that needs a paid key.
 
