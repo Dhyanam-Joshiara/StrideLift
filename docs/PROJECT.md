@@ -86,6 +86,9 @@ Asked for on 24 December 2026.
 | 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
 | 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time are built ([how](GOALS.md)). The other five are being built |
 | 10 | A better design | Picked: a mix of the best pieces. Home: race number (C), week as lines (E), what is next (B). Workout: big rest clock (B), lanes (C). Run: a line with a stop for every kilometre (E). Food: thali (C), same again (B), fuel stops (E). Progress: a sentence (B), line charts with running first (E), auto-rickshaws and laps (C). Sleep and mood: the big face (C) with red to green. 39 own icons everywhere. Being built |
+| 11 | Straighten the yellow race card on Home. A few more screens for the final design | Approved: "everything looks really good". Being drawn |
+| 12 | Training programmes for 5 km, 10 km, half marathon, marathon, Hyrox and Ironman | 5 km to marathon exist since 1.7.0, but were hard to find. All get one place, Hyrox and long triathlons are being built |
+| 13 | Ten new-user tests with people of different ages and needs, then fix everything they find | After the screens are built |
 
 ## Version 1.9.0: published
 
@@ -118,6 +121,8 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 24 Dec 2026 | The mix design is approved. The race card on Home stands straight | Picked by the owner |
+| 24 Dec 2026 | Hyrox and Ironman are named only to say which race a programme prepares for, without logos, and with "not connected with" | They are trademarks of others |
 | 24 Dec 2026 | The final design is shown to the owner before anything is built in the new look | Asked for by the owner |
 | 24 Dec 2026 | For 1.10.0 ten agents try the app as new users of different ages and needs. What they find (bugs, UI and UX) is fixed without asking first, then the version is made final | Asked for by the owner. For later versions the old rule stays: report first |
 | 24 Dec 2026 | The new design is a mix: one strong idea per screen, not all at once. The line belongs mainly to running | Picked by the owner. Everything at once would be clutter |
