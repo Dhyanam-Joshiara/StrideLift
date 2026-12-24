@@ -8,6 +8,7 @@ import 'package:gymmane/screens/run_screen.dart';
 import 'package:gymmane/screens/wellness_screen.dart';
 import 'package:gymmane/services/health_metrics.dart';
 import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/models/ready_score.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -80,29 +81,29 @@ void main() {
     expect(fit.moods.single.tags, isEmpty);
   });
 
-  group('coach', () {
-    test('says nothing on an empty app', () => expect(fit.coach, isNull));
+  group('advice', () {
+    test('says nothing on an empty app', () => expect(fit.ready, isNull));
 
     test('good sleep and fresh muscles mean go', () {
       fit.sessions.add(lift('bench', 'chest', 6));
       sleep(0, 8);
-      expect(fit.coach!.load, CoachLoad.ready);
-      expect(fit.coach!.reasons, contains(CoachReason.sleptFor));
+      expect(fit.ready!.level, ReadyLevel.go);
+      expect(fit.ready!.reasons.map((r) => r.why), contains(ReadyWhy.slept));
     });
 
     test('short sleep lightens, short sleep and low mood rest', () {
       sleep(0, 5);
-      expect(fit.coach!.load, CoachLoad.light);
+      expect(fit.ready!.level, ReadyLevel.easy);
       fit.saveMood(1);
-      expect(fit.coach!.load, CoachLoad.rest);
+      expect(fit.ready!.level, ReadyLevel.rest);
     });
 
     test('seven days in a row ask for rest', () {
       for (var i = 0; i < 7; i++) {
         fit.sessions.add(lift('bench', 'chest', i, sets: 1));
       }
-      expect(fit.trainingDaysInARow, greaterThanOrEqualTo(6));
-      expect(fit.coach!.load, CoachLoad.rest);
+      expect(fit.hardDaysInARow, greaterThanOrEqualTo(6));
+      expect(fit.ready!.level, ReadyLevel.rest);
     });
 
     test('after pull day a long run moves leg day away', () {
@@ -120,7 +121,7 @@ void main() {
       expect(fit.runWeek!.usual, 10);
       fit.logActivity('outdoor-run', end: day(1, 9), sec: 7200, km: 20);
       expect(fit.runWeek!.done, 20);
-      expect(fit.coach!.reasons, contains(CoachReason.runLimit));
+      expect(fit.ready!.reasons.map((r) => r.why), contains(ReadyWhy.runLimit));
     });
   });
 

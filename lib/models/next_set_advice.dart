@@ -36,6 +36,8 @@ enum AdviceFactKind {
   muscleTired,
   muscleRested,
   legsBusy,
+  hardRow,
+  hardWeek,
   losingFast,
   ateLittle,
   breakLong,
@@ -68,6 +70,7 @@ const kTiredMuscle = 0.4;
 const kVeryTiredMuscle = 0.2;
 const kBusyLegs = 0.4;
 const kFastLossPct = 1.0;
+const kHardRowDays = 6;
 
 class Readiness {
   const Readiness({
@@ -85,6 +88,8 @@ class Readiness {
     this.sick = false,
     this.injured = false,
     this.steadyPlan = false,
+    this.hardRow = 0,
+    this.hardWeek = false,
   });
 
   final List<double> sleep;
@@ -101,6 +106,8 @@ class Readiness {
   final bool sick;
   final bool injured;
   final bool steadyPlan;
+  final int hardRow;
+  final bool hardWeek;
 
   double? get slept => sleep.isEmpty ? null : sleep.reduce((a, b) => a + b) / sleep.length;
 
@@ -132,6 +139,10 @@ class Readiness {
       if (muscle case final m? when m < kTiredMuscle)
         (points: m < kVeryTiredMuscle ? 2 : 1, fact: _fact(AdviceFactKind.muscleTired, daysSinceMuscle ?? 0)),
       if (legLoad >= kBusyLegs) (points: 1, fact: _fact(AdviceFactKind.legsBusy)),
+      if (hardRow >= kHardRowDays)
+        (points: 2, fact: _fact(AdviceFactKind.hardRow, hardRow))
+      else if (hardWeek)
+        (points: 1, fact: _fact(AdviceFactKind.hardWeek)),
       if (weightPct case final p? when p <= -kFastLossPct) (points: 1, fact: _fact(AdviceFactKind.losingFast, -p)),
       if (ateShare case final s? when s < 0.7) (points: 1, fact: _fact(AdviceFactKind.ateLittle, s * 100)),
     ];

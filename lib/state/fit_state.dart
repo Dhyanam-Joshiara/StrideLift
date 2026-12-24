@@ -46,6 +46,7 @@ import '../models/sanity.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/interval_plan.dart';
+import '../models/ready_score.dart';
 import '../models/recovery.dart';
 import '../models/route_track.dart';
 import '../models/beat_last.dart';
@@ -115,6 +116,7 @@ part 'next_set_state.dart';
 part 'nutrition_state.dart';
 part 'pack_state.dart';
 part 'places_state.dart';
+part 'ready_state.dart';
 part 'recovery_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
@@ -133,7 +135,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, HomeExtraState {
+    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, HomeExtraState, ReadyState {
   FitState() {
     setLoad = loadOf;
   }
@@ -1337,12 +1339,14 @@ class FitState extends FitCore
     );
   }
 
+  @override
   SplitDay? get activeSplit =>
       dayPick ?? (todayRoutine != null ? null : rotating ? _runSplitOn(todayDate()) : todaySplit);
 
   @override
   bool _routineRules(DateTime day) => rotating || routinesOn(day).isNotEmpty;
 
+  @override
   SplitDay workPlannedOn(DateTime day) {
     final pick = dayPickOn(day);
     if (pick != null) return pick;
@@ -1354,6 +1358,7 @@ class FitState extends FitCore
     );
   }
 
+  @override
   DateTime? moveTarget(SplitDay plan, SplitDay instead) {
     if (rotating || plan.isRest || plan.sameWork(instead)) return null;
     final today = todayDate();

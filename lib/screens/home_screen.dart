@@ -17,6 +17,7 @@ import '../widgets/entrance.dart';
 import '../widgets/evening_row.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
+import '../widgets/ready_card.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/run_plan_parts.dart';
 import '../widgets/scroll_away.dart';
@@ -170,7 +171,7 @@ class HomeScreen extends StatelessWidget {
   Map<String, List<Widget>> _blockMap(
       BuildContext context, GymColors gc, List<Routine> routines, List<Exercise> recommended) {
     return <String, List<Widget>>{
-      'coach': [if (fit.coach != null && !fit.trainedToday) _away(const CoachCard())],
+      'coach': [if (fit.readyKnown && !fit.trainedToday) _away(const ReadyCard())],
       'weekdays': [TourTarget('calendar', child: _away(_weekCard(context, gc)))],
       'log': [
         TourTarget('log', child: _away(TileGrid(logTiles(context, todayDate())))),

@@ -8,6 +8,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/run_journal.dart';
 import 'package:gymmane/services/run_source.dart';
 import 'package:gymmane/services/run_tracker.dart';
+import 'package:gymmane/models/ready_score.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -153,7 +154,7 @@ void main() {
       expect(fit.trainingForm!.zone, FormZone.steady);
       runs([0, 1, 2, 3, 4, 5], minutes: 120, km: 21);
       expect(fit.trainingForm!.zone, FormZone.tooHard);
-      expect(fit.coach!.load, isNot(CoachLoad.ready));
+      expect(fit.ready!.level, isNot(ReadyLevel.go));
       fit.resetAllData();
       runs([for (var d = 12; d < 80; d += 2) d]);
       expect(fit.trainingForm!.zone, FormZone.easy);

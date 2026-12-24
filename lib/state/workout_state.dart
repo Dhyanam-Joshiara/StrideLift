@@ -18,9 +18,13 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   final ValueNotifier<int> clock = ValueNotifier(0);
   int restTotal = 0;
   int autoMoves = 0;
+  bool _easeNext = false;
+  bool _easing = false;
+  VoidCallback? _easeUndo;
 
   void startWorkout([List<String>? initialMuscles, DateTime? on]) {
     if (_backToParked()) return;
+    _easeNext = _easing;
     logDay = on;
     trainKind = null;
     selectedMuscles
@@ -975,7 +979,12 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         rest: suggested ? pickRest(ex.id) : null,
       ));
     }
-    if (deloadWeek && !s.manual) _lighten(s);
+    if (deloadWeek && !s.manual) {
+      _lighten(s);
+    } else if (_easeNext && !s.manual && (_easing || route == 'train')) {
+      _ease(s);
+    }
+    _easeNext = false;
     _restTimer?.cancel();
     _elapsedBefore = 0;
     sessionPaused = false;
@@ -1031,15 +1040,67 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
   }
 
+  LiftSteps stepsFor(String id);
+
+  void startLighter(VoidCallback start) {
+    _easeNext = _easing = true;
+    start();
+    _easing = false;
+    if (route != 'train') _easeNext = false;
+  }
+
+  void _ease(WorkoutSession s) {
+    s.deload = true;
+    s.lightened = true;
+    s.eased = true;
+    final before = [for (final e in s.exercises) (e: e, sets: [for (final st in e.sets) st.copy()])];
+    for (final e in s.exercises) {
+      final working = [for (final st in e.sets) if (st.counts) st];
+      if (working.length >= 3) e.sets.remove(working.last);
+      if (modeOf(e.id).isNotEmpty) continue;
+      final steps = stepsFor(e.id);
+      for (final st in e.sets) {
+        if (!st.counts || st.reps <= 0) continue;
+        final load = steps.load(st.weight), to = steps.down(st.weight);
+        if (steps.repsOnly || st.weight <= 0 || load <= 0 || (to - st.weight).abs() < 0.02 || (load - steps.load(to)).abs() / load > 0.15) {
+          st.reps = math.max(1, st.reps - 2);
+          if (st.repsR case final r?) st.repsR = math.max(1, r - 2);
+        } else {
+          st.weight = to;
+          _fitParts(e.id, st);
+        }
+      }
+    }
+    _easeUndo = () {
+      for (final b in before) {
+        b.e.sets
+          ..clear()
+          ..addAll(b.sets);
+      }
+      s.deload = s.lightened = s.eased = false;
+    };
+  }
+
   bool get canSkipDeload {
     final s = session;
-    return s != null && s.deload && s.routineId != null && !s.exercises.any((e) => e.sets.any((st) => st.done));
+    return s != null &&
+        s.deload &&
+        (s.routineId != null || (s.eased && _easeUndo != null)) &&
+        !s.exercises.any((e) => e.sets.any((st) => st.done));
   }
 
   void skipDeload() {
     final s = session;
     final r = routineById(s?.routineId ?? '');
-    if (s == null || r == null || !canSkipDeload) return;
+    if (s == null || !canSkipDeload) return;
+    if (s.eased && _easeUndo != null) {
+      _easeUndo!();
+      _easeUndo = null;
+      persistNow();
+      notifyListeners();
+      return;
+    }
+    if (r == null) return;
     for (final e in s.exercises) {
       final slot = e.routineSlot;
       final fresh = _pickingSided(
@@ -1053,6 +1114,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
     s.deload = false;
     s.lightened = false;
+    s.eased = false;
     persistNow();
     notifyListeners();
   }
@@ -1067,6 +1129,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       }
       s.deload = false;
       s.lightened = false;
+      s.eased = false;
     } else {
       s.deload = true;
     }
