@@ -19941,6 +19941,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get rdNeedSleep => 'Add last night\'s sleep to see your number.';
 
   @override
+  String get rdNeedWork => 'Your number comes with your first workout.';
+
+  @override
   String get rdHow => 'How it is made up';
 
   @override

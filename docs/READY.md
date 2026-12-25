@@ -28,7 +28,7 @@ The number is the average of the parts that are known.
 
 **Missing is unknown, not bad.**
 - A missing part is left out. It never counts as zero. The number then says "about".
-- At least 50% must be known. Workouts alone are 45%, so the card shows a tip without a number and says what to log: sleep or mood.
+- At least 60% must be known, so at least three of the four parts. Workouts alone are 45%: the card shows a tip without a number and says what to log, sleep or mood. Sleep and mood alone are 55%: the number comes with the first workout.
 
 ## The advice comes first
 

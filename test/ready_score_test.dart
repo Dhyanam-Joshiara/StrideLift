@@ -57,10 +57,11 @@ void main() {
       expect(sleepPart(hours: 8, usual: 8, quality: 1), 64);
     });
 
-    test('the number needs half of the weight', () {
+    test('the number needs three of the four parts', () {
       expect(readyAverage({ReadyPart.muscles: 100, ReadyPart.load: 100}), isNull);
       expect(readyAverage({ReadyPart.sleep: 100}), isNull);
-      expect(readyAverage({ReadyPart.sleep: 80, ReadyPart.mood: 80}), 80);
+      expect(readyAverage({ReadyPart.sleep: 80, ReadyPart.mood: 80}), isNull);
+      expect(readyAverage({ReadyPart.mood: 80, ReadyPart.muscles: 80, ReadyPart.load: 80}), 80);
       expect(kReadyWeights.values.reduce((a, b) => a + b), 100);
     });
 
@@ -149,10 +150,13 @@ void main() {
       final r = fit.ready!;
       expect(r.number, isNull);
       expect(r.level, ReadyLevel.go);
-      expect(readyAsk(r), t.rdNeedMood);
+      expect(readyAsk(r), t.rdNeedWork);
       fit.saveMood(4);
+      expect(fit.ready!.number, isNull);
+      expect(readyAsk(fit.ready!), t.rdNeedWork);
+      lift(2);
       expect(fit.ready!.number, isNotNull);
-      expect(fit.ready!.rough, isTrue);
+      expect(readyAsk(fit.ready!), isNull);
     });
 
     test('a steady person with everything logged gets a sure number and a good day', () {

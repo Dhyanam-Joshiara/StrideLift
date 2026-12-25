@@ -137,6 +137,7 @@ String readyReasonText(ReadyReason r) => switch (r.why) {
 
 String? readyAsk(ReadyScore r) {
   if (r.number != null) return null;
+  if (r.missing.contains(ReadyPart.muscles)) return t.rdNeedWork;
   final sleep = r.missing.contains(ReadyPart.sleep), mood = r.missing.contains(ReadyPart.mood);
   return sleep && mood ? t.rdNeedOne : mood ? t.rdNeedMood : t.rdNeedSleep;
 }

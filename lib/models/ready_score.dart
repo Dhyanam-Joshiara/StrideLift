@@ -6,7 +6,7 @@ enum ReadyPart { sleep, mood, muscles, load }
 
 const kReadyWeights = {ReadyPart.sleep: 35, ReadyPart.mood: 20, ReadyPart.muscles: 25, ReadyPart.load: 20};
 
-const kReadyNeeds = 50;
+const kReadyNeeds = 60;
 
 enum ReadyLevel { rest, easy, steady, go }
 

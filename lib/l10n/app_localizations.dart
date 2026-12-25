@@ -33818,6 +33818,12 @@ abstract class AppLocalizations {
   /// **'Add last night\'s sleep to see your number.'**
   String get rdNeedSleep;
 
+  /// No description provided for @rdNeedWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your number comes with your first workout.'**
+  String get rdNeedWork;
+
   /// No description provided for @rdHow.
   ///
   /// In en, this message translates to:
@@ -39917,13 +39923,13 @@ abstract class AppLocalizations {
   /// No description provided for @tipRoutinesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Save your workout'**
+  /// **'A routine for your usual workout'**
   String get tipRoutinesTitle;
 
   /// No description provided for @tipRoutinesBody.
   ///
   /// In en, this message translates to:
-  /// **'Put your usual exercises in a routine and start it in one tap.'**
+  /// **'Put the exercises you do often in one list and start them in one tap.'**
   String get tipRoutinesBody;
 
   /// No description provided for @tipSplitTitle.

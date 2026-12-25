@@ -227,9 +227,8 @@ Found, but not decided or not solved yet.
 | O48 | Check | On a real phone: 1.10.0 was only tried in a browser and in tests. Camera, GPS, voice, notifications, dialler, watch and the screen reader need a real look | 1.10.0 |
 | O49 | Change | Naps and a second sleep a day cannot be logged. "The day starts at" stops at 6 am | 1.10.0 |
 | O50 | Change | After a wrong tap on "Pregnancy" the goal weight must be set again | 1.10.0 |
-| O51 | Change | The tip "Save your workout" shows before any workout. The first tip covers much of a very small screen | 1.10.0 |
+| O51 | Change | The first tip covers much of a very small screen | 1.10.0 |
 | O52 | Change | The page of an exercise and the Food page on a wide window keep the older look | 1.10.0 |
-| O53 | Change | "About 100" as a ready score after only one night and one mood sounds too sure | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
 | O42 | Limit | Goal dates: with simulated people about 1 range in 4 was wrong. The app says "an estimate, not a promise" | 1.10.0 |
 | O43 | Check | On a real phone: opening the dialler with a help number, the reminders for recovery and period, the voice against the last run | 1.10.0 |

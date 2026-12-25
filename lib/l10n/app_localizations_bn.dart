@@ -19933,6 +19933,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get rdNeedSleep => 'Add last night\'s sleep to see your number.';
 
   @override
+  String get rdNeedWork => 'Your number comes with your first workout.';
+
+  @override
   String get rdHow => 'How it is made up';
 
   @override
@@ -23821,10 +23824,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tipRunBody => 'Press start outdoors to track distance and pace, or log a sport by hand.';
 
   @override
-  String get tipRoutinesTitle => 'Save your workout';
+  String get tipRoutinesTitle => 'A routine for your usual workout';
 
   @override
-  String get tipRoutinesBody => 'Put your usual exercises in a routine and start it in one tap.';
+  String get tipRoutinesBody => 'Put the exercises you do often in one list and start them in one tap.';
 
   @override
   String get tipSplitTitle => 'Plan your week';
