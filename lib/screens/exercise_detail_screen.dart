@@ -30,6 +30,11 @@ import '../widgets/strength_level_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/muscle_target_card.dart';
+import '../theme/ground_tone.dart';
+import '../widgets/exercise_parts.dart';
+import '../widgets/look/ground.dart';
+import '../widgets/look/look_icon.dart';
+import '../widgets/look/look_kit.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/zoom_view.dart';
 import '../widgets/weight_stack_sheet.dart';
@@ -436,32 +441,332 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       );
     }
 
+    return _phonePage(context, gc, ex, archived: archived, custom: custom, fav: fav, tail: tail, historyPart: historyPart);
+  }
+
+  Widget _phonePage(BuildContext context, GymColors gc, Exercise ex,
+      {required bool archived, required bool custom, required bool fav, required List<Widget> tail, required List<Widget> historyPart}) {
+    const tone = GroundTone.tartan;
+    final history = fit.exerciseHistory(ex.id);
+    final photo = fit.hasCustomMedia(ex.id);
+    final big = lookBig(context);
+    Widget gap(Widget child) => Padding(padding: const EdgeInsets.only(bottom: 12), child: child);
+    Widget action(IconData icon, String label, VoidCallback onTap) => Padding(
+          padding: const EdgeInsetsDirectional.only(start: 6),
+          child: GroundButton(tone: tone, label: label, icon: icon, onTap: onTap),
+        );
     return RiseScope(
       key: ValueKey(ex.id),
       id: 'exercise',
       once: false,
-      child: SafeArea(
-      bottom: false,
-      child: SingleChildScrollView(
-        clipBehavior: Clip.none,
-        padding: const EdgeInsets.only(top: 12, bottom: 32),
-        child: Column(
+      child: Ground(
+        tone: tone,
+        pinned: exerciseName(ex),
+        bar: archived ? null : MediaQuery.removePadding(context: context, removeBottom: true, child: _startButton(ex)),
+        top: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            GroundButton(
+                tone: tone,
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                icon: PhosphorIconsBold.caretLeft,
+                onTap: fit.closeExerciseDetail),
+            const Spacer(),
+            if (custom) ...[
+              action(PhosphorIconsRegular.pencilSimple, t.editExercise, () => showCreateExerciseSheet(context, editing: ex)),
+              action(PhosphorIconsBold.dotsThree, t.moreOptions, () => _customMenu(context, ex, archived, history.isNotEmpty)),
+            ] else ...[
+              action(PhosphorIconsRegular.copy, t.duplicateExercise, () => showCreateExerciseSheet(context, copyOf: ex)),
+              action(archived ? PhosphorIconsFill.archive : PhosphorIconsRegular.archive,
+                  archived ? t.restoreExercise : t.archiveExercise, () => _toggleArchived(context, ex)),
+            ],
+            action(fav ? PhosphorIconsFill.star : PhosphorIconsRegular.star, fav ? t.favouriteRemove : t.favouriteAdd,
+                () => fit.toggleFavorite(ex.id)),
+          ]),
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                DisplayScale(
+                  child: FitTitle(exerciseName(ex),
+                      lines: 4, style: AppTheme.d(25, weight: FontWeight.w800, color: Colors.white, height: 1.1)),
+                ),
+                if (ex.aliases.isNotEmpty) ...[
+                  const SizedBox(height: 5),
+                  Text(t.alsoCalled(ex.aliases.join(', ')),
+                      style: AppTheme.f(14, weight: FontWeight.w500, color: kTartanSoft, height: 1.3)),
+                ],
+                const SizedBox(height: 7),
+                Row(children: [
+                  LookIcon(_gear(ex.equipment), size: 21, color: Colors.white, accent: kBib),
+                  const SizedBox(width: 7),
+                  Expanded(
+                    child: Text(t.equipment(ex.equipment),
+                        style: AppTheme.f(15, weight: FontWeight.w700, color: Colors.white, height: 1.2)),
+                  ),
+                ]),
+                const SizedBox(height: 10),
+                GroundButton(
+                    tone: tone, label: t.howToDoIt, text: t.howToDoIt, icon: PhosphorIconsFill.play, onTap: () => _howSheet(context, ex)),
+              ]),
+            ),
+            if (!big) ...[
+              const SizedBox(width: 10),
+              Semantics(
+                button: true,
+                label: t.zoomPicture,
+                excludeSemantics: true,
+                onTap: () => openExercisePicture(context, ex),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => openExercisePicture(context, ex),
+                  onLongPress: () => openExercisePicture(context, ex),
+                  child: SizedBox(
+                    width: lookNarrow(context) ? 104 : 132,
+                    child: ExerciseMedia(
+                        ex: ex, height: lookNarrow(context) ? 116 : 146, radius: 16, live: true, bordered: false, ink: photo ? null : Colors.white),
+                  ),
+                ),
+              ),
+            ],
+          ]),
+        ]),
+        sheet: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: riseAll([
-            bar,
-            media,
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [...partA, ...howTo, ...historyPart, ...tail],
+            AnimatedSize(
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: archived ? gap(_archivedBanner(gc, ex)) : const SizedBox(width: double.infinity),
+            ),
+            gap(ExercisePartsCard(ex: ex, key: ValueKey('parts-${ex.id}'), onEdit: () => _editSecondary(context, ex.id))),
+            ..._numbers(context, gc, ex, history.length).map(gap),
+            gap(
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+                child: Column(children: [
+                  PageRow(
+                      icon: LookIcons.routine,
+                      title: t.exRoutines,
+                      body: t.inRoutines(fit.routinesWith(ex.id)),
+                      onTap: () => _pickRoutine(context, ex)),
+                  if (history.isNotEmpty) ...[
+                    Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: ColoredBox(color: gc.border, child: const SizedBox(height: 1, width: double.infinity))),
+                    PageRow(
+                        icon: LookIcons.history,
+                        title: t.history == t.history.toUpperCase() ? sentenceCase(t.history) : t.history,
+                        body: t.exTimes(history.length, _fmtDate(history.last.date)),
+                        onTap: () => showExerciseHistorySheet(context, ex.id)),
+                  ],
+                ]),
               ),
             ),
+            gap(_settingsRow(context, gc, ex)),
+            ..._chart(context, gc, ex, history.length).map(gap),
+            if (fit.strengthLevelOf(ex.id) != null) gap(StrengthLevelCard(ex.id)),
+            if (ExerciseGoal.fits(ex.id)) gap(ExerciseGoal(ex.id)),
+            if (!fit.hintSpeaksFor(ex.id) && fit.nextTargetLabel(ex.id) != null) gap(_nextCard(gc, ex.id)),
+            const SizedBox(height: 12),
+            ...historyPart,
+            if (fit.countsForMuscles(ex.id)) ...[_detailField(context, ex), const SizedBox(height: 24)],
+            ...tail,
           ]),
         ),
       ),
-      ),
     );
+  }
+
+  static LookIconData _gear(String equipment) => switch (equipment) {
+        'Barbell' => LookIcons.barbell,
+        'Dumbbell' => LookIcons.dumbbell,
+        'Kettlebell' => LookIcons.kettlebell,
+        'Bodyweight' => LookIcons.pullUp,
+        _ => LookIcons.bench,
+      };
+
+  Widget _startButton(Exercise ex) {
+    final open = fit.sessionOpen;
+    final there = open && fit.inSession(ex.id);
+    return GoButton(
+      label: there ? t.exBack : (open ? t.exAdd : t.exStart),
+      height: 56,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        fit.startWithExercise(ex.id);
+      },
+    );
+  }
+
+  void _customMenu(BuildContext context, Exercise ex, bool archived, bool history) => showAppSheet<void>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isScrollControlled: true,
+        builder: (sheet) {
+          void go(VoidCallback action) {
+            Navigator.pop(sheet);
+            action();
+          }
+
+          return AppSheet(children: [
+            SheetTitle(exerciseName(ex)),
+            const SizedBox(height: 12),
+            OptionGroup([
+              OptionItem(t.duplicateExercise,
+                  icon: PhosphorIconsRegular.copy, onTap: () => go(() => showCreateExerciseSheet(context, copyOf: ex))),
+              if (history)
+                OptionItem(t.mergeExercise, icon: PhosphorIconsRegular.gitMerge, onTap: () => go(() => _merge(context, ex))),
+              OptionItem(archived ? t.restoreExercise : t.archiveExercise,
+                  icon: PhosphorIconsRegular.archive, onTap: () => go(() => _toggleArchived(context, ex))),
+              OptionItem(t.delete, icon: PhosphorIconsRegular.trash, danger: true, onTap: () => go(() => _confirmDelete(context, ex))),
+            ]),
+          ]);
+        },
+      );
+
+  void _howSheet(BuildContext context, Exercise first) => showAppSheet<void>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isScrollControlled: true,
+        builder: (sheet) => ListenableBuilder(
+          listenable: fit,
+          builder: (sheet, _) {
+            final gc = sheet.gc;
+            final ex = fit.exerciseById(first.id) ?? first;
+            final steps = fit.activeExerciseSteps(ex);
+            final custom = fit.isCustom(ex.id);
+            final own = fit.hasCustomMedia(ex.id);
+            return AppSheet(maxHeight: 0.9, children: [
+              SheetTitle(t.howToDoIt, subtitle: exerciseName(ex)),
+              const SizedBox(height: 14),
+              Stack(children: [
+                Semantics(
+                  button: true,
+                  label: t.zoomPicture,
+                  child: GestureDetector(
+                    onTap: () => openExercisePicture(context, ex),
+                    child: SizedBox(width: double.infinity, child: ExerciseMedia(ex: ex, height: 200, radius: 20, live: true, bordered: false)),
+                  ),
+                ),
+                PositionedDirectional(
+                  bottom: 10,
+                  end: 10,
+                  child: Row(children: [
+                    if (own) ...[
+                      _mediaBtn(gc, PhosphorIconsRegular.arrowCounterClockwise, t.useDefaultArt, () => fit.clearExerciseMedia(ex.id)),
+                      const SizedBox(width: 8),
+                    ],
+                    _mediaBtn(gc, own ? PhosphorIconsRegular.pencilSimple : PhosphorIconsRegular.uploadSimple,
+                        own ? t.changeMedia : t.addMedia, _pickMedia),
+                  ]),
+                ),
+              ]),
+              const SizedBox(height: 18),
+              for (final (i, step) in steps.indexed) ...[_step(gc, i + 1, step), const SizedBox(height: 14)],
+              if (steps.isEmpty) ...[
+                Text(t.noStepsYet, style: AppTheme.f(15, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                const SizedBox(height: 14),
+              ],
+              if (custom) ...[
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Pill(
+                      label: steps.isEmpty ? t.addSteps : t.editExercise,
+                      bg: gc.bgRaised2,
+                      fg: gc.accent,
+                      onTap: () => showCreateExerciseSheet(context, editing: ex)),
+                ),
+                const SizedBox(height: 14),
+              ],
+              FormVideoRow(ex, color: gc.bgRaised2),
+            ]);
+          },
+        ),
+      );
+
+  Widget _detailField(BuildContext context, Exercise ex) => DetailedTargetField(
+        targets: fit.detailedTargetsOf(ex.id),
+        labels: fit.detailedLabels,
+        onTap: () async {
+          final defaults = kDetailedDefaults[ex.id];
+          final selection = await showDetailedTargets(
+            context,
+            targets: fit.detailedTargetsOf(ex.id),
+            defaults: !fit.isCustom(ex.id) && (defaults != null || fit.hasDetailedOverride(ex.id))
+                ? [for (final target in defaults ?? const <DetailedTarget>[]) target.id]
+                : null,
+            title: exerciseName(ex),
+          );
+          if (selection != null && context.mounted) fit.setDetailedTargets(ex.id, selection);
+        },
+      );
+
+  List<Widget> _numbers(BuildContext context, GymColors gc, Exercise ex, int days) {
+    final pr = fit.exerciseRecord(ex.id);
+    if (pr == null) return const [];
+    final guess = pr.kind == PrKind.weight && !fit.isAssisted(ex.id);
+    final set = pr.kind == PrKind.weight ? fit.bestSet(ex.id) : null;
+    final kind = pr.kind == PrKind.weight && fit.isAssisted(ex.id) ? PrKind.reps : pr.kind;
+    final work = fit.bestWorkout(ex.id, kind);
+    final oneRm = fit.oneRmSeries(ex.id);
+    final tiles = [
+      if (set != null)
+        NumberTile(label: t.prBestSet, value: ltr('${fit.weightLabel(set.set.weight)} × ${set.set.reps}'), note: _fmtDate(set.date))
+      else
+        NumberTile(label: sentenceCase(t.personalRecord), value: fit.recordLabel(pr), note: fit.recordDetail(pr)),
+      if (guess && oneRm.isNotEmpty)
+        NumberTile(
+            label: t.exOneRep, value: ltr(fit.weightLabel(oneRm.reduce((a, b) => a > b ? a : b))), note: t.exOurEstimate)
+      else if (work != null && days > 1)
+        NumberTile(label: t.prBestWorkout, value: fit.bestWorkoutLabel(work.score, kind), note: _fmtDate(work.date)),
+    ];
+    return [
+      if (lookBig(context))
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final (i, tile) in tiles.indexed) ...[if (i > 0) const SizedBox(height: 10), tile],
+        ])
+      else
+        IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (final (i, tile) in tiles.indexed) ...[if (i > 0) const SizedBox(width: 10), Expanded(child: tile)],
+          ]),
+        ),
+    ];
+  }
+
+  List<Widget> _chart(BuildContext context, GymColors gc, Exercise ex, int days) {
+    final pr = fit.exerciseRecord(ex.id);
+    if (pr == null) return const [];
+    final guess = pr.kind == PrKind.weight && !fit.isAssisted(ex.id);
+    final kind = pr.kind == PrKind.weight && fit.isAssisted(ex.id) ? PrKind.reps : pr.kind;
+    final work = fit.bestWorkout(ex.id, kind);
+    final oneRm = fit.oneRmSeries(ex.id);
+    final best = fit.bestRepsSeries(ex.id);
+    final ratio = fit.strengthToWeight(ex.id, pr);
+    final soft = AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35);
+    Widget chart(TrendChart c) => GestureDetector(
+        behavior: HitTestBehavior.opaque, onTap: () => showExerciseHistorySheet(context, ex.id), child: c);
+    final rows = [
+      if (guess) Text('${t.exOneRep}: ${t.bestLiftWhat}', style: soft),
+      if (ratio != null) Text(t.bodyweightRatio(fmt(ratio)), style: soft),
+      if (guess && work != null && days > 1)
+        Text('${t.prBestWorkout}: ${fit.bestWorkoutLabel(work.score, kind)}, ${_fmtDate(work.date)}', style: soft),
+      if (pr.kind == PrKind.weight && oneRm.length > 2)
+        chart(TrendChart(values: [for (final v in oneRm) fit.toDisplayWeight(v)], height: 84, scale: fmt)),
+      if (pr.kind == PrKind.reps && best.length > 2) chart(TrendChart(values: best, height: 84, scale: (v) => '${v.round()}')),
+    ];
+    if (rows.isEmpty) return const [];
+    return [
+      Container(
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final (i, row) in rows.indexed) ...[if (i > 0) const SizedBox(height: 8), row],
+        ]),
+      ),
+    ];
   }
 
   List<Widget> _settingsRows(BuildContext context, GymColors gc, Exercise ex) {

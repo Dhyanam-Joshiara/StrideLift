@@ -551,8 +551,12 @@ void main() {
         fit.saveAndExit();
         fit.openExercise(bench);
         await tester.pump(const Duration(seconds: 1));
+        expect(find.text(t.strengthTitle.toUpperCase(), skipOffstage: false), findsOneWidget);
+        await tester.tap(find.text(t.howToDoIt));
+        await tester.pump(const Duration(seconds: 1));
         expect(find.text(t.youtubeForm), findsOneWidget);
-        expect(find.text(t.strengthTitle.toUpperCase()), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pump(const Duration(seconds: 1));
         expect(tester.takeException(), isNull);
         fit.goHome();
         await tester.pump(const Duration(seconds: 1));

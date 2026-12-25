@@ -112,10 +112,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   static const _blurTop = {
     'home',
     'progress',
-    'session',
     'about',
     'ai-plan',
-    'exercise-detail',
     'measures',
     'routines',
     'tools',

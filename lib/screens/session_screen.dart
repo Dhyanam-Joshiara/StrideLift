@@ -31,13 +31,16 @@ import '../widgets/liquid_notch.dart';
 import '../widgets/share_cards.dart';
 import '../widgets/stopwatch_card.dart';
 import '../widgets/svg_icon.dart';
-import '../widgets/track_lanes.dart';
+import '../widgets/photo_source_sheet.dart';
+import 'moments_screen.dart' show addMomentsFrom;
 import '../widgets/mobility_sheet.dart';
 import '../widgets/part_hints.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/weight_hint.dart';
 import '../widgets/workout_notes.dart';
+import '../widgets/lift_done.dart';
 import '../widgets/look/ground.dart';
+import '../widgets/look/look_icon.dart';
 import '../widgets/look/look_kit.dart';
 import '../widgets/workout/set_words.dart';
 import '../widgets/workout/workout_ground.dart';
@@ -75,14 +78,9 @@ class SessionScreen extends StatelessWidget {
     if (!fit.isSessionComplete && fit.session != null) {
       return ListenableBuilder(listenable: LanePick.instance, builder: (context, _) => _liveScreen(context, gc));
     }
-    return SafeArea(
-      bottom: false,
-      child: SingleChildScrollView(
-        key: const ValueKey('session-done'),
-        clipBehavior: Clip.none,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-        child: fit.nothingSaved ? _nothingSaved(gc) : _complete(context, gc),
-      ),
+    return KeyedSubtree(
+      key: const ValueKey('session-done'),
+      child: fit.nothingSaved ? _nothingSaved(context, gc) : _complete(context, gc),
     );
   }
 
@@ -833,27 +831,20 @@ class SessionScreen extends StatelessWidget {
     return resting != null && resting.set == at && identical(fit.session!.exercises[resting.ex], ex) ? null : at;
   }
 
-  Widget _nothingSaved(GymColors gc) => Padding(
-        padding: const EdgeInsets.only(top: 24),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          SoftCard(
-            radius: 16,
-            padding: const EdgeInsets.all(22),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.nothingSavedTag,
-                  style: AppTheme.f(11, weight: FontWeight.w700, color: gc.brass, letterSpacing: 1.4)),
-              const SizedBox(height: 8),
-              Text(t.nothingSavedTitle,
-                  style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.08)),
-              const SizedBox(height: 8),
-              Text(t.nothingSavedBody,
-                  style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
-            ]),
-          ),
-          const SizedBox(height: 18),
-          PrimaryButton(label: t.keepTraining, onTap: fit.continueSession),
+  Widget _nothingSaved(BuildContext context, GymColors gc) => Ground(
+        tone: GroundTone.tartan,
+        top: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(t.nothingSavedTitle, style: AppTheme.d(28, weight: FontWeight.w800, color: Colors.white, height: 1.1)),
+            const SizedBox(height: 10),
+            Text(t.nothingSavedBody, style: AppTheme.f(16, weight: FontWeight.w500, color: kTartanSoft, height: 1.4)),
+          ]),
+        ),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          GoButton(label: t.keepTraining, onTap: fit.continueSession),
           const SizedBox(height: 6),
-          Center(child: LinkButton(t.finishAskLeave, onTap: fit.discardSession)),
+          Center(child: LinkButton(t.finishAskLeave, size: 15, onTap: fit.discardSession)),
         ]),
       );
 
@@ -861,189 +852,135 @@ class SessionScreen extends StatelessWidget {
     final prs = fit.gamification ? fit.summaryPrs : 0;
     final streak = fit.streakWeeks ? 0 : fit.currentStreak;
     final goalHit = fit.goalPct >= 100;
+    final first = fit.totalSessions <= 1;
     final vsLast = fit.beatLift ? null : fit.summaryVsLast;
     final vol = fit.summaryVolumeKg;
     final sets = fit.session?.summarySets ?? 0;
     final next = fit.nextRoutineToday;
+    final filed = fit.filedSession;
+    final manual = fit.session?.manual == true;
+    final ids = [for (final e in filed?.exercises ?? const <LoggedExercise>[]) e.id];
+    final beat = fit.beatLift && filed != null ? fit.summaryBeat : null;
+    final records = prs > 0 ? fit.summaryRecords : const <(LoggedExercise, LoggedSet)>[];
+    final facts = [
+      if (first || goalHit || streak >= 3)
+        DoneLine(
+          icon: first ? PhosphorIconsRegular.confetti : (goalHit ? PhosphorIconsRegular.target : PhosphorIconsRegular.flame),
+          color: gc.sage,
+          title: t.finishHeadline(prs: 0, streak: streak, goalHit: goalHit, first: first),
+          body: t.finishBody(prs: 0, streak: streak, goalHit: goalHit),
+        ),
+      if (beat != null) BeatTotalCard(beat, flat: true),
+      if (vsLast != null && prs == 0) _vsLast(gc, vsLast),
+      if (fit.summaryFirstTime && !(vsLast != null && prs == 0) && !first)
+        DoneLine(icon: PhosphorIconsRegular.flag, title: t.firstTime, body: t.lwFirstMark),
+      if (records.isNotEmpty) RecordRow(records),
+    ];
+    final work = filed == null || manual ? null : fit.workOf([filed]);
+    final cool = work != null && movesFor(work, warm: false).isNotEmpty;
+    final photos = filed != null && fit.momentsOf(filed).isNotEmpty;
+    Widget gap(Widget child, [int index = 2]) => Padding(padding: const EdgeInsets.only(bottom: 12), child: Rise(index: index, child: child));
+    Widget folding(Widget? child) => AnimatedSize(
+          duration: const Duration(milliseconds: 280),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: child == null ? const SizedBox(width: double.infinity) : gap(child),
+        );
 
     return _Celebrate(
       active: sets > 0 && fit.gamification,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Rise(index: 0, child: _finishHero(context, gc, prs: prs, streak: streak, goalHit: goalHit)),
-            const SizedBox(height: 18),
-            Rise(
-              index: 1,
-              child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Expanded(child: _sumCard(gc, t.duration, fit.summaryDurationLabel)),
-                const SizedBox(width: 10),
-                Expanded(child: _countUp(sets.toDouble(), (v) => _sumCard(gc, t.setsCaps, '${v.round()}'))),
-                const SizedBox(width: 10),
-                Expanded(child: _countUp(vol, (v) => _sumCard(gc, t.totalLifted, fit.liftedLabel(v.roundToDouble())))),
-              ])),
-            ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 280),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: fit.forgotEndAt == null
-                  ? const SizedBox(width: double.infinity)
-                  : Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Rise(index: 2, child: _forgotCard(gc, fit.forgotEndAt!)),
-                    ),
-            ),
-            if (fit.session?.autoEnded == true) ...[
-              const SizedBox(height: 10),
-              Rise(index: 2, child: _autoEndedNote(gc, fit.session!.lastDoneAt ?? fit.filedSession?.date ?? DateTime.now())),
-            ],
-            if (fit.beatLift && fit.summaryBeat != null && fit.filedSession != null) ...[
-              const SizedBox(height: 10),
-              Rise(index: 2, child: BeatTotalCard(fit.summaryBeat!)),
-            ],
-            if (fit.filedSession case final filed?) ReachedGoals(filed),
-            if ((vsLast != null && prs == 0) || fit.summaryFirstTime) ...[
-              const SizedBox(height: 10),
-              Rise(
-                index: 2,
-                child: vsLast != null && prs == 0 ? _vsLastCard(gc, vsLast) : _firstTimeCard(gc),
-              ),
-            ],
-            if (prs > 0 && fit.summaryRecords.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Rise(index: 2, child: _recordsCard(context, gc, fit.summaryRecords)),
-            ],
-            AnimatedSize(
-              duration: const Duration(milliseconds: 280),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: fit.summaryLevelUp == null
-                  ? const SizedBox(width: double.infinity)
-                  : Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Rise(index: 3, child: _levelUpCard(context, gc, fit.summaryLevelUp!)),
-                    ),
-            ),
-            if (fit.filedSession != null && fit.isCardioSession(fit.filedSession!)) ...[
-              const SizedBox(height: 10),
-              Rise(index: 3, child: SessionFeelCard(fit.filedSession!)),
-            ],
-            if (fit.askCheckIn && fit.filedSession != null) ...[
-              const SizedBox(height: 10),
-              Rise(index: 3, child: CheckInCard(fit.filedSession!)),
-            ],
-            if (fit.tuneTargets.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Rise(index: 3, child: _TuneCard(fit.tuneTargets)),
-            ],
-            if (fit.sessionExtras.isNotEmpty || identical(_extrasFor, fit.session)) ...[
-              const SizedBox(height: 10),
-              const Rise(index: 3, child: _ExtrasCard()),
-            ],
-            const Rise(index: 3, child: PartNextCard()),
-            if (fit.filedSession case final filed?) ...[
-              const SizedBox(height: 10),
-              Rise(index: 3, child: SessionPhotos(filed)),
-            ],
-            if (fit.filedSession case final filed? when fit.session?.manual != true) ...[
-              const SizedBox(height: 10),
-              Rise(index: 3, child: MobilityRow(fit.workOf([filed]), warm: false)),
-            ],
-            if (next != null) ...[
-              const SizedBox(height: 18),
-              Rise(index: 3, child: _nextRoutineCard(gc, next)),
-            ],
-            const SizedBox(height: 18),
-            Rise(
-              index: 3,
-              child: Row(children: [
-                Expanded(
-                  child: next == null
-                      ? PrimaryButton(label: t.done, onTap: fit.saveAndExit)
-                      : PrimaryButton(label: t.done, bg: gc.bgRaised, fg: gc.text, onTap: fit.saveAndExit),
-                ),
-                const SizedBox(width: 10),
-                Semantics(
-                  button: true,
-                  label: t.share,
-                  child: GestureDetector(
-                    onTap: () => showShareSheet(context, initial: ShareKind.streak),
-                    child: Container(
-                      width: 56,
-                      height: 56,
-                      decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
-                      child: Icon(PhosphorIconsRegular.shareNetwork, size: 20, color: gc.text),
-                    ),
-                  ),
-                ),
-              ]),
-            ),
-            if (fit.sessionRoutine != null && fit.sessionEditedRoutine) ...[
-              const SizedBox(height: 10),
-              Rise(
-                index: 4,
-                child: GhostButton(
-                  label: t.saveToRoutine,
-                  icon: PhosphorIconsRegular.listChecks,
-                  highlight: true,
-                  onTap: () => _saveRoutine(context),
-                ),
-              ),
-            ],
-            const SizedBox(height: 10),
-            Rise(
-              index: 4,
-              child: GhostButton(
-                label: t.keepTraining,
-                icon: PhosphorIconsRegular.arrowCounterClockwise,
-                onTap: fit.continueSession,
-              ),
-            ),
-            if (sets > 0 && fit.sessions.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Rise(
-                index: 5,
-                child: GhostButton(
-                  label: t.stickerOpen,
-                  icon: PhosphorIconsRegular.imageSquare,
-                  onTap: () => showStickerEditor(context, fit.sessions.last, prs: prs),
-                ),
-              ),
-            ],
-            if (fit.sessionRoutine == null) ...[
-              const SizedBox(height: 10),
-              Rise(
-                index: 6,
-                child: GhostButton(
-                  label: t.saveAsRoutine,
-                  icon: PhosphorIconsRegular.listChecks,
-                  onTap: () => _saveRoutine(context),
-                ),
-              ),
-            ],
-          ],
+      child: Ground(
+        tone: GroundTone.tartan,
+        pinned: t.sessionComplete.isEmpty ? null : sentenceCase(t.sessionComplete),
+        bar: MediaQuery.removePadding(
+          context: context,
+          removeBottom: true,
+          child: DoneBar(
+            onDone: fit.saveAndExit,
+            onShare: () => showShareSheet(context, initial: ShareKind.streak),
+            onPhoto: sets > 0 && fit.sessions.isNotEmpty ? () => showStickerEditor(context, filed ?? fit.sessions.last, prs: prs) : null,
+          ),
         ),
+        top: _countUp(
+          vol,
+          (v) => LiftDoneHead(
+            number: filed == null ? null : workoutNumber(filed),
+            manual: manual,
+            ids: ids,
+            name: filed?.name,
+            onName: filed == null || fit.sessionRoutine != null ? null : () => _rename(context, filed),
+            onBody: () => showSessionMusclesSheet(context),
+            stats: [
+              (fit.summaryDurationLabel, t.lwTime),
+              ('$sets', t.lwSets),
+              vol > 0 ? (fit.liftedLabel(v.roundToDouble()), t.lwLifted) : ('${ids.length}', t.lwExercises),
+            ],
+          ),
+        ),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          folding(fit.forgotEndAt == null ? null : _forgotCard(gc, fit.forgotEndAt!)),
+          if (fit.session?.autoEnded == true) gap(_autoEndedNote(gc, fit.session!.lastDoneAt ?? filed?.date ?? DateTime.now())),
+          if (filed != null && fit.goalsReachedIn(filed).isNotEmpty) gap(ReachedGoals(filed)),
+          folding(fit.summaryLevelUp == null ? null : _levelUpCard(context, gc, fit.summaryLevelUp!)),
+          if (facts.isNotEmpty) gap(DoneCard(facts), 1),
+          if (filed != null) gap(HardCard(filed)),
+          if (filed != null && fit.isCardioSession(filed)) gap(SessionFeelCard(filed, effort: false)),
+          if (fit.askCheckIn && filed != null) gap(CheckInCard(filed)),
+          if (fit.tuneTargets.isNotEmpty) gap(_TuneCard(fit.tuneTargets)),
+          if (fit.sessionExtras.isNotEmpty || identical(_extrasFor, fit.session)) gap(const _ExtrasCard()),
+          const Rise(index: 3, child: PartNextCard()),
+          gap(
+            DoneTiles([
+              if (filed != null && !photos)
+                (LookIcons.camera, t.lwAddPhotos, () async {
+                  final source = await pickPhotoSource(context);
+                  if (source != null) await addMomentsFrom(source, date: filed.date);
+                }),
+              if (cool) (LookIcons.yogaMat, t.mobCool, () => showMobilitySheet(context, work, warm: false)),
+              if (fit.sessionRoutine == null)
+                (LookIcons.routine, t.lwSaveRoutine, () => _saveRoutine(context))
+              else if (fit.sessionEditedRoutine)
+                (LookIcons.routine, t.lwSaveChanges, () => _saveRoutine(context)),
+              (LookIcons.history, t.keepTraining, fit.continueSession),
+            ]),
+            3,
+          ),
+          if (photos) gap(SessionPhotos(filed)),
+          if (next != null) gap(_nextRoutineCard(gc, next), 3),
+          if (filed != null)
+            Center(
+              child: LinkButton(t.lwSeeAll, size: 15, onTap: () {
+                fit.saveAndExit();
+                fit.openWorkout(filed);
+              }),
+            ),
+        ]),
       ),
     );
   }
 
+  Future<void> _rename(BuildContext context, LoggedSession filed) async {
+    final v = await askText(context, title: t.sessionName, initial: filed.name ?? '', hint: t.sessionNameHint);
+    if (v != null) fit.renameSession(filed, v);
+  }
+
+  Widget _vsLast(GymColors gc, int pct) => DoneLine(
+        icon: pct > 0 ? PhosphorIconsBold.trendUp : PhosphorIconsBold.equals,
+        color: pct > 0 ? gc.sage : gc.textSecondary,
+        title: pct == 0 ? t.sameAsLast : '${pct > 0 ? '+' : ''}$pct%',
+        body: pct == 0 ? null : sentenceCase(t.vsLastTime),
+      );
+
   Widget _nextRoutineCard(GymColors gc, Routine next) {
     final today = fit.routinesOn(todayDate());
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: gc.accent.withValues(alpha: 0.35), width: 1.2),
-      ),
+      padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(t.nextToday.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.accent, letterSpacing: 1.4)),
+          Text(t.nextToday,
+              style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
           const SizedBox(height: 7),
           Text(fit.routineTitle(next),
               maxLines: 2,
@@ -1057,7 +994,7 @@ class SessionScreen extends StatelessWidget {
               ].join(' · '),
               style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
           const SizedBox(height: 16),
-          PrimaryButton(label: t.startWorkout, icon: Ic.play, height: 52, onTap: fit.startNextRoutine),
+          SheetPill(t.startWorkout, icon: PhosphorIconsFill.play, onTap: fit.startNextRoutine),
         ],
       ),
     );
@@ -1207,125 +1144,14 @@ class SessionScreen extends StatelessWidget {
 
   Widget _countUp(double to, Widget Function(double v) builder) => TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: to),
-        duration: const Duration(milliseconds: 1100),
+        duration: Duration(milliseconds: WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations ? 0 : 1100),
         curve: Curves.easeOutCubic,
         builder: (context, v, _) => builder(v),
       );
 
-  Widget _finishHero(BuildContext context, GymColors gc,
-      {required int prs, required int streak, required bool goalHit}) {
-    final filed = fit.sessionRoutine == null ? fit.filedSession : null;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: kTrack,
-
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Stack(
-          children: [
-            Positioned.fill(child: TrackLanes(progress: fit.goalPct / 100)),
-            Padding(
-              padding: const EdgeInsets.all(22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(children: [
-                    Text(t.sessionComplete.toUpperCase(),
-                        style: AppTheme.f(11, weight: FontWeight.w600, color: kBib, letterSpacing: 1.4)),
-                    if (prs > 0) ...[
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration:
-                            BoxDecoration(color: kBib, borderRadius: BorderRadius.circular(100)),
-                        child: Text(t.prCount(prs),
-                            style: AppTheme.f(10, weight: FontWeight.w700, color: kInk)),
-                      ),
-                    ],
-                  ]),
-                  const SizedBox(height: 8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 210),
-                    child: Text(t.finishHeadline(prs: prs, streak: streak, goalHit: goalHit, first: fit.totalSessions <= 1),
-                        style: AppTheme.f(28, weight: FontWeight.w800, color: Colors.white, height: 1.05)),
-                  ),
-                  const SizedBox(height: 8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 230),
-                    child: Text(t.finishBody(prs: prs, streak: streak, goalHit: goalHit),
-                        style: AppTheme.f(13, weight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.85), height: 1.35)),
-                  ),
-                  if (filed != null) ...[
-                    const SizedBox(height: 14),
-                    _namePill(context, gc, filed),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _namePill(BuildContext context, GymColors gc, LoggedSession filed) {
-    final name = filed.name;
-    return Semantics(
-      button: true,
-      label: t.sessionName,
-      child: GestureDetector(
-        onTap: () async {
-          final v = await askText(context, title: t.sessionName, initial: name ?? '', hint: t.sessionNameHint);
-          if (v != null) fit.renameSession(filed, v);
-        },
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 230),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            decoration: BoxDecoration(
-              color: name == null ? gc.bgRaised2 : gc.accentSoft,
-              borderRadius: BorderRadius.circular(100),
-            ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(PhosphorIconsRegular.pencilSimple, size: 13, color: name == null ? gc.textSecondary : gc.accent),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(name ?? t.nameWorkout,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(12.5,
-                        weight: FontWeight.w700, color: name == null ? gc.textSecondary : gc.accent)),
-              ),
-            ]),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _vsLastCard(GymColors gc, int pct) {
-    final up = pct >= 0;
-    return SoftCard(
-      radius: 12,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(children: [
-        SvgPathIcon(Ic.trendUp, size: 16, color: up ? gc.sage : gc.textTertiary),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(pct == 0 ? t.sameAsLast : t.vsLastTime,
-              style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4)),
-        ),
-        if (pct != 0)
-          Text('${up ? '+' : ''}$pct%',
-              style: AppTheme.f(16, weight: FontWeight.w700, color: up ? gc.sage : gc.textSecondary)),
-      ]),
-    );
-  }
-
   Widget _autoEndedNote(GymColors gc, DateTime at) => SoftCard(
-        radius: 14,
+        radius: 20,
+        borderColor: Colors.transparent,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Icon(PhosphorIconsRegular.clockCounterClockwise, size: 18, color: gc.accent),
@@ -1340,7 +1166,8 @@ class SessionScreen extends StatelessWidget {
   Widget _forgotCard(GymColors gc, DateTime at) {
     final time = t.clockTime(at);
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1382,7 +1209,8 @@ class SessionScreen extends StatelessWidget {
           ),
         );
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1460,84 +1288,6 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  Widget _recordsCard(BuildContext context, GymColors gc, List<(LoggedExercise, LoggedSet)> records) {
-    const shown = 5;
-    Widget row((LoggedExercise, LoggedSet) r) {
-      final (e, st) = r;
-      final ex = fit.exerciseById(e.id);
-      return Semantics(
-        button: ex != null,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: ex == null ? null : () => showExercisePreview(context, ex),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(children: [
-              Expanded(
-                child: Text(t.catalogName(e.id, e.name),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
-              ),
-              const SizedBox(width: 12),
-              Ltr(
-                child: Text(fit.loggedSetLabel(fit.bestPiece(e.id, st), id: e.id),
-                    style: AppTheme.f(13, weight: FontWeight.w700, color: gc.accent)),
-              ),
-            ]),
-          ),
-        ),
-      );
-    }
-
-    return SoftCard(
-      radius: 12,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Icon(PhosphorIconsRegular.trophy, size: 16, color: gc.accent),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(t.reportRecords.toUpperCase(),
-                style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4)),
-          ),
-          if (records.length > shown)
-            Text('+${records.length - shown}',
-                style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
-        ]),
-        const SizedBox(height: 6),
-        for (final r in records.take(shown)) row(r),
-      ]),
-    );
-  }
-
-  Widget _firstTimeCard(GymColors gc) {
-    return SoftCard(
-      radius: 12,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(children: [
-        SvgPathIcon(Ic.flame, size: 16, color: gc.accent),
-        const SizedBox(width: 12),
-        Expanded(child: Text(t.firstTime, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary))),
-      ]),
-    );
-  }
-
-  Widget _sumCard(GymColors gc, String label, String value) {
-    return SoftCard(
-      radius: 12,
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FitText(label,
-              style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textSecondary, letterSpacing: 0.4)),
-          const SizedBox(height: 4),
-          FitText(value, style: AppTheme.f(18, weight: FontWeight.w700, color: gc.text)),
-        ],
-      ),
-    );
-  }
 }
 
 void showAddToSessionSheet(BuildContext context) {
@@ -2458,11 +2208,12 @@ class _TuneCard extends StatelessWidget {
     final routine = fit.sessionRoutine;
     if (routine == null) return const SizedBox.shrink();
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.tuneTitle.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        Text(t.tuneTitle,
+            style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
         const SizedBox(height: 4),
         Text(t.tuneHint,
             style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
@@ -2557,11 +2308,12 @@ class _ExtrasCardState extends State<_ExtrasCard> {
     final routine = fit.sessionRoutine;
     if (_extras.isEmpty || routine == null) return const SizedBox.shrink();
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.newInWorkout.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.brass, letterSpacing: 1.4)),
+        Text(t.newInWorkout,
+            style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
         const SizedBox(height: 4),
         Text(t.newInWorkoutHint(fit.routineTitle(routine)),
             style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),

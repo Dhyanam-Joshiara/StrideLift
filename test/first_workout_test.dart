@@ -351,10 +351,10 @@ void main() {
       fit.startMuscles(const ['chest', 'shoulders']);
       await tester.pumpWidget(const GymManeApp());
       await settle(tester);
-      expect(find.text(t.trainedTitle), findsOneWidget);
+      expect(find.text(t.trainedTitle), findsWidgets);
       await tester.tap(find.text(t.trainedNever));
       await settle(tester);
-      expect(find.text(t.firstPlanTitle), findsOneWidget);
+      expect(find.text(t.firstPlanTitle), findsWidgets);
       expect(find.text(t.howToDoIt), findsNWidgets(5));
       expect(tester.takeException(), isNull);
       fit.startSession();
@@ -397,7 +397,7 @@ void main() {
       await tester.tap(find.widgetWithText(GoButton, t.finishShort));
       await settle(tester);
       expect(fit.sessions, hasLength(1));
-      expect(find.text(t.sessionComplete), findsOneWidget);
+      expect(find.text(t.lwWorkoutWord), findsOneWidget);
       expect(tester.takeException(), isNull);
       await close(tester);
     });
@@ -423,7 +423,7 @@ void main() {
       await tester.tap(find.text(t.finishAskTicked));
       await settle(tester);
       expect(fit.sessions.single.exercises.single.sets, hasLength(1));
-      expect(find.text(t.sessionComplete), findsOneWidget);
+      expect(find.text(t.lwWorkoutWord), findsOneWidget);
       expect(tester.takeException(), isNull);
       await close(tester);
     });
@@ -440,14 +440,14 @@ void main() {
     await settle(tester, 3);
     fit.finishSession();
     await settle(tester);
-    expect(tester.getRect(find.text(t.sessionComplete)).top, inInclusiveRange(0, 200));
+    expect(tester.getRect(find.text(t.lwWorkoutWord)).top, inInclusiveRange(0, 200));
     fit.saveAndExit();
     fit.sessions.clear();
     start();
     fit.finishSession();
     await settle(tester);
     expect(find.text(t.nothingSavedTitle), findsOneWidget);
-    expect(find.text(t.sessionComplete), findsNothing);
+    expect(find.text(t.lwWorkoutWord), findsNothing);
     await close(tester);
   });
 

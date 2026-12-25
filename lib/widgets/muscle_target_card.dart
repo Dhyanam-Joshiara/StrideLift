@@ -25,8 +25,10 @@ String upperFirst(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(
 
 Color helperColor(BuildContext context) {
   final gc = context.gc;
-  return Theme.of(context).brightness == Brightness.dark ? gc.accent : Color.lerp(idleMuscle(gc), gc.ember, 0.45)!;
+  return Theme.of(context).brightness == Brightness.dark ? gc.accent : kTrack;
 }
+
+Color mainWorkColor(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? kBib : const Color(0xFFF2B400);
 
 Color Function(String) targetColors(BuildContext context, String primary, List<String> helpers, [AreaWork work = const {}]) {
   final gc = context.gc;
@@ -35,7 +37,7 @@ Color Function(String) targetColors(BuildContext context, String primary, List<S
   final split = {for (final a in work.keys) a.muscle};
   return (id) {
     final color = id == primary
-        ? gc.ember
+        ? mainWorkColor(context)
         : helpers.contains(id)
             ? helper
             : idle;
@@ -44,7 +46,7 @@ Color Function(String) targetColors(BuildContext context, String primary, List<S
 }
 
 Map<BodyArea, Color> targetAreas(BuildContext context, AreaWork work) => {
-      for (final e in work.entries) e.key: e.value >= kMainShare ? context.gc.ember : helperColor(context),
+      for (final e in work.entries) e.key: e.value >= kMainShare ? mainWorkColor(context) : helperColor(context),
     };
 
 class TargetLegend extends StatelessWidget {
@@ -55,7 +57,7 @@ class TargetLegend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(child: _targetRow(context.gc, context.gc.ember, t.targetMain, muscleLabel(primary))),
+        Expanded(child: _targetRow(context.gc, mainWorkColor(context), t.targetMain, muscleLabel(primary))),
         const SizedBox(width: 14),
         Expanded(
             flex: 2,
@@ -99,7 +101,7 @@ class MuscleTargetCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final main = gc.ember;
+    final main = mainWorkColor(context);
     final helper = helperColor(context);
     final helpers = [for (final m in secondary) if (m != primary) m];
     final work = areaWork(shares, targets);

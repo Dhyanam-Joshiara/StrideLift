@@ -335,13 +335,13 @@ class _PartPick extends StatelessWidget {
             child: Container(
               constraints: const BoxConstraints(minHeight: 44, minWidth: 64, maxWidth: 110),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
               child: Center(
                 widthFactor: 1,
                 heightFactor: 1,
                 child: Text(action,
                     textAlign: TextAlign.center,
-                    style: AppTheme.f(13, weight: FontWeight.w800, color: gc.onEmber, height: 1.2)),
+                    style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.2)),
               ),
             ),
           ),
@@ -392,13 +392,14 @@ class PartNextCard extends StatelessWidget {
           final e = saved == null ? offer!.picks.first : fit.exerciseById(saved.id);
           if (e == null) return const SizedBox.shrink();
           return Padding(
-            padding: const EdgeInsets.only(top: 10),
+            padding: const EdgeInsets.only(bottom: 12),
             child: SoftCard(
-              radius: 16,
-              padding: const EdgeInsets.fromLTRB(16, 16, 12, 4),
+              radius: 20,
+              borderColor: Colors.transparent,
+              padding: const EdgeInsets.fromLTRB(14, 13, 12, 4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t.partNextTitle.toUpperCase(),
-                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                Text(t.partNextTitle,
+                    style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 8),
                 if (saved != null) ...[
                   _Line(

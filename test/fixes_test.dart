@@ -17,7 +17,7 @@ import 'package:gymmane/services/run_source.dart';
 import 'package:gymmane/services/run_tracker.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/muscle_explorer.dart';
-import 'package:gymmane/widgets/muscle_target_card.dart';
+import 'package:gymmane/widgets/exercise_parts.dart';
 import 'package:gymmane/widgets/zoom_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -224,7 +224,7 @@ void main() {
       await settle();
       expect(find.byType(ZoomView), findsNothing);
 
-      await tester.ensureVisible(find.byType(MuscleTargetCard));
+      await tester.ensureVisible(find.byType(ExercisePartsCard));
       await settle();
       await tester.longPress(find.bySemanticsLabel(t.zoomBody));
       await settle();

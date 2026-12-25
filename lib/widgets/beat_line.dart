@@ -110,9 +110,10 @@ class BeatLine extends StatelessWidget {
 }
 
 class BeatTotalCard extends StatelessWidget {
-  const BeatTotalCard(this.total, {super.key});
+  const BeatTotalCard(this.total, {super.key, this.flat = false});
 
   final BeatTotal total;
+  final bool flat;
 
   @override
   Widget build(BuildContext context) {
@@ -126,21 +127,19 @@ class BeatTotalCard extends StatelessWidget {
             : total.behind > 0
                 ? t.beatTotalLess
                 : t.beatTotalLevel;
-    return SoftCard(
-      radius: 12,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(children: [
-        Icon(up ? PhosphorIconsBold.trendUp : standIcon(total.sign), size: 18, color: up ? gc.sage : gc.textTertiary),
-        const SizedBox(width: 12),
+    final row = Row(children: [
+        SizedBox(width: 40, child: Icon(up ? PhosphorIconsBold.arrowUp : standIcon(total.sign), size: 24, color: up ? gc.sage : gc.textSecondary)),
+        const SizedBox(width: 8),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(text, style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text, height: 1.25)),
+            Text(text, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.25)),
             const SizedBox(height: 2),
             Text(total.sign < 0 ? t.beatTotalCalm : t.beatTotalSub,
-                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
           ]),
         ),
-      ]),
-    );
+      ]);
+    if (flat) return row;
+    return SoftCard(radius: 20, padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13), child: row);
   }
 }

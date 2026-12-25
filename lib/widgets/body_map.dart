@@ -327,11 +327,12 @@ class _MuscleNodes extends CustomPainter {
 }
 
 class BodyPainter extends CustomPainter {
-  BodyPainter({required this.gc, required this.color, required this.token, this.outline, this.crop, this.quiet = false, this.areas = const {}, this.focus = const {}, BodyArt? art})
+  BodyPainter({required this.gc, required this.color, required this.token, this.outline, this.crop, this.quiet = false, this.areas = const {}, this.focus = const {}, this.skin, BodyArt? art})
       : art = art ?? currentBody;
 
   final BodyArt art;
   final bool quiet;
+  final Color? skin;
   final GymColors gc;
   final Color Function(String id) color;
   final String token;
@@ -347,7 +348,7 @@ class BodyPainter extends CustomPainter {
     canvas.scale(size.width / view.width);
     canvas.translate(-view.left, -view.top);
 
-    final bodyLite = Color.lerp(gc.bgRaised2, gc.textTertiary, quiet ? 0.22 : 0.14)!;
+    final bodyLite = skin ?? Color.lerp(gc.bgRaised2, gc.textTertiary, quiet ? 0.22 : 0.14)!;
 
     void fill(String d, Color c) =>
         canvas.drawPath(svgPath(d), Paint()..color = c..style = PaintingStyle.fill..isAntiAlias = true);
@@ -397,6 +398,7 @@ class BodyPainter extends CustomPainter {
   bool shouldRepaint(BodyPainter old) =>
       old.gc != gc ||
       old.token != token ||
+      old.skin != skin ||
       old.outline != outline ||
       old.crop != crop ||
       old.quiet != quiet ||

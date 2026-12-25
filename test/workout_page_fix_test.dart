@@ -310,10 +310,10 @@ void main() {
       final s = did(1, {press: three(12, 10), raise: three(12, 5)});
       fit.openWorkout(s);
       await open(tester, const Size(393, 852), 1);
-      expect(find.textContaining(t.setCount(6)), findsOneWidget);
+      expect(find.text('6'), findsOneWidget);
       fit.removeLoggedSet(s, s.exercises.first, 2);
       await settle(tester);
-      expect(find.textContaining(t.setCount(5)), findsOneWidget);
+      expect(find.text('5'), findsOneWidget);
       fit.setLoggedReps(s.exercises.first, 0, 33);
       await settle(tester);
       expect(find.textContaining('33'), findsWidgets);
