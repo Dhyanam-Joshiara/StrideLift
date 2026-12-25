@@ -191,6 +191,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
             : only == null
                 ? t.rcOpenDay
                 : partAction(only.work),
+        quiet: fit.dayEase != null,
         onAction: () => only == null ? showProgDay(context, day) : startPart(context, s, only, today),
         onTap: () => showProgDay(context, day),
       );
@@ -208,6 +209,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
         ].join('\n'),
         look: LookIcons.shoe,
         action: t.rcStartRun,
+        quiet: fit.dayEase != null,
         onAction: fit.goRun,
         onTap: () => showProgDay(context, day),
       );

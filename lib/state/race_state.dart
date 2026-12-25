@@ -255,11 +255,16 @@ mixin RaceState on RunState, NextSetState, ReadyState {
           if (_legDay((d + 5) % 7 + 1)) (legs: (d + 5) % 7 + 1, big: d),
       ];
 
+  bool _legNear(int d, int moving) =>
+      [d % 7 + 1, (d + 5) % 7 + 1].any((x) => x != moving && _legDay(x));
+
   int? betterLegDay(int from, [Set<int>? big]) {
     final days = big ?? bigWeekdays;
     if (splitId.isEmpty) return null;
     bool bad(int d) => days.contains(d) || days.contains(d % 7 + 1);
-    final free = [for (var i = 1; i < 7; i++) (from - 1 + i) % 7 + 1].where((d) => !bad(d) && !_legDay(d)).toList();
+    final free = [for (var i = 1; i < 7; i++) (from - 1 + i) % 7 + 1].where((d) {
+      return !bad(d) && !_legDay(d) && !_legNear(d, from);
+    }).toList();
     return free.where((d) => splitWeek[d]?.isRest ?? true).firstOrNull ?? free.firstOrNull;
   }
 

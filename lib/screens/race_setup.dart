@@ -581,9 +581,10 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
       return (f.first > 0 && longest > 0 && first > longest * 1.4 ? t.rpBigStep(first) : null, null);
     }
     final f = RacePlan.fitTo(k, _weeks, todayDate(), race: race, days: _days);
-    return f.start == PlanStart.tooShort
-        ? (t.rcTooShort(f.weeks - f.first, t.shortDateYear(f.better!)), f.better)
-        : (null, null);
+    if (f.start == PlanStart.tooShort) return (t.rcTooShort(f.weeks - f.first, t.shortDateYear(f.better!)), f.better);
+    final first = _racePlan().plainWeek(f.first).fold(0, (m, s) => math.max(m, s.minutesOf(RaceWork.run)));
+    final longest = _longestMinutes();
+    return (f.first > 0 && longest > 0 && first > longest * 1.4 ? t.rpBigStep(first) : null, null);
   }
 
   List<Widget> _dateNotes() {

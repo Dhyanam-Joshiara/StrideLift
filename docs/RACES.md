@@ -1,4 +1,108 @@
-# Races
+# Races: programmes from a first 5 km to a long triathlon
+
+**No coach has checked these programmes.** They follow careful rules, written down here, and every week of every programme is printed below. They are no promise to finish a race or to reach a time.
+
+StrideLift is not connected with HYROX or IRONMAN. Their names are used only to say which race a programme prepares for.
+
+**Where:** Home, "Races" under More. The + button, "Do a different workout", "Races". The run page. My week. Settings, search for "race" or "triathlon".
+
+## The programmes
+
+| For | The race | Weeks | Days a week | You should already have done |
+|---|---|---|---|---|
+| Run 5 km without stopping | 5 km | 9 | 3 | Nothing |
+| A faster 5 km | 5 km | 8 | 3 to 5 runs | A run of 5 km in the last month |
+| 10 km | 10 km | 10 | 3 to 5 runs | A run of 4 km |
+| Half marathon | 21.1 km | 12 | 3 to 5 runs | A run of 8 km |
+| Marathon | 42.2 km | 16 | 3 to 5 runs | A run of 12 km |
+| Hyrox races | 8 x 1 km and 8 stations | 8, 12 or 16 | 3 to 5 | A run of 3 km, for 8 weeks 5 km |
+| Triathlon, sprint | 750 m, 20 km, 5 km | 8 or 12 | 3 to 5 | Swim 100 m, ride 30 min, run 2 km |
+| Triathlon, olympic | 1.5, 40 and 10 km | 12 or 16 | 4 to 6 | 400 m, 15 km, 5 km |
+| Triathlon, half | 1.9, 90 and 21.1 km | 16 or 20 | 5 or 6 | 750 m, 30 km, 10 km |
+| Triathlon, full | 3.8, 180 and 42.2 km | 24, 27 or 30 | 5 or 6 | 1.5 km, 60 km, 15 km |
+
+The running plans are explained in [RUNNING_PLANS.md](RUNNING_PLANS.md). This guide is about the rest.
+
+**Before the start** the page shows what the race is, hours by week, what you need, and what you should already have done. The app looks for it in your logs of the last 3 months. If it is not there, it asks. "Not yet" leads to something shorter.
+
+**Who it is not for.** Under 18: no half marathon and longer, no olympic triathlon and longer. From 40 years on, with a heart condition or a pregnancy noted in My plan, or after 8 weeks without any training, the page asks for a yes from your doctor before a half marathon and longer, a Hyrox programme or a triathlon can start. This tick is not saved.
+
+## How a week is built
+
+- **Growth.** Week by week the minutes grow by about 7.5 percent at most, rounded to 5 minutes. The programme starts at 45 to 75 percent of its biggest week, the shorter the programme, the higher.
+- **Easier weeks.** Every fourth week is about 30 percent shorter, counted back from the biggest week. In triathlon programmes strength is left out then.
+- **Before the race.** Full triathlon: 75, 55 and 35 percent in the last three weeks. All others: 72 and 45 percent in the last two. In the last 3 days only 20 to 30 easy minutes, and nothing on the day before.
+- **Never two hard or big days in a row** with the suggested days. If you choose other days, the page says so and leaves it to you.
+- **Longest sessions.** Never more than 2 h 30 of running or 5 h of riding.
+- **Effort in words.** Easy: you can still talk in full sentences. Steady: only short sentences. Hard: a few words, then you need air. Minutes come first. A distance is shown only as "about", from your own usual pace.
+
+**Triathlon.** With 5 days: swim and easy run, steady ride, swim and strength, long run, ride then run. 6 days add an easy run and spread the swims. 3 and 4 days, for the short races, join more in one day. "Less" and "Normal" time are two sizes of the same programme.
+
+**Hyrox.** Strength for the stations, faster and long runs in turn, and every week "run, then station": 3 to 6 rounds, runs from 600 m to 1 km, stations from about a third of the race amount upwards. All stations come up in turn. The weights start at 60 percent of the race weight the first time, 80 percent when you did the race before, and reach the race weight when about 70 percent of the way to the biggest week is done. Two weeks before the race comes a rehearsal with all 8 stations at half the amount and shorter runs. Pairs share the stations, so each does 60 percent.
+
+### The stations
+
+Read on hyrox.com on 24 December 2026:
+
+| Station | Amount | Women | Men, women pro, mixed pairs | Men pro |
+|---|---|---|---|---|
+| Ski machine | 1,000 m | | | |
+| Sled push, with the sled | 50 m | 102 kg | 152 kg | 202 kg |
+| Sled pull, with the sled | 50 m | 78 kg | 103 kg | 153 kg |
+| Burpee broad jump | 80 m | | | |
+| Rower | 1,000 m | | | |
+| Farmers carry | 200 m | 2 x 16 kg | 2 x 24 kg | 2 x 32 kg |
+| Sandbag lunges | 100 m | 10 kg | 20 kg | 30 kg |
+| Wall balls | 100 | 4 kg | 6 kg | 9 kg |
+
+Rules can change. Check the page of your race. The rule books with the exact movements could not be opened, so the app explains the movements in general.
+
+**No sled, ski machine, rower, sandbag or ball?** You get another exercise for it: step-ups, dumbbell rows, straight-arm pulldowns, the stationary bike, dumbbell lunges or goblet squats. How many of them is our own guess, so that it takes about as long. You can swap during the session too.
+
+### Following a session live
+
+Outside, GPS ends each run by itself. Inside, on a treadmill or in a hall, you tap when the distance is done. At a station you see what to do, the time, and one big button for the next part. A second tap within 2 seconds is ignored, and a wrong tap can be taken back. The auto-pause is off here. The session survives closing the app. At the end you get the time of every part. These broken-up runs count for your kilometres, but not as your longest run, a record or for your paces.
+
+## Your days
+
+- A race date sets the end, or start now without one. With too little time you join later in the programme. Below a minimum (6 weeks for Hyrox, 5, 8, 12 and 20 for the triathlons) the page says it is too short and offers a shorter race. "Start anyway" stays possible after the questions above.
+- Any session can move to another day of its week. If that day has one, they trade places.
+- A logged swim, ride or run ticks its part. A day earlier or later counts too, if it was at least 80 percent as long. For strength any lifting workout counts.
+- Missed days stay open. Nothing is added later.
+- **Ill or injured in the calendar:** the session goes to the next free day of the week as an easy one. After three such days the week is repeated, or, with a race date, the next one is 20 percent shorter and has nothing hard.
+- **Pain noted, or feeling ill today:** the app suggests rest. **A low ready score:** it suggests an easier session. It never suggests more, and nothing changes without your tap.
+- **Leg day** right before a long or hard day: the app says it and offers a better day in My week.
+
+## In general, for long days
+
+Drink more when you exercise or when it is hot, and avoid extreme exercise in heat (nhs.uk). On long days take water and something small to eat. The app gives no amounts, because we could read the studies about that only as summaries. Open water: never alone, only where swimming is allowed, with a bright cap.
+
+## Where this comes from
+
+**Opened and read:**
+
+- [hyrox.com, The Fitness Race](https://hyrox.com/the-fitness-race/): order, distances, repetitions and weights of the stations. [Preparation](https://hyrox.com/best-hyrox-preparation/): half of it is running, an average time of about 90 minutes, practise running after stations.
+- NHS: [activity guidelines for adults](https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/) (talk test, strength twice a week, see a GP first after a long break or with a medical condition), [exercise in pregnancy](https://www.nhs.uk/pregnancy/keeping-well/exercise/) (do not start hard training such as running), [running injuries](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) (do not run in pain), [dehydration](https://www.nhs.uk/conditions/dehydration/) and [heat exhaustion](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/), [Couch to 5K](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/) (a rest day between runs).
+- WHO, [drowning](https://www.who.int/news-room/fact-sheets/detail/drowning): swimming alone is one of the risks.
+
+**Only read in search results, not on the page itself:** the triathlon distances, and that World Triathlon opens olympic distance races only to people from 18. The sites of World Triathlon and Ironman could not be opened.
+
+**Our own choices, not from a study:** all minutes, the 7.5 percent, the easier weeks, the base distances, the age of 40, the 8 weeks without training, the weights in training, and what replaces a station.
+
+## What it cannot do
+
+- It does not know your technique in the water, your bike or your hills.
+- It has not been tried by real people or checked by a coach. Swimming in open water, group rides and changing clothes between the sports need practice outside the app.
+- The movements at the stations are only described in words. Sled push, sled pull, burpee broad jump, sandbag lunge and wall ball have no drawing yet.
+- It gives no expected race time for Hyrox and triathlon.
+
+## Code
+
+`lib/models/race_data.dart` (all numbers), `race_plan.dart` (one generator for all), `lib/state/race_state.dart` (saved with the running data as `race`), `lib/screens/races_screen.dart`, `race_setup.dart`, `run_plan_screen.dart`, `station_live.dart`. `test/race_plan_test.dart` checks all combinations of weeks, days and sizes, and that the tables below are the real ones: `WRITE_TABLES=1 flutter test test/race_plan_test.dart` writes them again.
+
+## Every week of every programme
+
+Three made-up people for each race. Minutes unless it says hours. "Easier" weeks and the weeks before the race are shorter on purpose. A long run in a triathlon week is up to two thirds of all running, because the ride before and after trains the legs too.
 
 <!-- tables -->
 
