@@ -480,8 +480,9 @@ class _ExercisePickState extends State<_ExercisePick> {
   List<Exercise> get _results {
     final all = fit.allExercises;
     if (_q.text.trim().isNotEmpty) return all.where(exerciseSearch(_q.text)).take(60).toList();
-    final timed = [for (final e in all) if (fit.modeOf(e.id) == 'time') e];
-    final rest = [for (final e in all) if (fit.modeOf(e.id) != 'time') e];
+    final here = [for (final e in all) if (fit.fitsHere(e)) e];
+    final timed = [for (final e in here) if (fit.modeOf(e.id) == 'time') e];
+    final rest = [for (final e in here) if (fit.modeOf(e.id) != 'time') e];
     return [...timed, ...rest].take(60).toList();
   }
 
@@ -521,10 +522,15 @@ class _ExercisePickState extends State<_ExercisePick> {
                       SizedBox(width: 46, height: 46, child: ExerciseMedia(ex: ex, height: 46, radius: 11, bordered: false)),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text(exerciseName(ex),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(exerciseName(ex),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+                          if (!fit.fitsHere(ex))
+                            Text(t.notWithYou(t.equipment(fit.gearMissing(ex)).toLowerCase()),
+                                style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                        ]),
                       ),
                       if (fit.modeOf(ex.id) == 'time')
                         Icon(PhosphorIconsRegular.timer, size: 15, color: gc.textTertiary),

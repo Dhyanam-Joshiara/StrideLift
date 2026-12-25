@@ -188,6 +188,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
       notifyListeners();
       return;
     }
+    limitNotes.remove('kcal');
     keepGoalHistory(() {
       nutritionGoals = _safeKcal(g);
       nutritionGoalsSet = true;

@@ -488,7 +488,9 @@ abstract class FitCore extends ChangeNotifier {
 
   String distanceValueFor(String id, double km) => fmt((toDisplayKmFor(id, km) * 100).round() / 100);
 
-  String distanceLabelFor(String id, double km) => '${distanceValueFor(id, km)} ${distanceUnitFor(id)}';
+  String distanceLabelFor(String id, double km) => id == 'swim'
+      ? ltr(t.rcAmountMetres(groupedInt((km * 1000).round())))
+      : '${distanceValueFor(id, km)} ${distanceUnitFor(id)}';
 
   void setExerciseDistance(String id, String unit) {
     unit == distanceUnit ? exerciseDistance.remove(id) : exerciseDistance[id] = unit;

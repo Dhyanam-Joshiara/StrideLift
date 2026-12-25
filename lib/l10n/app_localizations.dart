@@ -3026,6 +3026,12 @@ abstract class AppLocalizations {
   /// **'{n, plural, =1{\"{name}\" leaves this workout, and the set you ticked goes with it.} other{\"{name}\" leaves this workout, and the {n} sets you ticked go with it.}}'**
   String dropExerciseSets(String name, int n);
 
+  /// No description provided for @notWithYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {gear}, not in your list'**
+  String notWithYou(String gear);
+
   /// No description provided for @dropExerciseDone.
   ///
   /// In en, this message translates to:

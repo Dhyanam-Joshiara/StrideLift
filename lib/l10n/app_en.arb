@@ -583,6 +583,8 @@
   "@dropExerciseBody": { "placeholders": { "name": { "type": "String" } } },
   "dropExerciseSets": "{n, plural, =1{\"{name}\" leaves this workout, and the set you ticked goes with it.} other{\"{name}\" leaves this workout, and the {n} sets you ticked go with it.}}",
   "@dropExerciseSets": {"placeholders": {"name": {"type": "String"}, "n": {"type": "int"}}},
+  "notWithYou": "Needs {gear}, not in your list",
+  "@notWithYou": {"placeholders": {"gear": {"type": "String"}}},
   "dropExerciseDone": "{name} removed",
   "@dropExerciseDone": {"placeholders": {"name": {"type": "String"}}},
   "drop": "Remove",

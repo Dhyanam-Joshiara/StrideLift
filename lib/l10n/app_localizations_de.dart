@@ -1719,6 +1719,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String notWithYou(String gear) {
+    return 'Needs $gear, not in your list';
+  }
+
+  @override
   String dropExerciseDone(String name) {
     return '$name removed';
   }

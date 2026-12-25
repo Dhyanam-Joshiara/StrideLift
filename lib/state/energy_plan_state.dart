@@ -326,6 +326,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
 
   void useEnergyPlan(EnergyInput input, {PlanOption? option, bool hideNumbers = false}) {
     final oldCare = eatingCare;
+    limitNotes.remove('kcal');
     keepGoalHistory(() {
       bodyKnown = true;
       final now = DateTime.now();

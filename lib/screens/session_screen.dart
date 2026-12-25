@@ -1501,7 +1501,7 @@ void showSwapExerciseSheet(BuildContext context, int exIdx) {
 Widget _swapRow(BuildContext sheetCtx, GymColors gc, Exercise ex, VoidCallback onTap) {
   final away = !fit.fitsHere(ex);
   final detail = [
-    t.equipment(ex.equipment),
+    away ? t.notWithYou(t.equipment(fit.gearMissing(ex)).toLowerCase()) : t.equipment(ex.equipment),
     if (fit.lastSetsFor(ex.id).isNotEmpty) t.swapDoneBefore,
   ].join(' · ');
   return Padding(

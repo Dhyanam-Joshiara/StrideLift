@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/energy_plan.dart';
 import 'package:gymmane/models/split.dart';
+import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/circuit_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/body_rulers.dart';
+import 'package:gymmane/widgets/exercise_media.dart';
 import 'package:gymmane/widgets/home_week.dart';
 import 'package:gymmane/widgets/look/week_lines.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,5 +73,47 @@ void main() {
     final far = shiftDays(todayDate(), 500), near = shiftDays(todayDate(), 40);
     expect(t.longDate(far), contains('${far.year}'));
     expect(t.longDate(near), isNot(contains('${near.year}')));
+  });
+
+  test('a swim reads in metres, a ride in kilometres', () {
+    fit.setUnits('kg');
+    expect(fit.loggedSetLabel(LoggedSet(0, 0, sec: 1800, km: 0.75), id: 'swim'), contains('750'));
+    expect(fit.distanceLabelFor('cycling', 12.5), '12.5 km');
+  });
+
+  test('a new calorie goal clears the old sentence about a low one', () {
+    fit
+      ..bodyKnown = true
+      ..setUnits('kg');
+    fit.profile
+      ..sex = 'male'
+      ..age = 45
+      ..heightCm = 170
+      ..weightKg = 96;
+    fit.limitNotes.add('kcal');
+    fit.useEnergyPlan(fit.planInput(goal: PlanGoal.healthy));
+    expect(fit.limitNotes, isEmpty);
+    fit.limitNotes.add('kcal');
+    fit.setOwnCalories(2200);
+    expect(fit.limitNotes, isEmpty);
+  });
+
+  testWidgets('with only a mat the circuit list offers only what fits', (tester) async {
+    fit.addPlace('Home', equipment: const {'Bodyweight'});
+    fit.setActivePlace(fit.places.last.id);
+    await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(body: Builder(builder: (context) => TextButton(onPressed: () => pickCircuitExercise(context), child: const Text('go'))))));
+    await tester.tap(find.text('go'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(ExerciseMedia), findsWidgets);
+    for (final x in tester.widgetList<ExerciseMedia>(find.byType(ExerciseMedia))) {
+      expect(fit.fitsHere(x.ex), isTrue, reason: x.ex.name);
+    }
+    await tester.enterText(find.byType(TextField), 'barbell bench');
+    await tester.pump();
+    expect(find.text(t.notWithYou(t.equipment('Barbell').toLowerCase())), findsWidgets);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
   });
 }

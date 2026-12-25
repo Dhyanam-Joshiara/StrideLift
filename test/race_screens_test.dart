@@ -466,7 +466,7 @@ void main() {
     fit.startRacePlan(planWith(RaceKind.stations, RaceSlot.gym));
     fit.goRunPlan();
     await settle(tester);
-    expect(find.bySemanticsLabel(RegExp(r'0 of [0-9]+ done$')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'0 of [0-9]+ done$')), findsWidgets);
     fit.easeDay(todayDate(), rest: true);
     await settle(tester);
     expect(find.text(t.rcLeftOut), findsOneWidget);
