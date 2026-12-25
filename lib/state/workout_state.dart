@@ -2770,18 +2770,35 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   void setSessionWeightShown(int exIdx, int setIdx, double shown) =>
       setSessionWeight(exIdx, setIdx, fromShownFor(session!.exercises[exIdx].id, shown));
 
-  void removeSessionExercise(int exIdx) {
+  VoidCallback? removeSessionExercise(int exIdx) {
     final s = session!;
-    if (exIdx < 0 || exIdx >= s.exercises.length) return;
-    s.exercises.removeAt(exIdx);
+    if (exIdx < 0 || exIdx >= s.exercises.length) return null;
+    final at = s.currentIndex;
+    final gone = s.exercises.removeAt(exIdx);
     if (s.exercises.isEmpty) {
       discardSession();
-      return;
+      return null;
     }
-    _unchain(s.exercises.last);
+    final last = s.exercises.last;
+    final (linked, jump) = (last.linkedNext, last.jumpNext);
+    _unchain(last);
     s.currentIndex = s.currentIndex.clamp(0, s.exercises.length - 1);
     persistNow();
     notifyListeners();
+    return () {
+      if (!identical(session, s) || s.complete) return;
+      if (exIdx >= s.exercises.length && identical(s.exercises.last, last)) {
+        last
+          ..linkedNext = linked
+          ..jumpNext = jump;
+      }
+      final to = exIdx.clamp(0, s.exercises.length);
+      s.exercises.insert(to, gone);
+      if (to == s.exercises.length - 1) _unchain(gone);
+      s.currentIndex = at.clamp(0, s.exercises.length - 1);
+      persistNow();
+      notifyListeners();
+    };
   }
 
   bool get sessionOpen => session != null && !session!.complete;

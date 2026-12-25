@@ -649,7 +649,7 @@ class SessionScreen extends StatelessWidget {
                     Navigator.pop(sheet);
                     openFormVideo(context, def);
                   }),
-                OptionItem(t.newNote, icon: PhosphorIconsRegular.pushPin, onTap: () {
+                OptionItem(t.newNote, icon: PhosphorIconsRegular.notePencil, onTap: () {
                   Navigator.pop(sheet);
                   showWorkoutNoteEditor(context, ex.id);
                 }),
@@ -686,10 +686,6 @@ class SessionScreen extends StatelessWidget {
                     Navigator.pop(sheet);
                     _toggleClock(ex.id);
                   }),
-                OptionItem(t.addNote, icon: PhosphorIconsRegular.notePencil, onTap: () {
-                  Navigator.pop(sheet);
-                  showWorkoutNoteEditor(context, ex.id);
-                }),
                 if (i > 0)
                   OptionItem(t.moveUp, icon: PhosphorIconsRegular.arrowUp, onTap: () {
                     Navigator.pop(sheet);
@@ -753,13 +749,25 @@ class SessionScreen extends StatelessWidget {
   }
 
   Future<void> _confirmDrop(BuildContext context, int exIdx, String name) async {
+    final s = fit.session;
+    if (s == null || exIdx >= s.exercises.length) return;
+    final ex = s.exercises[exIdx];
+    final done = ex.sets.where((x) => x.done).length;
     final ok = await askConfirm(
       context,
       title: t.dropExercise,
-      body: t.dropExerciseBody(name),
+      body: done == 0 ? t.dropExerciseBody(name) : t.dropExerciseSets(name, done),
       confirmLabel: t.drop,
     );
-    if (ok) fit.removeSessionExercise(exIdx);
+    if (!ok || !identical(fit.session, s)) return;
+    final undo = fit.removeSessionExercise(s.exercises.indexOf(ex));
+    if (undo == null || !context.mounted) return;
+    showNotchToast(context, t.dropExerciseDone(name),
+        icon: PhosphorIconsFill.trash,
+        accent: context.gc.textSecondary,
+        action: t.undo,
+        onTap: undo,
+        duration: const Duration(seconds: 6));
   }
 
   void _workoutMenu(BuildContext context) {

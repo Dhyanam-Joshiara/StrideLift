@@ -267,7 +267,8 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
         AwardId.records100 => _recordsBeaten,
         AwardId.food1 || AwardId.food7 || AwardId.food30 || AwardId.food100 => _foodDays,
         AwardId.water30 => _waterDays,
-        AwardId.km5 || AwardId.km21 || AwardId.km42 || AwardId.km100 || AwardId.km250 => _totalKm.floor(),
+        AwardId.km5 || AwardId.km21 || AwardId.km42 => _footKm.floor(),
+        AwardId.km100 || AwardId.km250 => _totalKm.floor(),
         AwardId.heavyDay => _heaviestSession.round(),
         AwardId.earlyBird => _earlySessions,
         AwardId.exercises75 => _distinctExercises,
@@ -470,10 +471,15 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
     return (sport: sport, run: sport == 'run', cardio: sport != null || isCardio(id), muscles: countsForMuscles(id));
   }
 
-  double get _totalKm => _remember('awardKm', () {
+  double get _totalKm => _awardKm(onFoot: false);
+
+  double get _footKm => _awardKm(onFoot: true);
+
+  double _awardKm({required bool onFoot}) => _remember(('awardKm', onFoot), () {
         var km = 0.0;
         for (final s in sessions) {
           for (final e in s.exercises) {
+            if (onFoot && !walksOrRuns(e)) continue;
             for (final x in e.workingSets) {
               km += x.km ?? 0;
             }

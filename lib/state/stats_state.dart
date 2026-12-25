@@ -2431,9 +2431,12 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
 
   bool get hasTrainingHabit => usualWeekdays.isNotEmpty && usualStartMinute != null;
 
-  bool _lifts(LoggedExercise e) =>
+  bool _lifts(LoggedExercise e) => !isCardio(e.id) && _works(e);
+
+  bool _works(LoggedExercise e) =>
       !walksOrRuns(e) &&
       !kSportMets.containsKey(e.id) &&
+      !kStretchIds.contains(e.id) &&
       !const {'cardio', 'sport', 'stretch'}.contains(exerciseById(e.id)?.kind);
 
   String? familyOnWeekday(int weekday) {

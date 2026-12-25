@@ -3958,3 +3958,5 @@ pgNextLap
 pgRow
 epNoteFromCycle
 rdWhyAnswer
+dropExerciseSets
+dropExerciseDone
