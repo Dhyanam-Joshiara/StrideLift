@@ -99,8 +99,10 @@ class _ProgressHeadState extends State<ProgressHead> {
   @override
   Widget build(BuildContext context) {
     final all = fit.progressSeries;
-    final shown = all.where((s) => s.key == _picked).firstOrNull ?? all.firstOrNull;
-    final news = fit.progressNews(shown);
+    LineSeries? named(String? key) => all.where((s) => s.key == key).firstOrNull;
+    final mine = named(_picked);
+    final news = fit.progressNews(mine ?? all.firstOrNull);
+    final shown = mine ?? named(news.series?.key) ?? all.firstOrNull;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
         Expanded(
