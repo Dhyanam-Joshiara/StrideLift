@@ -116,6 +116,72 @@ void main() {
       expect(fit.nextSession!.day.isAfter(todayDate()), isTrue);
     });
 
+    LoggedSession strengthDay(int ago, List<(String, String)> moves) {
+      final s = LoggedSession(atClock(shiftDays(todayDate(), -ago), 12, 0), 2400, [
+        for (final (id, muscle) in moves) LoggedExercise(id, id, muscle, [LoggedSet(8, 40), LoggedSet(8, 40)]),
+      ]);
+      fit.sessions
+        ..add(s)
+        ..sort((a, b) => a.date.compareTo(b.date));
+      fit.persistNow();
+      return s;
+    }
+
+    test('a finished strength day of a programme is not offered for another day', () {
+      fit.startRacePlan(planWith(RaceKind.stations, RaceSlot.gym));
+      expect(fit.raceToday!.session.kind, RaceDayKind.strength);
+      strengthDay(0, [('qXTaZnJ', 'quads'), ('BJ0Hz5L', 'back')]);
+      expect(fit.raceToday!.done.single, isNotNull);
+      final did = fit.workOf(fit.sessionsOn(todayDate()));
+      expect(fit.moveTarget(fit.workPlannedOn(todayDate()), did), isNull);
+      expect(fit.moveTarget(fit.workPlannedOn(todayDate()), SplitDay.rest), isNull);
+    });
+
+    test('a finished run or swim is never offered either, a part of a day that is left stays today', () {
+      fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.swimStrength));
+      log('swim', 0, 45, 1.5);
+      strengthDay(0, [('fUBheHs', 'back')]);
+      expect(fit.moveTarget(fit.workPlannedOn(todayDate()), fit.workOf(fit.sessionsOn(todayDate()))), isNull);
+      fit
+        ..resetAllData()
+        ..startRunProgram(RunPlan(goal: RunGoal.tenK, days: [
+          for (final i in [0, 2, 4]) (todayDate().weekday - 1 + i) % 7 + 1
+        ]..sort(), from: shiftDays(todayDate(), -14)));
+      log('outdoor-run', 0, 30, 5);
+      strengthDay(0, [('EIeI8Vf', 'chest')]);
+      expect(fit.moveTarget(fit.workPlannedOn(todayDate()), fit.workOf(fit.sessionsOn(todayDate()))), isNull);
+    });
+
+    test('moving an open session moves it in the programme and plans nothing twice', () {
+      final plan = planWith(RaceKind.stations, RaceSlot.gym);
+      fit.startRacePlan(plan);
+      final today = todayDate();
+      final to = fit.moveTarget(fit.workPlannedOn(today), const SplitDay(sports: ['badminton']));
+      if (to == null) {
+        expect(fit.moveChoices(today).where((d) => !fit.trainsOn(d)), isEmpty);
+        return;
+      }
+      final undo = fit.planUndo();
+      fit.swapToday(const SplitDay(sports: ['badminton']), planTo: to);
+      expect(fit.raceSessionOn(to)!.kind, RaceDayKind.strength);
+      expect(fit.raceSessionOn(today), isNull);
+      expect(fit.dayPickOn(to), isNull);
+      undo();
+      expect(fit.raceSessionOn(today)!.kind, RaceDayKind.strength);
+      expect(fit.raceSessionOn(to), isNull);
+    });
+
+    test('no leg day is suggested next to a hard programme day', () {
+      strengthDay(5, [('BJ0Hz5L', 'back')]);
+      fit.startRacePlan(planWith(RaceKind.stations, RaceSlot.easyRun));
+      expect(fit.raceSessionOn(shiftDays(todayDate(), 1))!.heavy, isTrue);
+      expect(fit.legsBusy, isTrue);
+      expect(fit.suggestedFocus.muscles, isNot(contains('quads')));
+      fit.endRacePlan();
+      expect(fit.legsBusy, isFalse);
+      expect(fit.suggestedFocus.muscles, contains('quads'));
+    });
+
     test('the day in the calendar and the run page know the session', () {
       fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.longRun));
       expect(planTitleOn(todayDate()), sessionTitle(fit.raceToday!.session));

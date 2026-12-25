@@ -71,6 +71,35 @@ mixin RaceState on RunState, NextSetState, ReadyState {
     _runChanged();
   }
 
+  bool get programmeStarted {
+    final race = raceToday;
+    return race != null
+        ? race.done.any((d) => d != null)
+        : runProgram != null && runDoneToday && runPlannedOn(todayDate()) != null;
+  }
+
+  bool _heavyOn(DateTime day, {required bool ifDone}) {
+    final race = raceWeekView(runMonday(day));
+    for (final (i, s) in (race?.sessions ?? const <DatedSession>[]).indexed) {
+      if (s.day == day && s.session.heavy && (!ifDone || race!.done[i].any((d) => d != null))) return true;
+    }
+    final run = runProgram?.beginner ?? true ? null : runWeekView(runMonday(day));
+    for (final (i, r) in (run?.runs ?? const <DatedRun>[]).indexed) {
+      if (r.day == day &&
+          const {RunKind.long, RunKind.quality, RunKind.steady}.contains(r.run.kind) &&
+          (!ifDone || run!.done[i] != null)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  @override
+  bool get legsBusy => _remember('legsBusy', () {
+        final today = todayDate();
+        return _heavyOn(shiftDays(today, -1), ifDone: true) || _heavyOn(shiftDays(today, 1), ifDone: false);
+      }, todayDate());
+
   DateTime? _keptDay;
 
   void keepDay(DateTime day) {

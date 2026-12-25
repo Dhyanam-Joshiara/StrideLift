@@ -2452,6 +2452,8 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
 
   bool get trainedToday => _sessionsOnDay(todayDate()).isNotEmpty;
 
+  bool get legsBusy => false;
+
   ({String title, String subtitle, List<String> muscles}) get suggestedFocus {
     final split = todaySplit;
     if (split != null && split.muscles.isNotEmpty) {
@@ -2481,7 +2483,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
         last = fam.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
       }
     }
-    const order = ['push', 'pull', 'legs'];
+    final order = ['push', 'pull', if (!legsBusy) 'legs'];
     final today = todayDate().weekday;
     final habit = familyOnWeekday(today);
     final ready = {for (final f in order) f: familyRecovery(table[f]!.muscles, legs: f == 'legs')};
@@ -2495,7 +2497,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     }
     final idx = order.indexOf(last);
 
-    final next = idx >= 0 ? order[(idx + 1) % order.length] : order[today % 3];
+    final next = idx >= 0 ? order[(idx + 1) % order.length] : order[today % order.length];
     if (ready[next]! >= _readyToTrain) return table[next]!;
     final best = order.reduce((a, b) => ready[b]! > ready[a]! ? b : a);
     return table[ready[best]! > ready[next]! + 0.1 ? best : next]!;

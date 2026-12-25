@@ -19,7 +19,7 @@ class SplitDay {
       return muscles.isEmpty && other.muscles.isEmpty && sports.any(other.sports.contains);
     }
     final both = muscles.where(other.muscles.contains).length;
-    return both * 2 >= math.max(muscles.length, other.muscles.length);
+    return both * 2 >= math.min(6, math.max(muscles.length, other.muscles.length));
   }
 
   Map<String, dynamic> toJson() => {
