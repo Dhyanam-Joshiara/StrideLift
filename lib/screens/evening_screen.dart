@@ -127,7 +127,7 @@ class _EveningScreenState extends State<EveningScreen> {
           Text(t.evSkipLine,
               textAlign: TextAlign.center, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
           const SizedBox(height: 18),
-          const EveningReminderRow(),
+          EveningReminderRow(),
         ])),
       ),
     );

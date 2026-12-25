@@ -111,6 +111,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
       tags: [for (final tag in _aiTags) if (_lastTags.contains(tag.$1)) tag.$2],
       notes: _notes.text,
       eaten: eaten.take(10).toList(),
+      growing: fit.foodRules.minor,
     ));
   }
 

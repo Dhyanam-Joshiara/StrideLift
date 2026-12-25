@@ -23,6 +23,7 @@ import '../widgets/progression_sheet.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
+import '../widgets/look/look_kit.dart' show lookBig, lookNarrow;
 import '../widgets/ui_kit.dart';
 import 'circuit_screen.dart' show pickCircuitExercise;
 import 'exercises_screen.dart';
@@ -181,15 +182,15 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           Semantics(
             button: true,
             selected: kFolderHues[i] == current,
-            label: t.routineColorN(i + 1),
+            label: t.socColorNumber(i + 1),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => fit.setRoutineColor(_id, i),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                width: 40,
-                height: 40,
-                padding: EdgeInsets.all(kFolderHues[i] == current ? 4 : 0),
+                width: 44,
+                height: 44,
+                padding: EdgeInsets.all(kFolderHues[i] == current ? 4 : 2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
@@ -209,6 +210,46 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
 
   Widget _header(GymColors gc, int count) {
     final routine = fit.activeRoutine!;
+    final tight = lookNarrow(context) && lookBig(context);
+    final acts = <Widget>[
+      if (routine.exerciseIds.isNotEmpty)
+        Semantics(
+          button: true,
+          label: t.shareRoutine,
+          child: Pressable(
+            scale: 0.85,
+            onTap: () => _shareIntro(routine),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 12),
+              child: Icon(PhosphorIconsRegular.shareNetwork, size: 19, color: gc.textTertiary),
+            ),
+          ),
+        ),
+      Semantics(
+        button: true,
+        label: t.duplicateRoutine,
+        child: Pressable(
+          scale: 0.85,
+          onTap: () => fit.openRoutine(fit.duplicateRoutine(_id)),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 12),
+            child: Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textTertiary),
+          ),
+        ),
+      ),
+      Semantics(
+        button: true,
+        label: t.delete,
+        child: Pressable(
+          scale: 0.85,
+          onTap: _confirmDelete,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 12),
+            child: Icon(PhosphorIconsRegular.trash, size: 20, color: gc.textTertiary),
+          ),
+        ),
+      ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -232,46 +273,9 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               ),
             ),
           ),
-          if (routine.exerciseIds.isNotEmpty)
-            Semantics(
-              button: true,
-              label: t.shareRoutine,
-              child: Pressable(
-                scale: 0.85,
-                onTap: () => _shareIntro(routine),
-                child: Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: Icon(PhosphorIconsRegular.shareNetwork, size: 19, color: gc.textTertiary),
-                ),
-              ),
-            ),
-          const SizedBox(width: 4),
-          Semantics(
-            button: true,
-            label: t.duplicateRoutine,
-            child: Pressable(
-              scale: 0.85,
-              onTap: () => fit.openRoutine(fit.duplicateRoutine(_id)),
-              child: Padding(
-                padding: const EdgeInsets.all(6),
-                child: Icon(PhosphorIconsRegular.copySimple, size: 19, color: gc.textTertiary),
-              ),
-            ),
-          ),
-          const SizedBox(width: 4),
-          Semantics(
-            button: true,
-            label: t.delete,
-            child: Pressable(
-              scale: 0.85,
-              onTap: _confirmDelete,
-              child: Padding(
-                padding: const EdgeInsets.all(6),
-                child: Icon(PhosphorIconsRegular.trash, size: 20, color: gc.textTertiary),
-              ),
-            ),
-          ),
+          if (!tight) ...acts,
         ]),
+        if (tight) Row(mainAxisAlignment: MainAxisAlignment.end, children: acts),
         const SizedBox(height: 18),
         _colors(gc, routine),
         const SizedBox(height: 22),
@@ -664,6 +668,83 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     final repeat = fit.routineRepeat(routine, slot);
     final chained = routine.chained.contains(slot);
     final jumps = chained && routine.jumped.contains(slot);
+    final tight = lookNarrow(context) && lookBig(context);
+    final stepper = FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: StepperControl(
+        value: t.setCount(fit.routineSets(routine, slot)),
+        minWidth: 62,
+        btnSize: 24,
+        gap: 8,
+        fontSize: 12,
+        btnRadius: 7,
+        onDec: () => fit.bumpRoutineSets(_id, slot, -1),
+        onInc: () => fit.bumpRoutineSets(_id, slot, 1),
+      ),
+    );
+    final tail = <Widget>[
+      if (index < routine.exerciseIds.length - 1)
+        Semantics(
+          button: true,
+          label: jumps ? t.supersetUnlink : chained ? t.jumpSetLink : t.supersetLink,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              if (jumps) {
+                fit.toggleChain(_id, slot);
+                return;
+              }
+              HapticFeedback.selectionClick();
+              if (chained) {
+                fit.toggleJump(_id, slot);
+                showNotchToast(context, t.jumpSet,
+                    subtitle: t.jumpSetHint, icon: PhosphorIconsFill.arrowsClockwise, accent: gc.brass);
+                return;
+              }
+              fit.toggleChain(_id, slot);
+              showNotchToast(context, t.superset,
+                  subtitle: t.supersetHint, icon: PhosphorIconsFill.link, accent: gc.brass);
+            },
+            child: SizedBox(
+              width: 38,
+              height: 44,
+              child: Center(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 240),
+                  transitionBuilder: (child, a) => ScaleTransition(
+                    scale: Tween(begin: 0.5, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutBack)),
+                    child: FadeTransition(opacity: a, child: child),
+                  ),
+                  child: Icon(
+                    jumps
+                        ? PhosphorIconsFill.arrowsClockwise
+                        : chained
+                            ? PhosphorIconsFill.link
+                            : PhosphorIconsRegular.link,
+                    key: ValueKey(jumps ? 2 : chained ? 1 : 0),
+                    size: 17,
+                    color: jumps ? gc.brass : chained ? gc.ember : gc.textTertiary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      Semantics(
+        button: true,
+        label: '${t.removeFromRoutine}, ${exerciseName(ex)}',
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _remove(slot, ex),
+          child: SizedBox(
+            width: 38,
+            height: 44,
+            child: Center(child: Icon(PhosphorIconsRegular.trash, size: 18, color: gc.textTertiary)),
+          ),
+        ),
+      ),
+    ];
     return Container(
       margin: EdgeInsets.only(bottom: linksNext ? 4 : 0),
       padding: const EdgeInsets.all(8),
@@ -671,7 +752,8 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         color: gc.bgRaised,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Row(children: [
+      child: Column(children: [
+        Row(children: [
         ReorderableDragStartListener(
           index: index,
           child: Semantics(
@@ -683,11 +765,13 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             ),
           ),
         ),
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => _openPlan(slot, ex),
-          onLongPress: () => showExercisePreview(context, ex),
-          child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+        ExcludeSemantics(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _openPlan(slot, ex),
+            onLongPress: () => showExercisePreview(context, ex),
+            child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+          ),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -696,7 +780,9 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             children: [
               Semantics(
                 button: true,
-                label: t.planSets,
+                label: '${t.planSets}, ${exerciseName(ex)}',
+                excludeSemantics: true,
+                onTap: () => _openPlan(slot, ex),
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _openPlan(slot, ex),
@@ -729,21 +815,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 Text('${t.ladderTitle} · ${ladder.indexOf(ex.id) + 1}/${ladder.length}'.toUpperCase(),
                     style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.sage, letterSpacing: 1)),
               ],
-              const SizedBox(height: 2),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: StepperControl(
-                  value: t.setCount(fit.routineSets(routine, slot)),
-                  minWidth: 62,
-                  btnSize: 24,
-                  gap: 8,
-                  fontSize: 12,
-                  btnRadius: 7,
-                  onDec: () => fit.bumpRoutineSets(_id, slot, -1),
-                  onInc: () => fit.bumpRoutineSets(_id, slot, 1),
-                ),
-              ),
+              if (!tight) ...[const SizedBox(height: 2), stepper],
               if (plan.isNotEmpty) ...[
                 const SizedBox(height: 3),
                 Text(_planLine(plan),
@@ -754,66 +826,10 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             ],
           ),
         ),
-        if (index < routine.exerciseIds.length - 1)
-          Semantics(
-            button: true,
-            label: jumps ? t.supersetUnlink : chained ? t.jumpSetLink : t.supersetLink,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                if (jumps) {
-                  fit.toggleChain(_id, slot);
-                  return;
-                }
-                HapticFeedback.selectionClick();
-                if (chained) {
-                  fit.toggleJump(_id, slot);
-                  showNotchToast(context, t.jumpSet,
-                      subtitle: t.jumpSetHint, icon: PhosphorIconsFill.arrowsClockwise, accent: gc.brass);
-                  return;
-                }
-                fit.toggleChain(_id, slot);
-                showNotchToast(context, t.superset,
-                    subtitle: t.supersetHint, icon: PhosphorIconsFill.link, accent: gc.brass);
-              },
-              child: SizedBox(
-                width: 38,
-                height: 44,
-                child: Center(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 240),
-                    transitionBuilder: (child, a) => ScaleTransition(
-                      scale: Tween(begin: 0.5, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutBack)),
-                      child: FadeTransition(opacity: a, child: child),
-                    ),
-                    child: Icon(
-                      jumps
-                          ? PhosphorIconsFill.arrowsClockwise
-                          : chained
-                              ? PhosphorIconsFill.link
-                              : PhosphorIconsRegular.link,
-                      key: ValueKey(jumps ? 2 : chained ? 1 : 0),
-                      size: 17,
-                      color: jumps ? gc.brass : chained ? gc.ember : gc.textTertiary,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        Semantics(
-          button: true,
-          label: t.removeFromRoutine,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _remove(slot, ex),
-            child: SizedBox(
-              width: 38,
-              height: 44,
-              child: Center(child: Icon(PhosphorIconsRegular.trash, size: 18, color: gc.textTertiary)),
-            ),
-          ),
-        ),
+        if (!tight) ...tail,
+      ]),
+        if (tight)
+          Row(children: [const SizedBox(width: 40), Expanded(child: stepper), ...tail]),
       ]),
     );
   }

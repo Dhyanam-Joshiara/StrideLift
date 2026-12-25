@@ -58,11 +58,37 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
 
   bool get expecting => toldOnCyclePage;
 
-  double get liveWeightGoal => expecting ? 0 : weightGoalKg;
-
   bool get fastNeedsDoctor => expecting;
 
-  bool get mayFast => !eatingCare;
+  FoodRules get foodRules => FoodRules(
+        age: lacks('age') ? null : profile.age,
+        male: lacks('sex') ? null : profile.sex == 'male',
+        heightCm: lacks('height') ? null : profile.heightCm,
+        weightKg: lacks('weight') ? null : _nutritionWeight,
+        eating: eatingCare,
+        pregnant: expecting,
+      );
+
+  EnergyInput planInput();
+
+  EnergyInput bodyFor(PlanGoal goal);
+
+  PlanGoal get foodAim;
+
+  int get lowestCalories => foodRules.lowestKcal(planInput());
+
+  bool get mayFast => foodRules.mayFast;
+
+  bool get fastOffered => !foodRules.minor;
+
+  bool get trainsForMuscle;
+
+  bool get suggestsSupplements => foodRules.offersSupplements && trainsForMuscle;
+
+  bool get showsSupplements =>
+      trackerOn(Tracker.supplements) && (foodRules.offersSupplements || supplements.isNotEmpty);
+
+  bool get showsShake => trackerOn(Tracker.shake) && (foodRules.offersSupplements || shakeFoods.isNotEmpty);
 
   bool get ramadanOn => ramadan && mayFast;
 
@@ -95,19 +121,20 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
     if (!bodyKnown) return nutritionGoals.copyWith(kcal: 0, protein: 0, carbs: 0, fat: 0);
     final kg = _nutritionWeight;
     final base = tdee > 0 ? tdee : (kg * 30).round();
-    final aim = liveWeightGoal <= 0 ? 0.0 : weightGoalKg - kg;
-    final cutting = aim < -0.5 && mayCutCalories, bulking = aim > 0.5;
-    final floor = profile.sex == 'male' ? 1500 : 1200;
-    final kcal = (base + (cutting ? -500 : bulking ? 300 : 0)).clamp(floor, 9000).toInt();
-    final protein = (kg * (cutting ? 2.0 : 1.8)).round();
-    final fat = (kg * 0.8).round();
-    final carbs = math.max(0, ((kcal - protein * 4 - fat * 9) / 4).round());
+    final aim = foodAim;
+    final change = switch (aim) {
+      PlanGoal.lose => -math.min(500, (base * EnergyInput.maxCut).round()),
+      _ when weightGoalKg - kg > 0.5 && foodRules.mayAimWeight => 300,
+      _ => 0,
+    };
+    final kcal = (base + change).clamp(lowestCalories, 9000);
+    final macros = bodyFor(aim).macrosFor(kcal);
     final water = ((kg * 35) / 250).round() * 250;
     return NutritionGoals(
       kcal: kcal,
-      protein: protein,
-      carbs: carbs,
-      fat: fat,
+      protein: macros.protein,
+      carbs: macros.carbs,
+      fat: macros.fat,
       waterMl: water.clamp(1000, 6000),
       glassMl: nutritionGoals.glassMl,
       fiber: (kcal * 14 / 1000).round().clamp(15, 60),
@@ -153,7 +180,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   }
 
   void setNutritionGoals(NutritionGoals g) {
-    if (g.kcal <= 0) {
+    if (g.kcal <= 0 || !foodRules.mayTypeCalories) {
       final n = nutritionGoals;
       nutritionGoals = g.copyWith(kcal: n.kcal, protein: n.protein, carbs: n.carbs, fat: n.fat);
       _persist();
@@ -161,31 +188,39 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
       return;
     }
     keepGoalHistory(() {
-      nutritionGoals = g;
+      nutritionGoals = _safeKcal(g);
       nutritionGoalsSet = true;
     });
     _persist();
     notifyListeners();
   }
 
-  void setOwnCalories(int kcal) => setNutritionGoals(activeGoals.copyWith(
-        kcal: kcal,
-        protein: (kcal * 0.2 / 4).round(),
-        carbs: (kcal * 0.5 / 4).round(),
-        fat: (kcal * 0.3 / 9).round(),
-      ));
+  NutritionGoals _safeKcal(NutritionGoals g) {
+    final low = lowestCalories;
+    return g.kcal < low ? g.copyWith(kcal: low) : g;
+  }
+
+  void setOwnCalories(int typed) {
+    final kcal = math.max(typed, lowestCalories);
+    setNutritionGoals(activeGoals.copyWith(
+      kcal: kcal,
+      protein: (kcal * 0.2 / 4).round(),
+      carbs: (kcal * 0.5 / 4).round(),
+      fat: (kcal * 0.3 / 9).round(),
+    ));
+  }
 
   void useSuggestedGoals() => setNutritionGoals(suggestedGoals);
 
   void setRestGoals(NutritionGoals? g) {
-    keepGoalHistory(() => restGoals = g);
+    keepGoalHistory(() => restGoals = g == null ? null : _safeKcal(g));
     _persist();
     notifyListeners();
   }
 
   void splitRestGoals(bool on) {
     final g = activeGoals;
-    final kcal = (g.kcal * 0.85 / 10).round() * 10;
+    final kcal = math.min(g.kcal, math.max(lowestCalories, (g.kcal * 0.85 / 10).round() * 10));
     final carbs = math.max(10, g.carbs - ((g.kcal - kcal) / 4).round());
     setRestGoals(on ? g.copyWith(kcal: kcal, carbs: carbs) : null);
   }
@@ -275,13 +310,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   String weightAim = '';
 
   void setWeightAim(String aim) {
-    weightAim = const {'lose', 'gain', 'hold'}.contains(aim) ? aim : '';
+    weightAim = foodRules.mayAimWeight && const {'lose', 'gain', 'hold'}.contains(aim) ? aim : '';
     _persist();
     notifyListeners();
   }
 
   String get effectiveWeightAim {
-    if (expecting) return '';
+    if (!foodRules.mayAimWeight) return '';
     if (weightAim.isNotEmpty) return weightAim;
     final kg = latestBodyweight?.kg ?? 0;
     if (weightGoalKg <= 0 || kg <= 0) return '';
@@ -329,7 +364,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   }
 
   void setWeightGoal(double kg) {
-    if (kg > 0 && !bodyWeightOk(kg)) return;
+    if (kg > 0 && (!bodyWeightOk(kg) || foodRules.judge(kg) != GoalWeight.fine)) return;
     weightGoalKg = kg > 0 ? _round3(kg) : 0;
     _persist();
     notifyListeners();
@@ -2646,7 +2681,17 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
     }
   }
 
+  final Set<String> limitNotes = {};
+
+  void closeLimitNotes({bool weightOnly = false}) {
+    if (limitNotes.isEmpty) return;
+    weightOnly ? limitNotes.remove('weight') : limitNotes.clear();
+    _persist();
+    notifyListeners();
+  }
+
   Map<String, dynamic> nutritionJson() => {
+        if (limitNotes.isNotEmpty) 'limits': [...limitNotes],
         'foods': foods.map((f) => f.toJson()).toList(),
         'log': _stored('log', foodLog, (e) => e.toJson()),
         'water': waterLog.map((w) => w.toJson()).toList(),
@@ -2752,6 +2797,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
         if (restored == null || m.photo.isEmpty) return m;
         return m.copyWith(photo: restored[m.photo] ?? '');
       }).where((m) => !m.isEmpty));
+    limitNotes
+      ..clear()
+      ..addAll([for (final n in (j?['limits'] as List?) ?? const []) if (n is String) n]);
     addBurned = j?['burned'] as bool? ?? false;
     nutritionBeta = !(j?['betaOff'] as bool? ?? false);
     useKj = j?['kj'] as bool? ?? false;

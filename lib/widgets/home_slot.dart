@@ -47,7 +47,7 @@ class HomeSlot extends StatelessWidget {
         HomeExtraKind.race => const RaceCard(),
         HomeExtraKind.reminders => const NudgeAskCard(),
         HomeExtraKind.recovery => const SorenessCard(),
-        HomeExtraKind.evening => const EveningRow(),
+        HomeExtraKind.evening => EveningRow(),
         HomeExtraKind.update => const UpdateCard(gap: 0),
         HomeExtraKind.photo => _photo(context),
         HomeExtraKind.missions => const MissionCard(),

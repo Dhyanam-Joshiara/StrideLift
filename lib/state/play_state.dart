@@ -16,6 +16,9 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
   int _missionHides = 0;
   int? _levelTold;
   int? _levelGift;
+  int? _levelWas;
+
+  int? get oldLevel => _levelWas;
   DateTime? _showSince;
   Object? _playSig;
 
@@ -32,6 +35,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
       if (_missionHides > 0) 'hides': _missionHides,
       'told': ?_levelTold,
       if ((_levelGift ?? 0) > 0) 'gift': _levelGift,
+      'was': ?_levelWas,
       if (_showSince case final d?) 'since': _dateId(d),
     };
     return out.isEmpty ? null : out;
@@ -62,6 +66,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     _missionHides = j['hides'] is num ? (j['hides'] as num).toInt().clamp(0, hidesUntilQuiet) : 0;
     _levelTold = j['told'] is num ? (j['told'] as num).toInt().clamp(1, kLevels) : null;
     _levelGift = j['gift'] is num ? (j['gift'] as num).toInt().clamp(0, pointsForLevel(kLevels)) : (_levelTold == null ? null : 0);
+    _levelWas = j['was'] is num ? (j['was'] as num).toInt() : null;
     _showSince = DateTime.tryParse('${j['since']}');
     _playSig = null;
   }
@@ -70,6 +75,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     showWeekLog.clear();
     _levelTold = null;
     _levelGift = 0;
+    _levelWas = null;
     _showSince = null;
     _playSig = null;
   }
@@ -566,6 +572,8 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     }
     if (_levelGift == null) {
       _levelGift = welcomePoints(sessions.length, totalPoints(showWeekLog.values));
+      final was = 1 + sessions.length ~/ 10;
+      _levelWas = was > this.level.level ? was : null;
       changed = changed || _levelGift! > 0;
     }
     final level = this.level.level;
@@ -595,6 +603,13 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
 
   void levelTold() {
     _levelTold = level.level;
+    _persist();
+    notifyListeners();
+  }
+
+  void oldLevelSeen() {
+    if (_levelWas == null) return;
+    _levelWas = null;
     _persist();
     notifyListeners();
   }

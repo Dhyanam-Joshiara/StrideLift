@@ -2859,6 +2859,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         .toList();
     final shared = from.secondary.toSet();
     int score(Exercise e) =>
+        (sameWorkKind(e) == sameWorkKind(from) ? 16 : 0) +
         (fitsHere(e) ? 8 : 0) +
         (favorites[e.id] == true ? 4 : 0) +
         (lastSetsFor(e.id).isNotEmpty ? 3 : 0) +
@@ -2914,6 +2915,14 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     for (final id in ids.take(12)) {
       final ex = exerciseById(id);
       if (ex != null && !isArchived(id)) out.add(ex);
+    }
+    if (out.length < 5) {
+      for (final id in [...firstMoveIds, ...kStaples]) {
+        if (out.length >= 8) break;
+        final ex = exerciseById(id);
+        if (ex == null || inSession.contains(id) || ids.contains(id) || isArchived(id) || !fitsHere(ex)) continue;
+        out.add(ex);
+      }
     }
     return out;
   }
@@ -3493,7 +3502,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       if ((levelSeen[e.id] ?? 0) > now || modeOf(e.id).isNotEmpty || painLately(e.id)) continue;
       final from = exerciseById(e.id);
       final to = exerciseById(next);
-      if (from == null || to == null) continue;
+      if (from == null || to == null || !fitsHere(to)) continue;
       final reps = kSlowReps.contains(e.id) ? 5 : 8;
       if (!_clearsLevel(e.sets, reps)) continue;
       LoggedExercise? before;

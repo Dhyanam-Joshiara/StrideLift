@@ -53,9 +53,11 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         label(t.trackersCards),
         ToolGroup([
           toggle(Tracker.water, PhosphorIconsRegular.drop, gc.water, t.waterLabel),
-          toggle(Tracker.shake, PhosphorIconsRegular.egg, gc.protein, t.shakeCard),
-          toggle(Tracker.supplements, PhosphorIconsRegular.pill, gc.sage, t.supplementsLabel),
-          toggle(Tracker.fasting, PhosphorIconsRegular.hourglassMedium, gc.brass, t.fastTracker),
+          if (fit.foodRules.offersSupplements || fit.shakeFoods.isNotEmpty)
+            toggle(Tracker.shake, PhosphorIconsRegular.egg, gc.protein, t.shakeCard),
+          if (fit.foodRules.offersSupplements || fit.supplements.isNotEmpty)
+            toggle(Tracker.supplements, PhosphorIconsRegular.pill, gc.sage, t.supplementsLabel),
+          if (fit.fastOffered) toggle(Tracker.fasting, PhosphorIconsRegular.hourglassMedium, gc.brass, t.fastTracker),
           toggle(Tracker.weight, PhosphorIconsRegular.scales, gc.water, t.bodyweightLabel),
           toggle(Tracker.week, PhosphorIconsRegular.chartLineUp, gc.sage, t.weekAverage),
           toggle(Tracker.prep, PhosphorIconsRegular.cookingPot, gc.warn, t.prepTitle),
@@ -396,6 +398,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
       final g = fit.activeGoals;
       final rest = fit.restGoals;
       final known = fit.showFoodGoals;
+      final low = fit.lowestCalories;
 
       final unit = fit.energyUnit;
       Future<void> edit(String title, int current, void Function(int) apply) async {
@@ -420,10 +423,10 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
           );
       List<ToolRow> macroRows(NutritionGoals g, void Function(NutritionGoals) set) => [
             if (fit.showEnergy) row(sentenceCase(t.kcalLabel), '${fit.energyOf(g.kcal)} $unit',
-                () => set(g.copyWith(kcal: (g.kcal - 50).clamp(800, 9000))),
-                () => set(g.copyWith(kcal: (g.kcal + 50).clamp(800, 9000))),
+                () => set(g.copyWith(kcal: (g.kcal - 50).clamp(low, 9000))),
+                () => set(g.copyWith(kcal: (g.kcal + 50).clamp(low, 9000))),
                 () => edit('${sentenceCase(t.kcalLabel)} ($unit)', fit.energyOf(g.kcal),
-                    (v) => set(g.copyWith(kcal: fit.kcalFromShown(v.toDouble()).round().clamp(800, 9000))))),
+                    (v) => typeCalories(context, fit.kcalFromShown(v.toDouble()).round(), (kcal) => set(g.copyWith(kcal: kcal))))),
             row(sentenceCase(t.macroProtein), '${g.protein} g',
                 () => set(g.copyWith(protein: (g.protein - 5).clamp(10, 600))),
                 () => set(g.copyWith(protein: (g.protein + 5).clamp(10, 600))),
@@ -452,12 +455,12 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
                 Navigator.of(context).pop();
                 fit.goPlan();
               }),
-          if (!fit.foodGoalKnown && fit.showEnergy)
+          if (!fit.foodGoalKnown && fit.showEnergy && fit.foodRules.mayTypeCalories)
             OptionItem(t.foodOwnNumber,
                 icon: PhosphorIconsRegular.pencilSimple,
                 detail: t.foodOwnNumberHint,
                 onTap: () => edit('${sentenceCase(t.kcalLabel)} ($unit)', 2000,
-                    (v) => fit.setOwnCalories(fit.kcalFromShown(v.toDouble()).round().clamp(800, 9000)))),
+                    (v) => typeCalories(context, fit.kcalFromShown(v.toDouble()).round(), fit.setOwnCalories))),
         ]),
         if (fit.showEnergy) ...[
           const SizedBox(height: 14),
@@ -472,8 +475,13 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         if (known) ...[
           if (rest != null) label(t.trainingDays),
           ToolGroup(macroRows(g, fit.setNutritionGoals)),
+          if (fit.showEnergy && (g.kcal <= low || (rest != null && rest.kcal <= low))) ...[
+            const SizedBox(height: 8),
+            Text(kcalLimitText(now: false),
+                textAlign: TextAlign.center, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+          ],
           const SizedBox(height: 12),
-          ToolGroup([
+          if (!fit.foodRules.minor || rest != null) ToolGroup([
             toggle(t.restDayGoals, rest != null, fit.splitRestGoals),
           ]),
           if (rest != null) ...[
@@ -485,11 +493,11 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         ],
         ToolGroup([
           if (known && fit.showEnergy) toggle(t.addBurnedLabel, fit.addBurned, fit.setAddBurned),
-          if (fit.showWeight && !fit.eatingCare && !fit.expecting) ToolRow(
+          if (fit.showWeight && fit.foodRules.mayAimWeight) ToolRow(
             label: t.weightGoalLabel,
             control: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => _editWeightGoal(context),
+              onTap: () => askWeightGoal(context),
               child: _value(gc, fit.weightGoalKg > 0 ? fit.weightLabel(fit.weightGoalKg) : '—'),
             ),
           ),

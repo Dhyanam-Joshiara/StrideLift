@@ -66,6 +66,7 @@ String planNoteText(PlanNote n, EnergyInput input) => switch (n) {
       PlanNote.diabetes => t.epNoteDiabetes,
       PlanNote.kidney => t.epNoteKidney,
       PlanNote.heart => t.epNoteHeart,
+      PlanNote.pressure => t.epNotePressure,
       PlanNote.older => t.epNoteOlder,
       PlanNote.lowRoom => t.epNoteLowRoom,
       PlanNote.atFloor => t.epNoteAtFloor(planEnergy((input.floor / 10).ceil() * 10)),

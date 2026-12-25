@@ -196,8 +196,7 @@ class ToolDetailScreen extends StatelessWidget {
       case 'rm':
         return (t.toolTitle('rm'), ltr('${fit.weightValue(fit.rmResult)} ${fit.units}'), t.toolResultHint('rm'));
       case 'bmi':
-
-        return (t.toolTitle('bmi'), fmt(fit.bmiVal), t.bmiCategory(fit.bmiCat));
+        return (t.toolTitle('bmi'), fmt(fit.bmiVal), fit.foodRules.minor ? '' : t.bmiCategory(fit.bmiCat));
       case 'cal':
         return (t.toolTitle('cal'), fit.showEnergy ? '${fit.tdee} kcal' : '', t.toolResultHint('cal'));
       case 'bf':
@@ -214,9 +213,9 @@ class ToolDetailScreen extends StatelessWidget {
       case 'wilks':
         return (t.toolTitle('wilks'), fmt(fit.wilksScore), t.dotsLevelName(fit.wilksLevel));
       case 'ffmi':
-        return (t.toolTitle('ffmi'), fmt(fit.ffmiScore), t.ffmiLevelName(fit.ffmiLevel));
+        return (t.toolTitle('ffmi'), fmt(fit.ffmiScore), fit.foodRules.minor ? '' : t.ffmiLevelName(fit.ffmiLevel));
       case 'protein':
-        return (t.toolTitle('protein'), ltr('${fit.protLow}-${fit.protHigh} g'), t.toolResultHint('protein'));
+        return (t.toolTitle('protein'), ltr('${fit.protGrams} g'), t.toolResultHint('protein'));
       case 'water':
         return (t.toolTitle('water'), ltr('${fmt(fit.waterLiters)} L'), t.toolResultHint('water'));
       default:
@@ -241,6 +240,7 @@ class ToolDetailScreen extends StatelessWidget {
           ToolRow(label: t.heightLabel, control: StepperControl(value: fit.heightLabel(fit.bmiHeight), onDec: () => fit.bumpBmiHeight(-fit.heightStep), onInc: () => fit.bumpBmiHeight(fit.heightStep), onEdit: () => _editNumber(context, title: t.heightLabel, current: fit.toDisplayCm(fit.bmiHeight), decimal: true, apply: (v) => fit.bumpBmiHeight(fit.fromDisplayCm(v) - fit.bmiHeight)))),
           const SizedBox(height: 10),
           ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.bmiWeight)} ${fit.units}'), onDec: () => fit.bumpBmiWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpBmiWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.bmiWeight), decimal: true, apply: (v) => _weightOr(context, v, (kg) => fit.bumpBmiWeight(kg - fit.bmiWeight))))),
+          if (fit.foodRules.minor) ...[const SizedBox(height: 10), _note(gc, t.bmiGrowing)],
         ];
       case 'cal':
         return [
@@ -353,7 +353,7 @@ class ToolDetailScreen extends StatelessWidget {
         ];
       case 'protein':
         return [
-          ToolRow(
+          if (!fit.foodRules.minor) ToolRow(
             label: t.proteinGoalLabel,
             control: SegToggle([
               SegOption(t.paceLose, fit.protGoal == 'lose', () => fit.setProtGoal('lose')),
@@ -362,7 +362,7 @@ class ToolDetailScreen extends StatelessWidget {
             ]),
           ),
           ToolRow(label: t.weightLabel, control: StepperControl(value: ltr('${fit.weightValue(fit.protWeight)} ${fit.units}'), onDec: () => fit.bumpProtWeight(-fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onInc: () => fit.bumpProtWeight(fit.fromDisplayWeight(fit.isLb ? 1 : 0.5)), onEdit: () => _editNumber(context, title: t.weightLabel, current: fit.toDisplayWeight(fit.protWeight), decimal: true, apply: (v) => _weightOr(context, v, (kg) => fit.bumpProtWeight(kg - fit.protWeight))))),
-          _note(gc, t.proteinExplain),
+          _note(gc, t.protToolWhy(decimalText(fit.protPerKg.toStringAsFixed(1)))),
         ];
       case 'water':
         return [
@@ -433,6 +433,7 @@ class ToolDetailScreen extends StatelessWidget {
   }
 
   Widget _macros(GymColors gc) {
+    final macros = fit.calMacros;
     Widget card(String label, String value) => Expanded(
           child: SoftCard(
             radius: 16,
@@ -446,11 +447,11 @@ class ToolDetailScreen extends StatelessWidget {
           ),
         );
     return Row(children: [
-      card(t.macroProtein, '${fit.calProtein}g'),
+      card(t.macroProtein, '${macros.protein} g'),
       const SizedBox(width: 10),
-      card(t.macroCarbs, '${fit.calCarbs}g'),
+      card(t.macroCarbs, '${macros.carbs} g'),
       const SizedBox(width: 10),
-      card(t.macroFat, '${fit.calFat}g'),
+      card(t.macroFat, '${macros.fat} g'),
     ]);
   }
 

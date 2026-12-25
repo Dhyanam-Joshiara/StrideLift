@@ -18,6 +18,7 @@ import '../l10n/l10n.dart';
 import '../models/evening.dart';
 import '../models/exercise.dart';
 import '../models/food_pack.dart';
+import '../models/food_rules.dart';
 import '../models/gym_pass.dart';
 import '../models/energy_plan.dart';
 import '../models/levels.dart';
@@ -324,6 +325,7 @@ class FitState extends FitCore
     _stampMemberSince();
     _seedCalculatorsFromProfile();
     _loading = false;
+    keepLimits();
     finishStaleRecovery();
     refreshAwards(silent: true);
     pendingAwards.clear();
@@ -1298,6 +1300,7 @@ class FitState extends FitCore
     loadChallenges(map['challenges']);
     _seedCalculatorsFromProfile();
     _loading = false;
+    keepLimits();
     _persist();
     syncTrainReminder();
     syncPhotoReminder();
@@ -1446,6 +1449,13 @@ class FitState extends FitCore
 
   Exercise? matchExerciseByName(String name) => matchExercise(name, allExercises);
 
+  List<String> gearFor(Iterable<Exercise> exercises) => {
+        for (final e in exercises) ...[
+          if (e.equipment != 'Bodyweight') e.equipment,
+          ?fixtureOf(e.id),
+        ],
+      }.toList();
+
   int barbellsIn(ProgramTemplate template) => {
         for (final day in template.days)
           for (final entry in day.entries)
@@ -1454,7 +1464,7 @@ class FitState extends FitCore
 
   List<({String name, List<int> weekdays, List<(Exercise, ProgramExercise)> moves, List<List<String>> ladders})> templateWorkouts(
       ProgramTemplate template,
-      {bool easy = false}) {
+      {bool easy = false, Set<Exercise>? leftOut}) {
     final out = <({String name, List<int> weekdays, List<(Exercise, ProgramExercise)> moves, List<List<String>> ladders})>[];
     final same = <String, List<int>>{};
     for (final day in template.days) {
@@ -1463,9 +1473,12 @@ class FitState extends FitCore
       for (final entry in day.entries) {
         final found = matchExerciseByName(entry.name);
         if (found == null) continue;
-        final twin = easy ? withoutBarbell(found, taken: {...seen, for (final x in day.entries) ?matchExerciseByName(x.name)?.id}) : null;
-        final ex = twin ?? (fitsHere(found) ? found : (alternativesHere(found, 1).firstOrNull ?? found));
-        if (!seen.add(ex.id)) continue;
+        final taken = {...seen, for (final x in day.entries) ?matchExerciseByName(x.name)?.id};
+        final twin = easy ? withoutBarbell(found, taken: taken) : null;
+        final ex = twin ??
+            (fitsHere(found) ? found : alternativesHere(found, 999).where((e) => !taken.contains(e.id)).firstOrNull);
+        if (ex == null) leftOut?.add(found);
+        if (ex == null || !seen.add(ex.id)) continue;
         resolved.add((ex, entry));
       }
       if (resolved.isEmpty) continue;
@@ -1481,6 +1494,12 @@ class FitState extends FitCore
       out.add((name: day.name, weekdays: weekdays, moves: resolved, ladders: day.ladders));
     }
     return out;
+  }
+
+  List<Exercise> templateLeftOut(ProgramTemplate template) {
+    final out = <Exercise>{};
+    templateWorkouts(template, leftOut: out);
+    return out.toList();
   }
 
   String _freeRoutineName(String name) {

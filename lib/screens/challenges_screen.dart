@@ -39,7 +39,7 @@ class ChallengesScreen extends StatelessWidget {
         sheetPadding: EdgeInsets.fromLTRB(side, 18, side, 24),
         top: _top(context),
         sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (fit.gamification) ...[const MissionSection(), const SizedBox(height: 14)],
+          if (fit.gamification) ...[MissionSection(), const SizedBox(height: 14)],
           if (plan == null)
             _card(gc, t.chMonth, null, [
               Padding(

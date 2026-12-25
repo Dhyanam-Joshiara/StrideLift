@@ -265,7 +265,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
   double _weightSpeed(double target) {
     final input = planInput();
     if (target >= _nutritionWeight) return 0.005;
-    final medical = const [HealthFact.diabetes, HealthFact.kidney, HealthFact.heart].any((f) => planSafety?.has(f) ?? false);
+    final medical = EnergyInput.gentleFacts.any((f) => planSafety?.has(f) ?? false);
     if (input.bmi < 20 || medical) return 0.0025;
     if (input.age >= EnergyInput.olderAge) return 0.005;
     return input.bmi >= 30 ? 0.01 : 0.0075;

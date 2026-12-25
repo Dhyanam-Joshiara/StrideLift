@@ -40,7 +40,7 @@ class CircuitSection extends StatelessWidget {
           if (fit.circuits.isNotEmpty)
             RoundAction(
               label: t.newCircuit,
-              size: 32,
+              size: 44,
               onTap: () => showCircuitEditor(context),
               child: Icon(PhosphorIconsBold.plus, size: 14, color: gc.text),
             ),
@@ -277,7 +277,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
         ),
         Semantics(
           button: true,
-          label: t.planDuplicate,
+          label: '${t.planDuplicate}, ${ex == null ? step.exerciseId : exerciseName(ex)}',
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () {
@@ -288,14 +288,14 @@ class _CircuitEditorState extends State<_CircuitEditor> {
               });
             },
             child: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 14),
               child: Icon(PhosphorIconsRegular.copy, size: 17, color: gc.textSecondary),
             ),
           ),
         ),
         Semantics(
           button: true,
-          label: t.delete,
+          label: '${t.delete}, ${ex == null ? step.exerciseId : exerciseName(ex)}',
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () {
@@ -306,7 +306,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
               });
             },
             child: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
               child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary),
             ),
           ),
@@ -365,6 +365,10 @@ class _CircuitEditorState extends State<_CircuitEditor> {
                   gc,
                   t.circuitRounds,
                   StepperControl(
+                    name: t.circuitRounds,
+                    btnSize: 44,
+                    btnRadius: 12,
+                    gap: 6,
                     value: '${_c.rounds}',
                     onDec: () => setState(() => _c.rounds = math.max(1, _c.rounds - 1)),
                     onInc: () => setState(() => _c.rounds = math.min(50, _c.rounds + 1)),

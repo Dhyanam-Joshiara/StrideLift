@@ -668,23 +668,18 @@ class _Tile extends StatelessWidget {
               Center(child: vessel),
               const Spacer(),
               const SizedBox(height: 12),
-              Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                Flexible(
-                  flex: 3,
-                  child: FittedBox(
+              Ltr(
+                child: Wrap(spacing: 4, crossAxisAlignment: WrapCrossAlignment.end, children: [
+                  FittedBox(
                     fit: BoxFit.scaleDown,
                     child: RollingText(value, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.2)),
                   ),
-                ),
-                const SizedBox(width: 4),
-                Flexible(
-                  flex: 2,
-                  child: Text(unit,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-                ),
-              ])),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 5),
+                    child: Text(unit, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                  ),
+                ]),
+              ),
               const SizedBox(height: 4),
               FitText(hint, style: AppTheme.f(12, weight: FontWeight.w700, color: hintColor)),
             ]),
@@ -1127,12 +1122,14 @@ class _SupplementsCardState extends State<_SupplementsCard> {
         ]),
         const SizedBox(height: 10),
         if (list.isEmpty) ...[
-          Wrap(spacing: 7, runSpacing: 7, children: [
-            for (final name in _suggested)
-              _Chip(label: name, icon: PhosphorIconsBold.plus, onTap: () => showSupplementEditor(context, name: name)),
-          ]),
-          const SizedBox(height: 10),
-          Text(t.supplementsEmpty, style: AppTheme.s(12, color: gc.textTertiary, height: 1.35)),
+          if (fit.suggestsSupplements) ...[
+            Wrap(spacing: 7, runSpacing: 7, children: [
+              for (final name in _suggested)
+                _Chip(label: name, icon: PhosphorIconsBold.plus, onTap: () => showSupplementEditor(context, name: name)),
+            ]),
+            const SizedBox(height: 10),
+          ],
+          Text(fit.suggestsSupplements ? t.supplementsEmpty : t.supplementsOwn, style: AppTheme.s(12, color: gc.textTertiary, height: 1.35)),
         ] else ...[
           if (due.isEmpty)
             Padding(
@@ -1861,7 +1858,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
         ),
       ],
       const SizedBox(height: 16),
-      _TextInput(controller: _name, hint: t.supplementNameHint, label: t.nameLabel),
+      _TextInput(controller: _name, hint: fit.suggestsSupplements ? t.supplementNameHint : t.suppVitaminD, label: t.nameLabel),
       const SizedBox(height: 8),
       Row(children: [
         Expanded(
@@ -2142,12 +2139,13 @@ class _WeightTile extends StatelessWidget {
         : fit.weightKnown
             ? fit.profile.weightKg
             : 0.0;
-    final goal = fit.liveWeightGoal;
+    final aims = fit.foodRules.mayAimWeight;
+    final goal = aims ? fit.weightGoalKg : 0.0;
     final diff = goal > 0 && kg > 0 ? goal - kg : 0.0;
     final recent = trend.reversed.take(7).toList().reversed.toList();
     final lines = <String>[
       if (latest != null && trend.length > 1) t.weightLastLine(fit.weightLabel(latest.kg)),
-      if (goal > 0 && !fit.eatingCare) t.weightGoalLine(fit.weightLabel(goal)) else if (!fit.expecting) t.weightGoalNone,
+      if (goal > 0) t.weightGoalLine(fit.weightLabel(goal)) else if (aims) t.weightGoalNone,
       if (goal > 0)
         diff.abs() < 0.05
             ? t.weightGoalReached
@@ -2176,31 +2174,14 @@ class _WeightTile extends StatelessWidget {
               height: 150,
             ),
       onTap: () => showBodyweightSheet(context),
-      onLongPress: fit.expecting ? null : () => _editWeightGoal(context),
+      onLongPress: aims ? () => askWeightGoal(context) : null,
     );
   }
 }
 
-Future<void> _editWeightGoal(BuildContext context) async {
-  HapticFeedback.mediumImpact();
-  final goal = fit.weightGoalKg;
-  final v = await askNumber(
-    context,
-    title: t.weightGoalTitle(fit.units),
-    initial: goal > 0 ? fit.weightValue(goal) : '',
-    decimal: true,
-  );
-  if (v == null) return;
-  if (v > 0 && !bodyWeightOk(fit.fromDisplayWeight(v))) {
-    if (context.mounted) await refuseBodyWeight(context);
-    return;
-  }
-  fit.setWeightGoal(v <= 0 ? 0 : fit.fromDisplayWeight(v));
-}
-
 Color _dayTone(GymColors gc, double value, double goal) {
   final r = goal <= 0 ? 0 : value / goal;
-  if (r > 1.1) return gc.danger;
+  if (r > 1.1) return fit.foodRules.minor ? gc.accent : gc.danger;
   if (r >= 0.9) return gc.sage;
   return gc.accent;
 }

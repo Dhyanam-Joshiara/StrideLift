@@ -255,7 +255,7 @@ What reading all 216 missions showed and what was changed because of it:
 
 ## People who had a level before 1.10.0
 
-Until 1.9.0 the level was one for every 10 workouts. Nobody drops: at the first start of 1.10.0 the app compares the old level with the new one and gives the missing points once, up to level 25.
+Until 1.9.0 the level was one for every 10 workouts. At the first start of 1.10.0 the app compares the old level with the new one and gives the missing points once, up to level 25. So the number stays the same up to 25. People who were above 25 (more than 250 workouts) start at 25 or a little higher, and one sentence on the level line and in the level window says so until they have opened it once.
 
 ## What it cannot know
 

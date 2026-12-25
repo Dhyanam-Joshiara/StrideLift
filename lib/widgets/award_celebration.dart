@@ -126,16 +126,18 @@ class _AwardCelebrationState extends State<AwardCelebration> with TickerProvider
               Positioned.fill(
                 child: FadeTransition(
                   opacity: _part(0, 1 / 2.2, Curves.easeOut),
-                  child: ColoredBox(color: gc.pageBg.withValues(alpha: 0.95)),
+                  child: ColoredBox(color: gc.pageBg),
                 ),
               ),
               if (_card)
                 Positioned(
                   left: -1400,
                   top: 0,
-                  child: RepaintBoundary(
-                    key: _cardKey,
-                    child: _SaveCard(id: widget.id, gc: gc, bits: _bits),
+                  child: ExcludeSemantics(
+                    child: RepaintBoundary(
+                      key: _cardKey,
+                      child: _SaveCard(id: widget.id, gc: gc, bits: _bits),
+                    ),
                   ),
                 ),
               Positioned.fill(
@@ -451,10 +453,11 @@ class _Signature extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-                Text('@${fit.profileHandle}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                if (fit.profile.handle.isNotEmpty)
+                  Text('@${fit.profile.handle}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ],
             )),
           ],

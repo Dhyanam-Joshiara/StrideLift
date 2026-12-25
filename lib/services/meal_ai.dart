@@ -1056,6 +1056,7 @@ class MealAiBrief {
     this.tags = const [],
     this.notes = '',
     this.eaten = const [],
+    this.growing = false,
   });
 
   final String language;
@@ -1071,6 +1072,7 @@ class MealAiBrief {
   final List<String> tags;
   final String notes;
   final List<String> eaten;
+  final bool growing;
 }
 
 const mealAiRetrySentence =
@@ -1090,6 +1092,7 @@ String buildMealAiPrompt(MealAiBrief b) {
     'REQUEST',
     '- I want $what.',
     '- Target for ${b.day ? 'the whole day' : 'this meal'}: about ${b.kcal} kcal, ${b.protein} g protein, ${b.carbs} g carbs and ${b.fat} g fat. Stay within 10% of the calories. Protein matters most.',
+    if (b.growing) '- I am under 18 and still growing. Never plan a calorie deficit, skipped meals, fasting or supplements. If the numbers above are low for my age, give more food.',
     '- Give ${b.options} different option${b.options == 1 ? '' : 's'}${b.options == 1 ? '' : ', each one a complete alternative that could replace the others'}.',
     '- Write food names and option names in ${b.language}.',
     if (b.tags.isNotEmpty) '- Style: ${b.tags.join(', ')}.',

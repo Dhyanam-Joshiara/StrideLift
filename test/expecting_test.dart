@@ -21,7 +21,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 const benchId = 'EIeI8Vf';
 
 void onCyclePage() => fit.switchCycleOn(life: CycleLife.pregnant);
-void inMyPlan() => fit.setPlanSafety(const PlanSafety({HealthFact.pregnant}));
+void inMyPlan() => fit
+  ..setPlanSafety(const PlanSafety({HealthFact.pregnant}))
+  ..keepLimits();
 
 void lifts() {
   for (var i = 4; i >= 1; i--) {
@@ -81,12 +83,13 @@ void main() {
         say();
         expect(fit.effectiveWeightAim, '');
         expect(fit.paceBand, isNull);
-        expect(fit.liveWeightGoal, 0);
-        expect(fit.weightGoalKg, 65);
-        expect(fit.suggestedGoals.kcal, greaterThan(cut));
-        expect(fit.planReview!.kind, PlanCheck.tooLow);
-        expect(fit.planReview!.kcal, greaterThan(cut));
-        expect(fit.activeGoals.kcal, cut);
+        expect(fit.foodRules.mayAimWeight, isFalse);
+        expect(fit.weightGoalKg, 0);
+        final keep = fit.planInput().maintenance;
+        expect(cut, lessThan(keep));
+        expect(fit.activeGoals.kcal, greaterThanOrEqualTo(keep.floor()));
+        expect(fit.suggestedGoals.kcal, greaterThanOrEqualTo(keep.floor()));
+        expect(fit.planReview!.proposes, isFalse);
         expect(fit.foodInsightsAllowed, isFalse);
       });
 

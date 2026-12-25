@@ -1042,7 +1042,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               Icon(PhosphorIconsRegular.mapPin, size: 16, color: gc.warn),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(t.notHere(t.equipment(ex.equipment).toLowerCase(), place.name),
+                child: Text(t.notHere(t.equipment(fit.gearMissing(ex)).toLowerCase(), place.name),
                     style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
               ),
             ],

@@ -1,27 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/sanity.dart';
 import '../state/fit_state.dart';
+import '../theme/app_colors.dart';
+import 'dialogs.dart';
+import 'liquid_notch.dart';
 import 'ruler_picker.dart';
 import 'weight_check.dart';
 
 Future<bool> editAge(BuildContext context) async {
-  final picked = await askBirthday(context, fit.profile.birthdayOrGuess);
+  final picked = await askBirthday(context, fit.profile.birthday);
   if (picked != null) fit.updateProfile(birthday: picked);
   return picked != null;
 }
 
-Future<DateTime?> askBirthday(BuildContext context, DateTime guess) {
+Future<DateTime?> askBirthday(BuildContext context, DateTime? known) async {
   final now = DateTime.now();
   final first = DateTime(now.year - 90, now.month, now.day);
   final last = DateTime(now.year - 10, now.month, now.day);
+  final year = await askNumber(context, title: t.birthYear, initial: known == null ? '' : '${known.year}', decimal: false);
+  if (year == null || !context.mounted) return null;
+  if (year < first.year || year > last.year || year != year.roundToDouble()) {
+    showNotchToast(context, t.typedRange('${first.year}', '${last.year}'),
+        icon: PhosphorIconsRegular.warningCircle, accent: context.gc.warn);
+    return null;
+  }
+  final guess = DateTime(year.toInt(), known?.month ?? 6, known?.day ?? 15);
   return showDatePicker(
     context: context,
     initialDate: guess.isBefore(first) ? first : (guess.isAfter(last) ? last : guess),
     firstDate: first,
     lastDate: last,
-    initialDatePickerMode: DatePickerMode.year,
     helpText: t.birthDate,
   );
 }

@@ -88,6 +88,6 @@ List<HelpTopic> helpTopics() {
     if (fit.lifeAllowed) HelpTopic('life', t.helpLifeQ, t.helpLifeA(t.lifeTitle, t.homeMore), go: fit.goLifestyle),
     if (fit.nutritionBeta)
       HelpTopic('clean', t.helpCleanQ, t.helpCleanA(t.trackersTitle), go: () => fit.pushRoute('nutrition')),
-    if (fit.nutritionBeta) HelpTopic('fast', t.helpFastQ, t.helpFastA(t.fastAdjust)),
+    if (fit.nutritionBeta && fit.fastOffered) HelpTopic('fast', t.helpFastQ, t.helpFastA(t.fastAdjust)),
   ];
 }

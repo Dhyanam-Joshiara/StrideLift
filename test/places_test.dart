@@ -111,8 +111,8 @@ void main() {
     final place = fit.places.single;
 
     expect(place.id, id);
-    expect(place.equipment, contains('Kettlebell'));
-    expect(place.equipment.contains('Machine'), false);
+    expect(place.equipment, {'Bodyweight'}, reason: 'nobody ticked a kettlebell yet');
+    expect(place.fixtures, isEmpty);
     expect(fit.placeExerciseCount(place), greaterThan(50));
   });
 
@@ -173,7 +173,7 @@ void main() {
     expect(alts.every((e) => e.primary == barbell.primary), true);
     expect(alts.every(fit.fitsHere), true);
 
-    final dumbbell = fit.allExercises.firstWhere((e) => e.equipment == 'Dumbbell');
+    final dumbbell = fit.allExercises.firstWhere((e) => e.name == 'Dumbbell Goblet Squat');
     expect(fit.alternativesHere(dumbbell, 3), isEmpty, reason: 'ese sí se puede hacer aquí');
   });
 

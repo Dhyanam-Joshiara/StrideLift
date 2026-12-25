@@ -7,7 +7,7 @@ const kRaceDoctorAge = 40;
 
 enum DayEase { sick, pain, tired }
 
-enum RaceCare { age, heart, pregnant, pause }
+enum RaceCare { age, heart, pressure, pregnant, pause }
 
 typedef RaceWeekView = ({int index, DateTime monday, List<DatedSession> sessions, List<List<LoggedSession?>> done});
 
@@ -213,6 +213,7 @@ mixin RaceState on RunState, NextSetState, ReadyState {
   Set<RaceCare> get raceCare => {
         if (!lacks('age') && profile.age >= kRaceDoctorAge) RaceCare.age,
         if (planSafety?.has(HealthFact.heart) ?? false) RaceCare.heart,
+        if (planSafety?.has(HealthFact.pressure) ?? false) RaceCare.pressure,
         if (expecting) RaceCare.pregnant,
         if (sessions.isNotEmpty && daysBetween(sessions.last.dayKey, todayDate()) >= kLongPauseDays) RaceCare.pause,
       };

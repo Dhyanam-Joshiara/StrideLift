@@ -58,7 +58,9 @@ class MedalShelf extends StatelessWidget {
       onTap: () => showMedalSheet(context, id),
       child: Semantics(
         button: true,
-        label: awardName(id),
+        label: won ? awardName(id) : t.medalNotYetOf(awardName(id)),
+        excludeSemantics: true,
+        onTap: () => showMedalSheet(context, id),
         child: SizedBox(
           width: size + 20,
           child: Column(
@@ -84,19 +86,17 @@ class MedalShelf extends StatelessWidget {
                   ],
                 ),
               ),
-              if (won) ...[
-                const SizedBox(height: 7),
-                Flexible(
-                  child: Text(
-                    awardName(id),
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(13,
-                        weight: FontWeight.w600, color: context.gc.text, height: 1.2),
-                  ),
+              const SizedBox(height: 7),
+              Flexible(
+                child: Text(
+                  won ? awardName(id) : t.medalNotYet,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(13,
+                      weight: FontWeight.w600, color: won ? context.gc.text : context.gc.textSecondary, height: 1.2),
                 ),
-              ],
+              ),
             ],
           ),
         ),
