@@ -17,16 +17,16 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | # | Wish | Status |
 |---|---|---|
-| 1 | A guide tour for Food, the + button, Progress and Profile, like the one on Home | Built. Waiting for the full test |
-| 2 | More ingredients: masalas, salt, green chili, spice powders | Built: 41 new ones, one tap to add. Waiting for the full test |
-| 3 | Lower the weight inside the same set (10 kg x 8, then 8 kg x 4) | Built. Waiting for the full test |
+| 1 | A guide tour for Food, the + button, Progress and Profile, like the one on Home | Built and tested |
+| 2 | More ingredients: masalas, salt, green chili, spice powders | Built: 41 new ones, one tap to add. Built and tested |
+| 3 | Lower the weight inside the same set (10 kg x 8, then 8 kg x 4) | Built and tested |
 | 4 | Body drawings in the middle and symmetric. Check the same everywhere else | Built. The back figure was 5 percent off, the front 7 percent. Three rows of unequal tiles fixed too |
-| 5 | Share picture where every muscle group has its own colour | Built. Waiting for the full test |
-| 6 | Suggest an exercise for the part of a muscle that was missed, such as the back of the shoulder ([the rules](MUSCLE_PARTS.md)) | Built. Waiting for the full test |
-| 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months ([how](REPORTS.md)) | Built. Waiting for the full test |
-| 8 | Hints for the next weight, based on last time, energy, sleep and rest ([the rules](WEIGHT_HINTS.md)) | Built. Waiting for the full test |
+| 5 | Share picture where every muscle group has its own colour | Built and tested |
+| 6 | Suggest an exercise for the part of a muscle that was missed, such as the back of the shoulder ([the rules](MUSCLE_PARTS.md)) | Built and tested |
+| 7 | Progress reports after a week, a month, 3, 6, 9 and 12 months ([how](REPORTS.md)) | Built and tested |
+| 8 | Hints for the next weight, based on last time, energy, sleep and rest ([the rules](WEIGHT_HINTS.md)) | Built and tested |
 | 9 | Data must survive uninstalling: automatic backups and an easy way back ([how](BACKUPS.md)) | Built. Needs a check on a real phone |
-| 10 | Beginners are not offered a 20 kg barbell bench press | Built. Waiting for the full test |
+| 10 | Beginners are not offered a 20 kg barbell bench press | Built and tested |
 | 11 | Hide the other languages, delete nothing | Built: one switch, `kEnglishOnly` in `lib/language_config.dart` |
 | 12 | Afterwards: a full test as a new user, reported before anything is changed | Done. See [the findings](#findings-of-the-new-user-test-of-180) |
 | 13 | A list of good features from other open source apps | Ready, see [ideas](#ideas-waiting-for-a-decision) |
@@ -76,23 +76,23 @@ Asked for on 24 December 2026.
 
 | # | Wish | Status |
 |---|---|---|
-| 1 | See on the muscle picture which part of a muscle is worked, not only as text ([all parts](MUSCLE_PARTS.md)) | Built: 29 areas on both bodies, with a list of worked and unworked parts. Waiting for the full test |
-| 2 | After the same part three times in a day, suggest another part. Check why the app stayed silent | Built. It stayed silent because the tip stood below the edge of a normal phone screen, and because it looked at one workout at a time. Waiting for the full test |
+| 1 | See on the muscle picture which part of a muscle is worked, not only as text ([all parts](MUSCLE_PARTS.md)) | Built: 29 areas on both bodies, with a list of worked and unworked parts. Built and tested |
+| 2 | After the same part three times in a day, suggest another part. Check why the app stayed silent | Built. It stayed silent because the tip stood below the edge of a normal phone screen, and because it looked at one workout at a time. Built and tested |
 | 3 | A real woman's body for women, so they are comfortable and see their own muscles | Built: a new woman's body everywhere in the app. The 473 exercise drawings still show men, see O39 |
-| 4 | Period log with all phases (period, follicular, ovulation, luteal) ([how](CYCLE.md)) | Built, waiting for the full test |
-| 5 | Lifestyle block: alcohol, cigarettes, weed, masturbation ([how](LIFESTYLE.md)) | Built, waiting for the full test |
-| 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear ([all answers](MOOD_AND_SLEEP.md)) | Built, waiting for the full test |
-| 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming ([how](RECOVERY.md)) | Built, waiting for the full test |
+| 4 | Period log with all phases (period, follicular, ovulation, luteal) ([how](CYCLE.md)) | Built and tested |
+| 5 | Lifestyle block: alcohol, cigarettes, weed, masturbation ([how](LIFESTYLE.md)) | Built and tested |
+| 6 | Mood and sleep ask different things on each step from 1 to 5, and the colours of the scale are clear ([all answers](MOOD_AND_SLEEP.md)) | Built and tested |
+| 7 | The recovery chart asks how the body feels after one day and after two days, instead of only assuming ([how](RECOVERY.md)) | Built and tested |
 | 8 | The own profile picture in the bottom bar | Built, with tests. Tablets show it in the side bar |
 | 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time are built ([how](GOALS.md)). Missions and levels are built too ([how](MISSIONS.md)). Ready score, what works for you and evening minute are built ([how](READY.md)). All seven wait for the new look and the full test |
-| 10 | A better design | Picked: a mix of the best pieces. Home: race number (C), week as lines (E), what is next (B). Workout: big rest clock (B), lanes (C). Run: a line with a stop for every kilometre (E). Food: thali (C), same again (B), fuel stops (E). Progress: a sentence (B), line charts with running first (E), auto-rickshaws and laps (C). Sleep and mood: the big face (C) with red to green. 39 own icons everywhere. Being built |
+| 10 | A better design | Picked: a mix of the best pieces. Home: race number (C), week as lines (E), what is next (B). Workout: big rest clock (B), lanes (C). Run: a line with a stop for every kilometre (E). Food: thali (C), same again (B), fuel stops (E). Progress: a sentence (B), line charts with running first (E), auto-rickshaws and laps (C). Sleep and mood: the big face (C) with red to green. 39 own icons everywhere. Built: 24 screens, dark and light |
 | 11 | Straighten the yellow race card on Home. A few more screens for the final design | Done: the card is straight, 12 more screens are drawn (24 in all) |
-| 12 | Training programmes for 5 km, 10 km, half marathon, marathon, Hyrox and Ironman ([every week](RACES.md)) | Built: 10 programmes in one place, with a live view for Hyrox sessions. No coach has checked them, the app says so. Waiting for the full test |
-| 13 | Ten new-user tests with people of different ages and needs, then fix everything they find | After the screens are built |
+| 12 | Training programmes for 5 km, 10 km, half marathon, marathon, Hyrox and Ironman ([every week](RACES.md)) | Built: 10 programmes in one place, with a live view for Hyrox sessions. No coach has checked them, the app says so. Built and tested |
+| 13 | Ten new-user tests with people of different ages and needs, then fix everything they find | Done, see [the findings](#findings-of-the-ten-new-users-of-1100) |
 
 ## Findings of the ten new users of 1.10.0
 
-25 December 2026. Ten made-up people between 16 and 63 with different aims, each played by a tester in the browser. No crash, no lost data. The owner asked for everything to be fixed without asking first, for this version only.
+25 December 2026. Ten made-up people between 16 and 63 with different aims, each played by a tester in the browser. No crash, no lost data. The owner asked for everything to be fixed without asking first, for this version only. **Everything in the table is fixed, with tests.**
 
 | Who | The most important finding |
 |---|---|
@@ -138,6 +138,13 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 25 Dec 2026 | Under 18: no calorie cut, no fasting, no goal weight, no supplement ideas. One rule file for all doors (`food_rules.dart`) | A tester of 16 could fast and set 800 kcal. The old doors existed in 1.9.0 too |
+| 25 Dec 2026 | Under 18 the Ramadan mode is off as well. To be confirmed by the owner | It belongs to fasting |
+| 25 Dec 2026 | A teenager can note what a doctor prescribed, without any suggestions | Iron or vitamin D must not be locked out |
+| 25 Dec 2026 | High blood pressure or regular medicines leads to the gentle pace and the doctor line, not to the rules for a heart condition | Careful without locking people out |
+| 25 Dec 2026 | A pregnancy counts everywhere, whether told on the period page or in My plan. Other pages only say "an answer you gave" | Safe and private |
+| 25 Dec 2026 | After a low mood no medal and no level is celebrated until a better day | Kindness |
+| 25 Dec 2026 | Levels are new: 30 levels. Who had more than 25 before is told so once | Honest instead of silent |
 | 24 Dec 2026 | One night under 5 hours is enough for "go lighter", in the ready score and in the weight hints | The average of two nights hid it |
 | 24 Dec 2026 | Levels count showing up, not weight. Nobody starts below the level they had before | Beginners can win too, and nothing is ever taken away |
 | 24 Dec 2026 | The mix design is approved. The race card on Home stands straight | Picked by the owner |
@@ -217,6 +224,12 @@ Found, but not decided or not solved yet.
 | O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
 | O46 | Limit | Sled push, sled pull, burpee broad jump, sandbag lunge and wall ball have no drawing yet, only words and an icon | 1.10.0 |
 | O47 | Check | The pages of World Triathlon and the Hyrox rule books could not be opened. The triathlon distances come from search results | 1.10.0 |
+| O48 | Check | On a real phone: 1.10.0 was only tried in a browser and in tests. Camera, GPS, voice, notifications, dialler, watch and the screen reader need a real look | 1.10.0 |
+| O49 | Change | Naps and a second sleep a day cannot be logged. "The day starts at" stops at 6 am | 1.10.0 |
+| O50 | Change | After a wrong tap on "Pregnancy" the goal weight must be set again | 1.10.0 |
+| O51 | Change | The tip "Save your workout" shows before any workout. The first tip covers much of a very small screen | 1.10.0 |
+| O52 | Change | The page of an exercise and the Food page on a wide window keep the older look | 1.10.0 |
+| O53 | Change | "About 100" as a ready score after only one night and one mood sounds too sure | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
 | O42 | Limit | Goal dates: with simulated people about 1 range in 4 was wrong. The app says "an estimate, not a promise" | 1.10.0 |
 | O43 | Check | On a real phone: opening the dialler with a help number, the reminders for recovery and period, the voice against the last run | 1.10.0 |

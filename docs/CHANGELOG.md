@@ -35,6 +35,15 @@ A new look, made for people who lift and run, and an app that asks before it ass
 15. **Goal date:** in how many weeks you may bench 60 kg or run 5 km under 30 minutes. **Beat your last time:** your last workout or run goes along live. [How it is worked out](GOALS.md)
 16. **What works for you:** your own patterns, such as "After 7 h 30 m of sleep or more you lift 5% more", only when the numbers are clear.
 
+**Careful with you**
+
+17. **Safe limits everywhere.** Under 18 there is no fasting, no eating less than you need, no goal weight and no supplement ideas. Nobody can set a dangerously low calorie goal or goal weight. My plan also asks about high blood pressure and regular medicines.
+18. A pregnancy counts everywhere, whether you say it on the period page or in My plan.
+19. Removing an exercise says what is lost, and can be undone.
+20. Plans for people with only a mat contain no exercise that needs a bar.
+21. Automatic pause works on planned easy runs too. Swims are entered in metres.
+22. Ten people between 16 and 63 were imagined and played through before this version. More than 60 small things are fixed.
+
 **Private stays private:** period, lifestyle and written notes never appear in shared pictures, reports, notifications or on a watch.
 
 ## 1.9.0
