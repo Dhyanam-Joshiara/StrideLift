@@ -81,6 +81,7 @@ class Readiness {
     this.energy,
     this.mood,
     this.feltTired = false,
+    this.fromYesterday = false,
     this.muscle,
     this.daysSinceMuscle,
     this.legLoad = 0,
@@ -100,6 +101,7 @@ class Readiness {
   final int? energy;
   final int? mood;
   final bool feltTired;
+  final bool fromYesterday;
   final double? muscle;
   final int? daysSinceMuscle;
   final double legLoad;
@@ -110,6 +112,8 @@ class Readiness {
   final bool steadyPlan;
   final int hardRow;
   final bool hardWeek;
+
+  int get _dayBack => fromYesterday ? 1 : 0;
 
   double? get slept => sleep.isEmpty ? null : sleep.reduce((a, b) => a + b) / sleep.length;
 
@@ -136,9 +140,9 @@ class Readiness {
       else if (roughNight case final q?)
         (points: 1, fact: _fact(AdviceFactKind.badNight, q)),
       if (energy case final e? when e <= 2)
-        (points: e == 1 ? 2 : 1, fact: _fact(AdviceFactKind.lowEnergy, e))
+        (points: e == 1 ? 2 : 1, fact: _fact(AdviceFactKind.lowEnergy, e, _dayBack))
       else if (energy == null)
-        if (mood case final m? when m <= 2) (points: m == 1 ? 2 : 1, fact: _fact(AdviceFactKind.lowMood, m)),
+        if (mood case final m? when m <= 2) (points: m == 1 ? 2 : 1, fact: _fact(AdviceFactKind.lowMood, m, _dayBack)),
       if (feltTired && (energy ?? 1) <= 3) (points: 1, fact: _fact(AdviceFactKind.feltTired)),
       if (muscle case final m? when m < kTiredMuscle)
         (points: m < kVeryTiredMuscle ? 2 : 1, fact: _fact(AdviceFactKind.muscleTired, daysSinceMuscle ?? 0)),
@@ -156,9 +160,9 @@ class Readiness {
   List<AdviceFact> get fine => [
         if (slept case final h? when roughNight == null && !barelySlept && h > sleepNeed - kShortSleepBy && h >= kVeryShortSleep)
           _fact(AdviceFactKind.sleptFine, h, sleepNeed),
-        if (energy case final e? when e >= 4) _fact(AdviceFactKind.goodEnergy, e),
+        if (energy case final e? when e >= 4) _fact(AdviceFactKind.goodEnergy, e, _dayBack),
         if (energy == null)
-          if (mood case final m? when m >= 4) _fact(AdviceFactKind.goodMood, m),
+          if (mood case final m? when m >= 4) _fact(AdviceFactKind.goodMood, m, _dayBack),
         if (muscle case final m? when m >= kTiredMuscle && (daysSinceMuscle ?? 0) > 0)
           _fact(AdviceFactKind.muscleRested, daysSinceMuscle!),
       ];

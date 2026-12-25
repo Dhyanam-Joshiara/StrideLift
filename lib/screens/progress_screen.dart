@@ -2222,8 +2222,8 @@ class _StrengthCard extends StatelessWidget {
     if (days.isEmpty) return [Text(t.strengthEmpty, style: AppTheme.s(13, color: gc.textSecondary))];
     final recent = days.length > 24 ? days.sublist(days.length - 24) : days;
     final series = [for (final h in recent) h.value];
-    final first = series.first, last = series.last;
-    final delta = last - first;
+    final best = days.map((d) => d.value).reduce(math.max);
+    final delta = series.last - series.first;
     final up = delta >= 0;
     final name = tracked.firstWhere((e) => e.id == id, orElse: () => tracked.first).name;
     final pickable = tracked.length > 1;
@@ -2263,7 +2263,7 @@ class _StrengthCard extends StatelessWidget {
         children: [
           RichText(
             text: TextSpan(
-              text: fit.weightValue(last),
+              text: fit.weightValue(best),
               style: AppTheme.d(34, weight: FontWeight.w800, color: gc.text),
               children: [
                 TextSpan(

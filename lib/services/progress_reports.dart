@@ -114,7 +114,7 @@ class ProgressReports extends ChangeNotifier {
         }
         final sets = e.workingSets.length;
         if (sets > 0 && e.primary.isNotEmpty) muscles[e.primary] = (muscles[e.primary] ?? 0) + sets;
-        final best = e.bestOneRm;
+        final best = fit.maxOf(e.id, e.bestOneRm);
         if (best > (lifts[e.id] ?? 0)) lifts[e.id] = best;
       }
       workouts.add(ReportWorkout(s.dayKey,

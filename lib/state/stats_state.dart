@@ -92,10 +92,6 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
 
   double _volumeOf(LoggedSession s) => _volumes[s] ?? s.volume;
 
-  double _volumeBetween(DateTime start, DateTime end) => sessions
-      .where((s) => s.day.isAfter(start) && !s.day.isAfter(end))
-      .fold(0.0, (a, s) => a + _volumeOf(s));
-
   bool get hasData => sessions.isNotEmpty;
   int get totalSessions => sessions.length;
 
@@ -166,21 +162,18 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     return tied.length == 1 ? tied.first.key : 0;
   }
 
-  double get volume30dKg {
-    final now = DateTime.now();
-    return _volumeBetween(now.subtract(const Duration(days: 30)), now);
+  double _volumeOf30Days({int before = 0}) {
+    final today = todayDate();
+    final byDay = _loadByDay;
+    return [for (var i = 0; i < 30; i++) byDay[shiftDays(today, -i - before)] ?? 0.0].fold(0.0, (a, v) => a + v);
   }
 
-  double get volumeBefore30dKg {
-    final now = DateTime.now();
-    return _volumeBetween(now.subtract(const Duration(days: 60)), now.subtract(const Duration(days: 30)));
-  }
+  double get volume30dKg => _volumeOf30Days();
+
+  double get volumeBefore30dKg => _volumeOf30Days(before: 30);
 
   int? get volumeChangePct {
-    final now = DateTime.now();
-    final cur = _volumeBetween(now.subtract(const Duration(days: 30)), now);
-    final prev = _volumeBetween(
-        now.subtract(const Duration(days: 60)), now.subtract(const Duration(days: 30)));
+    final cur = volume30dKg, prev = volumeBefore30dKg;
     if (prev <= 0) return null;
     return (((cur - prev) / prev) * 100).round();
   }
@@ -1173,7 +1166,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
       };
 
   String recordDetail(PersonalRecord r) => r.kind == PrKind.weight
-      ? (isAssisted(r.id) ? t.assistedRecordHint : t.oneRmEst(weightLabel(r.oneRm)))
+      ? (isAssisted(r.id) ? t.assistedRecordHint : t.oneRmEst(weightLabel(maxOf(r.id, r.oneRm))))
       : t.prBestSet;
 
   ({int workouts, double kg, int hours, int records, int bestMonth, int bestCount}) yearRecap(int year) =>
@@ -2214,7 +2207,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
         final done = r.ex.workingSets.where((s) => s.reps > 0);
         if (done.isNotEmpty) out.add((date: r.date, value: _round1(done.map((s) => s.weight).reduce(math.min))));
       } else if (r.ex.bestOneRm > 0) {
-        out.add((date: r.date, value: _round1(r.ex.bestOneRm)));
+        out.add((date: r.date, value: maxOf(id, r.ex.bestOneRm)));
       }
     }
     return _oneADay(out, assisted ? math.min : math.max);
@@ -2242,7 +2235,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
               ? _round1(sets.map((s) => s.weight).reduce(math.min))
               : relative
                   ? (h.ex.bestOneRm / _weightOn(h.date) * 100).roundToDouble()
-                  : _round1(h.ex.bestOneRm);
+                  : maxOf(id, h.ex.bestOneRm);
       if (value > 0 || assisted) out.add((date: h.date, value: value));
     }
     return _oneADay(out, assisted ? math.min : math.max);
@@ -2278,7 +2271,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
       if (sets.isEmpty) continue;
       int repsOf(LoggedSet s) => s.sided ? math.min(s.left!, s.right!) : s.reps;
       final double value = switch (kind) {
-        TrendKind.oneRm => _round1(h.ex.bestOneRm),
+        TrendKind.oneRm => maxOf(id, h.ex.bestOneRm),
         TrendKind.top => assisted
             ? _round1(sets.map((s) => s.weight).reduce(math.min))
             : _round1(sets.map((s) => s.weight).reduce(math.max)),

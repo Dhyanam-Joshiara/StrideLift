@@ -83,7 +83,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
         sessions: list.length,
         sets: list.fold(0, (n, x) => n + x.$2.workingSets.length),
         volume: list.fold(0.0, (v, x) => v + x.$2.volume),
-        best: best,
+        best: maxOf(id, best),
         change: list.length >= 2 && first > 0 && last > 0 ? (last / first - 1) * 100 : null,
       ));
       var before = 0.0;

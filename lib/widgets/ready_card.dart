@@ -91,7 +91,7 @@ String _factText(AdviceFact f) {
     case AdviceFactKind.badNight:
       return t.rdWhyRough;
     case AdviceFactKind.lowEnergy || AdviceFactKind.lowMood:
-      return t.rdWhyLow;
+      return f.b > 0 ? t.rdWhyLowBefore : t.rdWhyLow;
     case AdviceFactKind.feltTired:
       return t.rdWhyTired;
     case AdviceFactKind.hardRow:

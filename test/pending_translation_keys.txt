@@ -3960,3 +3960,8 @@ epNoteFromCycle
 rdWhyAnswer
 dropExerciseSets
 dropExerciseDone
+factLowEnergyBefore
+factGoodEnergyBefore
+factLowMoodBefore
+factGoodMoodBefore
+rdWhyLowBefore

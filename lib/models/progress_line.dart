@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'workout.dart';
 
 const kLineBuckets = 6;
@@ -35,11 +33,6 @@ class LineSeries {
   int get known => values.nonNulls.length;
 }
 
-DateTime _monthBack(DateTime day, int by) {
-  final last = DateTime(day.year, day.month - by + 1, 0).day;
-  return DateTime(day.year, day.month - by, math.min(day.day, last));
-}
-
 class LineSpan {
   const LineSpan(this.from, this.to);
 
@@ -59,12 +52,9 @@ List<LineSpan> weekSpans(DateTime today, [int n = kLineBuckets]) => [
         LineSpan(DateTime(today.year, today.month, today.day - 7 * i - 6), DateTime(today.year, today.month, today.day - 7 * i)),
     ];
 
-List<LineSpan> rollingMonths(DateTime today, [int n = kLineBuckets]) => [
+List<LineSpan> thirtyDaySpans(DateTime today, [int n = kLineBuckets]) => [
       for (var i = n - 1; i >= 0; i--)
-        () {
-          final to = _monthBack(today, i), before = _monthBack(today, i + 1);
-          return LineSpan(DateTime(before.year, before.month, before.day + 1), to);
-        }(),
+        LineSpan(DateTime(today.year, today.month, today.day - 30 * i - 29), DateTime(today.year, today.month, today.day - 30 * i)),
     ];
 
 bool wantsMonths(Iterable<DateTime> days, DateTime today) {

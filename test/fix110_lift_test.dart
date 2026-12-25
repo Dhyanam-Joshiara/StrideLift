@@ -3,9 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/live_session.dart';
+import 'package:gymmane/models/next_set_advice.dart';
+import 'package:gymmane/models/progress_line.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/exercise_history_sheet.dart';
+import 'package:gymmane/widgets/progress_head.dart';
+import 'package:gymmane/widgets/ready_card.dart';
+import 'package:gymmane/widgets/weight_hint.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const benchId = 'EIeI8Vf';
@@ -170,5 +176,63 @@ void main() {
       expect(fit.hasAward(AwardId.km21), isFalse);
       expect(fit.awardWonAt(AwardId.km42), DateTime(2026, 9, 1));
     });
+  });
+
+  group('the numbers on Progress fit together', () {
+    test('thirty days are the same thirty days for the sentence and the card', () {
+      for (final (ago, hour) in [(0, 0), (12, 10), (29, 1), (30, 23), (45, 9), (59, 9), (60, 9)]) {
+        add(benchId, ago, [LoggedSet(10, 100)], hour: hour);
+      }
+      final lifted = fit.progressSeries.singleWhere((s) => s.what == LineWhat.lifted);
+      expect((lifted.values.last, fit.volume30dKg, fit.volumeBefore30dKg), (3000.0, 3000.0, 3000.0));
+      expect(lifted.values[lifted.values.length - 2], 3000.0);
+      expect(lineNewsText(LineNews(LineWord.sum, series: lifted, gain: 3000)), contains('in the last 30 days'));
+    });
+
+    test('an estimated best lift is written the same way everywhere', () {
+      for (final unit in ['kg', 'lb']) {
+        fit.sessions.clear();
+        fit.setUnits(unit);
+        add(benchId, 40, [LoggedSet(5, 45.7)]);
+        add(benchId, 2, [LoggedSet(4, 50)]);
+        final s = fit.progressSeries.singleWhere((s) => s.what == LineWhat.lift);
+        final (then, now) = (s.values.nonNulls.first, s.values.nonNulls.last);
+        expect(lineValue(s, now).replaceAll('\u00a0', ' '), fit.weightLabel(fit.bestLift(benchId)), reason: unit);
+        expect(fit.recordDetail(fit.exerciseRecord(benchId)!), t.oneRmEst(fit.weightLabel(now)));
+        final gain = fit.toDisplayWeight(now) - fit.toDisplayWeight(then);
+        final words = lineNewsText(LineNews(LineWord.better, series: s, gain: now - then));
+        expect(words, contains('${gain.toStringAsFixed(1)}\u00a0$unit stronger'), reason: unit);
+        if (unit == 'kg') expect((then, now), (53.3, 56.7));
+      }
+    });
+  });
+
+  testWidgets('the history sheet shows the best single lift, not the last one', (tester) async {
+    add(benchId, 9, [LoggedSet(10, 60)]);
+    add(benchId, 5, [LoggedSet(9, 60)]);
+    add(benchId, 1, [LoggedSet(6, 60)]);
+    await openApp(tester);
+    showExerciseHistorySheet(tester.element(find.byType(Scaffold).first), benchId);
+    await settle(tester);
+    expect(find.textContaining('80 kg', findRichText: true), findsWidgets);
+    expect(find.textContaining('72 kg', findRichText: true), findsNothing);
+    await closeApp(tester);
+  });
+
+  test('yesterday is called yesterday', () {
+    add(benchId, 3, [LoggedSet(8, 60)]);
+    fit.saveMood(2, date: atClock(shiftDays(todayDate(), -1), 20, 0));
+    String said() => hintFactText(benchId, const NextSetAdvice(AdviceKind.same, [], base: 0), fit.readinessFor('chest').tiring.first.fact);
+    expect(said(), 'Yesterday you felt low.');
+    expect([for (final r in fit.ready!.reasons) readyReasonText(r)], contains('You felt low yesterday'));
+    fit.saveMood(2);
+    expect(said(), 'You said you feel low.');
+    fit
+      ..moods.clear()
+      ..sessions.clear();
+    add(benchId, 1, [LoggedSet(8, 60)]).energy = 2;
+    expect(said(), 'Yesterday you said your energy was low.');
+    add(benchId, 0, [LoggedSet(8, 60)]).energy = 2;
+    expect(said(), 'You said your energy is low.');
   });
 }

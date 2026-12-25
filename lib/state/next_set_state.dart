@@ -95,6 +95,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
       roughNight: switch (sleepOn(today)) { final n? when n.rough => n.quality, _ => null },
       energy: usesYesterday ? switch (energyOn(yesterday)) { final e? => soft(e), null => null } : now,
       mood: usesYesterday ? (before == null ? null : soft(before.value)) : mood?.value,
+      fromYesterday: usesYesterday,
       feltTired: (sleepOn(today) == null ? mood?.feltTired : mood?.feltTiredAwake) ?? false,
       muscle: daysSinceTrained()[muscle] == null ? null : muscleRecovery()[muscle],
       daysSinceMuscle: daysSinceTrained()[muscle],
