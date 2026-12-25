@@ -3606,3 +3606,13 @@ rcLeftMetres
 rcOpenQuestion
 rcHoursRange
 rcFitnessRace
+tipRacesTitle
+tipRacesBody
+tipBodyPartsTitle
+tipBodyPartsBody
+tipReadyTitle
+tipReadyBody
+tipFacesTitle
+tipFacesBody
+tipMissionsTitle
+tipMissionsBody

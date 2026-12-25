@@ -21412,6 +21412,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tipScanBody => 'Tap the barcode button next to the food search and hold the bars in the frame.';
 
   @override
+  String get tipRacesTitle => 'Train for a race';
+
+  @override
+  String get tipRacesBody =>
+      'From your first 5 km to a marathon, Hyrox or a triathlon. Pick a race and see what it asks for.';
+
+  @override
+  String get tipBodyPartsTitle => 'Which part works?';
+
+  @override
+  String get tipBodyPartsBody =>
+      'Tap the body on an exercise page to see the upper, middle or lower chest and more.';
+
+  @override
+  String get tipReadyTitle => 'Your ready score';
+
+  @override
+  String get tipReadyBody => 'One number each morning from sleep, mood and rest. Tap it to see why.';
+
+  @override
+  String get tipFacesTitle => 'Five faces, five questions';
+
+  @override
+  String get tipFacesBody => 'Pick how you slept or feel. Each face asks something that fits.';
+
+  @override
+  String get tipMissionsTitle => 'Three for this week';
+
+  @override
+  String get tipMissionsBody => 'Three small missions, made from what is missing. They tick by themselves.';
+
+  @override
   String get tipPauseTitle => 'Stopping at lights?';
 
   @override
