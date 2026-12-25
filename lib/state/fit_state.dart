@@ -18,6 +18,7 @@ import '../l10n/l10n.dart';
 import '../models/evening.dart';
 import '../models/exercise.dart';
 import '../models/food_pack.dart';
+import '../models/food_rules.dart';
 import '../models/gym_pass.dart';
 import '../models/energy_plan.dart';
 import '../models/levels.dart';
@@ -324,6 +325,7 @@ class FitState extends FitCore
     _stampMemberSince();
     _seedCalculatorsFromProfile();
     _loading = false;
+    keepLimits();
     finishStaleRecovery();
     refreshAwards(silent: true);
     pendingAwards.clear();
@@ -1298,6 +1300,7 @@ class FitState extends FitCore
     loadChallenges(map['challenges']);
     _seedCalculatorsFromProfile();
     _loading = false;
+    keepLimits();
     _persist();
     syncTrainReminder();
     syncPhotoReminder();

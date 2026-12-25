@@ -61,6 +61,8 @@ abstract class FitCore extends ChangeNotifier {
 
   bool get eatingCare => false;
 
+  void keepLimits() {}
+
   bool get showEnergy => true;
 
   bool get showWeight => true;

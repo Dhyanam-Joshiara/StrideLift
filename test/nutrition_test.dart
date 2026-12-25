@@ -191,7 +191,7 @@ void main() {
       fit.bodyKnown = true;
       fit.profile.weightKg = 80;
       final auto = fit.activeGoals;
-      expect(auto.protein, 144);
+      expect(auto.protein, 95);
       expect(auto.waterMl, 2750);
       fit.setNutritionGoals(auto.copyWith(protein: 180));
       expect(fit.activeGoals.protein, 180);
@@ -213,6 +213,7 @@ void main() {
     });
 
     test('mide kg y % por semana y lo compara con lo que buscas', () {
+      fit.bodyKnown = true;
       weighIns([(14, 81), (7, 80.5), (0, 80)]);
       final pace = fit.weightPace!;
       expect(pace.kgPerWeek, closeTo(-0.5, 0.01));
@@ -524,7 +525,7 @@ void main() {
       final base = fit.suggestedGoals.kcal;
       fit.setWeightGoal(74);
       expect(fit.suggestedGoals.kcal, base - 500);
-      expect(fit.suggestedGoals.protein, 160);
+      expect(fit.suggestedGoals.protein, 125);
       fit.setWeightGoal(86);
       expect(fit.suggestedGoals.kcal, base + 300);
       fit.setWeightGoal(80.3);
@@ -562,6 +563,7 @@ void main() {
     });
 
     test('el peso objetivo se guarda en kg', () {
+      fit.bodyKnown = true;
       fit.setWeightGoal(78.5);
       fit.persistNow();
       fit.loadFromStore();

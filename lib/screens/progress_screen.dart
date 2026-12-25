@@ -18,7 +18,7 @@ import '../services/media_store.dart';
 import '../services/progress_reports.dart';
 import '../widgets/progress_report_view.dart';
 import '../state/fit_state.dart';
-import '../models/sanity.dart';
+import '../widgets/food_limits.dart';
 import '../widgets/weight_check.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
@@ -51,6 +51,7 @@ import '../widgets/look/laps.dart';
 import '../widgets/look/loads.dart';
 import '../widgets/look/look_icon.dart';
 import '../widgets/look/look_kit.dart';
+import '../widgets/run_plan_parts.dart' show ChoicePill;
 import '../widgets/medal.dart';
 import '../widgets/progress_head.dart';
 import '../widgets/run_after_cards.dart' show effortName, effortTime;
@@ -98,7 +99,7 @@ class ProgressScreen extends StatelessWidget {
       if (noticed.isNotEmpty) InsightCard(noticed, training: true),
       if (PatternsCard.due) const PatternsCard(),
       TourTarget('progress-calendar', child: _consistency(context, gc)),
-      _totals(gc),
+      _totals(context, gc),
       TourTarget('progress-body', child: _MuscleMapCard()),
       if (fit.sessions.isNotEmpty) MuscleRadarCard(),
       ..._blocks(context, gc, bw, split, prs),
@@ -396,38 +397,37 @@ class ProgressScreen extends StatelessWidget {
           else
             const CalendarView(),
           const SizedBox(height: 14),
-          Row(children: [
-            Icon(PhosphorIconsFill.fire, size: 14, color: gc.accent),
-            const SizedBox(width: 7),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(fit.streakWeeks && fit.shownStreak > 0 ? t.pgRow(fit.shownStreak) : fit.shownStreak > 0 ? fit.shownStreakText : t.pgNextLap,
-                    maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
-              ),
-            ),
-            const SizedBox(width: 12),
-            const Spacer(),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(
-                    fit.hasWeeklyGoal ? t.weekOfGoal(fit.daysDoneThisWeek, fit.weeklyTarget) : t.noWeeklyGoal,
-                    maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
-              ),
-            ),
-          ]),
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: 12, runSpacing: 6, children: [
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(PhosphorIconsFill.fire, size: 14, color: gc.accent),
+                const SizedBox(width: 7),
+                Flexible(
+                  child: Text(
+                      fit.streakWeeks && fit.shownStreak > 0
+                          ? t.pgRow(fit.shownStreak)
+                          : fit.shownStreak > 0
+                              ? fit.shownStreakText
+                              : t.pgNextLap,
+                      style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text, height: 1.3)),
+                ),
+              ]),
+              Text(fit.hasWeeklyGoal ? t.weekOfGoal(fit.daysDoneThisWeek, fit.weeklyTarget) : t.noWeeklyGoal,
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+            ]),
+          ),
         ],
       ),
     );
     return fit.festive ? SnowCap(seed: 7, child: card) : card;
   }
 
-  Widget _totals(GymColors gc) {
+  Widget _totals(BuildContext context, GymColors gc) {
+    final big = lookBig(context);
     final hours = fit.totalTime.inHours;
     final lifted = fit.liftedSpanOf(fit.totalVolumeKg);
+    final tonnes = lifted.$2 == 't';
     final cells = <(String, String, String)>[
       (t.allTimeSessions, groupedInt(fit.totalSessions), ''),
       (t.allTimeSets, groupedInt(fit.totalSets), ''),
@@ -436,14 +436,20 @@ class ProgressScreen extends StatelessWidget {
         hours >= 1 ? groupedInt(hours) : '${(fit.totalTime.inSeconds / 60).round()}',
         hours >= 1 ? t.unitHours : 'min'
       ),
-      (t.allTimeLifted, lifted.$1, lifted.$2),
+      (t.allTimeLifted, lifted.$1, !tonnes ? lifted.$2 : big ? '' : t.unitTonnes),
     ];
     Widget row(int from) => IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (var i = from; i < from + 2; i++) ...[
-                Expanded(child: _tile(gc, label: cells[i].$1, value: cells[i].$2, unit: cells[i].$3)),
+                Expanded(
+                  child: _tile(gc,
+                      label: cells[i].$1,
+                      value: cells[i].$2,
+                      unit: cells[i].$3,
+                      note: i == 3 && tonnes && big ? t.unitTonnes : null),
+                ),
                 if (i == from) const SizedBox(width: 12),
               ],
             ],
@@ -1054,22 +1060,6 @@ class _BodyweightSheet extends StatefulWidget {
 class _BodyweightSheetState extends State<_BodyweightSheet> {
   int _days = 90;
 
-  Future<void> _editGoal() async {
-    final goal = fit.weightGoalKg;
-    final v = await askNumber(
-      context,
-      title: t.weightGoalTitle(fit.units),
-      initial: goal > 0 ? fit.weightValue(goal) : '',
-      decimal: true,
-    );
-    if (v == null) return;
-    if (v > 0 && !bodyWeightOk(fit.fromDisplayWeight(v))) {
-      if (mounted) await refuseBodyWeight(context);
-      return;
-    }
-    fit.setWeightGoal(v <= 0 ? 0 : fit.fromDisplayWeight(v));
-  }
-
   String _signed(double kg) => '${kg > 0 ? '+' : kg < 0 ? '−' : ''}${fit.weightLabel(kg.abs())}';
 
   String _pct(double v) => '${v > 0 ? '+' : v < 0 ? '−' : ''}${decimalText(v.abs().toStringAsFixed(2))} %';
@@ -1275,7 +1265,8 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
         final trendShown = trend.where(inRange).toList();
         final latest = fit.latestBodyweight;
         final kg = latest?.kg ?? 0.0;
-        final goal = fit.weightGoalKg;
+        final aims = fit.foodRules.mayAimWeight;
+        final goal = aims ? fit.weightGoalKg : 0.0;
         final diff = goal > 0 && kg > 0 ? goal - kg : 0.0;
         final by = _groupBy(shown);
         final groups = _groups(shown, by);
@@ -1361,12 +1352,13 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                   onTap: () => showLogBodyweightSheet(context),
                 ),
                 const SizedBox(height: 12),
-                ToolGroup([
+                const LimitNotes(weightOnly: true),
+                if (aims) ToolGroup([
                   ToolRow(
                     label: t.weightGoalLabel,
                     control: GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: _editGoal,
+                      onTap: () => askWeightGoal(context),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         Text(goal > 0 ? fit.weightLabel(goal) : '—',
                             style: AppTheme.f(14, weight: FontWeight.w800, color: gc.accent)),
@@ -1388,7 +1380,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     style: AppTheme.f(12.5, weight: FontWeight.w700, color: diff.abs() < 0.05 ? gc.sage : gc.textSecondary),
                   ),
                 ],
-                if (fit.weightPace != null) ...[
+                if (aims && fit.weightPace != null) ...[
                   _kicker(gc, t.paceTitle),
                   _paceCard(gc),
                 ],
@@ -1800,23 +1792,25 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     ];
   }
 
+  List<(String, bool, int)> get _tabs => [
+        (t.weekTab, _days == 7, 7),
+        (t.days30, _days == 30, 30),
+        (t.recoveryTab, _days == 0, 0),
+        (t.untrainedTab, _days < 0, -1),
+      ];
+
   Widget _header(GymColors gc) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(children: [
-            Expanded(
-              child: Text(t.muscleMap,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
-            ),
+          Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 8, children: [
+            Text(t.muscleMap, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
             Pressable(
               scale: 0.94,
               onTap: () => _days == 0 ? showMuscleRecoverySheet(context) : showMuscleGoalsSheet(context),
               child: Container(
-                height: 30,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
+                constraints: const BoxConstraints(minHeight: 44),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(_days == 0 ? PhosphorIconsRegular.slidersHorizontal : PhosphorIconsRegular.target,
                       size: 14, color: gc.text),
@@ -1830,20 +1824,19 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
           const SizedBox(height: 10),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: SegToggle(
-                [
-                  SegOption(t.weekTab, _days == 7, () => _setDays(7)),
-                  SegOption(t.days30, _days == 30, () => _setDays(30)),
-                  SegOption(t.recoveryTab, _days == 0, () => _setDays(0)),
-                  SegOption(t.untrainedTab, _days < 0, () => _setDays(-1)),
-                ],
-                hPad: 10,
-                vPad: 5,
-                fontSize: 11,
-              ),
-            ),
+            child: lookBig(context)
+                ? Wrap(spacing: 8, runSpacing: 8, children: [
+                    for (final (label, on, days) in _tabs) ChoicePill(label, on: on, onTap: () => _setDays(days)),
+                  ])
+                : FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: SegToggle(
+                      [for (final (label, on, days) in _tabs) SegOption(label, on, () => _setDays(days))],
+                      hPad: 10,
+                      vPad: 9,
+                      fontSize: 12,
+                    ),
+                  ),
           ),
         ],
       );

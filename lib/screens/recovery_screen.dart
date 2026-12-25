@@ -139,6 +139,7 @@ class _WeekCard extends StatelessWidget {
     final today = todayDate().difference(fit.weekStartDate).inDays;
     final bestCold = fit.bestColdSec;
     final bestHold = fit.bestHoldSec;
+    final growing = fit.foodRules.minor;
 
     Widget bar(double value, double goal) => ClipRRect(
           borderRadius: BorderRadius.circular(3),
@@ -163,11 +164,11 @@ class _WeekCard extends StatelessWidget {
       final goal = heat ? fit.heatGoalMin : fit.coldGoalMin;
       final min = (sec / 60).round();
       return Semantics(
-        button: true,
-        label: heat ? t.recoveryGoalHeat : t.recoveryGoalCold,
+        button: !growing,
+        label: growing ? null : heat ? t.recoveryGoalHeat : t.recoveryGoalCold,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: () => _goal(context, heat),
+          onTap: growing ? null : () => _goal(context, heat),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text((heat ? t.recoveryHeat : t.recoveryCold).toUpperCase(),
                 style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
@@ -184,10 +185,12 @@ class _WeekCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 8),
-            bar(sec / 60, goal.toDouble()),
-            const SizedBox(height: 5),
-            FitText(t.recoveryOfGoal(goal), style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+            if (!growing) ...[
+              const SizedBox(height: 8),
+              bar(sec / 60, goal.toDouble()),
+              const SizedBox(height: 5),
+              FitText(t.recoveryOfGoal(goal), style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+            ],
           ]),
         ),
       );
@@ -202,6 +205,10 @@ class _WeekCard extends StatelessWidget {
           const SizedBox(width: 22),
           Expanded(child: goalBlock(heat: false, sec: week.cold, size: 38)),
         ]),
+        if (growing) ...[
+          const SizedBox(height: 14),
+          Text(t.recoveryMinor, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+        ],
         const SizedBox(height: 18),
         SizedBox(
           height: 52,

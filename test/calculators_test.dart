@@ -110,13 +110,14 @@ void main() {
       expect(fit.tdee, 1543);
     });
 
-    test('macros split 30/40/30 and add back up to the target', () {
+    test('macros use the rule of My plan and add back up to the target', () {
       fit.calSex = 'male';
       fit.calAge = 28;
       fit.calHeight = 175;
       fit.calWeight = 75;
       fit.calActivity = 1.55;
-      final kcal = fit.calProtein * 4 + fit.calCarbs * 4 + fit.calFat * 9;
+      final m = fit.calMacros;
+      final kcal = m.protein * 4 + m.carbs * 4 + m.fat * 9;
       expect(kcal, closeTo(fit.tdee, 6));
     });
 
@@ -261,9 +262,9 @@ void main() {
   test('protein and water follow weight, goal and training', () {
     fit.protWeight = 80;
     fit.setProtGoal('hold');
-    expect((fit.protLow, fit.protHigh), (110, 145));
+    expect(fit.protGrams, (80 * (fit.usualTraining >= 3 ? 1.4 : 1.2) / 5).round() * 5);
     fit.setProtGoal('lose');
-    expect((fit.protLow, fit.protHigh), (145, 175));
+    expect(fit.protGrams, (80 * (fit.usualTraining >= 2 ? 1.8 : 1.6) / 5).round() * 5);
     fit.waterWeight = 80;
     fit.waterMinutes = 0;
     expect(fit.waterLiters, 2.8);

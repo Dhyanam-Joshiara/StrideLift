@@ -37,6 +37,7 @@ import '../theme/ground_tone.dart';
 import '../widgets/entrance.dart';
 import '../widgets/charts.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/food_limits.dart';
 import '../widgets/fuel_line.dart';
 import '../widgets/glass.dart';
 import '../widgets/home_folder.dart';
@@ -56,9 +57,8 @@ import '../widgets/tour_target.dart';
 import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
-import '../models/sanity.dart';
 import '../widgets/keep_typed.dart';
-import '../widgets/weight_check.dart' show looksRight, refuseBodyWeight;
+import '../widgets/weight_check.dart' show looksRight;
 import '../widgets/when_row.dart';
 import '../services/file_share.dart';
 import '../services/health_steps.dart';
@@ -238,7 +238,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
   }
 
   Widget _pair(Widget? a, Widget? b) {
-    if (a == null || b == null) return a ?? b ?? const SizedBox.shrink();
+    if (a == null || b == null) return IntrinsicHeight(child: a ?? b);
     return IntrinsicHeight(
       child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Expanded(child: a),
@@ -253,10 +253,10 @@ class _NutritionScreenState extends State<NutritionScreen> {
     final gc = context.gc;
     bool on(Tracker x) => fit.trackerOn(x);
     final cards = <Widget>[
-      if (on(Tracker.fasting) && fit.nutritionOnToday) _FastingCard(),
-      if (on(Tracker.water) || on(Tracker.shake))
-        _pair(on(Tracker.water) ? TourTarget('food-water', child: _WaterTile()) : null, on(Tracker.shake) ? _ShakeTile() : null),
-      if (on(Tracker.supplements)) _SupplementsCard(),
+      if (on(Tracker.fasting) && fit.fastOffered && fit.nutritionOnToday) _FastingCard(),
+      if (on(Tracker.water) || fit.showsShake)
+        _pair(on(Tracker.water) ? TourTarget('food-water', child: _WaterTile()) : null, fit.showsShake ? _ShakeTile() : null),
+      if (fit.showsSupplements) _SupplementsCard(),
     ];
     final planned = on(Tracker.plans) ? fit.planOn(fit.nutritionDay) : null;
     final noticed = fit.nutritionOnToday ? fit.insightsAbout(training: false) : const <Insight>[];
@@ -366,8 +366,9 @@ class _NutritionScreenState extends State<NutritionScreen> {
             : _PlanCard.wanted
                 ? const _PlanCard()
                 : null;
-    final fast = on(Tracker.fasting) && fit.nutritionOnToday;
+    final fast = on(Tracker.fasting) && fit.fastOffered && fit.nutritionOnToday;
     final near = <Widget>[
+      if (LimitNotes.texts().isNotEmpty) const LimitNotes(),
       if (order) _FuelNext(day: fuel) else _PlateAction(),
       SizedBox(height: order || fit.plateIdea(fit.openMeal) == null ? 12 : 4),
       const TourTarget('food-log', child: _TypeRow()),

@@ -560,6 +560,16 @@ class WellnessChart extends StatelessWidget {
     final goal = fit.sleepGoalMin / 60;
     final top = math.max(goal + 1, hours.nonNulls.fold(0.0, math.max));
     const height = 96.0;
+    return LayoutBuilder(builder: (context, box) {
+    final style = AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary);
+    final say = TextPainter(
+        text: TextSpan(text: '30', style: DefaultTextStyle.of(context).style.merge(style)),
+        textDirection: TextDirection.ltr,
+        textScaler: MediaQuery.textScalerOf(context))
+      ..layout();
+    final every = math.max(1, ((say.width + 4) * days / box.maxWidth).ceil());
+    final tall = say.height;
+    say.dispose();
     return Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
       for (final (i, d) in all.indexed)
         Expanded(
@@ -596,13 +606,19 @@ class WellnessChart extends StatelessWidget {
                         : FittedBox(child: BigFace.disc(mood, size: 20)),
                   ),
                   const SizedBox(height: 4),
-                  Text('${d.day}', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                  SizedBox(
+                    height: tall,
+                    child: (days - 1 - i) % every != 0
+                        ? null
+                        : OverflowBox(maxWidth: double.infinity, child: Text('${d.day}', maxLines: 1, style: style)),
+                  ),
                 ]),
               ),
             );
           }),
         ),
     ]);
+    });
   }
 }
 

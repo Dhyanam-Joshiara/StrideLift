@@ -24,10 +24,12 @@ Future<DateTime?> _pickFastStart(BuildContext context, DateTime initial) async {
 
 String get _fastAskText => (fit.planSafety?.has(HealthFact.pregnant) ?? false) ? t.fastAskPregnant : t.fastAskDiabetes;
 
-Future<bool> _askedDoctor(BuildContext context) async =>
-    !fit.fastNeedsDoctor ||
-    await askConfirm(context,
-        title: t.fastAskTitle, body: _fastAskText, confirmLabel: t.fastAskYes, cancelLabel: t.todayNotNow);
+Future<bool> _mayStart(BuildContext context) async {
+  if (!await oldEnoughToFast(context) || !context.mounted) return false;
+  return !fit.fastNeedsDoctor ||
+      await askConfirm(context,
+          title: t.fastAskTitle, body: _fastAskText, confirmLabel: t.fastAskYes, cancelLabel: t.todayNotNow);
+}
 
 class _FastingRests extends StatelessWidget {
   const _FastingRests();
@@ -80,7 +82,7 @@ class _FastingCardState extends State<_FastingCard> {
 
   Future<void> _start({DateTime? at}) async {
     HapticFeedback.mediumImpact();
-    if (await _askedDoctor(context)) fit.startFast(at: at);
+    if (await _mayStart(context)) fit.startFast(at: at);
   }
 
   Future<void> _editStart(BuildContext context) async {
@@ -390,7 +392,7 @@ Widget _ramadanSection(BuildContext context) {
         trailing: TinySwitch(on: fit.ramadan),
         onTap: () async {
           HapticFeedback.selectionClick();
-          if (fit.ramadan || await _askedDoctor(context)) fit.setRamadan(!fit.ramadan);
+          if (fit.ramadan || await _mayStart(context)) fit.setRamadan(!fit.ramadan);
         },
       ),
     ]),
