@@ -174,6 +174,7 @@ mixin ActivityState on SplitState, FitCore, StatsState, RunState {
     for (final l in r.laps) {
       if (l.kind != RunStepKind.station || l.rep < 1 || l.rep > r.stations.length || l.sec < 1) continue;
       final target = r.stations[l.rep - 1];
+      if (target.meters == 0 && target.reps == 0 && target.sec == 0) continue;
       final far = modeOf(target.id) == 'cardio' && target.meters > 0;
       (byId[target.id] ??= [])
           .add(LoggedSet(target.reps, target.kg, sec: l.sec.round(), km: far ? target.meters / 1000 : null));

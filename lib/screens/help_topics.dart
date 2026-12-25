@@ -38,7 +38,7 @@ String helpPlain(String s) => s
     .replaceAll(RegExp('[úùüû]'), 'u')
     .replaceAll(RegExp('[¿?¡!.,:;«»“”"()]'), ' ');
 
-const kHelpCommon = ['past', 'otherWorkout', 'superset', 'range', 'dayOff', 'lb', 'rest', 'import', 'phone', 'homeOrder', 'custom', 'steps', 'slow'];
+const kHelpCommon = ['past', 'otherWorkout', 'superset', 'range', 'dayOff', 'races', 'lb', 'rest', 'import', 'phone', 'homeOrder', 'custom', 'steps', 'slow'];
 
 List<HelpTopic> helpTopics() {
   String s(String id) => SettingsScreen.sectionTitleOf(id);
@@ -73,6 +73,7 @@ List<HelpTopic> helpTopics() {
     HelpTopic('pair', t.helpPairQ, t.helpPairA(t.pairSetting), go: fit.goExercises),
     HelpTopic('keep', t.helpKeepQ, t.helpKeepA(t.keepCounting), go: fit.goExercises),
     HelpTopic('race', t.helpRaceQ, t.helpRaceA(t.raceTitle)),
+    HelpTopic('races', t.rcHelpQ, t.rcHelpA(t.rcTitle), go: fit.goRaces),
     HelpTopic('plates', t.helpPlatesQ, t.helpPlatesA(t.toolNamePlate, t.placesLabel), go: () => fit.openTool('plate')),
     HelpTopic('homeOrder', t.helpHomeOrderQ, t.helpHomeOrderA(s('home'), t.homeOrderRow), section: 'home'),
     HelpTopic('custom', t.helpCustomQ, t.helpCustomA(titleCase(t.newExercise)), go: fit.goExercises),

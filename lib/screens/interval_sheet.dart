@@ -11,6 +11,7 @@ import '../widgets/glass.dart';
 import '../widgets/route_view.dart' show routeClock;
 import '../widgets/run_plan_parts.dart' show plannedRunDetail, plannedRunTitle;
 import '../widgets/ui_kit.dart';
+import 'station_live.dart' show stationSpoken;
 
 String intervalName(IntervalPlan p) => switch (p.id) {
       IntervalPlan.guidedId => t.rpTodayPlan,
@@ -39,6 +40,7 @@ String runStepName(RunStepKind k, {AppLocalizations? text, bool walks = false}) 
     };
 
 String runStepSpoken(IntervalGuide g, AppLocalizations text) {
+  if (g.hasStations) return stationSpoken(g, text);
   final s = g.step;
   final own = text.localeName == 'en';
   if (s == null) return g.planned && own ? text.rpRunDoneSpoken : text.intDoneSpoken;

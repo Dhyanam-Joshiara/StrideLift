@@ -65,7 +65,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   void setRunDays(List<int> days) {
     final plan = runProgram;
     if (plan == null || days.length != plan.days.length || days.toSet().length != days.length) return;
-    runProgram = plan.copyWith(days: days);
+    runProgram = plan.copyWith(days: days, moves: const []);
     _runChanged();
   }
 
@@ -196,7 +196,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   }
 
   LoggedSession? raceResult(GoalRace race) {
-    final ran = runSessions.where((s) => s.dayKey == race.date).toList()
+    final ran = (race.kind.isEmpty ? runSessions : sessions).where((s) => s.dayKey == race.date).toList()
       ..sort((a, b) => runKmOf(b).compareTo(runKmOf(a)));
     return ran.firstOrNull;
   }

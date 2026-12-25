@@ -71,6 +71,13 @@ mixin RaceState on RunState, NextSetState, ReadyState {
     _runChanged();
   }
 
+  DateTime? _keptDay;
+
+  void keepDay(DateTime day) {
+    _keptDay = day;
+    notifyListeners();
+  }
+
   bool? easedOn(DateTime day) => (runProgram?.eases ?? racePlan?.eases)?[day];
 
   List<(DateTime, DateTime)> _freshMoves(List<(DateTime, DateTime)> all) {
@@ -212,7 +219,7 @@ mixin RaceState on RunState, NextSetState, ReadyState {
 
   DayEase? get dayEase {
     final today = todayDate();
-    if (!hasProgramme || easedOn(today) != null) return null;
+    if (!hasProgramme || _keptDay == today || easedOn(today) != null) return null;
     final session = raceToday, run = runProgram == null ? null : runToday;
     if (session == null && run == null) return null;
     if ((session?.session.isRace ?? false) || run?.kind == RunKind.race) return null;

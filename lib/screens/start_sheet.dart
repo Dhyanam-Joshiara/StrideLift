@@ -96,6 +96,8 @@ class StartSheet extends StatelessWidget {
                       () => day == null ? fit.goRun() : showLogSportSheet(context, day: day)),
                   if (day == null) ...[
                     const SizedBox(height: 8),
+                    _option(context, gc, PhosphorIconsRegular.flagCheckered, t.rcTitle, fit.goRaces),
+                    const SizedBox(height: 8),
                     _option(context, gc, PhosphorIconsRegular.calendarDots, t.splitTitle, fit.goSplit),
                   ],
                 ],

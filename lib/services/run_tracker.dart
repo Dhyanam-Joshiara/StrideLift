@@ -362,6 +362,16 @@ class RunTracker extends ChangeNotifier {
     notifyListeners();
   }
 
+  void skipPart() {
+    final g = guide;
+    if (g == null || g.finished || !active) return;
+    final s = g.step!;
+    if (g.stationOf(s) case final target?) changeStation(s.rep - 1, StationTarget(target.id));
+    g.skip(_elapsedMs / 1000, meters);
+    _stepped(g);
+    notifyListeners();
+  }
+
   void backStep() {
     final g = guide;
     if (g == null || !active || !g.back()) return;
