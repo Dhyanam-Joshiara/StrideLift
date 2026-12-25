@@ -90,7 +90,7 @@ mixin ProgressLineState on GoalState, StatsState, RunState, NutritionState {
         top = math.max(top, reps ? x.reps.toDouble() : liftScore(id, x));
       }
     }
-    return top <= 0 ? null : top;
+    return top <= 0 ? null : reps ? top : maxOf(id, top);
   }
 
   List<LineSeries> get progressSeries => _remember('progressSeries', () {
@@ -114,7 +114,7 @@ mixin ProgressLineState on GoalState, StatsState, RunState, NutritionState {
             .fold(0.0, (a, e) => a + e.sets.fold(0.0, (b, x) => b + (x.km ?? 0)));
         final lift = _mainLift;
         final reps = lift != null && goalKind(lift) == PrKind.reps;
-        final lifted = _sum(LineWhat.lifted, rollingMonths(today), recent, (s) => s.volume, monthly: true);
+        final lifted = _sum(LineWhat.lifted, thirtyDaySpans(today), recent, (s) => s.volume, monthly: true);
         final running = [
           if (far != null)
             _best(LineWhat.distance, [for (final s in recent) if (isRunSession(s)) s], (s) => _secOver(s, far), meters: far),
@@ -171,6 +171,8 @@ mixin ProgressLineState on GoalState, StatsState, RunState, NutritionState {
     }
     if (s.what != LineWhat.lift) return null;
     final g = exerciseGoals[s.id];
-    return g == null ? null : liftNeed(s.id, g.target, g.reps);
+    if (g == null) return null;
+    final need = liftNeed(s.id, g.target, g.reps);
+    return s.reps || g.reps <= 1 ? need : maxOf(s.id, need);
   }
 }

@@ -55,7 +55,7 @@ This is the main rule. The third exercise **of the day** with the same main part
 
 > Three exercises for the middle chest today. The upper chest had none yet.
 
-- All workouts of the day count together, so three short workouts with one exercise each are three.
+- All workouts of the day count together, so three short workouts with one exercise each are three. The same exercise done twice a day is one.
 - It counts what is planned in the open workout, so a routine with three flat presses says it at the first one.
 - It speaks even if the missing part was trained this week. Then it says when: "The upper chest was last on Monday."
 - If the other part of the same muscle only helped along, it says "only helped". That is quiet if the part had its own exercise in the last 7 days.

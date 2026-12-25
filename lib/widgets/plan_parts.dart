@@ -59,7 +59,7 @@ String? planReach(double? target, (int, int)? weeks) {
 
 String planNoteText(PlanNote n, EnergyInput input) => switch (n) {
       PlanNote.minor => t.epNoteMinor,
-      PlanNote.pregnant => t.epNotePregnant,
+      PlanNote.pregnant => input.safety.has(HealthFact.pregnant) ? t.epNotePregnant : '${t.epNotePregnant} ${t.epNoteFromCycle}',
       PlanNote.eating => t.epNoteEating,
       PlanNote.underweight => t.epNoteUnderweight,
       PlanNote.unsaid => t.epNoteUnsaid,

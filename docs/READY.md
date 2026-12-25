@@ -2,7 +2,7 @@
 
 Three features made only from what you already log. The app shows and suggests. Nothing changes without your tap. None of this is a medical value.
 
-Periods and lifestyle notes are not used in any of the three, and never named.
+Periods and lifestyle notes are not used in any of the three, and never named. One answer counts: "Pregnancy" on the Cycle page or in My plan. Then the score never asks for more than last time and says "because of an answer you gave", without the word.
 
 # Ready score
 
@@ -22,7 +22,7 @@ Shown at the top of Home until you have trained that day. When the advice is not
 
 The number is the average of the parts that are known.
 
-**Your usual sleep** is the middle of your nights 3 to 30 days ago, as in the [weight hints](WEIGHT_HINTS.md). Until 5 nights are known it is 7 hours. A person who always sleeps 5h 40m is not marked down for it.
+**Your usual sleep** is the middle of your nights 3 to 30 days ago, as in the [weight hints](WEIGHT_HINTS.md). Until 5 nights are known it is 7 hours, and the app does not call that your usual. A person who always sleeps 5h 40m is not marked down for it.
 
 **A hard day** has lifting, a run, or a sport as hard as badminton or harder. Walks and yoga do not count.
 
@@ -36,12 +36,14 @@ The number is the average of the parts that are known.
 |---|---|---|
 | Rest: "A walk is enough today" | Sick today, 3 tired points or more, or 6 hard days in a row | 5 to 34 |
 | Lighter: "One set less for each exercise" | 2 tired points | 35 to 54 |
-| As usual: "with the weights of last time" | 1 tired point, one sore muscle, an injury, a note about pain, sick in the last days, or 14 days without lifting | 55 to 74 |
+| As usual: "with the weights of last time" | 1 tired point, one sore muscle, an injury, a note about pain, sick in the last days, 14 days without lifting, or a pregnancy answer | 55 to 74 |
 | Good day | Nothing of that | 75 to 100 |
 
 The tired points are the ones of the weight hints, from the same code. If the sum would fall outside the range, the number is moved to its edge, and the page behind the card says so.
 
 **It cannot disagree with the weight hints.** On a good day no hint holds you back for being tired. On other days no hint asks for more. A test compares both for 20,000 random days. To make this true the hints learned two new facts: 6 hard days in a row (2 points) and much more training than usual (1 point).
+
+**Starting anyway.** When the day says walk or rest and you start the planned workout, the workout page says "A walk would be enough today" until the first set is ticked. A walk mission does not wait on such a day.
 
 ## The tap
 

@@ -392,7 +392,9 @@ Map<MusclePart, List<String>> mainHits(Iterable<PartWork> work) {
   for (final w in work) {
     if (w.sets <= 0) continue;
     final part = mainPart(w.shares);
-    if (part != null) (out[part] ??= []).add(w.id);
+    if (part == null) continue;
+    final ids = out[part] ??= [];
+    if (!ids.contains(w.id)) ids.add(w.id);
   }
   return out;
 }

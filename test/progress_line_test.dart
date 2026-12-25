@@ -62,7 +62,7 @@ void main() {
   group('rules', () {
     test('spans cover every day once, also at the end of a month', () {
       for (final today in [DateTime(2026, 3, 31), DateTime(2026, 5, 31), DateTime(2028, 2, 29), DateTime(2026, 1, 1)]) {
-        for (final spans in [monthSpans(today), weekSpans(today), rollingMonths(today)]) {
+        for (final spans in [monthSpans(today), weekSpans(today), thirtyDaySpans(today)]) {
           expect(spans, hasLength(kLineBuckets));
           expect(spans.last.to, today);
           for (var i = 1; i < spans.length; i++) {

@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/levels.dart' show kPointsMission;
 import '../models/missions.dart';
+import '../models/ready_score.dart' show ReadyLevel;
 import '../models/split.dart';
 import '../screens/start_sheet.dart' show showStartSheet;
 import '../state/fit_state.dart';
@@ -28,6 +29,8 @@ String missionProgress(MissionWeek w, Mission m) {
 }
 
 String newMissionsDay(MissionWeek w) => t.weekdayInline(w.end.weekday);
+
+String get _waitText => fit.ready?.level == ReadyLevel.rest ? t.misWaits : t.misWaitsEasy;
 
 class MissionCard extends StatelessWidget {
   const MissionCard({super.key});
@@ -124,7 +127,7 @@ class MissionRow extends StatelessWidget {
     final waits = fit.missionWaits(mission);
     final value = done ? 1.0 : fit.missionValue(week, mission) / mission.target;
     final line = [
-      if (waits) t.misWaits else if (mission.target > 1) missionProgress(week, mission),
+      if (waits) _waitText else if (mission.target > 1) missionProgress(week, mission),
       if (tier) t.misTier(mission.tier.name),
     ].join(' · ');
     return MergeSemantics(
@@ -294,7 +297,7 @@ class MissionSheet extends StatelessWidget {
           return AppSheet(children: [
             Icon(done ? PhosphorIconsFill.checkCircle : missionIcon(m.kind), size: 34, color: done ? gc.sage : gc.accent),
             const SizedBox(height: 12),
-            SheetTitle(missionTitle(m), subtitle: waits ? t.misWaits : (done ? t.chDone : missionWhy(w, m))),
+            SheetTitle(missionTitle(m), subtitle: waits ? _waitText : (done ? t.chDone : missionWhy(w, m))),
             if (!done && !waits) ...[
               if (m.target > 1) ...[
                 const SizedBox(height: 14),

@@ -575,8 +575,14 @@ abstract class AppLocalizations {
   /// No description provided for @lwSetsDone.
   ///
   /// In en, this message translates to:
-  /// **'sets done'**
-  String get lwSetsDone;
+  /// **'{n, plural, =1{1 set done} other{{n} sets done}}'**
+  String lwSetsDone(int n);
+
+  /// No description provided for @lwWarmAndSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Warm-up and 1 set done} other{Warm-up and {n} sets done}}'**
+  String lwWarmAndSets(int n);
 
   /// No description provided for @lwShowSets.
   ///
@@ -737,8 +743,8 @@ abstract class AppLocalizations {
   /// No description provided for @lwSets.
   ///
   /// In en, this message translates to:
-  /// **'sets'**
-  String get lwSets;
+  /// **'{n, plural, =1{set} other{sets}}'**
+  String lwSets(int n);
 
   /// No description provided for @lwLifted.
   ///
@@ -749,8 +755,8 @@ abstract class AppLocalizations {
   /// No description provided for @lwExercises.
   ///
   /// In en, this message translates to:
-  /// **'exercises'**
-  String get lwExercises;
+  /// **'{n, plural, =1{exercise} other{exercises}}'**
+  String lwExercises(int n);
 
   /// No description provided for @lwWorked.
   ///
@@ -2195,7 +2201,7 @@ abstract class AppLocalizations {
   /// No description provided for @placeExercises.
   ///
   /// In en, this message translates to:
-  /// **'{n} exercises here'**
+  /// **'{n, plural, =1{1 exercise here} other{{n} exercises here}}'**
   String placeExercises(int n);
 
   /// No description provided for @placeEmptyTitle.
@@ -3011,8 +3017,20 @@ abstract class AppLocalizations {
   /// No description provided for @dropExerciseBody.
   ///
   /// In en, this message translates to:
-  /// **'\"{name}\" leaves this workout. Nothing logged is lost.'**
+  /// **'\"{name}\" leaves this workout. Earlier workouts stay as they are.'**
   String dropExerciseBody(String name);
+
+  /// No description provided for @dropExerciseSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{\"{name}\" leaves this workout, and the set you ticked goes with it.} other{\"{name}\" leaves this workout, and the {n} sets you ticked go with it.}}'**
+  String dropExerciseSets(String name, int n);
+
+  /// No description provided for @dropExerciseDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String dropExerciseDone(String name);
 
   /// No description provided for @drop.
   ///
@@ -3977,7 +3995,7 @@ abstract class AppLocalizations {
   /// No description provided for @partSetsMin.
   ///
   /// In en, this message translates to:
-  /// **'{sets} sets, about {minutes} min'**
+  /// **'{sets, plural, =1{1 set} other{{sets} sets}}, about {minutes} min'**
   String partSetsMin(int sets, int minutes);
 
   /// No description provided for @partAdd.
@@ -4295,7 +4313,7 @@ abstract class AppLocalizations {
   /// No description provided for @exercisesInside.
   ///
   /// In en, this message translates to:
-  /// **'{n} exercises'**
+  /// **'{n, plural, =1{1 exercise} other{{n} exercises}}'**
   String exercisesInside(int n);
 
   /// No description provided for @exercisesInsideWhy.
@@ -4961,7 +4979,7 @@ abstract class AppLocalizations {
   /// No description provided for @habitFocus.
   ///
   /// In en, this message translates to:
-  /// **'what you usually train on {day}'**
+  /// **'What you usually train on {day}s'**
   String habitFocus(String day);
 
   /// No description provided for @duplicateRoutine.
@@ -5705,7 +5723,7 @@ abstract class AppLocalizations {
   /// No description provided for @awardKm5Line.
   ///
   /// In en, this message translates to:
-  /// **'Five kilometres of cardio in total.'**
+  /// **'Five kilometres on foot in total.'**
   String get awardKm5Line;
 
   /// No description provided for @awardKm21Name.
@@ -5717,7 +5735,7 @@ abstract class AppLocalizations {
   /// No description provided for @awardKm21Line.
   ///
   /// In en, this message translates to:
-  /// **'Twenty-one kilometres covered in total.'**
+  /// **'Twenty-one kilometres on foot in total.'**
   String get awardKm21Line;
 
   /// No description provided for @awardKm42Name.
@@ -5729,7 +5747,7 @@ abstract class AppLocalizations {
   /// No description provided for @awardKm42Line.
   ///
   /// In en, this message translates to:
-  /// **'A full marathon of distance, piece by piece.'**
+  /// **'A full marathon on foot, piece by piece.'**
   String get awardKm42Line;
 
   /// No description provided for @awardKm100Name.
@@ -7007,7 +7025,7 @@ abstract class AppLocalizations {
   /// No description provided for @setsThisWeek.
   ///
   /// In en, this message translates to:
-  /// **'{n} sets'**
+  /// **'{n, plural, =1{1 set} other{{n} sets}}'**
   String setsThisWeek(int n);
 
   /// No description provided for @weekOfGoal.
@@ -8174,6 +8192,30 @@ abstract class AppLocalizations {
   /// **'You said you feel good.'**
   String get factGoodMood;
 
+  /// No description provided for @factLowEnergyBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday you said your energy was low.'**
+  String get factLowEnergyBefore;
+
+  /// No description provided for @factGoodEnergyBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday you said your energy was good.'**
+  String get factGoodEnergyBefore;
+
+  /// No description provided for @factLowMoodBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday you felt low.'**
+  String get factLowMoodBefore;
+
+  /// No description provided for @factGoodMoodBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday you felt good.'**
+  String get factGoodMoodBefore;
+
   /// No description provided for @factFeltTired.
   ///
   /// In en, this message translates to:
@@ -8243,7 +8285,7 @@ abstract class AppLocalizations {
   /// No description provided for @factPlanSteady.
   ///
   /// In en, this message translates to:
-  /// **'Because of your answers in My plan, this hint never adds weight.'**
+  /// **'Because of an answer you gave, this hint never adds weight.'**
   String get factPlanSteady;
 
   /// No description provided for @factPainNote.
@@ -11450,6 +11492,12 @@ abstract class AppLocalizations {
   /// **'Your body needs extra energy and care now, so there are no calorie cuts here. Your doctor or midwife can tell you what fits.'**
   String get epNotePregnant;
 
+  /// No description provided for @epNoteFromCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'This comes from your answer on the Cycle page.'**
+  String get epNoteFromCycle;
+
   /// No description provided for @epNoteEating.
   ///
   /// In en, this message translates to:
@@ -14087,7 +14135,7 @@ abstract class AppLocalizations {
   /// No description provided for @fastAskPregnant.
   ///
   /// In en, this message translates to:
-  /// **'Fasting during pregnancy is not safe for everyone. Please ask your doctor or midwife first.'**
+  /// **'Because of an answer you gave: fasting is not safe for everyone. Please ask your doctor first.'**
   String get fastAskPregnant;
 
   /// No description provided for @fastAskDiabetes.
@@ -19097,7 +19145,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportFoodLine.
   ///
   /// In en, this message translates to:
-  /// **'{kcal} and {protein} g protein a day · {days} days logged'**
+  /// **'{kcal} and {protein} g protein a day · {days, plural, =1{1 day} other{{days} days}} logged'**
   String reportFoodLine(String kcal, int protein, int days);
 
   /// No description provided for @reportSharePdf.
@@ -19775,7 +19823,7 @@ abstract class AppLocalizations {
   /// No description provided for @recapNoRecords.
   ///
   /// In en, this message translates to:
-  /// **'No records this time, but {n} sets went in the bank.'**
+  /// **'No records this time, but {n, plural, =1{1 set} other{{n} sets}} went in the bank.'**
   String recapNoRecords(int n);
 
   /// No description provided for @recapHabitKicker.
@@ -19859,7 +19907,7 @@ abstract class AppLocalizations {
   /// No description provided for @recapCalendarLine.
   ///
   /// In en, this message translates to:
-  /// **'{workouts} workouts on {days} days'**
+  /// **'{workouts, plural, =1{1 workout} other{{workouts} workouts}} on {days, plural, =1{1 day} other{{days} days}}'**
   String recapCalendarLine(int workouts, int days);
 
   /// No description provided for @recapFavLabel.
@@ -20411,13 +20459,13 @@ abstract class AppLocalizations {
   /// No description provided for @voiceLoad.
   ///
   /// In en, this message translates to:
-  /// **'{reps} reps at {weight}'**
+  /// **'{reps, plural, =1{1 rep} other{{reps} reps}} at {weight}'**
   String voiceLoad(int reps, String weight);
 
   /// No description provided for @voiceReps.
   ///
   /// In en, this message translates to:
-  /// **'{reps} reps'**
+  /// **'{reps, plural, =1{1 rep} other{{reps} reps}}'**
   String voiceReps(int reps);
 
   /// No description provided for @voiceGo.
@@ -26558,6 +26606,24 @@ abstract class AppLocalizations {
   /// **'Period ended'**
   String get cycEnded;
 
+  /// No description provided for @cycPeriodRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get cycPeriodRemoved;
+
+  /// No description provided for @cycEndRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'End removed'**
+  String get cycEndRemoved;
+
+  /// No description provided for @cycDayCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Day cleared'**
+  String get cycDayCleared;
+
   /// No description provided for @cycBleedStarted.
   ///
   /// In en, this message translates to:
@@ -27899,7 +27965,7 @@ abstract class AppLocalizations {
   /// No description provided for @pgCapLifted.
   ///
   /// In en, this message translates to:
-  /// **'Each dot is about 30 days'**
+  /// **'Each dot is 30 days'**
   String get pgCapLifted;
 
   /// No description provided for @pgStart.
@@ -27959,13 +28025,13 @@ abstract class AppLocalizations {
   /// No description provided for @pgLiftedNews.
   ///
   /// In en, this message translates to:
-  /// **'You lifted {weight} in the last month'**
+  /// **'You lifted {weight} in the last 30 days'**
   String pgLiftedNews(String weight);
 
   /// No description provided for @pgLiftedMost.
   ///
   /// In en, this message translates to:
-  /// **'{weight} in a month, your most in half a year'**
+  /// **'{weight} in 30 days, your most in half a year'**
   String pgLiftedMost(String weight);
 
   /// No description provided for @pgDays.
@@ -30611,7 +30677,7 @@ abstract class AppLocalizations {
   /// No description provided for @rcDoctorPregnant.
   ///
   /// In en, this message translates to:
-  /// **'In pregnancy this is not the time to start hard training. Your doctor or midwife can tell you what is good for you now.'**
+  /// **'Because of an answer you gave: this is not the time to start hard training. Your doctor can tell you what is good for you now.'**
   String get rcDoctorPregnant;
 
   /// No description provided for @rcDoctorPause.
@@ -33332,6 +33398,24 @@ abstract class AppLocalizations {
   /// **'One set less for each exercise and a bit lighter'**
   String get rdEased;
 
+  /// No description provided for @rdNoteWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'A walk would be enough today'**
+  String get rdNoteWalk;
+
+  /// No description provided for @rdNoteSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest would be best today'**
+  String get rdNoteSick;
+
+  /// No description provided for @rdNoteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still train. Go easy, and stop when you like.'**
+  String get rdNoteBody;
+
   /// No description provided for @rdTrain.
   ///
   /// In en, this message translates to:
@@ -33488,6 +33572,12 @@ abstract class AppLocalizations {
   /// **'You said you are sick'**
   String get rdWhySick;
 
+  /// No description provided for @rdWhyAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No extra weight, because of an answer you gave'**
+  String get rdWhyAnswer;
+
   /// No description provided for @rdWhyPain.
   ///
   /// In en, this message translates to:
@@ -33536,6 +33626,12 @@ abstract class AppLocalizations {
   /// **'{time} of sleep, your usual is {usual}'**
   String rdWhyShort(String time, String usual);
 
+  /// No description provided for @rdWhyShortOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {time} of sleep'**
+  String rdWhyShortOnly(String time);
+
   /// No description provided for @rdWhyShortNights.
   ///
   /// In en, this message translates to:
@@ -33553,6 +33649,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You feel low'**
   String get rdWhyLow;
+
+  /// No description provided for @rdWhyLowBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'You felt low yesterday'**
+  String get rdWhyLowBefore;
 
   /// No description provided for @rdWhyTired.
   ///
@@ -36853,6 +36955,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not today. Rest comes first.'**
   String get misWaits;
+
+  /// No description provided for @misWaitsEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Not today. Take it easier first.'**
+  String get misWaitsEasy;
 
   /// No description provided for @misSwap.
   ///

@@ -54,7 +54,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
 
   bool get showFoodGoals => foodGoalKnown && !eatingCare;
 
-  bool get fastNeedsDoctor => false;
+  bool get toldOnCyclePage => false;
+
+  bool get expecting => toldOnCyclePage;
+
+  bool get fastNeedsDoctor => expecting;
 
   FoodRules get foodRules => FoodRules(
         age: lacks('age') ? null : profile.age,
@@ -64,8 +68,6 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
         eating: eatingCare,
         pregnant: expecting,
       );
-
-  bool get expecting => false;
 
   EnergyInput planInput();
 

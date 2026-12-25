@@ -180,6 +180,7 @@ void showMoodSheet(BuildContext context, DateTime day) => showAppSheet<void>(
         listenable: fit,
         builder: (sheet, _) {
           final mood = fit.moodOn(day);
+          final heavy = day == todayDate() && fit.heavyDays;
           return AppSheet(children: [
             SheetTitle(day == todayDate() ? t.wellMoodAsk : t.logMoodPast, subtitle: t.longDate(day)),
             const SizedBox(height: 14),
@@ -187,8 +188,10 @@ void showMoodSheet(BuildContext context, DateTime day) => showAppSheet<void>(
               sleep: false,
               value: mood?.value,
               tags: mood?.tags ?? const [],
+              helpLine: !heavy,
               onChange: (v, tags) => fit.saveMood(v!, tags: tags, date: day == todayDate() ? null : atClock(day, 20, 0)),
             ),
+            if (heavy) ...[const SizedBox(height: 14), const HeavyDaysCard()],
             if (mood != null) ...[
               const SizedBox(height: 16),
               PrimaryButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),
@@ -302,13 +305,15 @@ class _AddSheetState extends State<AddSheet> {
           : run != null && split.sports.first == 'outdoor-run'
               ? plannedRunName(run)
               : sportName(split.sports.first);
-      return (label: t.addStart(_low(name)), run: () => startSplitDay(context, split));
+      return (label: t.addStart(split.muscles.isNotEmpty ? _lowAll(name) : _low(name)), run: () => startSplitDay(context, split));
     }
     return (
-      label: t.addStart(fit.firstWorkoutDue ? t.heroFirst : _low(musclesTitle(fit.suggestedFocus.muscles))),
+      label: t.addStart(fit.firstWorkoutDue ? t.heroFirst : _lowAll(musclesTitle(fit.suggestedFocus.muscles))),
       run: fit.startSuggested,
     );
   }
+
+  String _lowAll(String s) => appLanguage == 'en' ? s.toLowerCase() : s;
 
   String _low(String s) => s.isEmpty || appLanguage != 'en' ? s : '${s[0].toLowerCase()}${s.substring(1)}';
 

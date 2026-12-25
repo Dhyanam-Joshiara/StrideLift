@@ -262,7 +262,7 @@ mixin RaceState on RunState, NextSetState, ReadyState {
         if (!lacks('age') && profile.age >= kRaceDoctorAge) RaceCare.age,
         if (planSafety?.has(HealthFact.heart) ?? false) RaceCare.heart,
         if (planSafety?.has(HealthFact.pressure) ?? false) RaceCare.pressure,
-        if (planSafety?.has(HealthFact.pregnant) ?? false) RaceCare.pregnant,
+        if (expecting) RaceCare.pregnant,
         if (sessions.isNotEmpty && daysBetween(sessions.last.dayKey, todayDate()) >= kLongPauseDays) RaceCare.pause,
       };
 

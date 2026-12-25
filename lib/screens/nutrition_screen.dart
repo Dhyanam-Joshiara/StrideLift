@@ -11,7 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../brand.dart';
 import '../models/exercise.dart' show exerciseName;
-import '../models/energy_plan.dart' show EatStyle, FoodPlan, HealthFact;
+import '../models/energy_plan.dart' show EatStyle, FoodPlan;
 import '../models/barcode.dart';
 import '../models/food_pack.dart';
 import '../models/insights.dart';

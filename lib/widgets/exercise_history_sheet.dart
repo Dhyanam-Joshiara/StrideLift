@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -12,6 +14,7 @@ import '../theme/app_theme.dart';
 import 'charts.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
+import 'workout/set_words.dart' show setNoteText;
 
 void showExerciseHistorySheet(BuildContext context, String exerciseId) {
   showAppSheet<void>(
@@ -127,7 +130,7 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                           for (var k = 0; k < rows[i].ex.sets.length; k++)
                             if (rows[i].ex.sets[k].note.isNotEmpty) ...[
                               const SizedBox(height: 3),
-                              Text(t.setNoteLine(k + 1, rows[i].ex.sets[k].note),
+                              Text(setNoteText(rows[i].ex, k),
                                   style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35)),
                             ],
                         ]),
@@ -231,9 +234,9 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
     final values = [
       for (final p in points) _plain ? p.value : fit.toShownFor(_id, p.value),
     ];
-    final last = points.isEmpty ? null : points.last.value;
     final delta = points.length < 2 ? 0.0 : points.last.value - points.first.value;
     final lowerIsBetter = fit.isAssisted(_id);
+    final best = points.isEmpty ? null : points.map((p) => p.value).reduce(lowerIsBetter ? math.min : math.max);
     final up = lowerIsBetter ? delta <= 0 : delta >= 0;
     final shownDelta = _plain ? delta.round().toDouble() : fit.toShownFor(_id, delta);
     final caption = _relative ? t.ofBodyweight : fit.isRepsOnly(_id) || lowerIsBetter ? null : t.estOneRm;
@@ -271,10 +274,10 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
           key: ValueKey((_range, _relative)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              if (last != null)
+              if (best != null)
                 RichText(
                   text: TextSpan(
-                    text: _value(last),
+                    text: _value(best),
                     style: AppTheme.d(30, weight: FontWeight.w800, color: gc.text),
                     children: [
                       TextSpan(text: ' $_unit', style: AppTheme.d(14, weight: FontWeight.w700, color: gc.textSecondary)),

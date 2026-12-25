@@ -82,6 +82,8 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     _wellnessChanged();
   }
 
+  bool get lowToday => (moodOn(todayDate())?.value ?? 5) <= 2;
+
   bool get heavyDays {
     final closed = _heavyClosed;
     if (closed != null && daysBetween(closed, todayDate()) < 14) return false;
@@ -189,7 +191,7 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   bool _hardDay(LoggedSession s) =>
       !s.deload &&
       s.exercises.any((e) =>
-          (_lifts(e) && e.workingSets.isNotEmpty) || kRunIds.contains(e.id) || (kSportMets[e.id] ?? 0) >= 5);
+          (_works(e) && e.workingSets.isNotEmpty) || kRunIds.contains(e.id) || (kSportMets[e.id] ?? 0) >= 5);
 
   int get hardDaysInARow => _remember('hardRow', () {
         final days = {for (final s in sessions) if (_hardDay(s)) s.dayKey};

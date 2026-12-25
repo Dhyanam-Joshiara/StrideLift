@@ -61,6 +61,7 @@ import '../widgets/strength_level_card.dart';
 import '../widgets/tour_target.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
+import '../widgets/workout/set_words.dart' show setNoteText;
 import 'nutrition_screen.dart' show InsightCard;
 import 'session_photos.dart';
 import 'sticker_screen.dart';
@@ -2215,8 +2216,8 @@ class _StrengthCard extends StatelessWidget {
     if (days.isEmpty) return [Text(t.strengthEmpty, style: AppTheme.s(13, color: gc.textSecondary))];
     final recent = days.length > 24 ? days.sublist(days.length - 24) : days;
     final series = [for (final h in recent) h.value];
-    final first = series.first, last = series.last;
-    final delta = last - first;
+    final best = days.map((d) => d.value).reduce(math.max);
+    final delta = series.last - series.first;
     final up = delta >= 0;
     final name = tracked.firstWhere((e) => e.id == id, orElse: () => tracked.first).name;
     final pickable = tracked.length > 1;
@@ -2256,7 +2257,7 @@ class _StrengthCard extends StatelessWidget {
         children: [
           RichText(
             text: TextSpan(
-              text: fit.weightValue(last),
+              text: fit.weightValue(best),
               style: AppTheme.d(34, weight: FontWeight.w800, color: gc.text),
               children: [
                 TextSpan(
@@ -3005,7 +3006,7 @@ class _DaySheet extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Expanded(
-                        child: Text(t.setNoteLine(i + 1, e.sets[i].note),
+                        child: Text(setNoteText(e, i),
                             style: AppTheme.s(12, color: gc.textSecondary, height: 1.3)),
                       ),
                     ]),
@@ -3398,7 +3399,7 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
               padding: const EdgeInsets.only(top: 15),
               child: SizedBox(
                 width: 22,
-                child: Text(set.kind == SetKind.normal ? '${i + 1}' : setKindTag(set.kind),
+                child: Text(set.kind == SetKind.normal ? '${e.setNo(i)}' : setKindTag(set.kind),
                     style: AppTheme.d(15, weight: FontWeight.w700, color: setKindColor(gc, set.kind))),
               ),
             ),

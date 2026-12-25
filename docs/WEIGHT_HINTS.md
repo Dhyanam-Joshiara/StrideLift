@@ -56,7 +56,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 |---|---|---|
 | Sleep, average of the last 2 nights | 1 hour or more below your usual | 2 hours or more below your usual, or under 5 hours. Also when only last night was under 5 hours and at least half an hour below your usual |
 | Last night rated Bad or Awful, whatever the hours | yes, unless the hours already count | |
-| Energy today (five faces, one tap), otherwise mood today, otherwise yesterday | Low | Awful (today only) |
+| Energy today (five faces, one tap), otherwise mood today, otherwise yesterday (then the card says yesterday) | Low | Awful (today only) |
 | "Tired", "Sore", "Pain" or "Slept badly" chosen with your mood ("Slept badly" only if no night is logged, so a night never counts twice) | yes | |
 | Recovery of the muscle. If you said how it feels, your answer counts ([how](RECOVERY.md)) | below 40 percent, or "Sore" | below 20 percent, or "Very sore" |
 | Run or sport in the last days, for leg exercises. Not used if you said how the muscle feels | a lot | |
@@ -90,7 +90,7 @@ It is rounded to a weight you can load and never goes below the empty bar. If no
 ## When it never adds weight
 
 - A sick day in the last 3 days, or an injury day in the last 8 days, today included. "Unwell" chosen with today's mood counts as a sick day.
-- You told My plan about a heart condition or a pregnancy.
+- You told My plan about a heart condition, or My plan or the Cycle page about a pregnancy.
 - You wrote about pain (see below).
 
 The card then says that the same again is a good plan, or how to go lighter. It gives no medical advice.

@@ -255,7 +255,21 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get lwSetsDone => 'sets done';
+  String lwSetsDone(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n sets done', one: '1 set done');
+    return '$_temp0';
+  }
+
+  @override
+  String lwWarmAndSets(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Warm-up and $n sets done',
+      one: 'Warm-up and 1 set done',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get lwShowSets => 'Show the sets again';
@@ -349,13 +363,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get lwTime => 'time';
 
   @override
-  String get lwSets => 'sets';
+  String lwSets(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'sets', one: 'set');
+    return '$_temp0';
+  }
 
   @override
   String get lwLifted => 'lifted';
 
   @override
-  String get lwExercises => 'exercises';
+  String lwExercises(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'exercises', one: 'exercise');
+    return '$_temp0';
+  }
 
   @override
   String lwWorked(String muscles) {
@@ -1683,6 +1703,22 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String dropExerciseSets(String name, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '\"$name\" leaves this workout, and the $n sets you ticked go with it.',
+      one: '\"$name\" leaves this workout, and the set you ticked goes with it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dropExerciseDone(String name) {
+    return '$name removed';
+  }
+
+  @override
   String get drop => 'Прибрати';
 
   @override
@@ -2292,7 +2328,8 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String partSetsMin(int sets, int minutes) {
-    return '$sets sets, about $minutes min';
+    String _temp0 = intl.Intl.pluralLogic(sets, locale: localeName, other: '$sets sets', one: '1 set');
+    return '$_temp0, about $minutes min';
   }
 
   @override
@@ -4822,6 +4859,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get factGoodMood => 'You said you feel good.';
 
   @override
+  String get factLowEnergyBefore => 'Yesterday you said your energy was low.';
+
+  @override
+  String get factGoodEnergyBefore => 'Yesterday you said your energy was good.';
+
+  @override
+  String get factLowMoodBefore => 'Yesterday you felt low.';
+
+  @override
+  String get factGoodMoodBefore => 'Yesterday you felt good.';
+
+  @override
   String get factFeltTired => 'You noted tired, sore, pain or a bad night.';
 
   @override
@@ -4869,7 +4918,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get factOffInjury => 'You marked an injury recently.';
 
   @override
-  String get factPlanSteady => 'Because of your answers in My plan, this hint never adds weight.';
+  String get factPlanSteady => 'Because of an answer you gave, this hint never adds weight.';
 
   @override
   String get factPainNote => 'Your last note for this exercise mentions pain.';
@@ -6706,6 +6755,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Your body needs extra energy and care now, so there are no calorie cuts here. Your doctor or midwife can tell you what fits.';
 
   @override
+  String get epNoteFromCycle => 'This comes from your answer on the Cycle page.';
+
+  @override
   String get epNoteEating =>
       'Thank you for telling us. Counting can be hard after an eating disorder, so this plan has habits and no numbers. A doctor or dietitian you trust is the best guide.';
 
@@ -8378,7 +8430,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get fastAskPregnant =>
-      'Fasting during pregnancy is not safe for everyone. Please ask your doctor or midwife first.';
+      'Because of an answer you gave: fasting is not safe for everyone. Please ask your doctor first.';
 
   @override
   String get fastAskDiabetes =>
@@ -15751,6 +15803,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get cycEnded => 'Period ended';
 
   @override
+  String get cycPeriodRemoved => 'Removed';
+
+  @override
+  String get cycEndRemoved => 'End removed';
+
+  @override
+  String get cycDayCleared => 'Day cleared';
+
+  @override
   String get cycBleedStarted => 'Bleeding started';
 
   @override
@@ -16536,7 +16597,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pgCapRepsWeek => 'Most reps in one set, each week';
 
   @override
-  String get pgCapLifted => 'Each dot is about 30 days';
+  String get pgCapLifted => 'Each dot is 30 days';
 
   @override
   String get pgStart => 'Your line starts here';
@@ -16595,12 +16656,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String pgLiftedNews(String weight) {
-    return 'You lifted $weight in the last month';
+    return 'You lifted $weight in the last 30 days';
   }
 
   @override
   String pgLiftedMost(String weight) {
-    return '$weight in a month, your most in half a year';
+    return '$weight in 30 days, your most in half a year';
   }
 
   @override
@@ -18210,7 +18271,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get rcDoctorPregnant =>
-      'In pregnancy this is not the time to start hard training. Your doctor or midwife can tell you what is good for you now.';
+      'Because of an answer you gave: this is not the time to start hard training. Your doctor can tell you what is good for you now.';
 
   @override
   String get rcDoctorPause =>
@@ -19879,6 +19940,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get rdEased => 'One set less for each exercise and a bit lighter';
 
   @override
+  String get rdNoteWalk => 'A walk would be enough today';
+
+  @override
+  String get rdNoteSick => 'Rest would be best today';
+
+  @override
+  String get rdNoteBody => 'You can still train. Go easy, and stop when you like.';
+
+  @override
   String rdTrain(String work) {
     return 'Good day for the planned workout: $work';
   }
@@ -19977,6 +20047,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get rdWhySick => 'You said you are sick';
 
   @override
+  String get rdWhyAnswer => 'No extra weight, because of an answer you gave';
+
+  @override
   String rdWhyPain(String name) {
     return 'You wrote about pain: $name';
   }
@@ -20015,6 +20088,11 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String rdWhyShortOnly(String time) {
+    return 'Only $time of sleep';
+  }
+
+  @override
   String rdWhyShortNights(String time) {
     return 'Short nights lately, about $time';
   }
@@ -20024,6 +20102,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get rdWhyLow => 'You feel low';
+
+  @override
+  String get rdWhyLowBefore => 'You felt low yesterday';
 
   @override
   String get rdWhyTired => 'You feel tired or sore';
@@ -22062,6 +22143,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get misWaits => 'Not today. Rest comes first.';
+
+  @override
+  String get misWaitsEasy => 'Not today. Take it easier first.';
 
   @override
   String get misSwap => 'Swap for another';

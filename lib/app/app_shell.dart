@@ -474,6 +474,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   void _queueCelebration() {
+    if (fit.lowToday) return;
     if (fit.nextCelebration == null) {
       _celebratedOne = false;
       _queueGold();
@@ -500,7 +501,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       final big = fit.partyDue;
       if (big && !_partyBlocked) await ready?.timeout(const Duration(milliseconds: 400), onTimeout: () {});
       _awardWait = null;
-      if (!mounted || fit.nextCelebration == null || _noParty.contains(fit.route)) return;
+      if (!mounted || fit.lowToday || fit.nextCelebration == null || _noParty.contains(fit.route)) return;
       if (_partyBlocked) return _waitForMedal(_partyRetry);
       if (!big || !fit.partyDue) return _tellMedals();
       fit.markParty();
@@ -534,7 +535,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     if (_celebrating != null || _goldWait != null || _noParty.contains(fit.route)) return;
     _goldWait = Timer(_nextAwardWait, () {
       _goldWait = null;
-      if (!mounted || _partyBlocked || fit.nextCelebration != null || !fit.goldDue) return;
+      if (!mounted || fit.lowToday || _partyBlocked || fit.nextCelebration != null || !fit.goldDue) return;
       fit.markGold();
       final gc = context.gc;
       celebrate(context, colors: [gc.brass, gc.accent, gc.sage]);
@@ -546,7 +547,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     if (_celebrating != null || _goldWait != null || _noParty.contains(fit.route) || fit.newLevel == null) return;
     _goldWait = Timer(_firstAwardWait, () {
       _goldWait = null;
-      if (!mounted || _partyBlocked || fit.nextCelebration != null || fit.goldDue) return;
+      if (!mounted || fit.lowToday || _partyBlocked || fit.nextCelebration != null || fit.goldDue) return;
       final level = fit.newLevel;
       if (level == null) return;
       fit.levelTold();

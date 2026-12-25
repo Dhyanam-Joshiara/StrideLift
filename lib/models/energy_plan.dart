@@ -168,8 +168,9 @@ class EnergyInput {
     this.targetKg,
     this.style = EatStyle.anything,
     this.safety = const PlanSafety.unsaid(),
+    bool expecting = false,
     this.knownMaintenance,
-  });
+  }) : _expecting = expecting;
 
   final String sex;
   final int age;
@@ -184,6 +185,7 @@ class EnergyInput {
   final double? targetKg;
   final EatStyle style;
   final PlanSafety safety;
+  final bool _expecting;
   final double? knownMaintenance;
 
   static const kcalPerKg = 7700.0;
@@ -223,10 +225,12 @@ class EnergyInput {
 
   double get floor => math.max(leastKcal(male: male).toDouble(), resting * 0.9);
 
-  bool get habitsOnly => age < adultAge || safety.has(HealthFact.pregnant) || safety.has(HealthFact.eating);
+  bool get expecting => _expecting || safety.has(HealthFact.pregnant);
+
+  bool get habitsOnly => age < adultAge || expecting || safety.has(HealthFact.eating);
 
   bool get mayCut =>
-      age >= adultAge && bmi >= lowBmi && safety.said && !safety.has(HealthFact.pregnant) && !safety.has(HealthFact.eating);
+      age >= adultAge && bmi >= lowBmi && safety.said && !expecting && !safety.has(HealthFact.eating);
 
   static const gentleFacts = {HealthFact.diabetes, HealthFact.kidney, HealthFact.heart, HealthFact.pressure};
 
@@ -408,7 +412,7 @@ class EnergyInput {
     final all = options;
     return [
       if (age < adultAge) PlanNote.minor,
-      if (safety.has(HealthFact.pregnant)) PlanNote.pregnant,
+      if (expecting) PlanNote.pregnant,
       if (safety.has(HealthFact.eating)) PlanNote.eating,
       if (bmi < lowBmi) PlanNote.underweight,
       if (!safety.said && age >= adultAge) PlanNote.unsaid,

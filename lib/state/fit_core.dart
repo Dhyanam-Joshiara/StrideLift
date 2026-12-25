@@ -428,6 +428,8 @@ abstract class FitCore extends ChangeNotifier {
 
   String weightValueFor(String id, double kg) => fmt(_roundWeight(toShownFor(id, kg)));
 
+  double maxOf(String id, double kg) => fromShownFor(id, _round1(toShownFor(id, kg)));
+
   double weightStepFor(String id) => isLbFor(id) ? stepLb : stepKg;
 
   double rulerStepFor(String id) => rulerStepIn(isLbFor(id));

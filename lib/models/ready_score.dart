@@ -23,6 +23,7 @@ enum ReadyTip { train, same, goEasyOn, careful, comeBack, lightWeek, lighter, sw
 
 enum ReadyWhy {
   sick,
+  careful,
   pain,
   fact,
   sore,
@@ -63,6 +64,7 @@ class ReadyInput {
     this.feltTired = false,
     this.hardRow = 0,
     this.sickToday = false,
+    this.careful = false,
     this.painAt,
     this.breakDays,
     this.runOver = false,
@@ -82,6 +84,7 @@ class ReadyInput {
   final bool feltTired;
   final int hardRow;
   final bool sickToday;
+  final bool careful;
   final String? painAt;
   final int? breakDays;
   final bool runOver;
@@ -154,7 +157,7 @@ ReadyScore readyScore(ReadyInput x) {
     level = ReadyLevel.rest;
   } else if (day + muscles >= 2) {
     level = ReadyLevel.easy;
-  } else if (day + muscles == 1 || (training && sore.isNotEmpty) || hurt || x.day.sick || (back && !run && training)) {
+  } else if (day + muscles == 1 || (training && sore.isNotEmpty) || hurt || x.careful || x.day.sick || (back && !run && training)) {
     level = ReadyLevel.steady;
   } else {
     level = ReadyLevel.go;
@@ -227,6 +230,7 @@ List<ReadyReason> _reasons(ReadyInput x, List<String> sore, bool back) {
   return [
     if (x.sickToday) const ReadyReason(ReadyWhy.sick),
     if (day.injured) const ReadyReason(ReadyWhy.fact, fact: (kind: AdviceFactKind.offInjury, a: 0, b: 0)),
+    if (x.careful) const ReadyReason(ReadyWhy.careful),
     if (x.painAt case final id?) ReadyReason(ReadyWhy.pain, id: id),
     if (day.sick && !x.sickToday) const ReadyReason(ReadyWhy.fact, fact: (kind: AdviceFactKind.offSick, a: 0, b: 0)),
     for (final f in facts) ReadyReason(ReadyWhy.fact, fact: f),

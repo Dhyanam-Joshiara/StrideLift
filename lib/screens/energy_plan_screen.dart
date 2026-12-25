@@ -83,11 +83,12 @@ class _Summary extends StatelessWidget {
             if (notes.isNotEmpty) ...[PlanNotes(notes), gap],
             const PlanHabits(),
           ] else ...[
+            if (fit.expecting) ...[PlanNotes(notes), gap],
             _today(context, gc),
             gap,
             if (fit.showEnergy) ...[_check(context, gc), gap, _why(gc), gap],
-            if (fit.showWeight) _trend(context, gc),
-            if (notes.isNotEmpty) ...[gap, PlanNotes(notes)],
+            if (fit.showWeight && !fit.expecting) _trend(context, gc),
+            if (notes.isNotEmpty && !fit.expecting) ...[gap, PlanNotes(notes)],
             if (!input.safety.has(HealthFact.kidney)) ...[
               gap,
               PlanFoods(style: plan.style, goal: fit.activeGoals.protein, kcal: fit.activeGoals.kcal),
@@ -152,7 +153,7 @@ class _Summary extends StatelessWidget {
         part(t.fiberLabel, '${g.fiber} g', gc.sage),
         part(t.waterLabel, fit.waterLabel(g.waterMl), gc.water),
       ]),
-      if (fit.planEdited && fit.showEnergy) ...[
+      if (fit.planEdited && fit.showEnergy && !fit.expecting) ...[
         const SizedBox(height: 14),
         Text(t.epEditedNote(planEnergy(plan.kcal)), style: planBody(gc, size: 12.5)),
         Align(

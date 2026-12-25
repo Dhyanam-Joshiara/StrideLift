@@ -43,7 +43,7 @@ mixin ReadyState on NextSetState, CycleState, EveningState {
 
   bool get readyKnown => sessions.isNotEmpty || sleepHoursOn(todayDate()) != null || moodOn(todayDate()) != null || dayOffOn(todayDate()) == 'sick';
 
-  ReadyScore? get ready => !readyKnown ? null : _remember('ready', _ready, (todayDate(), DateTime.now().hour));
+  ReadyScore? get ready => !readyKnown ? null : _remember('ready', _ready, (todayDate(), DateTime.now().hour, expecting));
 
   ReadyScore _ready() {
     final today = todayDate();
@@ -72,6 +72,7 @@ mixin ReadyState on NextSetState, CycleState, EveningState {
       feltTired: mood?.feltTired ?? false,
       hardRow: hardDaysInARow,
       sickToday: dayOffOn(today) == 'sick' || (mood?.feltSick ?? false),
+      careful: expecting,
       painAt: _painToday,
       breakDays: _daysSinceLift,
       runOver: run != null && run.usual > 0 && run.done > run.cap,

@@ -13,6 +13,9 @@ mixin CycleState on CareState {
 
   DateTime get cycleToday => cycleDate(todayDate());
 
+  @override
+  bool get toldOnCyclePage => cycleOn && cycle.lifeOn(cycleToday) == CycleLife.pregnant;
+
   int? get _cycleAge => lacks('age') ? null : profile.age;
 
   static const cycleQuietFrom = 55;
@@ -51,6 +54,7 @@ mixin CycleState on CareState {
   }
 
   void _cycleChanged() {
+    keepLimits();
     _persist();
     syncCycleNote();
     notifyListeners();

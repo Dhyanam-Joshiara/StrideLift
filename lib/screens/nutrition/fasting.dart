@@ -22,7 +22,7 @@ Future<DateTime?> _pickFastStart(BuildContext context, DateTime initial) async {
   return at;
 }
 
-String get _fastAskText => (fit.planSafety?.has(HealthFact.pregnant) ?? false) ? t.fastAskPregnant : t.fastAskDiabetes;
+String get _fastAskText => fit.expecting ? t.fastAskPregnant : t.fastAskDiabetes;
 
 Future<bool> _mayStart(BuildContext context) async {
   if (!await oldEnoughToFast(context) || !context.mounted) return false;
