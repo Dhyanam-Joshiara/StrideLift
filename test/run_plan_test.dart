@@ -502,7 +502,7 @@ void main() {
 
       Future<void> press(String text) async {
         final f = find.textContaining(text).last;
-        await tester.ensureVisible(f);
+        await Scrollable.ensureVisible(tester.element(f), alignment: 0.5);
         await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(f, warnIfMissed: false);
         await settle();
@@ -520,7 +520,7 @@ void main() {
       await press('Yes');
       await press('Yes');
       await settle('First week: 3 runs');
-      await tester.ensureVisible(find.text('5').last);
+      await Scrollable.ensureVisible(tester.element(find.text('5').last), alignment: 0.5);
       await tester.tap(find.text('5').last);
       await settle('Slow recovery run');
       await press('Start this programme');

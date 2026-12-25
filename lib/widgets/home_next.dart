@@ -330,7 +330,10 @@ class HomeQuickRow extends StatelessWidget {
       return Column(children: [
         for (var r = 0; r < tiles.length; r += 2) ...[
           if (r > 0) const SizedBox(height: 8),
-          Row(children: [Expanded(child: pill(r)), const SizedBox(width: 8), Expanded(child: pill(r + 1))]),
+          Row(children: [
+            Expanded(child: pill(r)),
+            if (r + 1 < tiles.length) ...[const SizedBox(width: 8), Expanded(child: pill(r + 1))],
+          ]),
         ],
       ]);
     });

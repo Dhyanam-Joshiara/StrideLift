@@ -3225,7 +3225,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
             if (_plain(r.$1).contains(q) || _plain(c.title).contains(q)) (c, r.$1, r.$2),
     ];
     final topics = searching ? helpTopics() : const <HelpTopic>[];
-    final asked = q.isEmpty
+    final asked = q.isEmpty || (q.length > 2 && _plain(t.helpWord).startsWith(q))
         ? [for (final id in kHelpCommon) ...topics.where((h) => h.id == id)]
         : topics.where((h) => h.matches(_query.text)).toList();
 

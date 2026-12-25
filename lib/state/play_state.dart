@@ -76,6 +76,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     _levelTold = null;
     _levelGift = 0;
     _levelWas = null;
+    _warmedAt = null;
     _showSince = null;
     _playSig = null;
   }
@@ -498,6 +499,19 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     _missionsHidden = null;
     _missionHides = 0;
     _persist();
+    notifyListeners();
+  }
+
+  DateTime? _warmedAt;
+
+  bool get warmedUp {
+    final at = _warmedAt;
+    return at != null && DateTime.now().difference(at).inHours < 3;
+  }
+
+  void markWarm() {
+    _warmedAt = DateTime.now();
+    markMobility();
     notifyListeners();
   }
 

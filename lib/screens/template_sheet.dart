@@ -38,6 +38,7 @@ Future<void> _addPlan(BuildContext context, BuildContext look, ProgramTemplate t
     replace = schedule;
   }
   final undo = fit.planUndo();
+  final planned = fit.plannedWeekDays;
   if (replace) {
     fit.clearHandDates();
     fit.stopSplit();
@@ -47,6 +48,8 @@ Future<void> _addPlan(BuildContext context, BuildContext look, ProgramTemplate t
   Navigator.pop(look);
   onAdded();
   if (made == 0 || !context.mounted) return;
+  if (planned != fit.plannedWeekDays) await askPlanGoal(context);
+  if (!context.mounted) return;
   showNotchToast(context, t.templateAdded(made),
       subtitle: template.name,
       icon: PhosphorIconsFill.stack,

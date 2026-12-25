@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../../app/desktop.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/ground_tone.dart';
@@ -174,6 +175,7 @@ class _GroundState extends State<Ground> {
             ]),
             Padding(padding: padding, child: widget.sheet),
           ]);
+    final wide = DesktopScope.of(context) && widget.scrolls && bridge == null;
     final pinned = widget.pinned;
     final body = widget.scrolls
         ? Stack(children: [
@@ -181,9 +183,18 @@ class _GroundState extends State<Ground> {
               onNotification: _moved,
               child: SingleChildScrollView(
                 controller: widget.controller,
-                child: bridge == null
-                    ? ColoredBox(color: tone.color, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]))
-                    : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]),
+                child: wide
+                    ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(32, 30, 32, 0),
+                          child: ClipRRect(borderRadius: BorderRadius.circular(28), child: head),
+                        ),
+                        Padding(
+                            padding: widget.sheetPadding ?? const EdgeInsets.fromLTRB(32, 22, 32, 48), child: widget.sheet),
+                      ])
+                    : bridge == null && !own
+                        ? ColoredBox(color: tone.color, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]))
+                        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]),
               ),
             ),
             if (pinned != null)
@@ -232,7 +243,7 @@ class _GroundState extends State<Ground> {
               ),
           ])
         : ColoredBox(
-            color: tone.color,
+            color: own ? Colors.transparent : tone.color,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, Expanded(child: sheet)]));
     final bar = widget.bar;
     return AnnotatedRegion<SystemUiOverlayStyle>(

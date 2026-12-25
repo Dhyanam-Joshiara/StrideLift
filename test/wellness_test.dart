@@ -161,7 +161,7 @@ void main() {
         expect(find.byType(type), findsOneWidget);
         expect(tester.takeException(), isNull);
       }
-      await tester.ensureVisible(find.text(t.runLogSport));
+      await Scrollable.ensureVisible(tester.element(find.text(t.runLogSport)), alignment: 0.5);
       await tester.pump(const Duration(seconds: 1));
       await tester.tap(find.text(t.runLogSport));
       await tester.pump();

@@ -3999,3 +3999,15 @@ medalNotYetOf
 sportAll
 lvNew
 hmWeekNumbers
+planGoalTitle
+planGoalBody
+planGoalYes
+planGoalNo
+helpWord
+helpFastWords
+helpCoverQ
+helpCoverA
+helpCoachQ
+helpCoachA
+helpLevelQ
+helpLevelA

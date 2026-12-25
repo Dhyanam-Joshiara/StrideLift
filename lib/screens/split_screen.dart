@@ -12,6 +12,7 @@ import '../services/run_tracker.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/easy_plan_ask.dart' show askPlanGoal;
 import '../widgets/calendar_card.dart' show planTitleOn;
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
@@ -297,6 +298,7 @@ class SplitScreen extends StatelessWidget {
       if (!ok) return;
     }
     fit.useSplit(id);
+    if (context.mounted) await askPlanGoal(context);
   }
 
   @override
