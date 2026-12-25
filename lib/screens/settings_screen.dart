@@ -2567,7 +2567,7 @@ class _NotifSoundSheet extends StatelessWidget {
             _group(context, gc, SoundGroup.train, PhosphorIconsRegular.barbell, t.notifSoundTrain),
             if (fit.nutritionBeta) ...[
               const SizedBox(height: 10),
-              _group(context, gc, SoundGroup.food, PhosphorIconsRegular.forkKnife, t.notifSoundFood),
+              _group(context, gc, SoundGroup.food, PhosphorIconsRegular.forkKnife, fit.fastOffered ? t.notifSoundFood : t.notifSoundFoodOnly),
             ],
             const SizedBox(height: 10),
             _group(context, gc, SoundGroup.other, PhosphorIconsRegular.camera, t.notifSoundOther),

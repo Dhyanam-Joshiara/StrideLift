@@ -556,7 +556,9 @@ void main() {
       testWidgets('someone under 18 sees habits, not numbers at ${size.width}', (tester) async {
         fit.profile.age = 16;
         await open(tester, size, 1.3);
-        await press(tester, t.epGoalLose);
+        expect(find.text(t.epGoalLose), findsNothing);
+        expect(find.text(t.epGoalRecomp), findsNothing);
+        await press(tester, t.epGoalHealthy);
         expect(find.text(t.epGoalQ), findsOneWidget);
         await press(tester, titleCase(t.epNext));
         await press(tester, titleCase(t.epNext));

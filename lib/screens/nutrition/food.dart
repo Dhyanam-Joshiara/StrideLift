@@ -975,9 +975,11 @@ class _LeftAfter extends StatelessWidget {
     final gc = context.gc;
     final eaten = fit.totalOn(fit.nutritionDay);
     if (!eaten.knows('k')) return const SizedBox.shrink();
+    final growing = fit.foodRules.minor;
     final left = fit.leftAfter(adding, replacing: replacing ?? Macros.zero);
     final kcal = fit.energyOf(left.kcal);
     final over = kcal < 0;
+    if (over && growing) return const SizedBox.shrink();
     final protein = fit.trackerOn(Tracker.protein) && eaten.knows('p') && adding.knows('p') && left.protein > 0.5 ? left.protein : null;
     final text = over
         ? t.leftAfterOver(_energy(-left.kcal))

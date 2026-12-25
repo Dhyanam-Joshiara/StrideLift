@@ -554,6 +554,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
 
   bool _awardRests(AwardId id) => switch (id) {
         AwardId.protein7 || AwardId.protein30 => eatingCare,
+        AwardId.sauna10 || AwardId.cold10 => foodRules.minor,
         AwardId.weigh1 || AwardId.weighWeeks12 => !showWeight,
         _ => false,
       };

@@ -32,6 +32,90 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
   @override
   bool get fastNeedsDoctor => const [HealthFact.pregnant, HealthFact.diabetes].any((f) => planSafety?.has(f) ?? false);
 
+  @override
+  bool get expecting => planSafety?.has(HealthFact.pregnant) ?? false;
+
+  @override
+  bool get trainsForMuscle {
+    final plan = energyPlan;
+    if (plan != null) return plan.goal == PlanGoal.muscle || plan.goal == PlanGoal.recomp;
+    if (foodRules.minor) return false;
+    return _monthSessions.where((s) => s.exercises.any((e) => countsForMuscles(e.id))).length >= 8;
+  }
+
+  @override
+  PlanGoal get foodAim {
+    if (foodRules.minor) return PlanGoal.healthy;
+    if (energyPlan case final plan?) return plan.goal == PlanGoal.lose && !mayCutCalories ? PlanGoal.healthy : plan.goal;
+    final gap = weightGoalKg <= 0 ? 0.0 : weightGoalKg - _nutritionWeight;
+    if (gap < -0.5 && mayCutCalories) return PlanGoal.lose;
+    if (trainsForMuscle) return PlanGoal.muscle;
+    return gap > 0.5 ? PlanGoal.gain : PlanGoal.healthy;
+  }
+
+  @override
+  EnergyInput bodyFor(PlanGoal goal) => planInput(goal: goal, safety: planSafety ?? const PlanSafety({}));
+
+  @override
+  void keepLimits() {
+    if (_loading) return;
+    final rules = foodRules;
+    if (!rules.mayFast && fastStart != null) _syncFast();
+    final notes = <String>{};
+    final aim = weightGoalKg > 0 ? _round3(rules.safeWeight(weightGoalKg)) : 0.0;
+    var changed = aim != weightGoalKg;
+    if (changed) notes.add('weight');
+    weightGoalKg = aim;
+    if (!rules.mayAimWeight && weightAim.isNotEmpty) {
+      weightAim = '';
+      changed = true;
+    }
+    if (nutritionGoalsSet && !rules.mayTypeCalories) {
+      keepGoalHistory(() {
+        nutritionGoalsSet = false;
+        restGoals = null;
+      });
+      notes.add('kcal');
+      changed = true;
+    } else if (nutritionGoalsSet) {
+      final body = planInput();
+      if (rules.minor && energyPlan != null && !energyPlan!.habits) {
+        final low = rules.kcalTooLow(nutritionGoals.kcal, body);
+        final said = planSafety;
+        useEnergyPlan(planInput(goal: PlanGoal.healthy));
+        if (said == null) _clearPlanSafety();
+        if (low) notes.add('kcal');
+        changed = true;
+      }
+      final rest = restGoals;
+      final low = rules.kcalTooLow(nutritionGoals.kcal, body);
+      final restLow = rest != null && rules.kcalTooLow(rest.kcal, body);
+      if (low || restLow) {
+        final to = rules.lowestKcal(body);
+        keepGoalHistory(() {
+          if (low) nutritionGoals = _raised(nutritionGoals, to);
+          if (restLow) restGoals = _raised(rest, to);
+        });
+        notes.add('kcal');
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    if (!rules.eating) limitNotes.addAll(notes);
+    _persist();
+  }
+
+  static NutritionGoals _raised(NutritionGoals g, int kcal) {
+    final eaten = g.protein * 4 + g.carbs * 4 + g.fat * 9;
+    final by = eaten <= 0 || eaten >= kcal * 0.9 ? 1.0 : kcal / eaten;
+    return g.copyWith(
+      kcal: kcal,
+      protein: (g.protein * by).round(),
+      carbs: (g.carbs * by).round(),
+      fat: (g.fat * by).round(),
+    );
+  }
+
   void setPlanSafety(PlanSafety safety) {
     _safety = safety;
     _safetyRead = true;
@@ -117,13 +201,13 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     return (recent.length / weeks).round().clamp(1, 14);
   }
 
-  double? get usualSessionKcal {
-    final recent = _monthSessions;
-    if (recent.length < 4) return null;
-    final days = {for (final s in recent) s.dayKey};
-    final total = days.fold(0, (sum, d) => sum + burnedOn(d));
-    return total <= 0 ? null : (total / recent.length).clamp(60, 900).toDouble();
-  }
+  double? get usualSessionKcal => _remember('usualSessionKcal', () {
+        final recent = _monthSessions;
+        if (recent.length < 4) return null;
+        final days = {for (final s in recent) s.dayKey};
+        final total = days.fold(0, (sum, d) => sum + burnedOn(d));
+        return total <= 0 ? null : (total / recent.length).clamp(60, 900).toDouble();
+      }, (_nutritionWeight, todayDate()));
 
   LiftYears get usualYears {
     if (sessions.isEmpty) return LiftYears.fresh;
@@ -132,6 +216,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     return days > 365 * 3 ? LiftYears.long : days > 180 ? LiftYears.some : LiftYears.fresh;
   }
 
+  @override
   EnergyInput planInput({
     PlanGoal? goal,
     double? weightKg,
@@ -161,6 +246,47 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
         safety: safety ?? planSafety ?? const PlanSafety.unsaid(),
         knownMaintenance: knownMaintenance,
       );
+
+  EnergyInput _toolBody(PlanGoal goal, double kg, {double? cm, int? age, String? sex}) => EnergyInput(
+        sex: sex ?? profile.sex,
+        age: age ?? profile.age,
+        heightCm: cm ?? (lacks('height') ? 100 * math.sqrt(kg / 25) : profile.heightCm),
+        weightKg: kg,
+        goal: goal,
+        sessions: planInput().sessions,
+        safety: planSafety ?? const PlanSafety({}),
+      );
+
+  @override
+  PlanMacros get calMacros =>
+      _toolBody(foodAim, calWeight, cm: calHeight, age: calAge, sex: calSex).macrosFor(math.max(tdee, 1));
+
+  static String _proteinKey(PlanGoal goal) => switch (goal) {
+        PlanGoal.lose => 'lose',
+        PlanGoal.gain || PlanGoal.muscle => 'gain',
+        _ => 'hold',
+      };
+
+  @override
+  String get protGoal => protPick ?? _proteinKey(foodAim);
+
+  EnergyInput get _proteinBody {
+    final own = foodAim;
+    final goal = foodRules.minor || _proteinKey(own) == protGoal
+        ? own
+        : switch (protGoal) {
+            'lose' => PlanGoal.lose,
+            'gain' => PlanGoal.gain,
+            _ => PlanGoal.healthy,
+          };
+    return _toolBody(goal, protWeight);
+  }
+
+  @override
+  double get protPerKg => _proteinBody.proteinPerKg;
+
+  @override
+  int get protGrams => _proteinBody.proteinGrams;
 
   static double _activityFor(double ratio) =>
       const [1.2, 1.375, 1.55, 1.725].reduce((a, b) => (a - ratio).abs() <= (b - ratio).abs() ? a : b);

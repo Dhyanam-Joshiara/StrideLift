@@ -66,8 +66,26 @@ These four steps are the app's own choice. They sit inside the ranges the Instit
 - **Targets below BMI 18.5 are refused.** The lowest one is shown.
 - **Lowest calories:** 1,200 for women, 1,500 for men, and never under 90 percent of rest. The higher one counts. Changing numbers by hand on the plan page stays inside this.
 - A habits plan also clears the weight goal and lifts a lower calorie goal to what the body uses.
-- The older "Suggest from my profile" button follows the same rules: no cut under 18, under BMI 18.5, or after a health answer that rules it out.
-- The goals sheet and the weight goal field can still be edited freely. The app does not lock people out of their own numbers.
+- The "Calculate from my profile" button follows the same rules: no cut under 18, under BMI 18.5, or after a health answer that rules it out.
+
+### The same limits at every door
+
+One small file, `lib/models/food_rules.dart`, holds the limits. My plan, the goals sheet, typed numbers, rest day goals, the goal weight on Food and Progress, old backups and the text for an AI all ask it.
+
+| Who | Lowest calorie goal | Goal weight | Fasting | Supplement ideas |
+|---|---|---|---|---|
+| Under 18 | What the body uses | None. Weight can still be logged | Not in the app | Not offered. What was added before stays |
+| Pregnant, breastfeeding, or an eating disorder now or in the past | What the body uses | None | Asks for the doctor first, and rests after an eating disorder | As for adults |
+| Adult with a BMI under 18.5 | What the body uses | From BMI 18.5 | Yes | As for adults |
+| Other adults | 1,200 (women) or 1,500 (men), and never under 90 percent of rest | From BMI 18.5 | Yes | Only when the person trains for muscle |
+| Age not known | 1,200 or 1,500 | From BMI 18.5. Without a height only upwards | The app asks for the birthday first | As for adults |
+
+- Typing a lower number sets the lowest one and says why in one sentence. A goal weight that is too low is not saved, and the sheet names the lowest one.
+- A saved goal that is too low, also from an old backup, is raised once, and Food says so in one sentence. For people whose limit is what the body uses there is room of 10 percent, for the others 5 percent, because the estimate moves a little with weight and training. The 1,200 and 1,500 are firm.
+- When someone turns out to be under 18, a plan to lose weight becomes the habits plan, a goal weight goes, and a running fast ends quietly and is kept in the history.
+- Under 18 the BMI tool shows the number but not the adult groups. The NHS says to use a different calculator for people aged 2 to 17, together with a parent or carer. The weekly minutes for sauna and cold, and the medals for them, are not shown either.
+- Ramadan mode belongs to fasting, so it is for adults too.
+- The limits for people under 18 are careful choices of this app. They are not a judgement about anyone's faith, sport or body.
 
 **High blood pressure or regular medicines** is one answer on purpose: the app does not ask which medicine. The NHS says that people with a medical condition should talk to a GP or healthcare professional before they change their lifestyle, and names losing weight, eating well and moving as helpful for high blood pressure. So the plan stays gentle and points to the doctor, but does not forbid anything. The NHS pages give no other amount of water or protein for this group, so the app does not invent one. Some medicines do change how much a person should drink, which is why the note says to ask about them. This answer does not hold back weight hints or missions, as "Heart disease" does. An older version of the app that does not know this answer reads it as "Prefer not to say", which never suggests a cut.
 
@@ -102,7 +120,9 @@ After 14 days, with at least four weigh-ins over ten days, the real change is co
 
 ## Before the app knows you
 
-Until a person gives sex, age, height and weight, or types an own calorie number, there is no goal: the Food page, widgets, medals, recap, reports and "What we noticed" show only what was eaten. The water goal is then a general 2.5 L, not one worked out from a guessed weight. In My plan every question has its own page, and only "Next" moves on.
+Until a person gives sex, age, height and weight, or (from 18 on) types an own calorie number, there is no goal: the Food page, widgets, medals, recap, reports and "What we noticed" show only what was eaten. The water goal is then a general 2.5 L, not one worked out from a guessed weight. In My plan every question has its own page, and only "Next" moves on.
+
+**Without My plan** the goal comes from the profile: what the body uses, 500 kcal less (at most 25 percent) with a lower goal weight, 300 more with a higher one. Protein follows the same table as My plan. The app takes the muscle row only when the person trains for it: the goal in My plan is muscle, or without a plan there were at least 8 lifting sessions in the last 28 days. Everyone else gets 1.2 g per kg, or 1.4 g with three or more sessions a week. The studies behind 1.6 to 1.8 g were done with people who lift weights to gain muscle (Morton and others), so that number is not a goal for someone who only wants to stay healthy, at 25 or at 63. The Calories and Protein tools use the same rule, so the number is the same in all three places. Creatine and other supplement ideas are shown only to adults who train for muscle.
 
 Each protein idea stays under a sixth of the day's calories, so any three of them take at most half the day. Bigger usual portions are made smaller.
 
@@ -144,6 +164,7 @@ Skipping counts as a sport when it is logged on its own. Inside a workout it sta
 - Morton and others, 2018, British Journal of Sports Medicine, and the International Society of Sports Nutrition position stand on protein, 2017: 1.4 to 2.0 g per kg, little extra gain above about 1.6.
 - KDIGO guideline for chronic kidney disease, 2024: 0.8 g protein per kg.
 - NHS, [Lose weight](https://www.nhs.uk/better-health/lose-weight/) ("When to speak to a GP or healthcare professional"), [High blood pressure](https://www.nhs.uk/conditions/high-blood-pressure/) and [Physical activity guidelines for adults](https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/), read on 25 December 2026: people with a medical condition should speak to a GP before they change how they eat or train.
+- NHS, [Calculate your BMI](https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/), read on 25 December 2026: adults from 18, a separate calculator from 2 to 17 with a parent or carer.
 - World Health Organization: BMI under 18.5 as underweight. WHO expert consultation, 2004, The Lancet: BMI in Asian populations.
 
 The gain speeds, the older-adult rule, the 25 percent cap, the 90 percent of rest floor and the step sizes are careful choices of this app in line with common practice, not values copied from one study.

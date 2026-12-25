@@ -31,7 +31,11 @@ class PlanSteps extends StatefulWidget {
 class _PlanStepsState extends State<PlanSteps> {
   final _scroll = ScrollController();
   PlanStep _step = PlanStep.goal;
-  PlanGoal? _goal = fit.energyPlan?.goal;
+  static bool get _growing => fit.foodRules.minor;
+
+  static PlanGoal? _allowed(PlanGoal? g) => _growing && (g == PlanGoal.lose || g == PlanGoal.recomp) ? null : g;
+
+  PlanGoal? _goal = _allowed(fit.energyPlan?.goal);
   DayMove? _move = fit.energyPlan?.move;
   late int _train = fit.planInput().sessions;
   late LiftYears _years = fit.planInput().years;
@@ -127,7 +131,8 @@ class _PlanStepsState extends State<PlanSteps> {
   void _resume() {
     final d = fit.planDraft;
     if (d == null || d.goal == null) return;
-    _goal = d.goal;
+    _goal = _allowed(d.goal);
+    if (_goal == null) return;
     _move = d.move ?? _move;
     _train = d.train;
     _years = d.years;
@@ -226,13 +231,13 @@ class _PlanStepsState extends State<PlanSteps> {
             const SizedBox(height: 14),
             ExcludeSemantics(
               child: Row(children: [
-                for (var i = 0; i < steps.length; i++)
+                for (var i = 0; i < steps.length - 1; i++)
                   Expanded(
                     child: AnimatedContainer(
                       duration: Duration(milliseconds: still ? 0 : 280),
                       curve: Curves.easeOutCubic,
                       height: 3,
-                      margin: EdgeInsetsDirectional.only(end: i == steps.length - 1 ? 0 : 6),
+                      margin: EdgeInsetsDirectional.only(end: i == steps.length - 2 ? 0 : 6),
                       decoration: BoxDecoration(
                           color: i <= at ? gc.accent : gc.bgRaised2, borderRadius: BorderRadius.circular(3)),
                     ),
@@ -304,10 +309,10 @@ class _PlanStepsState extends State<PlanSteps> {
         PlanStep.goal => [
             _choices([
               for (final (g, icon, hint) in [
-                (PlanGoal.lose, PhosphorIconsRegular.trendDown, t.epGoalLoseHint),
+                if (!_growing) (PlanGoal.lose, PhosphorIconsRegular.trendDown, t.epGoalLoseHint),
                 (PlanGoal.muscle, PhosphorIconsRegular.barbell, t.epGoalMuscleHint),
                 (PlanGoal.gain, PhosphorIconsRegular.trendUp, t.epGoalGainHint),
-                (PlanGoal.recomp, PhosphorIconsRegular.arrowsClockwise, t.epGoalRecompHint),
+                if (!_growing) (PlanGoal.recomp, PhosphorIconsRegular.arrowsClockwise, t.epGoalRecompHint),
                 (PlanGoal.healthy, PhosphorIconsRegular.heart, t.epGoalHealthyHint),
               ])
                 OptionItem(planGoalName(g),

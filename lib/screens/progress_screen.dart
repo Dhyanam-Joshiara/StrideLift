@@ -18,7 +18,7 @@ import '../services/media_store.dart';
 import '../services/progress_reports.dart';
 import '../widgets/progress_report_view.dart';
 import '../state/fit_state.dart';
-import '../models/sanity.dart';
+import '../widgets/food_limits.dart';
 import '../widgets/weight_check.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
@@ -1054,22 +1054,6 @@ class _BodyweightSheet extends StatefulWidget {
 class _BodyweightSheetState extends State<_BodyweightSheet> {
   int _days = 90;
 
-  Future<void> _editGoal() async {
-    final goal = fit.weightGoalKg;
-    final v = await askNumber(
-      context,
-      title: t.weightGoalTitle(fit.units),
-      initial: goal > 0 ? fit.weightValue(goal) : '',
-      decimal: true,
-    );
-    if (v == null) return;
-    if (v > 0 && !bodyWeightOk(fit.fromDisplayWeight(v))) {
-      if (mounted) await refuseBodyWeight(context);
-      return;
-    }
-    fit.setWeightGoal(v <= 0 ? 0 : fit.fromDisplayWeight(v));
-  }
-
   String _signed(double kg) => '${kg > 0 ? '+' : kg < 0 ? '−' : ''}${fit.weightLabel(kg.abs())}';
 
   String _pct(double v) => '${v > 0 ? '+' : v < 0 ? '−' : ''}${decimalText(v.abs().toStringAsFixed(2))} %';
@@ -1275,7 +1259,8 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
         final trendShown = trend.where(inRange).toList();
         final latest = fit.latestBodyweight;
         final kg = latest?.kg ?? 0.0;
-        final goal = fit.weightGoalKg;
+        final aims = fit.foodRules.mayAimWeight;
+        final goal = aims ? fit.weightGoalKg : 0.0;
         final diff = goal > 0 && kg > 0 ? goal - kg : 0.0;
         final by = _groupBy(shown);
         final groups = _groups(shown, by);
@@ -1361,12 +1346,13 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                   onTap: () => showLogBodyweightSheet(context),
                 ),
                 const SizedBox(height: 12),
-                ToolGroup([
+                const LimitNotes(weightOnly: true),
+                if (aims) ToolGroup([
                   ToolRow(
                     label: t.weightGoalLabel,
                     control: GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: _editGoal,
+                      onTap: () => askWeightGoal(context),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         Text(goal > 0 ? fit.weightLabel(goal) : '—',
                             style: AppTheme.f(14, weight: FontWeight.w800, color: gc.accent)),
@@ -1388,7 +1374,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     style: AppTheme.f(12.5, weight: FontWeight.w700, color: diff.abs() < 0.05 ? gc.sage : gc.textSecondary),
                   ),
                 ],
-                if (fit.weightPace != null) ...[
+                if (aims && fit.weightPace != null) ...[
                   _kicker(gc, t.paceTitle),
                   _paceCard(gc),
                 ],

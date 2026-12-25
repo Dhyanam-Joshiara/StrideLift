@@ -308,6 +308,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     if (activity != null) profile.activity = activity;
     if (weeklyGoalDelta != null) profile.weeklyGoal = (profile.weeklyGoal + weeklyGoalDelta).clamp(1, 14);
     _seedCalculatorsFromProfile();
+    keepLimits();
     _persist();
     notifyListeners();
   }

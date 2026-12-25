@@ -217,7 +217,9 @@ class EnergyInput {
 
   double get maintenance => knownMaintenance ?? resting * move.factor + trainingPerDay;
 
-  double get floor => math.max(male ? 1500.0 : 1200.0, resting * 0.9);
+  static int leastKcal({required bool male}) => male ? 1500 : 1200;
+
+  double get floor => math.max(leastKcal(male: male).toDouble(), resting * 0.9);
 
   bool get habitsOnly => age < adultAge || safety.has(HealthFact.pregnant) || safety.has(HealthFact.eating);
 
@@ -262,6 +264,8 @@ class EnergyInput {
     };
   }
 
+  int get proteinGrams => (proteinWeight * proteinPerKg / 5).round() * 5;
+
   int? get waterMl => safety.has(HealthFact.kidney) || safety.has(HealthFact.heart)
       ? null
       : ((proteinWeight * 35 / 250).round() * 250).clamp(1500, 3500);
@@ -276,7 +280,7 @@ class EnergyInput {
   PlanMacros macrosFor(int kcal, {int? protein, int? fat}) {
     final (pLow, pHigh) = proteinRange(kcal);
     final (fLow, fHigh) = fatRange(kcal);
-    final p = (protein ?? (proteinWeight * proteinPerKg / 5).round() * 5).clamp(pLow, pHigh);
+    final p = (protein ?? proteinGrams).clamp(pLow, pHigh);
     final f = (fat ?? (proteinWeight * 0.8).round()).clamp(fLow, fHigh);
     return PlanMacros(
       protein: p,

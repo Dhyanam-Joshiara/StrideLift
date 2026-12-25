@@ -256,6 +256,8 @@ void main() {
         expect(fit.weightView()!.answer!.dated, isTrue);
         expect(fit.weightAimSafe(50), isFalse);
         fit.setWeightGoal(50);
+        expect(fit.weightGoalKg, 72);
+        fit.weightGoalKg = 50;
         expect(goalSentence(fit.weightView()!), t.gdRefused);
       });
 
