@@ -20,7 +20,7 @@ String _plateName(FoodEntry e) {
 
 String _plateNames(List<FoodEntry> foods, {bool numbers = true, int most = 6}) {
   final names = foods.length > most ? [t.recipeItems(foods.length)] : [for (final e in foods) _plateName(e)];
-  final kcal = numbers && fit.plateNumbers ? fit.energyOfMacros(foods.fold(Macros.zero, (s, e) => s + e.total)) : '';
+  final kcal = numbers && fit.plateNumbers ? fit.energyOfFoods(foods) : '';
   return [...names, if (kcal.isNotEmpty) kcal].join(', ');
 }
 
@@ -31,6 +31,8 @@ ThaliKind _kindOf(FoodEntry e) {
   if (_flat.hasMatch(e.foodId) || _flat.hasMatch(e.name.toLowerCase())) return ThaliKind.bread;
   return food?.portion == PortionKind.bowl || food?.cat == FoodCat.indian ? ThaliKind.bowl : ThaliKind.piece;
 }
+
+List<FoodEntry> _partsOf(FoodEntry e) => e.isDish ? e.parts : fit.batchOfEntry(e)?.items ?? const [];
 
 ImageProvider? _plateImage(BuildContext context, FoodEntry e) {
   final photo = fit.photoForEntry(e);
@@ -223,7 +225,7 @@ class _PlateTop extends StatelessWidget {
         ? (
             name,
             _plateNames(foods, numbers: false, most: most),
-            fit.plateNumbers ? fit.energyOfMacros(foods.fold(Macros.zero, (s, e) => s + e.total)) : ''
+            fit.plateNumbers ? fit.energyOfFoods(foods) : ''
           )
         : memo != null
             ? (name, memo.photo.isEmpty ? memo.note : t.memoLogged, '')
@@ -263,7 +265,17 @@ class _PlateTop extends StatelessWidget {
     final shown = foods.isNotEmpty ? foods : idea?.foods ?? const <FoodEntry>[];
     final seen = <String, int>{};
     final entries = <Object, FoodEntry>{};
+    final dish = shown.length == 1 ? shown.single : null;
+    final parts = dish == null || fit.dishPhoto(dish).isNotEmpty ? const <FoodEntry>[] : _partsOf(dish);
     final plate = [
+      if (parts.length > 1)
+        for (final (i, p) in parts.take(Thali.most).indexed)
+          () {
+            final id = '${foodKey(dish!)}#part$i';
+            entries[id] = dish;
+            return ThaliFood(id: id, name: '${_plateName(p)}, ${_plateName(dish)}', image: _plateImage(context, p), kind: _kindOf(p));
+          }()
+      else
       for (final e in shown)
         () {
           final key = foodKey(e);
@@ -275,6 +287,7 @@ class _PlateTop extends StatelessWidget {
             id: id,
             name: [_plateName(e), if (kcal.isNotEmpty) kcal, if (foods.isEmpty) t.plateNotYet('').trim()].join(', '),
             image: _plateImage(context, e),
+            art: fit.dishPhoto(e).isEmpty && _partsOf(e).length > 1 ? FoodPlate(items: _plateOf(_partsOf(e)), size: 100) : null,
             kind: _kindOf(e),
           );
         }(),
@@ -407,7 +420,7 @@ class _FuelTop extends StatelessWidget {
         final list = s.done ? foods : idea?.foods ?? const <FoodEntry>[];
         final main = list.isEmpty ? null : _mainFood(list);
         final total = foods.fold(Macros.zero, (a, e) => a + e.total);
-        final kcal = s.done && fit.plateNumbers ? gapText('${fit.energyOf(total.kcal)}', total.kcal, !total.knows('k')) : '';
+        final kcal = s.done && fit.plateNumbers ? gapText('${fit.energySum(foods)}', total.kcal, !total.knows('k')) : '';
         return FuelMark(
           art: (size) => Opacity(
             opacity: s.done || main == null ? 1 : 0.55,
@@ -466,7 +479,7 @@ class _FuelNext extends StatelessWidget {
           art: LookIcon(LookIcons.shoe, size: 44),
           kicker: kicker,
           title: run == null ? t.fuelRunWord : _runName(run),
-          body: run?.race != null ? t.grToday : (run?.run == null ? '' : plannedRunDetail(run!.run!)),
+          body: run?.race != null ? raceDayLine() : (run?.run == null ? '' : plannedRunDetail(run!.run!)),
           go: (t.fuelGo, fit.goRun),
         );
       case FuelKind.meal:
@@ -739,7 +752,7 @@ class _MealButtonsState extends State<_MealButtons> {
       if (foods.isEmpty) return fit.memoOn(day, m) == null ? t.plateTabAdd : t.memoLogged;
       if (!fit.plateNumbers) return t.recipeItems(foods.length);
       final total = foods.fold(Macros.zero, (a, e) => a + e.total);
-      return gapText('${fit.energyOf(total.kcal)}', total.kcal, !total.knows('k'));
+      return gapText('${fit.energySum(foods)}', total.kcal, !total.knows('k'));
     }
 
     double wide(Meal m) {
@@ -872,13 +885,14 @@ class _DayBar extends StatelessWidget {
     final known = fit.showFoodGoals;
     final numbers = fit.plateNumbers;
     final budget = fit.kcalBudgetOn(day);
-    final left = fit.energyOf(budget) - fit.energyOf(total.kcal);
+    final eaten = fit.energySum(fit.entriesOn(day));
+    final left = fit.energyOf(budget) - eaten;
     final unit = fit.energyUnit;
     final meals = {
       for (final e in fit.entriesOn(day)) e.meal,
       for (final m in fit.mealsShown) if (fit.memoOn(day, m) != null) m,
     }.length;
-    final goal = numbers && known && budget > 0;
+    final goal = numbers && known && budget > 0 && (left >= 0 || !fit.foodRules.minor);
     final bare = meals == 0 && !known;
     final head = goal
         ? switch (left) {
@@ -887,7 +901,7 @@ class _DayBar extends StatelessWidget {
             _ => t.plateLeftMost('${groupedInt(left)} $unit'),
           }
         : numbers && meals > 0
-            ? t.plateEaten('${gapText(groupedInt(fit.energyOf(total.kcal)), total.kcal, !total.knows('k'))} $unit')
+            ? t.plateEaten('${gapText(groupedInt(eaten), total.kcal, !total.knows('k'))} $unit')
             : meals == 0
                 ? t.nothingLogged
                 : t.plateMealsLogged(meals);

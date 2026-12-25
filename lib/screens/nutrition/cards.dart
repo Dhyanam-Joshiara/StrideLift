@@ -681,7 +681,10 @@ class _Tile extends StatelessWidget {
                 ]),
               ),
               const SizedBox(height: 4),
-              FitText(hint, style: AppTheme.f(12, weight: FontWeight.w700, color: hintColor)),
+              if (lookBig(context))
+                Text(hint, style: AppTheme.f(12, weight: FontWeight.w700, color: hintColor, height: 1.25))
+              else
+                FitText(hint, style: AppTheme.f(12, weight: FontWeight.w700, color: hintColor)),
             ]),
           ),
     );
@@ -808,7 +811,7 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
                       ),
                     for (final w in sips)
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 6, 6, 6),
+                        padding: const EdgeInsets.fromLTRB(16, 2, 4, 2),
                         child: Row(children: [
                           Icon(PhosphorIconsFill.drop, size: 15, color: gc.water),
                           const SizedBox(width: 10),
@@ -818,7 +821,7 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
                           const SizedBox(width: 4),
                           IconButton(
                             tooltip: t.delete,
-                            visualDensity: VisualDensity.compact,
+                            constraints: const BoxConstraints.tightFor(width: 44, height: 44),
                             onPressed: () {
                               HapticFeedback.selectionClick();
                               fit.removeWaterSip(w);

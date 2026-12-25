@@ -18,3 +18,22 @@ double? unitSlipKg(double kg, double heightCm, {required bool lb}) {
 }
 
 bool bigJump(double kg, double? last) => last != null && last > 0 && (kg - last).abs() / last > 0.15;
+
+enum SportSlip { long, fast, short }
+
+const _sportLimits = <String, (double, double)>{
+  'swim': (12, 6.5),
+  'outdoor-run': (110, 22),
+  'outdoor-walk': (60, 9),
+  'outdoor-hike': (60, 9),
+  'outdoor-cycling': (320, 50),
+  'skiing': (150, 60),
+};
+
+SportSlip? sportSlip(String id, double km, int sec) {
+  if (km <= 0) return null;
+  final (far, kmh) = _sportLimits[id] ?? (320, 60);
+  if (km > far) return SportSlip.long;
+  if (sec > 0 && km / (sec / 3600) > kmh) return SportSlip.fast;
+  return km < 0.025 ? SportSlip.short : null;
+}

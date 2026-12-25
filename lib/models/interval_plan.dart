@@ -186,6 +186,7 @@ class IntervalGuide {
 
   double leftSec(double sec) => math.max(0, (step?.sec ?? 0) - (sec - _fromSec));
   bool get hasStations => stations.isNotEmpty;
+  bool get byClock => (step?.sec ?? 0) > 0 && steps.any((s) => s.kind == RunStepKind.work);
 
   double leftMeters(double meters) => math.max(0, (step?.meters ?? 0) - (meters - _fromMeters));
 

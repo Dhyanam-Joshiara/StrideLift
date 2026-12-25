@@ -70,7 +70,7 @@ String plannedRunTitle(PlannedRun r) =>
 
 String plannedRunDetail(PlannedRun r) {
   final work = r.work;
-  if (r.kind == RunKind.race) return t.grToday;
+  if (r.kind == RunKind.race) return raceDayLine();
   if (work.isEmpty) return t.rpEasyHint;
   final push = routeClock(work.first.sec);
   if (r.kind == RunKind.steady) return t.rpSteadySteps(work.length, push);
@@ -81,12 +81,21 @@ String plannedRunDetail(PlannedRun r) {
       : t.rpFastSteps(work.length, push, easy);
 }
 
+bool get mostlyDone {
+  final d = fit.programmeDone;
+  return d.all > 0 && d.done * 3 >= d.all * 2;
+}
+
+String programmeEnd() => mostlyDone ? t.rcFinished : t.rcOver;
+
+String raceDayLine() => fit.hasProgramme && mostlyDone ? t.grToday : t.rcRaceCalm;
+
 String runPlanPlace() {
   final plan = fit.runProgram;
   if (plan == null) return '';
   final index = fit.runWeekView(runMonday(todayDate()))?.index;
-  if (index != null) return t.rpWeekOf(index + 1, plan.weeks);
-  return todayDate().isBefore(plan.from) ? t.rpNotStarted(t.shortDate(plan.from)) : t.rpFinished;
+  if (index != null) return t.rpWeekOf(plan.shownWeek(index), plan.shownWeeks);
+  return todayDate().isBefore(plan.from) ? t.rpNotStarted(t.shortDate(plan.from)) : programmeEnd();
 }
 
 String runPlanLine() {
@@ -163,7 +172,7 @@ class RaceCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
                       const SizedBox(height: 2),
-                      Text(today ? t.grToday : '${t.grIn(left)} · ${t.shortDate(race.date)}',
+                      Text(today ? raceDayLine() : '${t.grIn(left)} · ${t.shortDate(race.date)}',
                           style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                     ]),
                   ),
@@ -201,7 +210,7 @@ Future<DateTime?> pickRaceDate(BuildContext context, DateTime? now) async {
   final today = todayDate();
   final day = await showDatePicker(
     context: context,
-    initialDate: now == null || now.isBefore(today) ? shiftDays(today, 84) : now,
+    initialDate: now == null || now.isBefore(today) ? shiftDays(runMonday(today), 90) : now,
     firstDate: today,
     lastDate: DateTime(today.year + 3),
   );

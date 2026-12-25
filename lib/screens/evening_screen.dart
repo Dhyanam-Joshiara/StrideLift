@@ -190,7 +190,10 @@ class _EveningScreenState extends State<EveningScreen> {
           style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
       const SizedBox(height: 12),
       Wrap(spacing: 8, runSpacing: 8, children: [
-        PickChip(label: t.evKeep, on: _kept, onTap: () => _touched(() => setState(() => _kept = !_kept))),
+        if (trains || free)
+          PickChip(label: t.evKeep, on: _kept, onTap: () => _touched(() => setState(() => _kept = !_kept)))
+        else
+          PickChip(label: t.evRestDay, on: false, onTap: () => change(() => fit.pickDay(day, SplitDay.rest), t.evIsFree)),
         if (trains) ...[
           PickChip(label: t.evRest, on: false, onTap: () => change(() => fit.pickDay(day, SplitDay.rest), t.evIsFree)),
           if (to != null)

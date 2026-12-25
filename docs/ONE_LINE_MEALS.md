@@ -17,7 +17,7 @@ A plain search such as `roti`, `dal chawal` or `roti with ghee` works as before.
 | Numbers | `2`, `1.5`, `1/2`, `½`, `1 1/2`, `one and a half`, `half`, `a`, `ek`, `do`, `teen`, `aadha`, `dedh`, `dhai`, `a dozen`, `2x`, `x2` |
 | Where the number is | before the food (`2 roti`) or after it (`roti 2`) |
 | Weight and volume | g, gm, gram, kg, ml, l, litre |
-| Kitchen units | piece, slice, cup, glass, bowl, katori, plate, spoon, chammach, tsp, tbsp, handful, mutthi, pinch, scoop, packet |
+| Kitchen units | piece, slice, cup, glass, bowl, katori, plate, spoon, chammach, tsp, tbsp, handful, mutthi, pinch, scoop, packet, peg |
 | Sizes | small (three quarters), medium, large or big (one and a half) |
 | Meals | breakfast, lunch, dinner, snacks, nashta, subah, dopahar, raat, and your own meal names |
 | List numbers | `1) 2) 3)`, `1. 2. 3.` and `-` at the start are not amounts; a copied chat header is dropped |
@@ -77,6 +77,7 @@ If nothing fits, the row says **Not found** with "Search" and "New food". It is 
 - One packet of instant noodles is 70 g.
 - A number with no unit counts natural portions (pieces, katoris, cups). From 20 upwards it is read as grams (`paneer 200`).
 - A unit that is not the food's own is turned into grams: katori or bowl 150 g, cup 150 g, glass 250 g, plate 225 g, tbsp or spoon 15 g, tsp 5 g, handful 30 g, scoop 30 g, pinch 0.5 g.
+- A peg is 30 ml, a large (or big) peg 60 ml, as on the Lifestyle page. `rum 2 peg` is 60 ml of rum and asks "Is this right?", because the size was not said.
 - One plate is 3 idli, 4 puri, 6 pani puri or momos, 2 medu vada or samosa, 4 dhokla, or one and a half katori.
 - Single nuts have a weight: almond 1.2 g, cashew 1.5 g, walnut 4 g, peanut 0.6 g, pistachio 0.7 g.
 - No amount: the amount you logged most often for this food among the last 10 times. If you never logged it, one usual portion.

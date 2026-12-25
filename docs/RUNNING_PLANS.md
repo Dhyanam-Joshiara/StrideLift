@@ -10,7 +10,7 @@ How the running features decide things. Everything is worked out on the phone, f
 |---|---|---|---|
 | Run 5 km without stopping | 9 | 3 | Nothing |
 | A faster 5 km | 8 | 3 to 5 | A run of 5 km in the last month |
-| 10 km | 10 | 3 to 5 | A run of 4 km |
+| 10 km | 10 | 3 to 5 | A run of 5 km |
 | Half marathon | 12 | 3 to 5 | A run of 8 km |
 | Marathon | 16 | 3 to 5 | A run of 12 km |
 
@@ -31,9 +31,9 @@ Long run = peak x factor^1.3. Peak minutes for 3, 4 and 5 runs a week: faster 5 
 Easy run = easy peak x (.35 + .65 x factor), at least 25 min. Everything is rounded to 5 min.
 Faster runs change between 1 min repeats, 8 to 10 min blocks and 3 min repeats. They are light in the easier weeks and in race week.
 
-**Days.** Three runs: Tuesday faster, Thursday easy, Sunday long. Four add an easy Wednesday and a steady Friday. Five are Tuesday, Wednesday, Thursday, Saturday (slow) and Sunday. Every run can move to another weekday, for good or only this week. With 3 runs a week the long run of the marathon is more than half of all running, so the app suggests 4. Plan weeks run from Monday to Sunday.
+**Days.** Three runs: Tuesday faster, Thursday easy, Sunday long. Four add an easy Wednesday and a steady Friday. Five are Tuesday, Wednesday, Thursday, Saturday (slow) and Sunday. Every run can move to another weekday, for good or only this week. Runs that are done stay on their day, and past weeks stay as they were. With 3 runs a week the long run of the marathon is more than half of all running, so the app suggests 4. Plan weeks run from Monday to Sunday.
 
-**Race date.** The race is always in the last week, with no run the day before and nothing hard close to it. More time than needed: the plan starts later. Less time: you join at the matching week. Under 4 weeks (faster 5 km and 10 km), 6 (half) or 10 (marathon) the app says it is too short and suggests a later date or a shorter goal. It can still be started.
+**Race date.** The race is always in the last week, with no run the day before and nothing hard close to it. More time than needed: the plan starts later. Less time: you join later in the plan, but only as far as your longest run of the last 30 days plus 10 percent allows (or the run asked for, at 7.5 minutes a kilometre). If the top weeks no longer fit, they are left out, the last weeks get smaller too, and the page says so. Under 4 weeks (faster 5 km and 10 km), 6 (half) or 10 (marathon) the app says it is too short and suggests a later date or a shorter goal. It can still be started.
 
 ## Together with lifting
 
@@ -42,7 +42,7 @@ The plan adds a run to the day, it never replaces a split, a routine or a day yo
 - A run on the planned day counts for it.
 - A run one day before or after a planned run counts for it instead, when the day you ran had no run of its own and you ran at least 80% as long. The plan then says, for example, "Done on Wednesday".
 - Any other run does not tick a day. A run before the plan's first day does not count.
-- Missed runs are just open circles.
+- Missed runs are just open circles, called "Open".
 - Illness or injury in the calendar moves that day's run to the next free day of the week as an easy run.
 - Three such days in a week: without a race date the week is repeated. With one, the next week is 20% shorter and has no faster run.
 

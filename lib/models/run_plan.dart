@@ -6,7 +6,7 @@ import 'interval_plan.dart';
 enum RunGoal {
   first5k(5000, 9, 0, 0, 0),
   faster5k(5000, 8, 4, 5, 30),
-  tenK(10000, 10, 4, 4, 25),
+  tenK(10000, 10, 4, 5, 25),
   half(kHalfMeters, 12, 6, 8, 50),
   marathon(kMarathonMeters, 16, 10, 12, 75);
 
@@ -24,6 +24,9 @@ enum RunGoal {
   static RunGoal? forKm(double km) =>
       km < 7 ? null : km <= 12 ? tenK : km <= 25 ? half : km <= 43 ? marathon : null;
 }
+
+const kSlowMinPerKm = 7.5;
+const kRunGrowth = 1.1;
 
 const kRunFactors = <RunGoal, List<double>>{
   RunGoal.faster5k: [.78, .84, .91, .68, .92, 1, .74, .50],
@@ -104,6 +107,49 @@ void applyMoves<T>(Map<DateTime, T> out, List<(DateTime, DateTime)> moves, DateT
   }
 }
 
+typedef PastDays = ({DateTime until, List<int> days});
+
+List<PastDays> readPastDays(Object? raw, int count) => [
+      for (final h in raw is List ? raw : const [])
+        if (h is List && h.length == 2 && h[1] is List)
+          if ((DateTime.tryParse('${h[0]}'), {for (final d in h[1] as List) if (d is num && d >= 1 && d <= 7) d.toInt()}.toList())
+              case (final until?, final days) when days.length == count)
+            (until: DateTime(until.year, until.month, until.day), days: days),
+    ];
+
+List<Object?> pastDaysJson(List<PastDays> past) => [
+      for (final h in past) [dayText(h.until), h.days],
+    ];
+
+List<int> daysIn(DateTime monday, List<int> days, List<PastDays> past) =>
+    past.where((h) => monday.isBefore(h.until)).firstOrNull?.days ?? days;
+
+List<PastDays> addPastDays(List<PastDays> past, DateTime monday, List<int> days) =>
+    past.isNotEmpty && !past.last.until.isBefore(monday) ? past : [...past, (until: monday, days: days)];
+
+List<(DateTime, DateTime)> movesForNewDays(
+    {required List<int> was,
+    required List<int> now,
+    required DateTime monday,
+    required List<(DateTime, DateTime)> moves,
+    required bool Function(DateTime day) free,
+    required bool Function(DateTime was, DateTime now) keep}) {
+  Map<DateTime, int> place(List<int> days) => {
+        for (final (n, d) in days.indexed)
+          if (addDays(monday, d - 1) case final day when free(day)) day: n,
+      };
+  final before = place(was), after = place(now);
+  applyMoves(before, moves, monday, free);
+  final out = [for (final m in moves) if (runMonday(m.$1).isBefore(monday)) m];
+  for (final MapEntry(key: day, value: slot) in before.entries) {
+    final at = after.entries.where((e) => e.value == slot).firstOrNull?.key;
+    if (at == null || at == day || !keep(day, at)) continue;
+    applyMoves(after, [(at, day)], monday, free);
+    out.add((at, day));
+  }
+  return out;
+}
+
 Map<DateTime, bool> readEases(Object? raw) => {
       for (final e in (raw is Map ? raw : const {}).entries)
         if (DateTime.tryParse('${e.key}') case final d?) DateTime(d.year, d.month, d.day): e.value == true,
@@ -124,6 +170,8 @@ class RunPlan {
     this.level = 0,
     this.moves = const [],
     this.eases = const {},
+    this.skipped = 0,
+    this.pastDays = const [],
   });
 
   final RunGoal goal;
@@ -134,6 +182,8 @@ class RunPlan {
   final int level;
   final List<(DateTime, DateTime)> moves;
   final Map<DateTime, bool> eases;
+  final int skipped;
+  final List<PastDays> pastDays;
 
   static const slots = <int, List<RunKind>>{
     3: [RunKind.quality, RunKind.easy, RunKind.long],
@@ -153,6 +203,26 @@ class RunPlan {
   DateTime get monday => runMonday(from);
   List<double> get factors => kRunFactors[goal]!;
 
+  static int _taperOf(RunGoal goal) {
+    final all = kRunFactors[goal]!;
+    return all.length - 1 - all.lastIndexWhere((f) => f >= .9);
+  }
+
+  int get _tail => math.min(_taperOf(goal), weeks - first - skipped - 1);
+
+  List<int> get order => orderOf(first, weeks, skipped, skipped == 0 ? 0 : _tail);
+
+  int get shownWeeks => skipped == 0 ? weeks : order.length;
+  int shownWeek(int index) => skipped == 0 ? index + 1 : order.indexOf(index) + 1;
+
+  double factorOf(int index) {
+    final f = factors[index.clamp(0, weeks - 1)];
+    if (skipped == 0 || index < weeks - _tail) return f;
+    return f * [for (final i in order) if (i < weeks - _tail) factors[i]].reduce(math.max);
+  }
+
+  int longestIn(int index) => longMinutes(goal, perWeek, factorOf(index));
+
   RunPlan copyWith(
           {List<int>? days,
           DateTime? from,
@@ -160,7 +230,9 @@ class RunPlan {
           int? level,
           DateTime? Function()? race,
           List<(DateTime, DateTime)>? moves,
-          Map<DateTime, bool>? eases}) =>
+          Map<DateTime, bool>? eases,
+          int? skipped,
+          List<PastDays>? pastDays}) =>
       RunPlan(
       goal: goal,
       days: days ?? this.days,
@@ -169,22 +241,47 @@ class RunPlan {
       level: level ?? this.level,
       moves: moves ?? this.moves,
       eases: eases ?? this.eases,
+      skipped: skipped ?? this.skipped,
+      pastDays: pastDays ?? this.pastDays,
       race: race == null ? this.race : race());
 
-  static ({PlanStart start, DateTime from, int first, DateTime? better}) fitTo(RunGoal goal, DateTime today,
-      {DateTime? race, List<int>? days}) {
+  RunPlan withDays(List<int> days, DateTime monday, bool Function(DateTime day) sick, bool Function(DateTime was, DateTime now) keep) =>
+      copyWith(
+          days: days,
+          pastDays: this.monday.isBefore(monday) ? addPastDays(pastDays, monday, this.days) : pastDays,
+          moves: movesForNewDays(
+              was: this.days, now: days, monday: monday, moves: moves, free: (d) => !sick(d) && _open(d), keep: keep));
+
+  bool _open(DateTime d) => !d.isBefore(from) && (race == null || d.isBefore(addDays(race!, -1)));
+
+  static int _safeFirst(RunGoal goal, int perWeek, int first, int longest) {
+    final most = math.max(longest * kRunGrowth, goal.baseKm * kSlowMinPerKm);
+    final f = kRunFactors[goal]!;
+    if (first == f.length - 1) return first;
+    var at = 0, top = 0;
+    for (var i = 0; i <= first; i++) {
+      top = math.max(top, longMinutes(goal, perWeek, f[i]));
+      if (i > 0 && top > most) return at;
+      if (i == 0 || f[i] >= f[i - 1] - .1) at = i;
+    }
+    return first;
+  }
+
+  static ({PlanStart start, DateTime from, int first, int skipped, DateTime? better}) fitTo(RunGoal goal, DateTime today,
+      {DateTime? race, List<int>? days, int? longest}) {
     final monday = runMonday(today);
     if (race == null || goal == RunGoal.first5k) {
       final left = (days ?? usualDays[3]!).where((d) => d >= today.weekday).length;
       final now = goal == RunGoal.first5k || left >= 2;
-      return (start: PlanStart.now, from: now ? today : addDays(monday, 7), first: 0, better: null);
+      return (start: PlanStart.now, from: now ? today : addDays(monday, 7), first: 0, skipped: 0, better: null);
     }
     final have = daysApart(monday, runMonday(race)) ~/ 7 + 1;
     final need = goal.weeks;
     if (have > need) {
-      return (start: PlanStart.later, from: addDays(monday, 7 * (have - need)), first: 0, better: null);
+      return (start: PlanStart.later, from: addDays(monday, 7 * (have - need)), first: 0, skipped: 0, better: null);
     }
-    final first = math.min(need - have, need - 1);
+    final late = math.min(need - have, need - 1);
+    final first = longest == null ? late : _safeFirst(goal, days?.length ?? 3, late, longest);
     return (
       start: have == need
           ? PlanStart.now
@@ -193,6 +290,7 @@ class RunPlan {
               : PlanStart.tooShort,
       from: today,
       first: first,
+      skipped: late - first,
       better: have >= goal.minWeeks ? null : addDays(race, 7 * (need - have)),
     );
   }
@@ -233,7 +331,7 @@ class RunPlan {
 
   PlannedRun runFor(RunKind kind, int index, {bool eased = false}) {
     if (beginner) return ladderRun(index);
-    final f = factors[index.clamp(0, weeks - 1)] * (eased ? 0.8 : 1);
+    final f = factorOf(index) * (eased ? 0.8 : 1);
     final easy = easyMinutes(goal, perWeek, f);
     final light = eased || restWeek(index);
     final last = index >= weeks - 1;
@@ -260,13 +358,13 @@ class RunPlan {
     if (beginner) return level;
     final at = daysApart(this.monday, monday) ~/ 7;
     if (at < 0) return null;
-    var index = first + at;
+    var place = at;
     if (race == null) {
       for (var w = 0; w < at; w++) {
-        if (_sickDays(addDays(this.monday, 7 * w), sick) >= 3) index--;
+        if (_sickDays(addDays(this.monday, 7 * w), sick) >= 3) place--;
       }
     }
-    return index >= weeks ? null : index;
+    return order.elementAtOrNull(place);
   }
 
   static int _sickDays(DateTime monday, bool Function(DateTime day) sick) =>
@@ -279,7 +377,7 @@ class RunPlan {
     final kinds = beginner ? List.filled(days.length, RunKind.walkRun) : slots[days.length]!;
     final out = <DateTime, PlannedRun>{};
     final moved = <DateTime>[];
-    for (final (i, weekday) in days.indexed) {
+    for (final (i, weekday) in daysIn(monday, days, pastDays).indexed) {
       final day = addDays(monday, weekday - 1);
       if (day.isBefore(from)) continue;
       if (race != null && !day.isBefore(addDays(race!, -1))) continue;
@@ -297,8 +395,7 @@ class RunPlan {
         break;
       }
     }
-    applyMoves(out, moves, monday,
-        (d) => !sick(d) && !d.isBefore(from) && (race == null || d.isBefore(addDays(race!, -1))));
+    applyMoves(out, moves, monday, (d) => !sick(d) && _open(d));
     for (final MapEntry(key: day, value: rest) in eases.entries) {
       final run = out[day];
       if (run == null) continue;
@@ -331,6 +428,8 @@ class RunPlan {
         if (level > 0) 'l': level,
         if (moves.isNotEmpty) 'm': movesJson(moves),
         if (eases.isNotEmpty) 'e': easesJson(eases),
+        if (skipped > 0) 'x': skipped,
+        if (pastDays.isNotEmpty) 'h': pastDaysJson(pastDays),
       };
 
   static RunPlan? fromJson(Object? raw) {
@@ -343,11 +442,14 @@ class RunPlan {
     if (goal == null || from == null || !slots.containsKey(days.length)) return null;
     final race = DateTime.tryParse('${raw['r']}');
     int read(String k, int top) => raw[k] is num ? (raw[k] as num).toInt().clamp(0, top) : 0;
+    final first = read('f', goal.weeks - 1);
     return RunPlan(
       goal: goal,
       days: days,
       from: DateTime(from.year, from.month, from.day),
-      first: read('f', goal.weeks - 1),
+      first: first,
+      skipped: goal == RunGoal.first5k ? 0 : read('x', goal.weeks - 1 - first),
+      pastDays: readPastDays(raw['h'], days.length),
       race: race == null || goal == RunGoal.first5k ? null : DateTime(race.year, race.month, race.day),
       level: read('l', kRunLadder.length - 1),
       moves: readMoves(raw['m']),
@@ -355,6 +457,11 @@ class RunPlan {
     );
   }
 }
+
+List<int> orderOf(int first, int weeks, int skipped, int tail) => [
+      for (var i = first; i < weeks - skipped - tail; i++) i,
+      for (var i = weeks - tail; i < weeks; i++) i,
+    ];
 
 List<T?> matchRuns<T>(List<DatedRun> planned, List<({DateTime day, int minutes, T run})> done) {
   final out = List<T?>.filled(planned.length, null);

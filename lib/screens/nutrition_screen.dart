@@ -51,7 +51,7 @@ import '../widgets/photo_source_sheet.dart';
 import '../widgets/plan_parts.dart' show eatStyleName, planGoalName;
 import '../widgets/quiet_button.dart';
 import '../widgets/rolling_text.dart';
-import '../widgets/run_plan_parts.dart' show plannedRunDetail, plannedRunTitle, raceName, runLength;
+import '../widgets/run_plan_parts.dart' show plannedRunDetail, plannedRunTitle, raceDayLine, raceName, runLength;
 import '../widgets/split_names.dart' show sportName;
 import '../widgets/tour_target.dart';
 import '../widgets/cutout_editor.dart';

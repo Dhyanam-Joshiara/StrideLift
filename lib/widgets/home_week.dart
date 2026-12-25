@@ -71,6 +71,8 @@ HomeWeek homeWeek() {
       if (race != null) raceName(race) else if (runLeft) t.hmRunPlan,
       if (sportLeft) t.hmSportPlan,
       if (offReason != null) dayOffLabel(offReason),
+      if (fit.nutritionBeta && fit.entriesOn(day).isNotEmpty) t.hmFoodDone,
+      if (fit.nutritionBeta && fit.waterOn(day) > 0) t.hmWaterDone,
     ];
     days.add(WeekLineDay(
       t.weekdayInitial(fit.weekdayAt(i)).toUpperCase(),
@@ -79,11 +81,9 @@ HomeWeek homeWeek() {
       run: moved && !runLeft ? DayStop.done : runLeft || sportLeft ? DayStop.planned : DayStop.none,
       runLook: race != null
           ? LookIcons.finish
-          : runLeft
-              ? null
-              : sportLeft
-                  ? [for (final id in plan.sports) if (!kRunIds.contains(id)) id == kStationSport ? LookIcons.sled : sportLook(id)].first ?? LookIcons.run
-                  : null,
+          : sportLeft
+              ? [for (final id in plan.sports) if (!kRunIds.contains(id)) id == kStationSport ? LookIcons.sled : sportLook(id)].first ?? LookIcons.run
+              : null,
     ));
   }
   final planned = liftPlans + movePlans > 0;

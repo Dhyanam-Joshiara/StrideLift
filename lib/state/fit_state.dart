@@ -1390,10 +1390,19 @@ class FitState extends FitCore
     if (rotating || plan.isRest || plan.sameWork(instead)) return null;
     final today = todayDate();
     final routines = dayPick == null && routinesOn(today).isNotEmpty;
+    final own = _ownToday;
+    final programme = dayPick == null && !routines && _runSplitOn(today) != null;
+    if (programme && programmeStarted && (own == null || own.sameWork(instead))) return null;
+    final choices = programme && own == null ? moveChoices(today) : null;
     return [for (var i = 1; i <= 6; i++) shiftDays(today, i)].where((d) {
-      if (dayOffOn(d) != null) return false;
+      if (dayOffOn(d) != null || !(choices?.contains(d) ?? true)) return false;
       return !trainsOn(d) || (!routines && routinesOn(d).isEmpty && workPlannedOn(d).sameWork(instead));
     }).firstOrNull;
+  }
+
+  SplitDay? get _ownToday {
+    final own = dayPick == null ? weekPlanOn(todayDate()) : null;
+    return own == null || own.isRest ? null : own;
   }
 
   void swapToday(SplitDay instead, {DateTime? planTo}) {
@@ -1404,7 +1413,14 @@ class FitState extends FitCore
       for (final r in routines) {
         moveRoutineDay(r.id, today, planTo);
       }
-      if (routines.isEmpty && !plan.isRest) _setDate(planTo, plan);
+      if (routines.isEmpty) {
+        final programme = dayPick == null && _runSplitOn(today) != null;
+        final own = _ownToday;
+        final move = programme && !programmeStarted && moveChoices(today).contains(planTo);
+        if (move) moveSession(today, planTo);
+        final rest = !programme || (move && own != null) ? plan : own;
+        if (rest != null && !rest.isRest) _setDate(planTo, rest);
+      }
     }
     _setDate(today, instead);
     _splitChanged();
@@ -1531,7 +1547,10 @@ class FitState extends FitCore
     final splitDays = Map.of(splitWeek);
     final dates = Map.of(splitDates);
     final moves = {for (final e in planMoves.entries) e.key: List.of(e.value)};
+    final running = runProgram, racing = racePlan;
     return () {
+      runProgram = running;
+      racePlan = racing;
       for (final id in [for (final r in routines) if (!had.contains(r.id)) r.id]) {
         deleteRoutine(id);
       }

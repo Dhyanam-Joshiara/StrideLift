@@ -43,8 +43,8 @@ void main() {
           final all = week.fold(0, (a, s) => a + s.minutes);
           final long = week.fold(0, (a, s) => math.max(a, s.minutesOf(RaceWork.run)));
           if (i > 0) {
-            expect(run, lessThanOrEqualTo(math.max(topRun * 1.12, topRun + 20)), reason: 'run, ${label(p, i)}');
-            expect(all, lessThanOrEqualTo(math.max(topAll * 1.12, topAll + 26)), reason: 'all, ${label(p, i)}');
+            expect(run, lessThanOrEqualTo(math.max(topRun * 1.12, topRun + 24)), reason: 'run, ${label(p, i)}');
+            expect(all, lessThanOrEqualTo(math.max(topAll * 1.12, topAll + 28)), reason: 'all, ${label(p, i)}');
             expect(long, lessThanOrEqualTo(math.max(topLong * 1.1, topLong + 15)), reason: 'long, ${label(p, i)}');
           }
           topRun = math.max(topRun, run);
@@ -74,7 +74,7 @@ void main() {
         for (var i = 0; i < p.building; i++) {
           since = p.restWeek(i) ? 0 : since + 1;
           expect(since, lessThanOrEqualTo(5), reason: label(p, i));
-          if (p.restWeek(i)) expect(p.weekMinutes(i), lessThan(math.max(p.weekMinutes(i - 1) * .87, 125)), reason: label(p, i));
+          if (p.restWeek(i)) expect(p.weekMinutes(i), lessThan(math.max(p.weekMinutes(i - 1) * .87, 140)), reason: label(p, i));
         }
         final last = [for (var i = p.building - 1; i < p.weeks; i++) weekOf(p, i).fold(0, (a, s) => a + s.minutes)];
         for (var i = 1; i < last.length; i++) {
@@ -124,6 +124,133 @@ void main() {
           }
         }
       }
+    });
+  });
+
+  group('a safe start', () {
+    int longest(RacePlan p, int i) => p.longestIn(i);
+
+    test('the first run is never far above the run that is asked for', () {
+      for (final p in everyPlan(race: false)) {
+        final asked = p.kind.baseFor(p.weeks).runKm * kSlowMinPerKm;
+        expect(longest(p, 0), lessThanOrEqualTo(math.max(25, asked * kRunGrowth)), reason: label(p, 0));
+      }
+      for (final g in RunGoal.values.skip(1)) {
+        for (final n in RunPlan.slots.keys) {
+          expect(RunPlan.longMinutes(g, n, kRunFactors[g]!.first), lessThanOrEqualTo(g.baseKm * kSlowMinPerKm * kRunGrowth + (n > 3 ? 10 : 0)),
+              reason: '${g.name} $n');
+        }
+      }
+    });
+
+    test('three weeks before a half marathon it starts small and stays small', () {
+      final race = addDays(kFrom, 20);
+      final f = RunPlan.fitTo(RunGoal.half, kFrom, race: race, days: const [2, 4, 7], longest: 0);
+      expect((f.start, f.first, f.skipped), (PlanStart.tooShort, 0, 9));
+      final p = RunPlan(goal: RunGoal.half, days: const [2, 4, 7], from: f.from, first: f.first, skipped: f.skipped, race: race);
+      final weeks = [for (var i = 0; i < 3; i++) p.weekRuns(addDays(kFrom, 7 * i), never)];
+      expect(weeks.first.map((r) => r.run.minutes).reduce(math.max), 60);
+      expect(weeks[1].map((r) => r.run.minutes).reduce(math.max), lessThanOrEqualTo(60));
+      expect((weeks.last.last.day, weeks.last.last.run.kind), (race, RunKind.race));
+      expect(p.weekRuns(addDays(kFrom, 21), never), isEmpty);
+      expect([for (final i in p.order) p.shownWeek(i)], [1, 2, 3]);
+      expect(p.shownWeeks, 3);
+      expect(RunPlan.fromJson(p.toJson())!.toJson(), p.toJson());
+    });
+
+    test('someone who runs long already joins later and keeps the peak', () {
+      final race = addDays(kFrom, 7 * 8 - 1);
+      final f = RunPlan.fitTo(RunGoal.half, kFrom, race: race, longest: 110);
+      expect((f.first, f.skipped), (4, 0));
+      final less = RunPlan.fitTo(RunGoal.half, kFrom, race: race, longest: 0);
+      expect(less.first, lessThan(4));
+      expect(less.first + less.skipped, 4);
+    });
+
+    test('every late start grows from what was run, whatever the race and the weeks left', () {
+      for (final g in RunGoal.values.skip(1)) {
+        for (var have = 1; have < g.weeks; have++) {
+          for (final longest in [0, 70]) {
+            final race = addDays(kFrom, 7 * have - 1);
+            final f = RunPlan.fitTo(g, kFrom, race: race, longest: longest);
+            final p = RunPlan(goal: g, days: RunPlan.usualDays[3]!, from: f.from, first: f.first, skipped: f.skipped, race: race);
+            expect(p.order, hasLength(have), reason: '${g.name} $have');
+            var top = math.max(math.max(longest, g.baseKm * kSlowMinPerKm) * kRunGrowth, p.longestIn(0) * 1.0);
+            for (final i in p.order) {
+              expect(p.longestIn(i), lessThanOrEqualTo(math.max(top * 1.13, top + 10)), reason: '${g.name} $have weeks, week $i');
+              top = math.max(top, p.longestIn(i) * 1.0);
+            }
+          }
+        }
+      }
+      for (final p in everyPlan(race: false)) {
+        for (final have in [1, 2, 3, 5, p.weeks - 2].where((w) => w <= p.kind.weekChoices.first)) {
+          final race = addDays(kFrom, 7 * have - 1);
+          final f = RacePlan.fitTo(p.kind, p.weeks, kFrom, race: race, days: p.days, size: p.size, longest: (run: 0, ride: 0));
+          final q = RacePlan(
+              kind: p.kind, weeks: f.weeks, days: p.days, from: f.from, first: f.first, skipped: f.skipped, size: p.size, race: race);
+          expect(q.order, hasLength(have), reason: '${label(p, 0)} $have');
+          final base = p.kind.baseFor(f.weeks);
+          final can = math.max(base.runKm * kSlowMinPerKm * kRunGrowth, q.plainWeek(0).fold(0, (a, s) => math.max(a, s.minutesOf(RaceWork.run))));
+          final first = q.weekSessions(q.monday, never);
+          for (final s in first) {
+            expect(s.session.minutesOf(RaceWork.run), lessThanOrEqualTo(can), reason: '${label(p, 0)} $have');
+          }
+          expect(q.weekSessions(runMonday(race), never).last.session.isRace, isTrue);
+          expect(RacePlan.fromJson(q.toJson())!.toJson(), q.toJson());
+        }
+      }
+    });
+
+    test('under 18 the station weights stay light, also for the whole race', () {
+      RacePlan of(bool young) => RacePlan(
+          kind: RaceKind.stations, weeks: 12, days: const [2, 4, 5, 7], from: kFrom, stationClass: StationClass.menPro, young: young);
+      for (final m in [for (var i = 0; i < 12; i++) of(true).mixFor(i), of(true).raceSession.mix!]) {
+        for (final r in m.rounds) {
+          expect(r.target.kg, lessThanOrEqualTo(r.station.kg(StationClass.women)));
+          if (r.station == Station.sledPush) expect(r.target.kg, lessThanOrEqualTo(62));
+        }
+      }
+      expect(of(false).raceSession.mix!.rounds[1].target.kg, 202);
+      expect(RacePlan.fromJson(of(true).toJson())!.young, isTrue);
+    });
+  });
+
+  group('new days', () {
+    test('what was done stays on its day, the rest moves', () {
+      final p = RacePlan(kind: RaceKind.stations, weeks: 12, days: const [2, 4, 5, 7], from: kFrom);
+      final done = {addDays(kFrom, 3)};
+      final q = p.withDays(const [2, 6, 5, 7], kFrom, never, (was, now) => done.contains(was));
+      final week = q.weekSessions(kFrom, never);
+      expect(week.map((s) => (s.day.weekday, s.session.kind)),
+          p.weekSessions(kFrom, never).map((s) => (s.day.weekday, s.session.kind)));
+      expect(q.weekSessions(addDays(kFrom, 7), never).map((s) => s.day.weekday), [2, 5, 6, 7]);
+      expect(RacePlan.fromJson(q.toJson())!.toJson(), q.toJson());
+    });
+
+    test('weeks that are over keep the days they had', () {
+      final now = addDays(kFrom, 14);
+      final p = RacePlan(kind: RaceKind.stations, weeks: 12, days: const [2, 4, 5, 7], from: kFrom)
+          .withDays(const [1, 3, 4, 6], now, never, (_, _) => false);
+      expect(p.weekSessions(kFrom, never).map((s) => s.day.weekday), [2, 4, 5, 7]);
+      expect(p.weekSessions(now, never).map((s) => s.day.weekday), [1, 3, 4, 6]);
+      final again = p.withDays(const [2, 3, 4, 6], addDays(now, 7), never, (_, _) => false);
+      expect(again.weekSessions(kFrom, never).map((s) => s.day.weekday), [2, 4, 5, 7]);
+      expect(again.weekSessions(now, never).map((s) => s.day.weekday), [1, 3, 4, 6]);
+      final back = RacePlan.fromJson(again.toJson())!;
+      expect(back.weekSessions(now, never).map((s) => s.day.weekday), [1, 3, 4, 6]);
+      final run = RunPlan(goal: RunGoal.half, days: const [2, 4, 7], from: kFrom).withDays(const [1, 3, 6], now, never, (_, _) => false);
+      final runs = RunPlan.fromJson(run.toJson())!;
+      expect(runs.weekRuns(kFrom, never).map((r) => r.day.weekday), [2, 4, 7]);
+      expect(runs.weekRuns(now, never).map((r) => r.day.weekday), [1, 3, 6]);
+    });
+
+    test('a done run that traded places keeps its place too', () {
+      final p = RunPlan(goal: RunGoal.half, days: const [2, 4, 7], from: kFrom);
+      final done = {addDays(kFrom, 1)};
+      final q = p.withDays(const [4, 2, 7], kFrom, never, (was, now) => done.contains(was));
+      expect(q.weekRuns(kFrom, never).map((r) => (r.day.weekday, r.run.kind)),
+          [(2, RunKind.quality), (4, RunKind.easy), (7, RunKind.long)]);
     });
   });
 

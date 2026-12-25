@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/interval_plan.dart';
 import 'package:gymmane/models/note.dart';
 import 'package:gymmane/models/race_data.dart';
 import 'package:gymmane/models/race_plan.dart';
@@ -114,6 +115,81 @@ void main() {
       fit.persistNow();
       expect(fit.raceToday!.done.every((d) => d != null), isTrue);
       expect(fit.nextSession!.day.isAfter(todayDate()), isTrue);
+    });
+
+    LoggedSession strengthDay(int ago, List<(String, String)> moves) {
+      final s = LoggedSession(atClock(shiftDays(todayDate(), -ago), 12, 0), 2400, [
+        for (final (id, muscle) in moves) LoggedExercise(id, id, muscle, [LoggedSet(8, 40), LoggedSet(8, 40)]),
+      ]);
+      fit.sessions
+        ..add(s)
+        ..sort((a, b) => a.date.compareTo(b.date));
+      fit.persistNow();
+      return s;
+    }
+
+    test('a finished strength day of a programme is not offered for another day', () {
+      fit.startRacePlan(planWith(RaceKind.stations, RaceSlot.gym));
+      expect(fit.raceToday!.session.kind, RaceDayKind.strength);
+      strengthDay(0, [('qXTaZnJ', 'quads'), ('BJ0Hz5L', 'back')]);
+      expect(fit.raceToday!.done.single, isNotNull);
+      final did = fit.workOf(fit.sessionsOn(todayDate()));
+      expect(fit.moveTarget(fit.workPlannedOn(todayDate()), did), isNull);
+      expect(fit.moveTarget(fit.workPlannedOn(todayDate()), SplitDay.rest), isNull);
+    });
+
+    test('a finished run or swim is never offered either, a part of a day that is left stays today', () {
+      fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.swimStrength));
+      log('swim', 0, 45, 1.5);
+      strengthDay(0, [('fUBheHs', 'back')]);
+      expect(fit.moveTarget(fit.workPlannedOn(todayDate()), fit.workOf(fit.sessionsOn(todayDate()))), isNull);
+      fit
+        ..resetAllData()
+        ..startRunProgram(RunPlan(goal: RunGoal.tenK, days: [
+          for (final i in [0, 2, 4]) (todayDate().weekday - 1 + i) % 7 + 1
+        ]..sort(), from: shiftDays(todayDate(), -14)));
+      log('outdoor-run', 0, 30, 5);
+      strengthDay(0, [('EIeI8Vf', 'chest')]);
+      expect(fit.moveTarget(fit.workPlannedOn(todayDate()), fit.workOf(fit.sessionsOn(todayDate()))), isNull);
+    });
+
+    test('a session never trades places with one that is done', () {
+      fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.longRun));
+      final week = fit.raceWeekView(runMonday(todayDate()))!;
+      final other = week.sessions.where((s) => s.day != todayDate()).first.day;
+      expect(fit.moveChoices(other), contains(todayDate()));
+      log('outdoor-run', 0, 60, 9);
+      expect(fit.moveChoices(other), isNot(contains(todayDate())));
+    });
+
+    test('moving an open session moves it in the programme and plans nothing twice', () {
+      final plan = planWith(RaceKind.stations, RaceSlot.gym);
+      fit.startRacePlan(plan);
+      final today = todayDate();
+      final to = fit.moveTarget(fit.workPlannedOn(today), const SplitDay(sports: ['badminton']));
+      if (to == null) {
+        expect(fit.moveChoices(today).where((d) => !fit.trainsOn(d)), isEmpty);
+        return;
+      }
+      final undo = fit.planUndo();
+      fit.swapToday(const SplitDay(sports: ['badminton']), planTo: to);
+      expect(fit.raceSessionOn(to)!.kind, RaceDayKind.strength);
+      expect(fit.raceSessionOn(today), isNull);
+      expect(fit.dayPickOn(to), isNull);
+      undo();
+      expect(fit.raceSessionOn(today)!.kind, RaceDayKind.strength);
+      expect(fit.raceSessionOn(to), isNull);
+    });
+
+    test('no leg day is suggested next to a hard programme day', () {
+      strengthDay(5, [('BJ0Hz5L', 'back')]);
+      fit.startRacePlan(planWith(RaceKind.stations, RaceSlot.easyRun));
+      expect(fit.raceSessionOn(shiftDays(todayDate(), 1))!.heavy, isTrue);
+      expect(fit.legsBusy, isTrue);
+      expect(fit.suggestedFocus.muscles, isNot(contains('quads')));
+      fit.endRacePlan();
+      expect(fit.legsBusy, isFalse);
+      expect(fit.suggestedFocus.muscles, contains('quads'));
     });
 
     test('the day in the calendar and the run page know the session', () {
@@ -342,7 +418,148 @@ void main() {
     expect(find.text(t.rpStartAnyway), findsOneWidget);
     await tapText(tester, t.rpChooseGoal('10 km'));
     expect(RaceSetupScreen.choice, const RaceChoice.run(RunGoal.tenK));
+    expect(find.text(t.fullDate(shiftDays(todayDate(), 20))), findsOneWidget, reason: 'the race day is kept');
     await close(tester);
+  });
+
+  testWidgets('starting anyway keeps the small weeks and says so', (tester) async {
+    log('outdoor-run', 3, 60, 8.2);
+    final race = shiftDays(runMonday(todayDate()), 20);
+    fit.races.add(GoalRace('r', name: '', date: race, km: 21.0975));
+    await open(tester, 393, 852, 1);
+    openRaceSetup(const RaceChoice.run(RunGoal.half));
+    await settle(tester);
+    final note = find.textContaining('There is not enough time to build up');
+    expect(note, findsOneWidget);
+    await tapText(tester, t.rpYes);
+    await tapText(tester, t.rpStartAnyway);
+    final plan = fit.runProgram!;
+    expect(plan.skipped, greaterThan(0));
+    for (final w in fit.runProgramWeeks) {
+      for (final r in w.runs) {
+        expect(r.run.minutes, lessThanOrEqualTo(66));
+      }
+    }
+    expect(fit.runProgramWeeks.last.runs.last.day, race);
+    expect(find.text(t.rpWeekOf(plan.shownWeek(plan.first), plan.shownWeeks)), findsWidgets);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
+
+  testWidgets('under 18 the stations have no classes and one calm sentence', (tester) async {
+    fit.profile
+      ..age = 16
+      ..open.remove('age');
+    await open(tester, 320, 640, 1.6);
+    openRaceSetup(const RaceChoice.race(RaceKind.stations));
+    await settle(tester);
+    expect(find.text(t.rcYoung, skipOffstage: false), findsOneWidget);
+    expect(find.text(t.rcClassMenPro, skipOffstage: false), findsNothing);
+    expect(tester.takeException(), isNull);
+    fit.startRacePlan(planWith(RaceKind.stations, RaceSlot.mix));
+    expect(fit.racePlan!.young, isTrue);
+    await close(tester);
+  });
+
+  testWidgets('a day left out says so, missed days are open, few done days get no tick', (tester) async {
+    await open(tester, 393, 852, 1);
+    fit.startRacePlan(planWith(RaceKind.stations, RaceSlot.gym));
+    fit.goRunPlan();
+    await settle(tester);
+    expect(find.bySemanticsLabel(RegExp('0 of [0-9]+ done, ${t.lookOpen}')), findsOneWidget);
+    fit.easeDay(todayDate(), rest: true);
+    await settle(tester);
+    expect(find.text(t.rcLeftOut), findsOneWidget);
+    expect(find.text(t.rcEased), findsNothing);
+    final old = fit.raceWeeks.first;
+    expect(ProgDay.race(old.sessions.first.day, old.sessions.first.session, old.done.first).state, t.rpOpen);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
+
+  testWidgets('the end of a programme is honest and kind', (tester) async {
+    await open(tester, 320, 640, 1.6);
+    final race = shiftDays(todayDate(), -8);
+    fit.startRacePlan(RacePlan(
+        kind: RaceKind.sprint, weeks: 8, days: const [2, 3, 5, 7], from: shiftDays(runMonday(race), -49), race: race));
+    fit.goRunPlan();
+    await settle(tester);
+    expect(find.text(t.rcOver), findsWidgets);
+    expect(find.text(t.rcOverNone), findsOneWidget);
+    expect(find.text(t.rcFinished), findsNothing);
+    expect(programmePlace(), t.rcOver);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
+
+  test('changing days leaves what was done alone', () {
+    fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.longRun));
+    log('outdoor-run', 0, 60, 9);
+    final before = fit.raceWeekView(runMonday(todayDate()))!;
+    expect(before.done[before.sessions.indexWhere((s) => s.day == todayDate())].single, isNotNull);
+    final days = [...fit.racePlan!.days];
+    final at = days.indexOf(todayDate().weekday);
+    final free = [for (var w = 1; w <= 7; w++) if (!days.contains(w)) w].last;
+    days[at] = free;
+    fit.setRaceDays(days);
+    final after = fit.raceWeekView(runMonday(todayDate()))!;
+    final today = after.sessions.indexWhere((s) => s.day == todayDate());
+    expect(after.sessions[today].session.kind, RaceDayKind.longRun);
+    expect(after.done[today].single, isNotNull);
+    expect(after.sessions.where((s) => s.session.kind == RaceDayKind.longRun), hasLength(1));
+    final next = fit.raceWeekView(shiftDays(runMonday(todayDate()), 7))!;
+    expect(next.sessions.singleWhere((s) => s.session.kind == RaceDayKind.longRun).day.weekday, free);
+  });
+
+  testWidgets('a finished planned run keeps the name of the plan', (tester) async {
+    fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.longRun));
+    await open(tester, 393, 852, 1);
+    final run = RunTracker.instance;
+    await run.start(RunActivity.run, title: 'x', text: 'y', plan: fit.runToday!.guide);
+    clock = clock.add(const Duration(minutes: 50));
+    fit.goRun();
+    await settle(tester);
+    run.pause();
+    await settle(tester);
+    final hold = await tester.startGesture(tester.getCenter(find.text(t.runFinish).first));
+    await tester.pump(const Duration(milliseconds: 100));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    await hold.up();
+    await settle(tester);
+    expect(fit.sessionHeading(fit.sessions.single), t.rpKindLong);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
+
+  test('station sets show metres, kilos and time', () {
+    String plain(String v) => v.replaceAll('\u00a0', ' ');
+    final r = RunResult(
+        activity: RunActivity.run,
+        start: DateTime.now().subtract(const Duration(hours: 1)),
+        end: DateTime.now(),
+        activeSec: 900,
+        indoor: true,
+        laps: const [RunLap(RunStepKind.work, 1, 300, 1000), RunLap(RunStepKind.station, 1, 181, 0), RunLap(RunStepKind.station, 2, 90, 0)],
+        stations: const [StationTarget('sled-pull', meters: 25, kg: 60), StationTarget('wall-ball', reps: 50, kg: 4)]);
+    final s = fit.saveRun(r);
+    final sled = s.exercises.firstWhere((e) => e.id == 'sled-pull');
+    expect(plain(fit.loggedSetLabel(sled.sets.single, id: sled.id, unit: true, meters: fit.stationMetersOf(s, sled, sled.sets.single))),
+        '25 m · 60 kg · 3:01');
+    expect(plain(fit.loggedSetLabel(sled.sets.single)), '60 kg · 3:01');
+    expect(plain(fit.workoutText(s)), contains('25 m · 60 kg · 3:01'));
+    expect(plain(fit.setText(LoggedSet(0, 20, sec: 45))), '20 kg · 0:45');
+  });
+
+  test('legs close to the race are mentioned, a better leg day is not the day after a big one', () {
+    fit.startRacePlan(planWith(RaceKind.sprint, RaceSlot.run, race: shiftDays(todayDate(), 2)));
+    expect(fit.legsBeforeRace, isNull);
+    fit.setSplitDay(shiftDays(todayDate(), 1).weekday, const SplitDay(muscles: ['quads', 'hamstrings', 'glutes']));
+    expect(fit.legsBeforeRace, shiftDays(todayDate(), 1));
+    fit.useSplit('');
+    fit.setSplitDay(6, const SplitDay(muscles: ['quads', 'hamstrings', 'glutes']));
+    expect(fit.betterLegDay(6, const {7}), isNot(1));
   });
 
   testWidgets('one button walks through the session, a wrong tap can be taken back, a station swapped', (tester) async {

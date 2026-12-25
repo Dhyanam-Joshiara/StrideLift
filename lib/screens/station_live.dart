@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/interval_plan.dart';
+import '../models/race_data.dart';
 import '../services/run_tracker.dart';
 import '../services/screen_awake.dart';
 import '../state/fit_state.dart';
@@ -296,7 +297,7 @@ class _StationLiveState extends State<StationLive> {
   LineStop _round(GymColors gc, StationRoundView r, int at) {
     final target = g.stations[g.steps[r.station!].rep - 1];
     final empty = target.meters == 0 && target.reps == 0 && target.sec == 0;
-    final name = empty ? stationName(target.id) : '${stationName(target.id)}, ${stationAmount(target, weight: false)}';
+    final name = empty ? stationName(target.id) : '${stationName(target.id)}, ${stationAmount(target)}';
     final ran = _took(r.run), stood = _took(r.station);
     final now = r.run == at || r.station == at;
     final lead = ran > 0 ? routeClock(ran.round()) : r.run == null ? '' : stationMeters(r.runMeters);
@@ -369,6 +370,13 @@ class _StationLiveState extends State<StationLive> {
     run.changeStation(index, picked);
   }
 
+  static bool _weighted(StationTarget s) {
+    final station = stationById(s.id), ex = fit.exerciseById(s.id);
+    if (s.kg > 0) return true;
+    if (station != null) return station.kg(StationClass.women) > 0;
+    return ex != null && !fit.isCardio(s.id) && fit.modeOf(s.id) != 'time' && !fit.isRepsOnly(s.id);
+  }
+
   Future<void> _weight() async {
     final index = _station;
     if (index == null) return;
@@ -411,7 +419,8 @@ class _StationLiveState extends State<StationLive> {
               if (!g.finished) OptionItem(t.rcSkip, icon: PhosphorIconsRegular.skipForward, onTap: () => go(run.skipPart)),
               if (_station != null) ...[
                 OptionItem(t.rcNotHereTitle, icon: PhosphorIconsRegular.swap, onTap: () => go(_swap)),
-                OptionItem(t.rcWeight, icon: PhosphorIconsRegular.barbell, onTap: () => go(_weight)),
+                if (_weighted(g.stations[_station!]))
+                  OptionItem(t.rcWeight, icon: PhosphorIconsRegular.barbell, onTap: () => go(_weight)),
               ],
               OptionItem(t.rcFinishNow,
                   icon: PhosphorIconsRegular.flagCheckered, detail: t.rcFinishNowBody, onTap: () => go(_finishNow)),

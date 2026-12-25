@@ -89,10 +89,12 @@ void main() {
     expect(kind(12), HomeExtraKind.raceDay);
   });
 
-  test('while the app asks about reminders nothing else asks', () {
+  test('while the app asks about reminders only the evening minute goes first', () {
     bench(1);
     fit.nudgeAsked = false;
     expect(kind(12), HomeExtraKind.reminders);
+    expect(kind(20), HomeExtraKind.evening);
+    fit.closeEvening(at(20));
     expect(kind(20), HomeExtraKind.reminders);
   });
 

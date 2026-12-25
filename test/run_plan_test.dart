@@ -239,7 +239,9 @@ void main() {
       fit.startRunProgram(RunPlan(goal: RunGoal.tenK, days: const [2, 4, 7], from: at.from, first: at.first, race: race));
       final r = fit.races.single;
       fit.saveRace(GoalRace(r.id, name: 'City', date: shiftDays(race, -14), km: 10));
-      expect((fit.runProgram!.race, fit.runProgram!.first), (shiftDays(race, -14), 2));
+      expect(fit.runProgram!.race, shiftDays(race, -14));
+      expect((fit.runProgram!.first, fit.runProgram!.skipped), (0, 2), reason: 'nothing was run yet, so the start stays small');
+      expect(fit.runProgramWeeks.last.runs.last.day, shiftDays(race, -14));
     });
   });
 

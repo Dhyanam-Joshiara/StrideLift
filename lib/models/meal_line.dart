@@ -8,7 +8,7 @@ const kLineMaxItems = 30;
 const kLineChoices = 200;
 const kLineGramsFrom = 20;
 
-enum LineUnit { g, kg, ml, litre, piece, slice, cup, glass, bowl, plate, spoon, tsp, tbsp, handful, pinch, scoop, packet }
+enum LineUnit { g, kg, ml, litre, piece, slice, cup, glass, bowl, plate, spoon, tsp, tbsp, handful, pinch, scoop, packet, peg }
 
 class LineItem {
   const LineItem(this.text, {this.number, this.unit, this.size = 1, this.meal, this.rough = false});
@@ -52,6 +52,7 @@ const _units = {
   'handful': LineUnit.handful, 'handfuls': LineUnit.handful, 'mutthi': LineUnit.handful, 'muthi': LineUnit.handful,
   'pinch': LineUnit.pinch, 'pinches': LineUnit.pinch, 'chutki': LineUnit.pinch,
   'scoop': LineUnit.scoop, 'scoops': LineUnit.scoop,
+  'peg': LineUnit.peg, 'pegs': LineUnit.peg,
   'packet': LineUnit.packet, 'packets': LineUnit.packet, 'pkt': LineUnit.packet,
 };
 
@@ -803,7 +804,7 @@ class LineBook {
       LineUnit.slice => kind == PortionKind.slice,
       LineUnit.spoon || LineUnit.tbsp || LineUnit.tsp => kind == PortionKind.tbsp || kind == PortionKind.tsp,
       LineUnit.bowl => kind == PortionKind.bowl,
-      LineUnit.glass => kind == PortionKind.glass,
+      LineUnit.glass || LineUnit.peg => kind == PortionKind.glass,
       LineUnit.cup => kind == PortionKind.cup || kind == PortionKind.glass,
       LineUnit.piece => kind == PortionKind.unit || kind == PortionKind.slice,
       _ => true,
@@ -1221,6 +1222,9 @@ LineAmount foodAmount(FoodItem f, LineItem item, {({double count, bool grams})? 
     case LineUnit.kg || LineUnit.litre:
       return f.byWeight ? weight(many * 1000) : counted(1, rough: true);
     default:
+  }
+  if (unit == LineUnit.peg && f.byWeight) {
+    return weight((n ?? 1) * (item.size > 1 ? 60 : 30), rough: item.size == 1 || !f.liquid);
   }
   if (!f.byWeight) {
     final same = n == null && unit == null && usual != null && !usual.grams;

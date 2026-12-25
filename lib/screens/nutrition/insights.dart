@@ -87,12 +87,12 @@ class InsightCard extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(first.title,
-                    maxLines: 2,
+                    maxLines: lookBig(context) ? 3 : 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 3),
                 Text(first.body,
-                    maxLines: 3,
+                    maxLines: lookBig(context) ? 3 : 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
               ]),

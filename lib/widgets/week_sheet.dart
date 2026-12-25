@@ -173,7 +173,7 @@ Future<void> showWeekSheet(BuildContext context, {DateTime? from, VoidCallback? 
           for (final p in planned) _row(gc, p.$1, p.$2, null),
         ],
         const SizedBox(height: 18),
-        if (rows.isNotEmpty) PrimaryButton(
+        if (week.workouts > 0 || week.foodDays > 0) PrimaryButton(
           label: t.chShare,
           onTap: onShare ?? () => unawaited(SharePlus.instance.share(ShareParams(text: weekShareText(week)))),
         ),

@@ -585,7 +585,7 @@ class _PlanEditorState extends State<_PlanEditor> {
         const SizedBox(width: 6),
         Expanded(child: _kicker(gc, mealName(slot.meal))),
         if (plan.itemsOf(slot.meal).isNotEmpty)
-          Text(fit.energyOfMacros(plan.itemsOf(slot.meal).fold(Macros.zero, (s, e) => s + e.total)),
+          Text(fit.energyOfFoods(plan.itemsOf(slot.meal)),
               style: AppTheme.f(12, weight: FontWeight.w800, color: gc.textSecondary)),
       ]),
       const SizedBox(height: 8),
