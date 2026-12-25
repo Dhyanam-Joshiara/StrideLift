@@ -543,6 +543,7 @@ class _PlanStepsState extends State<PlanSteps> {
           (HealthFact.diabetes, t.epFactDiabetes),
           (HealthFact.kidney, t.epFactKidney),
           (HealthFact.heart, t.epFactHeart),
+          (HealthFact.pressure, t.epFactPressure),
         ])
           OptionItem(name, selected: _facts.contains(f), onTap: () => toggle(f)),
       ]),

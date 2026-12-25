@@ -56,9 +56,10 @@ These four steps are the app's own choice. They sit inside the ranges the Instit
 | An eating disorder, now or in the past | No cut and no plan numbers. Habits, and an offer to hide calories and weight in the whole app. See [hidden numbers](#hidden-numbers) |
 | BMI under 18.5 | Never a cut. Hold or gain |
 | Prefer not to say, or no answer | Never a cut. Hold, or a gentle gain |
-| Diabetes, kidney or heart disease | Only the gentle option, and "talk with your doctor first" |
+| Diabetes, kidney or heart disease, high blood pressure or regular medicines | Only the gentle option, and "talk with your doctor first" |
 | Kidney disease | Protein at most 0.8 g per kg, no protein ideas |
 | Kidney or heart disease | The water goal is not changed |
+| High blood pressure or regular medicines | Water and protein are worked out as for everyone. The doctor is also asked about before a hard race programme |
 | BMI under 20 | Only gentle loss |
 | 65 or older | No fast option, and a note on muscle |
 
@@ -67,6 +68,8 @@ These four steps are the app's own choice. They sit inside the ranges the Instit
 - A habits plan also clears the weight goal and lifts a lower calorie goal to what the body uses.
 - The older "Suggest from my profile" button follows the same rules: no cut under 18, under BMI 18.5, or after a health answer that rules it out.
 - The goals sheet and the weight goal field can still be edited freely. The app does not lock people out of their own numbers.
+
+**High blood pressure or regular medicines** is one answer on purpose: the app does not ask which medicine. The NHS says that people with a medical condition should talk to a GP or healthcare professional before they change their lifestyle, and names losing weight, eating well and moving as helpful for high blood pressure. So the plan stays gentle and points to the doctor, but does not forbid anything. The NHS pages give no other amount of water or protein for this group, so the app does not invent one. Some medicines do change how much a person should drink, which is why the note says to ask about them. This answer does not hold back weight hints or missions, as "Heart disease" does. An older version of the app that does not know this answer reads it as "Prefer not to say", which never suggests a cut.
 
 **Where the answers live.** Health answers are kept in a separate note on the phone. They are not in backups, exports or server sync. They can be deleted on the plan page, and resetting the app removes them. A backup does hold the plan itself, including that it is a habits plan, but not why. After restoring on a new phone the app does not suggest eating less until the question is answered again.
 
@@ -125,7 +128,7 @@ Skipping counts as a sport when it is logged on its own. Inside a workout it sta
 - Real needs differ between people with the same numbers, often by 10 percent or more.
 - Weight jumps with salt, water, the menstrual cycle, travel and a new training plan. Two weeks can still mislead.
 - Food logs are often too low. The app cannot see what was not logged.
-- Medicines, thyroid problems, menopause, allergies and other conditions are not asked about.
+- Which medicines you take, thyroid problems, menopause, allergies and other conditions are not asked about.
 - BMI says little about very muscular people, and health risk can start at a lower BMI for many people of South Asian origin. The app uses 18.5 for everyone and gives no upper judgement.
 - The formulas were made for adults. Very small, very tall and very old people are less well covered.
 - Protein ideas follow the eating style, not allergies. Portions and values are guides.
@@ -140,6 +143,7 @@ Skipping counts as a sport when it is logged on its own. Inside a workout it sta
 - Garthe and others, 2011, and Helms, Aragon and Fitschen, 2014: slower loss of about 0.5 to 1 percent a week protects muscle.
 - Morton and others, 2018, British Journal of Sports Medicine, and the International Society of Sports Nutrition position stand on protein, 2017: 1.4 to 2.0 g per kg, little extra gain above about 1.6.
 - KDIGO guideline for chronic kidney disease, 2024: 0.8 g protein per kg.
+- NHS, [Lose weight](https://www.nhs.uk/better-health/lose-weight/) ("When to speak to a GP or healthcare professional"), [High blood pressure](https://www.nhs.uk/conditions/high-blood-pressure/) and [Physical activity guidelines for adults](https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/), read on 25 December 2026: people with a medical condition should speak to a GP before they change how they eat or train.
 - World Health Organization: BMI under 18.5 as underweight. WHO expert consultation, 2004, The Lancet: BMI in Asian populations.
 
 The gain speeds, the older-adult rule, the 25 percent cap, the 90 percent of rest floor and the step sizes are careful choices of this app in line with common practice, not values copied from one study.

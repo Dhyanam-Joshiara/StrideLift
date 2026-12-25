@@ -19,7 +19,7 @@ enum EatStyle { anything, vegetarian, eggs, vegan, jain }
 
 enum PlanPace { gentle, steady, faster }
 
-enum HealthFact { pregnant, eating, diabetes, kidney, heart }
+enum HealthFact { pregnant, eating, diabetes, kidney, heart, pressure }
 
 enum PlanNote {
   minor,
@@ -30,6 +30,7 @@ enum PlanNote {
   diabetes,
   kidney,
   heart,
+  pressure,
   older,
   lowRoom,
   atFloor,
@@ -105,14 +106,22 @@ class PlanSafety {
 
   bool has(HealthFact f) => facts.contains(f);
 
-  Map<String, dynamic> toJson() => {'said': said, 'facts': [for (final f in facts) f.name]};
+  Map<String, dynamic> toJson() {
+    final known = facts.where((f) => f != HealthFact.pressure);
+    return {
+      'said': said,
+      'facts': [for (final f in known.isEmpty ? facts : known) f.name],
+      if (known.isNotEmpty && has(HealthFact.pressure)) 'more': [HealthFact.pressure.name],
+    };
+  }
 
   static PlanSafety? fromJson(Object? raw) {
     if (raw is! Map || raw['said'] is! bool) return null;
     if (raw['said'] == false) return const PlanSafety.unsaid();
     final list = raw['facts'];
     if (list is! List) return null;
-    final facts = [for (final v in list) _byName(HealthFact.values, v)];
+    final more = raw['more'];
+    final facts = [for (final v in [...list, if (more is List) ...more]) _byName(HealthFact.values, v)];
     return facts.contains(null) ? const PlanSafety.unsaid() : PlanSafety(facts.nonNulls.toSet());
   }
 }
@@ -215,7 +224,9 @@ class EnergyInput {
   bool get mayCut =>
       age >= adultAge && bmi >= lowBmi && safety.said && !safety.has(HealthFact.pregnant) && !safety.has(HealthFact.eating);
 
-  bool get _medical => safety.has(HealthFact.diabetes) || safety.has(HealthFact.kidney) || safety.has(HealthFact.heart);
+  static const gentleFacts = {HealthFact.diabetes, HealthFact.kidney, HealthFact.heart, HealthFact.pressure};
+
+  bool get _medical => gentleFacts.any(safety.has);
 
   bool get _nearLow => weightKg - lowestTarget(heightCm) < 0.5;
 
@@ -398,6 +409,7 @@ class EnergyInput {
       if (safety.has(HealthFact.diabetes)) PlanNote.diabetes,
       if (safety.has(HealthFact.kidney)) PlanNote.kidney,
       if (safety.has(HealthFact.heart)) PlanNote.heart,
+      if (safety.has(HealthFact.pressure)) PlanNote.pressure,
       if (age >= olderAge && !habitsOnly) PlanNote.older,
       if (!habitsOnly) ...[
         if (goal == PlanGoal.lose && mayCut && _nearLow) PlanNote.lowRoom,
