@@ -15428,6 +15428,464 @@ class AppLocalizationsNl extends AppLocalizations {
   String get runRecording => 'Recording';
 
   @override
+  String get rbFree => 'Free run';
+
+  @override
+  String get rbFreeBody => 'Go as far as you like.';
+
+  @override
+  String get rbWalkBody => 'Any distance counts.';
+
+  @override
+  String get rbScreen => 'Works with the screen off';
+
+  @override
+  String get rbStays => 'Your route stays on your phone.';
+
+  @override
+  String get rbVoiceHint => 'Says each kilometre and how far you are ahead';
+
+  @override
+  String get rbVoiceHintMi => 'Says each mile and how far you are ahead';
+
+  @override
+  String rlKm(String n) {
+    return 'km $n';
+  }
+
+  @override
+  String rlMile(String n) {
+    return 'mile $n';
+  }
+
+  @override
+  String rlRange(String a, String b) {
+    return '$a to $b';
+  }
+
+  @override
+  String get rlHere => 'You are here';
+
+  @override
+  String get rlFastest => 'fastest';
+
+  @override
+  String rlFaster(String pace) {
+    return '$pace, faster';
+  }
+
+  @override
+  String rlSlower(String pace) {
+    return '$pace, slower';
+  }
+
+  @override
+  String rlPerKm(String time) {
+    return '$time per km';
+  }
+
+  @override
+  String rlPerMile(String time) {
+    return '$time per mile';
+  }
+
+  @override
+  String rlNext(String stop, String left) {
+    return 'Next stop $stop, in $left';
+  }
+
+  @override
+  String rlNextShort(String stop, String left) {
+    return '$stop in $left';
+  }
+
+  @override
+  String get rlFinish => 'Finish';
+
+  @override
+  String rlFinishAt(String size) {
+    return 'Finish, $size';
+  }
+
+  @override
+  String rlFinishIn(String left) {
+    return 'Finish in $left';
+  }
+
+  @override
+  String get rlFinished => 'You reached the finish';
+
+  @override
+  String rlAbout(String value) {
+    return 'about $value';
+  }
+
+  @override
+  String get rlEveryKm => 'Every kilometre';
+
+  @override
+  String get rlEveryMile => 'Every mile';
+
+  @override
+  String rlEveryFew(String size) {
+    return 'Every $size';
+  }
+
+  @override
+  String get rlSteps => 'Step by step';
+
+  @override
+  String rlStepsRange(int a, int b) {
+    return 'Steps $a to $b';
+  }
+
+  @override
+  String get rlRoute => 'Route';
+
+  @override
+  String get rlShowRoute => 'Show the route instead';
+
+  @override
+  String get rlShowKm => 'Kilometres';
+
+  @override
+  String get rlShowMiles => 'Miles';
+
+  @override
+  String get rlShowSteps => 'Steps';
+
+  @override
+  String get rlShowLine => 'Show the line instead';
+
+  @override
+  String get rlRouteEmpty => 'Your route appears here as soon as GPS is ready.';
+
+  @override
+  String get rlNow => 'Now';
+
+  @override
+  String get rlAverage => 'Average';
+
+  @override
+  String get rlAverageShort => 'Avg.';
+
+  @override
+  String rlUnitNow(String unit) {
+    return '$unit now';
+  }
+
+  @override
+  String rlUnitAverage(String unit) {
+    return '$unit average';
+  }
+
+  @override
+  String rlUnitAverageShort(String unit) {
+    return '$unit avg.';
+  }
+
+  @override
+  String get rlHold => 'Hold';
+
+  @override
+  String get rlLabel => 'Your run, stop by stop';
+
+  @override
+  String rdFaster(String size, String time, String day) {
+    return 'First $size $time faster than $day';
+  }
+
+  @override
+  String rdLevel(String size, String day) {
+    return 'First $size as fast as $day';
+  }
+
+  @override
+  String rdAt(String time) {
+    return 'Finished at $time';
+  }
+
+  @override
+  String get rdBars => 'Longer bar, faster kilometre';
+
+  @override
+  String get rdBarsMile => 'Longer bar, faster mile';
+
+  @override
+  String get rdBarsPart => 'Longer bar, faster part';
+
+  @override
+  String rdAll(int n) {
+    return 'All $n stops';
+  }
+
+  @override
+  String rdAllKm(int n) {
+    return 'All $n kilometres';
+  }
+
+  @override
+  String rdAllMiles(int n) {
+    return 'All $n miles';
+  }
+
+  @override
+  String rdBest(String size, String time) {
+    return 'New best: $size in $time';
+  }
+
+  @override
+  String rdBestGap(String time, String date) {
+    return '$time faster than on $date';
+  }
+
+  @override
+  String rdLongest(String size) {
+    return 'Your longest so far: $size';
+  }
+
+  @override
+  String rdLongestGap(String size, String date) {
+    return '$size more than on $date';
+  }
+
+  @override
+  String get rdClimbed => 'Climbed';
+
+  @override
+  String get rdHeart => 'Heart rate';
+
+  @override
+  String get rdEarlier => 'All times you did this';
+
+  @override
+  String rdFastestSaid(String stop) {
+    return '$stop, the fastest';
+  }
+
+  @override
+  String get rdNoDistance => 'No distance was recorded, only the time.';
+
+  @override
+  String get pgWeek => 'Km a week';
+
+  @override
+  String get pgWeekMi => 'Miles a week';
+
+  @override
+  String get pgLifted => 'Lifted';
+
+  @override
+  String get pgCapDistance => 'Your fastest time in each month';
+
+  @override
+  String get pgCapDistanceWeek => 'Your fastest time in each week';
+
+  @override
+  String get pgCapWeek => 'Always 7 days together';
+
+  @override
+  String get pgCapLift => 'Best single lift in each month, our estimate';
+
+  @override
+  String get pgCapLiftWeek => 'Best single lift in each week, our estimate';
+
+  @override
+  String get pgCapReps => 'Most reps in one set, each month';
+
+  @override
+  String get pgCapRepsWeek => 'Most reps in one set, each week';
+
+  @override
+  String get pgCapLifted => 'Always about 30 days together';
+
+  @override
+  String get pgStart => 'Your line starts here';
+
+  @override
+  String pgIn(String month) {
+    return 'than in $month';
+  }
+
+  @override
+  String pgAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'than $n weeks ago',
+      one: 'than last week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgFaster(String distance, String time, String than) {
+    return 'Your $distance is $time faster $than';
+  }
+
+  @override
+  String pgStronger(String exercise, String weight, String than) {
+    return '$exercise: $weight stronger $than';
+  }
+
+  @override
+  String pgMoreReps(String exercise, int n, String than) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$exercise: $n reps more $than',
+      one: '$exercise: 1 rep more $than',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgRan(String distance) {
+    return 'You ran $distance in the last 7 days';
+  }
+
+  @override
+  String pgMoved(String distance) {
+    return 'You covered $distance in the last 7 days';
+  }
+
+  @override
+  String pgMost(String distance) {
+    return '$distance in 7 days, your most in 6 weeks';
+  }
+
+  @override
+  String pgLiftedNews(String weight) {
+    return 'You lifted $weight in the last month';
+  }
+
+  @override
+  String pgLiftedMost(String weight) {
+    return '$weight in a month, your most in half a year';
+  }
+
+  @override
+  String pgDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You trained on $n days in the last 30',
+      one: 'You trained on 1 day in the last 30',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgBack(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n workouts are behind you. An easy one is enough to go on.',
+      one: '1 workout is behind you. An easy one is enough to go on.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgFirst(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Your first $n workouts are in',
+      one: 'Your first workout is in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgFood(int n) {
+    return 'You logged your food on $n of the last 14 days';
+  }
+
+  @override
+  String get pgNone => 'Your line starts with your first workout or run';
+
+  @override
+  String pgGoal(String value) {
+    return 'Goal $value';
+  }
+
+  @override
+  String get pgGoalSet => 'Set a goal';
+
+  @override
+  String get pgGoalClose => 'You are close';
+
+  @override
+  String pgGoalWeeks(int low, int high) {
+    return 'in $low to $high weeks';
+  }
+
+  @override
+  String pgGoalWeek(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'in $n weeks or more',
+      one: 'in 1 week or more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgSaid(String what, String first, String from, String last, String to) {
+    return '$what. $first in $from, $last in $to.';
+  }
+
+  @override
+  String pgSaidOne(String what, String last, String to) {
+    return '$what. $last in $to.';
+  }
+
+  @override
+  String pgNewest(String day) {
+    return 'New best on $day';
+  }
+
+  @override
+  String get pgNewestToday => 'New best today';
+
+  @override
+  String rlAgainst(String size, String time) {
+    return '$size in $time';
+  }
+
+  @override
+  String get pgFirstLap => 'Your first week';
+
+  @override
+  String get pgNextLap => 'Your next lap starts with one workout';
+
+  @override
+  String pgRow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weeks in a row',
+      one: '1 week in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgThisWeek(int n, int goal) {
+    return 'this week $n of $goal';
+  }
+
+  @override
+  String get pgIn30 => 'in 30 days';
+
+  @override
+  String pgIn30Before(String weight) {
+    return 'in 30 days, $weight in the 30 days before';
+  }
+
+  @override
   String get runRecovered => 'We saved your activity. Resume it or finish it now.';
 
   @override

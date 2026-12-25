@@ -26474,6 +26474,630 @@ abstract class AppLocalizations {
   /// **'Recording'**
   String get runRecording;
 
+  /// No description provided for @rbFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free run'**
+  String get rbFree;
+
+  /// No description provided for @rbFreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Go as far as you like.'**
+  String get rbFreeBody;
+
+  /// No description provided for @rbWalkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Any distance counts.'**
+  String get rbWalkBody;
+
+  /// No description provided for @rbScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Works with the screen off'**
+  String get rbScreen;
+
+  /// No description provided for @rbStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your route stays on your phone.'**
+  String get rbStays;
+
+  /// No description provided for @rbVoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Says each kilometre and how far you are ahead'**
+  String get rbVoiceHint;
+
+  /// No description provided for @rbVoiceHintMi.
+  ///
+  /// In en, this message translates to:
+  /// **'Says each mile and how far you are ahead'**
+  String get rbVoiceHintMi;
+
+  /// No description provided for @rlKm.
+  ///
+  /// In en, this message translates to:
+  /// **'km {n}'**
+  String rlKm(String n);
+
+  /// No description provided for @rlMile.
+  ///
+  /// In en, this message translates to:
+  /// **'mile {n}'**
+  String rlMile(String n);
+
+  /// No description provided for @rlRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} to {b}'**
+  String rlRange(String a, String b);
+
+  /// No description provided for @rlHere.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get rlHere;
+
+  /// No description provided for @rlFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'fastest'**
+  String get rlFastest;
+
+  /// No description provided for @rlFaster.
+  ///
+  /// In en, this message translates to:
+  /// **'{pace}, faster'**
+  String rlFaster(String pace);
+
+  /// No description provided for @rlSlower.
+  ///
+  /// In en, this message translates to:
+  /// **'{pace}, slower'**
+  String rlSlower(String pace);
+
+  /// No description provided for @rlPerKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} per km'**
+  String rlPerKm(String time);
+
+  /// No description provided for @rlPerMile.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} per mile'**
+  String rlPerMile(String time);
+
+  /// No description provided for @rlNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop {stop}, in {left}'**
+  String rlNext(String stop, String left);
+
+  /// No description provided for @rlNextShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{stop} in {left}'**
+  String rlNextShort(String stop, String left);
+
+  /// No description provided for @rlFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get rlFinish;
+
+  /// No description provided for @rlFinishAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish, {size}'**
+  String rlFinishAt(String size);
+
+  /// No description provided for @rlFinishIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in {left}'**
+  String rlFinishIn(String left);
+
+  /// No description provided for @rlFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the finish'**
+  String get rlFinished;
+
+  /// No description provided for @rlAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'about {value}'**
+  String rlAbout(String value);
+
+  /// No description provided for @rlEveryKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Every kilometre'**
+  String get rlEveryKm;
+
+  /// No description provided for @rlEveryMile.
+  ///
+  /// In en, this message translates to:
+  /// **'Every mile'**
+  String get rlEveryMile;
+
+  /// No description provided for @rlEveryFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {size}'**
+  String rlEveryFew(String size);
+
+  /// No description provided for @rlSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Step by step'**
+  String get rlSteps;
+
+  /// No description provided for @rlStepsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps {a} to {b}'**
+  String rlStepsRange(int a, int b);
+
+  /// No description provided for @rlRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get rlRoute;
+
+  /// No description provided for @rlShowRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the route instead'**
+  String get rlShowRoute;
+
+  /// No description provided for @rlShowKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Kilometres'**
+  String get rlShowKm;
+
+  /// No description provided for @rlShowMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles'**
+  String get rlShowMiles;
+
+  /// No description provided for @rlShowSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get rlShowSteps;
+
+  /// No description provided for @rlShowLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the line instead'**
+  String get rlShowLine;
+
+  /// No description provided for @rlRouteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your route appears here as soon as GPS is ready.'**
+  String get rlRouteEmpty;
+
+  /// No description provided for @rlNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get rlNow;
+
+  /// No description provided for @rlAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get rlAverage;
+
+  /// No description provided for @rlAverageShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg.'**
+  String get rlAverageShort;
+
+  /// No description provided for @rlUnitNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} now'**
+  String rlUnitNow(String unit);
+
+  /// No description provided for @rlUnitAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} average'**
+  String rlUnitAverage(String unit);
+
+  /// No description provided for @rlUnitAverageShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} avg.'**
+  String rlUnitAverageShort(String unit);
+
+  /// No description provided for @rlHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get rlHold;
+
+  /// No description provided for @rlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your run, stop by stop'**
+  String get rlLabel;
+
+  /// No description provided for @rdFaster.
+  ///
+  /// In en, this message translates to:
+  /// **'First {size} {time} faster than {day}'**
+  String rdFaster(String size, String time, String day);
+
+  /// No description provided for @rdLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'First {size} as fast as {day}'**
+  String rdLevel(String size, String day);
+
+  /// No description provided for @rdAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished at {time}'**
+  String rdAt(String time);
+
+  /// No description provided for @rdBars.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer bar, faster kilometre'**
+  String get rdBars;
+
+  /// No description provided for @rdBarsMile.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer bar, faster mile'**
+  String get rdBarsMile;
+
+  /// No description provided for @rdBarsPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer bar, faster part'**
+  String get rdBarsPart;
+
+  /// No description provided for @rdAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} stops'**
+  String rdAll(int n);
+
+  /// No description provided for @rdAllKm.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} kilometres'**
+  String rdAllKm(int n);
+
+  /// No description provided for @rdAllMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} miles'**
+  String rdAllMiles(int n);
+
+  /// No description provided for @rdBest.
+  ///
+  /// In en, this message translates to:
+  /// **'New best: {size} in {time}'**
+  String rdBest(String size, String time);
+
+  /// No description provided for @rdBestGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} faster than on {date}'**
+  String rdBestGap(String time, String date);
+
+  /// No description provided for @rdLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your longest so far: {size}'**
+  String rdLongest(String size);
+
+  /// No description provided for @rdLongestGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} more than on {date}'**
+  String rdLongestGap(String size, String date);
+
+  /// No description provided for @rdClimbed.
+  ///
+  /// In en, this message translates to:
+  /// **'Climbed'**
+  String get rdClimbed;
+
+  /// No description provided for @rdHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate'**
+  String get rdHeart;
+
+  /// No description provided for @rdEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'All times you did this'**
+  String get rdEarlier;
+
+  /// No description provided for @rdFastestSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{stop}, the fastest'**
+  String rdFastestSaid(String stop);
+
+  /// No description provided for @rdNoDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'No distance was recorded, only the time.'**
+  String get rdNoDistance;
+
+  /// No description provided for @pgWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Km a week'**
+  String get pgWeek;
+
+  /// No description provided for @pgWeekMi.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles a week'**
+  String get pgWeekMi;
+
+  /// No description provided for @pgLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted'**
+  String get pgLifted;
+
+  /// No description provided for @pgCapDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fastest time in each month'**
+  String get pgCapDistance;
+
+  /// No description provided for @pgCapDistanceWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fastest time in each week'**
+  String get pgCapDistanceWeek;
+
+  /// No description provided for @pgCapWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Always 7 days together'**
+  String get pgCapWeek;
+
+  /// No description provided for @pgCapLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Best single lift in each month, our estimate'**
+  String get pgCapLift;
+
+  /// No description provided for @pgCapLiftWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Best single lift in each week, our estimate'**
+  String get pgCapLiftWeek;
+
+  /// No description provided for @pgCapReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Most reps in one set, each month'**
+  String get pgCapReps;
+
+  /// No description provided for @pgCapRepsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Most reps in one set, each week'**
+  String get pgCapRepsWeek;
+
+  /// No description provided for @pgCapLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'Always about 30 days together'**
+  String get pgCapLifted;
+
+  /// No description provided for @pgStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your line starts here'**
+  String get pgStart;
+
+  /// No description provided for @pgIn.
+  ///
+  /// In en, this message translates to:
+  /// **'than in {month}'**
+  String pgIn(String month);
+
+  /// No description provided for @pgAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{than last week} other{than {n} weeks ago}}'**
+  String pgAgo(int n);
+
+  /// No description provided for @pgFaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {distance} is {time} faster {than}'**
+  String pgFaster(String distance, String time, String than);
+
+  /// No description provided for @pgStronger.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise}: {weight} stronger {than}'**
+  String pgStronger(String exercise, String weight, String than);
+
+  /// No description provided for @pgMoreReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{{exercise}: 1 rep more {than}} other{{exercise}: {n} reps more {than}}}'**
+  String pgMoreReps(String exercise, int n, String than);
+
+  /// No description provided for @pgRan.
+  ///
+  /// In en, this message translates to:
+  /// **'You ran {distance} in the last 7 days'**
+  String pgRan(String distance);
+
+  /// No description provided for @pgMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'You covered {distance} in the last 7 days'**
+  String pgMoved(String distance);
+
+  /// No description provided for @pgMost.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} in 7 days, your most in 6 weeks'**
+  String pgMost(String distance);
+
+  /// No description provided for @pgLiftedNews.
+  ///
+  /// In en, this message translates to:
+  /// **'You lifted {weight} in the last month'**
+  String pgLiftedNews(String weight);
+
+  /// No description provided for @pgLiftedMost.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight} in a month, your most in half a year'**
+  String pgLiftedMost(String weight);
+
+  /// No description provided for @pgDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{You trained on 1 day in the last 30} other{You trained on {n} days in the last 30}}'**
+  String pgDays(int n);
+
+  /// No description provided for @pgBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 workout is behind you. An easy one is enough to go on.} other{{n} workouts are behind you. An easy one is enough to go on.}}'**
+  String pgBack(int n);
+
+  /// No description provided for @pgFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Your first workout is in} other{Your first {n} workouts are in}}'**
+  String pgFirst(int n);
+
+  /// No description provided for @pgFood.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged your food on {n} of the last 14 days'**
+  String pgFood(int n);
+
+  /// No description provided for @pgNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your line starts with your first workout or run'**
+  String get pgNone;
+
+  /// No description provided for @pgGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal {value}'**
+  String pgGoal(String value);
+
+  /// No description provided for @pgGoalSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a goal'**
+  String get pgGoalSet;
+
+  /// No description provided for @pgGoalClose.
+  ///
+  /// In en, this message translates to:
+  /// **'You are close'**
+  String get pgGoalClose;
+
+  /// No description provided for @pgGoalWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'in {low} to {high} weeks'**
+  String pgGoalWeeks(int low, int high);
+
+  /// No description provided for @pgGoalWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{in 1 week or more} other{in {n} weeks or more}}'**
+  String pgGoalWeek(int n);
+
+  /// No description provided for @pgSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}. {first} in {from}, {last} in {to}.'**
+  String pgSaid(String what, String first, String from, String last, String to);
+
+  /// No description provided for @pgSaidOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}. {last} in {to}.'**
+  String pgSaidOne(String what, String last, String to);
+
+  /// No description provided for @pgNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'New best on {day}'**
+  String pgNewest(String day);
+
+  /// No description provided for @pgNewestToday.
+  ///
+  /// In en, this message translates to:
+  /// **'New best today'**
+  String get pgNewestToday;
+
+  /// No description provided for @rlAgainst.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} in {time}'**
+  String rlAgainst(String size, String time);
+
+  /// No description provided for @pgFirstLap.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first week'**
+  String get pgFirstLap;
+
+  /// No description provided for @pgNextLap.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next lap starts with one workout'**
+  String get pgNextLap;
+
+  /// No description provided for @pgRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 week in a row} other{{n} weeks in a row}}'**
+  String pgRow(int n);
+
+  /// No description provided for @pgThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'this week {n} of {goal}'**
+  String pgThisWeek(int n, int goal);
+
+  /// No description provided for @pgIn30.
+  ///
+  /// In en, this message translates to:
+  /// **'in 30 days'**
+  String get pgIn30;
+
+  /// No description provided for @pgIn30Before.
+  ///
+  /// In en, this message translates to:
+  /// **'in 30 days, {weight} in the 30 days before'**
+  String pgIn30Before(String weight);
+
   /// No description provided for @runRecovered.
   ///
   /// In en, this message translates to:
