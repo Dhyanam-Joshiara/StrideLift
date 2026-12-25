@@ -93,7 +93,7 @@ class WorkoutHead extends StatelessWidget {
           child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 48), child: Row(children: children)),
         );
     if (locked) {
-      return box([Flexible(child: unlock), const Spacer(), _bpm(), const SizedBox(width: 10), clock]);
+      return box([Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: unlock)), const SizedBox(width: 10), _bpm(), const SizedBox(width: 10), clock]);
     }
     final leave = GroundButton(tone: _tone, label: t.stepOutOfWorkout, icon: PhosphorIconsBold.caretDown, onTap: fit.stepOutOfSession);
     final menu = GroundButton(tone: _tone, label: t.workoutMenu, icon: PhosphorIconsBold.dotsThree, onTap: onMenu);

@@ -170,7 +170,7 @@ class SessionScreen extends StatelessWidget {
     final cells = locked ? const <Widget>[] : _topCells(context, s, warm);
     return [
       if (fit.idleAsking) ...[_side(context, _idleCard(gc)), SizedBox(height: 12)],
-      if (s.deload) ...[_side(context, _deloadNote(gc)), const SizedBox(height: 12)],
+      if (s.deload) ...[_guard(locked, _side(context, _deloadNote(gc))), const SizedBox(height: 12)],
       if (cells.isNotEmpty) ...[_side(context, Row(children: cells)), const SizedBox(height: 12)],
     ];
   }
@@ -198,7 +198,7 @@ class SessionScreen extends StatelessWidget {
         : WorkoutHints(
             at,
             key: ValueKey('hints-${identityHashCode(ex)}'),
-            slim: free < 100 * scale,
+            slim: free < (fit.hintFor(at)?.kind == AdviceKind.pain ? 30 : 100) * scale,
             beat: tiny,
             tight: room < 640,
             onLeft: (left) => _leftSheet(context, left),
@@ -1630,7 +1630,6 @@ class _CardScroll extends StatefulWidget {
 class _CardScrollState extends State<_CardScroll> {
   final _scroll = ScrollController();
   final _clock = GlobalKey();
-  late bool _warm = widget.fresh;
   double _room = 0;
   Widget? _page;
   Size? _screen;
@@ -1673,7 +1672,6 @@ class _CardScrollState extends State<_CardScroll> {
   void didUpdateWidget(_CardScroll old) {
     super.didUpdateWidget(old);
     if (old.index == widget.index) return;
-    _warm = widget.fresh;
     WidgetsBinding.instance.addPostFrameCallback((_) => _top());
   }
 
@@ -1687,7 +1685,7 @@ class _CardScrollState extends State<_CardScroll> {
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
         _room = math.max(_room, box.maxHeight);
-        if (fit.sessionOpen) _page = widget.builder(context, _warm && widget.fresh, _room, _scroll, _clock);
+        if (fit.sessionOpen) _page = widget.builder(context, widget.fresh, _room, _scroll, _clock);
         return _page ?? const SizedBox.shrink();
       });
 }
