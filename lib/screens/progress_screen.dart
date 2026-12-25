@@ -96,7 +96,7 @@ class ProgressScreen extends StatelessWidget {
       ?loads,
       if (fit.showWeight) _bodyweight(context, gc, bw),
       if (noticed.isNotEmpty) InsightCard(noticed, training: true),
-      if (PatternsCard.due) const PatternsCard(),
+      if (PatternsCard.due) PatternsCard(),
       TourTarget('progress-calendar', child: _consistency(context, gc)),
       _totals(gc),
       TourTarget('progress-body', child: _MuscleMapCard()),

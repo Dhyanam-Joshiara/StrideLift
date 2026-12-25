@@ -3956,3 +3956,11 @@ pgNewestToday
 rlAgainst
 pgNextLap
 pgRow
+planNeedsNothing
+planLeftOut
+equipPullUpBar
+equipDipBars
+equipBench
+onbNoGear
+onbGoalLater
+birthYear

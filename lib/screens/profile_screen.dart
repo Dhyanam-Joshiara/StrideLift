@@ -421,7 +421,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
               ]),
             ),
         ]),
-      if (fit.showsLevel) ...[const SizedBox(height: 14), const LevelLine()],
+      if (fit.showsLevel) ...[const SizedBox(height: 14), LevelLine()],
     ]);
   }
 

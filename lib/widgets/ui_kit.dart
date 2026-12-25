@@ -1142,10 +1142,13 @@ class StepperControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final what = (name ?? StepName.of(context) ?? value).toLowerCase();
+    final what = (name ?? StepName.of(context))?.toLowerCase();
     Widget btn(String glyph, VoidCallback onTap) => Semantics(
           button: true,
-          label: glyph == '+' ? t.stepMore(what) : t.stepLess(what),
+          label: glyph == '+'
+              ? (what == null ? t.increase : t.stepMore(what))
+              : (what == null ? t.decrease : t.stepLess(what)),
+          value: value,
           excludeSemantics: true,
           onTap: onTap,
           child: _HoldTap(

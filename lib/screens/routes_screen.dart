@@ -81,7 +81,7 @@ class RoutesScreen extends StatelessWidget {
                   const SizedBox(height: 26),
                   Rise(index: 2, child: SectionLabel(t.beTitle)),
                   const SizedBox(height: 10),
-                  Rise(index: 3, child: const AllBestsCard()),
+                  Rise(index: 3, child: AllBestsCard()),
                 ],
                 const SizedBox(height: 26),
                 Rise(index: 4, child: SectionLabel(sentenceCase(t.recoveryRecent))),

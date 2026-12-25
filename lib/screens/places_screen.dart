@@ -226,8 +226,7 @@ class PlacesScreen extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    for (final gear in kEquipment)
-                      _gearChip(gc, place, gear),
+                    for (final gear in [...kEquipment, ...kFixtures]) _gearChip(gc, place, gear),
                   ],
                 ),
                 if (place.equipment.contains('Barbell')) ...[
@@ -378,7 +377,7 @@ class PlacesScreen extends StatelessWidget {
       );
 
   Widget _gearChip(GymColors gc, GymPlace place, String gear) {
-    final on = place.equipment.contains(gear) || gear == 'Bodyweight';
+    final on = place.equipment.contains(gear) || gear == 'Bodyweight' || fit.fixturesOf(place).contains(gear);
     final locked = gear == 'Bodyweight';
 
     return Semantics(

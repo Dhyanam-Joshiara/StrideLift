@@ -639,7 +639,7 @@ class _RecoverySheetState extends State<_RecoverySheet> {
         const SizedBox(height: 14),
       ],
       if (!fit.recoveryTipSeen && !_form) ...[
-        const RecoveryTip(),
+        RecoveryTip(),
         const SizedBox(height: 14),
       ],
       if (f != null) ...[

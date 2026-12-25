@@ -312,6 +312,13 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  void clearWeeklyGoal() {
+    if (profile.weeklyGoal == 0) return;
+    profile.weeklyGoal = 0;
+    _persist();
+    notifyListeners();
+  }
+
   Uint8List? _photoBytes;
   String? _photoCacheKey;
 

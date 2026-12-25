@@ -12,6 +12,7 @@ import '../catalog/body_art.dart';
 import '../catalog/exercise_catalog.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
+import '../models/place.dart';
 import '../services/drive_backup.dart';
 import '../services/device_kind.dart';
 import '../services/guide.dart';
@@ -55,6 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   DateTime? _born;
   double? _height;
   double? _weight;
+  bool _goalLater = false;
 
   int get _index => _at.value;
   int get _last => _slow ? 8 : 7;
@@ -80,6 +82,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _born = DateTime.tryParse(j['born'] as String? ?? '');
       _height = (j['h'] as num?)?.toDouble();
       _weight = (j['w'] as num?)?.toDouble();
+      _goalLater = j['later'] == true;
       _slow = j['slow'] == true;
       _blur = j['blur'] == true;
       _motion = j['motion'] == true;
@@ -124,6 +127,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           if (_born != null) 'born': _born!.toIso8601String(),
           'h': ?_height,
           'w': ?_weight,
+          if (_goalLater) 'later': true,
           if (_slow) 'slow': true,
           if (_blur) 'blur': true,
           if (_motion) 'motion': true,
@@ -369,7 +373,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _bottomBar(GymColors gc) {
-    final waiting = _index == _goalPage && !fit.hasWeeklyGoal;
+    final waiting = _index == _goalPage && !fit.hasWeeklyGoal && !_goalLater;
     if (_index == 0 && !_wide) return _firstBar(gc);
     final next = GoButton(
       label: _index == 0
@@ -925,7 +929,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ]),
         ),
         _valueRow(gc, PhosphorIconsRegular.cake, t.ageLabel, _born == null ? null : '${_ageOf(_born!)}', () async {
-          final picked = await askBirthday(context, _born ?? DateTime(DateTime.now().year - 25));
+          final picked = await askBirthday(context, _born);
           if (picked != null && mounted) setState(() => _born = picked);
         }),
         _valueRow(gc, PhosphorIconsRegular.ruler, t.heightLabel, _height == null ? null : fit.heightLabel(_height!),
@@ -1072,46 +1076,60 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ),
       ),
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(children: [
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 4,
+          runSpacing: 4,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                for (var n = 1; n <= 7; n++)
-                  Semantics(
-                    button: true,
-                    selected: n == goal,
-                    label: t.perWeek(n),
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _up(() => fit.updateProfile(weeklyGoalDelta: n - goal)),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutCubic,
-                        width: 36,
-                        height: 36,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: n <= goal ? gc.ember : gc.bgRaised2,
-                          shape: BoxShape.circle,
-                        ),
+            for (var n = 1; n <= 7; n++)
+              Semantics(
+                button: true,
+                selected: n == goal,
+                label: t.perWeek(n),
+                excludeSemantics: true,
+                onTap: () => _setGoal(n),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _setGoal(n),
+                  child: Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutCubic,
+                      width: 40,
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: n <= goal ? gc.ember : gc.bgRaised2, shape: BoxShape.circle),
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.3,
                         child: Text('$n',
-                            style: AppTheme.f(13.5,
-                                weight: FontWeight.w800, color: n <= goal ? gc.onEmber : gc.textTertiary)),
+                            style: AppTheme.f(15,
+                                weight: FontWeight.w800, color: n <= goal ? gc.onEmber : gc.textSecondary)),
                       ),
                     ),
                   ),
-              ],
-            ),
+                ),
+              ),
           ],
         ),
-      ),
+        const SizedBox(height: 14),
+        PickChip(
+          label: t.onbGoalLater,
+          on: _goalLater && goal == 0,
+          onTap: () => _up(() {
+            _goalLater = true;
+            fit.clearWeeklyGoal();
+          }),
+        ),
+      ]),
     );
   }
+
+  void _setGoal(int n) => _up(() {
+        _goalLater = false;
+        fit.updateProfile(weeklyGoalDelta: n - fit.profile.weeklyGoal);
+      });
 
   Widget _unitsStep(GymColors gc) {
     return _step(
@@ -1225,10 +1243,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: t.onbPlaceTitle,
       why: t.onbPlaceWhy,
       hero: (h) {
-        final gear = <String>{'Bodyweight', for (final g in _places.values) ...g};
-        final n = _places.isEmpty
-            ? fit.allExercises.length
-            : fit.allExercises.where((e) => gear.contains(e.equipment)).length;
+        final n = _places.isEmpty ? fit.allExercises.length : _countWith({for (final g in _places.values) ...g});
         return Column(mainAxisSize: MainAxisSize.min, children: [
           Row(mainAxisSize: MainAxisSize.min, children: [
             for (final preset in kPlacePresets)
@@ -1284,18 +1299,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               spacing: 8,
                               runSpacing: 8,
                               children: [
-                                for (final e in kFilterEquipment)
+                                PickChip(
+                                  label: t.onbNoGear,
+                                  on: gear.isEmpty,
+                                  onTap: () => setState(gear.clear),
+                                ),
+                                for (final e in [...kFilterEquipment, ...kFixtures])
                                   if (e != 'Bodyweight')
-                                    Pill(
+                                    PickChip(
                                       label: t.equipment(e),
-                                      bg: gear.contains(e) ? gc.ember : gc.bgRaised,
-                                      fg: gear.contains(e) ? gc.onEmber : gc.textSecondary,
+                                      on: gear.contains(e),
                                       onTap: () => setState(() {
                                         if (!gear.remove(e)) gear.add(e);
                                       }),
-                                      hPad: 14,
-                                      vPad: 8,
-                                      fontSize: 12.5,
                                     ),
                               ],
                             ),
@@ -1311,10 +1327,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
+  static Set<String> _presetGear(String preset) =>
+      {...?kPlacePresetGear[preset], if (preset == 'gym') ...kFixtures}..remove('Bodyweight');
+
+  int _countWith(Set<String> gear) {
+    final place = GymPlace(id: '', name: '', equipment: gear, fixtures: gear);
+    return fit.allExercises.where((e) => fit.fitsAt(place, e)).length;
+  }
+
   Widget _placeRow(GymColors gc, String preset) {
     final on = _places.containsKey(preset);
-    final gear = {...?(_places[preset] ?? kPlacePresetGear[preset]), 'Bodyweight'};
-    final n = fit.allExercises.where((e) => gear.contains(e.equipment)).length;
+    final n = _countWith(_places[preset] ?? _presetGear(preset));
     return Semantics(
       button: true,
       selected: on,
@@ -1322,7 +1345,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         behavior: HitTestBehavior.opaque,
         onTap: () => setState(() {
           if (_places.remove(preset) == null) {
-            _places[preset] = {...?kPlacePresetGear[preset]}..remove('Bodyweight');
+            _places[preset] = _presetGear(preset);
           }
         }),
         child: Padding(

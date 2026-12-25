@@ -129,7 +129,7 @@ class SettingsScreen extends StatelessWidget {
                       alignment: AlignmentDirectional.topStart,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 720),
-                        child: const AboutScreen(embedded: true),
+                        child: AboutScreen(embedded: true),
                       ),
                     )
                   else

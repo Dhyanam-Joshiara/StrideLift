@@ -8,6 +8,7 @@ import '../widgets/body_map.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../catalog/exercise_catalog.dart' show kStretchIds;
 import '../l10n/l10n.dart';
 import '../models/next_set_advice.dart' show AdviceKind;
 import '../models/split.dart';
@@ -133,7 +134,7 @@ class SessionScreen extends StatelessWidget {
     final ex = fit.currentExercise;
     final tiny = workoutTiny(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (s.manual) const ManualTimes(),
+      if (s.manual) ManualTimes(),
       if (!tiny) WorkoutStrip(onTap: locked ? null : () => showSessionOverview(context)),
       if (ex != null)
         _ExerciseStage(
@@ -152,7 +153,7 @@ class SessionScreen extends StatelessWidget {
   Widget _listTop(BuildContext context, WorkoutSession s, bool locked, GlobalKey clock) {
     final count = fit.sessionSetCount;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (s.manual) const ManualTimes(),
+      if (s.manual) ManualTimes(),
       if (!workoutTiny(context)) WorkoutStrip(
         line: [
           t.lwSetsOf(count.done, count.total),
@@ -502,7 +503,10 @@ class SessionScreen extends StatelessWidget {
 
   static SplitDay _work(WorkoutSession s) => SplitDay(
         muscles: {for (final e in s.exercises) if (fit.countsForMuscles(e.id)) e.primary}.toList(),
-        sports: {for (final e in s.exercises) if (!fit.countsForMuscles(e.id)) e.id}.toList(),
+        sports: {
+          for (final e in s.exercises)
+            if (!fit.countsForMuscles(e.id) && !kStretchIds.contains(e.id)) e.id
+        }.toList(),
       );
 
   void _leftSheet(BuildContext context, List<SessionExercise> left) => showAppSheet<void>(
@@ -1475,9 +1479,15 @@ Widget _swapRow(BuildContext sheetCtx, GymColors gc, Exercise ex, VoidCallback o
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
           child: Row(children: [
-            GestureDetector(
+            Semantics(
+              button: true,
+              label: t.a11yHowTo(exerciseName(ex)),
+              excludeSemantics: true,
               onTap: () => showExercisePreview(sheetCtx, ex),
-              child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+              child: GestureDetector(
+                onTap: () => showExercisePreview(sheetCtx, ex),
+                child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -1530,9 +1540,15 @@ Widget _addRow(BuildContext sheetCtx, GymColors gc, Exercise ex) {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(children: [
-            GestureDetector(
+            Semantics(
+              button: true,
+              label: t.a11yHowTo(exerciseName(ex)),
+              excludeSemantics: true,
               onTap: () => showExercisePreview(sheetCtx, ex),
-              child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+              child: GestureDetector(
+                onTap: () => showExercisePreview(sheetCtx, ex),
+                child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
