@@ -553,6 +553,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return [for (var i = 0; i < kDefaultRoutineSets; i++) SessionSet(0, 0, false, sec: 30)];
   }
 
+  SessionSet? openingSet(String id) => _workingOpeners(id).firstOrNull;
+
   List<SessionSet> _workingOpeners(String id, {int? count, int nth = 0}) {
     final last = lastSetsFor(id, nth).where((l) => l.counts).toList();
     final mode = modeOf(id);
@@ -2859,9 +2861,9 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         .toList();
     final shared = from.secondary.toSet();
     int score(Exercise e) =>
-        (sameWorkKind(e) == sameWorkKind(from) ? 16 : 0) +
-        (fitsHere(e) ? 8 : 0) +
-        (favorites[e.id] == true ? 4 : 0) +
+        (sameWorkKind(e) == sameWorkKind(from) ? 32 : 0) +
+        (fitsHere(e) ? 16 : 0) +
+        (favorites[e.id] == true ? (fitsHere(e) ? 40 : 4) : 0) +
         (lastSetsFor(e.id).isNotEmpty ? 3 : 0) +
         (isCustom(e.id) ? 3 : 0) +
         (e.secondary.where(shared.contains).isNotEmpty ? 1 : 0);

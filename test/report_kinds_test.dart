@@ -232,7 +232,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(t.days7), findsOneWidget, reason: 'los detallados van por semanas o meses');
     expect(find.text(t.days365), findsNothing);
-    await tester.tap(find.text('Copy as Markdown'));
+    await tester.tap(find.text(t.reportCopyMarkdown));
     await tester.pumpAndSettle();
     expect(copied, contains('DETAILED TRAINING REPORT'));
     expect(copied, contains('## Workout log'));

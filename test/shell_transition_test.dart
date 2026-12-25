@@ -7,6 +7,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/award_celebration.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show sentenceCase;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -105,8 +106,8 @@ void main() {
     await tester.pumpWidget(const GymManeApp());
     await tester.pump();
 
-    final home = tester.getCenter(find.bySemanticsLabel(t.home));
-    final profile = tester.getCenter(find.bySemanticsLabel(t.profile.toUpperCase()));
+    final home = tester.getCenter(find.bySemanticsLabel(sentenceCase(t.home)));
+    final profile = tester.getCenter(find.bySemanticsLabel(sentenceCase(t.profile)));
     final gesture = await tester.startGesture(home);
     await tester.pump(const Duration(milliseconds: 700));
     for (var i = 1; i <= 10; i++) {

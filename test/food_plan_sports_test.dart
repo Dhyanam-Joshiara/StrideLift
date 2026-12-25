@@ -364,7 +364,9 @@ void main() {
       expect(fit.bodyKnown, isFalse);
       for (final label in [t.ageLabel, t.heightLabel, t.weightLabel]) {
         await tap(tester, find.text(sentenceCase(label)));
-        await tap(tester, label == t.ageLabel ? find.text('OK') : find.text(t.set));
+        if (label == t.ageLabel) await tester.enterText(find.byType(TextField).last, '1995');
+        await tap(tester, find.text(t.set));
+        if (label == t.ageLabel) await tap(tester, find.text('OK'));
       }
       expect(fit.bodyKnown, isFalse);
       await next();

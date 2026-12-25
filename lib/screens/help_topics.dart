@@ -10,7 +10,7 @@ import '../widgets/ui_kit.dart';
 import 'settings_screen.dart';
 
 class HelpTopic {
-  const HelpTopic(this.id, this.question, this.answer, {this.section, this.row, this.go});
+  const HelpTopic(this.id, this.question, this.answer, {this.section, this.row, this.go, this.also = ''});
 
   final String id;
   final String question;
@@ -18,13 +18,14 @@ class HelpTopic {
   final String? section;
   final String? row;
   final void Function()? go;
+  final String also;
 
   bool get leads => section != null || go != null;
 
   bool matches(String query) {
     final words = helpPlain(query).split(RegExp(r'\s+')).where((w) => w.length > 1).toList();
     if (words.isEmpty) return false;
-    final hay = helpPlain('$question $answer');
+    final hay = helpPlain('$question $answer $also');
     return words.every(hay.contains);
   }
 }
@@ -88,6 +89,9 @@ List<HelpTopic> helpTopics() {
     if (fit.lifeAllowed) HelpTopic('life', t.helpLifeQ, t.helpLifeA(t.lifeTitle, t.homeMore), go: fit.goLifestyle),
     if (fit.nutritionBeta)
       HelpTopic('clean', t.helpCleanQ, t.helpCleanA(t.trackersTitle), go: () => fit.pushRoute('nutrition')),
-    if (fit.nutritionBeta && fit.fastOffered) HelpTopic('fast', t.helpFastQ, t.helpFastA(t.fastAdjust)),
+    if (fit.nutritionBeta && fit.fastOffered) HelpTopic('fast', t.helpFastQ, t.helpFastA(t.fastAdjust), also: t.helpFastWords),
+    HelpTopic('cover', t.helpCoverQ, t.helpCoverA, go: fit.goSettings),
+    HelpTopic('coach', t.helpCoachQ, t.helpCoachA, go: fit.goHome),
+    if (fit.showsLevel) HelpTopic('level', t.helpLevelQ, t.helpLevelA, go: fit.goSettings),
   ];
 }

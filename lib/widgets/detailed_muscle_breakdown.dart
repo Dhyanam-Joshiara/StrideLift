@@ -44,12 +44,12 @@ class DetailedMuscleBreakdown extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(t.detailSets,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
                   Text(
                     total == 0 ? t.detailNoSets : (top.isEmpty ? t.detailNoAssigned : top.join(' · ')),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary),
                   ),

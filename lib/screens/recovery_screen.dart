@@ -10,6 +10,7 @@ import '../models/recovery.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/look/look_kit.dart' show FitTitle;
 import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
@@ -272,15 +273,13 @@ class _KindCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(height: 58, child: RecoveryArt(kind)),
             const SizedBox(height: 14),
-            Text(recoveryKindName(kind),
-                maxLines: scale > 1.2 ? 3 : 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+            FitTitle(recoveryKindName(kind),
+                lines: scale > 1.2 ? 3 : 1, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
             const SizedBox(height: 2),
             SizedBox(
-              height: (scale > 1.2 ? 46.5 : 31) * scale,
+              height: (scale > 1.2 ? 62 : 31) * scale,
               child: Text(recoveryKindDesc(kind),
-                  maxLines: scale > 1.2 ? 3 : 2,
+                  maxLines: scale > 1.2 ? 4 : 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
             ),
@@ -321,7 +320,7 @@ class _MobilityRow extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(t.recoveryMobility,
-                    maxLines: 1,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 2),

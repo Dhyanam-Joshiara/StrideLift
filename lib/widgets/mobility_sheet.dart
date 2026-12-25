@@ -125,7 +125,7 @@ class _MobilitySheetState extends State<MobilitySheet> {
     if (_done) {
       _timer?.cancel();
       unawaited(ScreenAwake.keepOn(fit.screenStaysOn));
-      fit.markMobility();
+      widget.warm ? fit.markWarm() : fit.markMobility();
     }
   }
 

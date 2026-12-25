@@ -421,7 +421,7 @@ void main() {
     fit.sessions.add(lift(ago(9)));
     for (final (route, title) in [('home', t.longDate(todayDate())), ('nutrition', t.navFood), ('progress', null), ('settings', fit.displayName)]) {
       await open(tester, route: route);
-      final bar = tester.getRect(find.ancestor(of: find.bySemanticsLabel(t.home), matching: find.byType(LayoutBuilder)).first);
+      final bar = tester.getRect(find.ancestor(of: find.bySemanticsLabel(sentenceCase(t.home)), matching: find.byType(LayoutBuilder)).first);
       expect((bar.left < 20, bar.bottom, bar.height), (true, 836.0, 67.0), reason: route);
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -900), warnIfMissed: false);
       await settle(tester);

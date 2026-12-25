@@ -11,6 +11,7 @@ import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/muscle_colors.dart';
+import '../widgets/run_plan_parts.dart' show ChoicePill;
 import '../widgets/share_cards.dart';
 import '../widgets/ui_kit.dart';
 
@@ -115,15 +116,17 @@ class _ShareSheetState extends State<_ShareSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: SegToggle(
-                    [for (final k in kinds) SegOption(_label(k), k == kind, () => setState(() => _kind = k))],
-                    hPad: 14,
-                    vPad: 8,
-                    fontSize: 12.5,
-                  ),
-                ),
+                child: MediaQuery.sizeOf(context).width < 360 || MediaQuery.textScalerOf(context).scale(10) >= 13 || kinds.length > 2
+                    ? Wrap(spacing: 8, runSpacing: 8, children: [
+                        for (final k in kinds) ChoicePill(_label(k), on: k == kind, onTap: () => setState(() => _kind = k)),
+                      ])
+                    : FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: SegToggle(
+                          [for (final k in kinds) SegOption(_label(k), k == kind, () => setState(() => _kind = k))],
+                          fontSize: 12.5,
+                        ),
+                      ),
               ),
             ),
             if (widget.medal == null && kind == ShareKind.body)

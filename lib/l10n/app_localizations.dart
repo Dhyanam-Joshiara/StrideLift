@@ -1535,7 +1535,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstPlanBody.
   ///
   /// In en, this message translates to:
-  /// **'{n} easy moves for the whole body. You need no equipment. Go slowly and rest as long as you like.'**
+  /// **'{n} easy moves for the whole body. You need no equipment. A rep is doing the move once, a set is a few reps in a row. Go slowly and rest as long as you like.'**
   String firstPlanBody(int n);
 
   /// No description provided for @firstPlanDone.
@@ -7247,7 +7247,7 @@ abstract class AppLocalizations {
   /// No description provided for @loadsEach.
   ///
   /// In en, this message translates to:
-  /// **'Each one here is {n}.'**
+  /// **'One picture stands for {n} of them.'**
   String loadsEach(int n);
 
   /// No description provided for @demoSizeTitle.
@@ -10211,7 +10211,7 @@ abstract class AppLocalizations {
   /// No description provided for @effortRowHint.
   ///
   /// In en, this message translates to:
-  /// **'Log RPE or RIR on each set'**
+  /// **'Say how hard each set felt, as RPE or RIR'**
   String get effortRowHint;
 
   /// No description provided for @countdownHint.
@@ -21890,6 +21890,54 @@ abstract class AppLocalizations {
   /// **'End it and tap “{adjust}” on the notice, or tap the fast in the fasting sheet to change its times.'**
   String helpFastA(String adjust);
 
+  /// No description provided for @helpWord.
+  ///
+  /// In en, this message translates to:
+  /// **'help'**
+  String get helpWord;
+
+  /// No description provided for @helpFastWords.
+  ///
+  /// In en, this message translates to:
+  /// **'fasting intermittent'**
+  String get helpFastWords;
+
+  /// No description provided for @helpCoverQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change my picture or the cover on Profile?'**
+  String get helpCoverQ;
+
+  /// No description provided for @helpCoverA.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Profile, tap the pencil, then tap the picture. The cover is in the same window.'**
+  String get helpCoverA;
+
+  /// No description provided for @helpCoachQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the coach card on Home?'**
+  String get helpCoachQ;
+
+  /// No description provided for @helpCoachA.
+  ///
+  /// In en, this message translates to:
+  /// **'The line at the top of Home took its place. It says how ready you are today, and a tap shows why.'**
+  String get helpCoachA;
+
+  /// No description provided for @helpLevelQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What is my level?'**
+  String get helpLevelQ;
+
+  /// No description provided for @helpLevelA.
+  ///
+  /// In en, this message translates to:
+  /// **'There are 30 levels for showing up. Days with a workout, planned rest, missions and your weekly goal give points. Tap the level on Profile to see it all.'**
+  String get helpLevelA;
+
   /// No description provided for @helpGo.
   ///
   /// In en, this message translates to:
@@ -22913,7 +22961,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportKindTrainingHint.
   ///
   /// In en, this message translates to:
-  /// **'For your coach: every workout with its sets, RPE and notes'**
+  /// **'For your coach: every workout with its sets, how hard they felt and notes'**
   String get reportKindTrainingHint;
 
   /// No description provided for @reportKindNutrition.
@@ -23039,7 +23087,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportCopyMarkdown.
   ///
   /// In en, this message translates to:
-  /// **'Copy as Markdown'**
+  /// **'Copy as text'**
   String get reportCopyMarkdown;
 
   /// No description provided for @reportDetailCap.
@@ -39571,6 +39619,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You need: {list}'**
   String planNeeds(String list);
+
+  /// No description provided for @restLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} seconds less rest'**
+  String restLess(int n);
+
+  /// No description provided for @restMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} seconds more rest'**
+  String restMore(int n);
+
+  /// No description provided for @planRepsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'3 × 10 means 3 sets of 10 reps. Tap a move to see how it is done.'**
+  String get planRepsHint;
+
+  /// No description provided for @planGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it {days, plural, =1{1 day} other{{days} days}} a week?'**
+  String planGoalTitle(int days);
+
+  /// No description provided for @planGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan has {days, plural, =1{1 day} other{{days} days}} a week. Your weekly goal is {goal} now, so Home and Progress would show two numbers.'**
+  String planGoalBody(int days, int goal);
+
+  /// No description provided for @planGoalYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my goal'**
+  String get planGoalYes;
+
+  /// No description provided for @planGoalNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {goal}'**
+  String planGoalNo(int goal);
 
   /// No description provided for @planNeedsNothing.
   ///

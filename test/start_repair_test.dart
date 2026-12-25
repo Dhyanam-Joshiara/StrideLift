@@ -16,7 +16,10 @@ import 'package:gymmane/screens/split_screen.dart' show PickChip;
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/body_rulers.dart';
+import 'package:gymmane/widgets/home_next.dart';
+import 'package:gymmane/widgets/log_sheet.dart' show LogTile;
 import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/ui_kit.dart' show sentenceCase;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -231,6 +234,47 @@ void main() {
     expect(find.bySemanticsLabel(t.a11yHowTo(exerciseName(fit.sessionSuggestions().first))), findsWidgets);
     fit.discardSession();
     handle.dispose();
+    await close(tester);
+  });
+
+  for (var n = 1; n <= 7; n++) {
+    testWidgets('$n quick tiles fit on a small phone with large text', (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final names = ['Sleep', 'Mood', 'Weight', 'Sport', 'Food', 'Water', 'Something long'].take(n).toList();
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.light,
+        home: MediaQuery.withClampedTextScaling(
+          minScaleFactor: 1.6,
+          maxScaleFactor: 1.6,
+          child: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(16),
+              child: HomeQuickRow(tiles: [for (final x in names) LogTile(Icons.add, x, () {})]),
+            ),
+          ),
+        ),
+      ));
+      expect(tester.takeException(), isNull);
+      for (final x in names) {
+        expect(find.text(x), findsOneWidget);
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets('sleep and mood are offered once on Home', (tester) async {
+    fit.sessions.add(did('T2mxWqc', 1));
+    for (var i = 1; i < 4; i++) {
+      final wake = atClock(shiftDays(todayDate(), -i), 7, 0);
+      fit.saveSleep(bed: wake.subtract(const Duration(hours: 7)), wake: wake, quality: 4);
+    }
+    fit.soreClock = () => atClock(todayDate(), 9, 0);
+    addTearDown(() => fit.soreClock = DateTime.now);
+    await open(tester, const Size(320, 640), 1.6);
+    expect(find.descendant(of: find.byType(HomeNextCard), matching: find.text(t.hmSlept)), findsOneWidget);
+    expect(find.descendant(of: find.byType(HomeQuickRow), matching: find.text(t.wellSleep)), findsNothing);
     await close(tester);
   });
 }

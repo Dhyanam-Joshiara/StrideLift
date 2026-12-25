@@ -534,7 +534,7 @@ class SessionScreen extends StatelessWidget {
     final work = _work(s);
     final asks = fit.asksEnergyAt(_hintSpot(s));
     final brought = !fit.idleAsking && fit.leftoverAsk.isEmpty && fit.broughtPart != null;
-    final warms = warm && movesFor(work, warm: true).isNotEmpty;
+    final warms = warm && !fit.warmedUp && movesFor(work, warm: true).isNotEmpty;
     if (warms && !asks && !brought) return [Expanded(child: MobilityRow(work, warm: true))];
     final cells = [
       if (warms)

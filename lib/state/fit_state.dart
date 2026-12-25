@@ -1527,7 +1527,16 @@ class FitState extends FitCore
     return out;
   }
 
+  int get plannedWeekDays => rotating
+      ? 0
+      : {
+          ...weeklyPlan.keys,
+          for (final e in splitWeek.entries)
+            if (!e.value.isRest) e.key,
+        }.length;
+
   VoidCallback planUndo() {
+    final goal = profile.weeklyGoal;
     final had = {for (final r in routines) r.id};
     final week = Map.of(weeklyPlan);
     final extras = {for (final e in planExtras.entries) e.key: List.of(e.value)};
@@ -1566,6 +1575,7 @@ class FitState extends FitCore
       planMoves
         ..clear()
         ..addAll(moves);
+      profile.weeklyGoal = goal;
       persistNow();
       syncTrainReminder();
       notifyListeners();

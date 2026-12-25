@@ -471,13 +471,13 @@ void main() {
         await pump(tester);
         expect(tester.takeException(), isNull);
         expect(find.text(t.planTired('Chest')), findsOneWidget);
-        await tester.ensureVisible(find.text(t.planTiredAnyway));
+        await Scrollable.ensureVisible(tester.element(find.text(t.planTiredAnyway)), alignment: 0.5);
         await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(find.text(t.planTiredAnyway));
         await tester.pump(const Duration(milliseconds: 400));
         expect(find.text(t.planTired('Chest')), findsNothing);
         final n = fit.trainMinutes;
-        await tester.ensureVisible(find.text('20 min'));
+        await Scrollable.ensureVisible(tester.element(find.text('20 min')), alignment: 0.5);
         await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(find.text('20 min'));
         await tester.pump(const Duration(milliseconds: 400));

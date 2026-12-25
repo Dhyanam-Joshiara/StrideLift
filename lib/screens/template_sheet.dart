@@ -3,13 +3,14 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
-import '../models/exercise.dart' show exerciseName;
+import '../models/exercise.dart' show Exercise, exerciseName;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart' show showAppSheet;
 import '../widgets/liquid_notch.dart';
 import '../widgets/easy_plan_ask.dart';
+import '../widgets/exercise_preview.dart' show showExercisePreview;
 import '../widgets/ui_kit.dart';
 import 'split_screen.dart' show confirmNewWeek;
 
@@ -19,8 +20,14 @@ String templateShape(ProgramTemplate template) {
   return days == 0 ? t.planWorkouts(workouts.length) : t.planShape(workouts.length, days);
 }
 
-String _amount(ProgramExercise e) {
-  if (!e.hasPlan) return t.setCount(e.sets);
+String _amount(Exercise ex, ProgramExercise e) {
+  if (!e.hasPlan) {
+    final open = fit.openingSet(ex.id);
+    final timed = fit.isTimed(ex.id);
+    final many = timed ? open?.sec ?? 0 : open?.reps ?? 0;
+    if (many <= 0 || fit.modeOf(ex.id) == 'cardio') return t.setCount(e.sets);
+    return timed ? '${e.sets} × $many s' : '${e.sets} × $many';
+  }
   final each = e.sec != null
       ? '${e.sec} s'
       : (e.repsMax != null && e.repsMax != e.reps ? '${e.reps}-${e.repsMax}' : '${e.reps ?? e.repsMax}');
@@ -38,6 +45,7 @@ Future<void> _addPlan(BuildContext context, BuildContext look, ProgramTemplate t
     replace = schedule;
   }
   final undo = fit.planUndo();
+  final planned = fit.plannedWeekDays;
   if (replace) {
     fit.clearHandDates();
     fit.stopSplit();
@@ -47,6 +55,8 @@ Future<void> _addPlan(BuildContext context, BuildContext look, ProgramTemplate t
   Navigator.pop(look);
   onAdded();
   if (made == 0 || !context.mounted) return;
+  if (planned != fit.plannedWeekDays) await askPlanGoal(context);
+  if (!context.mounted) return;
   showNotchToast(context, t.templateAdded(made),
       subtitle: template.name,
       icon: PhosphorIconsFill.stack,
@@ -81,6 +91,8 @@ Future<void> showTemplateLook(BuildContext context, ProgramTemplate template, {r
                 Text(t.planLeftOut(left.join(', ')),
                     style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
               ],
+              const SizedBox(height: 4),
+              Text(t.planRepsHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
               for (final w in workouts) ...[
                 const SizedBox(height: 16),
                 Semantics(
@@ -91,17 +103,24 @@ Future<void> showTemplateLook(BuildContext context, ProgramTemplate template, {r
                   ),
                 ),
                 for (final (ex, entry) in w.moves)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: MergeSemantics(
-                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Expanded(
-                          child: Text(t.catalogName(ex.id, ex.name),
-                              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
-                        ),
-                        const SizedBox(width: 10),
-                        Text(_amount(entry), style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
-                      ]),
+                  Semantics(
+                    button: true,
+                    child: Pressable(
+                      scale: 0.99,
+                      onTap: () => showExercisePreview(sheet, ex),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        child: Row(children: [
+                          Expanded(
+                            child: Text(exerciseName(ex),
+                                style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text, height: 1.25)),
+                          ),
+                          const SizedBox(width: 10),
+                          Text(_amount(ex, entry), style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
+                          const SizedBox(width: 6),
+                          Icon(PhosphorIconsRegular.caretRight, size: 13, color: gc.textTertiary),
+                        ]),
+                      ),
                     ),
                   ),
               ],

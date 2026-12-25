@@ -342,9 +342,9 @@ class HomeTop extends StatelessWidget {
           if (fit.shownStreak > 0 || fit.sessions.isNotEmpty) GroundButton(
             key: const ValueKey('streak-pill'),
             tone: tone,
-            label: fit.shownStreakText,
+            label: fit.shownStreak > 0 ? fit.shownStreakText : t.streakSetting,
             look: LookIcons.streak,
-            text: '${fit.shownStreak}',
+            text: fit.shownStreak > 0 ? '${fit.shownStreak}' : null,
             onTap: streak,
           ),
         ]),

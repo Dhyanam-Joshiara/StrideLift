@@ -353,6 +353,11 @@ Future<void> showNotchToast(
   return request.done.future;
 }
 
+void hideNotchToast(BuildContext context) {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  if (overlay != null) _sessions[overlay]?.hostKey?.currentState?.dismiss();
+}
+
 bool notchToastShowing(BuildContext context) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   return overlay != null && _sessions[overlay]?.entry != null;

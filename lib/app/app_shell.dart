@@ -354,7 +354,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     return false;
   }
 
+  static const _medalPages = {'settings', 'awards'};
+  String? _medalToastOn;
+
   void _fitChanged() {
+    if (_medalToastOn != null && _medalToastOn != fit.route) {
+      _medalToastOn = null;
+      hideNotchToast(context);
+    }
     if (_snap.allowSnapshotting) _changedUnder = true;
     _syncSnap();
     if (_blurred != null) {
@@ -518,6 +525,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   void _tellMedals() {
     final ids = List.of(fit.pendingAwards);
     if (ids.isEmpty) return;
+    if (_medalPages.contains(fit.route)) return fit.celebrationsShown(ids);
+    final page = _medalToastOn = fit.route;
     showNotchToast(context, ids.length == 1 ? t.medalToast : t.medalToastMany(ids.length),
         subtitle: ids.length == 1 ? awardName(ids.single) : null,
         icon: PhosphorIconsFill.medal,
@@ -526,7 +535,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         duration: const Duration(milliseconds: 4500),
         onTap: () {
           if (mounted && fit.route != 'awards' && !fit.isSessionActive) fit.goAwards();
-        });
+        }).whenComplete(() {
+      if (_medalToastOn == page) _medalToastOn = null;
+    });
     fit.celebrationsShown(ids);
   }
 
@@ -1296,7 +1307,7 @@ class _NavBarState extends State<_NavBar> {
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: sentenceCase(label),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -1684,7 +1695,7 @@ class _SideItemState extends State<_SideItem> {
       child: Semantics(
         button: true,
         selected: on,
-        label: widget.label,
+        label: sentenceCase(widget.label),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,

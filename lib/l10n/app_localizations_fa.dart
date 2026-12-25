@@ -821,7 +821,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String firstPlanBody(int n) {
-    return '$n easy moves for the whole body. You need no equipment. Go slowly and rest as long as you like.';
+    return '$n easy moves for the whole body. You need no equipment. A rep is doing the move once, a set is a few reps in a row. Go slowly and rest as long as you like.';
   }
 
   @override
@@ -4245,7 +4245,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String loadsEach(int n) {
-    return 'Each one here is $n.';
+    return 'One picture stands for $n of them.';
   }
 
   @override
@@ -12821,6 +12821,33 @@ class AppLocalizationsFa extends AppLocalizations {
   String helpFastA(String adjust) {
     return 'تمامش کن و در اعلان «$adjust» را بزن، یا در برگهٔ روزه روی آن روزه بزن تا ساعت‌هایش را عوض کنی.';
   }
+
+  @override
+  String get helpWord => 'help';
+
+  @override
+  String get helpFastWords => 'fasting intermittent';
+
+  @override
+  String get helpCoverQ => 'How do I change my picture or the cover on Profile?';
+
+  @override
+  String get helpCoverA =>
+      'Open Profile, tap the pencil, then tap the picture. The cover is in the same window.';
+
+  @override
+  String get helpCoachQ => 'Where is the coach card on Home?';
+
+  @override
+  String get helpCoachA =>
+      'The line at the top of Home took its place. It says how ready you are today, and a tap shows why.';
+
+  @override
+  String get helpLevelQ => 'What is my level?';
+
+  @override
+  String get helpLevelA =>
+      'There are 30 levels for showing up. Days with a workout, planned rest, missions and your weekly goal give points. Tap the level on Profile to see it all.';
 
   @override
   String get helpGo => 'نشانم بده';
@@ -23523,6 +23550,39 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String planNeeds(String list) {
     return 'You need: $list';
+  }
+
+  @override
+  String restLess(int n) {
+    return '$n seconds less rest';
+  }
+
+  @override
+  String restMore(int n) {
+    return '$n seconds more rest';
+  }
+
+  @override
+  String get planRepsHint => '3 × 10 means 3 sets of 10 reps. Tap a move to see how it is done.';
+
+  @override
+  String planGoalTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days', one: '1 day');
+    return 'Make it $_temp0 a week?';
+  }
+
+  @override
+  String planGoalBody(int days, int goal) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days', one: '1 day');
+    return 'This plan has $_temp0 a week. Your weekly goal is $goal now, so Home and Progress would show two numbers.';
+  }
+
+  @override
+  String get planGoalYes => 'Change my goal';
+
+  @override
+  String planGoalNo(int goal) {
+    return 'Keep $goal';
   }
 
   @override

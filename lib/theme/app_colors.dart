@@ -132,7 +132,7 @@ class GymColors extends ThemeExtension<GymColors> {
     navBg: Color(0xF2FFFFFF),
     text: Color(0xFF0B1220),
     textSecondary: Color(0xFF475570),
-    textTertiary: Color(0xFF66748D),
+    textTertiary: Color(0xFF5A6880),
     ember: Color(0xFF1B49D8),
     emberDeep: Color(0xFF12349F),
     onEmber: Color(0xFFFFFFFF),
