@@ -3967,3 +3967,5 @@ birthYear
 medalNotYet
 medalNotYetOf
 sportAll
+lvNew
+hmWeekNumbers

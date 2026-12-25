@@ -112,7 +112,7 @@ class LevelLine extends StatelessWidget {
               const SizedBox(height: 9),
               LevelBar(share: v.share),
               const SizedBox(height: 9),
-              Text(v.top ? _left(v) : '${_left(v)}. ${t.hmLevelWhy}',
+              Text(fit.oldLevel != null ? t.lvNew(v.level) : v.top ? _left(v) : '${_left(v)}. ${t.hmLevelWhy}',
                   style: AppTheme.f(14, weight: FontWeight.w500, color: kTrackSoft, height: 1.35)),
             ]),
           ),
@@ -127,7 +127,7 @@ Future<void> showLevelSheet(BuildContext context) => showAppSheet<void>(
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => const LevelSheet(),
-    );
+    ).then((_) => fit.oldLevelSeen());
 
 class LevelSheet extends StatelessWidget {
   const LevelSheet({super.key});
@@ -143,6 +143,12 @@ class LevelSheet extends StatelessWidget {
             const SizedBox(height: 14),
             SheetTitle(levelName(v.level),
                 subtitle: [_left(v), if (!v.top) t.lvNext(levelName(v.level + 1))].join('\n')),
+            if (fit.oldLevel != null) ...[
+              const SizedBox(height: 12),
+              Text(t.lvNew(v.level),
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text, height: 1.4)),
+            ],
             const SizedBox(height: 20),
             Text(t.lvHow, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textSecondary)),
             const SizedBox(height: 4),
