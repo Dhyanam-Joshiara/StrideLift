@@ -59,13 +59,13 @@ class MobilityRow extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
           padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 12, 8),
-          decoration: BoxDecoration(color: color ?? gc.bgRaised, borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: color ?? gc.bgRaised, borderRadius: BorderRadius.circular(20)),
           child: Row(children: [
-            Icon(mobilityIcon(warm), size: 20, color: gc.accent),
+            Icon(mobilityIcon(warm), size: 22, color: gc.accent),
             const SizedBox(width: 12),
             Expanded(
               child: Text(warm ? t.mobWarm : t.mobCool,
-                  style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
             ),
             const SizedBox(width: 8),
             Text(t.mobMinutes(_minutesOf(moves)),

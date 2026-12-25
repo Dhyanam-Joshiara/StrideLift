@@ -12,6 +12,7 @@ import 'exercise_media.dart';
 import 'exercise_preview.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
+import 'look/look_icon.dart';
 import 'ui_kit.dart';
 import 'weight_hint.dart';
 
@@ -121,6 +122,7 @@ class PartPlanLine extends StatelessWidget {
 
 Widget _slim(BuildContext context, PartAsk ask, PartOffer offer, Color? color) => SlimRow(
       icon: PhosphorIconsRegular.target,
+      look: muscleLook(offer.gap.missing.muscle),
       text: partLine(offer, plan: ask.plan),
       lines: 6,
       color: color,
@@ -167,7 +169,9 @@ class PartHint extends StatelessWidget {
         },
       );
 
-  bool get _weightSpeaks {
+  static bool get offers => !_weightSpeaks && fit.partOffer != null;
+
+  static bool get _weightSpeaks {
     final s = fit.session;
     if (s == null || s.exercises.isEmpty) return false;
     return WeightHintCard.shows(s.currentIndex.clamp(0, s.exercises.length - 1));
