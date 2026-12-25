@@ -3,9 +3,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/energy_plan.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/nutrition.dart';
+import 'package:gymmane/models/workout.dart' show BodyweightEntry;
 import 'package:gymmane/services/food_library.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/week_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -65,5 +69,27 @@ void main() {
       expect(fit.waterReminderOffered, isTrue);
       expect(fit.fastNeedsDoctor, isFalse);
     });
+  });
+
+  test('Your week shows what a person who only logs food does', () {
+    final from = shiftDays(fit.weekStartDate, -7);
+    final noon = from.add(const Duration(hours: 12));
+    for (var i = 0; i < 3; i++) {
+      fit.setNutritionDay(shiftDays(from, i));
+      fit.logQuick('Dal', const Macros(kcal: 300, protein: 12));
+    }
+    fit.setNutritionDay(from);
+    fit.addWater(250);
+    fit.bodyweight
+      ..add(BodyweightEntry(noon, 78))
+      ..add(BodyweightEntry(shiftDays(from, 5).add(const Duration(hours: 8)), 77.5));
+    final w = weekSummary(from);
+    expect([for (final r in weekRows(w)) (r.$1, r.$2)], [
+      (t.repFoodDays, '3'),
+      (t.wkWater, '1'),
+      (t.repWeight, t.repFromTo('78 kg', '77.5 kg')),
+    ]);
+    expect(weekShareText(w), isNot(contains('kg')));
+    expect(weekShareText(w), isNot(contains(t.wkStatWorkouts)));
   });
 }

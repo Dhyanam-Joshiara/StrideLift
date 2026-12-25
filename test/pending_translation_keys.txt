@@ -3983,3 +3983,5 @@ bmiGrowing
 supplementsOwn
 notifSoundFoodOnly
 recoveryMinor
+wkWater
+wkMood

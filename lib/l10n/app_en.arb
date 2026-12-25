@@ -7507,6 +7507,8 @@
   "wkLongest": "Longest session",
   "wkRecordsLabel": "Records",
   "wkSleep": "Average sleep",
+  "wkWater": "Days with water logged",
+  "wkMood": "Days with a mood",
   "wkPlanned": "Planned this week",
   "mobWarm": "Warm up",
   "mobCool": "Cool down",
