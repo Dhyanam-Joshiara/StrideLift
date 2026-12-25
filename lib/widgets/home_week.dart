@@ -79,11 +79,9 @@ HomeWeek homeWeek() {
       run: moved && !runLeft ? DayStop.done : runLeft || sportLeft ? DayStop.planned : DayStop.none,
       runLook: race != null
           ? LookIcons.finish
-          : runLeft
-              ? null
-              : sportLeft
-                  ? [for (final id in plan.sports) if (!kRunIds.contains(id)) id == kStationSport ? LookIcons.sled : sportLook(id)].first ?? LookIcons.run
-                  : null,
+          : sportLeft
+              ? [for (final id in plan.sports) if (!kRunIds.contains(id)) id == kStationSport ? LookIcons.sled : sportLook(id)].first ?? LookIcons.run
+              : null,
     ));
   }
   final planned = liftPlans + movePlans > 0;

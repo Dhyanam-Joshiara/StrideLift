@@ -466,7 +466,7 @@ class _FuelNext extends StatelessWidget {
           art: LookIcon(LookIcons.shoe, size: 44),
           kicker: kicker,
           title: run == null ? t.fuelRunWord : _runName(run),
-          body: run?.race != null ? t.grToday : (run?.run == null ? '' : plannedRunDetail(run!.run!)),
+          body: run?.race != null ? raceDayLine() : (run?.run == null ? '' : plannedRunDetail(run!.run!)),
           go: (t.fuelGo, fit.goRun),
         );
       case FuelKind.meal:

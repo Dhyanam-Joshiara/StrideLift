@@ -375,7 +375,7 @@ void main() {
       }
 
       Future<void> tapOn(Finder f) async {
-        await tester.ensureVisible(f);
+        await Scrollable.ensureVisible(tester.element(f), alignment: 0.5);
         await tester.pump(const Duration(milliseconds: 100));
         await tester.tap(f);
         await settle();

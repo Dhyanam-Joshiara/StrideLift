@@ -239,7 +239,9 @@ void main() {
       fit.startRunProgram(RunPlan(goal: RunGoal.tenK, days: const [2, 4, 7], from: at.from, first: at.first, race: race));
       final r = fit.races.single;
       fit.saveRace(GoalRace(r.id, name: 'City', date: shiftDays(race, -14), km: 10));
-      expect((fit.runProgram!.race, fit.runProgram!.first), (shiftDays(race, -14), 2));
+      expect(fit.runProgram!.race, shiftDays(race, -14));
+      expect((fit.runProgram!.first, fit.runProgram!.skipped), (0, 2), reason: 'nothing was run yet, so the start stays small');
+      expect(fit.runProgramWeeks.last.runs.last.day, shiftDays(race, -14));
     });
   });
 
@@ -502,7 +504,7 @@ void main() {
 
       Future<void> press(String text) async {
         final f = find.textContaining(text).last;
-        await tester.ensureVisible(f);
+        await Scrollable.ensureVisible(tester.element(f), alignment: 0.5);
         await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(f, warnIfMissed: false);
         await settle();
@@ -520,7 +522,7 @@ void main() {
       await press('Yes');
       await press('Yes');
       await settle('First week: 3 runs');
-      await tester.ensureVisible(find.text('5').last);
+      await Scrollable.ensureVisible(tester.element(find.text('5').last), alignment: 0.5);
       await tester.tap(find.text('5').last);
       await settle('Slow recovery run');
       await press('Start this programme');

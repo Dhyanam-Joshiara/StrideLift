@@ -281,7 +281,7 @@ void main() {
   test('one of something is written as one', () {
     expect([t.lwSets(1), t.lwExercises(1), t.lwSets(2), t.setsThisWeek(1), t.exercisesInside(1)], ['set', 'exercise', 'sets', '1 set', '1 exercise']);
     expect(fit.loggedSetLabel(LoggedSet(1, 0)), '1 rep');
-    expect(fit.loggedSetLabel(LoggedSet(0, 60, sec: 181), unit: true), '60 kg × 3:01');
+    expect(fit.loggedSetLabel(LoggedSet(0, 60, sec: 181), unit: true), '60 kg · 3:01');
   });
 
   group('plate calculator', () {

@@ -27,9 +27,10 @@ import 'race_setup.dart';
 import 'races_screen.dart';
 
 class _Week {
-  const _Week(this.index, this.monday, this.days, {this.easier = false, this.top = false});
+  const _Week(this.index, this.number, this.monday, this.days, {this.easier = false, this.top = false});
 
   final int index;
+  final int number;
   final DateTime monday;
   final List<ProgDay> days;
   final bool easier;
@@ -58,7 +59,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
 
   RunPlan? get _run => fit.runProgram;
   RacePlan? get _race => fit.racePlan;
-  int get _weekCount => _run?.weeks ?? _race!.weeks;
+  int get _weekCount => _run?.shownWeeks ?? _race!.shownWeeks;
   DateTime? get _raceDate => _run?.race ?? _race?.race;
   bool get _beginner => _run?.beginner ?? false;
 
@@ -67,7 +68,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
     if (race != null) {
       return [
         for (final w in fit.raceWeeks)
-          _Week(w.index, w.monday, [
+          _Week(w.index, race.shownWeek(w.index), w.monday, [
             for (final (i, s) in w.sessions.indexed) ProgDay.race(s.day, s.session, w.done[i]),
           ], easier: race.restWeek(w.index), top: w.index == race.building - 1),
       ];
@@ -75,9 +76,9 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
     final top = _beginner ? -1 : run!.factors.lastIndexOf(1);
     return [
       for (final w in fit.runProgramWeeks)
-        _Week(w.index, w.monday, [
+        _Week(w.index, run!.shownWeek(w.index), w.monday, [
           for (final (i, r) in w.runs.indexed) ProgDay.run(r.day, r.run, w.done[i]),
-        ], easier: run!.restWeek(w.index), top: w.index == top),
+        ], easier: run.restWeek(w.index), top: w.index == top),
     ];
   }
 
@@ -99,7 +100,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
       sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (ease != null) ...[EaseCard(ease), gap],
         if (eased != null) ...[
-          RaceNote(lines: [t.rcEased], look: LookIcons.leaf, children: [
+          RaceNote(lines: [eased ? t.rcLeftOut : t.rcEased], look: eased ? LookIcons.bed : LookIcons.leaf, children: [
             QuietButton(t.rcEaseUndo, onTap: () => fit.undoEase(todayDate())),
           ]),
           gap,
@@ -123,11 +124,11 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
     final today = todayDate();
     final left = race == null ? null : daysBetween(today, race);
     final count = left != null && left >= 0 && !finished;
-    final week = here?.index ?? (_beginner ? _run!.level : null);
+    final week = here?.number ?? (_beginner ? _run!.level + 1 : null);
     final big = AppTheme.f(76, weight: FontWeight.w800, color: tone.text, height: 1, letterSpacing: -2.5);
     final unit = AppTheme.f(22, weight: FontWeight.w700, color: tone.text, height: 1.15);
     final head = finished || (!count && week == null)
-        ? FitTitle(finished ? t.rcFinished : t.rcFirstWeekSoon(t.longDate(starts)),
+        ? FitTitle(finished ? programmeEnd() : t.rcFirstWeekSoon(t.longDate(starts)),
             style: AppTheme.f(30, weight: FontWeight.w800, color: tone.text, height: 1.1))
         : DisplayScale(
             child: MergeSemantics(
@@ -140,7 +141,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
                     children: count
                         ? [Text('$left', style: big), const SizedBox(width: 9), Text(t.rcDaysToGo(left), style: unit)]
                         : [
-                            Text(t.rcWeek(week! + 1), style: big.copyWith(fontSize: 52)),
+                            Text(t.rcWeek(week!), style: big.copyWith(fontSize: 52)),
                             const SizedBox(width: 9),
                             Text(t.rcOfWeeks(_weekCount), style: unit),
                           ]),
@@ -165,10 +166,15 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
       head,
       const SizedBox(height: 14),
       finished
-          ? _TodayCard(title: t.rcFinished, line: t.rcFinishedBody, look: LookIcons.medal, action: t.rcOther, onAction: fit.goRaces)
+          ? _TodayCard(title: programmeEnd(), line: _endLine, look: mostlyDone ? LookIcons.medal : LookIcons.finish, action: t.rcOther, onAction: fit.goRaces)
           : _today(),
       const SizedBox(height: 14),
     ]);
+  }
+
+  String get _endLine {
+    final d = fit.programmeDone;
+    return mostlyDone ? t.rcFinishedBody : d.done == 0 ? t.rcOverNone : t.rcOverBody(d.done, d.all);
   }
 
   Widget _today() {
@@ -184,7 +190,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
       return _TodayCard(
         kicker: t.rcToday,
         title: sessionTitle(s),
-        line: s.isRace ? t.grToday : s.parts.isEmpty ? t.rcEaseSickBody : feelText(s.parts.first.feel),
+        line: s.isRace ? raceDayLine() : s.parts.isEmpty ? t.rcEaseSickBody : feelText(s.parts.first.feel),
         look: day.looks.firstOrNull ?? LookIcons.bed,
         action: s.isRace && _race!.kind.tri || s.parts.isEmpty
             ? null
@@ -246,16 +252,17 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
     final race = _raceDate;
     final goal = race == null ? null : fit.raceOn(race);
     String amount(_Week w) => _race != null ? t.rcAbout(hoursText(w.hours)) : t.rcLongest(w.longest);
-    LineStop stop(_Week w, StopState state) => LineStop(
+    StopState kept(int done, int all) => all > 0 && done * 3 >= all * 2 ? StopState.done : StopState.open;
+    LineStop stop(_Week w, {bool past = false}) => LineStop(
           id: 'w${w.monday.toIso8601String()}',
-          title: state != StopState.done && w.top
-              ? t.rcTop(w.index + 1)
+          title: !past && w.top
+              ? t.rcTop(w.number)
               : w.easier
-                  ? t.rcEasier(w.index + 1)
-                  : t.rcWeek(w.index + 1),
-          time: state == StopState.done ? t.rcDone(w.done, w.days.length) : amount(w),
-          state: state,
-          body: _open.contains(w.index) ? _weekRows(gc, w, state) : null,
+                  ? t.rcEasier(w.number)
+                  : t.rcWeek(w.number),
+          time: past ? t.rcDone(w.done, w.days.length) : amount(w),
+          state: past ? kept(w.done, w.days.length) : StopState.open,
+          body: _open.contains(w.index) ? _weekRows(gc, w, past) : null,
           onTap: () => _toggle(w.index),
         );
     final done = past.fold(0, (a, w) => a + w.done), all = past.fold(0, (a, w) => a + w.days.length);
@@ -265,20 +272,20 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
         if (past.length > 1 && !_past)
           LineStop(
               id: 'past',
-              title: t.rcWeeksDone(past.first.index + 1, past.last.index + 1),
+              title: t.rcWeeksDone(past.first.number, past.last.number),
               time: t.rcDone(done, all),
-              state: StopState.done,
+              state: kept(done, all),
               onTap: () => setState(() => _past = true))
         else
-          for (final w in past) stop(w, StopState.done),
+          for (final w in past) stop(w, past: true),
         if (here != null)
           LineStop(
               id: 'now',
-              title: t.rpWeekOf(here.index + 1, _weekCount),
+              title: t.rpWeekOf(here.number, _weekCount),
               state: StopState.now,
               anchor: 24,
               body: _thisWeek(gc, here)),
-        for (final w in later) stop(w, StopState.open),
+        for (final w in later) stop(w),
         if (race != null)
           LineStop(
               id: 'race',
@@ -320,7 +327,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
     return Padding(
       padding: const EdgeInsets.only(top: 2, bottom: 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _weekHead(gc, t.rpWeekOf(w.index + 1, _weekCount), t.rcDone(w.done, w.days.length),
+        _weekHead(gc, t.rpWeekOf(w.number, _weekCount), t.rcDone(w.done, w.days.length),
             onTap: () => setState(() => _rows = !_rows)),
         const SizedBox(height: 4),
         if (rows)
@@ -333,11 +340,11 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
     );
   }
 
-  Widget _weekRows(GymColors gc, _Week w, StopState state) => Padding(
+  Widget _weekRows(GymColors gc, _Week w, bool past) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _weekHead(gc, w.easier ? t.rcEasier(w.index + 1) : t.rcWeek(w.index + 1),
-              state == StopState.done ? t.rcDone(w.done, w.days.length) : t.rcAbout(hoursText(w.hours)),
+          _weekHead(gc, w.easier ? t.rcEasier(w.number) : t.rcWeek(w.number),
+              past ? t.rcDone(w.done, w.days.length) : t.rcAbout(hoursText(w.hours)),
               onTap: () => _toggle(w.index)),
           for (final d in w.days) ProgDayRow(d),
         ]),
@@ -521,6 +528,11 @@ void showProgrammeDays(BuildContext context) => showAppSheet<void>(
                   onDays: fit.setRunDays)
             else if (race != null)
               SlotDays(names: [for (final s in race.slots) slotName(s)], days: race.days, onDays: fit.setRaceDays),
+            if (fit.programmeDone.done > 0) ...[
+              const SizedBox(height: 10),
+              Text(t.rcDaysKept,
+                  style: AppTheme.f(14, weight: FontWeight.w500, color: sheet.gc.textSecondary, height: 1.4)),
+            ],
             for (final (a, b) in clash.take(1)) ...[
               const SizedBox(height: 10),
               Text(t.rcClose(t.weekday(a), t.weekday(b)),

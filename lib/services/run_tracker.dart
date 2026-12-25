@@ -221,7 +221,7 @@ class RunTracker extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get _mayAutoPause => !hasStations && _autoPauses(activity) && (guide?.step?.sec ?? 0) == 0;
+  bool get _mayAutoPause => !hasStations && _autoPauses(activity) && !(guide?.byClock ?? false);
 
   @visibleForTesting
   void add(RunFix fix) {

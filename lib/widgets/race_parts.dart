@@ -241,15 +241,15 @@ String stationAmount(StationTarget s, {bool weight = true}) => [
       if (s.meters > 0) swimLength(s.meters),
       if (s.reps > 0) t.rcAmountTimes(s.reps),
       if (s.meters == 0 && s.reps == 0 && s.sec > 0) ltr(routeClock(s.sec)),
-      if (weight && s.kg > 0) ltr('${s.id == Station.carry.id ? '2 x ' : ''}${fit.weightLabel(s.kg)}'),
+      if (weight && s.kg > 0) ltr('${s.id == Station.carry.id ? '2 x ' : ''}${fit.weightLabel(s.kg)}'.replaceAll(' ', '\u00a0')),
     ].join(', ');
 
 String programmePlace() {
   final plan = fit.racePlan;
   if (plan == null) return runPlanPlace();
   final week = fit.raceWeekView(runMonday(todayDate()));
-  if (week != null) return t.rpWeekOf(week.index + 1, plan.weeks);
-  return todayDate().isBefore(plan.from) ? t.rpNotStarted(t.shortDate(plan.from)) : t.rcFinished;
+  if (week != null) return t.rpWeekOf(plan.shownWeek(week.index), plan.shownWeeks);
+  return todayDate().isBefore(plan.from) ? t.rpNotStarted(t.shortDate(plan.from)) : programmeEnd();
 }
 
 String programmeLine() {

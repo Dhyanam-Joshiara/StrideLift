@@ -312,8 +312,8 @@ class HomeBib extends StatelessWidget {
         kicker: nthWorkout(nextWorkoutNumber),
         title: raceName(race),
         detail: fit.raceToday != null
-            ? '${sessionTitle(fit.raceToday!.session)}. ${t.grToday}'
-            : race.name.isEmpty || race.kind.isNotEmpty ? t.grToday : t.hmRaceDay(distanceName(race.km)),
+            ? '${sessionTitle(fit.raceToday!.session)}. ${raceDayLine()}'
+            : race.name.isEmpty || race.kind.isNotEmpty ? raceDayLine() : t.hmRaceDay(distanceName(race.km)),
         action: race.kind.isEmpty ? t.hmStartRun : t.hmSession,
         actionIcon: race.kind.isEmpty ? PhosphorIconsFill.play : null,
         onAction: race.kind.isEmpty ? () => startSport(context, 'outdoor-run') : fit.hasProgramme ? fit.goRunPlan : fit.goRaces,

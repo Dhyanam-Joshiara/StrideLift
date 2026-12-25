@@ -113,7 +113,7 @@ String runOtherDay(LoggedSession s, LoggedSession other) =>
   if (plan != null && week != null) {
     final done = plan.beginner ? fit.levelRuns : [for (final d in week.done) ?d].length;
     final of = plan.beginner ? plan.perWeek : week.runs.length;
-    return (ahead: false, text: '${t.rpWeekOf(week.index + 1, plan.weeks)}, ${t.rpDoneOf(done > of ? of : done, of)}');
+    return (ahead: false, text: '${t.rpWeekOf(plan.shownWeek(week.index), plan.shownWeeks)}, ${t.rpDoneOf(done > of ? of : done, of)}');
   }
   if (s.date.hour == 0 && s.date.minute == 0) return null;
   return (ahead: false, text: t.rdAt(TimeOfDay.fromDateTime(s.date).format(context)));

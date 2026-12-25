@@ -12,11 +12,11 @@ StrideLift is not connected with HYROX or IRONMAN. Their names are used only to 
 |---|---|---|---|---|
 | Run 5 km without stopping | 5 km | 9 | 3 | Nothing |
 | A faster 5 km | 5 km | 8 | 3 to 5 runs | A run of 5 km in the last month |
-| 10 km | 10 km | 10 | 3 to 5 runs | A run of 4 km |
+| 10 km | 10 km | 10 | 3 to 5 runs | A run of 5 km |
 | Half marathon | 21.1 km | 12 | 3 to 5 runs | A run of 8 km |
 | Marathon | 42.2 km | 16 | 3 to 5 runs | A run of 12 km |
 | Hyrox races | 8 x 1 km and 8 stations | 8, 12 or 16 | 3 to 5 | A run of 3 km, for 8 weeks 5 km |
-| Triathlon, sprint | 750 m, 20 km, 5 km | 8 or 12 | 3 to 5 | Swim 100 m, ride 30 min, run 2 km |
+| Triathlon, sprint | 750 m, 20 km, 5 km | 8 or 12 | 3 to 5 | Swim 100 m, ride 30 min, run 3 km |
 | Triathlon, olympic | 1.5, 40 and 10 km | 12 or 16 | 4 to 6 | 400 m, 15 km, 5 km |
 | Triathlon, half | 1.9, 90 and 21.1 km | 16 or 20 | 5 or 6 | 750 m, 30 km, 10 km |
 | Triathlon, full | 3.8, 180 and 42.2 km | 24, 27 or 30 | 5 or 6 | 1.5 km, 60 km, 15 km |
@@ -29,7 +29,8 @@ The running plans are explained in [RUNNING_PLANS.md](RUNNING_PLANS.md). This gu
 
 ## How a week is built
 
-- **Growth.** Week by week the minutes grow by about 7.5 percent at most, rounded to 5 minutes. The programme starts at 45 to 75 percent of its biggest week, the shorter the programme, the higher.
+- **The first weeks fit the run that was asked for.** We count 7.5 minutes for every kilometre of it. The longest run of Hyrox and triathlon programmes starts there and grows by 10 percent a week at most, until it meets the programme. A Hyrox programme after a run of 3 km starts with 25 minutes.
+- **Growth.** Week by week the minutes grow by about 7.5 percent at most, rounded to 5 minutes. In small weeks one such step can be more. The programme starts at 45 to 75 percent of its biggest week, the shorter the programme, the higher.
 - **Easier weeks.** Every fourth week is about 30 percent shorter, counted back from the biggest week. In triathlon programmes strength is left out then.
 - **Before the race.** Full triathlon: 75, 55 and 35 percent in the last three weeks. All others: 72 and 45 percent in the last two. In the last 3 days only 20 to 30 easy minutes, and nothing on the day before.
 - **Never two hard or big days in a row** with the suggested days. If you choose other days, the page says so and leaves it to you.
@@ -57,21 +58,25 @@ Read on hyrox.com on 24 December 2026:
 
 Rules can change. Check the page of your race. The rule books with the exact movements could not be opened, so the app explains the movements in general.
 
+**Under 18:** no choice of classes. Sled, carry and bag weigh at most 60 percent of the lightest class, in the try-out of the whole race too. The page says that race organisers set a minimum age and to train with a coach or an adult. It names no age, because we could not open the rule book. The races for children, HYROX Youngstars, are [for 8 to 15 year olds](https://hyrox.com/hyrox-youngstars/) and have their own rules.
+
 **No sled, ski machine, rower, sandbag or ball?** You get another exercise for it: step-ups, dumbbell rows, straight-arm pulldowns, the stationary bike, dumbbell lunges or goblet squats. How many of them is our own guess, so that it takes about as long. You can swap during the session too.
 
 ### Following a session live
 
-Outside, GPS ends each run by itself. Inside, on a treadmill or in a hall, you tap when the distance is done. At a station you see what to do, the time, and one big button for the next part. A second tap within 2 seconds is ignored, and a wrong tap can be taken back. The auto-pause is off here. The session survives closing the app. At the end you get the time of every part. These broken-up runs count for your kilometres, but not as your longest run, a record or for your paces.
+Outside, GPS ends each run by itself. Inside, on a treadmill or in a hall, you tap when the distance is done. At a station you see what to do, the time, and one big button for the next part. A second tap within 2 seconds is ignored, and a wrong tap can be taken back. The auto-pause is off here. The session survives closing the app. At the end you get the time of every part, with metres and kilos. These broken-up runs count for your kilometres, but not as your longest run, a record or for your paces.
 
 ## Your days
 
-- A race date sets the end, or start now without one. With too little time you join later in the programme. Below a minimum (6 weeks for Hyrox, 5, 8, 12 and 20 for the triathlons) the page says it is too short and offers a shorter race. "Start anyway" stays possible after the questions above.
-- Any session can move to another day of its week. If that day has one, they trade places.
+- A race date sets the end, or start now without one. With too little time you join later in the programme. Below a minimum (6 weeks for Hyrox, 5, 8, 12 and 20 for the triathlons) the page says it is too short and offers a shorter race. The race date stays when you choose a shorter one. "Start anyway" stays possible after the questions above.
+- **Starting late never starts big.** You join only as far into the programme as your longest run and ride of the last 30 days plus 10 percent allow, or the run that was asked for. If the race then comes before the top weeks, those are left out, the last weeks get smaller too, and the page says so.
+- Any session can move to another day of its week. If that day has one, they trade places. A session that is done, even partly, is never offered for moving.
+- **Other days for good:** what is done stays on its day and past weeks stay as they were. The new days count for everything else.
 - A logged swim, ride or run ticks its part. A day earlier or later counts too, if it was at least 80 percent as long. For strength any lifting workout counts.
-- Missed days stay open. Nothing is added later.
+- Missed days are called "Open". Nothing is added later. A tick on past weeks means that at least two thirds of them were done. At the end the page says how many it were.
 - **Ill or injured in the calendar:** the session goes to the next free day of the week as an easy one. After three such days the week is repeated, or, with a race date, the next one is 20 percent shorter and has nothing hard.
 - **Pain noted, or feeling ill today:** the app suggests rest. **A low ready score:** it suggests an easier session. It never suggests more, and nothing changes without your tap.
-- **Leg day** right before a long or hard day: the app says it and offers a better day in My week.
+- **Leg day** right before a long or hard day: the app says it and offers a better day in My week, if possible not the day after a big one either. In the last 3 days before the race it says to keep legs very light. On a free day next to a hard day of the programme the app never suggests legs.
 
 ## In general, for long days
 
@@ -87,7 +92,7 @@ Drink more when you exercise or when it is hot, and avoid extreme exercise in he
 
 **Only read in search results, not on the page itself:** the triathlon distances, and that World Triathlon opens olympic distance races only to people from 18. The sites of World Triathlon and Ironman could not be opened.
 
-**Our own choices, not from a study:** all minutes, the 7.5 percent, the easier weeks, the base distances, the age of 40, the 8 weeks without training, the weights in training, and what replaces a station.
+**Our own choices, not from a study:** all minutes, the 7.5 percent, the 7.5 minutes for a kilometre, the 10 percent, the weights under 18, the easier weeks, the base distances, the age of 40, the 8 weeks without training, the weights in training, and what replaces a station.
 
 ## What it cannot do
 
@@ -112,16 +117,16 @@ Three made-up people for each race. Minutes unless it says hours. "Easier" weeks
 
 | Week | Hours | Run min | Longest run | Strength | Run and stations |
 |---|---|---|---|---|---|
-| 1 | 1.7 | 60 | 35 | 40 | 3 x 600 m, 29 min |
-| 2 | 1.7 | 60 | 35 | 40 | 3 x 600 m, 29 min |
-| 3 easier | 1.4 | 50 | 25 | 30 | 3 x 600 m, 29 min |
-| 4 | 1.8 | 67 | 40 | 40 | 3 x 700 m, 30 min |
-| 5 | 2.0 | 71 | 40 | 40 | 4 x 700 m, 38 min |
-| 6 | 1.9 | 71 | 40 | 40 | 4 x 700 m, 37 min |
-| 7 easier | 1.5 | 55 | 30 | 30 | 3 x 600 m, 29 min |
-| 8 | 2.1 | 79 | 45 | 40 | 4 x 800 m, 40 min |
-| 9 | 2.1 | 79 | 45 | 40 | 4 x 800 m, 42 min |
-| 10 | 2.4 | 92 | 50 | 40 | 5 x 900 m, 53 min |
+| 1 | 1.6 | 50 | 25 | 40 | 3 x 600 m, 29 min |
+| 2 | 1.6 | 50 | 25 | 40 | 3 x 600 m, 29 min |
+| 3 easier | 1.3 | 45 | 20 | 30 | 3 x 600 m, 29 min |
+| 4 | 1.6 | 52 | 25 | 40 | 3 x 700 m, 30 min |
+| 5 | 1.8 | 61 | 30 | 40 | 4 x 700 m, 38 min |
+| 6 | 1.9 | 66 | 35 | 40 | 4 x 700 m, 37 min |
+| 7 easier | 1.4 | 50 | 25 | 30 | 3 x 600 m, 29 min |
+| 8 | 1.9 | 69 | 35 | 40 | 4 x 800 m, 40 min |
+| 9 | 2.0 | 74 | 40 | 40 | 4 x 800 m, 42 min |
+| 10 | 2.3 | 87 | 45 | 40 | 5 x 900 m, 53 min |
 | 11 easier | 1.6 | 60 | 35 | 30 | 3 x 600 m, 29 min |
 | 12 | 2.4 | 92 | 50 | 40 | 5 x 900 m, 52 min |
 | 13 | 2.5 | 96 | 50 | 40 | 5 x 1000 m, 57 min |
@@ -133,16 +138,16 @@ Three made-up people for each race. Minutes unless it says hours. "Easier" weeks
 
 | Week | Hours | Run min | Longest run | Strength | Run and stations |
 |---|---|---|---|---|---|
-| 1 | 2.8 | 104 | 40 | 50 | 4 x 800 m, 45 min |
-| 2 | 2.8 | 109 | 45 | 50 | 4 x 800 m, 44 min |
-| 3 easier | 1.9 | 75 | 30 | 35 | 3 x 600 m, 32 min |
-| 4 | 3.0 | 114 | 45 | 50 | 5 x 800 m, 53 min |
-| 5 | 3.3 | 127 | 50 | 50 | 5 x 900 m, 60 min |
-| 6 | 3.3 | 131 | 50 | 50 | 5 x 1000 m, 65 min |
-| 7 easier | 2.1 | 85 | 35 | 35 | 3 x 600 m, 32 min |
-| 8 | 3.6 | 142 | 50 | 50 | 6 x 1000 m, 75 min |
-| 9 | 3.8 | 152 | 60 | 50 | 6 x 1000 m, 77 min |
-| 10 | 3.8 | 160 | 60 | 50 | 8 x 800 m, 75 min |
+| 1 | 2.3 | 79 | 25 | 50 | 4 x 800 m, 45 min |
+| 2 | 2.3 | 79 | 25 | 50 | 4 x 800 m, 44 min |
+| 3 easier | 1.8 | 65 | 20 | 35 | 3 x 600 m, 32 min |
+| 4 | 2.5 | 84 | 25 | 50 | 5 x 800 m, 53 min |
+| 5 | 2.8 | 97 | 30 | 50 | 5 x 900 m, 60 min |
+| 6 | 3.0 | 111 | 35 | 50 | 5 x 1000 m, 65 min |
+| 7 easier | 1.9 | 70 | 25 | 35 | 3 x 600 m, 32 min |
+| 8 | 3.2 | 117 | 35 | 50 | 6 x 1000 m, 75 min |
+| 9 | 3.3 | 122 | 40 | 50 | 6 x 1000 m, 77 min |
+| 10 | 3.4 | 135 | 45 | 50 | 8 x 800 m, 75 min |
 | 11 less | 2.4 | 100 | 45 | 35 | 3 x 600 m, 32 min |
 | 12 race | 1.0 | 60 | 20 | 0 |  |
 
@@ -150,12 +155,12 @@ Three made-up people for each race. Minutes unless it says hours. "Easier" weeks
 
 | Week | Hours | Run min | Longest run | Strength | Run and stations |
 |---|---|---|---|---|---|
-| 1 | 4.1 | 162 | 50 | 50 | 5 x 900 m, 59 min |
-| 2 | 4.1 | 162 | 50 | 50 | 5 x 900 m, 61 min |
+| 1 | 3.7 | 142 | 40 | 50 | 5 x 900 m, 59 min |
+| 2 | 4.0 | 157 | 45 | 50 | 5 x 900 m, 61 min |
 | 3 easier | 2.8 | 110 | 35 | 35 | 3 x 600 m, 32 min |
-| 4 | 4.5 | 182 | 50 | 50 | 6 x 1000 m, 75 min |
-| 5 | 4.7 | 192 | 60 | 50 | 6 x 1000 m, 78 min |
-| 6 | 4.8 | 205 | 60 | 50 | 8 x 800 m, 75 min |
+| 4 | 4.3 | 167 | 45 | 50 | 6 x 1000 m, 75 min |
+| 5 | 4.5 | 182 | 50 | 50 | 6 x 1000 m, 78 min |
+| 6 | 4.8 | 200 | 55 | 50 | 8 x 800 m, 75 min |
 | 7 less | 3.1 | 130 | 45 | 35 | 3 x 600 m, 32 min |
 | 8 race | 1.3 | 80 | 20 | 0 |  |
 
@@ -167,8 +172,8 @@ Three made-up people for each race. Minutes unless it says hours. "Easier" weeks
 |---|---|---|---|---|---|---|---|
 | 1 | 1.8 | 20 | 30 | 35 | 25 | 30 | 25 |
 | 2 | 1.8 | 20 | 30 | 35 | 25 | 30 | 25 |
-| 3 easier | 1.3 | 20 | 25 | 35 | 0 | 25 | 25 |
-| 4 | 2.0 | 20 | 35 | 40 | 25 | 35 | 30 |
+| 3 easier | 1.3 | 20 | 25 | 30 | 0 | 25 | 20 |
+| 4 | 1.9 | 20 | 35 | 35 | 25 | 35 | 25 |
 | 5 | 2.0 | 20 | 35 | 40 | 25 | 35 | 30 |
 | 6 | 2.2 | 25 | 40 | 40 | 25 | 40 | 30 |
 | 7 easier | 1.4 | 20 | 30 | 35 | 0 | 30 | 25 |
@@ -182,16 +187,16 @@ Three made-up people for each race. Minutes unless it says hours. "Easier" weeks
 
 | Week | Hours | Swim | Ride | Run | Strength | Longest ride | Longest run |
 |---|---|---|---|---|---|---|---|
-| 1 | 2.6 | 45 | 40 | 40 | 30 | 40 | 30 |
-| 2 | 2.8 | 50 | 45 | 45 | 30 | 45 | 30 |
-| 3 easier | 1.8 | 40 | 30 | 35 | 0 | 30 | 25 |
-| 4 | 3.1 | 55 | 50 | 50 | 30 | 50 | 35 |
-| 5 | 3.1 | 55 | 50 | 50 | 30 | 50 | 35 |
-| 6 | 3.3 | 60 | 55 | 55 | 30 | 55 | 40 |
-| 7 easier | 2.1 | 45 | 40 | 40 | 0 | 40 | 30 |
-| 8 | 3.6 | 65 | 60 | 60 | 30 | 60 | 45 |
-| 9 | 3.8 | 70 | 65 | 65 | 30 | 65 | 45 |
-| 10 | 4.1 | 75 | 70 | 70 | 30 | 70 | 50 |
+| 1 | 2.5 | 45 | 40 | 35 | 30 | 40 | 25 |
+| 2 | 2.8 | 50 | 45 | 40 | 30 | 45 | 25 |
+| 3 easier | 1.7 | 40 | 30 | 30 | 0 | 30 | 20 |
+| 4 | 2.9 | 55 | 50 | 40 | 30 | 50 | 25 |
+| 5 | 3.0 | 55 | 50 | 45 | 30 | 50 | 30 |
+| 6 | 3.3 | 60 | 55 | 50 | 30 | 55 | 35 |
+| 7 easier | 2.0 | 45 | 40 | 35 | 0 | 40 | 25 |
+| 8 | 3.4 | 65 | 60 | 50 | 30 | 60 | 35 |
+| 9 | 3.8 | 70 | 65 | 60 | 30 | 65 | 40 |
+| 10 | 4.0 | 75 | 70 | 65 | 30 | 70 | 45 |
 | 11 less | 2.9 | 55 | 50 | 50 | 20 | 50 | 35 |
 | 12 race | 1.1 | 40 | 0 | 25 | 0 | 0 | 25 |
 
@@ -199,12 +204,12 @@ Three made-up people for each race. Minutes unless it says hours. "Easier" weeks
 
 | Week | Hours | Swim | Ride | Run | Strength | Longest ride | Longest run |
 |---|---|---|---|---|---|---|---|
-| 1 | 4.1 | 55 | 90 | 70 | 30 | 50 | 35 |
-| 2 | 4.5 | 60 | 100 | 80 | 30 | 55 | 40 |
-| 3 easier | 2.9 | 45 | 70 | 60 | 0 | 40 | 30 |
-| 4 | 4.8 | 65 | 110 | 85 | 30 | 60 | 45 |
-| 5 | 5.2 | 70 | 115 | 95 | 30 | 65 | 45 |
-| 6 | 5.5 | 75 | 125 | 100 | 30 | 70 | 50 |
+| 1 | 3.9 | 55 | 90 | 60 | 30 | 50 | 25 |
+| 2 | 4.2 | 60 | 100 | 60 | 30 | 55 | 25 |
+| 3 easier | 2.8 | 45 | 70 | 50 | 0 | 40 | 20 |
+| 4 | 4.4 | 65 | 110 | 60 | 30 | 60 | 25 |
+| 5 | 4.8 | 70 | 115 | 75 | 30 | 65 | 30 |
+| 6 | 5.3 | 75 | 125 | 85 | 30 | 70 | 35 |
 | 7 less | 3.9 | 55 | 90 | 70 | 20 | 50 | 35 |
 | 8 race | 1.8 | 40 | 25 | 40 | 0 | 25 | 20 |
 
@@ -256,11 +261,11 @@ Three made-up people for each race. Minutes unless it says hours. "Easier" weeks
 
 | Week | Hours | Swim | Ride | Run | Strength | Longest ride | Longest run |
 |---|---|---|---|---|---|---|---|
-| 1 | 5.0 | 60 | 125 | 85 | 30 | 80 | 45 |
-| 2 | 5.5 | 70 | 135 | 95 | 30 | 85 | 50 |
+| 1 | 4.9 | 60 | 125 | 80 | 30 | 80 | 40 |
+| 2 | 5.4 | 70 | 135 | 90 | 30 | 85 | 45 |
 | 3 easier | 3.5 | 45 | 95 | 70 | 0 | 60 | 35 |
-| 4 | 5.6 | 70 | 140 | 95 | 30 | 90 | 50 |
-| 5 | 6.0 | 80 | 150 | 100 | 30 | 95 | 55 |
+| 4 | 5.5 | 70 | 140 | 90 | 30 | 90 | 45 |
+| 5 | 5.9 | 80 | 150 | 95 | 30 | 95 | 50 |
 | 6 | 6.6 | 85 | 165 | 115 | 30 | 105 | 60 |
 | 7 easier | 4.2 | 60 | 115 | 75 | 0 | 75 | 40 |
 | 8 | 6.9 | 90 | 175 | 120 | 30 | 110 | 65 |

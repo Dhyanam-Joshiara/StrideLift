@@ -7,6 +7,7 @@ import '../services/run_tracker.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'look/look_icon.dart';
 import 'route_view.dart' show routeClock;
 import 'ui_kit.dart';
 
@@ -21,7 +22,7 @@ class LiveRunCard extends StatelessWidget {
       builder: (context, _) {
         final run = RunTracker.instance;
         if (!run.active) return const SizedBox.shrink();
-        final detail = '${run.phase == RunPhase.paused || run.autoPaused ? t.runPaused : t.runRecording} · ${runDistanceText(run.km, activity: run.activity)} · ${routeClock(run.activeSec)}';
+        final detail = '${run.phase == RunPhase.paused || run.autoPaused ? t.runPaused : t.runRecording} · ${run.indoor ? '' : '${runDistanceText(run.km, activity: run.activity)} · '}${routeClock(run.activeSec)}';
         return Semantics(
           button: true,
           child: Pressable(
@@ -34,11 +35,13 @@ class LiveRunCard extends StatelessWidget {
               borderColor: gc.accent,
               padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
               child: Row(children: [
-                Icon(runActivityIcon(run.activity), size: 26, color: gc.accent),
+                run.hasStations
+                    ? const LookIcon(LookIcons.sled, size: 28)
+                    : Icon(runActivityIcon(run.activity), size: 26, color: gc.accent),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(runActivityName(run.activity), style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
+                    Text(run.hasStations ? t.rcMixName : runActivityName(run.activity), style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
                     const SizedBox(height: 2),
                     Text(detail,
                         maxLines: 2,

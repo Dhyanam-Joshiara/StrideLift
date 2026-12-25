@@ -469,11 +469,19 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
           ltr('${id == null ? weightValue(p.weight) : weightValueFor(id, p.weight)}${unit ? ' ${id == null ? units : unitsFor(id)}' : ''} × ${p.reps}'),
       ].join(', ');
 
-  String setText(LoggedSet x) {
+  int stationMetersOf(LoggedSession s, LoggedExercise e, LoggedSet x);
+
+  String setText(LoggedSet x, {int meters = 0}) {
     if (x.parts.isNotEmpty) return '${setText(x.main)}, ${t.setThen(lighterLine(x.parts))}';
     String line() {
-      if (x.km != null) return '${distanceLabel(x.km!)} · ${durationLabel(x.sec ?? 0)}';
-      if (x.sec != null && x.reps == 0) return durationLabel(x.sec!);
+      if (x.km != null || x.sec != null && x.reps == 0) {
+        return [
+          if (meters > 0) ltr(t.rcAmountMetres(groupedInt(meters))),
+          if (x.km != null) distanceLabel(x.km!),
+          if (x.weight > 0) weightLabel(x.weight),
+          durationLabel(x.sec ?? 0),
+        ].join(' · ');
+      }
       if (x.sided) {
         final both = t.sidesReps(x.left!, x.right!);
         return x.weight > 0 ? '${weightLabel(x.weight)} × $both' : both;
@@ -493,8 +501,6 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
   }
 
   String workoutText(LoggedSession s) {
-    String full(LoggedSet x) => setText(x);
-
     final title = sessionTitle(s);
     final out = [
       ?title,
@@ -508,7 +514,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
       for (var i = 0; i < e.sets.length; i++) {
         final x = e.sets[i];
         if (x.counts) reps += x.pieces.fold(0, (n, p) => n + p.reps);
-        out.add('  ${i + 1}. ${full(x)}');
+        out.add('  ${i + 1}. ${setText(x, meters: stationMetersOf(s, e, x))}');
         if (x.note.isNotEmpty) out.add('     ${x.note.replaceAll('\n', ' ')}');
       }
     }
@@ -1747,7 +1753,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
         return s.rpe == null ? label : '$label ${effortTag(s.rpe!)}';
       }).join(' · ');
 
-  String loggedSetLabel(LoggedSet s, {String? id, bool unit = false}) {
+  String loggedSetLabel(LoggedSet s, {String? id, bool unit = false, int meters = 0}) {
     if (s.parts.isNotEmpty) {
       final then = lighterLine(s.parts, id: id, unit: unit);
       return '${loggedSetLabel(s.main, id: id, unit: unit)}, ${t.setThen(unit ? then : then.replaceAll(' × ', '×'))}';
@@ -1756,9 +1762,13 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     final sec = s.sec;
     final w = id == null ? weightValue(s.weight) : weightValueFor(id, s.weight);
     final d = id == null ? distanceLabel(km) : distanceLabelFor(id, km);
-    if (km > 0) return sec == null ? d : '$d · ${durationLabel(sec)}';
-    if (sec != null && s.reps <= 0) {
-      return s.weight > 0 ? '$w${unit ? ' ${id == null ? units : unitsFor(id)}' : ''} × ${durationLabel(sec)}' : durationLabel(sec);
+    if (km > 0 || sec != null && s.reps <= 0) {
+      return [
+        if (meters > 0) ltr(t.rcAmountMetres(groupedInt(meters))),
+        if (km > 0) d,
+        if (s.weight > 0) ltr('$w ${id == null ? units : unitsFor(id)}'),
+        if (sec != null) durationLabel(sec),
+      ].join(' · ');
     }
     if (s.weight <= 0) return s.sided ? t.sidesReps(s.left!, s.right!) : t.repCount(s.reps);
     final reps = s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps}';
@@ -2448,6 +2458,8 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
 
   bool get trainedToday => _sessionsOnDay(todayDate()).isNotEmpty;
 
+  bool get legsBusy => false;
+
   ({String title, String subtitle, List<String> muscles}) get suggestedFocus {
     final split = todaySplit;
     if (split != null && split.muscles.isNotEmpty) {
@@ -2477,7 +2489,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
         last = fam.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
       }
     }
-    const order = ['push', 'pull', 'legs'];
+    final order = ['push', 'pull', if (!legsBusy) 'legs'];
     final today = todayDate().weekday;
     final habit = familyOnWeekday(today);
     final ready = {for (final f in order) f: familyRecovery(table[f]!.muscles, legs: f == 'legs')};
@@ -2491,7 +2503,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     }
     final idx = order.indexOf(last);
 
-    final next = idx >= 0 ? order[(idx + 1) % order.length] : order[today % 3];
+    final next = idx >= 0 ? order[(idx + 1) % order.length] : order[today % order.length];
     if (ready[next]! >= _readyToTrain) return table[next]!;
     final best = order.reduce((a, b) => ready[b]! > ready[a]! ? b : a);
     return table[ready[best]! > ready[next]! + 0.1 ? best : next]!;

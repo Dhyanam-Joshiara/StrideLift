@@ -10,7 +10,7 @@ enum RaceKind {
       swimM: 750,
       rideKm: 20,
       runKm: 5,
-      base: RaceBase(swimM: 100, rideKm: 8, runKm: 2)),
+      base: RaceBase(swimM: 100, rideKm: 8, runKm: 3)),
   olympic(
       weekChoices: [12, 16],
       dayChoices: [4, 5, 6],
