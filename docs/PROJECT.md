@@ -8,8 +8,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | | |
 |---|---|
-| Newest published version | 1.9.0 (24 December 2026) |
-| Ready, waiting for the owner to publish | 1.10.0 |
+| Newest published version | 1.10.0 (25 December 2026) |
 | Language | English only. Other languages stay in the code, hidden |
 | Goal | Track, motivate and grow better, for ordinary people |
 
@@ -70,9 +69,9 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.10.0: ready, waiting for the owner to publish
+## Version 1.10.0: published
 
-Final commit of the code: `e29cc6ef`. 3,282 tests passed on 25 December 2026. The signed files are version codes 132 and 131.
+Final commit of the code: `e29cc6ef`. 3,282 tests passed on 25 December 2026. The signed files are version codes 132 and 131. Published by the owner on 25 December 2026. Both files and `update.json` were downloaded again and checked: right key, right version, matching checksums.
 
 Asked for on 24 December 2026.
 
