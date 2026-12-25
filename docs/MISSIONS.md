@@ -8,7 +8,7 @@ Both sit inside what was there already: medals, challenges and weeks in a row. N
 | **Weeks in a row** | Your rhythm: did you move this week? | Flame on Home |
 | **Challenges** | The month as a whole, and goals you set yourself | Home, More, Challenges |
 | **Missions** | Three small things for this week, picked for you | Home, and first on the challenges page |
-| **Levels** | How often you came back and looked after yourself | One line on Profile, above the medals |
+| **Levels** | How often you came back and looked after yourself | The top of the challenges page, and one card on Profile |
 
 The code: choosing in `lib/models/missions.dart`, points in `lib/models/levels.dart`, reading your logs in `lib/state/play_state.dart`, the card in `lib/widgets/mission_card.dart`, tests in `test/missions_test.dart`.
 

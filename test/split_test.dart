@@ -138,7 +138,12 @@ void main() {
       await settle();
       expect(fit.dayPick, const SplitDay(muscles: ['chest', 'triceps'], sports: ['badminton']));
       expect(find.text('Chest + Triceps'), findsOneWidget);
-      expect(find.text('Badminton'), findsOneWidget);
+      if (scale < 1.3 || size.width >= 360) expect(find.textContaining('then Badminton'), findsOneWidget);
+      await tester.tap(find.text('More').first);
+      await settle();
+      expect(find.text('Badminton'), findsOneWidget, reason: 'the second part of the day starts from More');
+      Navigator.of(tester.element(find.text('Badminton'))).pop();
+      await settle();
       expect(tester.takeException(), isNull);
 
       fit.pickToday(const SplitDay(sports: ['badminton', 'outdoor-run']));
@@ -146,7 +151,7 @@ void main() {
       expect(tester.takeException(), isNull);
       fit.pickToday(SplitDay.rest);
       await settle();
-      expect(find.text('Rest day'), findsOneWidget);
+      expect(find.text('Free day'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       fit.goSplit();

@@ -21,11 +21,11 @@ Stride Display (wide, heavy) from 24 px up, for titles and scoreboard numbers. S
 
 ## Shape
 
-Cards 16, buttons and rows 12 to 14. Full circles only for start, pause and stop.
+New look: cards 20, pills and main buttons fully round. Pages that still have the old look: cards 16, buttons and rows 12 to 14.
 
 ## Track lanes (`lib/widgets/track_lanes.dart`)
 
-`TrackCard` draws the lanes. The yellow lap always means something: weekly goal on Home, load on Training load. One per screen.
+`TrackCard` draws the lanes. The yellow lap always means something, for example the load on Training load. One per screen.
 
 ## The parts of the new look (`lib/widgets/look/`)
 

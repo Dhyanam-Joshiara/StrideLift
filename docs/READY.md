@@ -9,7 +9,7 @@ Periods and lifestyle notes are not used in any of the three, and never named.
 > **83** · Good day for the planned workout: Legs
 > Slept well, 7h 42m · Good mood · Muscles are rested · **Start**
 
-Shown on Home until you have trained that day, in the place of the old advice card. A tap opens how the number is made. The rules are in `lib/models/ready_score.dart`, what goes in is collected in `lib/state/ready_state.dart`, what you see is in `lib/widgets/ready_card.dart` (`ReadyCard` with buttons, `ReadyLine` for the coloured top of Home).
+Shown at the top of Home until you have trained that day. When the advice is not "train as planned", the button of the race card below says the advised action, and **Start as planned** is in its **More** menu. A tap opens how the number is made. The rules are in `lib/models/ready_score.dart`, what goes in is collected in `lib/state/ready_state.dart`, what you see is in `lib/widgets/ready_card.dart` (`ReadyCard` with buttons, `ReadyLine` for the coloured top of Home).
 
 ## The number
 
@@ -114,19 +114,37 @@ It uses the same storage as the rest of the app. Only the switch, the time and "
 
 # One extra card on Home
 
-`homeExtra` in `lib/state/home_extra_state.dart` picks the one extra card in the middle of Home:
+Never more than one, under the race card. `homeExtra` in `lib/state/home_extra_state.dart` picks it, `lib/widgets/home_slot.dart` draws it:
 
-1. Race today
-2. (Nothing, while the app asks about reminders)
+1. Race today (the race card itself says it, so nothing is added)
+2. The app asks about reminders
 3. How do your muscles feel
 4. Evening minute
-5. Progress photo, in the first 3 days it is due
-6. [Missions](MISSIONS.md)
-7. Progress photo, later
-8. Race countdown
+5. A new version of the app
+6. Backup needs your OK, or has not worked for a while
+7. The offer to log periods, asked once
+8. Progress photo, in the first 3 days it is due
+9. [Missions](MISSIONS.md)
+10. Progress photo, later
+11. Race countdown
+12. The monthly or your own challenge
+
+Each one can be answered or closed, then the next one may come. A run that is being recorded is not an extra card: it always shows.
 
 The monthly challenge waits while missions are open. A new level is a short message, not a card.
 
 # Our own choices
 
 All weights, points, ranges and limits here are round numbers of our own, not from a study. What is known about sleep and strength, with sources, is in [Weight hints](WEIGHT_HINTS.md#where-the-numbers-come-from).
+
+# Home, what is where
+
+| Part | Rule |
+|---|---|
+| Greeting | Good morning from 4, Hello from 12, Good evening from 18 o'clock. With your first name if you gave one |
+| Race card | The number is your next workout: everything in your history counts (lifts, runs, sports, typed in and imported ones), plus one. After today's workout it is the number you just reached. On a free or sick day there is no number |
+| This week | Blue line: lifting. Yellow line: runs and other sports. "1 of 3" counts the plan, or what you did plus what is still to come if that is more. A tap on the card opens the month, a tap on a day opens the day, holding a day marks it as off |
+| Next today | At most two open things, picked by the time of day. Only what you logged in the last 14 days, or everything in your first week. No meals during a fast, in Ramadan or after an eating disorder answer. No water with a heart or kidney answer |
+| "Poha and chai again?" | A meal with exactly the same foods on at least two of the last 7 days. **Add** logs it, with Undo |
+
+The rules are in `lib/models/home_day.dart`, `lib/widgets/home_bib.dart`, `home_week.dart` and `home_next.dart`, the tests in `test/home_look_test.dart`.

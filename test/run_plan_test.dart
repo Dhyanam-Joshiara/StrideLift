@@ -533,7 +533,8 @@ void main() {
       fit.saveRace(GoalRace('r', name: 'The Great City Half Marathon', date: day(12), km: 21.1, goalSec: 7200));
       fit.nudgeAsked = true;
       fit.goHome();
-      await settle('29 min · 8 x 1:00 running');
+      await settle('29\u00a0min');
+      if (size.width >= 360) expect(find.textContaining('8 x 1:00 running'), findsWidgets);
       expect(find.text('The Great City Half Marathon'), findsOneWidget);
       fit.goRun();
       await settle('Run and walk, 29\u00a0min');

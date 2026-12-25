@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/cycle.dart';
 import 'package:gymmane/models/home_day.dart';
 import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/models/run_details.dart';
@@ -258,6 +259,10 @@ void main() {
       fit.sessions.add(lift(ago(1)));
       fit.weeklyPlan[todayDate().weekday] = routine('Legs');
       fit.setDayOff(todayDate(), 'sick');
+    },
+    'pregnant': () {
+      fit.sessions.add(lift(ago(2)));
+      fit.switchCycleOn(life: CycleLife.pregnant);
     },
     'run plan': () {
       fit.runProgram = RunPlan(goal: RunGoal.tenK, days: [for (final i in [0, 2, 4]) shiftDays(todayDate(), i).weekday]..sort(), from: shiftDays(runMonday(todayDate()), -7));
