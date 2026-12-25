@@ -184,7 +184,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
       return _TodayCard(
         kicker: t.rcToday,
         title: sessionTitle(s),
-        line: s.isRace ? t.grToday : s.parts.isEmpty ? t.rcEaseSickBody : partLines(s.parts.first).last,
+        line: s.isRace ? t.grToday : s.parts.isEmpty ? t.rcEaseSickBody : feelText(s.parts.first.feel),
         look: day.looks.firstOrNull ?? LookIcons.bed,
         action: s.isRace && _race!.kind.tri || s.parts.isEmpty
             ? null

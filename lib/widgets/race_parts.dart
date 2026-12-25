@@ -15,6 +15,7 @@ import 'look/look_kit.dart';
 import 'route_view.dart' show routeClock;
 import 'run_plan_parts.dart';
 import 'split_names.dart' show sportName;
+import 'ui_kit.dart' show sentenceCase;
 
 const kSwimBlue = Color(0xFF5CC8D9);
 const kRideGreen = Color(0xFF58C48A);
@@ -204,6 +205,8 @@ List<String> partLines(RacePart p) => [
                 feelText(p.feel),
               ],
       },
+      if (p.work == RaceWork.run && p.minutes > 0 && (p.run?.work.isEmpty ?? false))
+        if (fit.usualRunPace case final pace?) sentenceCase(t.rcAboutKm(runLength(p.minutes * 60 / pace))),
       if (p.tag == RaceTag.dress) t.rcDress,
     ];
 
