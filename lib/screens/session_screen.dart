@@ -10,6 +10,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/next_set_advice.dart' show AdviceKind;
+import '../models/ready_score.dart' show ReadyTip;
 import '../models/split.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
@@ -171,6 +172,7 @@ class SessionScreen extends StatelessWidget {
     return [
       if (fit.idleAsking) ...[_side(context, _idleCard(gc)), SizedBox(height: 12)],
       if (s.deload) ...[_guard(locked, _side(context, _deloadNote(gc))), const SizedBox(height: 12)],
+      if (restNote(s) case final note?) ...[_side(context, _calmNote(gc, note)), const SizedBox(height: 12)],
       if (cells.isNotEmpty) ...[_side(context, Row(children: cells)), const SizedBox(height: 12)],
     ];
   }
@@ -189,7 +191,7 @@ class SessionScreen extends StatelessWidget {
         math.min(2, math.max(0, ex.sets.length - 1)) * 52 * scale -
         62 -
         (cells ? 60 : 0) -
-        (s.deload ? 76 : 0);
+        (s.deload || restNote(s) != null ? 76 : 0);
     final begun = ex.sets.any((x) => x.done);
     final below = (tiny || room < 560) && begun && fit.hintFor(at)?.kind != AdviceKind.pain;
     final fits = ((room - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
@@ -576,6 +578,31 @@ class SessionScreen extends StatelessWidget {
           const SizedBox(height: 12),
           SheetPill(t.idleKeep, onTap: () => fit.answerIdle(false)),
           Center(child: LinkButton(t.idleFinish, size: 15, onTap: () => fit.answerIdle(true))),
+        ]),
+      );
+
+  static String? restNote(WorkoutSession s) {
+    if (s.deload || !_fresh(s)) return null;
+    return switch (fit.ready?.tip) {
+      ReadyTip.walk => t.rdNoteWalk,
+      ReadyTip.sick => t.rdNoteSick,
+      _ => null,
+    };
+  }
+
+  Widget _calmNote(GymColors gc, String title) => Container(
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        child: Row(children: [
+          Icon(PhosphorIconsRegular.leaf, size: 20, color: gc.sage),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+              const SizedBox(height: 2),
+              Text(t.rdNoteBody, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+            ]),
+          ),
         ]),
       );
 

@@ -245,7 +245,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
 
   int awardValue(AwardId id) => switch (id) {
         AwardId.firstStep => onboarded ? 1 : 0,
-        AwardId.firstRoutine => routines.length,
+        AwardId.firstRoutine => _fullRoutines,
         AwardId.firstRecord => _beatOlderDay ? 1 : 0,
         AwardId.streak3 ||
         AwardId.streak7 ||
@@ -604,6 +604,8 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
             if (e.workingSets.isNotEmpty) e.id,
       }.length);
 
+  int get _fullRoutines => routines.where((r) => r.exerciseIds.isNotEmpty).length;
+
   Object? _seenLogs;
 
   @override
@@ -621,6 +623,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
       shots.length,
       places.length,
       splitWeek.length,
+      _fullRoutines,
     );
     if (logs == _seenLogs) return;
     final first = _seenLogs == null;

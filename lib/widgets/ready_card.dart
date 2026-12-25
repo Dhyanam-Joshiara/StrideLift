@@ -86,7 +86,9 @@ String _factText(AdviceFact f) {
     case AdviceFactKind.sleptLess:
       final last = fit.sleepHoursOn(todayDate());
       return last != null && last <= f.b - kShortSleepBy
-          ? t.rdWhyShort(hoursText(last), hoursText(f.b))
+          ? fit.knowsUsualSleep
+              ? t.rdWhyShort(hoursText(last), hoursText(f.b))
+              : t.rdWhyShortOnly(hoursText(last))
           : t.rdWhyShortNights(hoursText(f.a));
     case AdviceFactKind.badNight:
       return t.rdWhyRough;

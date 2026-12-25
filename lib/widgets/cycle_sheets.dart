@@ -60,6 +60,9 @@ void endCyclePeriod(BuildContext context, DateTime day) {
   );
 }
 
+void _cycleGone(BuildContext context, String text, VoidCallback undo) => showNotchToast(context, text,
+    icon: PhosphorIconsFill.trash, accent: context.gc.textSecondary, action: t.undo, onTap: undo);
+
 Future<DateTime?> pickCycleDay(BuildContext context, {DateTime? from}) async {
   final today = fit.cycleToday;
   DateTime local(DateTime d) => DateTime(d.year, d.month, d.day);
@@ -93,7 +96,9 @@ void showCycleDaySheet(BuildContext context, DateTime day) => _sheet(context, (s
           OptionItem(predicts ? t.cycStarted : t.cycBleedStarted, icon: PhosphorIconsRegular.drop, selected: starts, onTap: () {
             if (starts) {
               HapticFeedback.selectionClick();
+              final undo = fit.cycleUndo();
               fit.changeCycle((c) => c.remove(p!));
+              _cycleGone(sheet, t.cycPeriodRemoved, undo);
             } else {
               startCyclePeriod(sheet, day);
             }
@@ -102,7 +107,9 @@ void showCycleDaySheet(BuildContext context, DateTime day) => _sheet(context, (s
             OptionItem(predicts ? t.cycEnded : t.cycBleedEnded, icon: PhosphorIconsRegular.checkCircle, selected: ends, onTap: () {
               if (ends) {
                 HapticFeedback.selectionClick();
+                final undo = fit.cycleUndo();
                 fit.changeCycle((c) => c.reopen(day));
+                _cycleGone(sheet, t.cycEndRemoved, undo);
               } else {
                 endCyclePeriod(sheet, day);
               }
@@ -114,7 +121,11 @@ void showCycleDaySheet(BuildContext context, DateTime day) => _sheet(context, (s
           const SizedBox(height: 6),
           Center(
             child: LinkButton(t.cycClearDay,
-                color: sheet.gc.danger, onTap: () => fit.changeCycle((c) => c.setDay(day, const CycleDay()))),
+                color: sheet.gc.danger, onTap: () {
+              final undo = fit.cycleUndo();
+              fit.changeCycle((c) => c.setDay(day, const CycleDay()));
+              _cycleGone(sheet, t.cycDayCleared, undo);
+            }),
           ),
         ],
       ];

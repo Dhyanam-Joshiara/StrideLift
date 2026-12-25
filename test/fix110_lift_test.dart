@@ -11,6 +11,14 @@ import 'package:gymmane/screens/tool_detail_screen.dart';
 import 'package:gymmane/services/guide.dart';
 import 'package:gymmane/widgets/check_in.dart';
 import 'package:gymmane/widgets/workout/set_words.dart';
+import 'package:gymmane/models/cycle.dart';
+import 'package:gymmane/models/missions.dart';
+import 'package:gymmane/models/ready_score.dart';
+import 'package:gymmane/screens/wellness_screen.dart';
+import 'package:gymmane/widgets/day_answers.dart';
+import 'package:gymmane/widgets/exercise_preview.dart';
+import 'package:gymmane/widgets/log_sheet.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/exercise_history_sheet.dart';
@@ -321,5 +329,137 @@ void main() {
     expect(guide.hintFor('routines'), isNotNull);
     fit.createRoutine('Mine');
     expect(guide.hintFor('routines'), isNull);
+  });
+
+  group('one opinion about a walk day', () {
+    void badDay() {
+      add(benchId, 3, [LoggedSet(8, 60)]);
+      fit.saveSleep(bed: atClock(todayDate(), 0, 30), wake: atClock(todayDate(), 4, 30), quality: 2);
+      fit.saveMood(1);
+    }
+
+    test('one night is no usual sleep', () {
+      badDay();
+      expect(fit.knowsUsualSleep, isFalse);
+      final words = [for (final r in fit.ready!.reasons) readyReasonText(r)];
+      expect(words, contains('Only 4h 0m of sleep'));
+      expect(words.join(), isNot(contains('usual')));
+    });
+
+    test('a walk mission does not wait when the day says walk', () {
+      badDay();
+      expect((fit.ready!.tip, fit.missionCare), (ReadyTip.walk, MissionCare.tired));
+      expect(fit.missionWaits(Mission(MissionKind.walk, 1, MissionTier.easy)), isFalse);
+      expect(fit.missionWaits(Mission(MissionKind.rep, 1, MissionTier.normal)), isTrue);
+      fit.setDayOff(todayDate(), 'sick');
+      expect(fit.missionWaits(Mission(MissionKind.walk, 1, MissionTier.easy)), isTrue);
+    });
+
+    testWidgets('the workout page agrees with the score, until the first set', (tester) async {
+      badDay();
+      startThree();
+      await openApp(tester, w: 320, h: 640, scale: 1.6);
+      await settle(tester);
+      expect(find.text(t.rdNoteWalk), findsOneWidget);
+      expect(find.text(t.rdNoteBody), findsOneWidget);
+      fit.toggleSet(0, 0);
+      await settle(tester);
+      expect(find.text(t.rdNoteWalk), findsNothing);
+      expect(tester.takeException(), isNull);
+      await closeApp(tester);
+    });
+  });
+
+  testWidgets('no medal party after a low mood, the medal waits', (tester) async {
+    fit.gamification = true;
+    fit.awardsSeen.clear();
+    fit.saveSleep(bed: atClock(shiftDays(todayDate(), -1), 23, 0), wake: atClock(todayDate(), 7, 0));
+    fit.awards.remove(AwardId.mood1.name);
+    fit.pendingAwards.clear();
+    fit.partyDay = null;
+    await openApp(tester);
+    fit.saveMood(2);
+    expect(fit.pendingAwards, contains(AwardId.mood1));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(find.text(t.awardNice), findsNothing);
+    expect(fit.pendingAwards, contains(AwardId.mood1));
+    await closeApp(tester);
+  });
+
+  testWidgets('hard days: one card, near the face, on the page and in the sheet', (tester) async {
+    fit.saveSleep(bed: atClock(shiftDays(todayDate(), -1), 23, 0), wake: atClock(todayDate(), 7, 0));
+    for (var i = 1; i < 6; i++) {
+      fit.saveMood(1, date: atClock(shiftDays(todayDate(), -i), 20, 0));
+    }
+    fit.saveMood(1);
+    expect(fit.heavyDays, isTrue);
+    await openApp(tester);
+    fit.goWellness();
+    await settle(tester);
+    expect(find.byType(HeavyDaysCard), findsOneWidget);
+    expect(find.text(t.moodKindLine), findsNothing);
+    expect(tester.getTopLeft(find.byType(HeavyDaysCard)).dy, lessThan(tester.getTopLeft(find.byType(DayAnswers)).dy));
+    expect(tester.getBottomLeft(find.byType(HeavyDaysCard)).dy, lessThan(852));
+    fit.goHome();
+    await settle(tester);
+    showMoodSheet(tester.element(find.byType(Scaffold).first), todayDate());
+    await settle(tester);
+    expect(find.byType(HeavyDaysCard), findsOneWidget);
+    expect(find.text(t.moodKindLine), findsNothing);
+    expect(tester.takeException(), isNull);
+    await closeApp(tester);
+  });
+
+  group('new routine', () {
+    test('left empty it is gone, without a medal', () {
+      fit
+        ..goRoutines()
+        ..openRoutine(fit.createRoutine())
+        ..handleBack();
+      expect((fit.routines.length, fit.route), (0, 'routines'));
+      expect(fit.awardValue(AwardId.firstRoutine), 0);
+      expect(fit.hasAward(AwardId.firstRoutine), isFalse);
+    });
+
+    test('a name or an exercise keeps it, an exercise gives the medal', () {
+      final id = fit.createRoutine();
+      fit
+        ..openRoutine(id)
+        ..renameRoutine(id, 'Legs')
+        ..closeRoutineEdit();
+      expect(fit.routines.single.name, 'Legs');
+      expect(fit.hasAward(AwardId.firstRoutine), isFalse);
+      fit.toggleRoutineExercise(id, benchId);
+      expect(fit.hasAward(AwardId.firstRoutine), isTrue);
+    });
+  });
+
+  testWidgets('How to do it: whole words and a close button that stays', (tester) async {
+    await openApp(tester, w: 320, h: 640, scale: 1.6);
+    showExercisePreview(tester.element(find.byType(Scaffold).first), fit.exerciseById(idOf('Barbell Squat'))!, details: true);
+    await settle(tester);
+    final label = find.text(t.equipmentLabel.toUpperCase());
+    expect(tester.getSize(label).height, lessThan(30));
+    final close = find.bySemanticsLabel(RegExp('^Close'));
+    final at = tester.getCenter(close.last);
+    await tester.drag(find.byType(SheetScroll).last, const Offset(0, -500));
+    await settle(tester);
+    expect(tester.getCenter(close.last), at);
+    await tester.tapAt(at);
+    await settle(tester);
+    expect(label, findsNothing);
+    expect(tester.takeException(), isNull);
+    await closeApp(tester);
+  });
+
+  test('a removed period can come back', () {
+    fit.switchCycleOn(life: CycleLife.natural, lastStart: shiftDays(todayDate(), -3));
+    final undo = fit.cycleUndo();
+    fit.changeCycle((c) => c.remove(c.periods.single));
+    expect(fit.cycle.periods, isEmpty);
+    undo();
+    expect(fit.cycle.periods, hasLength(1));
   });
 }

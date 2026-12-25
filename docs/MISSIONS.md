@@ -68,7 +68,7 @@ The same data, day and week always give the same three. There is no dice. The th
 | Situation | What changes |
 |---|---|
 | Sick or injury day in the last 3 days, "sick" in the mood, a note about pain in the last 7 days, pregnancy | No mission with movement. Rest, sleep, mood, journal, food. Two easy ones and one normal. Open ones change at once, and the card says "Changed to easy ones. Rest comes first." |
-| Tired by the rules of the day card or the form chart | At most one short stretch. An open training mission says "Not today. Rest comes first." |
+| Tired by the rules of the day card or the form chart | At most one short stretch. A walk mission stays open. An open training mission waits: "Not today. Rest comes first.", or "Take it easier first." when the day card does not say rest |
 | Heart condition or an eating disorder answer | No extra run, no record, no walk mission, nothing that asks a little more with movement |
 | Within 3 weeks after a break of 14 days, or 3 sick days in 28 | Nothing that asks a little more with movement. During the break itself no parts, records or new exercises |
 

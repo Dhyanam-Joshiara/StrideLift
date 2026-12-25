@@ -465,7 +465,9 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
   }
 
   bool missionWaits(Mission m) =>
-      m.done == null && !missionAllowed(m.kind, MissionFacts(care: missionCare), target: m.target, tier: m.tier);
+      m.done == null &&
+      !(m.kind == MissionKind.walk && missionCare == MissionCare.tired) &&
+      !missionAllowed(m.kind, MissionFacts(care: missionCare), target: m.target, tier: m.tier);
 
   bool get missionsHidden => !missionsOnHome || (_missionsHidden != null && _missionsHidden == missionWeek?.start);
 

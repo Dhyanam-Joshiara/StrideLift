@@ -297,10 +297,10 @@ class DayAnswersState extends State<DayAnswers> {
           ],
           AnswerChip(_more ? t.dayAskLess : t.dayAskMore, quiet: true, onTap: () => setState(() => _more = !_more)),
         ]),
-        if (!widget.sleep && v == 1) ...[
+        if (!widget.sleep && v == 1 && widget.helpLine) ...[
           const SizedBox(height: 12),
           Text(t.moodKindLine, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
-          if (widget.helpLine) const CallLine(HelpNumber.teleManas),
+          const CallLine(HelpNumber.teleManas),
         ],
       ],
     ]);

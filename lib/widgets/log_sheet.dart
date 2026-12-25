@@ -180,6 +180,7 @@ void showMoodSheet(BuildContext context, DateTime day) => showAppSheet<void>(
         listenable: fit,
         builder: (sheet, _) {
           final mood = fit.moodOn(day);
+          final heavy = day == todayDate() && fit.heavyDays;
           return AppSheet(children: [
             SheetTitle(day == todayDate() ? t.wellMoodAsk : t.logMoodPast, subtitle: t.longDate(day)),
             const SizedBox(height: 14),
@@ -187,8 +188,10 @@ void showMoodSheet(BuildContext context, DateTime day) => showAppSheet<void>(
               sleep: false,
               value: mood?.value,
               tags: mood?.tags ?? const [],
+              helpLine: !heavy,
               onChange: (v, tags) => fit.saveMood(v!, tags: tags, date: day == todayDate() ? null : atClock(day, 20, 0)),
             ),
+            if (heavy) ...[const SizedBox(height: 14), const HeavyDaysCard()],
             if (mood != null) ...[
               const SizedBox(height: 16),
               PrimaryButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),

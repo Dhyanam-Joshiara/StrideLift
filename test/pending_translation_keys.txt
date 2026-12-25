@@ -3966,3 +3966,11 @@ factLowMoodBefore
 factGoodMoodBefore
 rdWhyLowBefore
 lwWarmAndSets
+rdNoteWalk
+rdNoteSick
+rdNoteBody
+rdWhyShortOnly
+misWaitsEasy
+cycPeriodRemoved
+cycEndRemoved
+cycDayCleared
