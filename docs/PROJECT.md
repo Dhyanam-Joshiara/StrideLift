@@ -90,6 +90,23 @@ Asked for on 24 December 2026.
 | 12 | Training programmes for 5 km, 10 km, half marathon, marathon, Hyrox and Ironman ([every week](RACES.md)) | Built: 10 programmes in one place, with a live view for Hyrox sessions. No coach has checked them, the app says so. Waiting for the full test |
 | 13 | Ten new-user tests with people of different ages and needs, then fix everything they find | After the screens are built |
 
+## Findings of the ten new users of 1.10.0
+
+25 December 2026. Ten made-up people between 16 and 63 with different aims, each played by a tester in the browser. No crash, no lost data. The owner asked for everything to be fixed without asking first, for this version only.
+
+| Who | The most important finding |
+|---|---|
+| Riya, 16, beginner | Fasting, 800 kcal a day and a goal weight of 38 kg were possible at 16 |
+| Arjun, 24, lifter | Small ones: set numbers after warm-ups, "93.69635 lb" |
+| Meera, 29, runner | Auto-pause did not work on planned easy runs. "Start anyway" began with 100 minutes |
+| Kabir, 33, hybrid athlete | A finished strength day could be moved and planned twice. A bike ride counted as lifting. 750 m of swimming became 750 km |
+| Sana, 31, after a baby break | "Pregnancy" on the period page was known only to the missions |
+| Rakesh, 45, wants to lose weight | My plan never asked about blood pressure or medicines |
+| Lakshmi, 63, small phone, large text | "Nothing logged is lost" was not true when removing an exercise. Back disappeared on scrolled pages |
+| Dev, 38, shift worker | A medal said "Awesome!" after a low mood |
+| Priya, 27, only a mat | Plans for a mat contained pull-ups. Unnamed buttons for the screen reader |
+| Tom, 41, two years of data | Nothing lost, faster than before. Level 50 became 25 without a word |
+
 ## Version 1.9.0: published
 
 | # | Wish | Status |
