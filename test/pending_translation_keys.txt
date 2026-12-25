@@ -3964,3 +3964,6 @@ equipBench
 onbNoGear
 onbGoalLater
 birthYear
+medalNotYet
+medalNotYetOf
+sportAll

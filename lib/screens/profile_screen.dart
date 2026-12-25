@@ -208,7 +208,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
               look: LookIcons.journal,
               title: t.hmYou,
               detail: [
-                '@${fit.profileHandle}',
+                if (fit.profile.handle.isNotEmpty) '@${fit.profile.handle}' else fit.displayName,
                 if (fit.weightKnown && fit.showWeight) fit.weightLabel(fit.profile.weightKg),
               ].join(', '),
               onTap: () => showProfileSheet(context),

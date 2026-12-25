@@ -522,12 +522,12 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(exerciseName(ex),
-                            maxLines: 2,
+                            maxLines: 4,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
                         const SizedBox(height: 4),
                         Text('${t.equipment(ex.equipment)} · ${t.difficulty(ex.difficulty)}',
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(12,
                                 weight: FontWeight.w500, color: gc.textSecondary)),
@@ -539,7 +539,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                     onTap: () => fit.toggleFavorite(ex.id),
                     child: Semantics(
                       button: true,
-                      label: fav ? t.favouriteRemove : t.favouriteAdd,
+                      label: '${fav ? t.favouriteRemove : t.favouriteAdd}, ${exerciseName(ex)}',
                       child: Padding(
                         padding: const EdgeInsets.all(13),
                         child: _star(gc, fav),

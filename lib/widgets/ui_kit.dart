@@ -841,6 +841,7 @@ class ScreenHeader extends StatelessWidget {
             ],
           ),
         ),
+        if (actions.isNotEmpty) const SizedBox(width: 8),
         ...actions,
       ],
     );
@@ -934,8 +935,27 @@ class ScreenTitle extends StatelessWidget {
   final double size;
   final double spacing;
   @override
-  Widget build(BuildContext context) =>
-      MarqueeText(titleCase(text), style: AppTheme.f(size, weight: FontWeight.w800, color: context.gc.text));
+  Widget build(BuildContext context) {
+    final title = titleCase(text);
+    final base = AppTheme.f(size, weight: FontWeight.w800, color: context.gc.text);
+    final scaler = MediaQuery.textScalerOf(context);
+    final side = Directionality.of(context);
+    return LayoutBuilder(builder: (context, box) {
+      var style = base;
+      if (box.maxWidth.isFinite && box.maxWidth > 0) {
+        final p = TextPainter(
+            text: TextSpan(text: title, style: DefaultTextStyle.of(context).style.merge(base)),
+            textDirection: side,
+            textScaler: scaler,
+            maxLines: 1)
+          ..layout();
+        final share = box.maxWidth / (p.width + 1);
+        p.dispose();
+        if (share < 1) style = base.copyWith(fontSize: size * (share * 0.98).clamp(0.68, 1.0));
+      }
+      return MarqueeText(title, style: style);
+    });
+  }
 }
 
 class MarqueeText extends StatefulWidget {

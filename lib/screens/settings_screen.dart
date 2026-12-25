@@ -3305,7 +3305,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
   }
 
   Widget _bar(double pad) {
-    final blur = EdgeBlur(height: pad + 64, sigma: 14);
+    final grown = (MediaQuery.textScalerOf(context).scale(10) / 10 - 1).clamp(0.0, 1.0);
+    final blur = EdgeBlur(height: pad + 64 + 40 * grown, sigma: 14);
     return AnimatedBuilder(
       animation: _scroll,
       builder: (context, _) {
@@ -3437,8 +3438,11 @@ class _SettingsHomeState extends State<_SettingsHome> {
               decoration: InputDecoration(
                 isCollapsed: true,
                 border: InputBorder.none,
-                hintText: t.settingsSearch,
-                hintStyle: AppTheme.f(16, weight: FontWeight.w500, color: gc.textTertiary),
+                hint: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(t.settingsSearch, style: AppTheme.f(16, weight: FontWeight.w500, color: gc.textTertiary)),
+                ),
               ),
             ),
           ),
@@ -3468,8 +3472,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
       onTap: fit.toggleFestive,
       scale: 0.975,
       child: Container(
-        height: 64,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
         child: Row(
           children: [
@@ -3477,16 +3481,16 @@ class _SettingsHomeState extends State<_SettingsHome> {
             const SizedBox(width: 14),
             Expanded(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(t.festiveSetting,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
                   const SizedBox(height: 2),
                   Text(t.festiveSettingHint,
-                      maxLines: 1,
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
                 ],
@@ -3514,8 +3518,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
       scale: 0.975,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        height: 64,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: gc.bgRaised,
           borderRadius: BorderRadius.circular(16),
@@ -3527,7 +3531,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
             const SizedBox(width: 14),
             Expanded(
               child: Text(c.title,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
             ),

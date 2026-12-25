@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
@@ -53,6 +54,18 @@ class GroundBackdrop extends InheritedWidget {
   bool updateShouldNotify(GroundBackdrop old) => old.own != own;
 }
 
+class _GroundHome extends InheritedWidget {
+  const _GroundHome({required this.ground, required super.child});
+
+  final _GroundState ground;
+
+  static _GroundState? of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<_GroundHome>()?.ground;
+
+  @override
+  bool updateShouldNotify(_GroundHome old) => old.ground != ground;
+}
+
 class _Corners extends CustomPainter {
   const _Corners(this.color, this.from);
 
@@ -79,6 +92,8 @@ class _GroundState extends State<Ground> {
 
   final _head = GlobalKey();
   final _past = ValueNotifier(false);
+  VoidCallback? _back;
+  String _backLabel = '';
 
   @override
   void dispose() {
@@ -111,7 +126,10 @@ class _GroundState extends State<Ground> {
       color: cover == null ? tone.color : Colors.transparent,
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(side, safe + 12, side, 16),
-      child: DefaultTextStyle.merge(style: TextStyle(color: tone.text), child: widget.top),
+      child: _GroundHome(
+        ground: this,
+        child: DefaultTextStyle.merge(style: TextStyle(color: tone.text), child: widget.top),
+      ),
     );
     final head = cover == null
         ? plain
@@ -175,21 +193,41 @@ class _GroundState extends State<Ground> {
                 top: 0,
                 child: ValueListenableBuilder<bool>(
                   valueListenable: _past,
-                  builder: (context, past, _) => IgnorePointer(
-                    child: ExcludeSemantics(
-                      child: AnimatedOpacity(
-                        opacity: past ? 1 : 0,
-                        duration: Duration(milliseconds: still ? 0 : 160),
-                        child: Container(
-                          color: tone.color,
-                          padding: EdgeInsets.fromLTRB(side, safe + 11, side, 11),
-                          child: Text(pinned,
-                              textAlign: TextAlign.center,
-                              style: AppTheme.f(17, weight: FontWeight.w700, color: tone.text, height: 1.25)),
+                  builder: (context, past, _) {
+                    final back = _back;
+                    return IgnorePointer(
+                      ignoring: !past || back == null,
+                      child: ExcludeSemantics(
+                        excluding: !past,
+                        child: AnimatedOpacity(
+                          opacity: past ? 1 : 0,
+                          duration: Duration(milliseconds: still ? 0 : 160),
+                          child: Container(
+                            color: tone.color,
+                            padding: EdgeInsets.fromLTRB(side, safe + (back == null ? 11 : 6), side, back == null ? 11 : 6),
+                            child: Row(children: [
+                              if (back != null)
+                                GroundButton(
+                                    tone: tone, label: _backLabel, icon: PhosphorIconsBold.caretLeft, onTap: () => _back?.call()),
+                              Expanded(
+                                child: ExcludeSemantics(
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                                    child: Text(pinned,
+                                        textAlign: TextAlign.center,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppTheme.f(17, weight: FontWeight.w700, color: tone.text, height: 1.25)),
+                                  ),
+                                ),
+                              ),
+                              if (back != null) const SizedBox(width: 44),
+                            ]),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 ),
               ),
           ])
@@ -239,6 +277,11 @@ class GroundButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final word = text;
+    if (icon == PhosphorIconsBold.caretLeft) {
+      final ground = _GroundHome.of(context);
+      ground?._back = onTap;
+      ground?._backLabel = label;
+    }
     final sign = look != null
         ? LookIcon(look!, size: 21, color: tone.text, accent: tone.text == kInk ? kInk : kBib)
         : icon != null
