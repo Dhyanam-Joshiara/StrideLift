@@ -12,8 +12,8 @@ The banner and the eight screenshots on the main page. They show the real app wi
 | `exercise.webp` | An exercise and the muscles it works |
 | `run.webp` | A run being recorded |
 | `food.webp` | Food with Indian dishes |
-| `plan.webp` | The result of My plan |
-| `medals.webp` | Medals |
+| `races.webp` | A race programme as a line of weeks |
+| `mood.webp` | Sleep and mood |
 | `progress.webp` | Progress |
 
 ## Replacing one

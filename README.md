@@ -10,7 +10,7 @@
 
 </div>
 
-StrideLift is a free app that keeps workouts, runs, food, sleep, mood and weight in one place, and suggests what to do today. It is made for ordinary people, including people who are just starting.
+StrideLift is a free app for people who lift, run or do both. It keeps workouts, runs, food, sleep, mood and weight in one place, and suggests what to do today. It is made for ordinary people, including people who are just starting.
 
 **Based on GymMane by InlitX.** StrideLift is a modified version of [GymMane](https://github.com/InlitX/GymMane), changed from December 2026 onwards. Much of the gym and food tracking is their work.
 
@@ -18,31 +18,33 @@ StrideLift is a free app that keeps workouts, runs, food, sleep, mood and weight
 
 | Today | Workout | Exercise | Run |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/home.webp" width="190" alt="Home with today's plan and logging tiles"> | <img src="docs/screenshots/workout.webp" width="190" alt="Workout in progress with rest timer"> | <img src="docs/screenshots/exercise.webp" width="190" alt="Exercise drawing and the muscles it works"> | <img src="docs/screenshots/run.webp" width="190" alt="Run being recorded with distance, pace and route"> |
+| <img src="docs/screenshots/home.webp" width="190" alt="Home with the ready score, the workout number and the week as two lines"> | <img src="docs/screenshots/workout.webp" width="190" alt="Workout with a big rest clock and the sets as lanes"> | <img src="docs/screenshots/exercise.webp" width="190" alt="Exercise with the parts of the muscle it works"> | <img src="docs/screenshots/run.webp" width="190" alt="Run with every kilometre as a stop on a line"> |
 
-| Food | My plan | Medals | Progress |
+| Food | Races | Mood | Progress |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/food.webp" width="190" alt="Food page with Indian dishes"> | <img src="docs/screenshots/plan.webp" width="190" alt="Suggested daily calories"> | <img src="docs/screenshots/medals.webp" width="190" alt="Medals and the three closest ones"> | <img src="docs/screenshots/progress.webp" width="190" alt="Volume, weight and training calendar"> |
+| <img src="docs/screenshots/food.webp" width="190" alt="Lunch on a thali with the usual meal as a suggestion"> | <img src="docs/screenshots/races.webp" width="190" alt="A training programme as a line to race day"> | <img src="docs/screenshots/mood.webp" width="190" alt="One big face and questions that fit it"> | <img src="docs/screenshots/progress.webp" width="190" alt="5 km times as a rising line with a goal"> |
 
 Screenshots show made-up sample data.
 
 ## What it does for you
 
 ### Train
-- 500+ exercises with moving drawings, step by step help and a picture of the muscles they work
+- 500+ exercises with moving drawings, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
 - **New to training?** Answer one question and get five easy moves with no equipment
 - Workouts that fit 20, 40 or 60 minutes
 - Routines, or a week plan: push pull legs, upper lower, full body, two muscles a day or your own mix
 - A live workout with a rest timer, your numbers from last time and personal records
 - **What to lift next:** a suggestion from your last workouts, sleep, energy and rest, [with the reason](docs/WEIGHT_HINTS.md)
-- Lower the weight in the middle of a set, and see [which part of a muscle](docs/MUSCLE_PARTS.md) got no work
+- **Three exercises for the same part?** The app says so and offers another part
+- Lower the weight in the middle of a set
 - A guided warm-up and cool-down for the muscles or sport of the day
 - Log a workout for yesterday or any other day. Did something else than planned? Move the planned one
 
 ### Run
-- GPS tracking for runs, walks, hikes and rides: distance, pace, kilometre splits and route
+- GPS tracking for runs, walks, hikes and rides. [Every kilometre is a stop on a line](docs/RUN_LINE.md), with last time's you beside it
 - [Automatic pause](docs/AUTO_PAUSE.md) at traffic lights
-- **Running plans** from your first 5 km to a marathon, next to your lifting
+- **[Race programmes](docs/RACES.md)** next to your lifting: 5 km, 10 km, half marathon, marathon, Hyrox races and triathlons up to the full long distance. No coach has checked them, and every week is printed
+- Follow a run-and-station session live, with your time for each part
 - A goal race with a countdown, fastest times, training paces and distance per shoe
 - Guided interval plans with spoken cues
 - Yoga, Surya Namaskar, cricket, kabaddi, badminton, football and other sports, logged by hand
@@ -58,12 +60,17 @@ Screenshots show made-up sample data.
 - Water, supplements, saved meals, recipes and a shopping list
 
 ### Rest
-- Sleep and mood logs with trends, and an optional bedtime reminder
-- A short daily suggestion: train, go easy or rest, with the reason
+- **[Ready score](docs/READY.md)** each morning, with its reasons and one tip
+- [Sleep and mood](docs/MOOD_AND_SLEEP.md): five faces, and each one asks something that fits
+- [How do your legs feel?](docs/RECOVERY.md) One and two days after a workout, your answer sets the recovery chart
+- [Period log](docs/CYCLE.md) with phases, calendar and your own patterns. Off until you switch it on
+- [Lifestyle notes](docs/LIFESTYLE.md) for adults, private and without judging
 
 ### Stay motivated
 - A line of encouragement on Home
-- Weekly streaks that forgive a missed week, and three small goals each month
+- [Three small missions a week and 30 levels](docs/MISSIONS.md) for showing up, not for heavy weights
+- Weeks in a row that forgive a missed week
+- [Goal dates](docs/GOALS.md), and your last workout or run going along live
 - Optional reminders. You choose how often, when and about what
 - Tips and a short tour for new users
 - Share a card of your workout to Instagram, WhatsApp, Snapchat or Reddit
@@ -98,6 +105,8 @@ The download is the newest published release. If something on this page is missi
 
 ## Questions
 
+**Is StrideLift connected with HYROX or IRONMAN?** No. The names only say which race a programme prepares for.
+
 **Is it really free?** Yes. There is nothing to buy.
 
 **Is my data private?** Your logs stay on your phone. There is no StrideLift account. The app uses the internet to ask GitHub for a newer version (you can switch this off), to look up a barcode you scan at [Open Food Facts](https://world.openfoodfacts.org) (it asks first, and sends only the number of the barcode), and for Google Drive backup if you turn it on, which goes to your own Drive. If backup is on in your phone's settings, Android also keeps one small encrypted copy, without photos, in your own Google account. You can switch backups off in the app. [Everything about backups](docs/BACKUPS.md).
@@ -110,7 +119,7 @@ The download is the newest published release. If something on this page is missi
 
 **Is there an iPhone app?** No. The project has iPhone files from GymMane, but StrideLift has never been built or tested on an iPhone. The watch interface is untested too.
 
-**Is this medical advice?** No. Calories, training load and suggestions are estimates. If you have a health condition, are pregnant or are under 18, talk to a doctor.
+**Is this medical advice?** No. Calories, training load and suggestions are estimates. If you have a health condition, are pregnant or are under 18, talk to a doctor. Under 18 the app offers no calorie cuts, no fasting and no goal weight.
 
 ## Coming soon
 
