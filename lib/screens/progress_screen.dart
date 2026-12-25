@@ -82,11 +82,11 @@ class ProgressScreen extends StatelessWidget {
     final bw = fit.bodyweightSeries;
     final goal = progressGoal(context);
     final goalId = goal == null ? null : fit.goalViews.firstOrNull?.id;
+    final newest = fit.newestRecord;
     final noticed = [
       for (final i in fit.insightsAbout(training: true))
-        if (i.kind != InsightKind.stalled || i.exerciseId != goalId) i,
+        if ((i.kind != InsightKind.stalled || i.exerciseId != goalId) && (i.kind != InsightKind.best || newest == null)) i,
     ];
-    final newest = fit.newestRecord;
     final loads = _loads();
     final cards = <Widget>[
       if (fit.sessions.isEmpty) _setupCard(context, gc),
@@ -138,7 +138,10 @@ class ProgressScreen extends StatelessWidget {
       id: 'progress',
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
-        child: ListView(
+        child: _Pinned(
+          title: sentenceCase(t.progressTitle),
+          tone: tone,
+          child: ListView(
           clipBehavior: Clip.none,
           padding: EdgeInsets.only(bottom: 116 + MediaQuery.viewPaddingOf(context).bottom),
           children: [
@@ -162,6 +165,7 @@ class ProgressScreen extends StatelessWidget {
               Padding(padding: EdgeInsets.fromLTRB(side, 0, side, 12), child: c),
           ],
         ),
+        ),
       ),
     );
   }
@@ -174,7 +178,11 @@ class ProgressScreen extends StatelessWidget {
     return Laps(
       weeks: share >= 1 ? streak : past,
       share: share,
-      title: streak <= 1 && fit.sessions.length < 8 ? t.pgFirstLap : t.weekStreakN(streak),
+      title: streak == 0 && fit.sessions.isNotEmpty
+          ? t.pgNextLap
+          : streak <= 1 && fit.sessions.length < 8
+              ? t.pgFirstLap
+              : t.pgRow(streak),
       summary: goal > 0 ? t.pgThisWeek(done, goal) : '',
       onTap: () => showStreakSheet(context),
     );
@@ -185,7 +193,7 @@ class ProgressScreen extends StatelessWidget {
     final when = daysBetween(day, todayDate()) < 7 && day != todayDate() ? t.weekdayInline(day.weekday) : t.shortDate(day);
     final e = r.exercise, set = r.set;
     final text = e != null && set != null
-        ? '${t.catalogName(e.id, e.name)}, ${fit.loggedSetLabel(set, id: e.id, unit: true)}'
+        ? '${t.catalogName(e.id, e.name)}, ${fit.loggedSetLabel(set, id: e.id, unit: true).replaceAll(' ', '\u00a0')}'
         : t.rlAgainst(effortName(r.meters), effortTime(fit.effortIn(r.session, r.meters)!));
     final medal = r.meters == 5000
         ? AwardId.km5
@@ -238,7 +246,29 @@ class ProgressScreen extends StatelessWidget {
   Widget _bodyweight(BuildContext context, GymColors gc, List<double> bw) {
     final weight = fit.latestBodyweight;
     return weight == null
-        ? _tile(gc, label: t.weightLabel, value: '—', note: t.tileAddWeight, onTap: () => _logBodyweight(context))
+        ? Semantics(
+            button: true,
+            child: Pressable(
+              scale: 0.98,
+              onTap: () => _logBodyweight(context),
+              child: SoftCard(
+                radius: 20,
+                borderColor: Colors.transparent,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                child: Row(children: [
+                  const LookIcon(LookIcons.weight, size: 28),
+                  const SizedBox(width: 12),
+                  Expanded(
+                      child: Text(sentenceCase(t.weightLabel),
+                          style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text))),
+                  const SizedBox(width: 8),
+                  Flexible(
+                      child: Text(t.tileAddWeight,
+                          textAlign: TextAlign.end, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.accent))),
+                ]),
+              ),
+            ),
+          )
         : _tile(
             gc,
             label: t.weightLabel,
@@ -277,14 +307,14 @@ class ProgressScreen extends StatelessWidget {
       onTap: onTap,
       child: Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
             Expanded(
-              child: FitText(label.toUpperCase(),
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              child: FitText(sentenceCase(label),
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
             ),
             if (badge != null) ...[const SizedBox(width: 6), badge],
           ]),
@@ -309,7 +339,7 @@ class ProgressScreen extends StatelessWidget {
             Text(note,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+                style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
           ],
           if (chart != null) ...[
             const SizedBox(height: 12),
@@ -324,15 +354,14 @@ class ProgressScreen extends StatelessWidget {
   Widget _consistency(BuildContext context, GymColors gc) {
     final card = Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text(t.consistency.toUpperCase(),
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-              const Spacer(),
+              Expanded(child: Text(sentenceCase(t.consistency), style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25))),
+              const SizedBox(width: 8),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => showHeatToneSheet(context),
@@ -373,7 +402,7 @@ class ProgressScreen extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
-                child: Text(fit.shownStreakText,
+                child: Text(fit.streakWeeks && fit.shownStreak > 0 ? t.pgRow(fit.shownStreak) : fit.shownStreak > 0 ? fit.shownStreakText : t.pgNextLap,
                     maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.text)),
               ),
             ),
@@ -439,16 +468,15 @@ class ProgressScreen extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Text(t.thisWeekTitle.toUpperCase(),
-                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-            const Spacer(),
+            Expanded(child: Text(sentenceCase(t.thisWeekTitle), style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25))),
+              const SizedBox(width: 8),
             Text(t.setCount(sets.fold(0, (a, b) => a + b)),
-                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
           ]),
           const SizedBox(height: 18),
           SizedBox(
@@ -462,7 +490,7 @@ class ProgressScreen extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(sets[i] > 0 ? '${sets[i]}' : '',
-                            style: AppTheme.f(11,
+                            style: AppTheme.f(12,
                                 weight: FontWeight.w700,
                                 color: i == todayIndex ? gc.text : gc.textSecondary)),
                         const SizedBox(height: 6),
@@ -491,7 +519,7 @@ class ProgressScreen extends StatelessWidget {
                   child: Text(
                     t.weekdayInitial(fit.weekdayAt(i)),
                     textAlign: TextAlign.center,
-                    style: AppTheme.f(11,
+                    style: AppTheme.f(12,
                         weight: i == todayIndex ? FontWeight.w700 : FontWeight.w500,
                         color: i == todayIndex ? gc.text : gc.textTertiary),
                   ),
@@ -569,7 +597,7 @@ class ProgressScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
       decoration: BoxDecoration(
         color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: gc.border),
       ),
       child: Column(
@@ -668,7 +696,7 @@ class ProgressScreen extends StatelessWidget {
                         Text(fit.photoDue ? t.photoDueNow : t.photoNextIn(left),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTheme.s(11.5,
+                            style: AppTheme.s(12,
                                 weight: FontWeight.w600,
                                 color: fit.photoDue ? gc.accent : gc.textTertiary)),
                       ],
@@ -730,7 +758,7 @@ class ProgressScreen extends StatelessWidget {
                     width: 66,
                     child: Text(t.shortDate((pair?.from ?? last).date),
                         textAlign: TextAlign.center,
-                        style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                        style: AppTheme.s(12, weight: FontWeight.w600, color: gc.textTertiary)),
                   ),
                   Expanded(
                     child: pair == null
@@ -739,7 +767,7 @@ class ProgressScreen extends StatelessWidget {
                                 textAlign: TextAlign.center,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: AppTheme.s(11, weight: FontWeight.w500, color: gc.textTertiary)),
+                                style: AppTheme.s(12, weight: FontWeight.w500, color: gc.textTertiary)),
                             const SizedBox(height: 4),
                             _hideShotsBtn(gc),
                           ])
@@ -751,7 +779,7 @@ class ProgressScreen extends StatelessWidget {
                         ? null
                         : Text(t.shortDate(pair.to.date),
                             textAlign: TextAlign.center,
-                            style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                            style: AppTheme.s(12, weight: FontWeight.w600, color: gc.textTertiary)),
                   ),
                 ],
               ),
@@ -813,7 +841,7 @@ class ProgressScreen extends StatelessWidget {
                 child: Text(t.photoCount(fit.shotCount),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.s(11, weight: FontWeight.w500, color: gc.textTertiary)),
+                    style: AppTheme.s(12, weight: FontWeight.w500, color: gc.textTertiary)),
               ),
             ],
           ),
@@ -891,8 +919,8 @@ class ProgressScreen extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(t.measures.toUpperCase(),
-                      style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                  child: Text(sentenceCase(t.measures),
+                      style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
                 ),
                 Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
               ],
@@ -928,7 +956,7 @@ class ProgressScreen extends StatelessWidget {
           Text(fit.measureTitle(key),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTheme.s(10.5, weight: FontWeight.w600, color: gc.textTertiary)),
+              style: AppTheme.s(12, weight: FontWeight.w600, color: gc.textTertiary)),
           const SizedBox(height: 3),
           Text(fit.isPressure(key) ? '${fit.measureHeadline(latest)} ${fit.measureUnit(key)}' : fit.measureLabel(key, latest.value),
               style: AppTheme.d(15, weight: FontWeight.w700, color: gc.text)),
@@ -940,6 +968,61 @@ class ProgressScreen extends StatelessWidget {
   void _showDay(BuildContext context, int index) => showDaySheet(context, fit.heatmapShownDate(index));
 
   void _logBodyweight(BuildContext context) => showLogBodyweightSheet(context);
+}
+
+class _Pinned extends StatefulWidget {
+  const _Pinned({required this.title, required this.tone, required this.child});
+
+  final String title;
+  final GroundTone tone;
+  final Widget child;
+
+  @override
+  State<_Pinned> createState() => _PinnedState();
+}
+
+class _PinnedState extends State<_Pinned> {
+  final _past = ValueNotifier(false);
+
+  @override
+  void dispose() {
+    _past.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(children: [
+        NotificationListener<ScrollUpdateNotification>(
+          onNotification: (n) {
+            if (n.depth == 0 && n.metrics.axis == Axis.vertical) _past.value = n.metrics.pixels > 240;
+            return false;
+          },
+          child: widget.child,
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          child: ValueListenableBuilder<bool>(
+            valueListenable: _past,
+            builder: (context, past, _) => IgnorePointer(
+              child: ExcludeSemantics(
+                child: AnimatedOpacity(
+                  opacity: past ? 1 : 0,
+                  duration: Duration(milliseconds: lookStill(context) ? 0 : 160),
+                  child: Container(
+                    color: widget.tone.color,
+                    padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 11, 20, 11),
+                    child: Text(widget.title,
+                        textAlign: TextAlign.center,
+                        style: AppTheme.f(17, weight: FontWeight.w700, color: widget.tone.text, height: 1.25)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ]);
 }
 
 void showLogBodyweightSheet(BuildContext context, {DateTime? day}) {
@@ -1131,7 +1214,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                 style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
           ]),
           const SizedBox(height: 4),
-          Text(t.paceBasis, style: AppTheme.s(11.5, color: gc.textTertiary)),
+          Text(t.paceBasis, style: AppTheme.s(12, color: gc.textTertiary)),
         ]),
       ),
     );
@@ -1174,7 +1257,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
   Widget _kicker(GymColors gc, String text) => Padding(
         padding: const EdgeInsets.only(left: 4, top: 22, bottom: 10),
         child: Text(text.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
       );
 
   @override
@@ -1427,7 +1510,7 @@ class BodyweightRow extends StatelessWidget {
                   child: Text('${t.measureName('bodyfat')} · ${fit.measureLabel('bodyfat', bf)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
                 ),
               if (e.note.isNotEmpty)
                 Padding(
@@ -1490,12 +1573,12 @@ Future<void> showAllBodyweights(BuildContext context) => showAppSheet<void>(
                       child: Row(children: [
                         Expanded(
                           child: Text(t.monthYear(m.key).toUpperCase(),
-                              style: AppTheme.f(10.5,
+                              style: AppTheme.f(12,
                                   weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
                         ),
                         Text(
                             fit.weightLabel(m.value.fold<double>(0, (a, e) => a + e.kg) / m.value.length),
-                            style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textTertiary)),
+                            style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
                       ]),
                     ),
                     SoftCard(
@@ -1563,7 +1646,8 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
           ),
           const SizedBox(height: 16),
           Row(children: [
-            Text(t.heatLow, style: AppTheme.s(11, color: gc.textTertiary)),
+            MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.2, child: Text(t.heatLow, style: AppTheme.s(12, color: gc.textSecondary))),
             const SizedBox(width: 8),
             for (int i = 0; i <= heatLevels; i++) ...[
               if (i > 0) const SizedBox(width: 3),
@@ -1578,14 +1662,15 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
               ),
             ],
             const SizedBox(width: 8),
-            Text(t.heatHigh, style: AppTheme.s(11, color: gc.textTertiary)),
+            MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.2, child: Text(t.heatHigh, style: AppTheme.s(12, color: gc.textSecondary))),
           ]),
           if (fit.heatTone == kByMuscle) ...[
             const SizedBox(height: 12),
             MuscleLegend(
               groups: kColorGroups,
               dark: gc.bg.computeLuminance() < 0.5,
-              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
             ),
           ],
           const SizedBox(height: 14),
@@ -1638,7 +1723,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
                   Text(t.muscleGoalsMet(met, goals.length),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
               ]),
             ),
             AnimatedRotation(
@@ -1722,7 +1807,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
               child: Text(t.muscleMap,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
             ),
             Pressable(
               scale: 0.94,
@@ -1782,7 +1867,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
           ),
           const SizedBox(height: 16),
           Row(children: [
-            Text(t.untrainedRecent, style: AppTheme.s(11, color: gc.textTertiary)),
+            Text(t.untrainedRecent, style: AppTheme.s(12, color: gc.textTertiary)),
             const SizedBox(width: 8),
             for (final (i, d) in const [1, 5, 9, 15].indexed) ...[
               if (i > 0) const SizedBox(width: 3),
@@ -1797,7 +1882,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
               ),
             ],
             const SizedBox(width: 8),
-            Text(t.untrainedLong, style: AppTheme.s(11, color: gc.textTertiary)),
+            Text(t.untrainedLong, style: AppTheme.s(12, color: gc.textTertiary)),
           ]),
           const SizedBox(height: 14),
           Container(
@@ -1903,7 +1988,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
           ),
           const SizedBox(height: 16),
           Row(children: [
-            Text(t.recoveryTired, style: AppTheme.s(11, color: gc.textTertiary)),
+            Text(t.recoveryTired, style: AppTheme.s(12, color: gc.textTertiary)),
             const SizedBox(width: 8),
             for (var i = 0; i <= 4; i++) ...[
               if (i > 0) const SizedBox(width: 3),
@@ -1918,7 +2003,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
               ),
             ],
             const SizedBox(width: 8),
-            Text(t.recoveryFresh, style: AppTheme.s(11, color: gc.textTertiary)),
+            Text(t.recoveryFresh, style: AppTheme.s(12, color: gc.textTertiary)),
           ]),
           const SizedBox(height: 10),
           Wrap(spacing: 18, runSpacing: 6, children: [
@@ -1926,7 +2011,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
               Row(mainAxisSize: MainAxisSize.min, children: [
                 HatchSwatch(color: hatched ? estimateColor(gc, 0.5) : recoveryColor(gc, 0.5), hatched: hatched),
                 const SizedBox(width: 7),
-                Text(label, style: AppTheme.s(11.5, color: gc.textSecondary)),
+                Text(label, style: AppTheme.s(12, color: gc.textSecondary)),
               ]),
           ]),
           const SizedBox(height: 14),
@@ -1966,7 +2051,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(100)),
-              child: Text(label, style: AppTheme.f(11, weight: FontWeight.w700, color: color)),
+              child: Text(label, style: AppTheme.f(12, weight: FontWeight.w700, color: color)),
             ),
           ]),
         ),
@@ -2115,7 +2200,7 @@ class _StrengthCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(t.strength1rm,
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
           const SizedBox(height: 14),
           if (id == null)
             Text(t.strengthEmpty, style: AppTheme.s(13, color: gc.textSecondary))
@@ -2199,7 +2284,7 @@ class _StrengthCard extends StatelessWidget {
                       size: 12, color: up ? gc.sage : gc.accent),
                   const SizedBox(width: 4),
                   Text('${up ? '+' : ''}${fit.weightLabel(delta)}',
-                      style: AppTheme.s(11.5, weight: FontWeight.w700, color: up ? gc.sage : gc.accent)),
+                      style: AppTheme.s(12, weight: FontWeight.w700, color: up ? gc.sage : gc.accent)),
                 ]),
               ),
             ),
@@ -2220,13 +2305,13 @@ class _StrengthCard extends StatelessWidget {
       Row(
         children: [
           Text(t.shortDate(recent.first.date),
-              style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+              style: AppTheme.s(12, weight: FontWeight.w600, color: gc.textTertiary)),
           const Spacer(),
           Text(t.sessionCount(series.length),
-              style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+              style: AppTheme.s(12, weight: FontWeight.w600, color: gc.textTertiary)),
           const Spacer(),
           Text(t.shortDate(recent.last.date),
-              style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+              style: AppTheme.s(12, weight: FontWeight.w600, color: gc.textTertiary)),
         ],
       ),
     ];
@@ -2392,7 +2477,7 @@ class _PrCardState extends State<_PrCard> {
             const SizedBox(width: 7),
             Expanded(
               child: Text(t.personalRecords,
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
             ),
             Text('${prs.length}', style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
           ]),
@@ -2499,7 +2584,7 @@ class _PrCardState extends State<_PrCard> {
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(fit.recordDetail(pr),
                       maxLines: 1,
-                      style: AppTheme.s(11.5, weight: FontWeight.w500, color: gc.textTertiary)),
+                      style: AppTheme.s(12, weight: FontWeight.w500, color: gc.textTertiary)),
                 ),
               ],
             ),
@@ -2569,7 +2654,7 @@ class _DaySheet extends StatelessWidget {
                 ],
               ])),
               const SizedBox(height: 16),
-              Text(t.dayTapHint, style: AppTheme.s(11.5, color: gc.textTertiary)),
+              Text(t.dayTapHint, style: AppTheme.s(12, color: gc.textTertiary)),
               const SizedBox(height: 10),
               for (final logged in fit.sessionsOn(date)) ...[
                 _sessionHeader(context, gc, logged),
@@ -2773,7 +2858,7 @@ class _DaySheet extends StatelessWidget {
     Widget part(IconData icon, num? v, Color color) => Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon, size: 12, color: v == null ? gc.textTertiary : color),
           const SizedBox(width: 4),
-          Text(v == null ? '–' : starsText(v.toDouble()), style: AppTheme.s(11, weight: FontWeight.w700, color: gc.textSecondary)),
+          Text(v == null ? '–' : starsText(v.toDouble()), style: AppTheme.s(12, weight: FontWeight.w700, color: gc.textSecondary)),
         ]);
     return Semantics(
       button: true,
@@ -2897,7 +2982,7 @@ class _DaySheet extends StatelessWidget {
               children: [
                 Text(t.catalogName(e.id, e.name), style: AppTheme.s(13, weight: FontWeight.w600, color: gc.text)),
                 const SizedBox(height: 2),
-                Text(detail, style: AppTheme.s(11, color: gc.textSecondary)),
+                Text(detail, style: AppTheme.s(12, color: gc.textSecondary)),
                 if (broke.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Row(children: [
@@ -2907,14 +2992,14 @@ class _DaySheet extends StatelessWidget {
                       child: Text(broke.map((x) => fit.loggedSetLabel(fit.bestPiece(e.id, x))).join(' · '),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTheme.s(11, weight: FontWeight.w700, color: gc.brass)),
+                          style: AppTheme.s(12, weight: FontWeight.w700, color: gc.brass)),
                     ),
                   ]),
                 ],
                 if (kcal != null) ...[
                   const SizedBox(height: 2),
                   Text('${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',
-                      style: AppTheme.s(11, weight: FontWeight.w600, color: gc.warn)),
+                      style: AppTheme.s(12, weight: FontWeight.w600, color: gc.warn)),
                 ],
                 for (var i = 0; i < e.sets.length; i++)
                   if (e.sets[i].note.isNotEmpty) ...[
@@ -2927,7 +3012,7 @@ class _DaySheet extends StatelessWidget {
                       const SizedBox(width: 5),
                       Expanded(
                         child: Text(t.setNoteLine(i + 1, e.sets[i].note),
-                            style: AppTheme.s(11, color: gc.textSecondary, height: 1.3)),
+                            style: AppTheme.s(12, color: gc.textSecondary, height: 1.3)),
                       ),
                     ]),
                   ],
@@ -3225,7 +3310,7 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
         if (kcal != null) ...[
           const SizedBox(height: 4),
           Text(t.kcalTotalRest('${fit.energyOf(kcal.total)} ${fit.energyUnit}'),
-              style: AppTheme.s(11.5, color: gc.textTertiary)),
+              style: AppTheme.s(12, color: gc.textTertiary)),
         ],
         const SizedBox(height: 10),
         Row(
@@ -3248,7 +3333,7 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
         ),
         if (kcal != null && !kcal.own) ...[
           const SizedBox(height: 6),
-          Text(t.kcalHowEstimated, style: AppTheme.s(11, color: gc.textTertiary, height: 1.35)),
+          Text(t.kcalHowEstimated, style: AppTheme.s(12, color: gc.textTertiary, height: 1.35)),
         ],
         if (fit.showEnergy)
           Row(
@@ -3629,15 +3714,15 @@ class _ReadinessCard extends StatelessWidget {
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.readinessTitle.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        Text(sentenceCase(t.readinessTitle),
+            style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
         const SizedBox(height: 8),
         Text(headline, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.3)),
         const SizedBox(height: 4),
         Text(effect == null ? t.readinessWaitingHint : t.readinessHint,
             style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
         const SizedBox(height: 14),
-        Text(t.readinessLast30, style: AppTheme.s(11, weight: FontWeight.w600, color: gc.textTertiary)),
+        Text(t.readinessLast30, style: AppTheme.s(12, weight: FontWeight.w600, color: gc.textTertiary)),
         const SizedBox(height: 8),
         Row(children: [
           avg(PhosphorIconsRegular.moon, t.checkInSleep, recent.sleep, gc.sage),
@@ -3672,8 +3757,8 @@ class _BalanceCardState extends State<_BalanceCard> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(
-            child: Text(t.balanceTitle.toUpperCase(),
-                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            child: Text(sentenceCase(t.balanceTitle),
+                style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
           ),
           Semantics(
             button: true,
@@ -3711,9 +3796,9 @@ class _BalanceCardState extends State<_BalanceCard> {
         for (final l in data.lifts) _row(gc, l, l.id == behind),
         const SizedBox(height: 4),
         Row(children: [
-          Text(t.balanceBehindShort, style: AppTheme.s(11, color: gc.textTertiary)),
+          Text(t.balanceBehindShort, style: AppTheme.s(12, color: gc.textTertiary)),
           const Spacer(),
-          Text(t.balanceAheadShort, style: AppTheme.s(11, color: gc.textTertiary)),
+          Text(t.balanceAheadShort, style: AppTheme.s(12, color: gc.textTertiary)),
         ]),
       ]),
     );

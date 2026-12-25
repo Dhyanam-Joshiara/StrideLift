@@ -27,8 +27,13 @@ String _km(double km, String id) {
   return ltr('${decimalText(v.toStringAsFixed(v >= 100 ? 0 : 1))} ${miles ? 'mi' : 'km'}');
 }
 
+double _calm(String id, double kg) {
+  if (fit.unitsFor(id) == 'kg') return (kg * 2).round() / 2;
+  return fit.toShownFor(id, kg) <= 0 ? kg : kg * fit.toShownFor(id, kg).round() / fit.toShownFor(id, kg);
+}
+
 String _liftText(LineSeries s, double v) =>
-    s.reps ? t.repCount(v.round()) : ltr('${fit.weightValueFor(s.id, v)} ${fit.unitsFor(s.id)}');
+    s.reps ? t.repCount(v.round()) : ltr('${fit.weightValueFor(s.id, _calm(s.id, v))} ${fit.unitsFor(s.id)}');
 
 String lineValue(LineSeries s, double v) => switch (s.what) {
       LineWhat.distance => ltr(routeClock(v.round())),

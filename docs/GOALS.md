@@ -15,7 +15,7 @@ You can set a goal for:
 | A run | 5 km under 30:00, or run 10 km |
 | Body weight | 72 kg |
 
-**Where:** on the page of an exercise, and on Progress, where one card shows the nearest goal. The other goals are behind "2 more goals". Lifts can also have a deadline, as before.
+**Where:** on the page of an exercise, and on Progress, where one card shows the nearest goal and the chart leads to it as a dotted line. The other goals are behind "2 more goals". Lifts can also have a deadline, as before.
 
 **How it starts.** The first number is a little above what you do today: for a lift about 4 percent more weight, or a round number up to 10 percent above it. For a run it is the next full minute, or the next common distance. After enough data Progress offers one goal. "Not now" hides offers for 90 days. The app never sets a goal by itself.
 
@@ -95,7 +95,7 @@ What makes it fair:
 
 ### In a run
 
-On the run page "Run along with" shows your last run. Tap to choose your best run of about the same length (15 percent shorter or longer, last year) or nobody. The app remembers the choice. While you run you see "40 m ahead of Monday" and a bar with your distance and a mark for the other run. If the workout voice is on, it says it at every kilometre or mile. The code is in `lib/models/run_rival.dart`.
+On the run page "Run along with" shows your last run. Tap to choose your best run of about the same length (15 percent shorter or longer, last year) or nobody. The app remembers the choice. While you run you see "40 m ahead of Monday" and the other run as a small circle beside [the line](RUN_LINE.md). If the workout voice is on, it says it at every kilometre or mile. The code is in `lib/models/run_rival.dart`.
 
 - **Fair time.** Both sides use moving time, so a red light costs nothing. Standing still is taken out of the old route too.
 - **Old runs without a route** go along at an even pace.

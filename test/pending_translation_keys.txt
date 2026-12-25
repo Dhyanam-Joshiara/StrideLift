@@ -3471,3 +3471,5 @@ pgIn30
 pgIn30Before
 pgNewestToday
 rlAgainst
+pgNextLap
+pgRow
