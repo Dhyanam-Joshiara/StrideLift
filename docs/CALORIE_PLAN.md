@@ -81,7 +81,7 @@ One small file, `lib/models/food_rules.dart`, holds the limits. My plan, the goa
 | Age not known | 1,200 or 1,500 | From BMI 18.5. Without a height only upwards | The app asks for the birthday first | As for adults |
 
 - Typing a lower number sets the lowest one and says why in one sentence. A goal weight that is too low is not saved, and the sheet names the lowest one.
-- A saved goal that is too low, also from an old backup, is raised once, and Food says so in one sentence. For people whose limit is what the body uses there is room of 10 percent, for the others 5 percent, because the estimate moves a little with weight and training. The 1,200 and 1,500 are firm.
+- A saved goal that is too low, also from an old backup, is raised once, and Food says so in one sentence. For people whose limit is what the body uses there is room of 10 percent, for the others 5 percent, because the estimate moves a little with weight and training. The 1,200 and 1,500 are firm. Earlier days with such a goal are counted against the safe one, so eating very little is never shown as a target reached.
 - When someone turns out to be under 18, a plan to lose weight becomes the habits plan, a goal weight goes, and a running fast ends quietly and is kept in the history.
 - Under 18 the BMI tool shows the number but not the adult groups. The NHS says to use a different calculator for people aged 2 to 17, together with a parent or carer. The weekly minutes for sauna and cold, and the medals for them, are not shown either.
 - Ramadan mode belongs to fasting, so it is for adults too.

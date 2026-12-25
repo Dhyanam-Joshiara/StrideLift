@@ -207,6 +207,16 @@ void main() {
       expect(LimitNotes.texts(), [t.limFloor('1,200 kcal'), t.limWeightLow('46.5 kg')]);
     });
 
+    test('a low goal without a history does not count as reached on earlier days', () {
+      fit.logQuick('Dal', const Macros(kcal: 780));
+      fit.nutritionGoals = goals800;
+      fit.nutritionGoalsSet = true;
+      fit.keepLimits();
+      expect(fit.goalsFor(todayDate()).kcal, 1670);
+      expect(fit.weekNutrition()!.kcalMet, 0);
+      expect(fit.goalHistory.map((g) => g.goals.kcal), everyElement(1670));
+    });
+
     test('a normal goal stays as it is', () {
       riya(30);
       fit.setNutritionGoals(const NutritionGoals(kcal: 1500, protein: 80, carbs: 170, fat: 50));
