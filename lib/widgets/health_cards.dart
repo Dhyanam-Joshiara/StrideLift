@@ -275,7 +275,7 @@ class HealthScreen extends StatelessWidget {
                             style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
                       ),
                       ..._rows([
-                        if (g == HealthGroup.activity && fit.stepsOn) const _StepsTile(),
+                        if (g == HealthGroup.activity && fit.stepsOn) _StepsTile(),
                         for (final m in shown) if (m.group == g) HealthTile(m),
                       ]),
                     ],

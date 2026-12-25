@@ -158,6 +158,11 @@ mixin LibraryState on FitCore {
     notifyListeners();
   }
 
+  String sameWorkKind(Exercise ex) {
+    final kind = kindOf(ex);
+    return kind == 'calisthenics' ? 'strength' : kind;
+  }
+
   String kindOf(Exercise ex) {
     if (ex.kind.isNotEmpty) return ex.kind;
     if (kStretchIds.contains(ex.id)) return 'stretch';
@@ -229,7 +234,8 @@ mixin LibraryState on FitCore {
   List<Exercise> similarExercises(Exercise ex, int n) {
     final all = allExercises;
     return [...all.skip(kExercises.length).toList().reversed, ...all.take(kExercises.length)]
-        .where((e) => e.id != ex.id && e.primary == ex.primary && !isArchived(e.id))
+        .where((e) =>
+            e.id != ex.id && e.primary == ex.primary && !isArchived(e.id) && sameWorkKind(e) == sameWorkKind(ex))
         .take(n)
         .toList();
   }

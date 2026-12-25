@@ -123,7 +123,7 @@ class _WellnessScreenState extends State<WellnessScreen> {
               _MoodNote(key: ValueKey(mood.id), entry: mood),
               Center(child: LinkButton(t.moodRemove, color: gc.textSecondary, onTap: () => removeMood(context, mood))),
             ],
-            if (fit.heavyDays) ...[const HeavyDaysCard(), const SizedBox(height: 12)],
+            if (fit.heavyDays) ...[HeavyDaysCard(), const SizedBox(height: 12)],
             _lastNight(gc),
           ],
           const SizedBox(height: 16),

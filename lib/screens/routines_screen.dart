@@ -144,7 +144,7 @@ class RoutinesScreen extends StatelessWidget {
       ],
       const SizedBox(height: 30),
       const SizedBox(height: 30),
-      const CircuitSection(),
+      CircuitSection(),
     ];
     if (DesktopScope.of(context)) {
       return RiseScope(

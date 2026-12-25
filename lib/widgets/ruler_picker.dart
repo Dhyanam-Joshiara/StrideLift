@@ -24,6 +24,8 @@ class RulerPicker extends StatefulWidget {
     this.label,
     this.height = 86,
     this.axis = Axis.horizontal,
+    this.name = '',
+    this.spoken,
   });
 
   final double value;
@@ -35,6 +37,8 @@ class RulerPicker extends StatefulWidget {
   final String Function(double value)? label;
   final double height;
   final Axis axis;
+  final String name;
+  final String Function(double value)? spoken;
 
   @override
   State<RulerPicker> createState() => _RulerPickerState();
@@ -97,7 +101,18 @@ class _RulerPickerState extends State<RulerPicker> {
     final vertical = widget.axis == Axis.vertical;
     return LayoutBuilder(builder: (context, box) {
       final side = (vertical ? widget.height : box.maxWidth) / 2 - _gap / 2;
-      return Ltr(child: SizedBox(
+      final say = widget.spoken ?? widget.label ?? _plain;
+      final more = _index + 1 < _count, less = _index > 0;
+      return Semantics(
+        slider: true,
+        label: widget.name,
+        value: say(widget.value),
+        increasedValue: more ? say(_valueAt(_index + 1)) : null,
+        decreasedValue: less ? say(_valueAt(_index - 1)) : null,
+        onIncrease: more ? () => widget.onChanged(_valueAt(_index + 1)) : null,
+        onDecrease: less ? () => widget.onChanged(_valueAt(_index - 1)) : null,
+        excludeSemantics: true,
+        child: Ltr(child: SizedBox(
         height: widget.height,
         child: Stack(
           alignment: vertical ? Alignment.centerRight : Alignment.topCenter,
@@ -144,7 +159,7 @@ class _RulerPickerState extends State<RulerPicker> {
             ),
           ],
         ),
-      ));
+      )));
     });
   }
 
@@ -360,6 +375,8 @@ Future<double?> askRuler(
           label: tickLabel,
           axis: vertical ? Axis.vertical : Axis.horizontal,
           height: vertical ? 300 : 86,
+          name: titleCase(title),
+          spoken: (v) => [show(v), if (unit.isNotEmpty) unit].join(' '),
           onChanged: (v) => setSheet(() => current = v),
         );
         return Container(
@@ -391,7 +408,7 @@ Future<double?> askRuler(
                 ],
                 Semantics(
                   button: true,
-                  label: title,
+                  label: t.typeNumber,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () async {
@@ -403,7 +420,7 @@ Future<double?> askRuler(
                       Navigator.of(sheet).pop(done(v));
                     },
                     child: Padding(
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(12),
                       child: Icon(PhosphorIconsRegular.keyboard, size: 20, color: gc.textSecondary),
                     ),
                   ),

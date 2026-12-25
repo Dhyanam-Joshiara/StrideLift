@@ -307,7 +307,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
         (0, stack([
           if (on(Tracker.calories) || on(Tracker.protein) || on(Tracker.carbs) || on(Tracker.fat)) _HeroCard(),
           if (noticed.isNotEmpty) InsightCard(noticed),
-          const _SearchBar(),
+          _SearchBar(),
           if (on(Tracker.foods)) _FoodShelf(),
         ])),
         if (on(Tracker.week) && fit.showEnergy) (0, _WeekTile()),

@@ -3986,3 +3986,16 @@ recoveryMinor
 wkWater
 wkMood
 unitTonnes
+planNeedsNothing
+planLeftOut
+equipPullUpBar
+equipDipBars
+equipBench
+onbNoGear
+onbGoalLater
+birthYear
+medalNotYet
+medalNotYetOf
+sportAll
+lvNew
+hmWeekNumbers

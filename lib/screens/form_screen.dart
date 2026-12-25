@@ -90,7 +90,7 @@ class FormScreen extends StatelessWidget {
                   ]),
                 ),
               ],
-              if (fit.runFitness != null) ...[const SizedBox(height: 14), const PacesCard()],
+              if (fit.runFitness != null) ...[const SizedBox(height: 14), PacesCard()],
               if (ran) ...[
                 const SizedBox(height: 14),
                 SoftCard(

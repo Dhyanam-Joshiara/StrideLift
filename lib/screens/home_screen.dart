@@ -178,10 +178,10 @@ class HomeScreen extends StatelessWidget {
             HomeQuickRow(),
           ]),
         ),
-        if (fit.lifeOnHome) const LifeHomeCard(),
+        if (fit.lifeOnHome) LifeHomeCard(),
       ],
       'cycle': [if (fit.cycleOn) const CycleHomeCard()],
-      'steps': [if (fit.stepsOn && fit.stepsAvailable) const StepsCard()],
+      'steps': [if (fit.stepsOn && fit.stepsAvailable) StepsCard()],
       'week': [if (fit.showWeekStats) _cap(const _WeekNumbers(), 5, radius: 20, to: 0.42, depth: 0.85)],
       'routines': [
         if (fit.showRoutineRow && routines.isNotEmpty)
@@ -522,7 +522,7 @@ class _WeekNumbers extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
           decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(sentenceCase(t.thisWeek),
+            Text(t.hmWeekNumbers,
                 style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3)),
             const SizedBox(height: 6),
             Wrap(alignment: WrapAlignment.spaceBetween, spacing: 16, runSpacing: 8, children: [

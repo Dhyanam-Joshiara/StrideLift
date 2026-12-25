@@ -270,8 +270,14 @@ class HomeQuickRow extends StatelessWidget {
 
   Widget _view(BuildContext context) {
     final gc = context.gc;
-    final tiles = logTiles(context, todayDate()).skip(fit.nutritionBeta ? 2 : 0).toList();
-    String word(int i) => tiles[i].value ?? (i == 3 ? t.hmSport : tiles[i].label);
+    final open = homeNext(fit.soreClock());
+    final tiles = [
+      for (final x in logTiles(context, todayDate()).skip(fit.nutritionBeta ? 2 : 0))
+        if (!(x.label == t.wellSleep && open.contains(NextThing.sleep)) &&
+            !(x.label == t.wellMood && open.contains(NextThing.mood)))
+          x,
+    ];
+    String word(int i) => tiles[i].value ?? (tiles[i].label == t.logRunSport ? t.hmSport : tiles[i].label);
     final style = AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.15);
     final base = DefaultTextStyle.of(context).style.merge(style);
     double wide(int i) {

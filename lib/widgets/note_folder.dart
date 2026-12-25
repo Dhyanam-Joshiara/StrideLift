@@ -342,19 +342,24 @@ class _FolderEditorState extends State<_FolderEditor> {
           const SizedBox(height: 16),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             for (var i = 0; i < kFolderHues.length; i++)
-              Pressable(
-                scale: 0.88,
-                onTap: () => setState(() => _hue = i),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 38,
-                  height: 38,
-                  padding: EdgeInsets.all(i == _hue ? 4 : 0),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: i == _hue ? gc.text : Colors.transparent, width: 2),
+              Semantics(
+                button: true,
+                selected: i == _hue,
+                label: t.socColorNumber(i + 1),
+                child: Pressable(
+                  scale: 0.88,
+                  onTap: () => setState(() => _hue = i),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    width: 38,
+                    height: 38,
+                    padding: EdgeInsets.all(i == _hue ? 4 : 0),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: i == _hue ? gc.text : Colors.transparent, width: 2),
+                    ),
+                    child: DecoratedBox(decoration: BoxDecoration(color: kFolderHues[i], shape: BoxShape.circle)),
                   ),
-                  child: DecoratedBox(decoration: BoxDecoration(color: kFolderHues[i], shape: BoxShape.circle)),
                 ),
               ),
           ]),
