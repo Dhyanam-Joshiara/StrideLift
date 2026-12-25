@@ -7078,6 +7078,224 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String plateUsual(String meal) {
+    return 'Your usual $meal?';
+  }
+
+  @override
+  String plateNotYet(String foods) {
+    return 'Not logged yet. $foods';
+  }
+
+  @override
+  String plateWhy(int n) {
+    return 'You had this on $n of the last 7 days.';
+  }
+
+  @override
+  String get plateWhyPlan => 'This is what your plan says.';
+
+  @override
+  String plateFromPlan(String meal) {
+    return '$meal from your plan?';
+  }
+
+  @override
+  String get plateSame => 'Yes, same again';
+
+  @override
+  String get plateLogPlan => 'Yes, log it';
+
+  @override
+  String get plateNotToday => 'Not today';
+
+  @override
+  String plateAsk(String meal) {
+    return 'What did you have for $meal?';
+  }
+
+  @override
+  String get plateEmpty => 'Tap the plate, or type it below.';
+
+  @override
+  String get plateFasting => 'You are fasting';
+
+  @override
+  String plateFastingLine(String time) {
+    return 'Since $time. The plate can wait.';
+  }
+
+  @override
+  String get plateMore => 'Add more';
+
+  @override
+  String plateAdd(String meal) {
+    return 'Add one more food to $meal';
+  }
+
+  @override
+  String plateRest(int n) {
+    return '$n more foods. Show all';
+  }
+
+  @override
+  String plateMealsLogged(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n meals logged',
+      one: '1 meal logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plateLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String plateLeftMost(String amount) {
+    return '$amount left at most';
+  }
+
+  @override
+  String plateOver(String amount) {
+    return '$amount over';
+  }
+
+  @override
+  String plateEaten(String amount) {
+    return '$amount eaten';
+  }
+
+  @override
+  String plateOf(String goal) {
+    return 'of $goal';
+  }
+
+  @override
+  String plateGrams(String n, int goal) {
+    return '$n of $goal g';
+  }
+
+  @override
+  String get plateDayNumbers => 'Numbers of the day';
+
+  @override
+  String get plateType => 'Type it: 2 roti, 1 dal';
+
+  @override
+  String plateDay(String day) {
+    return '$day. Choose a day';
+  }
+
+  @override
+  String get plateMenu => 'More for this day';
+
+  @override
+  String get plateNew => 'New food, dish or quick add';
+
+  @override
+  String get plateCopyDay => 'Copy a meal from another day';
+
+  @override
+  String get plateCustom => 'What this page shows';
+
+  @override
+  String get plateOften => 'Often';
+
+  @override
+  String get plateTabAdd => 'add';
+
+  @override
+  String get fuelTitle => 'Fuel for your run';
+
+  @override
+  String get fuelTitleCare => 'Your run day';
+
+  @override
+  String fuelRunAt(String run, String time) {
+    return '$run at $time';
+  }
+
+  @override
+  String fuelRunToday(String run) {
+    return '$run today';
+  }
+
+  @override
+  String fuelNext(String time) {
+    return 'Next, $time';
+  }
+
+  @override
+  String get fuelNow => 'Next';
+
+  @override
+  String get fuelSnackWord => 'Snack';
+
+  @override
+  String get fuelRunWord => 'Run';
+
+  @override
+  String get fuelSnackTitle => 'A light snack';
+
+  @override
+  String get fuelSnackBody =>
+      '1 to 2 hours before a run, for example a banana or toast, says the British health service (NHS).';
+
+  @override
+  String get fuelSnackAdd => 'Add a banana';
+
+  @override
+  String get fuelElse => 'Something else';
+
+  @override
+  String get fuelSnackClose => 'No snack tip today';
+
+  @override
+  String get fuelSnackGone => 'No snack tip today.';
+
+  @override
+  String fuelMealAdd(String meal) {
+    return 'Add $meal';
+  }
+
+  @override
+  String get fuelGo => 'Go to the run';
+
+  @override
+  String get fuelGoBody => 'Everything before it is done.';
+
+  @override
+  String get fuelTimeAsk => 'When do you run today?';
+
+  @override
+  String get fuelTimeAskBody => 'Then this page shows meals and run in order.';
+
+  @override
+  String get fuelTimePick => 'Set the time';
+
+  @override
+  String fuelTimeChange(String time) {
+    return 'Run at $time. Change the time';
+  }
+
+  @override
+  String get fuelShow => 'Show meals and run in order';
+
+  @override
+  String fuelStopDone(String meal, String time) {
+    return '$meal, $time, logged';
+  }
+
+  @override
+  String fuelStopOpen(String meal, String time) {
+    return '$meal, usually $time';
+  }
+
+  @override
   String get mealLineExample => '2 roti, 1 katori dal, curd';
 
   @override
@@ -14647,6 +14865,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cycTitle => 'Cycle';
 
   @override
+  String get cycOnly => 'Only on this phone and in your backup.';
+
+  @override
+  String get cycCalendar => 'Calendar';
+
+  @override
+  String get cycLastAsk => 'When did your last period start?';
+
+  @override
   String get cycIntro => 'Log your period and see where you are in your cycle.';
 
   @override
@@ -15854,6 +16081,29 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wellMoodAsk => 'How do you feel today?';
+
+  @override
+  String get wellMore => 'Bedtime reminder and sleep goal';
+
+  @override
+  String wellLastNight(String hours) {
+    return 'Last night, $hours';
+  }
+
+  @override
+  String get wellSleepAsk => 'How did you sleep?';
+
+  @override
+  String get wellSleepSoon => 'Takes ten seconds.';
+
+  @override
+  String get wellSayHow => 'Tap to say how it was.';
+
+  @override
+  String get wellNoMood => 'no mood noted';
+
+  @override
+  String get wellWeek => 'The last seven days';
 
   @override
   String get wellMood1 => 'Awful';

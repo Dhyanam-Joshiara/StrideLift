@@ -2454,6 +2454,7 @@
   "fuelSnackBody": "1 to 2 hours before a run, for example a banana or toast, says the British health service (NHS).",
   "fuelSnackAdd": "Add a banana",
   "fuelElse": "Something else",
+  "fuelSame": "Same again",
   "fuelSnackClose": "No snack tip today",
   "fuelSnackGone": "No snack tip today.",
   "fuelMealAdd": "Add {meal}",

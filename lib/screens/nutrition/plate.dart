@@ -484,7 +484,7 @@ class _FuelNext extends StatelessWidget {
           body: idea == null ? t.nothingLogged : t.plateNotYet(_plateNames(idea.foods)),
           go: idea == null
               ? (t.fuelMealAdd(mealInSentence(meal)), () => showAddFoodSheet(context, meal, focus: true))
-              : (idea.plan == null ? t.plateSame : t.plateLogPlan, () => _logIdea(context, idea, meal)),
+              : (idea.plan == null ? t.fuelSame : t.plateLogPlan, () => _logIdea(context, idea, meal)),
           other: idea == null ? null : (t.fuelElse, () => showAddFoodSheet(context, meal, focus: true)),
         );
     }
