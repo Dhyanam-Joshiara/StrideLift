@@ -127,6 +127,8 @@ void main() {
       await tester.pumpWidget(const GymManeApp());
       fit.goHome();
       await settle();
+      await tester.ensureVisible(find.text('Change'));
+      await settle();
       await tester.tap(find.text('Change'));
       await settle();
       expect(tester.takeException(), isNull);
@@ -139,6 +141,8 @@ void main() {
       expect(fit.dayPick, const SplitDay(muscles: ['chest', 'triceps'], sports: ['badminton']));
       expect(find.text('Chest + Triceps'), findsOneWidget);
       if (scale < 1.3 || size.width >= 360) expect(find.textContaining('then Badminton'), findsOneWidget);
+      await tester.ensureVisible(find.text('More').first);
+      await settle();
       await tester.tap(find.text('More').first);
       await settle();
       expect(find.text('Badminton'), findsOneWidget, reason: 'the second part of the day starts from More');
