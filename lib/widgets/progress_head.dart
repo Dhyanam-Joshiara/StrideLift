@@ -12,6 +12,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/ground_tone.dart';
 import 'goal_cards.dart';
+import '../services/progress_reports.dart';
 import 'look/ground.dart';
 import 'look/look_kit.dart';
 import 'look/line_track.dart' show LineKind;
@@ -96,6 +97,13 @@ class _ProgressHeadState extends State<ProgressHead> {
   static const _tone = GroundTone.track;
   static String? _picked;
 
+  static bool get _canReport =>
+      fit.sessions.isNotEmpty ||
+      fit.sleepLog.isNotEmpty ||
+      fit.moods.isNotEmpty ||
+      (ProgressReports.mayShowFood && fit.foodLog.isNotEmpty) ||
+      (ProgressReports.mayShowWeight && fit.bodyweight.isNotEmpty);
+
   @override
   Widget build(BuildContext context) {
     final all = fit.progressSeries;
@@ -115,6 +123,8 @@ class _ProgressHeadState extends State<ProgressHead> {
               icon: PhosphorIconsRegular.clockCounterClockwise,
               onTap: fit.goHistory),
           const SizedBox(width: 6),
+        ],
+        if (_canReport) ...[
           GroundButton(tone: _tone, label: t.reportTitle, icon: PhosphorIconsRegular.fileText, onTap: () => showReportSheet(context)),
           const SizedBox(width: 6),
         ],

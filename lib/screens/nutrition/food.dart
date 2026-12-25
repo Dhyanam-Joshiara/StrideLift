@@ -1774,7 +1774,7 @@ class _FoodFacts extends StatelessWidget {
 }
 
 Future<void> showEntrySheet(BuildContext context, FoodEntry entry) =>
-    _sheet<void>(context, (_) => _EntrySheet(entry: entry));
+    _sheet<void>(context, (_) => _EntrySheet(entry: entry), keep: true);
 
 class _EntrySheet extends StatefulWidget {
   const _EntrySheet({required this.entry});
@@ -1817,8 +1817,46 @@ class _EntrySheetState extends State<_EntrySheet> {
 
   double get _scale => _live.cooked > 0 ? _live.cooked : 1;
 
+  Future<void> _save() async {
+    final e = _live;
+    final gc = context.gc;
+    if (_servings <= 0) {
+      HapticFeedback.heavyImpact();
+      return;
+    }
+    final sure = _servings == e.servings ||
+        await _sureAmount(context,
+            grams: _servings * e.grams * _scale, liquid: e.liquid, kcal: e.per.kcal * _servings);
+    if (!sure || !mounted) return;
+    final was = dayOf(e.at);
+    fit.updateEntry(e.id, servings: _servings, meal: _meal);
+    if (_day != was) fit.moveEntryToDay(e.id, _day);
+    Navigator.of(context).pop();
+    if (_day != was) {
+      showNotchToast(
+        context,
+        t.movedToDay,
+        subtitle: _dayName(_day),
+        icon: PhosphorIconsFill.calendarCheck,
+        accent: gc.accent,
+        action: t.undo,
+        onTap: () => fit.moveEntryToDay(e.id, was),
+      );
+    }
+  }
+
+  Widget get _footer => PrimaryButton(label: t.save, onTap: _save);
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KeepTyped(
+        watch: const [],
+        read: () => '$_servings|${_meal.id}|$_day',
+        canSave: () => _servings > 0,
+        onSave: _save,
+        child: _page(context),
+      );
+
+  Widget _page(BuildContext context) {
     final gc = context.gc;
     final e = _live;
     final name = e.name.isEmpty ? t.quickAdd : e.name;
@@ -1874,7 +1912,7 @@ class _EntrySheetState extends State<_EntrySheet> {
         onEdit: () => showEntryValuesSheet(context, e),
       ),
       ..._place(context, e, name),
-    ]);
+    ], footer: _footer);
   }
 
   Widget _dish(BuildContext context, FoodEntry e) {
@@ -1905,7 +1943,7 @@ class _EntrySheetState extends State<_EntrySheet> {
       const SizedBox(height: 8),
       for (final i in items) _IngredientRow(i),
       ..._place(context, e, e.name),
-    ]);
+    ], footer: _footer);
   }
 
   List<Widget> _place(BuildContext context, FoodEntry e, String name) {
@@ -1925,35 +1963,6 @@ class _EntrySheetState extends State<_EntrySheet> {
             Icon(PhosphorIconsBold.calendarBlank, size: 15, color: gc.accent),
           ]),
         ),
-      ),
-      const SizedBox(height: 18),
-      PrimaryButton(
-        label: t.save,
-        onTap: () async {
-          if (_servings <= 0) {
-            HapticFeedback.heavyImpact();
-            return;
-          }
-          final sure = _servings == e.servings ||
-              await _sureAmount(context,
-                  grams: _servings * e.grams * _scale, liquid: e.liquid, kcal: e.per.kcal * _servings);
-          if (!sure || !context.mounted) return;
-          final was = dayOf(e.at);
-          fit.updateEntry(e.id, servings: _servings, meal: _meal);
-          if (_day != was) fit.moveEntryToDay(e.id, _day);
-          Navigator.of(context).pop();
-          if (_day != was) {
-            showNotchToast(
-              context,
-              t.movedToDay,
-              subtitle: _dayName(_day),
-              icon: PhosphorIconsFill.calendarCheck,
-              accent: gc.accent,
-              action: t.undo,
-              onTap: () => fit.moveEntryToDay(e.id, was),
-            );
-          }
-        },
       ),
       const SizedBox(height: 8),
       Wrap(alignment: WrapAlignment.center, children: [
