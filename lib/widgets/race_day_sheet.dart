@@ -86,6 +86,7 @@ class ProgDayRow extends StatelessWidget {
                       style: AppTheme.f(14.5, weight: FontWeight.w700, color: today ? gc.accent : gc.textSecondary)),
                 ),
               ),
+              const SizedBox(width: 8),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                   Text(d.title,

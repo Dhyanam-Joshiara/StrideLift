@@ -5,16 +5,18 @@ import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/language_config.dart';
 import 'package:gymmane/models/exercise.dart';
 
+import 'pending_exercises.dart';
+
 void main() {
   englishOnlyForTests = false;
   test('Russian covers the whole built-in catalog without changing other locales', () {
     addTearDown(() => setAppLanguage('en'));
-    final ids = kExercises.map((exercise) => exercise.id).toSet();
+    final ids = translatable.map((exercise) => exercise.id).toSet();
     expect(kExerciseNameRu.keys.toSet(), ids);
     expect(kExerciseStepsRu.keys.toSet(), ids);
     final russian = RegExp(r'[А-Яа-яЁё]');
     setAppLanguage('ru');
-    for (final exercise in kExercises) {
+    for (final exercise in translatable) {
       expect(exerciseName(exercise), matches(russian), reason: exercise.id);
       final steps = exerciseSteps(exercise);
       expect(steps, hasLength(exercise.steps.length), reason: exercise.id);

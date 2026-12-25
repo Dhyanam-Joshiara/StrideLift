@@ -176,11 +176,12 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
                     GoButton(label: t.rpChooseGoal(shorter.name), onTap: () => _switch(shorter)),
                   Center(child: LinkButton(t.rpStartAnyway, onTap: canStart ? _start : () => _missingStep(care))),
                 ])
-              : GoButton(label: t.rcStart, onTap: canStart ? _start : null),
+              : GoButton(label: t.rcStart, onTap: canStart ? _start : () => _missingStep(care)),
     );
   }
 
-  void _missingStep(Set<RaceCare> care) => showNotchToast(context, care.isEmpty ? t.rcAsks : t.rcDoctorTitle,
+  void _missingStep(Set<RaceCare> care) => showNotchToast(
+      context, care.isEmpty || !_baseSeen && _base != true ? t.rcOpenQuestion : t.rcDoctorTitle,
       icon: PhosphorIconsRegular.info, accent: context.gc.warn);
 
   RaceChoice? get _shorter => switch ((goal?.shorter, kind?.shorter)) {
@@ -473,7 +474,7 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
   String _most(RaceSize size) {
     final k = kind!;
     final h = RacePlan(kind: k, weeks: _planWeeks, days: _days, from: todayDate(), size: size).hours;
-    return ltr('${hoursText(h.first)}–${hoursText(h.peak)} h');
+    return t.rcHoursRange(hoursText(h.first), hoursText(h.peak));
   }
 
   Widget _raceDay(GymColors gc) {

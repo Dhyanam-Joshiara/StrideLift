@@ -44,6 +44,7 @@ String runGoalName(RunGoal g) => switch (g) {
 String raceName(GoalRace r) => r.name.isNotEmpty
     ? r.name
     : switch (RaceKind.values.asNameMap()[r.kind]) {
+        RaceKind.stations => t.rcFitnessRace,
         final k? => raceKindName(k),
         _ => distanceName(r.km),
       };

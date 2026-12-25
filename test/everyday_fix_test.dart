@@ -120,7 +120,7 @@ void main() {
       final next = shiftDays(today, 1);
       final days = [next.weekday, shiftDays(today, 3).weekday, shiftDays(today, 5).weekday]..sort();
       fit.startRunProgram(RunPlan(goal: RunGoal.tenK, days: days, from: today));
-      fit.logActivity('outdoor-run', end: DateTime.now(), sec: 2400, km: 5);
+      fit.logActivity('outdoor-run', end: atClock(today, 23, 0), sec: 2400, km: 5);
       await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: RunPlanScreen())));
       await tester.pump(const Duration(seconds: 1));
       if (runMonday(next) == runMonday(today)) {

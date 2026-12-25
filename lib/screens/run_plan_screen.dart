@@ -371,8 +371,10 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
             child: Center(
               child: d.done
                   ? Icon(PhosphorIconsBold.check, size: 19, color: on)
-                  : LookIcon(d.looks.firstOrNull ?? LookIcons.bed,
-                      size: 23, color: on, accent: today ? kInk : null),
+                  : Row(mainAxisSize: MainAxisSize.min, children: [
+                      for (final look in d.looks.isEmpty ? const [LookIcons.bed] : d.looks.take(2))
+                        LookIcon(look, size: d.looks.length > 1 ? 17 : 23, color: on, accent: today ? kInk : null),
+                    ]),
             ),
           ),
           const SizedBox(height: 4),

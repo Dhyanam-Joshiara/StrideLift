@@ -47,7 +47,7 @@ List<StationRoundView> stationRounds(List<RunStep> steps) {
 String stationSpoken(IntervalGuide g, AppLocalizations text) {
   final s = g.step;
   if (s == null) return text.rcSaidEnd;
-  if (g.stationOf(s) case final target?) return text.rcSaidStation(stationName(target.id), stationAmount(target));
+  if (g.stationOf(s) case final target?) return text.rcSaidStation(stationName(target.id).toLowerCase(), stationAmount(target));
   if (s.kind == RunStepKind.work) return text.rcSaidRun(stationMeters(s.meters));
   return '${runStepName(s.kind, text: text)}.';
 }
@@ -120,7 +120,7 @@ class _StationLiveState extends State<StationLive> {
     if (s == null) return t.runFinish;
     if (next == null) return t.rcLastDone;
     if (g.stationOf(next) case final target?) {
-      final name = stationName(target.id);
+      final name = stationName(target.id).toLowerCase();
       return s.kind == RunStepKind.work ? t.rcRunDone(name) : t.rcPartDoneNext(name);
     }
     if (next.kind == RunStepKind.work) {
@@ -275,7 +275,7 @@ class _StationLiveState extends State<StationLive> {
         : all;
     final link = target == null || stationById(target.id) == null
         ? null
-        : LinkButton(t.rcNotHere(stationName(target.id)), onTap: _swap);
+        : LinkButton(t.rcNotHere(stationName(target.id).toLowerCase()), onTap: _swap);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, children: [
         if (!small)

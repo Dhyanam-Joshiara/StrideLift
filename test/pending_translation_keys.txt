@@ -3603,3 +3603,6 @@ rcRunAnyway
 rcLater
 rcLift
 rcLeftMetres
+rcOpenQuestion
+rcHoursRange
+rcFitnessRace

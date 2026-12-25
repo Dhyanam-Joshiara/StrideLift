@@ -190,3 +190,20 @@ void main() {
     await run.discard();
   });
 }
+
+class NoJournal implements RunJournal {
+  @override
+  Future<void> begin(String activity, DateTime start, {IntervalPlan? plan}) async {}
+  @override
+  Future<void> step(int index, double fromSec, double fromMeters) async {}
+  @override
+  Future<void> sample(s) async {}
+  @override
+  Future<void> mark({required bool paused, required DateTime at}) async {}
+  @override
+  Future<void> auto({required DateTime at, DateTime? stoppedAt}) async {}
+  @override
+  Future<SavedRun?> read() async => null;
+  @override
+  Future<void> clear() async {}
+}
