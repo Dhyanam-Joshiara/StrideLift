@@ -11,6 +11,7 @@ import 'package:gymmane/models/route_track.dart';
 import 'package:gymmane/models/run_details.dart';
 import 'package:gymmane/models/run_line.dart';
 import 'package:gymmane/models/run_rival.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/interval_sheet.dart';
 import 'package:gymmane/screens/run_screen.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -280,6 +281,30 @@ void main() {
       w.run.pause();
       board.read();
       expect((board.frame.value.state, board.here.value.mark), (RunSignal.paused, NowMark.paused));
+      board.dispose();
+    });
+
+    test('years of workouts and 42 kilometres do not slow a second down', () async {
+      for (var d = 1800; d > 0; d--) {
+        if (d % 2 == 0) {
+          fit.sessions.add(LoggedSession(shiftDays(todayDate(), -d), 3000, [LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 60)])]));
+        }
+        if (d % 6 == 1) {
+          fit.sessions.add(LoggedSession(shiftDays(todayDate(), -d), 1800, [LoggedExercise('outdoor-run', 'Run', 'quads', [LoggedSet(0, 0, sec: 1800, km: 5)])]));
+        }
+      }
+      fit.saveRace(GoalRace('r', name: 'Marathon', date: todayDate(), km: 42.195));
+      final w = Walker();
+      await w.start();
+      addTearDown(w.run.discard);
+      w.go(41000, 330);
+      final board = RunBoard(w.run);
+      final watch = Stopwatch()..start();
+      for (var i = 0; i < 200; i++) {
+        board.read();
+      }
+      expect(fit.sessions, hasLength(1200));
+      expect(watch.elapsedMicroseconds / 200, lessThan(2500));
       board.dispose();
     });
 

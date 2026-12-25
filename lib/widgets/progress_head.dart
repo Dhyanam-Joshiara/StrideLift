@@ -33,7 +33,7 @@ double _calm(String id, double kg) {
 }
 
 String _liftText(LineSeries s, double v) =>
-    s.reps ? t.repCount(v.round()) : ltr('${fit.weightValueFor(s.id, _calm(s.id, v))} ${fit.unitsFor(s.id)}');
+    s.reps ? t.repCount(v.round()) : ltr('${fit.weightValueFor(s.id, _calm(s.id, v))}\u00a0${fit.unitsFor(s.id)}');
 
 String lineValue(LineSeries s, double v) => switch (s.what) {
       LineWhat.distance => ltr(routeClock(v.round())),

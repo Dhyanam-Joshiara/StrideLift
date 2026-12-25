@@ -71,19 +71,17 @@ GoalRace? raceNow(RunTracker run) {
   return result != null && fit.runKmOf(result) > race.km * 0.9 ? null : race;
 }
 
-RunTarget? runTarget(RunTracker run) {
+RunTarget? runTarget(RunTracker run, GoalRace? race) {
   final g = run.guide;
   if (g != null) {
     if (RunLine.stepped(g) || g.steps.isEmpty) return null;
     final only = g.steps.single;
     return only.meters > 0 ? RunTarget.distance(only.meters.toDouble()) : RunTarget.time(only.sec);
   }
-  final race = raceNow(run);
   return race == null ? null : RunTarget.distance(race.km * 1000);
 }
 
-String runLiveName(RunTracker run) {
-  final race = raceNow(run);
+String runLiveName(RunTracker run, GoalRace? race) {
   if (race != null) return raceName(race);
   final planned = run.guide?.planned ?? false ? fit.runToday : null;
   return planned == null ? runActivityName(run.activity) : plannedRunName(planned);
@@ -181,6 +179,7 @@ class RunBoard {
   DateTime? _of;
   double? _usual;
   double? _cap;
+  GoalRace? _race;
   late RunLine _line;
 
   bool get miles => fit.isMiFor(run.activity.exerciseId);
@@ -191,8 +190,9 @@ class RunBoard {
     }
   }
 
-  void read() {
+  void read({bool again = false}) {
     if (!run.active) return;
+    if (again || _of != run.startedAt) _race = raceNow(run);
     if (_of != run.startedAt) {
       _of = run.startedAt;
       _end = null;
@@ -203,7 +203,7 @@ class RunBoard {
       _usual = fit.usualRunPace;
       _cap = run.activity == RunActivity.run ? fit.runCap?.cap : null;
     }
-    final target = runTarget(run);
+    final target = runTarget(run, _race);
     _reached(target);
     _line = RunLine.of(
       meters: run.meters,
@@ -332,7 +332,7 @@ class RunBoard {
           : run.autoPaused
               ? RunSignal.resting
               : _signal,
-      name: runLiveName(run),
+      name: runLiveName(run, _race),
       heading: stepped
           ? t.rlSteps
           : every > 1
@@ -389,7 +389,7 @@ class RunBoard {
   }
 
   LineStop _finish(RunMark m) {
-    final target = runTarget(run);
+    final target = runTarget(run, _race);
     final meters = target?.meters, sec = target?.sec;
     final steps = run.guide?.steps ?? const <RunStep>[];
     final total = steps.isNotEmpty && steps.every((s) => s.meters == 0) ? steps.fold(0, (a, s) => a + s.sec) : null;
@@ -465,19 +465,23 @@ class _RunLiveState extends State<RunLive> {
   void initState() {
     super.initState();
     run.addListener(_read);
-    fit.addListener(_read);
+    fit.addListener(_changed);
   }
 
   @override
   void dispose() {
     run.removeListener(_read);
-    fit.removeListener(_read);
+    fit.removeListener(_changed);
     _board.dispose();
     super.dispose();
   }
 
   void _read() {
     if (mounted) _board.read();
+  }
+
+  void _changed() {
+    if (mounted) _board.read(again: true);
   }
 
   void _swap() {

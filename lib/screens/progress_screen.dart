@@ -262,7 +262,7 @@ class ProgressScreen extends StatelessWidget {
                       child: Text(sentenceCase(t.weightLabel),
                           style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text))),
                   const SizedBox(width: 8),
-                  Flexible(
+                  Expanded(
                       child: Text(t.tileAddWeight,
                           textAlign: TextAlign.end, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.accent))),
                 ]),
