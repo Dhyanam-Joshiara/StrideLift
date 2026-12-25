@@ -147,13 +147,14 @@ void main() {
     });
 
     test('guided intervals carry on after the app was closed', () async {
-      final run = make();
+      final written = FileRunJournal(dir: () async => dir);
+      final run = RunTracker(source: src, now: () => now, journal: written);
       const plan = IntervalPlan(id: 'speed', warmSec: 30, reps: 4, workSec: 0, workMeters: 100, restSec: 20, coolSec: 0);
       await run.start(RunActivity.run, title: '', text: '', plan: IntervalPlan.fromJson(plan.toJson()));
       go(run, 80, 4);
       final index = run.guide!.index, left = run.guide!.leftSec(run.activeSec.toDouble());
       expect(index, greaterThan(1));
-      await Future<void>.delayed(const Duration(milliseconds: 400));
+      await written.read();
       final again = make();
       await again.recover();
       expect(again.guide!.index, index);

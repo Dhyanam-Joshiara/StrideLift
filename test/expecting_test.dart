@@ -65,7 +65,7 @@ void main() {
 
       test('no calorie cut is suggested, with or without a plan', () {
         fit.setWeightGoal(65);
-        final keep = fit.tdee;
+        final keep = ((10 * 80 + 6.25 * 165 - 5 * 31 - 161) * fit.profile.activity).round();
         expect(fit.suggestedGoals.kcal, keep - 500);
         say();
         expect(fit.mayCutCalories, isFalse);
