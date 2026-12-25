@@ -27851,7 +27851,7 @@ abstract class AppLocalizations {
   /// No description provided for @pgCapWeek.
   ///
   /// In en, this message translates to:
-  /// **'Always 7 days together'**
+  /// **'Each dot is 7 days'**
   String get pgCapWeek;
 
   /// No description provided for @pgCapLift.
@@ -27881,7 +27881,7 @@ abstract class AppLocalizations {
   /// No description provided for @pgCapLifted.
   ///
   /// In en, this message translates to:
-  /// **'Always about 30 days together'**
+  /// **'Each dot is about 30 days'**
   String get pgCapLifted;
 
   /// No description provided for @pgStart.
@@ -28154,6 +28154,48 @@ abstract class AppLocalizations {
   /// **'Distance (optional)'**
   String get runLogDistance;
 
+  /// No description provided for @runLogMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance in metres (optional)'**
+  String get runLogMeters;
+
+  /// No description provided for @runLogCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is that right?'**
+  String get runLogCheckTitle;
+
+  /// No description provided for @runLogCheckFast.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} in {time} is {speed} per hour.'**
+  String runLogCheckFast(String distance, String time, String speed);
+
+  /// No description provided for @runLogCheckLong.
+  ///
+  /// In en, this message translates to:
+  /// **'You typed {distance}. That is very far for one time.'**
+  String runLogCheckLong(String distance);
+
+  /// No description provided for @runLogCheckShort.
+  ///
+  /// In en, this message translates to:
+  /// **'You typed {distance}. That is very short.'**
+  String runLogCheckShort(String distance);
+
+  /// No description provided for @runLogCheckKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, save it'**
+  String get runLogCheckKeep;
+
+  /// No description provided for @runLogCheckBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get runLogCheckBack;
+
   /// No description provided for @runLogWhen.
   ///
   /// In en, this message translates to:
@@ -28411,6 +28453,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Planned'**
   String get rpPlanned;
+
+  /// No description provided for @rpOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get rpOpen;
 
   /// No description provided for @rpDone.
   ///
@@ -30209,7 +30257,7 @@ abstract class AppLocalizations {
   /// No description provided for @rcBaseSprint.
   ///
   /// In en, this message translates to:
-  /// **'Swim 100 m without holding on, ride 30 minutes, run 2 km'**
+  /// **'Swim 100 m without holding on, ride 30 minutes, run 3 km'**
   String get rcBaseSprint;
 
   /// No description provided for @rcBaseSeen.
@@ -30299,8 +30347,20 @@ abstract class AppLocalizations {
   /// No description provided for @rcNeedTimeMore.
   ///
   /// In en, this message translates to:
-  /// **'Little at first, about {usual} hours on average.'**
+  /// **'About {usual} hours in a usual week, less at first.'**
   String rcNeedTimeMore(String usual);
+
+  /// No description provided for @rcNeedTimeOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours a week'**
+  String rcNeedTimeOne(String hours);
+
+  /// No description provided for @rcNeedTimeFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'About {usual} hours in a usual week.'**
+  String rcNeedTimeFlat(String usual);
 
   /// No description provided for @rcNeedLegs.
   ///
@@ -30821,7 +30881,7 @@ abstract class AppLocalizations {
   /// No description provided for @rcNameMin.
   ///
   /// In en, this message translates to:
-  /// **'{name}, {minutes} min'**
+  /// **'{name}, {minutes} min'**
   String rcNameMin(String name, int minutes);
 
   /// No description provided for @rcFeelEasy.
@@ -31009,6 +31069,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made easier'**
   String get rcEased;
+
+  /// No description provided for @rcLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'You left today\'s session out. That is fine.'**
+  String get rcLeftOut;
+
+  /// No description provided for @rcOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The programme is over'**
+  String get rcOver;
+
+  /// No description provided for @rcOverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You did {done} of {all} sessions, and each one counts. Choose what comes next when you feel like it.'**
+  String rcOverBody(int done, int all);
+
+  /// No description provided for @rcOverNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This time it did not fit into your weeks. That happens. Start again or choose something shorter when it suits you.'**
+  String get rcOverNone;
+
+  /// No description provided for @rcRaceCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Start slower than you want to, and enjoy the day.'**
+  String get rcRaceCalm;
+
+  /// No description provided for @rcDaysKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions you have done stay where they are.'**
+  String get rcDaysKept;
+
+  /// No description provided for @rcLegsRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your race is close. Keep legs very light on {legs}, or leave them out.'**
+  String rcLegsRace(String legs);
+
+  /// No description provided for @rcSafeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough time to build up all the way. You would start with a longest run of {first} min, close to what you run now, and get to about {top} min. The race will be much longer than your training, so take walking breaks.'**
+  String rcSafeStart(int first, int top);
+
+  /// No description provided for @rcSafeStay.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough time to build up. Your longest run would stay at about {minutes} min, close to what you run now. The race will be much longer than your training, so take walking breaks.'**
+  String rcSafeStay(int minutes);
+
+  /// No description provided for @rcYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'Race organisers set a minimum age, so look at the page of your race first. Under 18 the weights here are lighter than in the race. Train with a coach or an adult you trust.'**
+  String get rcYoung;
 
   /// No description provided for @rcEaseSick.
   ///
@@ -35771,7 +35891,7 @@ abstract class AppLocalizations {
   /// No description provided for @hmRaceDay.
   ///
   /// In en, this message translates to:
-  /// **'{distance}. You have done the work. Enjoy it.'**
+  /// **'{distance}. Enjoy it.'**
   String hmRaceDay(String distance);
 
   /// No description provided for @hmMorning.

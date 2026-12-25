@@ -16314,7 +16314,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pgCapDistanceWeek => 'Your fastest time in each week';
 
   @override
-  String get pgCapWeek => 'Always 7 days together';
+  String get pgCapWeek => 'Each dot is 7 days';
 
   @override
   String get pgCapLift => 'Best single lift in each month, our estimate';
@@ -16329,7 +16329,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pgCapRepsWeek => 'Most reps in one set, each week';
 
   @override
-  String get pgCapLifted => 'Always about 30 days together';
+  String get pgCapLifted => 'Each dot is about 30 days';
 
   @override
   String get pgStart => 'Your line starts here';
@@ -16557,6 +16557,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get runLogDistance => 'Distance (optional)';
 
   @override
+  String get runLogMeters => 'Distance in metres (optional)';
+
+  @override
+  String get runLogCheckTitle => 'Is that right?';
+
+  @override
+  String runLogCheckFast(String distance, String time, String speed) {
+    return '$distance in $time is $speed per hour.';
+  }
+
+  @override
+  String runLogCheckLong(String distance) {
+    return 'You typed $distance. That is very far for one time.';
+  }
+
+  @override
+  String runLogCheckShort(String distance) {
+    return 'You typed $distance. That is very short.';
+  }
+
+  @override
+  String get runLogCheckKeep => 'Yes, save it';
+
+  @override
+  String get runLogCheckBack => 'Change it';
+
+  @override
   String get runLogWhen => 'Finished';
 
   @override
@@ -16718,6 +16745,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rpPlanned => 'Planned';
+
+  @override
+  String get rpOpen => 'Open';
 
   @override
   String get rpDone => 'Done';
@@ -17770,7 +17800,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get rcBaseSprint => 'Swim 100 m without holding on, ride 30 minutes, run 2 km';
+  String get rcBaseSprint => 'Swim 100 m without holding on, ride 30 minutes, run 3 km';
 
   @override
   String get rcBaseSeen => 'You did that in the last 3 months';
@@ -17825,7 +17855,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String rcNeedTimeMore(String usual) {
-    return 'Little at first, about $usual hours on average.';
+    return 'About $usual hours in a usual week, less at first.';
+  }
+
+  @override
+  String rcNeedTimeOne(String hours) {
+    return '$hours hours a week';
+  }
+
+  @override
+  String rcNeedTimeFlat(String usual) {
+    return 'About $usual hours in a usual week.';
   }
 
   @override
@@ -18136,7 +18176,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String rcNameMin(String name, int minutes) {
-    return '$name, $minutes min';
+    return '$name, $minutes min';
   }
 
   @override
@@ -18240,6 +18280,46 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rcEased => 'Made easier';
+
+  @override
+  String get rcLeftOut => 'You left today\'s session out. That is fine.';
+
+  @override
+  String get rcOver => 'The programme is over';
+
+  @override
+  String rcOverBody(int done, int all) {
+    return 'You did $done of $all sessions, and each one counts. Choose what comes next when you feel like it.';
+  }
+
+  @override
+  String get rcOverNone =>
+      'This time it did not fit into your weeks. That happens. Start again or choose something shorter when it suits you.';
+
+  @override
+  String get rcRaceCalm => 'Start slower than you want to, and enjoy the day.';
+
+  @override
+  String get rcDaysKept => 'Sessions you have done stay where they are.';
+
+  @override
+  String rcLegsRace(String legs) {
+    return 'Your race is close. Keep legs very light on $legs, or leave them out.';
+  }
+
+  @override
+  String rcSafeStart(int first, int top) {
+    return 'There is not enough time to build up all the way. You would start with a longest run of $first min, close to what you run now, and get to about $top min. The race will be much longer than your training, so take walking breaks.';
+  }
+
+  @override
+  String rcSafeStay(int minutes) {
+    return 'There is not enough time to build up. Your longest run would stay at about $minutes min, close to what you run now. The race will be much longer than your training, so take walking breaks.';
+  }
+
+  @override
+  String get rcYoung =>
+      'Race organisers set a minimum age, so look at the page of your race first. Under 18 the weights here are lighter than in the race. Train with a coach or an adult you trust.';
 
   @override
   String get rcEaseSick => 'You feel ill';
@@ -21148,7 +21228,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String hmRaceDay(String distance) {
-    return '$distance. You have done the work. Enjoy it.';
+    return '$distance. Enjoy it.';
   }
 
   @override
