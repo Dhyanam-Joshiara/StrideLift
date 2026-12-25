@@ -241,7 +241,7 @@ String stationAmount(StationTarget s, {bool weight = true}) => [
       if (s.meters > 0) swimLength(s.meters),
       if (s.reps > 0) t.rcAmountTimes(s.reps),
       if (s.meters == 0 && s.reps == 0 && s.sec > 0) ltr(routeClock(s.sec)),
-      if (weight && s.kg > 0) ltr('${s.id == Station.carry.id ? '2 x ' : ''}${fit.weightLabel(s.kg)}'),
+      if (weight && s.kg > 0) ltr('${s.id == Station.carry.id ? '2 x ' : ''}${fit.weightLabel(s.kg)}'.replaceAll(' ', '\u00a0')),
     ].join(', ');
 
 String programmePlace() {
@@ -366,24 +366,23 @@ class RaceNote extends StatelessWidget {
 }
 
 class BarsByWeek extends StatelessWidget {
-  const BarsByWeek({super.key, required this.title, required this.values, required this.text, this.color = kInk, this.now, this.first = 1});
+  const BarsByWeek({super.key, required this.title, required this.values, required this.text, this.color = kInk, this.now});
 
   final String title;
   final List<double> values;
   final String Function(double value) text;
   final Color color;
   final int? now;
-  final int first;
 
   @override
   Widget build(BuildContext context) {
     final top = values.fold(0.0, (a, b) => b > a ? b : a);
     final at = values.lastIndexOf(top);
     final style = AppTheme.f(15, weight: FontWeight.w700, color: color, height: 1.25);
-    final most = t.rcInWeek(text(top), at + first);
+    final most = t.rcInWeek(text(top), at + 1);
     final every = values.length <= 12 ? 1 : values.length <= 20 ? 2 : 3;
     return Semantics(
-      label: t.rcBarsSaid(title, text(values.first), text(top), at + first),
+      label: t.rcBarsSaid(title, text(values.first), text(top), at + 1),
       container: true,
       child: ExcludeSemantics(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -409,7 +408,7 @@ class BarsByWeek extends StatelessWidget {
                     child: (i == at || i % every == 0 && (i - at).abs() >= every)
                         ? OverflowBox(
                             maxWidth: 40,
-                            child: Text('${i + first}',
+                            child: Text('${i + 1}',
                                 maxLines: 1,
                                 textScaler: TextScaler.noScaling,
                                 style: AppTheme.f(13, weight: FontWeight.w700, color: color)),

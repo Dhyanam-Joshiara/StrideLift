@@ -3973,3 +3973,6 @@ rcLegsRace
 rcSafeStart
 rcYoung
 rpOpen
+rcNeedTimeOne
+rcNeedTimeFlat
+rcSafeStay

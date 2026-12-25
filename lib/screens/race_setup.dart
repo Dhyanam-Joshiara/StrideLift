@@ -169,13 +169,13 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
           if (!beginner) ...[const SizedBox(height: 12), _which(gc)],
           for (final n in _clashNotes()) ...[const SizedBox(height: 12), n],
           for (final n in notes) ...[const SizedBox(height: 12), n],
-          if (ready ? _safeNote() : null case final text?) ...[
-            const SizedBox(height: 12),
-            RaceNote(lines: [text], look: LookIcons.shoe),
-          ],
           if (ready && warn != null) ...[
             const SizedBox(height: 12),
             RaceNote(lines: [warn], look: LookIcons.calendar),
+          ],
+          if (ready ? _safeNote() : null case final text?) ...[
+            const SizedBox(height: 12),
+            RaceNote(lines: [text], look: LookIcons.shoe),
           ],
           const SizedBox(height: 14),
           _preview(gc),
@@ -218,7 +218,7 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
     final weeks = Row(mainAxisSize: MainAxisSize.min, children: [
       Icon(PhosphorIconsRegular.clock, size: 17, color: tone.text),
       const SizedBox(width: 6),
-      Text(t.rcWeeksN(_planWeeks), style: AppTheme.f(15, weight: FontWeight.w700, color: tone.text)),
+      Text(t.rcWeeksN(!_shortened ? _planWeeks : kind == null ? _runPlan().shownWeeks : _racePlan().shownWeeks), style: AppTheme.f(15, weight: FontWeight.w700, color: tone.text)),
     ]);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
@@ -267,8 +267,10 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
           _ => (0, 0),
         },
     };
-    return first == 0 ? null : t.rcSafeStart(first, top);
+    return first == 0 ? null : top > first ? t.rcSafeStart(first, top) : t.rcSafeStay(first);
   }
+
+  bool get _shortened => !beginner && (kind == null ? _runFit.skipped : _raceFit.skipped) > 0;
 
   static (int, int) _span(List<int> all) => all.isEmpty ? (0, 0) : (all.first, all.reduce(math.max));
 
@@ -279,7 +281,6 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
       final p = _racePlan();
       return BarsByWeek(
           title: t.rcHoursByWeek,
-          first: p.skipped > 0 ? p.first + 1 : 1,
           values: [for (final i in p.skipped > 0 ? p.order : [for (var i = 0; i < p.weeks; i++) i]) p.weekMinutes(i) / 60],
           text: (h) => t.rcHours(hoursText(h)));
     }
@@ -290,7 +291,6 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
         for (final i in p.skipped > 0 ? p.order : [for (var i = 0; i < p.weeks; i++) i]) p.longestIn(i).toDouble(),
     ];
     return BarsByWeek(
-        first: beginner || _runFit.skipped == 0 ? 1 : _runFit.first + 1,
         title: t.rcLongestByWeek,
         values: values,
         text: (m) => m >= 60
@@ -328,8 +328,11 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
     final h = _hours;
     final rows = <Widget>[
       if (!beginner) _baseRow(gc),
-      _need(gc, LookIcons.stopwatch, t.rcNeedTime(hoursText(h.low), hoursText(h.high)),
-          t.rcNeedTimeMore(hoursText(h.usual))),
+      _need(gc, LookIcons.stopwatch, 
+          hoursText(h.low) == hoursText(h.high)
+              ? t.rcNeedTimeOne(hoursText(h.low))
+              : t.rcNeedTime(hoursText(h.low), hoursText(h.high)),
+          h.usual > h.low + .25 ? t.rcNeedTimeMore(hoursText(h.usual)) : t.rcNeedTimeFlat(hoursText(h.usual))),
       switch (kind) {
         null => _need(gc, LookIcons.shoe, t.rcNeedShoes, t.rcNeedShoesMore),
         RaceKind.stations => _need(gc, LookIcons.sled, t.rcNeedGym, t.rcNeedGymMore),
@@ -642,7 +645,7 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
     };
     final text = switch (start) {
       PlanStart.later => t.rcStartsOn(t.longDate(from)),
-      PlanStart.late when first > 0 => t.rcStartsLate(weeks, first + 1),
+      PlanStart.late when first > 0 && !_shortened => t.rcStartsLate(weeks, first + 1),
       PlanStart.now when from.isAfter(todayDate()) => t.rcStartsMonday(t.longDate(from)),
       _ => null,
     };

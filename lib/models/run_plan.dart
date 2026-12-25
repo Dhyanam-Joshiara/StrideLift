@@ -212,8 +212,8 @@ class RunPlan {
 
   List<int> get order => orderOf(first, weeks, skipped, skipped == 0 ? 0 : _tail);
 
-  int get shownWeeks => weeks - skipped;
-  int shownWeek(int index) => skipped == 0 ? index + 1 : first + order.indexOf(index) + 1;
+  int get shownWeeks => skipped == 0 ? weeks : order.length;
+  int shownWeek(int index) => skipped == 0 ? index + 1 : order.indexOf(index) + 1;
 
   double factorOf(int index) {
     final f = factors[index.clamp(0, weeks - 1)];

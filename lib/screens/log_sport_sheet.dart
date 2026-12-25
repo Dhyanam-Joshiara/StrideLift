@@ -217,7 +217,12 @@ class _LogSportSheetState extends State<LogSportSheet> {
       ]),
       const SizedBox(height: 22),
       Row(children: [
-        Expanded(child: Text(t.runLogDuration, style: label)),
+        Expanded(
+          child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(t.runLogDuration, style: label)),
+        ),
         StepperControl(
           name: t.runLogDuration,
           value: _length,
