@@ -3359,3 +3359,13 @@ misMore
 loadsAutos
 loadsRice
 loadsEach
+tipRacesTitle
+tipRacesBody
+tipBodyPartsTitle
+tipBodyPartsBody
+tipReadyTitle
+tipReadyBody
+tipFacesTitle
+tipFacesBody
+tipMissionsTitle
+tipMissionsBody
