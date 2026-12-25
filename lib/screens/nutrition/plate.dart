@@ -113,11 +113,11 @@ class _FoodHead extends StatelessWidget {
             const SizedBox(height: 14),
             Theme(
               data: Theme.of(context).copyWith(extensions: [_leafColors]),
-              child: const _WeekStrip(),
+              child: _WeekStrip(),
             ),
           ],
           const SizedBox(height: 10),
-          if (fuel != null && shown) _FuelTop(day: fuel!) else const _PlateTop(),
+          if (fuel != null && shown) _FuelTop(day: fuel!) else _PlateTop(),
         ]),
       );
 
@@ -165,6 +165,11 @@ Future<void> _showDayMenu(BuildContext context) => _sheet<void>(
               Navigator.of(sheet).pop();
               showTrackersSheet(context);
             }),
+            if (fit.nutritionOnToday && fit.insightsAbout(training: false).isNotEmpty)
+              OptionItem(t.insTitle, icon: PhosphorIconsRegular.lightbulb, onTap: () {
+                Navigator.of(sheet).pop();
+                showInsightsSheet(context);
+              }),
             OptionItem(t.nutritionGoals, icon: PhosphorIconsRegular.target, onTap: () {
               Navigator.of(sheet).pop();
               showGoalsSheet(context);
@@ -988,7 +993,7 @@ Future<void> _showDayNumbers(BuildContext context) => _sheet<void>(
     (sheet) => _sheetFrame(sheet, [
           SheetTitle(t.plateDayNumbers, subtitle: _dayName(fit.nutritionDay)),
           const SizedBox(height: 14),
-          const _HeroCard(),
+          _HeroCard(),
           const SizedBox(height: 12),
           GhostButton(
               label: t.nutritionGoals,

@@ -3414,3 +3414,13 @@ fuelTimeChange
 fuelShow
 fuelStopDone
 fuelStopOpen
+wellMore
+wellLastNight
+wellSleepAsk
+wellSleepSoon
+wellSayHow
+wellNoMood
+wellWeek
+cycOnly
+cycCalendar
+cycLastAsk

@@ -1182,13 +1182,12 @@ class _SupplementsCardState extends State<_SupplementsCard> {
           behavior: HitTestBehavior.opaque,
           onTap: () => showSupplementEditor(context),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: Row(children: [
               Icon(PhosphorIconsBold.plus, size: 13, color: gc.accent),
               const SizedBox(width: 6),
-              Text(t.addSupplement, style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.accent)),
-              const Spacer(),
-              if (due.isNotEmpty && done == 0)
+              Expanded(child: Text(t.addSupplement, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.accent))),
+              if (due.isNotEmpty && done == 0 && !lookBig(context))
                 Text(t.suppRowHint, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
             ]),
           ),
@@ -2103,24 +2102,23 @@ class _ChartCard extends StatelessWidget {
             Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
           ]),
           const SizedBox(height: 10),
-          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text.rich(TextSpan(children: [
+          Builder(builder: (context) {
+            final big = lookBig(context);
+            final main = Text.rich(TextSpan(children: [
               TextSpan(text: value, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1)),
               if (unit.isNotEmpty)
                 TextSpan(text: ' $unit', style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-            ])),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                for (final l in lines)
-                  Text(l,
-                      maxLines: 2,
-                      textAlign: TextAlign.end,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, height: 1.4)),
-              ]),
-            ),
-          ]),
+            ]));
+            final rest = Column(crossAxisAlignment: big ? CrossAxisAlignment.start : CrossAxisAlignment.end, children: [
+              for (final l in lines)
+                Text(l,
+                    textAlign: big ? TextAlign.start : TextAlign.end,
+                    style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.4)),
+            ]);
+            return big
+                ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [main, const SizedBox(height: 6), rest])
+                : Row(crossAxisAlignment: CrossAxisAlignment.end, children: [main, const SizedBox(width: 14), Expanded(child: rest)]);
+          }),
           if (chart != null) ...[
             const SizedBox(height: 8),
             chart!,
@@ -2278,7 +2276,7 @@ class _Chip extends StatelessWidget {
             Icon(icon, size: 12, color: selected ? gc.onEmber : gc.textSecondary),
             const SizedBox(width: 6),
           ],
-          Text(label, style: AppTheme.f(12.5, weight: FontWeight.w700, color: selected ? gc.onEmber : gc.text)),
+          Flexible(child: Text(label, style: AppTheme.f(12.5, weight: FontWeight.w700, color: selected ? gc.onEmber : gc.text))),
         ]),
       ),
     );

@@ -10,9 +10,13 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cycle_calendar.dart';
+import '../widgets/cycle_lap.dart';
 import '../widgets/cycle_parts.dart';
 import '../widgets/cycle_sheets.dart';
 import '../widgets/entrance.dart';
+import '../widgets/look/ground.dart';
+import '../widgets/look/look_icon.dart';
+import '../widgets/look/look_kit.dart';
 import '../widgets/mobility_sheet.dart';
 import '../widgets/ui_kit.dart';
 import 'run_screen.dart' show RunScreen;
@@ -26,25 +30,38 @@ class CycleScreen extends StatelessWidget {
       ListenableBuilder(listenable: fit, builder: (context, _) => fit.cycleOn ? const _CyclePage() : const _CycleSetup());
 }
 
-TextStyle _heading(GymColors gc) => AppTheme.f(17, weight: FontWeight.w800, color: gc.text);
+TextStyle _heading(GymColors gc) => AppTheme.f(17, weight: FontWeight.w700, color: gc.text);
 TextStyle _body(GymColors gc) => AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45);
 
-Widget _page(String id, List<Widget> children) => SafeArea(
-      bottom: false,
-      child: RiseScope(
-        id: id,
-        child: ListView(
-          key: PageStorageKey(id),
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
-          children: riseAll(children),
-        ),
+Widget _page(BuildContext context, String id, {required Widget top, required List<Widget> children, List<Widget> actions = const []}) =>
+    RiseScope(
+      id: id,
+      child: Ground(
+        tone: kNightTone,
+        pinned: t.cycTitle,
+        top: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            GroundButton(
+                tone: kNightTone,
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                icon: PhosphorIconsBold.caretLeft,
+                onTap: fit.popRoute),
+            const SizedBox(width: 10),
+            Expanded(child: Text(t.cycTitle, style: AppTheme.f(18, weight: FontWeight.w700, color: kNightTone.text))),
+            for (final a in actions) ...[const SizedBox(width: 6), a],
+          ]),
+          const SizedBox(height: 8),
+          top,
+        ]),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: riseAll(children)),
       ),
     );
 
-Widget _card(List<Widget> children, {EdgeInsets padding = const EdgeInsets.all(18), Color? border}) => Padding(
+Widget _card(List<Widget> children, {EdgeInsets padding = const EdgeInsets.all(16)}) => Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: SoftCard(
-        borderColor: border ?? Colors.transparent,
+        radius: 20,
+        borderColor: Colors.transparent,
         padding: padding,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
       ),
@@ -79,11 +96,11 @@ class _CycleSetupState extends State<_CycleSetup> {
     final gc = context.gc;
     final life = _fits;
     final today = fit.cycleToday;
-    return _page('cycle-setup', [
-      ScreenHeader(title: t.cycTitle, onBack: fit.popRoute, titleSize: 22),
-      const SizedBox(height: 14),
-      Text(t.cycIntro, style: _body(gc)),
-      const SizedBox(height: 20),
+    return _page(
+      context,
+      'cycle-setup',
+      top: Text(t.cycIntro, style: AppTheme.f(15, weight: FontWeight.w600, color: kNightTone.soft, height: 1.45)),
+      children: [
       Text(t.cycSetupLife, style: _heading(gc)),
       const SizedBox(height: 10),
       CycleLifePick(value: life, onPick: (l) => setState(() => _fits = l)),
@@ -124,7 +141,7 @@ class _CycleSetupState extends State<_CycleSetup> {
           ),
         ],
         const SizedBox(height: 24),
-        PrimaryButton(
+        GoButton(
           label: t.cycSwitchOn,
           onTap: () {
             HapticFeedback.mediumImpact();
@@ -139,11 +156,25 @@ class _CycleSetupState extends State<_CycleSetup> {
   }
 }
 
-class _CyclePage extends StatelessWidget {
+class _CyclePage extends StatefulWidget {
   const _CyclePage();
 
   @override
+  State<_CyclePage> createState() => _CyclePageState();
+}
+
+class _CyclePageState extends State<_CyclePage> {
+  final _calendar = GlobalKey();
+
+  @override
   Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  void _toCalendar() {
+    final at = _calendar.currentContext;
+    if (at == null) return;
+    Scrollable.ensureVisible(at,
+        alignment: 0.15, duration: Duration(milliseconds: lookStill(context) ? 0 : 320), curve: Curves.easeOutCubic);
+  }
 
   Widget _view(BuildContext context) {
     final gc = context.gc;
@@ -151,52 +182,117 @@ class _CyclePage extends StatelessWidget {
     final today = fit.cycleToday;
     final predicts = log.life.predicts;
     final alert = fit.cycleAlert;
-    return _page('cycle', [
-      ScreenHeader(title: t.cycTitle, onBack: fit.popRoute, titleSize: 22, actions: [
-        RoundAction(
-          size: 44,
-          label: t.cycSettings,
-          onTap: () => showCycleSettings(context),
-          child: Icon(PhosphorIconsRegular.gearSix, size: 19, color: gc.text),
-        ),
-      ]),
-      const SizedBox(height: 16),
-      _now(context, gc),
-      if (alert != null) _alert(gc, alert),
-      _card([
-        Text(t.cycToday, style: _heading(gc)),
-        const SizedBox(height: 14),
-        CycleDayFields(day: today, askStart: true),
-      ]),
-      if (fit.cycleWantsEasy) _easy(context, gc),
-      _card(const [CycleCalendar()], padding: const EdgeInsets.fromLTRB(16, 12, 16, 18)),
-      if (predicts) _patterns(gc),
-      if (predicts)
+    return _page(
+      context,
+      'cycle',
+      actions: [
+        GroundButton(tone: kNightTone, label: t.cycCalendar, icon: PhosphorIconsRegular.calendarBlank, onTap: _toCalendar),
+        GroundButton(
+            tone: kNightTone, label: t.cycSettings, icon: PhosphorIconsRegular.gearSix, onTap: () => showCycleSettings(context)),
+      ],
+      top: _head(),
+      children: [
+        ..._now(context, gc),
+        if (alert != null) _alert(gc, alert),
         _card([
-          Semantics(
-            button: true,
-            child: Pressable(
-              scale: 0.98,
-              onTap: () => showCyclePhasesSheet(context),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Row(children: [
-                  Icon(PhosphorIconsRegular.info, size: 20, color: gc.accent),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(t.cycPhases, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text))),
-                  Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
-                ]),
+          Text(t.cycToday, style: _heading(gc)),
+          const SizedBox(height: 12),
+          CycleDayFields(day: today, askStart: true),
+        ]),
+        if (fit.cycleWantsEasy) _easy(context, gc),
+        _card([CycleCalendar(key: _calendar)], padding: const EdgeInsets.fromLTRB(14, 12, 14, 16)),
+        if (predicts) _patterns(gc),
+        if (predicts)
+          _card([
+            Semantics(
+              button: true,
+              child: Pressable(
+                scale: 0.98,
+                onTap: () => showCyclePhasesSheet(context),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(children: [
+                    Icon(PhosphorIconsRegular.info, size: 22, color: gc.accent),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(t.cycPhases, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text))),
+                    Icon(PhosphorIconsBold.caretRight, size: 15, color: gc.textSecondary),
+                  ]),
+                ),
               ),
             ),
+          ], padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5)),
+        const SizedBox(height: 4),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          LookIcon(LookIcons.heart, size: 20, color: gc.textSecondary),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(t.cycOnly, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
           ),
-        ], padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6)),
+        ]),
+      ],
+    );
+  }
+
+  Widget _head() {
+    final log = fit.cycle;
+    final today = fit.cycleToday;
+    if (!log.life.predicts) {
+      return Row(children: [
+        Icon(log.periodOn(today) == null ? PhosphorIconsRegular.drop : PhosphorIconsFill.drop,
+            size: 30, color: cycleLapColor(CyclePhase.period)),
+        const SizedBox(width: 12),
+        Expanded(
+          child: DisplayScale(
+            child: FitTitle(cycleHeadline(), style: AppTheme.f(27, weight: FontWeight.w800, color: kNightTone.text, height: 1.15)),
+          ),
+        ),
+      ]);
+    }
+    final p = log.startedBy(today);
+    final guess = log.guess(today).$1;
+    final phase = log.phaseOn(today, today: today);
+    final late = log.lateBy(today) > 0;
+    final day = p == null ? null : cycleDays(p.start, today) + 1;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Semantics(
+        container: true,
+        label: [
+          day == null ? t.cycLastAsk : t.cycRingLabel(day),
+          if (phase != null) cyclePhaseName(phase),
+          if (phase != null && phase != CyclePhase.period) t.cycEstimated,
+          if (!late)
+            if (guess?.ovulation case (final from, final to) when !today.isAfter(to))
+              '${t.cycOvulationRow}, ${t.cycOvulationRange(cycleRangeText(from, to))}',
+        ].join(', '),
+        excludeSemantics: true,
+        child: CycleLap(
+          child: DisplayScale(
+            child: day == null
+                ? FitTitle(t.cycLastAsk,
+                    align: TextAlign.center,
+                    lines: 3,
+                    style: AppTheme.f(24, weight: FontWeight.w800, color: kNightTone.text, height: 1.15))
+                : FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Text(t.cycDay(day), style: AppTheme.f(38, weight: FontWeight.w800, color: kNightTone.text, height: 1.05)),
+                      if (phase != null) ...[
+                        const SizedBox(height: 5),
+                        Text(phase == CyclePhase.period ? cyclePhaseName(phase) : '${cyclePhaseName(phase)}, ${t.cycEstimated}',
+                            style: AppTheme.f(16, weight: FontWeight.w600, color: kNightTone.text)),
+                      ],
+                    ]),
+                  ),
+          ),
+        ),
+      ),
+      if (guess != null) ...[const SizedBox(height: 10), const CycleLegend()],
     ]);
   }
 
-  Widget _now(BuildContext context, GymColors gc) {
+  List<Widget> _now(BuildContext context, GymColors gc) {
     final log = fit.cycle;
     final today = fit.cycleToday;
-    final p = log.startedBy(today);
     final (guess, why) = log.guess(today);
     final phase = log.phaseOn(today, today: today);
     final predicts = log.life.predicts;
@@ -213,93 +309,52 @@ class _CyclePage extends StatelessWidget {
       null => null,
     };
     final silence = cycleSilenceText(why);
-    return _card(padding: const EdgeInsets.fromLTRB(18, 20, 18, 18), [
-      if (predicts && p != null) ...[
-        Center(
-          child: Semantics(
-            label: [
-              t.cycRingLabel(cycleDays(p.start, today) + 1),
-              if (phase != null) cyclePhaseName(phase),
-              if (phase != null && phase != CyclePhase.period) t.cycEstimated,
-              if (!late)
-                if (guess?.ovulation case (final from, final to) when !today.isAfter(to))
-                  '${t.cycOvulationRow}, ${t.cycOvulationRange(cycleRangeText(from, to))}',
-            ].join(', '),
-            excludeSemantics: true,
-            child: CycleRing(child: _center(gc, cycleDays(p.start, today) + 1, phase)),
-          ),
-        ),
-        const SizedBox(height: 16),
-      ] else if (!predicts) ...[
-        Row(children: [
-          Icon(log.periodOn(today) == null ? PhosphorIconsRegular.drop : PhosphorIconsFill.drop,
-              size: 26, color: cyclePhaseColor(gc, CyclePhase.period)),
-          const SizedBox(width: 12),
-          Expanded(child: Text(cycleHeadline(), style: AppTheme.f(20, weight: FontWeight.w800, color: gc.text, height: 1.2))),
-        ]),
-        const SizedBox(height: 10),
-      ],
-      if (line != null) Text(line, textAlign: TextAlign.center, style: _body(gc)),
+    final said = <Widget>[
+      if (line != null) Text(line, style: AppTheme.f(15, weight: FontWeight.w500, color: gc.text, height: 1.4)),
       if (guess != null) ...[
-        const SizedBox(height: 16),
         if (late)
-          Text(t.cycLate(cycleRangeText(guess.early, guess.late)),
-              textAlign: TextAlign.center, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.4))
+          Padding(
+            padding: EdgeInsets.only(top: line == null ? 0 : 12),
+            child: Text(t.cycLate(cycleRangeText(guess.early, guess.late)),
+                style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text, height: 1.4)),
+          )
         else ...[
+          const SizedBox(height: 12),
           _fact(gc, CyclePhase.period, t.cycNext, t.cycExpected(cycleRangeText(guess.early, guess.late))),
           if (guess.ovulation case (final from, final to) when !today.isAfter(to)) ...[
             const SizedBox(height: 10),
-            _fact(gc, CyclePhase.ovulation, t.cycOvulationRow,
-                t.cycOvulationRange(cycleRangeText(from, to))),
+            _fact(gc, CyclePhase.ovulation, t.cycOvulationRow, t.cycOvulationRange(cycleRangeText(from, to))),
           ],
         ],
         const SizedBox(height: 12),
         Text('${guess.cycles == 0 ? t.cycBasisSetup : t.cycBasis(guess.cycles)} ${t.cycNotPlan}',
-            textAlign: TextAlign.center,
-            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
+            style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
       ] else if (silence != null) ...[
         if (line != null) const SizedBox(height: 10),
-        Text(silence, textAlign: predicts ? TextAlign.center : TextAlign.start, style: _body(gc)),
+        Text(silence, style: _body(gc)),
       ],
-      const SizedBox(height: 18),
+    ];
+    final go = GoButton(
+      label: ending ? (predicts ? t.cycEnded : t.cycBleedEnded) : (predicts ? t.cycStarted : t.cycBleedStarted),
+      onTap: () => ending ? endCyclePeriod(context, today) : startCyclePeriod(context, today),
+    );
+    final other = GoButton(
+      label: t.cycOtherDay,
+      color: gc.bgRaised2,
+      onColor: gc.text,
+      onTap: () async {
+        final day = await pickCycleDay(context);
+        if (day != null && context.mounted) showCycleDaySheet(context, day);
+      },
+    );
+    return [
+      if (said.isNotEmpty) _card(said),
       if (asking) ...[_endAsk(context, gc, open!), const SizedBox(height: 12)],
-      PrimaryButton(
-        label: ending
-            ? (predicts ? t.cycEnded : t.cycBleedEnded)
-            : (predicts ? t.cycStarted : t.cycBleedStarted),
-        onTap: () => ending ? endCyclePeriod(context, today) : startCyclePeriod(context, today),
-      ),
-      const SizedBox(height: 4),
-      Center(
-        child: LinkButton(t.cycOtherDay, onTap: () async {
-          final day = await pickCycleDay(context);
-          if (day != null && context.mounted) showCycleDaySheet(context, day);
-        }),
-      ),
-    ]);
+      if (lookBig(context)) ...[go, const SizedBox(height: 8), other] else
+        Row(children: [Expanded(flex: 5, child: go), const SizedBox(width: 8), Expanded(flex: 3, child: other)]),
+      const SizedBox(height: 12),
+    ];
   }
-
-  Widget _center(GymColors gc, int day, CyclePhase? phase) => Padding(
-        padding: const EdgeInsets.all(34),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(t.cycDay(day), style: AppTheme.f(32, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-            if (phase != null) ...[
-              const SizedBox(height: 6),
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(cyclePhaseIcon(phase), size: 16, color: cyclePhaseColor(gc, phase)),
-                const SizedBox(width: 6),
-                Text(cyclePhaseName(phase), style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
-              ]),
-              if (phase != CyclePhase.period) ...[
-                const SizedBox(height: 2),
-                Text(t.cycEstimated, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-              ],
-            ],
-          ]),
-        ),
-      );
 
   Widget _fact(GymColors gc, CyclePhase phase, String label, String value) => MergeSemantics(
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -321,7 +376,7 @@ class _CyclePage extends StatelessWidget {
     final guess = fit.cycle.assumedEnd(open);
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-      decoration: BoxDecoration(color: gc.mutedFill, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(t.cycEndAsk, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
         const SizedBox(height: 3),

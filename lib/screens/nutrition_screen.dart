@@ -357,7 +357,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
     final fuel = fit.fuelToday(DateTime.now());
     final order = fuel != null && fit.pickedMeal == null;
     final run = fit.nutritionOnToday && !fit.fastingNow && fit.fuelRunMinute == null ? fit.fuelRun : null;
-    final asks = _PlanCard.wanted && (fit.energyPlan == null || (fit.planReview?.proposes ?? false));
+    final asks = _PlanCard.wanted && (!fit.foodGoalKnown || (fit.planReview?.proposes ?? false));
     final note = run != null
         ? _RunTimeAsk(run)
         : !asks && noticed.isNotEmpty
@@ -367,14 +367,14 @@ class _NutritionScreenState extends State<NutritionScreen> {
                 : null;
     final fast = on(Tracker.fasting) && fit.nutritionOnToday;
     final near = <Widget>[
-      if (order) _FuelNext(day: fuel) else const _PlateAction(),
+      if (order) _FuelNext(day: fuel) else _PlateAction(),
       SizedBox(height: order || fit.plateIdea(fit.openMeal) == null ? 12 : 4),
       const TourTarget('food-log', child: _TypeRow()),
       const SizedBox(height: 12),
       TourTarget('food-meals', child: _MealButtons(picked: order ? null : fit.openMeal)),
       if (!order) _MealRows(meal: fit.openMeal),
       const SizedBox(height: 12),
-      const _DayBar(),
+      _DayBar(),
       if (fast && fit.fasting) ...[const SizedBox(height: 12), _FastingCard()],
       if (note != null) ...[const SizedBox(height: 12), note],
     ];

@@ -8,6 +8,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'call_line.dart';
+import 'day_head.dart';
 import 'dialogs.dart';
 import 'liquid_notch.dart';
 import 'mood_face.dart';
@@ -175,7 +176,7 @@ class AnswerChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final fg = on ? gc.onEmber : (quiet ? gc.accent : gc.text);
+    final fg = on ? gc.bg : gc.text;
     return Semantics(
       button: true,
       selected: quiet ? null : on,
@@ -188,12 +189,12 @@ class AnswerChip extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: on ? gc.ember : (quiet ? null : gc.bgRaised2),
-            borderRadius: BorderRadius.circular(12),
+            color: on ? gc.text : gc.bgRaised2,
+            borderRadius: BorderRadius.circular(22),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (on) ...[Icon(PhosphorIconsBold.check, size: 14, color: fg), const SizedBox(width: 6)],
-            Flexible(child: Text(label, style: AppTheme.f(13.5, weight: FontWeight.w700, color: fg))),
+            if (on) ...[Icon(PhosphorIconsBold.check, size: 15, color: fg), const SizedBox(width: 7)],
+            Flexible(child: Text(label, style: AppTheme.f(15, weight: FontWeight.w600, color: fg))),
           ]),
         ),
       ),
@@ -202,25 +203,26 @@ class AnswerChip extends StatelessWidget {
 }
 
 class DayAnswers extends StatefulWidget {
-  const DayAnswers({super.key, required this.sleep, required this.value, required this.tags, required this.onChange, this.helpLine = true});
+  const DayAnswers({super.key, required this.sleep, required this.value, required this.tags, required this.onChange, this.helpLine = true, this.strip = true});
 
   final bool helpLine;
+  final bool strip;
   final bool sleep;
   final int? value;
   final List<String> tags;
   final void Function(int? value, List<String> tags) onChange;
 
   @override
-  State<DayAnswers> createState() => _DayAnswersState();
+  State<DayAnswers> createState() => DayAnswersState();
 }
 
-class _DayAnswersState extends State<DayAnswers> {
+class DayAnswersState extends State<DayAnswers> {
   bool _more = false;
   ({int? value, List<String> tags, int count})? _before;
 
   String _name(String id) => widget.sleep ? sleepTagName(id) : moodTagName(id);
 
-  void _pick(int v) {
+  void pick(int v) {
     final old = widget.value;
     if (old == v) {
       if (widget.sleep) {
@@ -266,7 +268,7 @@ class _DayAnswersState extends State<DayAnswers> {
     }.where((x) => !shown.contains(x)).where((x) => x != 'alcohol' || !young);
     final before = _before;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      MoodPicker(word: widget.sleep ? sleepWord : moodWord, value: v, onPick: _pick),
+      if (widget.strip) DayStrip(value: v, word: widget.sleep ? sleepWord : moodWord, onPick: pick),
       if (before != null)
         Row(children: [
           Expanded(
@@ -279,11 +281,11 @@ class _DayAnswersState extends State<DayAnswers> {
           }),
         ]),
       if (widget.sleep || v != null) ...[
-        const SizedBox(height: 12),
+        if (widget.strip) const SizedBox(height: 14),
         Text(widget.sleep ? sleepAsk(v) : moodAsk(v!),
-            style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text, height: 1.25)),
+            style: AppTheme.f(18, weight: FontWeight.w700, color: gc.text, height: 1.25)),
         const SizedBox(height: 2),
-        Text(t.dayAskPick, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+        Text(t.dayAskPick, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
         const SizedBox(height: 10),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final tag in shown)
