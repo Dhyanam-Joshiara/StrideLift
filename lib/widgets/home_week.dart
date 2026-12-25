@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -36,7 +38,7 @@ HomeWeek homeWeek() {
   final runDays = {
     for (final m in {runMonday(from), runMonday(dates.last)}) ...?fit.runWeekView(m)?.runs.map((r) => dayOf(r.day)),
   };
-  var lifts = 0, liftPlans = 0, moves = 0, movePlans = 0;
+  var lifts = 0, liftPlans = 0, liftsLeft = 0, moves = 0, movePlans = 0, movesLeft = 0;
   var runs = false, sports = false;
   final days = <WeekLineDay>[];
   for (final (i, day) in dates.indexed) {
@@ -55,8 +57,10 @@ HomeWeek homeWeek() {
     final runLeft = ahead && planRun && !_ran(did) && (race != null || fit.runPlannedOn(day) != null || _ran(plan));
     final sportLeft = ahead && !moved && _other(plan);
     if (lifted) lifts++;
+    if (liftLeft) liftsLeft++;
     if (plan.muscles.isNotEmpty) liftPlans++;
     if (moved) moves++;
+    if (runLeft || sportLeft) movesLeft++;
     if (planRun || _other(plan)) movePlans++;
     runs = runs || _ran(did) || planRun;
     sports = sports || _other(did) || _other(plan);
@@ -90,15 +94,15 @@ HomeWeek homeWeek() {
     lift = lately.muscles.isNotEmpty || lately.sports.isEmpty;
     run = lately.sports.isNotEmpty || lately.muscles.isEmpty;
   }
-  int of(int plan, int done) => plan > done ? plan : done;
+  final liftGoal = math.max(liftPlans, lifts + liftsLeft), moveGoal = math.max(movePlans, moves + movesLeft);
   final summary = [
-    if (liftPlans > 0) t.hmLiftsOf(lifts, of(liftPlans, lifts)) else if (lifts > 0) t.hmLifts(lifts),
+    if (liftPlans > 0) t.hmLiftsOf(lifts, liftGoal) else if (lifts > 0) t.hmLifts(lifts),
     if (movePlans > 0)
       runs && sports
-          ? t.hmMovesOf(moves, of(movePlans, moves))
+          ? t.hmMovesOf(moves, moveGoal)
           : runs
-              ? t.hmRunsOf(moves, of(movePlans, moves))
-              : t.hmSportsOf(moves, of(movePlans, moves))
+              ? t.hmRunsOf(moves, moveGoal)
+              : t.hmSportsOf(moves, moveGoal)
     else if (moves > 0)
       runs && sports
           ? t.hmMoves(moves)

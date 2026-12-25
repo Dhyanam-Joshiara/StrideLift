@@ -459,7 +459,8 @@ void main() {
       await settle();
       await tester.scrollUntilVisible(find.byType(LifeHomeCard), 200, scrollable: find.byType(Scrollable).first);
       await settle();
-      expect(find.descendant(of: find.byType(LifeHomeCard), matching: find.byType(Text)), findsOneWidget);
+      final row = tester.widgetList<Text>(find.descendant(of: find.byType(LifeHomeCard), matching: find.byType(Text)));
+      expect([for (final w in row) w.data], [t.lifeTitle, t.hmLifeOpen]);
       expect(find.text(t.lifeAlcohol), findsNothing);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 10));

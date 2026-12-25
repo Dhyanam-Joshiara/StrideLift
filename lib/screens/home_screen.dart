@@ -5,6 +5,7 @@ import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/home_day.dart';
+import '../models/profile.dart' show kDefaultName;
 import '../models/workout.dart';
 import '../services/social/social.dart';
 import '../state/fit_state.dart';
@@ -310,7 +311,9 @@ class HomeTop extends StatelessWidget {
   const HomeTop({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     const tone = GroundTone.track;
     final tight = lookNarrow(context) && lookBig(context);
     final festive = festiveGreeting();
@@ -327,9 +330,8 @@ class HomeTop extends StatelessWidget {
               Semantics(
                 header: true,
                 child: DisplayScale(
-                  child: FitTitle(festive == null ? homeGreeting(fit.soreClock(), fit.profile.name) : sentenceCase(festive),
-                      least: 0.5,
-                      style: AppTheme.f(tight ? 22 : 28, weight: FontWeight.w800, color: tone.text, letterSpacing: -0.5, height: 1.12)),
+                  child: _hello(context, festive == null ? null : sentenceCase(festive),
+                      AppTheme.f(tight ? 22 : 28, weight: FontWeight.w800, color: tone.text, letterSpacing: -0.5, height: 1.12)),
                 ),
               ),
             ]),
@@ -362,6 +364,23 @@ class HomeTop extends StatelessWidget {
     ]);
   }
 }
+
+Widget _hello(BuildContext context, String? festive, TextStyle style) => LayoutBuilder(builder: (context, box) {
+      final now = fit.soreClock();
+      final name = fit.profile.name == kDefaultName ? '' : fit.profile.name;
+      if (festive != null || name.isEmpty) return FitTitle(festive ?? homeGreeting(now, ''), style: style);
+      final p = TextPainter(
+          text: TextSpan(
+              text: firstNameOf(name),
+              style: DefaultTextStyle.of(context).style.merge(style).copyWith(fontSize: style.fontSize! * 0.7)),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1)
+        ..layout();
+      final fits = p.width <= box.maxWidth;
+      p.dispose();
+      return FitTitle(homeGreeting(now, fits ? name : ''), style: style);
+    });
 
 class HomePages extends StatelessWidget {
   const HomePages(this.tiles, {super.key});
@@ -474,7 +493,9 @@ class _WeekNumbers extends StatelessWidget {
   const _WeekNumbers();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final from = fit.weekStartDate;
     final week = [for (final s in fit.sessions) if (!s.dayKey.isBefore(from)) s];

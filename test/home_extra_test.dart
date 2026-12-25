@@ -76,6 +76,8 @@ void main() {
     fit.closeEvening(at(20));
     expect(kind(20), HomeExtraKind.missions);
     fit.hideMissions();
+    expect(kind(12), HomeExtraKind.challenge);
+    fit.hideChallengeCard();
     expect(kind(12), isNull);
   });
 
@@ -90,8 +92,8 @@ void main() {
   test('while the app asks about reminders nothing else asks', () {
     bench(1);
     fit.nudgeAsked = false;
-    expect(kind(12), isNull);
-    expect(kind(20), isNull);
+    expect(kind(12), HomeExtraKind.reminders);
+    expect(kind(20), HomeExtraKind.reminders);
   });
 
   test('the evening settings are saved, restored and cleared', () {

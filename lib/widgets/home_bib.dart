@@ -40,10 +40,8 @@ class HomeBib extends StatelessWidget {
   static bool get shown => fit.showFocus || (fit.todayRoutine?.exerciseIds.isNotEmpty ?? false) || raceToday != null;
 
   @override
-  Widget build(BuildContext context) {
-    if (fit.sessionParked) return _live();
-    return _today(context);
-  }
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: fit, builder: (context, _) => fit.sessionParked ? _live() : _today(context));
 
   Widget _live() {
     final s = fit.session;
@@ -221,7 +219,7 @@ class HomeBib extends StatelessWidget {
       ] else if (first)
         fit.totalSessions == 0 ? t.heroFirstMoves(fit.firstMoveIds.length) : t.hmEasyBody
       else if (split != null)
-        split.muscles.length > 2 ? split.muscles.map(t.muscle).join(', ') : ''
+        split.muscles.length > 2 && more.isEmpty ? split.muscles.map(t.muscle).join(', ') : ''
       else if (!sportOnly)
         fit.hasData ? focus.subtitle.replaceAll(' · ', ', ') : t.firstSessionHint,
       if (more.isNotEmpty) t.hmThen(more.map(sport).join(', ')),

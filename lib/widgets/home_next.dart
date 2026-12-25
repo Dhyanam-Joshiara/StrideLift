@@ -271,35 +271,62 @@ class HomeQuickRow extends StatelessWidget {
   Widget _view(BuildContext context) {
     final gc = context.gc;
     final tiles = logTiles(context, todayDate()).skip(fit.nutritionBeta ? 2 : 0).toList();
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      spacing: 6,
-      runSpacing: 8,
-      children: [
-        for (final (i, tile) in tiles.indexed)
-          Semantics(
-            button: true,
-            label: '${tile.label}, ${tile.value ?? t.addTitle}',
-            excludeSemantics: true,
-            onTap: tile.onTap,
-            child: Pressable(
-              onTap: tile.onTap,
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 44, minWidth: 76),
-                padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
-                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
-                child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
-                  if (tile.look case final look?) LookIcon(look, size: 21) else Icon(tile.icon, size: 21, color: gc.text),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(tile.value ?? (i == 3 ? t.hmSport : tile.label),
-                        style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.15)),
-                  ),
-                ]),
-              ),
-            ),
+    String word(int i) => tiles[i].value ?? (i == 3 ? t.hmSport : tiles[i].label);
+    final style = AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.15);
+    final base = DefaultTextStyle.of(context).style.merge(style);
+    double wide(int i) {
+      final p = TextPainter(
+          text: TextSpan(text: word(i), style: base),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1)
+        ..layout();
+      final w = p.width.ceilToDouble();
+      p.dispose();
+      return w + 39;
+    }
+
+    Widget pill(int i) {
+      final tile = tiles[i];
+      return Semantics(
+        button: true,
+        label: '${tile.label}, ${tile.value ?? t.addTitle}',
+        excludeSemantics: true,
+        onTap: tile.onTap,
+        child: Pressable(
+          onTap: tile.onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              if (tile.look case final look?) LookIcon(look, size: 21) else Icon(tile.icon, size: 21, color: gc.text),
+              const SizedBox(width: 5),
+              Flexible(child: Text(word(i), style: style)),
+            ]),
           ),
-      ],
-    );
+        ),
+      );
+    }
+
+    return LayoutBuilder(builder: (context, box) {
+      final needs = [for (var i = 0; i < tiles.length; i++) wide(i)];
+      final room = box.maxWidth - 6 * (tiles.length - 1);
+      if (needs.fold(0.0, (a, b) => a + b) <= room) {
+        final spare = (room - needs.fold(0.0, (a, b) => a + b)) / tiles.length;
+        return Row(children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const SizedBox(width: 6),
+            SizedBox(width: needs[i] + spare, child: pill(i)),
+          ],
+        ]);
+      }
+      return Column(children: [
+        for (var r = 0; r < tiles.length; r += 2) ...[
+          if (r > 0) const SizedBox(height: 8),
+          Row(children: [Expanded(child: pill(r)), const SizedBox(width: 8), Expanded(child: pill(r + 1))]),
+        ],
+      ]);
+    });
   }
 }

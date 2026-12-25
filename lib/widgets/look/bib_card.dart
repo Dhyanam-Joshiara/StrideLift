@@ -82,9 +82,10 @@ class BibCard extends StatelessWidget {
       if (detail.isNotEmpty && !short)
         Text(detail, style: AppTheme.f(14, weight: FontWeight.w600, color: kBibSoft, height: 1.25)),
     ]);
-    final head = Row(children: [
-      if (digits != null) ...[
-        ExcludeSemantics(
+    final stacked = (digits?.length ?? 0) > 3 && (narrow || lookBig(context));
+    final figure = digits == null
+        ? null
+        : ExcludeSemantics(
           excluding: kicker.isNotEmpty,
           child: DisplayScale(
             child: Text(digits,
@@ -92,11 +93,13 @@ class BibCard extends StatelessWidget {
                 style: AppTheme.d(size, weight: FontWeight.w800, color: kInk, letterSpacing: -0.04 * size, height: 0.92)
                     .copyWith(fontFeatures: kTabular)),
           ),
-        ),
-        SizedBox(width: narrow ? 12 : 14),
-      ],
-      Expanded(child: words),
-    ]);
+        );
+    final head = stacked
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [figure!, const SizedBox(height: 6), words])
+        : Row(children: [
+            if (figure != null) ...[figure, SizedBox(width: narrow ? 12 : 14)],
+            Expanded(child: words),
+          ]);
     return Semantics(
       container: true,
       explicitChildNodes: true,

@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
@@ -12,6 +15,7 @@ import 'package:gymmane/screens/split_screen.dart';
 import 'package:gymmane/services/gpx_file.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/calendar_card.dart';
 import 'package:gymmane/widgets/log_sheet.dart';
 import 'package:gymmane/widgets/mobility_sheet.dart';
 import 'package:gymmane/widgets/split_names.dart';
@@ -27,6 +31,17 @@ const legsShoulders = SplitDay(muscles: ['quads', 'hamstrings', 'glutes', 'calve
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    final manifest = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
+    for (final family in manifest) {
+      final loader = FontLoader(family['family'] as String);
+      for (final font in family['fonts'] as List) {
+        loader.addFont(rootBundle.load(font['asset'] as String));
+      }
+      await loader.load();
+    }
+  });
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -245,6 +260,7 @@ void main() {
         await settle();
       }
 
+      fit.nudgeAsked = true;
       planLegsToday();
       fit.setSplitDay(day(1).weekday, SplitDay.rest);
       fit.goHome();
@@ -252,18 +268,18 @@ void main() {
       await settle();
       expect(find.text('Legs + Shoulders'), findsOneWidget);
       if (size.height > 800) {
-        expect(tester.getBottomLeft(find.text(t.logRunSport)).dy, lessThan(size.height - 90), reason: 'logging needs no scrolling');
+        expect(tester.getBottomLeft(find.text(t.hmSport)).dy, lessThan(size.height - 84), reason: 'logging needs no scrolling');
       }
-      await tap(find.bySemanticsLabel(RegExp(t.calShowMonth)));
+      await tap(find.text(sentenceCase(t.thisWeek)));
       for (final n in [1, 15, 28]) {
-        expect(find.text('$n'), findsOneWidget);
+        expect(find.descendant(of: find.byType(CalendarView), matching: find.text('$n')), findsOneWidget);
       }
       await tap(find.bySemanticsLabel(RegExp(t.calShowWeek)));
 
       await tester.tap(find.bySemanticsLabel(t.addTitle).last);
       await settle();
       expect(find.byType(AddSheet), findsOneWidget);
-      await tap(find.widgetWithText(PickChip, t.nutritionYesterday));
+      await tap(find.widgetWithText(DayPill, t.nutritionYesterday));
       await tap(find.text(t.logTitle));
       expect(find.text(t.longDate(day(-1))), findsOneWidget);
       await tap(find.widgetWithText(PickChip, t.setPush));

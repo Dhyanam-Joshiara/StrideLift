@@ -65,7 +65,7 @@ void main() {
         await tester.pumpWidget(const GymManeApp());
         await tester.pump();
 
-        await tester.tap(find.text(t.routineDoneToday));
+        await tester.tap(find.text(t.hmNthDone('2nd')));
         await tester.pump(const Duration(milliseconds: 400));
         expect(fit.route, 'workout');
         expect(fit.viewedSession, same(mine), reason: 'la de su rutina, no la última suelta');

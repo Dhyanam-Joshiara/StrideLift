@@ -8,7 +8,7 @@ import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/challenges_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/motivation_cards.dart';
+import 'package:gymmane/widgets/home_slot.dart';
 import 'package:gymmane/widgets/streak_sheet.dart';
 import 'package:gymmane/widgets/week_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -259,7 +259,7 @@ void main() {
       expect(weekSummary(from).workouts, 1);
       await tester.pumpWidget(const GymManeApp());
       await settle();
-      expect(find.byType(HomeMotivationCards), findsOneWidget);
+      expect(find.byType(HomeSlot), findsOneWidget);
       expect(fit.missionCardDue, isTrue);
       expect(find.textContaining(t.chMonth), findsNothing);
       fit.hideMissions();

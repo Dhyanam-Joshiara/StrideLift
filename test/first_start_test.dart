@@ -11,6 +11,7 @@ import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/easy_plan_ask.dart';
 import 'package:gymmane/widgets/log_sheet.dart';
+import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -69,11 +70,9 @@ void main() {
       fit.trained = 'never';
       await open(tester, size, scale);
       expect(find.text(t.heroFirst), findsWidgets);
-      expect(find.text(t.heroFirstMoves(5)), findsOneWidget);
+      expect(find.text(t.heroFirstMoves(5)), size.width < 360 ? findsNothing : findsOneWidget);
       expect(find.text(sentenceCase(fit.suggestedFocus.title)), findsNothing);
-      await tester.tap(find.widgetWithText(PrimaryButton, titleCase(t.startWorkout)).evaluate().isEmpty
-          ? find.widgetWithText(PrimaryButton, t.startWorkout)
-          : find.widgetWithText(PrimaryButton, titleCase(t.startWorkout)));
+      await tester.tap(find.widgetWithText(GoButton, t.hmStart));
       await settle(tester);
       expect(fit.trainKind, 'first');
       expect(fit.pickSeed.toList(), fit.firstMoveIds);
@@ -94,10 +93,11 @@ void main() {
     });
   }
 
-  testWidgets('the normal suggestions are one tap away', (tester) async {
+  testWidgets('the normal suggestions are behind Something else', (tester) async {
     fit.trained = 'never';
     await open(tester, const Size(393, 852), 1);
-    await tester.ensureVisible(find.text(t.heroNormal));
+    await tester.tap(find.text(t.hmElse));
+    await settle(tester);
     await tester.tap(find.text(t.heroNormal));
     await settle(tester);
     expect(fit.trainStep, 'review');
