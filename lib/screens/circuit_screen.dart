@@ -233,9 +233,13 @@ class _CircuitEditorState extends State<_CircuitEditor> {
         scale: 0.95,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          constraints: const BoxConstraints(minHeight: 40),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(color: tone.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(100)),
-          child: Text('$label $value', style: AppTheme.f(12, weight: FontWeight.w700, color: tone)),
+          child: Align(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Text('$label $value', style: AppTheme.f(12.5, weight: FontWeight.w700, color: tone))),
         ),
       );
 

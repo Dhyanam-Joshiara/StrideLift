@@ -536,7 +536,7 @@ void main() {
   }
 
   Future<void> tapOn(WidgetTester tester, Finder what) async {
-    await tester.ensureVisible(what);
+    await Scrollable.ensureVisible(tester.element(what), alignment: 0.5);
     await settle(tester);
     await tester.tap(what);
     await settle(tester);
@@ -566,7 +566,7 @@ void main() {
       await settle(tester);
       expect(tester.takeException(), isNull);
 
-      await tester.ensureVisible(find.text(t.apTitle));
+      await Scrollable.ensureVisible(tester.element(find.text(t.apTitle)), alignment: 0.5);
       await settle(tester);
       await tapOn(tester, find.text(t.apTitle));
       expect(fit.autoPauses('run'), isFalse);

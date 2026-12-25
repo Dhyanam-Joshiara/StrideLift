@@ -2844,8 +2844,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final shared = from.secondary.toSet();
     int score(Exercise e) =>
         (sameWorkKind(e) == sameWorkKind(from) ? 16 : 0) +
-        (fitsHere(e) ? 8 : 0) +
-        (favorites[e.id] == true ? 4 : 0) +
+        (fitsHere(e) ? 48 : 0) +
+        (favorites[e.id] == true ? 24 : 0) +
         (lastSetsFor(e.id).isNotEmpty ? 3 : 0) +
         (isCustom(e.id) ? 3 : 0) +
         (e.secondary.where(shared.contains).isNotEmpty ? 1 : 0);

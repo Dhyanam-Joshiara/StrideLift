@@ -51,7 +51,7 @@ void main() {
     testWidgets('it says so in words and stays away when weight is hidden', (tester) async {
       final semantics = tester.ensureSemantics();
       await show(tester, const Loads(kg: 48400, amount: '48.4 tonnes', span: 'in 30 days'));
-      expect(find.bySemanticsLabel('48.4 tonnes in 30 days. About as heavy as 120 auto-rickshaws. Each one here is 10.'), findsOneWidget);
+      expect(find.bySemanticsLabel('48.4 tonnes in 30 days. About as heavy as 120 auto-rickshaws. One picture stands for 10 of them.'), findsOneWidget);
       await show(tester, const Loads(kg: 25, amount: '25 kg'));
       expect(find.text('About as heavy as 1 big bag of rice.'), findsOneWidget);
       await show(tester, const Loads(kg: 48400, amount: '48.4 tonnes', hidden: true));
