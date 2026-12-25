@@ -15,7 +15,10 @@ mixin CycleState on CareState {
 
   int? get _cycleAge => lacks('age') ? null : profile.age;
 
-  bool get cycleForMe => cycleOn || (!lacks('sex') && profile.sex == 'female');
+  static const cycleQuietFrom = 55;
+
+  bool get cycleForMe =>
+      cycleOn || (!lacks('sex') && profile.sex == 'female' && (_cycleAge ?? 0) < cycleQuietFrom);
 
   bool get cycleOfferDue => !cycleOn && !cycleAsked && cycleForMe && sessions.isNotEmpty;
 

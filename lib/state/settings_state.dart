@@ -6,7 +6,7 @@ const List<String> kHomeBlocks = ['weekdays', 'log', 'cycle', 'coach', 'steps', 
 const int kHomeLayout = 2;
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
-  String themePref = 'dark';
+  String themePref = 'system';
 
   bool get dark => themePref == 'system'
       ? PlatformDispatcher.instance.platformBrightness == Brightness.dark
@@ -308,6 +308,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     if (activity != null) profile.activity = activity;
     if (weeklyGoalDelta != null) profile.weeklyGoal = (profile.weeklyGoal + weeklyGoalDelta).clamp(1, 14);
     _seedCalculatorsFromProfile();
+    keepLimits();
+    _persist();
+    notifyListeners();
+  }
+
+  void clearWeeklyGoal() {
+    if (profile.weeklyGoal == 0) return;
+    profile.weeklyGoal = 0;
     _persist();
     notifyListeners();
   }

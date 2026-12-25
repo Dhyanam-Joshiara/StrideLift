@@ -433,6 +433,7 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
             switch (c) {
               RaceCare.age => t.rcDoctorAge,
               RaceCare.heart => t.rcDoctorHeart,
+              RaceCare.pressure => t.rcDoctorPressure,
               RaceCare.pregnant => t.rcDoctorPregnant,
               RaceCare.pause => t.rcDoctorPause,
             },

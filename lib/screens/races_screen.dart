@@ -146,7 +146,7 @@ Future<void> showMyRaces(BuildContext context) => showAppSheet<void>(
         builder: (_, _) => AppSheet(close: true, children: [
           SheetTitle(t.rcMyRaces),
           const SizedBox(height: 18),
-          const RaceList(),
+          RaceList(),
         ]),
       ),
     );

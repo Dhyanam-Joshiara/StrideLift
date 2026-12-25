@@ -3,6 +3,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
+import '../models/exercise.dart' show exerciseName;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -57,7 +58,8 @@ Future<void> _addPlan(BuildContext context, BuildContext look, ProgramTemplate t
 
 Future<void> showTemplateLook(BuildContext context, ProgramTemplate template, {required VoidCallback onAdded}) {
   final workouts = fit.templateWorkouts(template);
-  final needs = {for (final w in workouts) for (final m in w.moves) t.equipment(m.$1.equipment)};
+  final needs = fit.gearFor([for (final w in workouts) for (final m in w.moves) m.$1]).map(t.equipment);
+  final left = fit.templateLeftOut(template).map(exerciseName);
   return showAppSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -72,7 +74,13 @@ Future<void> showTemplateLook(BuildContext context, ProgramTemplate template, {r
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text(templateShape(template), style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
               const SizedBox(height: 4),
-              Text(t.planNeeds(needs.join(', ')), style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+              Text(needs.isEmpty ? t.planNeedsNothing : t.planNeeds(needs.join(', ')),
+                  style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+              if (left.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(t.planLeftOut(left.join(', ')),
+                    style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+              ],
               for (final w in workouts) ...[
                 const SizedBox(height: 16),
                 Semantics(

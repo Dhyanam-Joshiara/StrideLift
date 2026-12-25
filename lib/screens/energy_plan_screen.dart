@@ -119,6 +119,7 @@ class _Summary extends StatelessWidget {
     PlanNote.diabetes,
     PlanNote.kidney,
     PlanNote.heart,
+    PlanNote.pressure,
     PlanNote.recompSlow,
   };
 

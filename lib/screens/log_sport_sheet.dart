@@ -17,7 +17,9 @@ import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/look/look_icon.dart';
 import '../widgets/race_parts.dart' show swimLength;
+import '../widgets/split_names.dart' show sportName;
 import '../widgets/ui_kit.dart';
+import 'split_screen.dart' show PickChip;
 
 final List<String> kLoggableSports = [
   'outdoor-run',
@@ -79,6 +81,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
   late String? _id = widget.sport ?? _lastUsed();
   late int _sec = widget.minutes > 0 ? widget.minutes * 60 : _usualSec(_id);
   late bool _timed = widget.minutes > 0;
+  bool _all = false;
   late DateTime _end = switch (widget.day) {
     final day? when day != todayDate() => atClock(day, 19, 0),
     _ => DateTime.now(),
@@ -89,6 +92,21 @@ class _LogSportSheetState extends State<LogSportSheet> {
     _distance.dispose();
     super.dispose();
   }
+
+  static const _common = ['outdoor-walk', 'outdoor-run', 'outdoor-cycling', 'yoga', 'swim'];
+
+  late final List<String> _usual = () {
+    final used = <String, int>{};
+    for (final s in fit.sessions) {
+      for (final e in s.exercises) {
+        if (kLoggableSports.contains(e.id)) used[e.id] = (used[e.id] ?? 0) + 1;
+      }
+    }
+    final own = used.keys.toList()..sort((a, b) => used[b]!.compareTo(used[a]!));
+    return {?_id, ...own.take(4), ..._common}.take(6).toList();
+  }();
+
+  List<String> get _shown => _all ? kLoggableSports : {..._usual, ?_id}.toList();
 
   static String? _lastUsed() {
     LoggedSession? best;
@@ -185,44 +203,24 @@ class _LogSportSheetState extends State<LogSportSheet> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final label = AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text);
-    return AppSheet(children: [
+    return AppSheet(scroll: false, children: [
       SheetTitle(t.runLogSport),
       const SizedBox(height: 16),
+      Flexible(child: SheetScroll(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Wrap(spacing: 8, runSpacing: 8, children: [
-        for (final id in kLoggableSports)
-          Semantics(
-            button: true,
-            selected: id == _id,
-            child: Pressable(
-              onTap: () => _choose(id),
-              child: Container(
-                height: 44,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
-                    color: id == _id ? gc.ember : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  if (sportLook(id) case final look?)
-                    LookIcon(look, size: 20, accent: id == _id ? gc.onEmber : null, color: id == _id ? gc.onEmber : null)
-                  else
-                    Icon(loggableSportIcon(id), size: 20, color: id == _id ? gc.onEmber : gc.text),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(t.catalogName(id, fit.exerciseById(id)?.name ?? id),
-                        style: AppTheme.f(13.5, weight: FontWeight.w700, color: id == _id ? gc.onEmber : gc.text)),
-                  ),
-                ]),
-              ),
-            ),
+        for (final id in _shown)
+          PickChip(
+            label: sportName(id),
+            on: id == _id,
+            look: sportLook(id),
+            icon: loggableSportIcon(id),
+            onTap: () => _choose(id),
           ),
+        if (!_all) PickChip(label: t.sportAll, on: false, icon: PhosphorIconsBold.plus, onTap: () => setState(() => _all = true)),
       ]),
       const SizedBox(height: 22),
-      Row(children: [
-        Expanded(
-          child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(t.runLogDuration, style: label)),
-        ),
+      Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, runSpacing: 8, children: [
+        Text(t.runLogDuration, style: label),
         StepperControl(
           name: t.runLogDuration,
           value: _length,
@@ -271,7 +269,8 @@ class _LogSportSheetState extends State<LogSportSheet> {
           ]),
         ),
       ),
-      const SizedBox(height: 18),
+      ]))),
+      const SizedBox(height: 14),
       if (_id == null) ...[
         Text(t.sportPickFirst,
             textAlign: TextAlign.center, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),

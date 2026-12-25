@@ -2973,6 +2973,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get awardUnlocked => '새 업적 잠금 해제';
 
   @override
+  String get medalNotYet => 'Not yet';
+
+  @override
+  String medalNotYetOf(String name) {
+    return '$name, not yet';
+  }
+
+  @override
   String get awardNice => '좋아요!';
 
   @override
@@ -3040,6 +3048,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get unitHours => '시간';
+
+  @override
+  String get unitTonnes => 'tonnes';
 
   @override
   String get unitDays => '일';
@@ -4212,6 +4223,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onbPlaceGear => '그곳에 무엇이 있나요?';
+
+  @override
+  String get onbNoGear => 'Nothing, just my body';
+
+  @override
+  String get onbGoalLater => 'I do not know yet';
+
+  @override
+  String get birthYear => 'Year you were born';
 
   @override
   String distanceCol(String unit) {
@@ -6043,6 +6063,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supplementsEmpty => '눌러서 추가하거나 +로 직접 추가하세요.';
 
   @override
+  String get supplementsOwn => 'If you take something regularly, you can add it here.';
+
+  @override
   String get addSupplement => '새 보충제';
 
   @override
@@ -6163,6 +6186,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalsFromProfileHint => '프로필의 칼로리, 체중 1kg당 단백질 1.8g과 물 35ml.';
+
+  @override
+  String goalsFromProfileWhy(String g) {
+    return 'Calories, $g g of protein and 35 ml of water per kg of body weight, worked out from your profile.';
+  }
+
+  @override
+  String get goalsFromPlanWhy => 'Brings back the numbers of My plan.';
 
   @override
   String get epTitle => 'My plan';
@@ -6390,6 +6421,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get epFactHeart => 'Heart disease';
 
   @override
+  String get epFactPressure => 'High blood pressure or regular medicines';
+
+  @override
   String get epFactNone => 'None of these';
 
   @override
@@ -6572,6 +6606,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get epNoteHeart =>
       'Please show this plan to your doctor before you start, also for how much to drink and how hard to train.';
+
+  @override
+  String get epNotePressure =>
+      'Please talk with your doctor before you change how you eat or train. Ask about your medicines too.';
 
   @override
   String get epNoteOlder =>
@@ -7025,6 +7063,72 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get weightGoalNone => '길게 눌러 목표 설정';
+
+  @override
+  String get limTitle => 'About this goal';
+
+  @override
+  String limFloor(String energy) {
+    return 'We do not go below $energy a day, so that is your goal now.';
+  }
+
+  @override
+  String limFloorLine(String energy) {
+    return 'We do not go below $energy a day.';
+  }
+
+  @override
+  String get limGrowing => 'You are still growing, so there are no calorie cuts here.';
+
+  @override
+  String limGrowingGoal(String energy) {
+    return 'You are still growing, so there are no calorie cuts here. Your body uses about $energy a day, so that is your goal now.';
+  }
+
+  @override
+  String limHold(String energy) {
+    return 'This is not a time to eat less than your body uses. That is about $energy a day, so that is your goal now.';
+  }
+
+  @override
+  String limHoldLine(String energy) {
+    return 'This is not a time to eat less than your body uses, about $energy a day.';
+  }
+
+  @override
+  String get limQuiet => 'Your food goal was very low, so we raised it.';
+
+  @override
+  String get limGone =>
+      'You are still growing, so we took your calorie goal away. My plan helps with good habits instead.';
+
+  @override
+  String get limWeightGrown => 'Goal weights are for adults. You can still log your weight.';
+
+  @override
+  String get limWeightGone =>
+      'Goal weights are for adults, so we took yours away. You can still log your weight.';
+
+  @override
+  String get limWeightRest => 'There is no goal weight for now. You can still log your weight.';
+
+  @override
+  String limWeightLow(String kg) {
+    return 'Your goal weight was below the healthy range for your height. It is now $kg.';
+  }
+
+  @override
+  String get limWeightHeight =>
+      'Add your height in your profile first. Then the app can check that a goal weight is healthy for you.';
+
+  @override
+  String get limFastTitle => 'First, your birthday';
+
+  @override
+  String get limFastAge => 'Fasting here is for adults only.';
+
+  @override
+  String get limFastMinor => 'Fasting is for adults, so it is not part of your app.';
 
   @override
   String get weightGoalReached => '목표 달성';
@@ -11582,6 +11686,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notifSoundFood => '식사, 보충제, 단식';
 
   @override
+  String get notifSoundFoodOnly => 'Food';
+
+  @override
   String get notifSoundOther => '사진과 신체 치수';
 
   @override
@@ -12219,6 +12326,15 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get proteinExplain =>
       '운동하는 사람에 대해 대부분의 연구가 동의하는 범위를 기준으로 해요. 체중을 줄일 때는 근육을 지키려고 더 많이. 넘겨도 안전하지만 더 얻는 건 적어요.';
+
+  @override
+  String protToolWhy(String g) {
+    return '$g g for each kg of body weight, the same rule as My plan. More when you lose weight or train for muscle. Extra body fat counts only in part.';
+  }
+
+  @override
+  String get bmiGrowing =>
+      'The usual BMI groups are for adults from 18. Under 18, BMI is read by age and with a parent. A nurse or doctor can help you with it.';
 
   @override
   String get toolNameWater => '물';
@@ -12961,6 +13077,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get recoveryTipBody => '물을 마시고, 어지러우면 나오고, 강한 냉수는 절대 혼자 하지 마세요. 심장이나 혈압 질환이 있다면 먼저 의사와 상담하세요.';
+
+  @override
+  String get recoveryMinor => 'Under 18? Talk with a parent and your doctor first, and never do this alone.';
 
   @override
   String get recoveryTipOk => '알겠어요';
@@ -16105,6 +16224,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get runLogSport => 'Log another sport';
 
   @override
+  String get sportAll => 'All sports';
+
+  @override
   String get runLogHint => 'For anything you did without GPS';
 
   @override
@@ -17513,6 +17635,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get rcDoctorHeart =>
       'You told My plan about a heart condition. Ask your doctor before you train hard.';
+
+  @override
+  String get rcDoctorPressure =>
+      'You told My plan about high blood pressure or regular medicines. Ask your doctor before you train hard.';
 
   @override
   String get rcDoctorPregnant =>
@@ -20036,7 +20162,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get addAlreadyDone => 'I already trained, just log it';
 
   @override
-  String get logRunSport => 'Run or sport';
+  String get logRunSport => 'Walk, run or sport';
 
   @override
   String get logMoodPast => 'How did you feel?';
@@ -20633,6 +20759,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hmLevelWhy => 'Coming back counts, heavy weights do not.';
 
   @override
+  String get hmWeekNumbers => 'This week in numbers';
+
+  @override
   String get hmStartsCount => 'Your first workout starts the count.';
 
   @override
@@ -20885,7 +21014,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hmPlanWeek => 'Plan my week';
 
   @override
-  String get hmStops => 'Your days appear here as stops.';
+  String get hmStops => 'Every workout and run you do shows up on this line.';
 
   @override
   String get hmLiftDone => 'lifting done';
@@ -21654,6 +21783,11 @@ class AppLocalizationsKo extends AppLocalizations {
       'Heavy weights, long sessions, eating less and weighing give no points. Points are never taken away.';
 
   @override
+  String lvNew(int level) {
+    return 'Levels are new: 30 levels for showing up. You start at $level, with all your workouts counted.';
+  }
+
+  @override
   String get lvDiff =>
       'Medals are for single achievements. Weeks in a row show your rhythm. Levels count how often you came back.';
 
@@ -21831,6 +21965,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get wkSleep => 'Average sleep';
+
+  @override
+  String get wkWater => 'Days with water logged';
+
+  @override
+  String get wkMood => 'Days with a mood';
 
   @override
   String get wkPlanned => 'Planned this week';
@@ -23003,13 +23143,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get keepTitle => 'Save your changes?';
 
   @override
-  String get keepBody => 'What you typed is not saved yet.';
+  String get keepBody => 'Your change is not saved yet.';
 
   @override
   String get keepDrop => 'Throw away';
 
   @override
-  String get keepWriting => 'Keep writing';
+  String get keepWriting => 'Keep editing';
 
   @override
   String planShape(int n, int d) {
@@ -23033,6 +23173,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String planNeeds(String list) {
     return 'You need: $list';
   }
+
+  @override
+  String get planNeedsNothing => 'You need no equipment.';
+
+  @override
+  String planLeftOut(String list) {
+    return 'Left out, it needs equipment you do not have: $list';
+  }
+
+  @override
+  String get equipPullUpBar => 'Pull-up bar';
+
+  @override
+  String get equipDipBars => 'Dip bars';
+
+  @override
+  String get equipBench => 'Bench or sturdy chair';
 
   @override
   String get planAdd => 'Add this plan';

@@ -25,7 +25,7 @@ The running plans are explained in [RUNNING_PLANS.md](RUNNING_PLANS.md). This gu
 
 **Before the start** the page shows what the race is, hours by week, what you need, and what you should already have done. The app looks for it in your logs of the last 3 months. If it is not there, it asks. "Not yet" leads to something shorter.
 
-**Who it is not for.** Under 18: no half marathon and longer, no olympic triathlon and longer. From 40 years on, with a heart condition or a pregnancy noted in My plan, or after 8 weeks without any training, the page asks for a yes from your doctor before a half marathon and longer, a Hyrox programme or a triathlon can start. This tick is not saved.
+**Who it is not for.** Under 18: no half marathon and longer, no olympic triathlon and longer. From 40 years on, with a heart condition, high blood pressure or regular medicines, or a pregnancy noted in My plan, or after 8 weeks without any training, the page asks for a yes from your doctor before a half marathon and longer, a Hyrox programme or a triathlon can start. This tick is not saved.
 
 ## How a week is built
 

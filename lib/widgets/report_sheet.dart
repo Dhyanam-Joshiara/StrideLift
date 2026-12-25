@@ -11,6 +11,8 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
+import 'look/look_kit.dart' show lookBig;
+import 'run_plan_parts.dart' show ChoicePill;
 import 'ui_kit.dart';
 
 void showReportSheet(BuildContext context) {
@@ -75,6 +77,14 @@ class _ReportSheetState extends State<ReportSheet> {
         90 => t.days90,
         _ => t.days365,
       };
+
+  void _pickPreset(int d) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _preset = d;
+      _range = _last(d);
+    });
+  }
 
   Future<void> _pickRange() async {
     final now = DateTime.now();
@@ -168,17 +178,15 @@ class _ReportSheetState extends State<ReportSheet> {
           ]),
           const SizedBox(height: 16),
           Center(
-            child: SegToggle([
-              for (final d in _presets)
-                SegOption(_presetLabel(d), _preset == d, () {
-                  HapticFeedback.selectionClick();
-                  setState(() {
-                    _preset = d;
-                    _range = _last(d);
-                  });
-                }),
-              SegOption(t.reportCustom, _preset == 0, _pickRange),
-            ]),
+            child: lookBig(context)
+                ? Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+                    for (final d in _presets) ChoicePill(_presetLabel(d), on: _preset == d, onTap: () => _pickPreset(d)),
+                    ChoicePill(t.reportCustom, on: _preset == 0, onTap: _pickRange),
+                  ])
+                : SegToggle([
+                    for (final d in _presets) SegOption(_presetLabel(d), _preset == d, () => _pickPreset(d)),
+                    SegOption(t.reportCustom, _preset == 0, _pickRange),
+                  ]),
           ),
           const SizedBox(height: 14),
           Semantics(
@@ -192,8 +200,7 @@ class _ReportSheetState extends State<ReportSheet> {
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Flexible(
                     child: Text(reportRangeLabel(r),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
                         style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
                   ),
                   const SizedBox(width: 8),

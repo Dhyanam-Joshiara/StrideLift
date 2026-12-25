@@ -35,7 +35,7 @@ mixin ToolsState on FitCore {
   double ffmiHeight = 175;
   double ffmiWeight = 75;
   double ffmiBf = 15;
-  String protGoal = 'hold';
+  String? protPick;
   double protWeight = 75;
   double waterWeight = 75;
   int waterMinutes = 60;
@@ -143,11 +143,7 @@ mixin ToolsState on FitCore {
 
   int get tdee => (_bmr * calActivity).round();
 
-  int get calProtein => (tdee * 0.3 / 4).round();
-
-  int get calCarbs => (tdee * 0.4 / 4).round();
-
-  int get calFat => (tdee * 0.3 / 9).round();
+  PlanMacros get calMacros;
 
   double? get suggestedActivity {
     if (sessions.isEmpty) return null;
@@ -461,19 +457,15 @@ mixin ToolsState on FitCore {
 
   void bumpWarmupTarget(double d) { warmupTarget = _clamp(warmupTarget + d, 0, null); notifyListeners(); }
 
-  (double, double) get _protPerKg => switch (protGoal) {
-        'lose' => (1.8, 2.2),
-        'gain' => (1.6, 2.2),
-        _ => (1.4, 1.8),
-      };
+  String get protGoal;
 
-  int get protLow => (protWeight * _protPerKg.$1 / 5).round() * 5;
+  double get protPerKg;
 
-  int get protHigh => (protWeight * _protPerKg.$2 / 5).round() * 5;
+  int get protGrams;
 
   double get waterLiters => _round1((waterWeight * 35 + waterMinutes * 12) / 1000);
 
-  void setProtGoal(String g) { protGoal = g; notifyListeners(); }
+  void setProtGoal(String g) { protPick = g; notifyListeners(); }
 
   void bumpProtWeight(double d) { protWeight = _clamp(protWeight + d, kMinBodyKg, kMaxBodyKg); notifyListeners(); }
 

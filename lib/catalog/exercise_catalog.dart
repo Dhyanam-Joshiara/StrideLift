@@ -8452,6 +8452,44 @@ const List<String> kFilterEquipment = [
   'Weighted',
 ];
 
+const kPullUpBar = 'Pull-up bar';
+const kDipBars = 'Dip bars';
+const kBench = 'Bench';
+
+const List<String> kFixtures = [kPullUpBar, kDipBars, kBench];
+
+const Map<String, Set<String>> kFixtureExercises = {
+  kPullUpBar: {
+    'lBDjFxJ', 'T2mxWqc', '72BC5Za', 'QOA0FD0', 'uWpxD4v', 'Gk1r408', 'HMzLjXx', 'mExgrF9', 'neutral-grip-pull-up',
+    'active-hang', 'negative-pull-up', 'commando-pull-up', 'l-sit-pull-up', 'towel-pull-up', 'uTBt1HV',
+    'dead-hang-hold', 'arch-hang', 'incline-row', 'wide-row', 'weighted-inverted-row', 'tuck-front-lever',
+    'adv-tuck-front-lever', 'one-leg-front-lever', 'straddle-front-lever', 'full-front-lever', 'high-pull-up',
+    'band-muscle-up', 'bar-muscle-up', 'tuck-human-flag', 'human-flag-hold',
+  },
+  kDipBars: {
+    '9WTm7dq', '7xeukSt', 'bZq4bwK', 'negative-dip', 'parallel-bar-support-hold',
+  },
+  kBench: {
+    'X6C6i5Y', 'G7xoEzr', 'dragon-flag', 'VO2qeJg', 'RrLske5', 'chair-dip', 'u27Kcdz', 'single-leg-box-squat',
+    'bulgarian-split-squat', 'bench-leg-raise', 'decline-push-up', 'incline-push-up', 'feet-elevated-pike-push-up',
+    'iPm26QU', 'EZeDVzO', 'MU9HnE7', 'banded-hip-thrust', 'banded-seated-hip-abduction', 'SpYC0Kp', 'ns0SIbU',
+    'yz9nUhF', '9XjtHvS', 'Xy4jlWA', 'qx4fgX7', '7vG5o25', 'PbzNu7c', 'one-arm-dumbbell-row', 'DwhEmmE', 'xXm4nYq',
+    '3d7wHyd', 'gFyFj9z', 'fy7Tgy4', 'NlfIbzq', 'incline-dumbbell-curl', '7jGOBF3', 'OTgkHwR', 'HEJ6DIX',
+    'single-dumbbell-skullcrusher', 'dumbbell-lying-triceps-extension', 'tate-press', 'gvsWLQw',
+    'seated-dumbbell-curl', 'dumbbell-preacher-curl', 'mnzcrIB', 'dumbbell-hip-thrust', 'VW88JNd', 'FkBIE6a',
+    'lying-rear-lateral-raise', 'incline-dumbbell-hammer-press', 'incline-dumbbell-fly',
+    'single-arm-dumbbell-bench-press', 'incline-hammer-curl', 'dumbbell-around-pullover',
+    'kettlebell-seated-military-press',
+  },
+};
+
+final Map<String, String> _fixtureOf = {
+  for (final e in kFixtureExercises.entries)
+    for (final id in e.value) id: e.key,
+};
+
+String? fixtureOf(String id) => _fixtureOf[id];
+
 const Set<String> kNeedsKit = {
   '9WTm7dq',
   'lBDjFxJ',

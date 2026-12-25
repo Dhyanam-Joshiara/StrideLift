@@ -4,9 +4,11 @@ const List<String> kPlacePresets = ['gym', 'home', 'outdoors'];
 
 const Map<String, List<String>> kPlacePresetGear = {
   'gym': kEquipment,
-  'home': ['Bodyweight', 'Dumbbell', 'Kettlebell', 'Band', 'Weighted'],
-  'outdoors': ['Bodyweight', 'Band'],
+  'home': ['Bodyweight'],
+  'outdoors': ['Bodyweight'],
 };
+
+const _gymGear = {'Machine', 'Cable', 'Barbell'};
 
 mixin PlacesState on FitCore, LibraryState {
   String activePlaceId = '';
@@ -24,27 +26,69 @@ mixin PlacesState on FitCore, LibraryState {
     return place == null ? kEquipment.toSet() : {...place.equipment, 'Bodyweight'};
   }
 
-  @override
-  bool fitsHere(Exercise ex) =>
-      activePlace == null || gearHere.contains(ex.equipment) || isCustom(ex.id);
-
-  int placeExerciseCount(GymPlace place) {
-    final gear = {...place.equipment, 'Bodyweight'};
-    return allExercises.where((e) => gear.contains(e.equipment)).length;
+  Set<String> fixturesOf(GymPlace place) {
+    if (place.fixtures case final own?) return own;
+    if (place.equipment.any(_gymGear.contains)) return kFixtures.toSet();
+    return {
+      kBench,
+      ..._remember('fixturesUsed', () {
+        final ids = {
+          for (final s in sessions)
+            for (final e in s.exercises) e.id,
+          for (final r in routines)
+            for (final slot in r.exerciseIds) slotExercise(slot),
+          for (final f in favorites.entries)
+            if (f.value) f.key,
+        };
+        return {for (final id in ids) ?fixtureOf(id)};
+      }),
+    };
   }
+
+  @override
+  bool fitsHere(Exercise ex) {
+    final place = activePlace;
+    return place == null || fitsAt(place, ex);
+  }
+
+  bool fitsAt(GymPlace place, Exercise ex) {
+    if (isCustom(ex.id)) return true;
+    if (ex.equipment != 'Bodyweight' && !place.equipment.contains(ex.equipment)) return false;
+    final fixture = fixtureOf(ex.id);
+    return fixture == null || fixturesOf(place).contains(fixture);
+  }
+
+  String gearMissing(Exercise ex) {
+    final fixture = fixtureOf(ex.id);
+    return fixture == null || !gearHere.contains(ex.equipment) ? ex.equipment : fixture;
+  }
+
+  int placeExerciseCount(GymPlace place) => allExercises.where((e) => fitsAt(place, e)).length;
 
   List<Exercise> alternativesHere(Exercise ex, int n) {
     if (fitsHere(ex)) return const [];
-    final pool = allExercises
-        .where((e) => e.id != ex.id && e.primary == ex.primary && fitsHere(e))
-        .toList();
-    pool.sort((a, b) {
-      int rank(Exercise e) {
-        if (favorites[e.id] == true) return 0;
-        return e.equipment == 'Bodyweight' ? 1 : 2;
-      }
+    final kind = sameWorkKind(ex);
+    final pool = [
+      for (final e in allExercises)
+        if (e.id != ex.id && e.primary == ex.primary && sameWorkKind(e) == kind && !isArchived(e.id) && fitsHere(e)) e,
+    ];
+    final move = movementOf(ex);
+    int rank(Exercise e) {
+      if (favorites[e.id] == true) return 0;
+      final own = movementOf(e);
+      final staple = kStaples.indexOf(e.id);
+      return (own.id == move.id ? 0 : 4000) +
+          (isTimed(e.id) == isTimed(ex.id) ? 0 : 2000) +
+          (e.difficulty == 'Advanced' && ex.difficulty != 'Advanced' ? 9000 : 0) +
+          (own.id == e.id ? 300 : 0) +
+          (own.compound == move.compound ? 0 : 200) +
+          (staple >= 0 ? staple : 100);
+    }
 
-      return rank(a).compareTo(rank(b));
+    final seat = {for (final (i, e) in pool.indexed) e.id: i};
+    pool.sort((a, b) {
+      final by = rank(a).compareTo(rank(b));
+      return by != 0 ? by : seat[a.id]!.compareTo(seat[b.id]!);
     });
     return pool.take(n).toList();
   }
@@ -53,7 +97,15 @@ mixin PlacesState on FitCore, LibraryState {
     final clean = name.trim();
     if (clean.isEmpty) return '';
     final id = 'p${DateTime.now().microsecondsSinceEpoch}-${_placeSeq++}';
-    places.add(GymPlace(id: id, name: clean, equipment: {...equipment}));
+    final gear = {...equipment}..removeAll(kFixtures);
+    places.add(GymPlace(
+      id: id,
+      name: clean,
+      equipment: gear,
+      fixtures: gear.any(_gymGear.contains) && !equipment.any(kFixtures.contains)
+          ? kFixtures.toSet()
+          : equipment.where(kFixtures.contains).toSet(),
+    ));
     _persist();
     notifyListeners();
     return id;
@@ -76,6 +128,14 @@ mixin PlacesState on FitCore, LibraryState {
   void togglePlaceGear(String id, String equipment) {
     final i = places.indexWhere((p) => p.id == id);
     if (i < 0) return;
+    if (kFixtures.contains(equipment)) {
+      final own = {...fixturesOf(places[i])};
+      if (!own.remove(equipment)) own.add(equipment);
+      places[i] = places[i].copyWith(fixtures: own);
+      _persist();
+      notifyListeners();
+      return;
+    }
     final gear = {...places[i].equipment};
     gear.contains(equipment) ? gear.remove(equipment) : gear.add(equipment);
     places[i] = places[i].copyWith(equipment: gear);

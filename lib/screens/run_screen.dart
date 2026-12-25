@@ -102,6 +102,7 @@ class _RunScreenState extends State<RunScreen> {
 
   RunActivity _picked = RunScreen.next ?? RunActivity.run;
   RunPermission? _problem;
+  final _problemKey = GlobalKey();
   bool _busy = false;
   IntervalPlan? _mix = RunScreen.mix;
   late bool _active = run.active;
@@ -153,6 +154,13 @@ class _RunScreenState extends State<RunScreen> {
     setState(() {
       _busy = false;
       _problem = result == RunPermission.granted ? null : result;
+    });
+    if (_problem == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final card = _problemKey.currentContext;
+      if (card == null) return;
+      Scrollable.ensureVisible(card,
+          alignment: 0.3, duration: Duration(milliseconds: lookStill(context) ? 0 : 260), curve: Curves.easeOutCubic);
     });
   }
 
@@ -513,6 +521,7 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   Widget _problemCard(GymColors gc, RunPermission p) => SoftCard(
+        key: _problemKey,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [

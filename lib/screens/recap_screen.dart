@@ -16,6 +16,7 @@ import '../services/health_metrics.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/look/look_kit.dart' show FitTitle;
 import '../widgets/body_map.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
@@ -548,8 +549,9 @@ class _RecapScreenState extends State<RecapScreen> {
         child: Column(children: [
           _Enter(
             delay: 200,
-            child: Text(t.recapHi(first),
-                textAlign: TextAlign.center,
+            child: FitTitle(t.recapHi(first),
+                least: 0.4,
+                align: TextAlign.center,
                 style: AppTheme.f(40, weight: FontWeight.w900, color: gc.text, letterSpacing: -1.2)),
           ),
           const SizedBox(height: 10),
