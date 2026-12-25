@@ -44,15 +44,14 @@ class _SessionPhotosState extends State<SessionPhotos> {
         final body = photos.isEmpty ? _empty(gc) : _strip(gc, photos);
         if (!widget.framed) return body;
         return SoftCard(
-          radius: 16,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          radius: 20,
+          borderColor: Colors.transparent,
+          padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(PhosphorIconsFill.camera, size: 14, color: gc.accent),
-              const SizedBox(width: 7),
-              Expanded(
-                child: Text(t.sessionPhotos.toUpperCase(),
-                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                            Expanded(
+                child: Text(t.sessionPhotos,
+                    style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
               ),
               if (photos.isNotEmpty)
                 Text('${photos.length}', style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),

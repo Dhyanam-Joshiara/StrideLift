@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -28,7 +30,7 @@ class HomeRow extends StatelessWidget {
         scale: 0.98,
         onTap: onTap,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 58),
+          constraints: BoxConstraints(minHeight: math.max(58, MediaQuery.textScalerOf(context).scale(40) + 20)),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
           child: Row(children: [

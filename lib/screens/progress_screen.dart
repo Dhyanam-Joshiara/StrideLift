@@ -157,6 +157,7 @@ class ProgressScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: gc.bg,
                     borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                    boxShadow: [BoxShadow(color: gc.bg, offset: const Offset(0, 1))],
                   ),
                 ),
               ]),

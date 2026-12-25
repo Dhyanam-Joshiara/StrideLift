@@ -5,7 +5,7 @@ Before the first set of an exercise the workout page can show a small card:
 > Last time: 12.5 kg, 3 × 12. **Try 15 kg for the first set, about 5 reps. Then 12.5 kg.**
 > The next weight is 20% heavier, a big jump. So only one set.
 
-It is only a suggestion. Your numbers change when you tap **Use this**, and **Undo** brings them back. **Not today** hides it for this workout. **Why?** lists everything it looked at and what it did not know. After **Use this**, or when you tick the first set, the card becomes one line. Tap the line to read the reasons again. On a small screen, or when the page is full, it starts as that one line, so your sets stay in sight. On a very small screen the comparison with last time takes its place after the first set ([how](GOALS.md)). You can turn it off in Settings, Training, Weight hints.
+It is only a suggestion. Your numbers change when you tap **Use this**, and **Undo** brings them back. **Not today** hides it for this workout. **Why?** lists everything it looked at and what it did not know. After **Use this**, or when you tick the first set, the card becomes one line. Tap the line to read the reasons again. If something else has more to say, a number such as **+1** stands beside it. Tap the number to see all hints. On a small screen, or when the page is full, it starts as that one line, so your sets stay in sight. On a very small screen the comparison with last time takes its place after the first set ([how](GOALS.md)). You can turn it off in Settings, Training, Weight hints.
 
 The rules are in `lib/models/next_set_advice.dart`. What goes into them is collected in `lib/state/next_set_state.dart`.
 
@@ -109,7 +109,7 @@ The app reads the notes of your sets from the last time you did the exercise, an
 
 ## The record line
 
-"1 more rep would be a record at this weight" can stand under your next set. It always agrees with the hint. It is hidden for the whole workout when the hint says the same, lighter, or back after a break, after a note about pain, on sick and injury days, and in a light workout.
+"1 more rep would be a record here" (at this weight) can stand under your next set. It always agrees with the hint. It is hidden for the whole workout when the hint says the same, lighter, or back after a break, after a note about pain, on sick and injury days, and in a light workout.
 
 ## One voice with progression rules
 

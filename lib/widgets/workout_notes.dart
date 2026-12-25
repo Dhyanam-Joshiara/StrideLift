@@ -39,10 +39,12 @@ class WorkoutNoteStrip extends StatelessWidget {
         onTap: () => showWorkoutNotesSheet(context, exerciseId, slot: slot),
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
+          constraints: const BoxConstraints(minHeight: 48),
+          alignment: AlignmentDirectional.centerStart,
+          padding: const EdgeInsets.fromLTRB(14, 9, 12, 9),
           decoration: BoxDecoration(
             color: onDark ? gc.bgRaised2 : gc.bgRaised,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (routineNote != null) _noteLine(gc, routineNote, PhosphorIconsFill.pushPin),
@@ -62,15 +64,15 @@ Widget _noteLine(GymColors gc, String text, IconData icon) => Row(
   children: [
     Padding(
       padding: const EdgeInsets.only(top: 1.5),
-      child: Icon(icon, size: 13, color: gc.accent),
+      child: Icon(icon, size: 18, color: gc.accent),
     ),
-    const SizedBox(width: 8),
+    const SizedBox(width: 12),
     Expanded(
       child: Text(
         text.trim().replaceAll(RegExp(r'\s*\n\s*'), ' · '),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3),
+        style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text, height: 1.3),
       ),
     ),
   ],
@@ -344,43 +346,6 @@ class _WorkoutNoteEditorState extends State<_WorkoutNoteEditor> {
         ),
       ],
     ]);
-  }
-}
-
-class LastSetNotes extends StatelessWidget {
-  const LastSetNotes({super.key, required this.exerciseId, this.nth = 0});
-
-  final String exerciseId;
-  final int nth;
-
-  @override
-  Widget build(BuildContext context) {
-    final notes = fit.lastSetNotes(exerciseId, nth);
-    if (notes.isEmpty) return const SizedBox.shrink();
-    final gc = context.gc;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(PhosphorIconsRegular.clockCounterClockwise, size: 13, color: gc.textTertiary),
-          const SizedBox(width: 8),
-          Text(t.lastTimeNotes.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-        ]),
-        for (final (n, note) in notes) ...[
-          const SizedBox(height: 5),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 21),
-            child: Text(t.setNoteLine(n, note.replaceAll(RegExp(r'\s*\n\s*'), ' ')),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3)),
-          ),
-        ],
-      ]),
-    );
   }
 }
 

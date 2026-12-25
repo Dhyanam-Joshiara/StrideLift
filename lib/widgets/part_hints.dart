@@ -12,6 +12,7 @@ import 'exercise_media.dart';
 import 'exercise_preview.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
+import 'look/look_icon.dart';
 import 'ui_kit.dart';
 import 'weight_hint.dart';
 
@@ -119,10 +120,11 @@ class PartPlanLine extends StatelessWidget {
       );
 }
 
-Widget _slim(BuildContext context, PartAsk ask, PartOffer offer, Color? color) => SlimRow(
+Widget _slim(BuildContext context, PartAsk ask, PartOffer offer, Color? color, [int lines = 6]) => SlimRow(
       icon: PhosphorIconsRegular.target,
+      look: muscleLook(offer.gap.missing.muscle),
       text: partLine(offer, plan: ask.plan),
-      lines: 6,
+      lines: lines,
       color: color,
       onTap: () => _showPartSheet(context, ask, offer),
     );
@@ -139,9 +141,10 @@ void _showPartSheet(BuildContext context, PartAsk ask, PartOffer offer) => showA
     );
 
 class PartHint extends StatelessWidget {
-  const PartHint({super.key, this.adding = false, this.slim = false, this.flat = false, this.padding = EdgeInsets.zero, this.onTaken});
+  const PartHint({super.key, this.adding = false, this.slim = false, this.lines = 6, this.flat = false, this.padding = EdgeInsets.zero, this.onTaken});
 
   final bool adding;
+  final int lines;
   final bool slim;
   final bool flat;
   final EdgeInsets padding;
@@ -158,7 +161,7 @@ class PartHint extends StatelessWidget {
               : Padding(
                   padding: padding,
                   child: slim
-                      ? _slim(context, ask, offer, flat ? context.gc.bgRaised2 : null)
+                      ? _slim(context, ask, offer, flat ? context.gc.bgRaised2 : null, lines)
                       : _card(context, ask, offer),
                 );
           if (MediaQuery.disableAnimationsOf(context)) return box;
@@ -167,7 +170,9 @@ class PartHint extends StatelessWidget {
         },
       );
 
-  bool get _weightSpeaks {
+  static bool get offers => !_weightSpeaks && fit.partOffer != null;
+
+  static bool get _weightSpeaks {
     final s = fit.session;
     if (s == null || s.exercises.isEmpty) return false;
     return WeightHintCard.shows(s.currentIndex.clamp(0, s.exercises.length - 1));
@@ -330,13 +335,13 @@ class _PartPick extends StatelessWidget {
             child: Container(
               constraints: const BoxConstraints(minHeight: 44, minWidth: 64, maxWidth: 110),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(22)),
               child: Center(
                 widthFactor: 1,
                 heightFactor: 1,
                 child: Text(action,
                     textAlign: TextAlign.center,
-                    style: AppTheme.f(13, weight: FontWeight.w800, color: gc.onEmber, height: 1.2)),
+                    style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.2)),
               ),
             ),
           ),
@@ -387,13 +392,14 @@ class PartNextCard extends StatelessWidget {
           final e = saved == null ? offer!.picks.first : fit.exerciseById(saved.id);
           if (e == null) return const SizedBox.shrink();
           return Padding(
-            padding: const EdgeInsets.only(top: 10),
+            padding: const EdgeInsets.only(bottom: 12),
             child: SoftCard(
-              radius: 16,
-              padding: const EdgeInsets.fromLTRB(16, 16, 12, 4),
+              radius: 20,
+              borderColor: Colors.transparent,
+              padding: const EdgeInsets.fromLTRB(14, 13, 12, 4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t.partNextTitle.toUpperCase(),
-                    style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                Text(t.partNextTitle,
+                    style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 8),
                 if (saved != null) ...[
                   _Line(

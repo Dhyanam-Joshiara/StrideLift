@@ -215,7 +215,7 @@ void main() {
     ate(0);
     await open(tester, size: const Size(393, 1600));
     expect(find.textContaining('P ?', findRichText: true), findsOneWidget);
-    expect(find.text('13+g'), findsOneWidget);
+    expect(find.textContaining('P 13+'), findsOneWidget);
     await close(tester);
   });
 
@@ -249,8 +249,8 @@ void main() {
 
       unawaited(showRecipeSheet(ctx(tester), dish, Meal.lunch));
       await settle(tester);
-      expect(find.textContaining('+ means at least', findRichText: true), findsOneWidget);
-      await tap(tester, find.textContaining('+ means at least', findRichText: true));
+      expect(find.textContaining('+ means at least', findRichText: true), findsNWidgets(2), reason: 'the day bar and the dish');
+      await tap(tester, find.textContaining('+ means at least', findRichText: true).last);
       await back();
       unawaited(showWeekSheet(ctx(tester)));
       await settle(tester);
@@ -260,7 +260,7 @@ void main() {
       await back();
       unawaited(showTrackersSheet(ctx(tester)));
       await settle(tester);
-      expect(find.text(t.packSection.toUpperCase()), findsOneWidget);
+      expect(find.text(t.packSection), findsOneWidget);
       await close(tester);
     });
   }
@@ -307,7 +307,7 @@ void main() {
     showAddFoodSheet(ctx(tester), Meal.lunch);
     await settle(tester);
     expect(find.textContaining(t.packWaitDamaged), findsNothing, reason: 'folded until opened');
-    await tester.tap(find.textContaining(t.packWaitTitle.toUpperCase()));
+    await tester.tap(find.textContaining(t.packWaitTitle));
     await settle(tester);
     for (final x in [t.packWaitOffline, t.packWaitDamaged, t.packWaitUnknown, t.packWaitMany]) {
       expect(find.text('${t.nutritionToday} · $x'), findsOneWidget, reason: x);

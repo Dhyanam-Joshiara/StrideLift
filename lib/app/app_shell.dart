@@ -113,16 +113,13 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   static const _blurTop = {
-    'session',
     'about',
     'ai-plan',
-    'exercise-detail',
     'measures',
     'routines',
     'tools',
     'tools-detail',
     'health',
-    'nutrition',
   };
 
   static const _noParty = {'session', 'run', 'plan'};
@@ -873,18 +870,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   }
 
   String? _compactTitle() => switch (fit.route) {
-        'home' => t.longDate(todayDate()),
-        'progress' => t.progress,
         'exercises' => t.exercises,
         'preferences' => t.settings,
         'routines' => t.routines,
         'tools' => t.tools,
         'measures' => t.measures,
         'awards' => t.awardsTitle,
-        'challenges' => t.challengesTitle,
         'about' => t.about,
         'health' => t.healthTitle,
-        'nutrition' => t.navFood,
         'recovery' => t.recoveryTitle,
         'routes' => t.routesBeta,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),

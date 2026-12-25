@@ -19,7 +19,7 @@ import 'package:gymmane/theme/mood_scale.dart';
 import 'package:gymmane/widgets/call_line.dart';
 import 'package:gymmane/widgets/day_answers.dart';
 import 'package:gymmane/widgets/log_sheet.dart';
-import 'package:gymmane/widgets/mood_face.dart';
+import 'package:gymmane/widgets/day_head.dart';
 import 'package:sync/sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -381,12 +381,13 @@ void main() {
         await settle();
       }
 
+      fit.saveSleep(bed: ago(1).add(const Duration(hours: 23)), wake: todayDate().add(const Duration(hours: 6)));
       fit.goHome();
       await tester.pumpWidget(const GymManeApp());
       await settle();
       fit.goWellness();
       await settle();
-      expect(find.byType(MoodFace), findsNWidgets(5));
+      expect(find.byType(FacePicker), findsOneWidget);
 
       await tapOn(find.text(t.wellMood1).first);
       expect(find.text(t.moodAsk1), findsOneWidget);

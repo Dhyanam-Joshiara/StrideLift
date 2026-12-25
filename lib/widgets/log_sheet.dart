@@ -372,7 +372,7 @@ class _AddSheetState extends State<AddSheet> {
                     'add-workout',
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       if (today) ...[
-                        GoButton(label: start.label, icon: PhosphorIconsFill.play, onTap: () => _leave(start.run)),
+                        GoButton(label: start.label, icon: start.label == t.hmSession ? null : PhosphorIconsFill.play, onTap: () => _leave(start.run)),
                         const SizedBox(height: 12),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -382,6 +382,8 @@ class _AddSheetState extends State<AddSheet> {
                             Divider(height: 1, thickness: 1, color: gc.border),
                             _line(gc, LookIcons.history, t.addAlreadyDone,
                                 () => _leave(() => showStartSheet(context, day: _day))),
+                            Divider(height: 1, thickness: 1, color: gc.border),
+                            _line(gc, LookIcons.finish, t.rcTitle, () => _leave(fit.hasProgramme ? fit.goRunPlan : fit.goRaces)),
                           ]),
                         ),
                       ] else

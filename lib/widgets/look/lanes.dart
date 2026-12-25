@@ -20,6 +20,9 @@ class Lane {
     this.said,
     this.onTap,
     this.onNumber,
+    this.tail,
+    this.color,
+    this.numberSaid,
   });
 
   final Object id;
@@ -31,6 +34,9 @@ class Lane {
   final String? said;
   final VoidCallback? onTap;
   final VoidCallback? onNumber;
+  final Widget? tail;
+  final Color? color;
+  final String? numberSaid;
 }
 
 class Lanes extends StatefulWidget {
@@ -99,7 +105,7 @@ class LaneRow extends StatelessWidget {
             child: Text(
               lane.number,
               maxLines: 1,
-              style: AppTheme.d(34, weight: FontWeight.w800, color: color).copyWith(fontFeatures: kTabular),
+              style: AppTheme.d(34, weight: FontWeight.w800, color: lane.color ?? color).copyWith(fontFeatures: kTabular),
             ),
           ),
         ),
@@ -110,11 +116,31 @@ class LaneRow extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: edge, vertical: now ? 0 : 4),
       child: Row(
         children: [
-          lane.onNumber == null ? numbers : GestureDetector(behavior: HitTestBehavior.opaque, onTap: lane.onNumber, child: numbers),
+          if (lane.onNumber case final act?)
+            Semantics(
+              button: true,
+              label: lane.numberSaid ?? lane.number,
+              excludeSemantics: true,
+              onTap: act,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: act,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 60),
+                  child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    numbers,
+                    Icon(PhosphorIconsBold.dotsThree, size: 22, color: gc.textSecondary),
+                  ]),
+                ),
+              ),
+            )
+          else
+            ExcludeSemantics(child: numbers),
           Expanded(
             child:
                 lane.body ??
-                Column(
+                ExcludeSemantics(
+                  child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -129,8 +155,11 @@ class LaneRow extends StatelessWidget {
                       ),
                   ],
                 ),
+                ),
           ),
-          if (done) ...[const SizedBox(width: 8), const Icon(PhosphorIconsBold.check, size: 22, color: kBib)],
+          if (lane.tail case final tail?)
+            tail
+          else if (done) ...[const SizedBox(width: 8), const Icon(PhosphorIconsBold.check, size: 22, color: kBib)],
         ],
       ),
     );
@@ -148,11 +177,11 @@ class LaneRow extends StatelessWidget {
         ].where((w) => w.isNotEmpty).join(', ');
     return Semantics(
       container: true,
-      explicitChildNodes: lane.body != null,
+      explicitChildNodes: lane.body != null || lane.tail != null,
       label: said,
       button: lane.onTap == null ? null : true,
       onTap: lane.onTap,
-      excludeSemantics: lane.body == null,
+      excludeSemantics: lane.body == null && lane.tail == null,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: lane.onTap,

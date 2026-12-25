@@ -12,11 +12,15 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/call_line.dart';
 import '../widgets/day_answers.dart';
+import '../widgets/day_head.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/look/big_face.dart';
+import '../widgets/look/ground.dart';
+import '../widgets/look/look_icon.dart';
+import '../widgets/look/look_kit.dart';
 import '../widgets/log_sheet.dart' show showMoodSheet;
-import '../widgets/mood_face.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
 
@@ -33,126 +37,180 @@ String hoursText(double hours) {
   return t.wellHours(m ~/ 60, m % 60);
 }
 
-class WellnessScreen extends StatelessWidget {
+class WellnessScreen extends StatefulWidget {
   const WellnessScreen({super.key});
 
   @override
+  State<WellnessScreen> createState() => _WellnessScreenState();
+}
+
+class _WellnessScreenState extends State<WellnessScreen> {
+  final _answers = GlobalKey<DayAnswersState>();
+  bool get _slept => fit.sleepOn(todayDate()) != null || fit.sleepHoursOn(todayDate()) != null;
+
+  late bool _sleepFirst = asksSleepFirst(night: _slept, mood: fit.moodOn(todayDate()) != null, hour: DateTime.now().hour);
+
+  bool get _asksSleep => _sleepFirst && !_slept;
+
+  @override
   Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  void _pick(int v) {
+    if (_asksSleep) {
+      showSleepSheet(context, quality: v);
+    } else if (_answers.currentState case final a?) {
+      a.pick(v);
+    } else {
+      fit.saveMood(v);
+    }
+  }
 
   Widget _view(BuildContext context) {
     final gc = context.gc;
     final today = todayDate();
     final mood = fit.moodOn(today);
-    final sleep = fit.sleepOn(today);
-    final hours = fit.sleepHoursOn(today);
-    final heading = AppTheme.f(17, weight: FontWeight.w800, color: gc.text);
+    final asksSleep = _asksSleep;
+    final value = asksSleep ? null : mood?.value;
+    final tone = dayTone(value);
+    final heading = AppTheme.f(18, weight: FontWeight.w700, color: gc.text);
     final recent = fit.sleepLog.reversed.take(30).toList();
     final glance = fit.sleepSummary;
-    return SafeArea(
-      bottom: false,
-      child: RiseScope(
-        id: 'wellness',
-        child: ListView(
-          key: const PageStorageKey('wellness'),
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
-          children: riseAll([
-            ScreenHeader(title: t.wellTitle, onBack: fit.popRoute, titleSize: 22),
-            const SizedBox(height: 18),
-            SoftCard(
-              borderColor: Colors.transparent,
-              padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t.wellMoodAsk, style: heading),
-                const SizedBox(height: 10),
-                DayAnswers(
-                  key: ValueKey(today),
-                  sleep: false,
-                  value: mood?.value,
-                  tags: mood?.tags ?? const [],
-                  helpLine: !fit.heavyDays,
-                  onChange: (v, tags) => fit.saveMood(v!, tags: tags),
-                ),
-                if (mood != null) ...[
-                  const SizedBox(height: 12),
-                  _MoodNote(key: ValueKey(mood.id), entry: mood),
-                  const SizedBox(height: 4),
-                  Center(
-                    child: LinkButton(t.moodRemove, color: gc.textSecondary, onTap: () => removeMood(context, mood)),
-                  ),
-                ],
-              ]),
-            ),
-            if (fit.heavyDays) ...[const SizedBox(height: 12), const HeavyDaysCard()],
-            const SizedBox(height: 12),
-            SoftCard(
-              borderColor: Colors.transparent,
-              padding: const EdgeInsets.all(18),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t.wellSleep, style: heading),
-                const SizedBox(height: 8),
-                Text(hours == null ? t.wellNoSleep : hoursText(hours),
-                    style: hours == null
-                        ? AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)
-                        : AppTheme.f(34, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-                const SizedBox(height: 16),
-                PrimaryButton(
-                    label: sleep == null ? t.wellLogSleep : t.wellEditSleep,
-                    onTap: () => showSleepSheet(context, entry: sleep)),
-                const SizedBox(height: 14),
-                const _BedReminder(),
-              ]),
-            ),
-            const SizedBox(height: 12),
-            SoftCard(
-              borderColor: Colors.transparent,
-              padding: const EdgeInsets.all(18),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t.wellLast14, style: heading),
-                const SizedBox(height: 16),
-                if (glance != null) ...[_Glance(glance), const SizedBox(height: 18)],
-                if (fit.sleepLog.isEmpty && fit.moods.isEmpty && fit.sleepHoursOn(todayDate()) == null)
-                  Text(t.wellEmpty,
-                      style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45))
-                else
-                  const WellnessChart(),
-                const SizedBox(height: 16),
-                Row(children: [
-                  Expanded(
-                      child: Text(t.wellGoal, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text))),
-                  StepperControl(
-                    value: hoursText(fit.sleepGoalMin / 60),
-                    onDec: () => fit.setSleepGoal(fit.sleepGoalMin - 15),
-                    onInc: () => fit.setSleepGoal(fit.sleepGoalMin + 15),
-                    btnSize: 44,
-                    btnRadius: 14,
-                    minWidth: 84,
-                  ),
-                ]),
-              ]),
-            ),
-            if (recent.isNotEmpty) ...[
-              const SizedBox(height: 26),
-              Text(t.wellRecent, style: heading),
-              const SizedBox(height: 10),
-              SoftCard(
-                borderColor: Colors.transparent,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                child: Column(children: [for (final e in recent) _night(context, gc, e)]),
-              ),
-            ],
-            if (fit.moods.isNotEmpty) ...[
-              const SizedBox(height: 26),
-              Text(t.wellRecentMoods, style: heading),
-              const SizedBox(height: 10),
-              SoftCard(
-                borderColor: Colors.transparent,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                child: Column(children: [for (final m in fit.moods.reversed.take(30)) _mood(context, gc, m)]),
-              ),
-            ],
+    final small = lookNarrow(context) || lookBig(context);
+    return RiseScope(
+      id: 'wellness',
+      child: Ground(
+        tone: tone,
+        pinned: t.wellTitle,
+        top: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            GroundButton(tone: tone, label: MaterialLocalizations.of(context).backButtonTooltip, icon: PhosphorIconsBold.caretLeft, onTap: fit.popRoute),
+            const SizedBox(width: 10),
+            Expanded(child: Text(t.wellTitle, style: AppTheme.f(18, weight: FontWeight.w700, color: tone.text))),
+            const SizedBox(width: 8),
+            GroundButton(tone: tone, label: t.wellMore, icon: PhosphorIconsBold.dotsThree, onTap: () => _showWellMore(context)),
           ]),
-        ),
+          const SizedBox(height: 8),
+          DayHead(
+            ask: asksSleep ? t.wellSleepAsk : t.wellMoodAsk,
+            value: value,
+            word: asksSleep ? sleepWord : moodWord,
+            onPick: _pick,
+            face: small ? 96 : 128,
+          ),
+        ]),
+        bar: value == null ? null : GoButton(label: sentenceCase(t.done), onTap: fit.popRoute),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: riseAll([
+          if (asksSleep) ...[
+            GoButton(label: t.wellLogSleep, onTap: () => showSleepSheet(context)),
+            const SizedBox(height: 14),
+            _row(gc,
+                face: const LookIcon(LookIcons.mood, size: 34),
+                title: t.wellMoodAsk,
+                line: mood == null ? t.wellSleepSoon : answersText(mood.value, mood.tags, sleep: false),
+                onTap: () => setState(() => _sleepFirst = false)),
+          ] else ...[
+            DayAnswers(
+              key: _answers,
+              strip: false,
+              sleep: false,
+              value: mood?.value,
+              tags: mood?.tags ?? const [],
+              helpLine: !fit.heavyDays,
+              onChange: (v, tags) => fit.saveMood(v!, tags: tags),
+            ),
+            if (mood != null) ...[
+              const SizedBox(height: 14),
+              _MoodNote(key: ValueKey(mood.id), entry: mood),
+              Center(child: LinkButton(t.moodRemove, color: gc.textSecondary, onTap: () => removeMood(context, mood))),
+            ],
+            if (fit.heavyDays) ...[const HeavyDaysCard(), const SizedBox(height: 12)],
+            _lastNight(gc),
+          ],
+          const SizedBox(height: 16),
+          _WeekFaces(today: today),
+          const SizedBox(height: 16),
+          SoftCard(
+            radius: 20,
+            borderColor: Colors.transparent,
+            padding: const EdgeInsets.all(16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text(t.wellLast14, style: heading),
+              const SizedBox(height: 16),
+              if (glance != null) ...[_Glance(glance), const SizedBox(height: 18)],
+              if (fit.sleepLog.isEmpty && fit.moods.isEmpty && fit.sleepHoursOn(today) == null)
+                Text(t.wellEmpty, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45))
+              else
+                const WellnessChart(),
+              const SizedBox(height: 16),
+              const _SleepGoal(),
+            ]),
+          ),
+          if (recent.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Text(t.wellRecent, style: heading),
+            const SizedBox(height: 10),
+            _list([for (final e in recent) _night(context, gc, e)]),
+          ],
+          if (fit.moods.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Text(t.wellRecentMoods, style: heading),
+            const SizedBox(height: 10),
+            _list([for (final m in fit.moods.reversed.take(30)) _mood(context, gc, m)]),
+          ],
+        ])),
       ),
+    );
+  }
+
+  Widget _list(List<Widget> rows) => SoftCard(
+        radius: 20,
+        borderColor: Colors.transparent,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        child: Column(children: rows),
+      );
+
+  Widget _row(GymColors gc, {required Widget face, required String title, required String line, required VoidCallback onTap}) =>
+      Semantics(
+        button: true,
+        child: Pressable(
+          scale: 0.98,
+          onTap: onTap,
+          child: SoftCard(
+            radius: 20,
+            borderColor: Colors.transparent,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(children: [
+              SizedBox(width: 46, height: 46, child: Center(child: face)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
+                  const SizedBox(height: 2),
+                  Text(line, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              Icon(PhosphorIconsBold.caretRight, size: 15, color: gc.textSecondary),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _lastNight(GymColors gc) {
+    final today = todayDate();
+    final sleep = fit.sleepOn(today);
+    final hours = fit.sleepHoursOn(today);
+    final rated = sleep?.quality;
+    return _row(
+      gc,
+      face: rated == null ? const LookIcon(LookIcons.bed, size: 34) : BigFace.disc(rated, size: 46),
+      title: hours == null ? t.wellSleepAsk : t.wellLastNight(hoursText(hours)),
+      line: hours == null
+          ? t.wellNoSleep
+          : sleep == null || (rated == null && sleep.tags.isEmpty)
+              ? t.wellSayHow
+              : [if (rated != null) sleepWord(rated), ...sleep.tags.map(sleepTagName)].join(' · '),
+      onTap: () => showSleepSheet(context, entry: sleep),
     );
   }
 
@@ -164,7 +222,7 @@ class WellnessScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 11),
             child: Row(children: [
-              MoodFace(m.value, size: 26),
+              BigFace.disc(m.value, size: 28),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -189,7 +247,7 @@ class WellnessScreen extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 11),
         child: Row(children: [
-          if (e.quality case final q?) MoodFace(q, size: 26) else const SizedBox(width: 26),
+          if (e.quality case final q?) BigFace.disc(q, size: 28) else const SizedBox(width: 28),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -205,7 +263,6 @@ class WellnessScreen extends StatelessWidget {
             ]),
           ),
           const SizedBox(width: 10),
-          const SizedBox(width: 10),
           Text(hoursText(e.hours), style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
           const SizedBox(width: 8),
           Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
@@ -214,6 +271,98 @@ class WellnessScreen extends StatelessWidget {
     );
   }
 }
+
+class _WeekFaces extends StatelessWidget {
+  const _WeekFaces({required this.today});
+
+  final DateTime today;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: t.wellWeek,
+      child: Row(children: [
+        for (var i = 6; i >= 0; i--)
+          Expanded(
+            child: Builder(builder: (context) {
+              final day = shiftDays(today, -i);
+              final mood = fit.moodOn(day)?.value;
+              return Semantics(
+                button: true,
+                label: '${t.shortDate(day)}, ${mood == null ? t.wellNoMood : moodWord(mood)}',
+                excludeSemantics: true,
+                onTap: () => showMoodSheet(context, day),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => showMoodSheet(context, day),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 56),
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      mood == null
+                          ? Icon(PhosphorIconsRegular.circleDashed, size: 32, color: gc.textSecondary)
+                          : Padding(padding: const EdgeInsets.all(1), child: BigFace.disc(mood, size: 30)),
+                      const SizedBox(height: 5),
+                      SizedBox(
+                        height: MediaQuery.textScalerOf(context).scale(13) * 1.2,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(i == 0 ? sentenceCase(t.today) : t.weekdayInitial(day.weekday),
+                              style: AppTheme.f(13, weight: i == 0 ? FontWeight.w700 : FontWeight.w600, color: gc.textSecondary)),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ),
+              );
+            }),
+          ),
+      ]),
+    );
+  }
+}
+
+class _SleepGoal extends StatelessWidget {
+  const _SleepGoal();
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: fit,
+        builder: (context, _) => Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 6,
+          children: [
+            Text(t.wellGoal, style: AppTheme.f(15, weight: FontWeight.w700, color: context.gc.text)),
+            StepperControl(
+              value: hoursText(fit.sleepGoalMin / 60),
+              onDec: () => fit.setSleepGoal(fit.sleepGoalMin - 15),
+              onInc: () => fit.setSleepGoal(fit.sleepGoalMin + 15),
+              btnSize: 44,
+              btnRadius: 22,
+              minWidth: 84,
+            ),
+          ],
+        ),
+      );
+}
+
+void _showWellMore(BuildContext context) => showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => AppSheet(children: [
+        SheetTitle(t.wellMore),
+        const SizedBox(height: 16),
+        const _BedReminder(),
+        const SizedBox(height: 14),
+        const _SleepGoal(),
+        const SizedBox(height: 8),
+      ]),
+    );
 
 InputDecoration _field(GymColors gc, String hint) => InputDecoration(
       hintText: hint,
@@ -444,10 +593,10 @@ class WellnessChart extends StatelessWidget {
                     height: 18,
                     child: mood == null
                         ? null
-                        : FittedBox(child: MoodFace(mood, size: 18)),
+                        : FittedBox(child: BigFace.disc(mood, size: 20)),
                   ),
                   const SizedBox(height: 4),
-                  Text('${d.day}', style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                  Text('${d.day}', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                 ]),
               ),
             );
@@ -493,19 +642,20 @@ class HeavyDaysCard extends StatelessWidget {
   }
 }
 
-void showSleepSheet(BuildContext context, {SleepEntry? entry, DateTime? day}) => showAppSheet<void>(
+void showSleepSheet(BuildContext context, {SleepEntry? entry, DateTime? day, int? quality}) => showAppSheet<void>(
       context: context,
       keep: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => SleepSheet(entry: entry, day: day),
+      builder: (_) => SleepSheet(entry: entry, day: day, quality: quality),
     );
 
 class SleepSheet extends StatefulWidget {
-  const SleepSheet({super.key, this.entry, this.day});
+  const SleepSheet({super.key, this.entry, this.day, this.quality});
 
   final SleepEntry? entry;
   final DateTime? day;
+  final int? quality;
 
   @override
   State<SleepSheet> createState() => _SleepSheetState();
@@ -515,7 +665,7 @@ class _SleepSheetState extends State<SleepSheet> {
   late final DateTime _day;
   late TimeOfDay _bed;
   late TimeOfDay _wake;
-  late int? _quality = widget.entry?.quality;
+  late int? _quality = widget.entry?.quality ?? widget.quality;
   late final _note = TextEditingController(text: widget.entry?.note ?? '');
   late List<String> _tags = [
     ...?widget.entry?.tags,
@@ -606,7 +756,7 @@ class _SleepSheetState extends State<SleepSheet> {
             style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text)),
       ),
       const SizedBox(height: 14),
-      Text(t.wellQuality, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
+      Text(t.wellQuality, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
       const SizedBox(height: 8),
       DayAnswers(
         sleep: true,

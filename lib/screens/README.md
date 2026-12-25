@@ -17,7 +17,7 @@ One file per page. A page reads from `fit`, shows it, and calls a method when so
 
 | File | What it does |
 |---|---|
-| `session_screen.dart` | The live workout: sets, rest timer, finish page. |
+| `session_screen.dart` | The live workout and its finish page. The parts are in `lib/widgets/workout/` and `lib/widgets/lift_done.dart`. |
 | `session_photos.dart` | Photos taken during a workout. |
 | `workout_view_screen.dart` | One finished workout. |
 | `history_screen.dart` | All finished workouts. |

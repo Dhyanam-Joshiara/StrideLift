@@ -36,7 +36,8 @@ class _FastingRests extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(PhosphorIconsRegular.heart, size: 20, color: gc.sage),
@@ -119,13 +120,14 @@ class _FastingCardState extends State<_FastingCard> {
     }
 
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Icon(PhosphorIconsRegular.hourglassMedium, size: 16, color: start == null ? gc.textSecondary : color),
           const SizedBox(width: 8),
-          Expanded(child: _kicker(gc, t.fastTitle(fit.fastGoalHours, 24 - fit.fastGoalHours).toUpperCase())),
+          Expanded(child: _kicker(gc, t.fastTitle(fit.fastGoalHours, 24 - fit.fastGoalHours))),
           _roundIcon(PhosphorIconsBold.dotsThree, gc.textSecondary, () => showFastingSheet(context), label: t.fastOptions),
         ]),
         const SizedBox(height: 10),
@@ -157,7 +159,7 @@ class _FastingCardState extends State<_FastingCard> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(start == null ? t.fastWindowOpen : (reached ? t.fastDoneLabel : t.fastLeft),
-                  style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               const SizedBox(height: 2),
               FitText(big, style: AppTheme.d(26, weight: FontWeight.w800, color: gc.text, height: 1.15)),
               const SizedBox(height: 2),
@@ -274,13 +276,14 @@ extension on _FastingCardState {
     }
     final tally = [t.ramadanFasted(count.fasted), if (count.owed > 0) t.ramadanOwed(count.owed)].join(' · ');
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Icon(PhosphorIconsRegular.moonStars, size: 16, color: fasting ? gc.brass : gc.textSecondary),
           const SizedBox(width: 8),
-          Expanded(child: _kicker(gc, t.ramadanDay(fit.ramadanDay).toUpperCase())),
+          Expanded(child: _kicker(gc, t.ramadanDay(fit.ramadanDay))),
           _roundIcon(PhosphorIconsBold.dotsThree, gc.textSecondary, () => showFastingSheet(context), label: t.fastOptions),
         ]),
         const SizedBox(height: 10),
@@ -307,7 +310,7 @@ extension on _FastingCardState {
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(label, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+              Text(label, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               const SizedBox(height: 2),
               FitText(big, style: AppTheme.d(26, weight: FontWeight.w800, color: gc.text, height: 1.15)),
               const SizedBox(height: 2),
@@ -368,7 +371,7 @@ Widget _ramadanSection(BuildContext context) {
             child: Row(children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  FitText(label, style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                  FitText(label, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                   const SizedBox(height: 2),
                   Ltr(child: FitText(t.clockTime(fit.ramadanAt(today, minute)), style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text))),
                 ]),
@@ -407,7 +410,7 @@ Widget _ramadanSection(BuildContext context) {
                 ]),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
-                  child: Text(t.ramadanTimesHint, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.35)),
+                  child: Text(t.ramadanTimesHint, style: AppTheme.s(12, color: gc.textTertiary, height: 1.35)),
                 ),
                 const SizedBox(height: 10),
                 GhostButton(
@@ -482,7 +485,7 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
             ]),
             if (week != null) ...[
               const SizedBox(height: 22),
-              Padding(padding: const EdgeInsets.only(left: 4, bottom: 8), child: _kicker(gc, t.fastThisWeek.toUpperCase())),
+              Padding(padding: const EdgeInsets.only(left: 4, bottom: 8), child: _kicker(gc, t.fastThisWeek)),
               Row(children: [
                 Expanded(child: _fastStat(gc, t.fastCount, '${week.count}')),
                 const SizedBox(width: 8),
@@ -493,7 +496,7 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
             ],
             if (recent.isNotEmpty) ...[
               const SizedBox(height: 22),
-              Padding(padding: const EdgeInsets.only(left: 4, bottom: 8), child: _kicker(gc, t.fastHistory.toUpperCase())),
+              Padding(padding: const EdgeInsets.only(left: 4, bottom: 8), child: _kicker(gc, t.fastHistory)),
               for (final r in recent)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
@@ -514,7 +517,7 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(_span(r.length), style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
                           Text('${t.shortDate(r.start)} · ${t.clockTime(r.start)} – ${t.clockTime(r.end)}',
-                              style: AppTheme.s(11.5, color: gc.textSecondary)),
+                              style: AppTheme.s(12, color: gc.textSecondary)),
                         ]),
                       ),
                       RoundAction(
@@ -556,7 +559,7 @@ Widget _fastStat(GymColors gc, String label, String value) => Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        FitText(label, style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textSecondary)),
+        FitText(label, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
         const SizedBox(height: 2),
         FitText(value, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
       ]),

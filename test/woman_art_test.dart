@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/plan_pdf.dart';
@@ -118,14 +119,18 @@ void main() {
       expect(_shown(tester), isNot(contains('squat')));
       fit.openExercise(squat);
       await _settle(tester);
+      await tester.tap(find.text(t.howToDoIt));
+      await _settle(tester);
       expect(_shown(tester), contains('squat.f'));
+      await tester.binding.handlePopRoute();
+      await _settle(tester);
       final id = fit.createRoutine('Hers');
       for (final name in ['Barbell Full Squat', 'Dumbbell Lateral Raise', 'Barbell Incline Bench Press']) {
         fit.toggleRoutineExercise(id, _id(name));
       }
       fit.startRoutine(fit.routines.single);
       await _settle(tester);
-      expect(_shown(tester), contains('squat.f'));
+      if (size.width >= 360) expect(_shown(tester), contains('squat.f'), reason: 'the smallest phone with large text has no drawing');
       expect(_shown(tester).intersection(kWomanArt), isEmpty);
       expect(tester.takeException(), isNull);
       fit.saveAndExit();

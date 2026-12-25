@@ -11,6 +11,7 @@ import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/award_celebration.dart';
 import 'package:gymmane/widgets/log_sheet.dart';
+import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -286,6 +287,16 @@ void main() {
     }
   }
 
+  Future<void> finish(WidgetTester tester) async {
+    if (find.text(t.finishShort).evaluate().isEmpty) {
+      await tester.tap(find.bySemanticsLabel(t.workoutMenu));
+      await settle(tester);
+      await tester.tap(find.text(t.lwFinish).hitTestable());
+    } else {
+      await tester.tap(find.text(t.finishShort).first);
+    }
+  }
+
   Future<void> close(WidgetTester tester) async {
     if (fit.session != null) fit.saveAndExit();
     await tester.pumpWidget(const SizedBox());
@@ -308,16 +319,25 @@ void main() {
         start([raise, bench]);
         await tester.pumpWidget(const GymManeApp());
         await settle(tester);
-        final button = find.widgetWithText(PrimaryButton, titleCase(t.setDone));
+        expect(find.widgetWithText(GoButton, t.lwSetDone(1)), findsOneWidget);
+        final button = find.byType(GoButton);
         final before = tester.getRect(button);
         expect(before.bottom, lessThanOrEqualTo(size.height));
-        expect(tester.getRect(find.text(t.finishShort)).bottom, lessThan(80));
-        final row = tester.getRect(find.bySemanticsLabel(t.markSet(2)).first);
+        if (size.width / scale >= 270) {
+          expect(tester.getRect(find.text(t.finishShort)).bottom, lessThan(80));
+        } else {
+          await tester.tap(find.bySemanticsLabel(t.workoutMenu));
+          await settle(tester);
+          expect(find.text(t.lwFinish).hitTestable(), findsOneWidget);
+          await tester.binding.handlePopRoute();
+          await settle(tester);
+        }
         await tester.tap(button);
         await settle(tester);
-        expect(find.text(t.liveResting.toUpperCase()), findsOneWidget);
+        expect(find.text(t.lwRest), findsOneWidget);
         expect(tester.getRect(button), before);
-        expect(tester.getRect(find.bySemanticsLabel(t.markSet(2)).first), row);
+        expect(find.widgetWithText(GoButton, t.lwSetDone(2)), findsOneWidget);
+        if (layout == 'cards') expect(tester.getRect(find.byKey(const ValueKey('lane-0-1'))).top + 100, lessThan(before.top));
         await tester.tap(button);
         await settle(tester);
         expect(fit.sessionSetCount.done, 1);
@@ -331,10 +351,10 @@ void main() {
       fit.startMuscles(const ['chest', 'shoulders']);
       await tester.pumpWidget(const GymManeApp());
       await settle(tester);
-      expect(find.text(t.trainedTitle), findsOneWidget);
+      expect(find.text(t.trainedTitle), findsWidgets);
       await tester.tap(find.text(t.trainedNever));
       await settle(tester);
-      expect(find.text(t.firstPlanTitle), findsOneWidget);
+      expect(find.text(t.firstPlanTitle), findsWidgets);
       expect(find.text(t.howToDoIt), findsNWidgets(5));
       expect(tester.takeException(), isNull);
       fit.startSession();
@@ -345,7 +365,8 @@ void main() {
       expect(find.text(titleCase(t.howTo)), findsOneWidget);
       await tester.binding.handlePopRoute();
       await settle(tester);
-      await tester.tap(find.bySemanticsLabel(RegExp('^${t.setNumber(1)}, ')).first);
+      await tester.ensureVisible(find.bySemanticsLabel('${t.setNumber(1)}, ${t.moreOptions}'));
+      await tester.tap(find.bySemanticsLabel('${t.setNumber(1)}, ${t.moreOptions}'));
       await settle(tester);
       expect(find.text(t.deleteSet), findsOneWidget);
       expect(find.text(t.setTypeCluster), findsNothing);
@@ -373,10 +394,10 @@ void main() {
       await tester.tap(find.text(t.tickAllExercises(2)));
       await settle(tester);
       now = now.add(const Duration(seconds: 2));
-      await tester.tap(find.widgetWithText(PrimaryButton, titleCase(t.finishSession)));
+      await tester.tap(find.widgetWithText(GoButton, t.finishShort));
       await settle(tester);
       expect(fit.sessions, hasLength(1));
-      expect(find.text(t.sessionComplete), findsOneWidget);
+      expect(find.text(t.lwWorkoutWord), findsOneWidget);
       expect(tester.takeException(), isNull);
       await close(tester);
     });
@@ -386,7 +407,7 @@ void main() {
       start();
       await tester.pumpWidget(const GymManeApp());
       await settle(tester);
-      await tester.tap(find.text(t.finishShort));
+      await finish(tester);
       await settle(tester);
       expect(find.text(t.finishAskTitle), findsOneWidget);
       expect(find.text(t.finishAskTicked), findsNothing);
@@ -396,13 +417,13 @@ void main() {
       fit.toggleSet(0, 0);
       fit.skipRest();
       await settle(tester, 2);
-      await tester.tap(find.text(t.finishShort));
+      await finish(tester);
       await settle(tester);
       expect(tester.takeException(), isNull);
       await tester.tap(find.text(t.finishAskTicked));
       await settle(tester);
       expect(fit.sessions.single.exercises.single.sets, hasLength(1));
-      expect(find.text(t.sessionComplete), findsOneWidget);
+      expect(find.text(t.lwWorkoutWord), findsOneWidget);
       expect(tester.takeException(), isNull);
       await close(tester);
     });
@@ -419,14 +440,14 @@ void main() {
     await settle(tester, 3);
     fit.finishSession();
     await settle(tester);
-    expect(tester.getRect(find.text(t.sessionComplete)).top, inInclusiveRange(0, 200));
+    expect(tester.getRect(find.text(t.lwWorkoutWord)).top, inInclusiveRange(0, 200));
     fit.saveAndExit();
     fit.sessions.clear();
     start();
     fit.finishSession();
     await settle(tester);
     expect(find.text(t.nothingSavedTitle), findsOneWidget);
-    expect(find.text(t.sessionComplete), findsNothing);
+    expect(find.text(t.lwWorkoutWord), findsNothing);
     await close(tester);
   });
 

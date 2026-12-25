@@ -57,7 +57,8 @@ class _PlansSection extends StatelessWidget {
           onTap: () => showNewPlanSheet(context),
           scale: 0.97,
           child: SoftCard(
-            radius: 16,
+            radius: 20,
+            borderColor: Colors.transparent,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             child: Row(children: [
               Container(
@@ -156,7 +157,8 @@ class _PlanWeek extends StatelessWidget {
     final days = fit.nutritionWeek;
     final today = todayDate();
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
       child: Column(children: [
         Row(children: [
@@ -171,7 +173,7 @@ class _PlanWeek extends StatelessWidget {
                   onTap: () => _pickPlanForDay(context, d.weekday),
                   child: Column(children: [
                     Text(t.weekdayInitial(d.weekday),
-                        style: AppTheme.f(10.5,
+                        style: AppTheme.f(12,
                             weight: FontWeight.w700, color: isToday ? gc.text : gc.textTertiary, letterSpacing: 0.4)),
                     const SizedBox(height: 7),
                     AnimatedContainer(
@@ -202,7 +204,7 @@ class _PlanWeek extends StatelessWidget {
                           : Text(plan.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppTheme.f(9, weight: FontWeight.w700, color: gc.textSecondary)),
+                              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
                     ),
                   ]),
                 );
@@ -211,7 +213,7 @@ class _PlanWeek extends StatelessWidget {
         ]),
         if (fit.mealWeek.isEmpty) ...[
           const SizedBox(height: 6),
-          Text(t.planWeekHint, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+          Text(t.planWeekHint, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
         ],
       ]),
     );
@@ -448,7 +450,7 @@ class _PlanEditorState extends State<_PlanEditor> {
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
                   Text(_servingLine(e, fit.foodById(e.foodId)),
-                      maxLines: 1, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                      maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
                 ]),
               ),
               Text(fit.energyOfMacros(e.total), style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.text)),
@@ -504,7 +506,7 @@ class _PlanEditorState extends State<_PlanEditor> {
       _macroSummary(context, total),
       _GapNote(plan.items),
       const SizedBox(height: 18),
-      _kicker(gc, t.planDaysQuestion.toUpperCase()),
+      _kicker(gc, t.planDaysQuestion),
       const SizedBox(height: 8),
       Row(children: [
         for (var i = 0; i < 7; i++)
@@ -554,7 +556,7 @@ class _PlanEditorState extends State<_PlanEditor> {
       ]),
       const SizedBox(height: 8),
       Text(_days.isEmpty ? t.planDaysNone : t.planDaysHint,
-          style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+          style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
       if (plan.items.isEmpty) ...[
         const SizedBox(height: 16),
         Wrap(spacing: 7, runSpacing: 7, children: [
@@ -581,7 +583,7 @@ class _PlanEditorState extends State<_PlanEditor> {
       Row(children: [
         Icon(_mealIcon(slot.meal), size: 14, color: gc.textSecondary),
         const SizedBox(width: 6),
-        Expanded(child: _kicker(gc, mealName(slot.meal).toUpperCase())),
+        Expanded(child: _kicker(gc, mealName(slot.meal))),
         if (plan.itemsOf(slot.meal).isNotEmpty)
           Text(fit.energyOfMacros(plan.itemsOf(slot.meal).fold(Macros.zero, (s, e) => s + e.total)),
               style: AppTheme.f(12, weight: FontWeight.w800, color: gc.textSecondary)),
@@ -718,8 +720,8 @@ class _TodayPlanCard extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.planToday.toUpperCase(),
-                  style: AppTheme.f(9.5, weight: FontWeight.w800, color: gc.accent, letterSpacing: 1)),
+              Text(t.planToday,
+                  style: AppTheme.f(12, weight: FontWeight.w800, color: gc.accent)),
               const SizedBox(height: 2),
               Text(plan.name,
                   maxLines: 1,
@@ -742,7 +744,7 @@ class _TodayPlanCard extends StatelessWidget {
                   child: Text('${p.done}/${p.total}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary)),
+                      style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
                 ),
               ]),
             ]),
@@ -799,7 +801,7 @@ class _PlannedMeal extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
             Text(_detailOf([t.recipeItems(items.length), _energy(kcal)]),
-                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
           ]),
         ),
         Pressable(

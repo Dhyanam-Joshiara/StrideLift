@@ -13,6 +13,7 @@ import '../theme/app_theme.dart';
 import 'exercise_history_sheet.dart';
 import 'glass.dart';
 import 'liquid_notch.dart';
+import 'look/look_icon.dart';
 import 'ui_kit.dart';
 
 String hintWeight(String id, double kg) {
@@ -139,7 +140,7 @@ class WeightHintCard extends StatelessWidget {
     }
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: _hint(context, gc, id, advice)),
     );
   }
@@ -220,9 +221,10 @@ void useHintFrom(BuildContext context, int exIdx) {
 }
 
 class SlimRow extends StatelessWidget {
-  const SlimRow({super.key, required this.icon, required this.text, required this.onTap, this.tint, this.color, this.semantic, this.cell = false, this.lines = 2});
+  const SlimRow({super.key, required this.icon, required this.text, required this.onTap, this.tint, this.color, this.semantic, this.cell = false, this.lines = 2, this.look});
 
   final IconData icon;
+  final LookIconData? look;
   final String text;
   final String? semantic;
   final Color? tint;
@@ -234,7 +236,7 @@ class SlimRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final style = AppTheme.f(cell ? 13 : 13.5, weight: FontWeight.w700, color: gc.text, height: 1.15);
+    final style = AppTheme.f(cell ? 14 : 15, weight: FontWeight.w700, color: gc.text, height: 1.2);
     return Semantics(
       button: true,
       label: semantic ?? text,
@@ -243,16 +245,16 @@ class SlimRow extends StatelessWidget {
         scale: 0.98,
         onTap: onTap,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: EdgeInsetsDirectional.fromSTEB(cell ? 10 : 14, 6, cell ? 8 : 12, 6),
-          decoration: BoxDecoration(color: color ?? gc.bgRaised, borderRadius: BorderRadius.circular(12)),
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: EdgeInsetsDirectional.fromSTEB(cell ? 10 : 14, 7, cell ? 8 : 12, 7),
+          decoration: BoxDecoration(color: color ?? gc.bgRaised, borderRadius: BorderRadius.circular(cell ? 24 : 20)),
           child: Row(children: [
-            Icon(icon, size: 18, color: tint ?? gc.accent),
-            SizedBox(width: cell ? 7 : 10),
+            if (look case final look?) LookIcon(look, size: 26, color: gc.text) else Icon(icon, size: cell ? 18 : 22, color: tint ?? gc.accent),
+            SizedBox(width: cell ? 7 : 12),
             Expanded(child: cell ? FitText(text, style: style) : Text(text, maxLines: lines, overflow: TextOverflow.ellipsis, style: style)),
             if (!cell) ...[
               const SizedBox(width: 6),
-              Icon(PhosphorIconsRegular.caretRight, size: 14, color: gc.textTertiary),
+              Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textSecondary),
             ],
           ]),
         ),

@@ -13,6 +13,7 @@ import '../theme/app_theme.dart';
 import '../widgets/goal_cards.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
+import '../widgets/lift_done.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart';
 import '../widgets/run_after_cards.dart';
@@ -77,6 +78,32 @@ class _WorkoutViewScreenState extends State<WorkoutViewScreen> {
     final records = fit.recordSets;
     final broke = fit.recordsIn(s);
     if (RunDone.fits(s)) return RunDone(key: ObjectKey(s), session: s, records: broke);
+    void copy() {
+      Clipboard.setData(ClipboardData(text: fit.workoutText(s)));
+      showNotchToast(context, t.copiedDone, icon: PhosphorIconsRegular.copy, accent: gc.accent);
+    }
+
+    if (LiftSeen.fits(s)) {
+      return RiseScope(
+        id: 'workout-view',
+        once: false,
+        child: LiftSeen(
+          session: s,
+          records: broke,
+          onCopy: copy,
+          onPhoto: () => showStickerEditor(context, s, prs: broke),
+          onEdit: () => showDaySheet(context, s.day),
+          children: [
+            ReachedGoals(s),
+            SessionPhotos(s, key: ValueKey(s.date)),
+            for (final (i, e) in s.exercises.indexed) ...[
+              const SizedBox(height: 12),
+              Rise(index: math.min(i + 2, 6), child: _ExerciseCard(session: s, exercise: e, records: records)),
+            ],
+          ],
+        ),
+      );
+    }
     return RiseScope(
       id: 'workout-view',
       once: false,
@@ -88,10 +115,7 @@ class _WorkoutViewScreenState extends State<WorkoutViewScreen> {
         actions: [
           RoundAction(
             label: t.copyWorkout,
-            onTap: () {
-              Clipboard.setData(ClipboardData(text: fit.workoutText(s)));
-              showNotchToast(context, t.copiedDone, icon: PhosphorIconsRegular.copy, accent: gc.accent);
-            },
+            onTap: copy,
             child: Icon(PhosphorIconsRegular.copy, size: 17, color: gc.text),
           ),
           RoundAction(

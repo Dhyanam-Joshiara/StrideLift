@@ -46,6 +46,8 @@ String nthWorkout(int n) => n == 1 ? t.heroFirst : t.hmNth(ordinal(n));
 class HomeBib extends StatelessWidget {
   const HomeBib({super.key});
 
+  static const _ofProgramme = 'programme';
+
   static bool get shown => fit.showFocus || (fit.todayRoutine?.exerciseIds.isNotEmpty ?? false) || raceToday != null;
 
   @override
@@ -109,12 +111,24 @@ class HomeBib extends StatelessWidget {
         : first
             ? SplitDay(muscles: {for (final id in fit.firstMoveIds) ?fit.exerciseById(id)?.primary}.toList())
             : split ?? SplitDay(muscles: isRoutine ? fit.routineMuscleSets(routine).keys.toList() : focus.muscles);
-    final more = split == null
+    final plan0 = fit.dayPick == null ? fit.raceToday : null;
+    final session = plan0 == null || plan0.done.every((d) => d != null) ? null : plan0.session;
+    final more = session != null && (!sportOnly || done)
+        ? [_ofProgramme]
+        : split == null
         ? [if (run != null) 'outdoor-run']
         : [for (final id in split.sports.skip(sportOnly && !done ? 1 : 0)) if (!did.sports.contains(id)) id];
-    String sport(String id) => run != null && id == 'outdoor-run' ? plannedRunTitle(run) : sportName(id);
+    final openRun = session != null && session.parts.length == 1 && session.run != null;
+    String sport(String id) => id == _ofProgramme ? sessionTitle(session!) : run != null && id == 'outdoor-run' ? plannedRunTitle(run) : sportName(id);
+    void go(String id) => id != _ofProgramme
+        ? startSport(context, id)
+        : openRun
+            ? startSport(context, 'outdoor-run')
+            : fit.goRunPlan();
     List<OptionItem> sportItems() => [
-          for (final id in more) OptionItem(sport(id), icon: loggableSportIcon(id), onTap: () => startSport(context, id)),
+          for (final id in more)
+            OptionItem(sport(id),
+                icon: id == _ofProgramme ? PhosphorIconsRegular.flagCheckered : loggableSportIcon(id), onTap: () => go(id)),
         ];
 
     if (done) {
@@ -134,13 +148,17 @@ class HomeBib extends StatelessWidget {
           if ((summary?.durationSec ?? 0) >= 60) t.mobMinutes(fit.minutesOf(summary!.durationSec)),
         ].join(', '),
         action: sportNext != null
-            ? (sportNext == 'outdoor-run' ? t.hmStartRun : t.splitStartSport(sportName(sportNext)))
+            ? (sportNext == _ofProgramme && !openRun
+                ? t.hmSession
+                : sportNext == 'outdoor-run' || sportNext == _ofProgramme
+                    ? t.hmStartRun
+                    : t.splitStartSport(sportName(sportNext)))
             : own == null
                 ? t.trainAgain
                 : t.hmView,
         actionIcon: null,
         onAction: sportNext != null
-            ? () => startSport(context, sportNext)
+            ? () => go(sportNext)
             : own == null
                 ? again
                 : () => fit.openWorkout(own),
@@ -212,7 +230,7 @@ class HomeBib extends StatelessWidget {
     final minutes = isRoutine ? fit.routineMinutes(routine) : 0;
     final today = fit.routinesOn(todayDate());
     final title = split != null
-        ? (split.muscles.isEmpty ? (runOnly ? plannedRunTitle(run) : split.sports.map(sportName).join(' + ')) : musclesTitle(split.muscles))
+        ? (split.muscles.isEmpty ? (session != null ? sessionTitle(session) : runOnly ? plannedRunTitle(run) : split.sports.map(sportName).join(' + ')) : musclesTitle(split.muscles))
         : isRoutine
             ? fit.routineTitle(routine)
             : first
@@ -293,7 +311,9 @@ class HomeBib extends StatelessWidget {
         number: nextWorkoutNumber,
         kicker: nthWorkout(nextWorkoutNumber),
         title: raceName(race),
-        detail: race.name.isEmpty || race.kind.isNotEmpty ? t.grToday : t.hmRaceDay(distanceName(race.km)),
+        detail: fit.raceToday != null
+            ? '${sessionTitle(fit.raceToday!.session)}. ${t.grToday}'
+            : race.name.isEmpty || race.kind.isNotEmpty ? t.grToday : t.hmRaceDay(distanceName(race.km)),
         action: race.kind.isEmpty ? t.hmStartRun : t.hmSession,
         actionIcon: race.kind.isEmpty ? PhosphorIconsFill.play : null,
         onAction: race.kind.isEmpty ? () => startSport(context, 'outdoor-run') : fit.hasProgramme ? fit.goRunPlan : fit.goRaces,

@@ -82,7 +82,7 @@ class _BatchCard extends StatelessWidget {
                 style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, height: 1)),
             TextSpan(
                 text: ' / ${_amount(b.totalGrams, false)}',
-                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
           ])),
           const SizedBox(height: 8),
           ClipRRect(
@@ -98,7 +98,7 @@ class _BatchCard extends StatelessWidget {
           if (fit.showEnergy) Text('${fit.energyOfMacros(b.per100)} · ${t.per100('g')}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
         ]),
       ),
     );
@@ -172,7 +172,7 @@ class _BatchEditorState extends State<_BatchEditor> {
       const SizedBox(height: 16),
       _TextInput(controller: _name, hint: t.prepNameHint, label: t.nameLabel),
       const SizedBox(height: 16),
-      _kicker(gc, t.prepIngredients.toUpperCase()),
+      _kicker(gc, t.prepIngredients),
       const SizedBox(height: 8),
       for (var i = 0; i < _items.length; i++)
         Container(
@@ -193,7 +193,7 @@ class _BatchEditorState extends State<_BatchEditor> {
                     _servingLine(_items[i], fit.foodById(_items[i].foodId)),
                     fit.energyOfMacros(_items[i].total),
                   ].where((x) => x.isNotEmpty).join(' · '),
-                  style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
                 ),
               ]),
             ),
@@ -209,7 +209,7 @@ class _BatchEditorState extends State<_BatchEditor> {
       const SizedBox(height: 6),
       Text(
         _missingWeight ? t.prepNeedWeight : t.prepCookedHint(fmt(_raw.roundToDouble())),
-        style: AppTheme.s(11.5, color: _missingWeight ? gc.danger : gc.textTertiary, height: 1.4),
+        style: AppTheme.s(12, color: _missingWeight ? gc.danger : gc.textTertiary, height: 1.4),
       ),
       if (_items.isNotEmpty) ...[
         const SizedBox(height: 14),
@@ -278,7 +278,7 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
           ),
           child: Column(children: [
             Text(label, style: AppTheme.f(13, weight: FontWeight.w800, color: on ? gc.accent : gc.text)),
-            Text(sub, style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary)),
+            Text(sub, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
           ]),
         ),
       );
@@ -431,7 +431,7 @@ class _DayStrip extends StatelessWidget {
                 Text(label(d),
                     style: AppTheme.f(12, weight: FontWeight.w800, color: d == value ? gc.accent : gc.text)),
                 Text('${d.day}',
-                    style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary)),
+                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
               ]),
             ),
           ),

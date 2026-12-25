@@ -417,6 +417,34 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('every tab has the bar at the edge and one small title at most', (tester) async {
+    fit.sessions.add(lift(ago(9)));
+    for (final (route, title) in [('home', t.longDate(todayDate())), ('nutrition', t.navFood), ('progress', null), ('settings', fit.displayName)]) {
+      await open(tester, route: route);
+      final bar = tester.getRect(find.ancestor(of: find.bySemanticsLabel(t.home), matching: find.byType(LayoutBuilder)).first);
+      expect((bar.left < 20, bar.bottom, bar.height), (true, 836.0, 67.0), reason: route);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -900), warnIfMissed: false);
+      await settle(tester);
+      if (title != null) {
+        final tops = [for (final e in find.text(title).evaluate()) tester.getTopLeft(find.byElementPredicate((x) => x == e)).dy];
+        expect(tops.where((y) => y >= 0 && y < 60), hasLength(1), reason: route);
+      }
+      await close(tester);
+    }
+  });
+
+  testWidgets('races are one tap away on Home and in the + sheet', (tester) async {
+    fit.sessions.add(lift(ago(9)));
+    await open(tester);
+    expect(find.descendant(of: find.byType(HomePages), matching: find.text(t.rcTitle)), findsOneWidget);
+    showAddSheet(tester.element(find.byType(Scaffold).first));
+    await settle(tester);
+    await tester.tap(find.descendant(of: find.byType(AddSheet), matching: find.text(t.rcTitle)));
+    await settle(tester);
+    expect(fit.route, 'races');
+    await close(tester);
+  });
+
   testWidgets('the cards the person ordered or switched off stay that way', (tester) async {
     fit.sessions.add(lift(ago(9)));
     fit.setHomeOrder(['folders', 'log', 'weekdays']);

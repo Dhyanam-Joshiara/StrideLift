@@ -256,7 +256,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
   Widget _askPage(GymColors gc) {
     final steppers = !_day;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _kicker(gc, t.mealAiTarget.toUpperCase()),
+      _kicker(gc, t.mealAiTarget),
       const SizedBox(height: 10),
       Center(
         child: SegToggle([
@@ -309,7 +309,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
             ),
             const SizedBox(height: 10),
             if (fit.foodGoalKnown) Text(t.mealAiLeft(_energy(_left), _leftProtein),
-                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.35)),
+                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary, height: 1.35)),
           ] else
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
@@ -320,7 +320,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
         ]),
       ),
       const SizedBox(height: 22),
-      _kicker(gc, t.mealAiStyle.toUpperCase()),
+      _kicker(gc, t.mealAiStyle),
       const SizedBox(height: 10),
       Wrap(spacing: 7, runSpacing: 7, children: [
         for (final tag in _aiTags)
@@ -499,7 +499,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
           if (!_day || _kcal > 0) ...[
             const SizedBox(height: 10),
             Text(t.mealAiTargetLine(_energy(_kcal)),
-                style: AppTheme.f(11.5, weight: FontWeight.w700, color: near ? gc.sage : gc.textTertiary)),
+                style: AppTheme.f(12, weight: FontWeight.w700, color: near ? gc.sage : gc.textTertiary)),
           ],
         ]),
       ),
@@ -544,7 +544,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
           Text(label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.1)),
+              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
         ],
       );
 
@@ -605,13 +605,13 @@ class _MealAiSheetState extends State<_MealAiSheet> {
                           ].join(' · '),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                          style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                       if (flag != null) ...[
                         const SizedBox(height: 2),
                         Text(flag,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTheme.f(11, weight: FontWeight.w600, color: tone, height: 1.25)),
+                            style: AppTheme.f(12, weight: FontWeight.w600, color: tone, height: 1.25)),
                       ],
                       if (d.asNew != null && d.flags.contains(AiFlag.matched)) ...[
                         const SizedBox(height: 2),
@@ -621,7 +621,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 3),
                             child: Text(t.mealAiNotSame,
-                                style: AppTheme.f(11.5, weight: FontWeight.w800, color: gc.accent)),
+                                style: AppTheme.f(12, weight: FontWeight.w800, color: gc.accent)),
                           ),
                         ),
                       ],

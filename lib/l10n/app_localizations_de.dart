@@ -189,6 +189,267 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setDone => 'SATZ ERLEDIGT';
 
   @override
+  String get lwRest => 'Rest';
+
+  @override
+  String get lwYourTurn => 'Your turn';
+
+  @override
+  String lwSetDone(int n) {
+    return 'Set $n done';
+  }
+
+  @override
+  String get lwWarmDone => 'Warm-up done';
+
+  @override
+  String get lwWarm => 'Warm-up';
+
+  @override
+  String lwSideDone(int n) {
+    return 'Set $n, first side done';
+  }
+
+  @override
+  String get lwHalf => 'First side done';
+
+  @override
+  String lwReps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reps', one: '$n rep');
+    return '$_temp0';
+  }
+
+  @override
+  String lwSides(int l, int r) {
+    return '$l left, $r right';
+  }
+
+  @override
+  String lwWith(String what, String weight) {
+    return '$what with $weight';
+  }
+
+  @override
+  String lwIn(String far, String time) {
+    return '$far in $time';
+  }
+
+  @override
+  String get lwUnitReps => 'reps';
+
+  @override
+  String get lwUnitLeft => 'left';
+
+  @override
+  String get lwUnitRight => 'right';
+
+  @override
+  String get lwUnitTime => 'time';
+
+  @override
+  String get lwUnitSide => 'each side';
+
+  @override
+  String lwGoal(String reps) {
+    return 'Goal: $reps reps';
+  }
+
+  @override
+  String get lwSetsDone => 'sets done';
+
+  @override
+  String get lwShowSets => 'Show the sets again';
+
+  @override
+  String get lwOpenSet => 'Change this set';
+
+  @override
+  String get lwPickSet => 'Do this set next';
+
+  @override
+  String get lwNotYet => 'Not done yet';
+
+  @override
+  String get lwFold => 'Close';
+
+  @override
+  String get lwAddSet => 'Add set';
+
+  @override
+  String get lwWarmSets => 'Warm-up sets';
+
+  @override
+  String get lwHow => 'How to, swap';
+
+  @override
+  String lwMore(int n) {
+    return '$n more';
+  }
+
+  @override
+  String lwMoreHints(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more hints', one: '$n more hint');
+    return '$_temp0';
+  }
+
+  @override
+  String get lwFinish => 'Finish workout';
+
+  @override
+  String get lwAllDone => 'All done';
+
+  @override
+  String get lwAllDoneSub => 'Every set is ticked';
+
+  @override
+  String get lwNext => 'Next';
+
+  @override
+  String get lwPause => 'Pause';
+
+  @override
+  String get lwGoOn => 'Go on';
+
+  @override
+  String lwLast(String set) {
+    return 'Last time $set';
+  }
+
+  @override
+  String lwResting(String time) {
+    return 'Rest, $time left';
+  }
+
+  @override
+  String get lwPinned => 'Your pinned note';
+
+  @override
+  String lwSetsOf(int done, int total) {
+    return '$done of $total sets';
+  }
+
+  @override
+  String lwPlan(String next) {
+    return 'Aim for $next';
+  }
+
+  @override
+  String get lwHowMore => 'How to, more';
+
+  @override
+  String get lwDoneYour => 'Done, your';
+
+  @override
+  String get lwWorkoutWord => 'workout';
+
+  @override
+  String get lwLogYour => 'Logged, your';
+
+  @override
+  String get lwTime => 'time';
+
+  @override
+  String get lwSets => 'sets';
+
+  @override
+  String get lwLifted => 'lifted';
+
+  @override
+  String get lwExercises => 'exercises';
+
+  @override
+  String lwWorked(String muscles) {
+    return 'Worked: $muscles';
+  }
+
+  @override
+  String get lwHard => 'How hard was it?';
+
+  @override
+  String get lwRecordNew => 'New record';
+
+  @override
+  String lwAndMore(int n) {
+    return 'and $n more';
+  }
+
+  @override
+  String get lwAddPhotos => 'Add photos';
+
+  @override
+  String get lwSaveRoutine => 'Save routine';
+
+  @override
+  String get lwSaveChanges => 'Save changes';
+
+  @override
+  String get lwSeeAll => 'See or change every set';
+
+  @override
+  String get lwFirstMark => 'Your first time. This is the mark to beat.';
+
+  @override
+  String exPartsOf(String muscle) {
+    return 'Parts of the $muscle';
+  }
+
+  @override
+  String exMostOf(int a, int b) {
+    String _temp0 = intl.Intl.pluralLogic(
+      a,
+      locale: localeName,
+      other: '$a of $b work most',
+      one: '$a of $b works most',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exMost => 'works most';
+
+  @override
+  String get exHelps => 'helps';
+
+  @override
+  String get exNone => 'little or no work';
+
+  @override
+  String get exMoreParts => 'Show all parts';
+
+  @override
+  String get exFewerParts => 'Show fewer';
+
+  @override
+  String get exChangeMuscles => 'Change the muscles';
+
+  @override
+  String get exOneRep => 'Best for one rep';
+
+  @override
+  String get exOurEstimate => 'our estimate';
+
+  @override
+  String get exStart => 'Start with this exercise';
+
+  @override
+  String get exAdd => 'Add to this workout';
+
+  @override
+  String get exBack => 'Back to the workout';
+
+  @override
+  String get exRoutines => 'Routines';
+
+  @override
+  String exTimes(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '$n workout');
+    return '$_temp0 since $day';
+  }
+
+  @override
+  String get trainMuscles => 'Muscles';
+
+  @override
   String get nextExercise => 'NÄCHSTE ÜBUNG';
 
   @override
@@ -7190,6 +7451,227 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String mealLineHint(String example) {
     return 'Or type the whole meal: $example';
+  }
+
+  @override
+  String plateUsual(String meal) {
+    return 'Your usual $meal?';
+  }
+
+  @override
+  String plateNotYet(String foods) {
+    return 'Not logged yet. $foods';
+  }
+
+  @override
+  String plateWhy(int n) {
+    return 'You had this on $n of the last 7 days.';
+  }
+
+  @override
+  String get plateWhyPlan => 'This is what your plan says.';
+
+  @override
+  String plateFromPlan(String meal) {
+    return '$meal from your plan?';
+  }
+
+  @override
+  String get plateSame => 'Yes, same again';
+
+  @override
+  String get plateLogPlan => 'Yes, log it';
+
+  @override
+  String get plateNotToday => 'Not today';
+
+  @override
+  String plateAsk(String meal) {
+    return 'What did you have for $meal?';
+  }
+
+  @override
+  String get plateEmpty => 'Tap the plate, or type it below.';
+
+  @override
+  String get plateFasting => 'You are fasting';
+
+  @override
+  String plateFastingLine(String time) {
+    return 'Since $time. The plate can wait.';
+  }
+
+  @override
+  String get plateMore => 'Add more';
+
+  @override
+  String plateAdd(String meal) {
+    return 'Add one more food to $meal';
+  }
+
+  @override
+  String plateRest(int n) {
+    return '$n more foods. Show all';
+  }
+
+  @override
+  String plateMealsLogged(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n meals logged',
+      one: '1 meal logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plateLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String plateLeftMost(String amount) {
+    return '$amount left at most';
+  }
+
+  @override
+  String plateOver(String amount) {
+    return '$amount over';
+  }
+
+  @override
+  String plateEaten(String amount) {
+    return '$amount eaten';
+  }
+
+  @override
+  String plateOf(String goal) {
+    return 'of $goal';
+  }
+
+  @override
+  String plateGrams(String n, int goal) {
+    return '$n of $goal g';
+  }
+
+  @override
+  String get plateDayNumbers => 'Numbers of the day';
+
+  @override
+  String get plateType => 'Type it: 2 roti, 1 dal';
+
+  @override
+  String plateDay(String day) {
+    return '$day. Choose a day';
+  }
+
+  @override
+  String get plateMenu => 'More for this day';
+
+  @override
+  String get plateNew => 'New food, dish or quick add';
+
+  @override
+  String get plateCopyDay => 'Copy a meal from another day';
+
+  @override
+  String get plateCustom => 'What this page shows';
+
+  @override
+  String get plateOften => 'Often';
+
+  @override
+  String get plateTabAdd => 'add';
+
+  @override
+  String get fuelTitle => 'Fuel for your run';
+
+  @override
+  String get fuelTitleCare => 'Your run day';
+
+  @override
+  String fuelRunAt(String run, String time) {
+    return '$run at $time';
+  }
+
+  @override
+  String fuelRunToday(String run) {
+    return '$run today';
+  }
+
+  @override
+  String fuelNext(String time) {
+    return 'Next, $time';
+  }
+
+  @override
+  String get fuelNow => 'Next';
+
+  @override
+  String get fuelSnackWord => 'Snack';
+
+  @override
+  String get fuelRunWord => 'Run';
+
+  @override
+  String get fuelSnackTitle => 'A light snack';
+
+  @override
+  String get fuelSnackBody =>
+      '1 to 2 hours before a run, for example a banana or toast, says the British health service (NHS).';
+
+  @override
+  String get fuelSnackAdd => 'Add a banana';
+
+  @override
+  String get fuelElse => 'Something else';
+
+  @override
+  String get fuelSame => 'Same again';
+
+  @override
+  String get fuelSnackClose => 'No snack tip today';
+
+  @override
+  String get fuelSnackGone => 'No snack tip today.';
+
+  @override
+  String fuelMealAdd(String meal) {
+    return 'Add $meal';
+  }
+
+  @override
+  String get fuelGo => 'Go to the run';
+
+  @override
+  String get fuelGoBody => 'Everything before it is done.';
+
+  @override
+  String get fuelTimeAsk => 'When do you run today?';
+
+  @override
+  String get fuelTimeAskBody => 'Then this page shows meals and run in order.';
+
+  @override
+  String get fuelTimePick => 'Set the time';
+
+  @override
+  String fuelTimeChange(String time) {
+    return 'Run at $time. Change the time';
+  }
+
+  @override
+  String get fuelShow => 'Show meals and run in order';
+
+  @override
+  String fuelStopDone(String meal, String time) {
+    return '$meal, $time, logged';
+  }
+
+  @override
+  String fuelStopOpen(String meal, String time) {
+    return '$meal, usually $time';
   }
 
   @override
@@ -14853,6 +15335,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cycTitle => 'Cycle';
 
   @override
+  String get cycOnly => 'Only on this phone and in your backup.';
+
+  @override
+  String get cycCalendar => 'Calendar';
+
+  @override
+  String get cycLastAsk => 'When did your last period start?';
+
+  @override
   String get cycIntro => 'Log your period and see where you are in your cycle.';
 
   @override
@@ -16513,6 +17004,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wellMoodAsk => 'How do you feel today?';
+
+  @override
+  String get wellMore => 'Bedtime reminder and sleep goal';
+
+  @override
+  String wellLastNight(String hours) {
+    return 'Last night, $hours';
+  }
+
+  @override
+  String get wellSleepAsk => 'How did you sleep?';
+
+  @override
+  String get wellSleepSoon => 'Takes ten seconds.';
+
+  @override
+  String get wellSayHow => 'Tap to say how it was.';
+
+  @override
+  String get wellNoMood => 'no mood noted';
+
+  @override
+  String get wellWeek => 'The last seven days';
 
   @override
   String get wellMood1 => 'Awful';
@@ -20370,6 +20884,402 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeMore => 'More';
 
   @override
+  String get hmSession => 'See today\'s session';
+
+  @override
+  String get hmFirstMedalHow => 'It comes with your first workout.';
+
+  @override
+  String get hmWelTitle => 'Get stronger, run further, feel better';
+
+  @override
+  String get hmWelBody => 'Lifting, running, food, sleep and mood in one place. Every small step counts.';
+
+  @override
+  String get hmRoadYou => 'You are here';
+
+  @override
+  String get hmRoadLift => 'First workout';
+
+  @override
+  String get hmRoadRun => 'First run';
+
+  @override
+  String get hmRoadMedal => 'First medal';
+
+  @override
+  String get hmRoadRace => 'Your race';
+
+  @override
+  String get hmRoadSaid => 'The way ahead: first workout, first run, first medal, your race.';
+
+  @override
+  String get hmPhoneFree => 'Your data stays on your phone, and nothing costs money.';
+
+  @override
+  String hmPoints(int n) {
+    return '$n points';
+  }
+
+  @override
+  String get hmLevel => 'Level';
+
+  @override
+  String hmGoals(int done, int n) {
+    return '$done of $n goals';
+  }
+
+  @override
+  String hmSince(String month) {
+    return 'Training since $month';
+  }
+
+  @override
+  String get hmHours => 'moving';
+
+  @override
+  String get hmLifted => 'lifted';
+
+  @override
+  String hmKmRun(String unit) {
+    return '$unit run';
+  }
+
+  @override
+  String get hmLevelWhy => 'Coming back counts, heavy weights do not.';
+
+  @override
+  String get hmStartsCount => 'Your first workout starts the count.';
+
+  @override
+  String hmAllMedals(String n) {
+    return 'All $n';
+  }
+
+  @override
+  String get hmFirstMedal => 'Your first medal';
+
+  @override
+  String hmYearLine(String workouts, String months) {
+    return '$workouts in $months';
+  }
+
+  @override
+  String hmMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n months', one: '1 month');
+    return '$_temp0';
+  }
+
+  @override
+  String hmMonthStory(String month) {
+    return 'Look back at $month';
+  }
+
+  @override
+  String get hmRaces => 'My races';
+
+  @override
+  String get hmYou => 'About you';
+
+  @override
+  String get hmStartAny => 'Start a workout';
+
+  @override
+  String get hmAddLow => 'add';
+
+  @override
+  String hmWorkouts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'workouts', one: 'workout');
+    return '$_temp0';
+  }
+
+  @override
+  String get hmMinutes => 'minutes';
+
+  @override
+  String hmSets(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n sets', one: '1 set');
+    return '$_temp0';
+  }
+
+  @override
+  String hmRecords(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n records', one: '1 record');
+    return '$_temp0';
+  }
+
+  @override
+  String hmEasyMoves(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n easy moves', one: '1 easy move');
+    return '$_temp0';
+  }
+
+  @override
+  String get hmEasyBody => 'For the whole body, no equipment';
+
+  @override
+  String hmRaceDay(String distance) {
+    return '$distance. You have done the work. Enjoy it.';
+  }
+
+  @override
+  String get hmMorning => 'Good morning';
+
+  @override
+  String hmMorningName(String name) {
+    return 'Morning, $name';
+  }
+
+  @override
+  String get hmDay => 'Hello';
+
+  @override
+  String hmDayName(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get hmEvening => 'Good evening';
+
+  @override
+  String hmEveningName(String name) {
+    return 'Evening, $name';
+  }
+
+  @override
+  String get hmNew => 'Nice that you are here.';
+
+  @override
+  String get hmNewBody => 'Start with one small thing. The rest can wait.';
+
+  @override
+  String hmNth(String nth) {
+    return 'Your $nth workout';
+  }
+
+  @override
+  String hmNthDone(String nth) {
+    return '$nth workout done';
+  }
+
+  @override
+  String hmThen(String name) {
+    return 'then $name';
+  }
+
+  @override
+  String get hmStart => 'Start';
+
+  @override
+  String get hmStartRun => 'Start the run';
+
+  @override
+  String get hmView => 'See the workout';
+
+  @override
+  String get hmPlanned => 'Start as planned';
+
+  @override
+  String get hmFree => 'Free day';
+
+  @override
+  String hmFreeNext(String name, String day) {
+    return 'Next: $name on $day';
+  }
+
+  @override
+  String get hmRest => 'Rest today';
+
+  @override
+  String hmRestWaits(String name) {
+    return '$name can wait.';
+  }
+
+  @override
+  String hmWarmMin(int n) {
+    return 'Warm up, $n min';
+  }
+
+  @override
+  String hmCoolMin(int n) {
+    return 'Cool down, $n min';
+  }
+
+  @override
+  String get hmElse => 'Something else';
+
+  @override
+  String get hmWalkRun => 'A walk or run';
+
+  @override
+  String get hmLive => 'Your workout is waiting';
+
+  @override
+  String get hmBack => 'Back to the workout';
+
+  @override
+  String hmPace(String distance) {
+    return 'About $distance at your usual pace';
+  }
+
+  @override
+  String hmLiftsOf(int done, int plan) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plan,
+      locale: localeName,
+      other: '$done of $plan lifts',
+      one: '$done of 1 lift',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hmLifts(int done) {
+    String _temp0 = intl.Intl.pluralLogic(done, locale: localeName, other: '$done lifts', one: '1 lift');
+    return '$_temp0';
+  }
+
+  @override
+  String hmRunsOf(int done, int plan) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plan,
+      locale: localeName,
+      other: '$done of $plan runs',
+      one: '$done of 1 run',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hmRuns(int done) {
+    String _temp0 = intl.Intl.pluralLogic(done, locale: localeName, other: '$done runs', one: '1 run');
+    return '$_temp0';
+  }
+
+  @override
+  String hmSportsOf(int done, int plan) {
+    String _temp0 = intl.Intl.pluralLogic(
+      plan,
+      locale: localeName,
+      other: '$done of $plan days of sport',
+      one: '$done of 1 day of sport',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hmSports(int done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done days of sport',
+      one: '1 day of sport',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hmMovesOf(int done, int plan) {
+    return '$done of $plan runs and sport';
+  }
+
+  @override
+  String hmMoves(int done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done days of runs and sport',
+      one: '1 day of runs or sport',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hmNoPlan => 'No plan yet';
+
+  @override
+  String get hmPlanWeek => 'Plan my week';
+
+  @override
+  String get hmStops => 'Your days appear here as stops.';
+
+  @override
+  String get hmLiftDone => 'lifting done';
+
+  @override
+  String get hmLiftPlan => 'lifting planned';
+
+  @override
+  String get hmRunDone => 'run done';
+
+  @override
+  String get hmRunPlan => 'run planned';
+
+  @override
+  String get hmSportDone => 'sport done';
+
+  @override
+  String get hmSportPlan => 'sport planned';
+
+  @override
+  String get hmNext => 'Next today';
+
+  @override
+  String get hmSmall => 'Or start small';
+
+  @override
+  String get hmAll => 'That is all for now';
+
+  @override
+  String hmAgain(String names) {
+    return '$names again?';
+  }
+
+  @override
+  String hmAndMore(String names, int n) {
+    return '$names and $n more';
+  }
+
+  @override
+  String get hmAte => 'What did you eat?';
+
+  @override
+  String get hmAteHint => 'Type it: 2 roti, dal';
+
+  @override
+  String get hmSlept => 'How did you sleep?';
+
+  @override
+  String get hmSleptHint => 'Takes ten seconds';
+
+  @override
+  String get hmFeelHint => 'One tap is enough';
+
+  @override
+  String hmWaterOf(String have, String goal) {
+    return '$have of $goal';
+  }
+
+  @override
+  String hmWaterGoal(String goal) {
+    return 'Goal $goal';
+  }
+
+  @override
+  String hmAddUsual(String names, String meal) {
+    return 'Add $names to $meal';
+  }
+
+  @override
+  String get hmSport => 'Sport';
+
+  @override
+  String get hmLifeOpen => 'Not answered today';
+
+  @override
+  String get hmLifeDone => 'Answered today';
+
+  @override
   String get homeCardLog => 'Quick log';
 
   @override
@@ -21411,7 +22321,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String recClose(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more reps', one: '$n more rep');
-    return '$_temp0 would be a record at this weight';
+    return '$_temp0 would be a record here';
   }
 
   @override
@@ -22523,7 +23433,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tipCalendarTitle => 'Your week';
 
   @override
-  String get tipCalendarBody => 'See what you did each day. Tap any date to look back or add something.';
+  String get tipCalendarBody =>
+      'Blue is lifting, yellow is running. Tap a day to look back or add something, or This week for the whole month.';
 
   @override
   String get tipTodayTitle => 'Today\'s plan';
@@ -22535,7 +23446,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tipLogTitle => 'Log in one tap';
 
   @override
-  String get tipLogBody => 'Add food, water, sleep, mood or weight from these tiles.';
+  String get tipLogBody =>
+      'What fits this time of day comes first. Sleep, mood, weight and sport are the small buttons.';
 
   @override
   String get tipAddTitle => 'The + button';

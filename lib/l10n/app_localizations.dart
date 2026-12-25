@@ -470,6 +470,438 @@ abstract class AppLocalizations {
   /// **'SET DONE'**
   String get setDone;
 
+  /// No description provided for @lwRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get lwRest;
+
+  /// No description provided for @lwYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get lwYourTurn;
+
+  /// No description provided for @lwSetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n} done'**
+  String lwSetDone(int n);
+
+  /// No description provided for @lwWarmDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up done'**
+  String get lwWarmDone;
+
+  /// No description provided for @lwWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up'**
+  String get lwWarm;
+
+  /// No description provided for @lwSideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n}, first side done'**
+  String lwSideDone(int n);
+
+  /// No description provided for @lwHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'First side done'**
+  String get lwHalf;
+
+  /// No description provided for @lwReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} rep} other{{n} reps}}'**
+  String lwReps(int n);
+
+  /// No description provided for @lwSides.
+  ///
+  /// In en, this message translates to:
+  /// **'{l} left, {r} right'**
+  String lwSides(int l, int r);
+
+  /// No description provided for @lwWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} with {weight}'**
+  String lwWith(String what, String weight);
+
+  /// No description provided for @lwIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{far} in {time}'**
+  String lwIn(String far, String time);
+
+  /// No description provided for @lwUnitReps.
+  ///
+  /// In en, this message translates to:
+  /// **'reps'**
+  String get lwUnitReps;
+
+  /// No description provided for @lwUnitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get lwUnitLeft;
+
+  /// No description provided for @lwUnitRight.
+  ///
+  /// In en, this message translates to:
+  /// **'right'**
+  String get lwUnitRight;
+
+  /// No description provided for @lwUnitTime.
+  ///
+  /// In en, this message translates to:
+  /// **'time'**
+  String get lwUnitTime;
+
+  /// No description provided for @lwUnitSide.
+  ///
+  /// In en, this message translates to:
+  /// **'each side'**
+  String get lwUnitSide;
+
+  /// No description provided for @lwGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {reps} reps'**
+  String lwGoal(String reps);
+
+  /// No description provided for @lwSetsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'sets done'**
+  String get lwSetsDone;
+
+  /// No description provided for @lwShowSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the sets again'**
+  String get lwShowSets;
+
+  /// No description provided for @lwOpenSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this set'**
+  String get lwOpenSet;
+
+  /// No description provided for @lwPickSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Do this set next'**
+  String get lwPickSet;
+
+  /// No description provided for @lwNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get lwNotYet;
+
+  /// No description provided for @lwFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get lwFold;
+
+  /// No description provided for @lwAddSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add set'**
+  String get lwAddSet;
+
+  /// No description provided for @lwWarmSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up sets'**
+  String get lwWarmSets;
+
+  /// No description provided for @lwHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How to, swap'**
+  String get lwHow;
+
+  /// No description provided for @lwMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more'**
+  String lwMore(int n);
+
+  /// No description provided for @lwMoreHints.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} more hint} other{{n} more hints}}'**
+  String lwMoreHints(int n);
+
+  /// No description provided for @lwFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish workout'**
+  String get lwFinish;
+
+  /// No description provided for @lwAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get lwAllDone;
+
+  /// No description provided for @lwAllDoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every set is ticked'**
+  String get lwAllDoneSub;
+
+  /// No description provided for @lwNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get lwNext;
+
+  /// No description provided for @lwPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get lwPause;
+
+  /// No description provided for @lwGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get lwGoOn;
+
+  /// No description provided for @lwLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time {set}'**
+  String lwLast(String set);
+
+  /// No description provided for @lwResting.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest, {time} left'**
+  String lwResting(String time);
+
+  /// No description provided for @lwPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pinned note'**
+  String get lwPinned;
+
+  /// No description provided for @lwSetsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} sets'**
+  String lwSetsOf(int done, int total);
+
+  /// No description provided for @lwPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim for {next}'**
+  String lwPlan(String next);
+
+  /// No description provided for @lwHowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'How to, more'**
+  String get lwHowMore;
+
+  /// No description provided for @lwDoneYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, your'**
+  String get lwDoneYour;
+
+  /// No description provided for @lwWorkoutWord.
+  ///
+  /// In en, this message translates to:
+  /// **'workout'**
+  String get lwWorkoutWord;
+
+  /// No description provided for @lwLogYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged, your'**
+  String get lwLogYour;
+
+  /// No description provided for @lwTime.
+  ///
+  /// In en, this message translates to:
+  /// **'time'**
+  String get lwTime;
+
+  /// No description provided for @lwSets.
+  ///
+  /// In en, this message translates to:
+  /// **'sets'**
+  String get lwSets;
+
+  /// No description provided for @lwLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'lifted'**
+  String get lwLifted;
+
+  /// No description provided for @lwExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'exercises'**
+  String get lwExercises;
+
+  /// No description provided for @lwWorked.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked: {muscles}'**
+  String lwWorked(String muscles);
+
+  /// No description provided for @lwHard.
+  ///
+  /// In en, this message translates to:
+  /// **'How hard was it?'**
+  String get lwHard;
+
+  /// No description provided for @lwRecordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get lwRecordNew;
+
+  /// No description provided for @lwAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {n} more'**
+  String lwAndMore(int n);
+
+  /// No description provided for @lwAddPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get lwAddPhotos;
+
+  /// No description provided for @lwSaveRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save routine'**
+  String get lwSaveRoutine;
+
+  /// No description provided for @lwSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get lwSaveChanges;
+
+  /// No description provided for @lwSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See or change every set'**
+  String get lwSeeAll;
+
+  /// No description provided for @lwFirstMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first time. This is the mark to beat.'**
+  String get lwFirstMark;
+
+  /// No description provided for @exPartsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts of the {muscle}'**
+  String exPartsOf(String muscle);
+
+  /// No description provided for @exMostOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{a, plural, one{{a} of {b} works most} other{{a} of {b} work most}}'**
+  String exMostOf(int a, int b);
+
+  /// No description provided for @exMost.
+  ///
+  /// In en, this message translates to:
+  /// **'works most'**
+  String get exMost;
+
+  /// No description provided for @exHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'helps'**
+  String get exHelps;
+
+  /// No description provided for @exNone.
+  ///
+  /// In en, this message translates to:
+  /// **'little or no work'**
+  String get exNone;
+
+  /// No description provided for @exMoreParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all parts'**
+  String get exMoreParts;
+
+  /// No description provided for @exFewerParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get exFewerParts;
+
+  /// No description provided for @exChangeMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the muscles'**
+  String get exChangeMuscles;
+
+  /// No description provided for @exOneRep.
+  ///
+  /// In en, this message translates to:
+  /// **'Best for one rep'**
+  String get exOneRep;
+
+  /// No description provided for @exOurEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'our estimate'**
+  String get exOurEstimate;
+
+  /// No description provided for @exStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with this exercise'**
+  String get exStart;
+
+  /// No description provided for @exAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this workout'**
+  String get exAdd;
+
+  /// No description provided for @exBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the workout'**
+  String get exBack;
+
+  /// No description provided for @exRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get exRoutines;
+
+  /// No description provided for @exTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} workout} other{{n} workouts}} since {day}'**
+  String exTimes(int n, String day);
+
+  /// No description provided for @trainMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles'**
+  String get trainMuscles;
+
   /// No description provided for @nextExercise.
   ///
   /// In en, this message translates to:
@@ -12235,6 +12667,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Or type the whole meal: {example}'**
   String mealLineHint(String example);
+
+  /// No description provided for @plateUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual {meal}?'**
+  String plateUsual(String meal);
+
+  /// No description provided for @plateNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not logged yet. {foods}'**
+  String plateNotYet(String foods);
+
+  /// No description provided for @plateWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'You had this on {n} of the last 7 days.'**
+  String plateWhy(int n);
+
+  /// No description provided for @plateWhyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'This is what your plan says.'**
+  String get plateWhyPlan;
+
+  /// No description provided for @plateFromPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} from your plan?'**
+  String plateFromPlan(String meal);
+
+  /// No description provided for @plateSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, same again'**
+  String get plateSame;
+
+  /// No description provided for @plateLogPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, log it'**
+  String get plateLogPlan;
+
+  /// No description provided for @plateNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Not today'**
+  String get plateNotToday;
+
+  /// No description provided for @plateAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you have for {meal}?'**
+  String plateAsk(String meal);
+
+  /// No description provided for @plateEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the plate, or type it below.'**
+  String get plateEmpty;
+
+  /// No description provided for @plateFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'You are fasting'**
+  String get plateFasting;
+
+  /// No description provided for @plateFastingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {time}. The plate can wait.'**
+  String plateFastingLine(String time);
+
+  /// No description provided for @plateMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more'**
+  String get plateMore;
+
+  /// No description provided for @plateAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one more food to {meal}'**
+  String plateAdd(String meal);
+
+  /// No description provided for @plateRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more foods. Show all'**
+  String plateRest(int n);
+
+  /// No description provided for @plateMealsLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 meal logged} other{{n} meals logged}}'**
+  String plateMealsLogged(int n);
+
+  /// No description provided for @plateLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String plateLeft(String amount);
+
+  /// No description provided for @plateLeftMost.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left at most'**
+  String plateLeftMost(String amount);
+
+  /// No description provided for @plateOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over'**
+  String plateOver(String amount);
+
+  /// No description provided for @plateEaten.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} eaten'**
+  String plateEaten(String amount);
+
+  /// No description provided for @plateOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {goal}'**
+  String plateOf(String goal);
+
+  /// No description provided for @plateGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {goal} g'**
+  String plateGrams(String n, int goal);
+
+  /// No description provided for @plateDayNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers of the day'**
+  String get plateDayNumbers;
+
+  /// No description provided for @plateType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it: 2 roti, 1 dal'**
+  String get plateType;
+
+  /// No description provided for @plateDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}. Choose a day'**
+  String plateDay(String day);
+
+  /// No description provided for @plateMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More for this day'**
+  String get plateMenu;
+
+  /// No description provided for @plateNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New food, dish or quick add'**
+  String get plateNew;
+
+  /// No description provided for @plateCopyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy a meal from another day'**
+  String get plateCopyDay;
+
+  /// No description provided for @plateCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'What this page shows'**
+  String get plateCustom;
+
+  /// No description provided for @plateOften.
+  ///
+  /// In en, this message translates to:
+  /// **'Often'**
+  String get plateOften;
+
+  /// No description provided for @plateTabAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'add'**
+  String get plateTabAdd;
+
+  /// No description provided for @fuelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel for your run'**
+  String get fuelTitle;
+
+  /// No description provided for @fuelTitleCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your run day'**
+  String get fuelTitleCare;
+
+  /// No description provided for @fuelRunAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{run} at {time}'**
+  String fuelRunAt(String run, String time);
+
+  /// No description provided for @fuelRunToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{run} today'**
+  String fuelRunToday(String run);
+
+  /// No description provided for @fuelNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, {time}'**
+  String fuelNext(String time);
+
+  /// No description provided for @fuelNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get fuelNow;
+
+  /// No description provided for @fuelSnackWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Snack'**
+  String get fuelSnackWord;
+
+  /// No description provided for @fuelRunWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get fuelRunWord;
+
+  /// No description provided for @fuelSnackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A light snack'**
+  String get fuelSnackTitle;
+
+  /// No description provided for @fuelSnackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 2 hours before a run, for example a banana or toast, says the British health service (NHS).'**
+  String get fuelSnackBody;
+
+  /// No description provided for @fuelSnackAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a banana'**
+  String get fuelSnackAdd;
+
+  /// No description provided for @fuelElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get fuelElse;
+
+  /// No description provided for @fuelSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same again'**
+  String get fuelSame;
+
+  /// No description provided for @fuelSnackClose.
+  ///
+  /// In en, this message translates to:
+  /// **'No snack tip today'**
+  String get fuelSnackClose;
+
+  /// No description provided for @fuelSnackGone.
+  ///
+  /// In en, this message translates to:
+  /// **'No snack tip today.'**
+  String get fuelSnackGone;
+
+  /// No description provided for @fuelMealAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {meal}'**
+  String fuelMealAdd(String meal);
+
+  /// No description provided for @fuelGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the run'**
+  String get fuelGo;
+
+  /// No description provided for @fuelGoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything before it is done.'**
+  String get fuelGoBody;
+
+  /// No description provided for @fuelTimeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you run today?'**
+  String get fuelTimeAsk;
+
+  /// No description provided for @fuelTimeAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Then this page shows meals and run in order.'**
+  String get fuelTimeAskBody;
+
+  /// No description provided for @fuelTimePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the time'**
+  String get fuelTimePick;
+
+  /// No description provided for @fuelTimeChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Run at {time}. Change the time'**
+  String fuelTimeChange(String time);
+
+  /// No description provided for @fuelShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show meals and run in order'**
+  String get fuelShow;
+
+  /// No description provided for @fuelStopDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal}, {time}, logged'**
+  String fuelStopDone(String meal, String time);
+
+  /// No description provided for @fuelStopOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal}, usually {time}'**
+  String fuelStopOpen(String meal, String time);
 
   /// No description provided for @mealLineExample.
   ///
@@ -25406,6 +26174,24 @@ abstract class AppLocalizations {
   /// **'Cycle'**
   String get cycTitle;
 
+  /// No description provided for @cycOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this phone and in your backup.'**
+  String get cycOnly;
+
+  /// No description provided for @cycCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get cycCalendar;
+
+  /// No description provided for @cycLastAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'When did your last period start?'**
+  String get cycLastAsk;
+
   /// No description provided for @cycIntro.
   ///
   /// In en, this message translates to:
@@ -28111,6 +28897,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How do you feel today?'**
   String get wellMoodAsk;
+
+  /// No description provided for @wellMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime reminder and sleep goal'**
+  String get wellMore;
+
+  /// No description provided for @wellLastNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Last night, {hours}'**
+  String wellLastNight(String hours);
+
+  /// No description provided for @wellSleepAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you sleep?'**
+  String get wellSleepAsk;
+
+  /// No description provided for @wellSleepSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes ten seconds.'**
+  String get wellSleepSoon;
+
+  /// No description provided for @wellSayHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to say how it was.'**
+  String get wellSayHow;
+
+  /// No description provided for @wellNoMood.
+  ///
+  /// In en, this message translates to:
+  /// **'no mood noted'**
+  String get wellNoMood;
+
+  /// No description provided for @wellWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'The last seven days'**
+  String get wellWeek;
 
   /// No description provided for @wellMood1.
   ///
@@ -34520,6 +35348,576 @@ abstract class AppLocalizations {
   /// **'More'**
   String get homeMore;
 
+  /// No description provided for @hmSession.
+  ///
+  /// In en, this message translates to:
+  /// **'See today\'s session'**
+  String get hmSession;
+
+  /// No description provided for @hmFirstMedalHow.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes with your first workout.'**
+  String get hmFirstMedalHow;
+
+  /// No description provided for @hmWelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get stronger, run further, feel better'**
+  String get hmWelTitle;
+
+  /// No description provided for @hmWelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifting, running, food, sleep and mood in one place. Every small step counts.'**
+  String get hmWelBody;
+
+  /// No description provided for @hmRoadYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get hmRoadYou;
+
+  /// No description provided for @hmRoadLift.
+  ///
+  /// In en, this message translates to:
+  /// **'First workout'**
+  String get hmRoadLift;
+
+  /// No description provided for @hmRoadRun.
+  ///
+  /// In en, this message translates to:
+  /// **'First run'**
+  String get hmRoadRun;
+
+  /// No description provided for @hmRoadMedal.
+  ///
+  /// In en, this message translates to:
+  /// **'First medal'**
+  String get hmRoadMedal;
+
+  /// No description provided for @hmRoadRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your race'**
+  String get hmRoadRace;
+
+  /// No description provided for @hmRoadSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'The way ahead: first workout, first run, first medal, your race.'**
+  String get hmRoadSaid;
+
+  /// No description provided for @hmPhoneFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on your phone, and nothing costs money.'**
+  String get hmPhoneFree;
+
+  /// No description provided for @hmPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} points'**
+  String hmPoints(int n);
+
+  /// No description provided for @hmLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get hmLevel;
+
+  /// No description provided for @hmGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {n} goals'**
+  String hmGoals(int done, int n);
+
+  /// No description provided for @hmSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Training since {month}'**
+  String hmSince(String month);
+
+  /// No description provided for @hmHours.
+  ///
+  /// In en, this message translates to:
+  /// **'moving'**
+  String get hmHours;
+
+  /// No description provided for @hmLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'lifted'**
+  String get hmLifted;
+
+  /// No description provided for @hmKmRun.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} run'**
+  String hmKmRun(String unit);
+
+  /// No description provided for @hmLevelWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming back counts, heavy weights do not.'**
+  String get hmLevelWhy;
+
+  /// No description provided for @hmStartsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first workout starts the count.'**
+  String get hmStartsCount;
+
+  /// No description provided for @hmAllMedals.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n}'**
+  String hmAllMedals(String n);
+
+  /// No description provided for @hmFirstMedal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first medal'**
+  String get hmFirstMedal;
+
+  /// No description provided for @hmYearLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{workouts} in {months}'**
+  String hmYearLine(String workouts, String months);
+
+  /// No description provided for @hmMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 month} other{{n} months}}'**
+  String hmMonths(int n);
+
+  /// No description provided for @hmMonthStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Look back at {month}'**
+  String hmMonthStory(String month);
+
+  /// No description provided for @hmRaces.
+  ///
+  /// In en, this message translates to:
+  /// **'My races'**
+  String get hmRaces;
+
+  /// No description provided for @hmYou.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get hmYou;
+
+  /// No description provided for @hmStartAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a workout'**
+  String get hmStartAny;
+
+  /// No description provided for @hmAddLow.
+  ///
+  /// In en, this message translates to:
+  /// **'add'**
+  String get hmAddLow;
+
+  /// No description provided for @hmWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{workout} other{workouts}}'**
+  String hmWorkouts(int n);
+
+  /// No description provided for @hmMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get hmMinutes;
+
+  /// No description provided for @hmSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 set} other{{n} sets}}'**
+  String hmSets(int n);
+
+  /// No description provided for @hmRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 record} other{{n} records}}'**
+  String hmRecords(int n);
+
+  /// No description provided for @hmEasyMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 easy move} other{{n} easy moves}}'**
+  String hmEasyMoves(int n);
+
+  /// No description provided for @hmEasyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For the whole body, no equipment'**
+  String get hmEasyBody;
+
+  /// No description provided for @hmRaceDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance}. You have done the work. Enjoy it.'**
+  String hmRaceDay(String distance);
+
+  /// No description provided for @hmMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get hmMorning;
+
+  /// No description provided for @hmMorningName.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning, {name}'**
+  String hmMorningName(String name);
+
+  /// No description provided for @hmDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get hmDay;
+
+  /// No description provided for @hmDayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String hmDayName(String name);
+
+  /// No description provided for @hmEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get hmEvening;
+
+  /// No description provided for @hmEveningName.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening, {name}'**
+  String hmEveningName(String name);
+
+  /// No description provided for @hmNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice that you are here.'**
+  String get hmNew;
+
+  /// No description provided for @hmNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with one small thing. The rest can wait.'**
+  String get hmNewBody;
+
+  /// No description provided for @hmNth.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {nth} workout'**
+  String hmNth(String nth);
+
+  /// No description provided for @hmNthDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{nth} workout done'**
+  String hmNthDone(String nth);
+
+  /// No description provided for @hmThen.
+  ///
+  /// In en, this message translates to:
+  /// **'then {name}'**
+  String hmThen(String name);
+
+  /// No description provided for @hmStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get hmStart;
+
+  /// No description provided for @hmStartRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the run'**
+  String get hmStartRun;
+
+  /// No description provided for @hmView.
+  ///
+  /// In en, this message translates to:
+  /// **'See the workout'**
+  String get hmView;
+
+  /// No description provided for @hmPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Start as planned'**
+  String get hmPlanned;
+
+  /// No description provided for @hmFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free day'**
+  String get hmFree;
+
+  /// No description provided for @hmFreeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name} on {day}'**
+  String hmFreeNext(String name, String day);
+
+  /// No description provided for @hmRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest today'**
+  String get hmRest;
+
+  /// No description provided for @hmRestWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can wait.'**
+  String hmRestWaits(String name);
+
+  /// No description provided for @hmWarmMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm up, {n} min'**
+  String hmWarmMin(int n);
+
+  /// No description provided for @hmCoolMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool down, {n} min'**
+  String hmCoolMin(int n);
+
+  /// No description provided for @hmElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get hmElse;
+
+  /// No description provided for @hmWalkRun.
+  ///
+  /// In en, this message translates to:
+  /// **'A walk or run'**
+  String get hmWalkRun;
+
+  /// No description provided for @hmLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workout is waiting'**
+  String get hmLive;
+
+  /// No description provided for @hmBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the workout'**
+  String get hmBack;
+
+  /// No description provided for @hmPace.
+  ///
+  /// In en, this message translates to:
+  /// **'About {distance} at your usual pace'**
+  String hmPace(String distance);
+
+  /// No description provided for @hmLiftsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan, plural, =1{{done} of 1 lift} other{{done} of {plan} lifts}}'**
+  String hmLiftsOf(int done, int plan);
+
+  /// No description provided for @hmLifts.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, =1{1 lift} other{{done} lifts}}'**
+  String hmLifts(int done);
+
+  /// No description provided for @hmRunsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan, plural, =1{{done} of 1 run} other{{done} of {plan} runs}}'**
+  String hmRunsOf(int done, int plan);
+
+  /// No description provided for @hmRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, =1{1 run} other{{done} runs}}'**
+  String hmRuns(int done);
+
+  /// No description provided for @hmSportsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan, plural, =1{{done} of 1 day of sport} other{{done} of {plan} days of sport}}'**
+  String hmSportsOf(int done, int plan);
+
+  /// No description provided for @hmSports.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, =1{1 day of sport} other{{done} days of sport}}'**
+  String hmSports(int done);
+
+  /// No description provided for @hmMovesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {plan} runs and sport'**
+  String hmMovesOf(int done, int plan);
+
+  /// No description provided for @hmMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'{done, plural, =1{1 day of runs or sport} other{{done} days of runs and sport}}'**
+  String hmMoves(int done);
+
+  /// No description provided for @hmNoPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No plan yet'**
+  String get hmNoPlan;
+
+  /// No description provided for @hmPlanWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan my week'**
+  String get hmPlanWeek;
+
+  /// No description provided for @hmStops.
+  ///
+  /// In en, this message translates to:
+  /// **'Your days appear here as stops.'**
+  String get hmStops;
+
+  /// No description provided for @hmLiftDone.
+  ///
+  /// In en, this message translates to:
+  /// **'lifting done'**
+  String get hmLiftDone;
+
+  /// No description provided for @hmLiftPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'lifting planned'**
+  String get hmLiftPlan;
+
+  /// No description provided for @hmRunDone.
+  ///
+  /// In en, this message translates to:
+  /// **'run done'**
+  String get hmRunDone;
+
+  /// No description provided for @hmRunPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'run planned'**
+  String get hmRunPlan;
+
+  /// No description provided for @hmSportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'sport done'**
+  String get hmSportDone;
+
+  /// No description provided for @hmSportPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'sport planned'**
+  String get hmSportPlan;
+
+  /// No description provided for @hmNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next today'**
+  String get hmNext;
+
+  /// No description provided for @hmSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Or start small'**
+  String get hmSmall;
+
+  /// No description provided for @hmAll.
+  ///
+  /// In en, this message translates to:
+  /// **'That is all for now'**
+  String get hmAll;
+
+  /// No description provided for @hmAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} again?'**
+  String hmAgain(String names);
+
+  /// No description provided for @hmAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {n} more'**
+  String hmAndMore(String names, int n);
+
+  /// No description provided for @hmAte.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you eat?'**
+  String get hmAte;
+
+  /// No description provided for @hmAteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it: 2 roti, dal'**
+  String get hmAteHint;
+
+  /// No description provided for @hmSlept.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you sleep?'**
+  String get hmSlept;
+
+  /// No description provided for @hmSleptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes ten seconds'**
+  String get hmSleptHint;
+
+  /// No description provided for @hmFeelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap is enough'**
+  String get hmFeelHint;
+
+  /// No description provided for @hmWaterOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{have} of {goal}'**
+  String hmWaterOf(String have, String goal);
+
+  /// No description provided for @hmWaterGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal {goal}'**
+  String hmWaterGoal(String goal);
+
+  /// No description provided for @hmAddUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {names} to {meal}'**
+  String hmAddUsual(String names, String meal);
+
+  /// No description provided for @hmSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get hmSport;
+
+  /// No description provided for @hmLifeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered today'**
+  String get hmLifeOpen;
+
+  /// No description provided for @hmLifeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered today'**
+  String get hmLifeDone;
+
   /// No description provided for @homeCardLog.
   ///
   /// In en, this message translates to:
@@ -36101,7 +37499,7 @@ abstract class AppLocalizations {
   /// No description provided for @recClose.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, one{{n} more rep} other{{n} more reps}} would be a record at this weight'**
+  /// **'{n, plural, one{{n} more rep} other{{n} more reps}} would be a record here'**
   String recClose(int n);
 
   /// No description provided for @trendUpSet.
@@ -37817,7 +39215,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipCalendarBody.
   ///
   /// In en, this message translates to:
-  /// **'See what you did each day. Tap any date to look back or add something.'**
+  /// **'Blue is lifting, yellow is running. Tap a day to look back or add something, or This week for the whole month.'**
   String get tipCalendarBody;
 
   /// No description provided for @tipTodayTitle.
@@ -37841,7 +39239,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipLogBody.
   ///
   /// In en, this message translates to:
-  /// **'Add food, water, sleep, mood or weight from these tiles.'**
+  /// **'What fits this time of day comes first. Sleep, mood, weight and sport are the small buttons.'**
   String get tipLogBody;
 
   /// No description provided for @tipAddTitle.

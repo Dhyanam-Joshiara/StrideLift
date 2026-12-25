@@ -240,7 +240,10 @@ void main() {
     final tip = Guide.instance.hintFor('progress')!;
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
     await settle(tester);
-    expect(find.text(titleCase(t.progress)), findsOneWidget, reason: 'only the word under the bottom icon');
+    final under = tester.getRect(find.text(tip.title())).bottom;
+    for (final e in find.text(titleCase(t.progress)).hitTestable().evaluate()) {
+      expect(tester.getRect(find.byElementPredicate((x) => x == e)).top, greaterThan(under), reason: 'no title on the tip');
+    }
     expect(tester.widgetList<ClipRect>(find.byType(ClipRect)).where((c) => c.clipBehavior == Clip.hardEdge), isNotEmpty);
     expect(find.text(tip.title()), findsOneWidget);
     await close(tester);

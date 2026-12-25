@@ -7,7 +7,7 @@ import '../models/soreness.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import 'body_map.dart';
+import '../theme/mood_scale.dart';
 import 'liquid_notch.dart';
 import 'ui_kit.dart';
 
@@ -17,6 +17,13 @@ String sorenessWord(Soreness s) => switch (s) {
       Soreness.sore => t.soreSore,
       Soreness.very => t.soreVery,
     };
+
+Color soreColor(Soreness s) => moodColor(switch (s) {
+      Soreness.fresh => 5,
+      Soreness.little => 3,
+      Soreness.sore => 2,
+      Soreness.very => 1,
+    });
 
 String soreSaidLine(SoreAnswer a) {
   final word = sorenessWord(a.value);
@@ -152,7 +159,8 @@ class SorePick extends StatelessWidget {
       final dot = Container(
         width: 12,
         height: 12,
-        decoration: BoxDecoration(color: recoveryColor(gc, s.recovered), shape: BoxShape.circle),
+        decoration: BoxDecoration(
+            color: soreColor(s), shape: BoxShape.circle, border: gc.runEdge == null ? null : Border.all(color: kInk)),
       );
       final word = Text(sorenessWord(s),
           textAlign: tall ? TextAlign.center : TextAlign.start,

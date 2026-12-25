@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -97,18 +95,16 @@ String? cycleSilenceText(CycleSilence? why) => switch (why) {
     };
 
 class CycleChip extends StatelessWidget {
-  const CycleChip(this.label, {super.key, required this.on, required this.onTap, this.icon, this.color});
+  const CycleChip(this.label, {super.key, required this.on, required this.onTap, this.icon});
 
   final String label;
   final bool on;
   final VoidCallback onTap;
   final IconData? icon;
-  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final tint = color ?? gc.accent;
     final lead = on ? PhosphorIconsBold.check : icon;
     return Semantics(
       button: true,
@@ -122,143 +118,23 @@ class CycleChip extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
           decoration: BoxDecoration(
-            color: on ? tint.withValues(alpha: 0.16) : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: on ? tint : Colors.transparent, width: 1.4),
+            color: on ? gc.text : gc.bgRaised2,
+            borderRadius: BorderRadius.circular(22),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             if (lead != null) ...[
-              Icon(lead, size: 14, color: on ? tint : gc.textSecondary),
+              Icon(lead, size: 15, color: on ? gc.bg : gc.textSecondary),
               const SizedBox(width: 7),
             ],
             Flexible(
               child: Text(label,
-                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: on ? gc.text : gc.textSecondary, height: 1.25)),
+                  style: AppTheme.f(15, weight: FontWeight.w600, color: on ? gc.bg : gc.text, height: 1.2)),
             ),
           ]),
         ),
       ),
     );
   }
-}
-
-class CycleRing extends StatelessWidget {
-  const CycleRing({super.key, this.size = 208, this.thick = 18, this.child});
-
-  final double size;
-  final double thick;
-  final Widget? child;
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    final today = fit.cycleToday;
-    final log = fit.cycle;
-    final p = log.startedBy(today);
-    final (guess, _) = log.guess(today);
-    final parts = guess?.parts ?? const <(CyclePhase, int, int)>[];
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        painter: _RingPainter(
-          parts: parts,
-          total: guess?.usual ?? 1,
-          at: p == null ? 0 : cycleDays(p.start, today),
-          thick: thick,
-          track: gc.bgRaised2,
-          card: gc.bgRaised,
-          mark: gc.text,
-          colors: {for (final x in CyclePhase.values) x: cyclePhaseColor(gc, x)},
-        ),
-        child: Center(child: child),
-      ),
-    );
-  }
-}
-
-class _RingPainter extends CustomPainter {
-  _RingPainter({
-    required this.parts,
-    required this.total,
-    required this.at,
-    required this.thick,
-    required this.track,
-    required this.card,
-    required this.mark,
-    required this.colors,
-  });
-
-  final List<(CyclePhase, int, int)> parts;
-  final int total;
-  final int at;
-  final double thick;
-  final Color track;
-  final Color card;
-  final Color mark;
-  final Map<CyclePhase, Color> colors;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final radius = (size.shortestSide - thick) / 2 - 3;
-    final rect = Rect.fromCircle(center: center, radius: radius);
-    Paint line(Color c) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = thick
-      ..color = c;
-    if (parts.isEmpty) {
-      canvas.drawCircle(center, radius, line(track));
-      return;
-    }
-    double angle(double day) => -math.pi / 2 + 2 * math.pi * day / total;
-    final gap = thick > 10 ? 0.028 : 0.07;
-    final done = math.min(at + 1, total).toDouble();
-    void arc(double from, double to, Color c) {
-      final a = angle(from) + gap / 2, b = angle(to) - gap / 2;
-      if (b > a) canvas.drawArc(rect, a, b - a, false, line(c));
-    }
-
-    for (final (phase, from, to) in parts) {
-      final c = colors[phase]!;
-      arc(from.toDouble(), to.toDouble(), Color.alphaBlend(c.withValues(alpha: 0.34), card));
-      if (done > from) arc(from.toDouble(), math.min(done, to.toDouble()), c);
-      if (thick > 10 && 2 * math.pi * radius * (to - from) / total > 26) {
-        final icon = cyclePhaseIcon(phase);
-        var mid = (from + to) / 2;
-        final now = math.min(at, total - 1) + 0.5;
-        final near = 2.2 * total * thick / (2 * math.pi * radius) / 2;
-        if ((mid - now).abs() < near) mid = now - from > to - now ? now - near : now + near;
-        if (mid < from + 0.4 || mid > to - 0.4) continue;
-        final spot = center + Offset(math.cos(angle(mid)), math.sin(angle(mid))) * radius;
-        final passed = mid < done;
-        final text = TextPainter(
-          text: TextSpan(
-            text: String.fromCharCode(icon.codePoint),
-            style: TextStyle(
-              fontFamily: icon.fontFamily,
-              package: icon.fontPackage,
-              fontSize: thick * 0.68,
-              height: 1,
-              leadingDistribution: TextLeadingDistribution.even,
-              color: passed ? card : c,
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-        )..layout();
-        text.paint(canvas, spot - Offset(text.width / 2, text.height / 2));
-      }
-    }
-    final now = angle(math.min(at, total - 1) + 0.5);
-    final spot = center + Offset(math.cos(now), math.sin(now)) * radius;
-    canvas
-      ..drawCircle(spot, thick / 2 + 3, Paint()..color = card)
-      ..drawCircle(spot, thick / 2 + (thick > 10 ? 0.5 : 0), Paint()..color = mark);
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter old) =>
-      old.at != at || old.total != total || old.track != track || old.mark != mark || old.parts.toString() != parts.toString();
 }
 
 String cycleHeadline() {
@@ -345,7 +221,7 @@ class CycleDayFields extends StatelessWidget {
       }),
       if (now.flow == CycleFlow.heavy) ...[
         const SizedBox(height: 8),
-        CycleChip(t.cycSoaking, on: now.signs.contains(kSignSoaking), color: red, onTap: () => sign(kSignSoaking)),
+        CycleChip(t.cycSoaking, on: now.signs.contains(kSignSoaking), onTap: () => sign(kSignSoaking)),
       ],
       if (askStart && now.flow != null && now.flow != CycleFlow.spotting && fit.cycle.life.predicts && fit.cycle.periodOn(day) == null) ...[
         const SizedBox(height: 8),
@@ -380,8 +256,8 @@ Widget _flow(GymColors gc, Color red, CycleFlow f, bool on, VoidCallback onTap) 
           padding: const EdgeInsets.symmetric(horizontal: 6),
           decoration: BoxDecoration(
             color: on ? red.withValues(alpha: 0.16) : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: on ? red : Colors.transparent, width: 1.4),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: on ? red : Colors.transparent, width: 1.6),
           ),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             SizedBox(

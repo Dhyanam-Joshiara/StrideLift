@@ -11,7 +11,9 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/wear/wear_sync.dart';
 import 'package:gymmane/widgets/cycle_calendar.dart';
+import 'package:gymmane/widgets/cycle_lap.dart';
 import 'package:gymmane/widgets/cycle_parts.dart';
+import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/cycle_sheets.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -579,7 +581,7 @@ void main() {
         expect(find.text(t.cycEndAsk), findsOneWidget);
         expect(tester.takeException(), isNull);
 
-        final context = tester.element(find.byType(ScreenHeader).first);
+        final context = tester.element(find.byType(CycleLap));
         for (final open in [
           () => showCycleSettings(context),
           () => showCyclePhasesSheet(context),
@@ -612,7 +614,7 @@ void main() {
       await tester.tap(find.text(t.cycStarted));
       await settle(tester);
       expect(fit.cycle.periods.single.start, fit.cycleToday);
-      await tester.tap(find.widgetWithText(PrimaryButton, t.cycEnded));
+      await tester.tap(find.widgetWithText(GoButton, t.cycEnded));
       await settle(tester);
       expect(fit.cycle.periods.single.end, fit.cycleToday);
       final (from, to) = fit.cycle.guess(fit.cycleToday).$1!.ovulation!;

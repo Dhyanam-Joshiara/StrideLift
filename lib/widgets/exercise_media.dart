@@ -25,8 +25,10 @@ class ExerciseMedia extends StatelessWidget {
     this.live = false,
     this.bordered = true,
     this.loops,
+    this.ink,
   });
 
+  final Color? ink;
   final Exercise ex;
   final double height;
   final double radius;
@@ -46,6 +48,7 @@ class ExerciseMedia extends StatelessWidget {
           radius: radius,
           live: live,
           bordered: bordered,
+          ink: ink,
           loops: loops);
     }
     final isVideo = MediaStore.isVideo(media);

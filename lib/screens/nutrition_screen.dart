@@ -16,8 +16,10 @@ import '../models/barcode.dart';
 import '../models/food_pack.dart';
 import '../models/insights.dart';
 import '../models/meal_line.dart';
+import '../models/run_fuel.dart';
 import '../models/seasoning.dart';
 import '../models/shopping.dart';
+import '../models/usual_meal.dart';
 import '../widgets/local_image.dart';
 import 'package:share_plus/share_plus.dart';
 import '../app/desktop.dart';
@@ -31,16 +33,25 @@ import '../services/sticker_cutout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/ground_tone.dart';
 import '../widgets/entrance.dart';
 import '../widgets/charts.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/fuel_line.dart';
 import '../widgets/glass.dart';
 import '../widgets/home_folder.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/look/ground.dart';
+import '../widgets/look/look_icon.dart';
+import '../widgets/look/look_kit.dart';
+import '../widgets/look/thali.dart';
 import '../widgets/nutrition_art.dart';
 import '../widgets/photo_source_sheet.dart';
 import '../widgets/plan_parts.dart' show eatStyleName, planGoalName;
+import '../widgets/quiet_button.dart';
 import '../widgets/rolling_text.dart';
+import '../widgets/run_plan_parts.dart' show plannedRunDetail, plannedRunTitle, raceName, runLength;
+import '../widgets/split_names.dart' show sportName;
 import '../widgets/tour_target.dart';
 import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
@@ -57,6 +68,7 @@ import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
 
 part 'nutrition/cards.dart';
+part 'nutrition/plate.dart';
 part 'nutrition/prep.dart';
 part 'nutrition/settings.dart';
 part 'nutrition/meals.dart';
@@ -176,6 +188,14 @@ class NutritionScreen extends StatefulWidget {
 }
 
 class _NutritionScreenState extends State<NutritionScreen> {
+  bool _days = false;
+
+  @override
+  void dispose() {
+    fit.pickedMeal = null;
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -335,85 +355,106 @@ class _NutritionScreenState extends State<NutritionScreen> {
         ),
       );
     }
-    var order = 0;
+    final fuel = fit.fuelToday(DateTime.now());
+    final order = fuel != null && fit.pickedMeal == null;
+    final run = fit.nutritionOnToday && !fit.fastingNow && fit.fuelRunMinute == null ? fit.fuelRun : null;
+    final asks = _PlanCard.wanted && (!fit.foodGoalKnown || (fit.planReview?.proposes ?? false));
+    final note = run != null
+        ? _RunTimeAsk(run)
+        : !asks && noticed.isNotEmpty
+            ? InsightCard(noticed)
+            : _PlanCard.wanted
+                ? const _PlanCard()
+                : null;
+    final fast = on(Tracker.fasting) && fit.nutritionOnToday;
+    final near = <Widget>[
+      if (order) _FuelNext(day: fuel) else _PlateAction(),
+      SizedBox(height: order || fit.plateIdea(fit.openMeal) == null ? 12 : 4),
+      const TourTarget('food-log', child: _TypeRow()),
+      const SizedBox(height: 12),
+      TourTarget('food-meals', child: _MealButtons(picked: order ? null : fit.openMeal)),
+      if (!order) _MealRows(meal: fit.openMeal),
+      const SizedBox(height: 12),
+      _DayBar(),
+      if (fast && fit.fasting) ...[const SizedBox(height: 12), _FastingCard()],
+      if (note != null) ...[const SizedBox(height: 12), note],
+    ];
+    final far = <Widget>[
+      if (todayPlan != null) ...[const SizedBox(height: 12), _TodayPlanCard(plan: todayPlan)],
+      if (on(Tracker.foods)) ...[
+        const SizedBox(height: 24),
+        _Heading(t.plateOften),
+        const SizedBox(height: 12),
+        _FoodShelf(),
+        const SizedBox(height: 6),
+        _Folders(),
+      ],
+      for (final c in cards)
+        if (c is! _FastingCard || !fit.fasting) ...[const SizedBox(height: 12), c],
+      if (on(Tracker.prep)) ...[
+        const SizedBox(height: 26),
+        _Heading(t.prepTitle, action: t.prepNewShort, onAction: () => showBatchEditor(context)),
+        const SizedBox(height: 12),
+        _PrepShelf(),
+      ],
+      if (on(Tracker.plans)) ...[
+        const SizedBox(height: 26),
+        _Heading(t.mealPlansTitle, action: t.mealPlanNew, onAction: () => showNewPlanSheet(context)),
+        const SizedBox(height: 12),
+        _PlansSection(),
+      ],
+      if (detail.isNotEmpty) ...[
+        const SizedBox(height: 26),
+        _Heading(t.trackersDetail),
+        for (final d in detail) ...[const SizedBox(height: 12), d],
+      ],
+    ];
     return RiseScope(
       id: 'nutrition',
-      child: SafeArea(
-      bottom: false,
-      child: ListView(
-        clipBehavior: Clip.none,
-        cacheExtent: 600,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 116),
-        children: [
-          for (final w in <Widget>[
-            header,
-            const SizedBox(height: 16),
-            _WeekStrip(),
-            if (_PlanCard.wanted) ...[const SizedBox(height: 12), const TourTarget('food-plan', child: _PlanCard())],
-            if (on(Tracker.calories) || on(Tracker.protein) || on(Tracker.carbs) || on(Tracker.fat)) ...[
-              const SizedBox(height: 12),
-              _HeroCard(),
-            ],
-            if (noticed.isNotEmpty) ...[const SizedBox(height: 12), InsightCard(noticed)],
-            const SizedBox(height: 12),
-            const TourTarget('food-log', child: _SearchBar()),
-            if (on(Tracker.foods)) ...[
-              const SizedBox(height: 14),
-              _FoodShelf(),
-              const SizedBox(height: 6),
-              _Folders(),
-            ],
-            if (todayPlan != null) ...[
-              const SizedBox(height: 22),
-              _TodayPlanCard(plan: todayPlan),
-            ],
-            const SizedBox(height: 22),
-            TourTarget('food-meals', child: _MealTabs()),
-            for (final c in cards) ...[const SizedBox(height: 12), c],
-            if (on(Tracker.prep)) ...[
-              const SizedBox(height: 26),
-              _Heading(t.prepTitle, action: t.prepNewShort, onAction: () => showBatchEditor(context)),
-              const SizedBox(height: 12),
-              _PrepShelf(),
-            ],
-            if (on(Tracker.plans)) ...[
-              const SizedBox(height: 26),
-              _Heading(t.mealPlansTitle, action: t.mealPlanNew, onAction: () => showNewPlanSheet(context)),
-              const SizedBox(height: 12),
-              _PlansSection(),
-            ],
-            if (detail.isNotEmpty) ...[
-              const SizedBox(height: 26),
-              _Heading(t.trackersDetail),
-              for (final d in detail) ...[const SizedBox(height: 12), d],
-            ],
-          ])
-            w is SizedBox ? w : _Keep(child: Rise(index: order++, child: w)),
-        ],
-      ),
+      child: Ground(
+        tone: GroundTone.leaf,
+        pinned: t.navFood,
+        sheetPadding: EdgeInsets.fromLTRB(lookSide(context), 18, lookSide(context), 116),
+        top: _FoodHead(
+          open: _days,
+          onOpen: () => setState(() => _days = !_days),
+          fuel: fuel,
+          shown: order,
+          onOrder: () => setState(() => fit.pickedMeal = null),
+        ),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          ...riseAll(near),
+          _Later(children: riseAll(far, from: near.length)),
+        ]),
       ),
     );
   }
 }
 
-class _Keep extends StatefulWidget {
-  const _Keep({required this.child});
+class _Later extends StatefulWidget {
+  const _Later({required this.children});
 
-  final Widget child;
+  final List<Widget> children;
 
   @override
-  State<_Keep> createState() => _KeepState();
+  State<_Later> createState() => _LaterState();
 }
 
-class _KeepState extends State<_Keep> with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
+class _LaterState extends State<_Later> {
+  bool _ready = false;
 
   @override
-  Widget build(BuildContext context) {
-    super.build(context);
-    return widget.child;
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _ready = true);
+    });
   }
+
+  @override
+  Widget build(BuildContext context) => _ready
+      ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children)
+      : const SizedBox(height: 900);
 }
 
 class _Heading extends StatelessWidget {
@@ -431,21 +472,21 @@ class _Heading extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(title.toUpperCase(),
-                style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+            child: Text(title,
+                style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
           ),
           if (action != null)
             Pressable(
               onTap: onAction!,
               scale: 0.94,
               child: Container(
-                height: 30,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(12)),
+                constraints: const BoxConstraints(minHeight: 44),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(PhosphorIconsBold.plus, size: 12, color: gc.text),
                   const SizedBox(width: 5),
-                  Text(action!, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
+                  Text(action!, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
                 ]),
               ),
             ),
@@ -460,7 +501,7 @@ List<(String, String)> _plateOf(Iterable<FoodEntry> items) => [
     ];
 
 Widget _kicker(GymColors gc, String text) =>
-    Text(text, style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4));
+    Text(sentenceCase(text), style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.textSecondary));
 
 class _WeekStrip extends StatefulWidget {
   const _WeekStrip();
@@ -580,7 +621,7 @@ class _WeekRow extends StatelessWidget {
                       maxLines: 1,
                       style: d == today
                           ? AppTheme.f(12.5, weight: FontWeight.w800, color: gc.text)
-                          : AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.6),
+                          : AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary),
                     ),
                   ),
                 ),
@@ -762,7 +803,7 @@ Widget _macroSummary(BuildContext context, Macros m) {
           const SizedBox(height: 2),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 3),
-            child: FitText(label, style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.9)),
+            child: FitText(label, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
           ),
         ]),
       );
@@ -778,7 +819,7 @@ Widget _macroSummary(BuildContext context, Macros m) {
       ]),
       if (m.hasExtras || (fit.trackerOn(Tracker.minerals) && m.hasMinerals)) ...[
         const SizedBox(height: 10),
-        Text(_extrasLine(m), style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+        Text(_extrasLine(m), style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
       ],
     ]),
   );

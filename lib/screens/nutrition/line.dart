@@ -118,7 +118,7 @@ class _LineRow extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, height: 1.3)),
                 const SizedBox(height: 2),
-                Text(t.mealLineRowHint, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                Text(t.mealLineRowHint, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               ]),
             ),
             const SizedBox(width: 8),

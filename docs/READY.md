@@ -96,7 +96,7 @@ While sleep and lifting is answered here, the older card "Sleep and energy" is h
 
 # Evening minute
 
-One calm page to close the day. Five taps at most, all optional.
+One calm page to close the day. Five taps at most, all optional. The good thing stands on top, Good night at the bottom.
 
 1. **One good thing from today**, written from your data. The first of these that is true: a record, back after 10 days or more, week goal done, a run, sets done, minutes moved, steps, protein, water, slept well, two or more meals logged, a free day. Otherwise "You took a minute for yourself."
 2. Mood

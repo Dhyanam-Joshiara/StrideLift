@@ -221,9 +221,10 @@ void main() {
           await tester.pump(const Duration(milliseconds: 200));
         }
         expect(find.text(t.wentLighterInSet(1)), findsNothing, reason: 'the rest bar asks');
+        await tester.ensureVisible(find.text(t.lighterAsk(1)));
         await tester.tap(find.text(t.lighterAsk(1)));
         await tester.pump(const Duration(milliseconds: 400));
-        expect(find.text(t.partThen), findsOneWidget);
+        expect(find.text(t.partThen), findsOneWidget, reason: 'the set is open to change the numbers');
         expect(tester.takeException(), isNull);
         await tester.ensureVisible(find.bySemanticsLabel(t.removePart));
         await tester.pump();

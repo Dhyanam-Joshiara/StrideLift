@@ -119,8 +119,8 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
         decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          FitText(label.toUpperCase(),
-              style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.9)),
+          FitText(label,
+              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
           const SizedBox(height: 4),
           FitText(value, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
         ]),
@@ -145,7 +145,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
       for (var i = 0; i < 7; i++)
         Center(
           child: Text(t.weekdayShort((start - 1 + i) % 7 + 1).characters.first.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary)),
+              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
         ),
       for (var i = 0; i < lead; i++) const SizedBox.shrink(),
       for (var i = 0; i < days.length; i++) _day(gc, DateTime(_month.year, _month.month, i + 1), days[i], today),
@@ -199,7 +199,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
             decoration: BoxDecoration(shape: BoxShape.circle, color: fill, border: Border.all(color: border, width: 1.2)),
           ),
           const SizedBox(width: 5),
-          Text(text, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+          Text(text, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
         ]);
     return Wrap(alignment: WrapAlignment.center, spacing: 14, runSpacing: 6, children: [
       dot(gc.sage, gc.sage, t.suppLegendAll),
@@ -283,7 +283,7 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
                 ),
                 const SizedBox(height: 5),
                 Text(a.due == 0 ? t.suppNotDueYet : '${t.suppTakenOf(a.taken, a.due)} · ${t.days30}',
-                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
+                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
               ]),
             ),
           ]),
