@@ -263,20 +263,26 @@ class HomeNextCard extends StatelessWidget {
 }
 
 class HomeQuickRow extends StatelessWidget {
-  const HomeQuickRow({super.key});
+  const HomeQuickRow({super.key, this.tiles});
+
+  final List<LogTile>? tiles;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
 
-  Widget _view(BuildContext context) {
-    final gc = context.gc;
+  List<LogTile> _now(BuildContext context) {
     final open = homeNext(fit.soreClock());
-    final tiles = [
+    return [
       for (final x in logTiles(context, todayDate()).skip(fit.nutritionBeta ? 2 : 0))
         if (!(x.label == t.wellSleep && open.contains(NextThing.sleep)) &&
             !(x.label == t.wellMood && open.contains(NextThing.mood)))
           x,
     ];
+  }
+
+  Widget _view(BuildContext context) {
+    final gc = context.gc;
+    final tiles = this.tiles ?? _now(context);
     String word(int i) => tiles[i].value ?? (tiles[i].label == t.logRunSport ? t.hmSport : tiles[i].label);
     final style = AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.15);
     final base = DefaultTextStyle.of(context).style.merge(style);

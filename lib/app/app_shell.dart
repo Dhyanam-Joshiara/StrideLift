@@ -1306,7 +1306,7 @@ class _NavBarState extends State<_NavBar> {
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: sentenceCase(label),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -1694,7 +1694,7 @@ class _SideItemState extends State<_SideItem> {
       child: Semantics(
         button: true,
         selected: on,
-        label: widget.label,
+        label: sentenceCase(widget.label),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,

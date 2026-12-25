@@ -6,7 +6,7 @@ import '../../app/desktop.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/ground_tone.dart';
-import '../ui_kit.dart' show Pressable;
+import '../ui_kit.dart' show Pressable, sentenceCase;
 import 'look_icon.dart';
 import 'look_kit.dart';
 
@@ -300,7 +300,7 @@ class GroundButton extends StatelessWidget {
             : null;
     return Semantics(
       button: true,
-      label: label,
+      label: sentenceCase(label),
       excludeSemantics: true,
       onTap: onTap,
       child: Pressable(

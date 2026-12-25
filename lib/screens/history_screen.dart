@@ -290,7 +290,7 @@ class WorkoutHistoryCard extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(fit.sessionHeading(s),
-                    maxLines: 1,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 2),
@@ -299,7 +299,7 @@ class WorkoutHistoryCard extends StatelessWidget {
                 Text(
                     [t.exerciseCount(s.exercises.length), t.setCount(s.shownSetCount), if (s.volume > 0) fit.volumeLabel(s.volume)]
                         .join(' · '),
-                    maxLines: 1,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
               ]),
@@ -350,7 +350,7 @@ class WorkoutHistoryCard extends StatelessWidget {
         ),
         Expanded(
           child: Text(t.catalogName(e.id, e.name),
-              maxLines: 1,
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
         ),

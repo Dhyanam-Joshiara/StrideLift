@@ -4011,3 +4011,6 @@ helpCoachQ
 helpCoachA
 helpLevelQ
 helpLevelA
+planRepsHint
+restLess
+restMore

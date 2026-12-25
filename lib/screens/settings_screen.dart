@@ -1447,28 +1447,31 @@ class SettingsScreen extends StatelessWidget {
   }) {
     final now = current();
     final shown = options.firstWhere((o) => o.$1 == now, orElse: () => options.first);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => _choiceSheet(context, label, options, current, onPick, hint: hint),
-      child: _prefRow(
-        gc,
-        icon,
-        label,
-        hint: rowHint,
-        Row(mainAxisSize: MainAxisSize.min, children: [
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 128),
-            child: Text(
-              shown.$2,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.right,
-              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _choiceSheet(context, label, options, current, onPick, hint: hint),
+        child: _prefRow(
+          gc,
+          icon,
+          label,
+          hint: rowHint,
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 128),
+              child: Text(
+                shown.$2,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.right,
+                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary),
+              ),
             ),
-          ),
-          const SizedBox(width: 6),
-          Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-        ]),
+            const SizedBox(width: 6),
+            Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+          ]),
+        ),
       ),
     );
   }
@@ -3513,31 +3516,34 @@ class _SettingsHomeState extends State<_SettingsHome> {
   }
 
   Widget _bubbleBody(GymColors gc, _Category c, bool on) {
-    return Pressable(
-      onTap: () => _go(c, null),
-      scale: 0.975,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        constraints: const BoxConstraints(minHeight: 64),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: gc.bgRaised,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: on ? gc.text.withValues(alpha: 0.55) : Colors.transparent, width: 1.4),
-        ),
-        child: Row(
-          children: [
-            _circle(gc, c.icon),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Text(c.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
-            ),
-            Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
-            const SizedBox(width: 6),
-          ],
+    return Semantics(
+      button: true,
+      child: Pressable(
+        onTap: () => _go(c, null),
+        scale: 0.975,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          constraints: const BoxConstraints(minHeight: 64),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: on ? gc.text.withValues(alpha: 0.55) : Colors.transparent, width: 1.4),
+          ),
+          child: Row(
+            children: [
+              _circle(gc, c.icon),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(c.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
+              ),
+              Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
+              const SizedBox(width: 6),
+            ],
+          ),
         ),
       ),
     );

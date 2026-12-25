@@ -463,8 +463,8 @@ class WorkoutClock extends StatelessWidget {
       running: !fit.sessionPaused,
       onTap: () => editRest(context, s),
       buttons: [
-        ClockButton('−15', '${t.decrease}, 15', () => fit.nudgeRest(-15)),
-        ClockButton('+15', '${t.increase}, 15', () => fit.nudgeRest(15)),
+        ClockButton('−15', t.restLess(15), () => fit.nudgeRest(-15)),
+        ClockButton('+15', t.restMore(15), () => fit.nudgeRest(15)),
         ClockButton(t.skipShort, t.liveSkipRest, fit.skipRest),
       ],
     );

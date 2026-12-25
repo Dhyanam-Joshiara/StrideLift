@@ -553,6 +553,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return [for (var i = 0; i < kDefaultRoutineSets; i++) SessionSet(0, 0, false, sec: 30)];
   }
 
+  SessionSet? openingSet(String id) => _workingOpeners(id).firstOrNull;
+
   List<SessionSet> _workingOpeners(String id, {int? count, int nth = 0}) {
     final last = lastSetsFor(id, nth).where((l) => l.counts).toList();
     final mode = modeOf(id);

@@ -495,29 +495,32 @@ class GhostButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return Pressable(
-      onTap: onTap,
-      child: Container(
-        height: 46,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: highlight ? gc.accentSoft : gc.bgRaised2,
-          borderRadius: BorderRadius.circular(12),
-          border: highlight ? Border.all(color: gc.accent.withValues(alpha: 0.55), width: 1.2) : null,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 16, color: highlight ? gc.accent : gc.ember),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(titleCase(label),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.accent : gc.text)),
-            ),
-          ],
+    return Semantics(
+      button: true,
+      child: Pressable(
+        onTap: onTap,
+        child: Container(
+          height: 46,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: highlight ? gc.accentSoft : gc.bgRaised2,
+            borderRadius: BorderRadius.circular(12),
+            border: highlight ? Border.all(color: gc.accent.withValues(alpha: 0.55), width: 1.2) : null,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 16, color: highlight ? gc.accent : gc.ember),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(titleCase(label),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.accent : gc.text)),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -771,7 +774,7 @@ class RoundAction extends StatelessWidget {
         child: Center(child: child),
       ),
     );
-    return label == null ? button : Semantics(button: true, label: label, child: button);
+    return label == null ? button : Semantics(button: true, label: sentenceCase(label!), child: button);
   }
 }
 
@@ -1321,8 +1324,10 @@ class SegToggle extends StatelessWidget {
                         if (!o.selected) HapticFeedback.selectionClick();
                         o.onTap();
                       },
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 38),
+                        alignment: Alignment.center,
+                        padding: EdgeInsets.symmetric(horizontal: hPad, vertical: math.min(vPad, 8)),
                         child: AnimatedDefaultTextStyle(
                           duration: motion,
                           curve: Curves.easeOutCubic,
@@ -1465,29 +1470,33 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final f = fg ?? gc.onEmber;
-    return Pressable(
-      onTap: onTap,
-      child: Container(
-        width: double.infinity,
-        height: height,
-        decoration: BoxDecoration(color: bg ?? gc.ember, borderRadius: BorderRadius.circular(12)),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (icon != null) ...[
-              SvgPathIcon(icon!, size: 15, color: f),
-              const SizedBox(width: 9),
-            ],
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(titleCase(label),
-                    maxLines: 1,
-                    style: AppTheme.f(15.5, weight: FontWeight.w700, color: f, letterSpacing: 0.2)),
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      child: Pressable(
+        onTap: onTap,
+        child: Container(
+          width: double.infinity,
+          height: height,
+          decoration: BoxDecoration(color: bg ?? gc.ember, borderRadius: BorderRadius.circular(12)),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (icon != null) ...[
+                SvgPathIcon(icon!, size: 15, color: f),
+                const SizedBox(width: 9),
+              ],
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(titleCase(label),
+                      maxLines: 1,
+                      style: AppTheme.f(15.5, weight: FontWeight.w700, color: f, letterSpacing: 0.2)),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
