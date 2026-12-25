@@ -404,7 +404,10 @@ const Map<String, List<String>> kExerciseAliases = {
   'Single Dumbbell Skullcrusher': ['Skullcrusher (Dumbbell)', 'Skull Crusher'],
   'Single-Leg Box Squat': ['Box Pistol Squat', 'Box Pistol Squats'],
   'Single-Arm Cable Row': ['Seated Row Single Arm (Cable)'],
-  'Ski Erg': ['Ski Machine'],
+  'Sandbag Lunge': ['Sandbag Walking Lunge', 'Bag Lunge'],
+  'Ski Erg': ['Ski Machine', 'SkiErg'],
+  'Sled Pull': ['Rope Sled Pull', 'Prowler Pull'],
+  'Sled Push': ['Prowler Push'],
   'Smith Bench Press': [
     'Bench Press (Smith Machine)',
     'Smith Decline Bench Press',

@@ -30,6 +30,7 @@ import '../widgets/look/look_kit.dart';
 import '../widgets/route_view.dart' show routeClock;
 import '../widgets/mobility_sheet.dart';
 import '../widgets/rival_bar.dart';
+import '../widgets/race_parts.dart';
 import '../widgets/run_done.dart';
 import '../widgets/run_live.dart';
 import '../widgets/run_plan_parts.dart';
@@ -39,6 +40,7 @@ import 'connect_health_screen.dart';
 import 'form_screen.dart' show formZoneText;
 import 'interval_sheet.dart';
 import 'log_sport_sheet.dart';
+import 'station_live.dart';
 
 String runActivityName(RunActivity a) => switch (a) {
       RunActivity.run => t.runRun,
@@ -87,6 +89,7 @@ class RunScreen extends StatefulWidget {
   const RunScreen({super.key});
 
   static RunActivity? next;
+  static IntervalPlan? mix;
 
   @override
   State<RunScreen> createState() => _RunScreenState();
@@ -99,12 +102,15 @@ class _RunScreenState extends State<RunScreen> {
   RunActivity _picked = RunScreen.next ?? RunActivity.run;
   RunPermission? _problem;
   bool _busy = false;
+  IntervalPlan? _mix = RunScreen.mix;
   late bool _active = run.active;
 
   @override
   void initState() {
     super.initState();
     RunScreen.next = null;
+    RunScreen.mix = null;
+    if (_mix != null && !run.active) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _start() : null);
     run.addListener(_ran);
     if (run.active) unawaited(photos.restore(run));
     if (run.recovered) _race(run.activity);
@@ -149,11 +155,11 @@ class _RunScreenState extends State<RunScreen> {
     });
   }
 
-  IntervalPlan? get _plan => _picked != RunActivity.run
+  IntervalPlan? get _plan => _mix ?? (_picked != RunActivity.run
       ? null
       : fit.followsRunPlan
           ? fit.runToday?.guide
-          : fit.runPlan;
+          : fit.runPlan);
 
   void _start() => _go(() async {
         final result =
@@ -253,8 +259,25 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-        _active && run.active
+  Widget build(BuildContext context) => _active && run.active && run.hasStations
+      ? ListenableBuilder(
+          listenable: run,
+          builder: (context, _) => run.active
+              ? StationLive(
+                  run: run,
+                  onPause: () {
+                    HapticFeedback.mediumImpact();
+                    run.pause();
+                  },
+                  onResume: _resume,
+                  onFinish: _finish,
+                  onThrow: () {
+                    _mix = null;
+                    unawaited(run.discard());
+                    fit.popRoute();
+                  })
+              : const SizedBox())
+      : _active && run.active
             ? RunLive(
                 key: ValueKey(run.startedAt),
                 run: run,
@@ -344,7 +367,7 @@ class _RunScreenState extends State<RunScreen> {
         ]),
         const SizedBox(height: 12),
         _group([
-          if (run) _link(gc, LookIcons.finish, t.rpTitle, runPlanLine(), fit.goRunPlan),
+          if (run) _link(gc, LookIcons.finish, t.rcTitle, programmeLine(), fit.hasProgramme ? fit.goRunPlan : fit.goRaces),
           if (onAndroid)
             _link(gc, LookIcons.track, t.connectHealthTitle, t.connectHealthHint, () => openConnectHealth(context)),
         ]),

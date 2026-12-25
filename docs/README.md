@@ -23,6 +23,7 @@
 | [`ONE_LINE_MEALS.md`](ONE_LINE_MEALS.md) | What the app understands when you type a whole meal |
 | [`REPORTS.md`](REPORTS.md) | Weekly, monthly and 3 to 12 month reports |
 | [`RUNNING_PLANS.md`](RUNNING_PLANS.md) | How the running plans are built |
+| [`RACES.md`](RACES.md) | Programmes for races: running, Hyrox, triathlon. Every week, sources and limits |
 | [`STRENGTH_LEVELS.md`](STRENGTH_LEVELS.md) | Where the strength levels come from |
 | [`RELEASING.md`](RELEASING.md) | Publishing a new version, so the app can update itself |
 | [`RESEARCH.md`](RESEARCH.md) | Other projects we looked at, their licences, and what we took |

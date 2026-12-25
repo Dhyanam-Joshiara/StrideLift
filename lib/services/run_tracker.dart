@@ -39,7 +39,9 @@ class RunResult {
       this.kmSplits = const [],
       this.miSplits = const [],
       this.laps = const [],
-      this.walks = false});
+      this.walks = false,
+      this.stations = const [],
+      this.indoor = false});
 
   final RunActivity activity;
   final DateTime start;
@@ -50,6 +52,8 @@ class RunResult {
   final List<int> miSplits;
   final List<RunLap> laps;
   final bool walks;
+  final List<StationTarget> stations;
+  final bool indoor;
 }
 
 class RunTracker extends ChangeNotifier {
@@ -115,6 +119,9 @@ class RunTracker extends ChangeNotifier {
   StreamSubscription<RunFix>? _sub;
   Timer? _tick;
 
+  bool get indoor => guide?.indoor ?? false;
+  bool get hasStations => guide?.hasStations ?? false;
+
   bool get active => phase != RunPhase.idle;
 
   int get _elapsedMs {
@@ -166,7 +173,8 @@ class RunTracker extends ChangeNotifier {
     if (active || _starting) return RunPermission.granted;
     _starting = true;
     try {
-      final permission = await _source.ensurePermission();
+      final permission =
+          plan?.indoor ?? false ? RunPermission.granted : await _source.ensurePermission();
       if (permission != RunPermission.granted) return permission;
       _clear();
       activity = kind;
@@ -187,10 +195,12 @@ class RunTracker extends ChangeNotifier {
   void _listen(String title, String text) {
     _title = title;
     _sub?.cancel();
-    _sub = _source.watch(title: title, text: text).listen(add, onError: (_) {
-      signalLost = true;
-      notifyListeners();
-    });
+    if (!indoor) {
+      _sub = _source.watch(title: title, text: text).listen(add, onError: (_) {
+        signalLost = true;
+        notifyListeners();
+      });
+    }
     _tick?.cancel();
     _tick = Timer.periodic(const Duration(seconds: 1), (_) => tick());
   }
@@ -198,7 +208,7 @@ class RunTracker extends ChangeNotifier {
   @visibleForTesting
   void tick() {
     final last = _lastFixAt ?? startedAt;
-    signalLost = phase == RunPhase.running && last != null && _now().difference(last).inSeconds > 20;
+    signalLost = !indoor && phase == RunPhase.running && last != null && _now().difference(last).inSeconds > 20;
     if (autoPaused && !_mayAutoPause) goNow();
     final stopped = _stoppedAt;
     if (autoPaused && !_asked && stopped != null && _now().difference(stopped) >= stillAskAfter) {
@@ -211,7 +221,7 @@ class RunTracker extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get _mayAutoPause => _autoPauses(activity) && (guide?.step?.sec ?? 0) == 0;
+  bool get _mayAutoPause => !hasStations && _autoPauses(activity) && (guide?.step?.sec ?? 0) == 0;
 
   @visibleForTesting
   void add(RunFix fix) {
@@ -352,8 +362,36 @@ class RunTracker extends ChangeNotifier {
   void skipStep() {
     final g = guide;
     if (g == null || g.finished || !active) return;
+    if (indoor) meters += g.leftMeters(meters);
     g.skip(_elapsedMs / 1000, meters);
     _stepped(g);
+    notifyListeners();
+  }
+
+  void skipPart() {
+    final g = guide;
+    if (g == null || g.finished || !active) return;
+    final s = g.step!;
+    if (g.stationOf(s) case final target?) changeStation(s.rep - 1, StationTarget(target.id));
+    g.skip(_elapsedMs / 1000, meters);
+    _stepped(g);
+    notifyListeners();
+  }
+
+  void backStep() {
+    final g = guide;
+    if (g == null || !active || !g.back()) return;
+    if (indoor) meters = g.fromMeters;
+    _endsKept = g.ends.length;
+    unawaited(_journal.step(g.index, g.fromSec, g.fromMeters));
+    notifyListeners();
+  }
+
+  void changeStation(int index, StationTarget target) {
+    final g = guide;
+    if (g == null || index < 0 || index >= g.stations.length) return;
+    g.stations[index] = target;
+    if (_journal case final StationJournal journal) unawaited(journal.station(index, target));
     notifyListeners();
   }
 
@@ -364,13 +402,13 @@ class RunTracker extends ChangeNotifier {
       final at = when((kmSplits.length + 1) * 1000);
       kmSplits.add(((at - _splitAtMs) / 1000).round());
       _splitAtMs = at;
-      onSplit?.call(kmSplits.length, kmSplits.last, false);
+      if (!hasStations) onSplit?.call(kmSplits.length, kmSplits.last, false);
     }
     while (km / kKmPerMile >= miSplits.length + 1) {
       final at = when((miSplits.length + 1) * 1000 * kKmPerMile);
       miSplits.add(((at - _mileAtMs) / 1000).round());
       _mileAtMs = at;
-      onSplit?.call(miSplits.length, miSplits.last, true);
+      if (!hasStations) onSplit?.call(miSplits.length, miSplits.last, true);
     }
   }
 
@@ -394,7 +432,7 @@ class RunTracker extends ChangeNotifier {
     if (phase != RunPhase.paused || _starting) return RunPermission.granted;
     _starting = true;
     try {
-      final permission = await _source.ensurePermission();
+      final permission = indoor ? RunPermission.granted : await _source.ensurePermission();
       if (permission != RunPermission.granted || phase != RunPhase.paused) return permission;
       _seg++;
       _auto?.reset();
@@ -420,10 +458,12 @@ class RunTracker extends ChangeNotifier {
     final end = recovered ? (samples.lastOrNull?.time ?? start.add(Duration(seconds: activeSec))) : _now();
     return RunResult(activity: activity, start: start, end: end, activeSec: activeSec,
         build: build,
-        kmSplits: List.of(kmSplits),
-        miSplits: List.of(miSplits),
+        kmSplits: hasStations ? const [] : List.of(kmSplits),
+        miSplits: hasStations ? const [] : List.of(miSplits),
         laps: guide?.laps(sec: _elapsedMs / 1000, meters: meters) ?? const [],
-        walks: guide?.walks ?? false);
+        walks: guide?.walks ?? false,
+        stations: List.of(guide?.stations ?? const []),
+        indoor: indoor);
   }
 
   Future<void> discard() async {
@@ -457,6 +497,7 @@ class RunTracker extends ChangeNotifier {
     _mileAtMs = math.min(_activeMs, miSplits.fold(0, (a, b) => a + b) * 1000);
     final plan = saved.plan;
     if (plan != null) guide = IntervalGuide(plan)..restore(saved.stepIndex, saved.stepSec, saved.stepMeters, saved.stepEnds);
+    if (indoor) meters = guide!.fromMeters;
     _endsKept = guide?.ends.length ?? 0;
     _splitAtMs = math.min(_activeMs, kmSplits.fold(0, (a, b) => a + b) * 1000);
     phase = RunPhase.paused;

@@ -5,17 +5,40 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
-import '../models/run_details.dart';
+import '../models/race_data.dart';
+import '../models/race_plan.dart';
 import '../models/run_plan.dart';
+import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/ground_tone.dart';
 import '../widgets/dialogs.dart';
-import '../widgets/plan_parts.dart';
+import '../widgets/glass.dart';
+import '../widgets/look/ground.dart';
+import '../widgets/look/line_track.dart';
+import '../widgets/look/look_icon.dart';
+import '../widgets/look/look_kit.dart';
+import '../widgets/race_day_sheet.dart';
+import '../widgets/race_parts.dart';
 import '../widgets/run_plan_parts.dart';
-import '../widgets/svg_icon.dart';
-import '../widgets/track_lanes.dart';
 import '../widgets/ui_kit.dart';
+import 'race_setup.dart';
+import 'races_screen.dart';
+
+class _Week {
+  const _Week(this.index, this.monday, this.days, {this.easier = false, this.top = false});
+
+  final int index;
+  final DateTime monday;
+  final List<ProgDay> days;
+  final bool easier;
+  final bool top;
+
+  int get longest => days.fold(0, (a, d) => math.max(a, d.longest));
+  double get hours => days.fold(0, (a, d) => a + d.minutes) / 60;
+  int get done => days.where((d) => d.done).length;
+}
 
 class RunPlanScreen extends StatefulWidget {
   const RunPlanScreen({super.key});
@@ -25,528 +48,588 @@ class RunPlanScreen extends StatefulWidget {
 }
 
 class _RunPlanScreenState extends State<RunPlanScreen> {
-  bool _choosing = false;
+  final Set<int> _open = {};
+  bool _past = false;
+  bool _rows = false;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: fit,
-        builder: (context, _) {
-          final plan = fit.runProgram;
-          final asking = plan == null || _choosing;
-          return SafeArea(
-            bottom: false,
-            child: SingleChildScrollView(
-              key: ValueKey(asking),
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                ScreenHeader(
-                  title: t.rpTitle,
-                  titleSize: 22,
-                  onBack: asking && plan != null ? () => setState(() => _choosing = false) : fit.popRoute,
-                ),
-                const SizedBox(height: 18),
-                if (asking)
-                  _Setup(onDone: () => setState(() => _choosing = false))
-                else
-                  _Plan(plan: plan, onChange: () => setState(() => _choosing = true)),
-              ]),
-            ),
-          );
-        },
-      );
-}
+      listenable: fit, builder: (context, _) => fit.hasProgramme ? _view(context) : const RacesScreen());
 
-class _Setup extends StatefulWidget {
-  const _Setup({required this.onDone});
+  RunPlan? get _run => fit.runProgram;
+  RacePlan? get _race => fit.racePlan;
+  int get _weekCount => _run?.weeks ?? _race!.weeks;
+  DateTime? get _raceDate => _run?.race ?? _race?.race;
+  bool get _beginner => _run?.beginner ?? false;
 
-  final VoidCallback onDone;
-
-  @override
-  State<_Setup> createState() => _SetupState();
-}
-
-class _SetupState extends State<_Setup> {
-  RunGoal? _goal;
-  List<int> _days = RunPlan.usualDays[3]!;
-  DateTime? _race = fit.nextRace?.date;
-  bool? _base;
-
-  void _choose(RunGoal? g) {
-    HapticFeedback.selectionClick();
-    setState(() {
-      _goal = g;
-      _base = null;
-      if (g == RunGoal.first5k) _days = RunPlan.usualDays[3]!;
-    });
-  }
-
-  void _start(RunGoal goal) {
-    final fitted = RunPlan.fitTo(goal, todayDate(), race: _race, days: _days);
-    fit.startRunProgram(RunPlan(
-        goal: goal,
-        days: _days,
-        from: fitted.from,
-        first: fitted.first,
-        race: goal == RunGoal.first5k ? null : _race));
-    HapticFeedback.mediumImpact();
-    widget.onDone();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    final goal = _goal;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t.rpAsk, style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
-      const SizedBox(height: 12),
-      OptionGroup([
-        for (final g in RunGoal.values)
-          if (goal == null || goal == g)
-            OptionItem(runGoalName(g),
-                detail: g == RunGoal.first5k ? t.rpGoal5kHint : t.rpGoalWeeks(g.weeks),
-                selected: goal == g,
-                onTap: () => _choose(goal == g ? null : g)),
-      ]),
-      const SizedBox(height: 14),
-      if (goal != null) ...[
-        ...goal == RunGoal.first5k ? _beginner(gc) : _racing(context, gc, goal),
-        const SizedBox(height: 14),
-        Text(t.rpCalm, textAlign: TextAlign.center, style: planBody(gc, size: 12.5)),
-      ] else
-        const RaceList(),
-    ]);
-  }
-
-  List<Widget> _beginner(GymColors gc) => [
-        PlanCard(title: t.rpDays, children: [
-          const SizedBox(height: 4),
-          RunWeekdays(days: _days, onDays: (d) => setState(() => _days = d)),
-          const SizedBox(height: 16),
-          Text(t.rpPreview5k, style: planBody(gc)),
-        ]),
-        const SizedBox(height: 16),
-        PrimaryButton(label: t.rpStart, onTap: () => _start(RunGoal.first5k)),
+  List<_Week> _weeks() {
+    final run = _run, race = _race;
+    if (race != null) {
+      return [
+        for (final w in fit.raceWeeks)
+          _Week(w.index, w.monday, [
+            for (final (i, s) in w.sessions.indexed) ProgDay.race(s.day, s.session, w.done[i]),
+          ], easier: race.restWeek(w.index), top: w.index == race.building - 1),
       ];
-
-  List<Widget> _racing(BuildContext context, GymColors gc, RunGoal goal) {
-    final today = todayDate();
-    final race = _race;
-    final fitted = RunPlan.fitTo(goal, today, race: race, days: _days);
-    final longest = fit.longestRunBefore(DateTime.now());
-    final ready = (longest ?? 0) >= goal.baseKm || _base == true;
-    final firstLong = RunPlan.longMinutes(goal, _days.length, kRunFactors[goal]![fitted.first]);
-    final longestMin = _longestMinutes();
-    final jump = fitted.first > 0 && longestMin > 0 && firstLong > longestMin * 1.4;
-    final short = fitted.start == PlanStart.tooShort;
-    final easier = goal.shorter!;
+    }
+    final top = _beginner ? -1 : run!.factors.lastIndexOf(1);
     return [
-      PlanCard(children: [
-        Row(children: [
-          Expanded(child: Text(t.rpPerWeek, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text))),
-          for (final n in RunPlan.slots.keys) ...[
-            if (n > 3) const SizedBox(width: 6),
-            ChoicePill('$n',
-                on: _days.length == n, onTap: () => setState(() => _days = RunPlan.usualDays[n]!)),
-          ],
-        ]),
-        const SizedBox(height: 10),
-        Semantics(
-          button: true,
-          child: Pressable(
-            scale: 0.98,
-            onTap: () async {
-              final day = await pickRaceDate(context, race);
-              if (day != null && mounted) setState(() => _race = day);
-            },
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: Row(children: [
-                Text(t.rpRaceDate, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(race == null ? t.rpRaceNone : t.shortDateYear(race),
-                      textAlign: TextAlign.end,
-                      style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
-                ),
-                if (race != null)
-                  Semantics(
-                    button: true,
-                    label: t.rpRaceNone,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => setState(() => _race = null),
-                      child: SizedBox(
-                          width: 44, height: 44, child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary)),
-                    ),
-                  )
-                else ...[
-                  const SizedBox(width: 6),
-                  Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-                ],
-              ]),
-            ),
-          ),
-        ),
-      ]),
-      const SizedBox(height: 12),
-      PlanCard(title: t.rpDays, children: [
-        Text(t.rpDaysHint, style: planBody(gc, size: 12.5)),
-        const SizedBox(height: 8),
-        RunDaysPicker(days: _days, onDays: (d) => setState(() => _days = d)),
-      ]),
-      const SizedBox(height: 12),
-      if (!ready)
-        PlanCard(children: [
-          Text(t.rpBaseAsk(runLength(goal.baseKm)),
-              style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.35)),
-          const SizedBox(height: 12),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            ChoicePill(t.rpYes, on: false, onTap: () => setState(() => _base = true)),
-            ChoicePill(t.rpNotYet, on: _base == false, onTap: () => setState(() => _base = false)),
-          ]),
-          if (_base == false) ...[
-            const SizedBox(height: 14),
-            Text(t.rpBaseMissing(runGoalName(easier)), style: planBody(gc)),
-            const SizedBox(height: 14),
-            PrimaryButton(label: t.rpChooseGoal(runGoalName(easier)), onTap: () => _choose(easier)),
-          ],
-        ])
-      else ...[
-        PlanCard(children: [
-          InfoLine(t.rpPreview(_days.length, firstLong, RunPlan.longMinutes(goal, _days.length, 1)),
-              icon: PhosphorIconsRegular.path),
-          if (fitted.start == PlanStart.later) ...[
-            const SizedBox(height: 12),
-            InfoLine(t.rpStartsOn(t.longDate(fitted.from)), icon: PhosphorIconsRegular.calendarBlank),
-          ],
-          if (fitted.start == PlanStart.late) ...[
-            const SizedBox(height: 12),
-            InfoLine(t.rpStartsLate(goal.weeks - fitted.first, fitted.first + 1),
-                icon: PhosphorIconsRegular.calendarBlank),
-          ],
-          if (short) ...[
-            const SizedBox(height: 12),
-            InfoLine(t.rpTooShort(goal.weeks - fitted.first, t.shortDateYear(fitted.better!))),
-          ] else if (jump) ...[
-            const SizedBox(height: 12),
-            InfoLine(t.rpBigStep(firstLong)),
-          ],
-        ]),
-        const SizedBox(height: 16),
-        if (short || jump) ...[
-          PrimaryButton(label: t.rpChooseGoal(runGoalName(easier)), onTap: () => _choose(easier)),
-          Center(child: LinkButton(t.rpStartAnyway, onTap: () => _start(goal))),
-        ] else
-          PrimaryButton(label: t.rpStart, onTap: () => _start(goal)),
-      ],
+      for (final w in fit.runProgramWeeks)
+        _Week(w.index, w.monday, [
+          for (final (i, r) in w.runs.indexed) ProgDay.run(r.day, r.run, w.done[i]),
+        ], easier: run!.restWeek(w.index), top: w.index == top),
     ];
   }
 
-  int _longestMinutes() {
-    final from = shiftDays(todayDate(), -30);
-    return fit.runSessions
-        .where((s) => !s.dayKey.isBefore(from))
-        .fold(0, (m, s) => math.max(m, fit.runSecOf(s) ~/ 60));
-  }
-}
-
-class _Plan extends StatelessWidget {
-  const _Plan({required this.plan, required this.onChange});
-
-  final RunPlan plan;
-  final VoidCallback onChange;
-
-  Future<void> _end(BuildContext context) async {
-    final ok = await askConfirm(context,
-        title: t.rpEnd, body: t.rpEndBody, confirmLabel: t.rpEnd, cancelLabel: t.cancel, danger: true);
-    if (ok) fit.endRunProgram();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _view(BuildContext context) {
+    const tone = GroundTone.bib;
     final gc = context.gc;
+    final weeks = _weeks();
+    final now = runMonday(todayDate());
+    final here = weeks.where((w) => w.monday == now).firstOrNull;
+    final starts = _run?.from ?? _race!.from;
+    final finished = !_beginner && here == null && !todayDate().isBefore(starts);
+    final ease = fit.dayEase;
+    final eased = fit.easedOn(todayDate());
     const gap = SizedBox(height: 12);
-    final monday = runMonday(todayDate());
-    final week = fit.runWeekView(monday);
-    final finished = week == null && !todayDate().isBefore(plan.from);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _top(week, finished),
-      if (plan.beginner) ...[
-        if (fit.levelDone) ...[gap, _levelUp(gc)],
-        if (!fit.levelDone || plan.level < plan.weeks - 1) ...[gap, _ladder(context, gc)],
-      ] else ...[
-        if (week != null && week.runs.isNotEmpty) ...[gap, _week(gc, week)],
-        if (fit.runProgramWeeks.length > 1) ...[gap, _all(gc)],
-      ],
-      gap,
-      const RaceList(),
-      gap,
-      OptionGroup([
-        OptionItem(t.rpChangeDays, icon: PhosphorIconsRegular.calendarDots, onTap: () => showRunDaysSheet(context)),
-        OptionItem(t.rpChange, icon: PhosphorIconsRegular.swap, onTap: onChange),
-        OptionItem(t.rpEnd, icon: PhosphorIconsRegular.x, danger: true, onTap: () => _end(context)),
-      ]),
-      const SizedBox(height: 14),
-      Text('${t.rpSick} ${t.rpCalm}', textAlign: TextAlign.center, style: planBody(gc, size: 12.5)),
-    ]);
-  }
-
-  Widget _top(RunWeekView? week, bool finished) {
-    final today = fit.runToday;
-    final next = fit.nextRun;
-    final white = Colors.white.withValues(alpha: 0.9);
-    final (title, body) = finished
-        ? (t.rpFinished, t.rpFinishedBody)
-        : today != null
-            ? (plannedRunTitle(today), plannedRunDetail(today))
-            : fit.runDoneToday
-                ? (fit.runPlannedOn(todayDate()) == null ? t.rpRanToday : t.heroDone, next == null ? '' : _nextText(next))
-                : (week == null ? runPlanPlace() : t.rpNoneToday, next == null ? '' : _nextText(next));
-    return TrackCard(
-      progress: plan.beginner
-          ? (plan.level + math.min(1, fit.levelRuns / plan.perWeek)) / plan.weeks
-          : finished
-              ? 1
-              : ((week?.index ?? plan.first) + 1) / plan.weeks,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('${runGoalName(plan.goal)}${week == null ? '' : ' · ${t.rpWeekOf(week.index + 1, plan.weeks)}'}',
-            style: AppTheme.f(13, weight: FontWeight.w700, color: white)),
+    return Ground(
+      tone: tone,
+      pinned: RaceChoice.now!.name,
+      top: _top(tone, here, finished, starts),
+      sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (ease != null) ...[EaseCard(ease), gap],
+        if (eased != null) ...[
+          RaceNote(lines: [t.rcEased], look: LookIcons.leaf, children: [
+            QuietButton(t.rcEaseUndo, onTap: () => fit.undoEase(todayDate())),
+          ]),
+          gap,
+        ],
+        if (_beginner && fit.levelDone) ...[_levelUp(gc), gap],
+        const LegDayNote(),
         const SizedBox(height: 6),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 48),
-          child: Text(title, style: AppTheme.f(24, weight: FontWeight.w800, color: Colors.white, height: 1.15)),
-        ),
-        if (body.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 48),
-            child: Text(body, style: AppTheme.f(14, weight: FontWeight.w500, color: white, height: 1.4)),
-          ),
-        ],
-        if (today != null) ...[
-          const SizedBox(height: 16),
-          PrimaryButton(label: t.runStart, icon: Ic.play, bg: kBib, fg: kInk, onTap: fit.goRun),
-        ],
+        _beginner ? _ladder(gc) : _line(gc, weeks, here),
+        const SizedBox(height: 18),
+        Text('${t.rpSick} ${t.rcMissed}',
+            style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+        const SizedBox(height: 8),
+        RaceCalm(other: _race != null),
+        SizedBox(height: MediaQuery.paddingOf(context).bottom),
       ]),
     );
   }
 
-  String _nextText(({DateTime day, PlannedRun run}) next) =>
-      t.rpNext(daysBetween(todayDate(), next.day) < 7 ? t.weekday(next.day.weekday) : t.shortDate(next.day),
-          plannedRunTitle(next.run));
-
-  Widget _levelUp(GymColors gc) {
-    final last = plan.level >= plan.weeks - 1;
-    return PlanCard(title: last ? t.rpStepLast : t.rpStepDone(plan.level + 1), children: [
-      Text(last ? t.rpStepLastBody : t.rpStepDoneBody, style: planBody(gc)),
+  Widget _top(GroundTone tone, _Week? here, bool finished, DateTime starts) {
+    final race = _raceDate;
+    final today = todayDate();
+    final left = race == null ? null : daysBetween(today, race);
+    final count = left != null && left >= 0 && !finished;
+    final week = here?.index ?? (_beginner ? _run!.level : null);
+    final big = AppTheme.f(76, weight: FontWeight.w800, color: tone.text, height: 1, letterSpacing: -2.5);
+    final unit = AppTheme.f(22, weight: FontWeight.w700, color: tone.text, height: 1.15);
+    final head = finished || (!count && week == null)
+        ? FitTitle(finished ? t.rcFinished : t.rcFirstWeekSoon(t.longDate(starts)),
+            style: AppTheme.f(30, weight: FontWeight.w800, color: tone.text, height: 1.1))
+        : DisplayScale(
+            child: MergeSemantics(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: count
+                        ? [Text('$left', style: big), const SizedBox(width: 9), Text(t.rcDaysToGo(left), style: unit)]
+                        : [
+                            Text(t.rcWeek(week! + 1), style: big.copyWith(fontSize: 52)),
+                            const SizedBox(width: 9),
+                            Text(t.rcOfWeeks(_weekCount), style: unit),
+                          ]),
+              ),
+            ),
+          );
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        GroundButton(
+            tone: tone,
+            label: MaterialLocalizations.of(context).backButtonTooltip,
+            icon: PhosphorIconsBold.caretLeft,
+            onTap: fit.popRoute),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(RaceChoice.now!.name,
+              style: AppTheme.f(18, weight: FontWeight.w700, color: tone.text, height: 1.2)),
+        ),
+        GroundButton(tone: tone, label: t.rcMenu, icon: PhosphorIconsBold.dotsThree, onTap: _menu),
+      ]),
+      const SizedBox(height: 12),
+      head,
       const SizedBox(height: 14),
-      if (last)
-        PrimaryButton(label: t.rpChange, onTap: onChange)
-      else ...[
-        PrimaryButton(label: t.rpStepNext(plan.level + 2), onTap: () => fit.setRunLevel(plan.level + 1)),
-        Center(child: LinkButton(t.rpStepRepeat, onTap: () => fit.setRunLevel(plan.level))),
-      ],
+      finished
+          ? _TodayCard(title: t.rcFinished, line: t.rcFinishedBody, look: LookIcons.medal, action: t.rcOther, onAction: fit.goRaces)
+          : _today(),
+      const SizedBox(height: 14),
     ]);
   }
 
-  Widget _ladder(BuildContext context, GymColors gc) => PlanCard(title: t.rpAllWeeks, children: [
-        for (var i = 0; i < plan.weeks; i++)
-          Semantics(
-            button: true,
-            selected: i == plan.level,
-            child: Pressable(
-              scale: 0.98,
-              onTap: i == plan.level ? null : () => _jump(context, i),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Row(children: [
-                    SizedBox(
-                      width: 30,
-                      child: i < plan.level
-                          ? Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: Icon(PhosphorIconsFill.checkCircle, size: 19, color: gc.sage))
-                          : Text('${i + 1}',
-                              style: AppTheme.f(15,
-                                  weight: FontWeight.w800, color: i == plan.level ? gc.accent : gc.textTertiary)),
-                    ),
-                    Expanded(
-                      child: Text(plannedRunDetail(RunPlan.ladderRun(i)),
-                          style: AppTheme.f(13.5,
-                              weight: i == plan.level ? FontWeight.w700 : FontWeight.w500,
-                              color: i == plan.level ? gc.text : gc.textSecondary,
-                              height: 1.35)),
-                    ),
-                    if (i == plan.level) ...[
-                      const SizedBox(width: 8),
-                      Text(ltr('${math.min(fit.levelRuns, plan.perWeek)}/${plan.perWeek}'),
-                          semanticsLabel: t.rpDoneOf(math.min(fit.levelRuns, plan.perWeek), plan.perWeek),
-                          style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
-                    ],
-                  ]),
-                ),
-              ),
+  Widget _today() {
+    final today = todayDate();
+    final race = fit.raceToday;
+    final run = _run == null ? null : fit.runToday;
+    if (race != null) {
+      final s = race.session;
+      final day = ProgDay.race(today, s, race.done);
+      if (day.done) return _doneCard(day.log);
+      final open = [for (final (i, p) in s.parts.indexed) if (race.done[i] == null) p];
+      final only = open.length == 1 && open.single.work != RaceWork.stations ? open.single : null;
+      return _TodayCard(
+        kicker: t.rcToday,
+        title: sessionTitle(s),
+        line: s.isRace ? t.grToday : s.parts.isEmpty ? t.rcEaseSickBody : feelText(s.parts.first.feel),
+        look: day.looks.firstOrNull ?? LookIcons.bed,
+        action: s.isRace && _race!.kind.tri || s.parts.isEmpty
+            ? null
+            : only == null
+                ? t.rcOpenDay
+                : partAction(only.work),
+        quiet: fit.dayEase != null,
+        onAction: () => only == null ? showProgDay(context, day) : startPart(context, s, only, today),
+        onTap: () => showProgDay(context, day),
+      );
+    }
+    if (run != null) {
+      final pace = fit.usualRunPace;
+      final km = pace == null || run.minutes == 0 || run.kind == RunKind.walkRun ? null : run.sec / pace;
+      final day = ProgDay.run(today, run, null);
+      return _TodayCard(
+        kicker: t.rcToday,
+        title: plannedRunTitle(run),
+        line: [
+          plannedRunDetail(run),
+          if (km != null) sentenceCase(t.rcAboutKm(runLength(km))),
+        ].join('\n'),
+        look: LookIcons.shoe,
+        action: t.rcStartRun,
+        quiet: fit.dayEase != null,
+        onAction: fit.goRun,
+        onTap: () => showProgDay(context, day),
+      );
+    }
+    if (fit.runDoneToday && _run != null) {
+      return _doneCard(fit.runSessions.where((s) => s.dayKey == today).lastOrNull);
+    }
+    final next = _race == null ? fit.nextRun : null;
+    final later = fit.nextSession;
+    final (day, name) = _race != null
+        ? (later?.day, later == null ? '' : sessionTitle(later.session))
+        : (next?.day, next == null ? '' : plannedRunTitle(next.run));
+    return _TodayCard(
+      title: t.rcNone,
+      line: day == null
+          ? ''
+          : t.rpNext(daysBetween(today, day) < 7 ? t.weekday(day.weekday) : t.shortDate(day), name),
+      look: LookIcons.bed,
+    );
+  }
+
+  Widget _doneCard(LoggedSession? log) => _TodayCard(
+      title: _race == null ? t.rpRanToday : t.rcAllDone,
+      line: programmeLine(),
+      look: LookIcons.medal,
+      action: log == null ? null : t.healthSeeAll,
+      quiet: true,
+      onAction: log == null ? null : () => fit.openWorkout(log));
+
+  Widget _line(GymColors gc, List<_Week> weeks, _Week? here) {
+    final today = todayDate();
+    final past = [for (final w in weeks) if (w.monday.isBefore(runMonday(today))) w];
+    final later = [for (final w in weeks) if (w.monday.isAfter(runMonday(today))) w];
+    final race = _raceDate;
+    final goal = race == null ? null : fit.raceOn(race);
+    String amount(_Week w) => _race != null ? t.rcAbout(hoursText(w.hours)) : t.rcLongest(w.longest);
+    LineStop stop(_Week w, StopState state) => LineStop(
+          id: 'w${w.monday.toIso8601String()}',
+          title: state != StopState.done && w.top
+              ? t.rcTop(w.index + 1)
+              : w.easier
+                  ? t.rcEasier(w.index + 1)
+                  : t.rcWeek(w.index + 1),
+          time: state == StopState.done ? t.rcDone(w.done, w.days.length) : amount(w),
+          state: state,
+          body: _open.contains(w.index) ? _weekRows(gc, w, state) : null,
+          onTap: () => _toggle(w.index),
+        );
+    final done = past.fold(0, (a, w) => a + w.done), all = past.fold(0, (a, w) => a + w.days.length);
+    return LineTrack(
+      highlight: false,
+      stops: [
+        if (past.length > 1 && !_past)
+          LineStop(
+              id: 'past',
+              title: t.rcWeeksDone(past.first.index + 1, past.last.index + 1),
+              time: t.rcDone(done, all),
+              state: StopState.done,
+              onTap: () => setState(() => _past = true))
+        else
+          for (final w in past) stop(w, StopState.done),
+        if (here != null)
+          LineStop(
+              id: 'now',
+              title: t.rpWeekOf(here.index + 1, _weekCount),
+              state: StopState.now,
+              anchor: 24,
+              body: _thisWeek(gc, here)),
+        for (final w in later) stop(w, StopState.open),
+        if (race != null)
+          LineStop(
+              id: 'race',
+              title: goal == null ? t.rcRaceDay : raceName(goal),
+              time: t.shortDate(race),
+              icon: LookIcons.finish,
+              onTap: goal == null ? null : () => showRaceSheet(context, race: goal)),
+      ],
+      openEnd: race == null,
+    );
+  }
+
+  void _toggle(int index) {
+    HapticFeedback.selectionClick();
+    setState(() => _open.contains(index) ? _open.remove(index) : _open.add(index));
+  }
+
+  Widget _weekHead(GymColors gc, String title, String end, {VoidCallback? onTap}) => Semantics(
+        button: onTap != null,
+        child: Pressable(
+          scale: 0.99,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                children: [
+                  Text(title, style: AppTheme.f(19, weight: FontWeight.w700, color: gc.text, height: 1.25)),
+                  Text(end, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3)),
+                ]),
+          ),
+        ),
+      );
+
+  Widget _thisWeek(GymColors gc, _Week w) {
+    final rows = _rows || lookBig(context) || lookNarrow(context) || w.days.length > 5;
+    return Padding(
+      padding: const EdgeInsets.only(top: 2, bottom: 14),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        _weekHead(gc, t.rpWeekOf(w.index + 1, _weekCount), t.rcDone(w.done, w.days.length),
+            onTap: () => setState(() => _rows = !_rows)),
+        const SizedBox(height: 4),
+        if (rows)
+          for (final d in w.days) ProgDayRow(d)
+        else
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (final d in w.days) Expanded(child: _circle(gc, d)),
+          ]),
+      ]),
+    );
+  }
+
+  Widget _weekRows(GymColors gc, _Week w, StopState state) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _weekHead(gc, w.easier ? t.rcEasier(w.index + 1) : t.rcWeek(w.index + 1),
+              state == StopState.done ? t.rcDone(w.done, w.days.length) : t.rcAbout(hoursText(w.hours)),
+              onTap: () => _toggle(w.index)),
+          for (final d in w.days) ProgDayRow(d),
+        ]),
+      );
+
+  Widget _circle(GymColors gc, ProgDay d) {
+    final today = d.day == todayDate();
+    final fill = d.done ? gc.text : today ? kBib : Colors.transparent;
+    final on = d.done ? gc.bg : today ? kInk : gc.text;
+    return Semantics(
+      button: true,
+      label: d.said,
+      excludeSemantics: true,
+      onTap: () => showProgDay(context, d),
+      child: Pressable(
+        scale: 0.94,
+        onTap: () => showProgDay(context, d),
+        child: Column(children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(today ? t.rcToday : t.weekdayShort(d.day.weekday),
+                style: AppTheme.f(14,
+                    weight: FontWeight.w700, color: today ? gc.text : gc.textSecondary, height: 1.3)),
+          ),
+          const SizedBox(height: 4),
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+                color: fill,
+                shape: BoxShape.circle,
+                border: d.done || today ? null : Border.all(color: gc.textTertiary, width: 2.5)),
+            child: Center(
+              child: d.done
+                  ? Icon(PhosphorIconsBold.check, size: 19, color: on)
+                  : Row(mainAxisSize: MainAxisSize.min, children: [
+                      for (final look in d.looks.isEmpty ? const [LookIcons.bed] : d.looks.take(2))
+                        LookIcon(look, size: d.looks.length > 1 ? 17 : 23, color: on, accent: today ? kInk : null),
+                    ]),
             ),
           ),
-      ]);
+          const SizedBox(height: 4),
+          Text(d.minutes == 0 ? '' : t.rcMin(d.minutes),
+              textAlign: TextAlign.center,
+              style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary, height: 1.2)),
+        ]),
+      ),
+    );
+  }
 
-  Future<void> _jump(BuildContext context, int level) async {
+  Widget _levelUp(GymColors gc) {
+    final plan = _run!;
+    final last = plan.level >= plan.weeks - 1;
+    return RaceNote(
+      look: LookIcons.medal,
+      title: last ? t.rpStepLast : t.rpStepDone(plan.level + 1),
+      lines: [last ? t.rpStepLastBody : t.rpStepDoneBody],
+      children: [
+        if (last)
+          GoButton(label: t.rcOther, height: 50, onTap: fit.goRaces)
+        else ...[
+          GoButton(label: t.rpStepNext(plan.level + 2), height: 50, onTap: () => fit.setRunLevel(plan.level + 1)),
+          Center(child: LinkButton(t.rpStepRepeat, onTap: () => fit.setRunLevel(plan.level))),
+        ],
+      ],
+    );
+  }
+
+  Widget _ladder(GymColors gc) {
+    final plan = _run!;
+    final week = fit.runWeekView(runMonday(todayDate()));
+    return LineTrack(stops: [
+      for (var i = 0; i < plan.weeks; i++)
+        if (i == plan.level)
+          LineStop(
+            id: 'l$i',
+            title: t.rcWeek(i + 1),
+            state: StopState.now,
+            anchor: 24,
+            body: Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                _weekHead(gc, t.rpWeekOf(i + 1, plan.weeks),
+                    t.rpDoneOf(math.min(fit.levelRuns, plan.perWeek), plan.perWeek)),
+                Text(plannedRunDetail(RunPlan.ladderRun(i)),
+                    style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                const SizedBox(height: 6),
+                if (week != null)
+                  for (final (k, r) in week.runs.indexed) ProgDayRow(ProgDay.run(r.day, r.run, week.done[k])),
+              ]),
+            ),
+          )
+        else
+          LineStop(
+              id: 'l$i',
+              title: t.rcWeek(i + 1),
+              tag: plannedRunDetail(RunPlan.ladderRun(i)),
+              state: i < plan.level ? StopState.done : StopState.open,
+              onTap: () => _jump(i)),
+    ]);
+  }
+
+  Future<void> _jump(int level) async {
     final ok = await askConfirm(context,
         title: t.rpSwitchTitle(level + 1), body: t.rpSwitchBody, confirmLabel: t.rpSwitch, cancelLabel: t.cancel);
     if (ok) fit.setRunLevel(level);
   }
 
-  Widget _week(GymColors gc, RunWeekView week) {
-    final done = [for (final d in week.done) ?d];
-    final minutes = week.runs.fold(0, (a, r) => a + r.run.minutes);
-    final ran = done.toSet().fold(0, (a, s) => a + fit.runSecOf(s) ~/ 60);
-    return PlanCard(title: t.rpThisWeek, children: [
-      Text(
-          [t.rpDoneOf(done.length, week.runs.length), if (minutes > 0) t.rpMinutesOf(ran, minutes)].join(' · '),
-          style: planBody(gc, size: 13)),
-      const SizedBox(height: 6),
-      for (final (i, r) in week.runs.indexed) _row(gc, r, week.done[i]?.dayKey, () {
-        final s = week.done[i];
-        if (s != null) fit.openWorkout(s);
-      }),
-    ]);
+  Future<void> _end() async {
+    final ok = await askConfirm(context,
+        title: t.rcEnd, body: t.rcEndBody, confirmLabel: t.rcEnd, cancelLabel: t.cancel, danger: true);
+    if (ok) _run != null ? fit.endRunProgram() : fit.endRacePlan();
   }
 
-  Widget _row(GymColors gc, DatedRun r, DateTime? ran, VoidCallback open) {
-    final today = r.day == todayDate();
-    final done = ran != null;
-    final other = ran == null || ran == r.day ? null : t.rpDoneOn(t.weekday(ran.weekday));
-    return Semantics(
-      label: '${t.weekday(r.day.weekday)}, ${plannedRunTitle(r.run)}, ${other ?? (done ? t.rpDone : t.rpPlanned)}',
-      button: done,
-      excludeSemantics: true,
-      child: Pressable(
-        scale: 0.98,
-        onTap: done ? open : null,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 46),
-          child: Row(children: [
-            SizedBox(
-              width: 48,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(t.weekdayShort(r.day.weekday),
-                    style: AppTheme.f(14, weight: FontWeight.w700, color: today ? gc.accent : gc.textSecondary)),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Text(plannedRunTitle(r.run),
-                    style: AppTheme.f(14.5, weight: today ? FontWeight.w800 : FontWeight.w600, color: gc.text)),
-                if (other != null) Text(other, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-              ]),
-            ),
-            const SizedBox(width: 8),
-            Icon(done ? PhosphorIconsFill.checkCircle : PhosphorIconsRegular.circle,
-                size: 21, color: done ? gc.sage : gc.textTertiary.withValues(alpha: 0.5)),
+  void _menu() {
+    final page = context;
+    showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) {
+        void go(VoidCallback act) {
+          Navigator.of(sheet).pop();
+          act();
+        }
+
+        return AppSheet(children: [
+          SheetTitle(RaceChoice.now?.name ?? t.rcTitle),
+          const SizedBox(height: 16),
+          OptionGroup([
+            OptionItem(t.rpChangeDays, icon: PhosphorIconsRegular.calendarDots, onTap: () => go(() => showProgrammeDays(page))),
+            if (_race?.kind == RaceKind.stations) ...[
+              OptionItem(t.rcGym, icon: PhosphorIconsRegular.barbell, onTap: () => go(() => _kit(page))),
+              OptionItem(t.rcTryRace,
+                  icon: PhosphorIconsRegular.flagCheckered,
+                  detail: t.rcTryRaceHint,
+                  onTap: () => go(() => startStations(page, _race!.raceSession.mix!))),
+            ],
+            OptionItem(t.rcMyRaces, icon: PhosphorIconsRegular.flag, onTap: () => go(() => showMyRaces(page))),
+            OptionItem(t.rcOther, icon: PhosphorIconsRegular.swap, onTap: () => go(fit.goRaces)),
+            OptionItem(t.rcEnd, icon: PhosphorIconsRegular.x, danger: true, onTap: () => go(_end)),
           ]),
-        ),
-      ),
+        ]);
+      },
     );
   }
 
-  Widget _all(GymColors gc) {
-    final weeks = fit.runProgramWeeks;
-    final now = runMonday(todayDate());
-    int planned(RunWeekView w) => w.runs.fold(0, (a, r) => a + r.run.minutes);
-    int ran(RunWeekView w) => {for (final d in w.done) ?d}.fold(0, (a, s) => a + fit.runSecOf(s) ~/ 60);
-    final top = weeks.fold(1, (m, w) => math.max(m, math.max(planned(w), ran(w))));
-    const height = 84.0;
-    Widget key(Color color, String text) => Row(mainAxisSize: MainAxisSize.min, children: [
-          Container(
-              width: 12, height: 12, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
-          const SizedBox(width: 7),
-          Text(text, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-        ]);
-    return PlanCard(title: t.rpAllWeeks, children: [
-      Wrap(spacing: 18, runSpacing: 6, children: [key(gc.bgRaised2, t.rpPlanned), key(gc.accent, t.rpDone)]),
-      const SizedBox(height: 14),
-      Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        for (final w in weeks)
-          Expanded(
-            child: Semantics(
-              label: '${t.rpWeekOf(w.index + 1, plan.weeks)}, ${t.rpMinutesOf(ran(w), planned(w))}',
-              excludeSemantics: true,
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Container(
-                  height: height,
-                  margin: const EdgeInsets.symmetric(horizontal: 2),
-                  alignment: Alignment.bottomCenter,
-                  child: Stack(alignment: Alignment.bottomCenter, children: [
-                    _bar(math.max(4, height * planned(w) / top), gc.bgRaised2),
-                    if (ran(w) > 0) _bar(math.max(4, height * ran(w) / top), gc.accent),
-                  ]),
-                ),
-                const SizedBox(height: 6),
-                FittedBox(
-                  child: Text('${w.index + 1}',
-                      style: AppTheme.f(12,
-                          weight: w.monday == now ? FontWeight.w800 : FontWeight.w600,
-                          color: w.monday == now ? gc.accent : gc.textTertiary)),
-                ),
-              ]),
-            ),
-          ),
-      ]),
-    ]);
-  }
-
-  Widget _bar(double height, Color color) => Container(
-      height: height, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(4)));
+  void _kit(BuildContext context) => showAppSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (sheet) => ListenableBuilder(
+          listenable: fit,
+          builder: (_, _) => AppSheet(children: [
+            StationKit(missing: fit.racePlan?.missing ?? const {}, onChange: fit.setMissing),
+            const SizedBox(height: 16),
+            GoButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),
+          ]),
+        ),
+      );
 }
 
-class RaceList extends StatelessWidget {
-  const RaceList({super.key});
+void showProgrammeDays(BuildContext context) => showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) => ListenableBuilder(
+        listenable: fit,
+        builder: (_, _) {
+          final run = fit.runProgram, race = fit.racePlan;
+          final clash = race?.closeBigDays ?? (run == null || run.beginner ? const [] : runClashes(run.days));
+          return AppSheet(children: [
+            SheetTitle(t.rcWhichDay),
+            const SizedBox(height: 14),
+            if (run != null && run.beginner)
+              RunWeekdays(days: run.days, onDays: fit.setRunDays)
+            else if (run != null)
+              SlotDays(
+                  names: [for (final s in RunPlan.slots[run.days.length]!) runKindName(s)],
+                  days: run.days,
+                  onDays: fit.setRunDays)
+            else if (race != null)
+              SlotDays(names: [for (final s in race.slots) slotName(s)], days: race.days, onDays: fit.setRaceDays),
+            for (final (a, b) in clash.take(1)) ...[
+              const SizedBox(height: 10),
+              Text(t.rcClose(t.weekday(a), t.weekday(b)),
+                  style: AppTheme.f(14, weight: FontWeight.w500, color: sheet.gc.textSecondary, height: 1.4)),
+            ],
+            const SizedBox(height: 18),
+            GoButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),
+          ]);
+        },
+      ),
+    );
+
+class _TodayCard extends StatelessWidget {
+  const _TodayCard(
+      {this.kicker, required this.title, required this.line, required this.look, this.action, this.onAction, this.onTap, this.quiet = false});
+
+  final String? kicker;
+  final String title;
+  final String line;
+  final LookIconData look;
+  final String? action;
+  final VoidCallback? onAction;
+  final VoidCallback? onTap;
+  final bool quiet;
+
+  @override
+  Widget build(BuildContext context) {
+    const soft = Color(0xFFC6D0E2);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: kInk, borderRadius: BorderRadius.circular(16)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Semantics(
+          button: onTap != null,
+          child: Pressable(
+            scale: 0.99,
+            onTap: onTap,
+            child: Row(children: [
+              LookIcon(look, size: 32, color: Colors.white, accent: kBib),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (kicker != null)
+                    Text(kicker!, style: AppTheme.f(14, weight: FontWeight.w600, color: soft, height: 1.3)),
+                  Text(title, style: AppTheme.f(19, weight: FontWeight.w700, color: Colors.white, height: 1.25)),
+                  if (line.isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    Text(line, style: AppTheme.f(14, weight: FontWeight.w500, color: soft, height: 1.35)),
+                  ],
+                ]),
+              ),
+              if (onTap != null) const Icon(PhosphorIconsBold.caretRight, size: 15, color: soft),
+            ]),
+          ),
+        ),
+        if (action != null) ...[
+          const SizedBox(height: 12),
+          GoButton(
+              label: action!,
+              height: 50,
+              onTap: onAction,
+              color: quiet ? const Color(0xFF1F2B42) : kBib,
+              onColor: quiet ? Colors.white : kInk),
+        ],
+      ]),
+    );
+  }
+}
+
+class EaseCard extends StatelessWidget {
+  const EaseCard(this.ease, {super.key});
+
+  final DayEase ease;
 
   @override
   Widget build(BuildContext context) {
     final today = todayDate();
-    final next = fit.nextRace;
-    final past = [for (final r in fit.races.reversed) if (r.date.isBefore(today)) r];
-    String when(GoalRace r) => [
-          if (r.date == today) t.grToday else t.grIn(daysBetween(today, r.date)),
-          t.shortDateYear(r.date),
-          if (r.goalSec != null) t.grGoalLine(ltr(goalClock(r.goalSec!))),
-        ].join(' · ');
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      OptionGroup([
-        if (next != null)
-          OptionItem(raceName(next),
-              icon: PhosphorIconsRegular.flagCheckered,
-              detail: when(next),
-              onTap: () => showRaceSheet(context, race: next))
-        else
-          OptionItem(t.grAdd,
-              icon: PhosphorIconsRegular.flagCheckered,
-              detail: t.grAddHint,
-              onTap: () => showRaceSheet(context, km: fit.runProgram?.goal.km)),
-      ]),
-      if (past.isNotEmpty) ...[
-        const SizedBox(height: 18),
-        SectionLabel(t.grPast),
-        const SizedBox(height: 8),
-        OptionGroup([
-          for (final r in past.take(6))
-            OptionItem(raceName(r),
-                detail: [
-                  t.shortDateYear(r.date),
-                  if (fit.raceResult(r) case final s?) runResultText(s) else t.grNoResult,
-                ].join(' · '),
-                onTap: () => switch (fit.raceResult(r)) {
-                      final s? => fit.openWorkout(s),
-                      _ => showRaceSheet(context, race: r),
-                    }),
-        ]),
+    final session = fit.raceToday?.session.easier;
+    final run = fit.runProgram == null ? null : fit.runToday;
+    final easier = session != null
+        ? sessionTitle(session)
+        : run == null
+            ? ''
+            : plannedRunTitle(fit.runProgram!.lighterRun(run, fit.runWeekView(runMonday(today))?.index ?? 0));
+    final rest = ease != DayEase.tired || (session?.parts.isEmpty ?? false);
+    void take(bool r) {
+      HapticFeedback.lightImpact();
+      fit.easeDay(today, rest: r);
+    }
+
+    return RaceNote(
+      look: ease == DayEase.tired ? LookIcons.leaf : LookIcons.bed,
+      title: switch (ease) {
+        DayEase.sick => t.rcEaseSick,
+        DayEase.pain => t.rcEasePain,
+        DayEase.tired => t.rcEaseTired,
+      },
+      lines: [
+        switch (ease) {
+          DayEase.sick => t.rcEaseSickBody,
+          DayEase.pain => t.rcEasePainBody,
+          DayEase.tired => rest ? t.rcEaseSickBody : t.rcEaseTiredBody(easier),
+        },
       ],
-    ]);
+      children: [
+        GoButton(label: rest ? t.rcEaseRest : t.rcEaseTake, height: 50, onTap: () => take(rest)),
+        const SizedBox(height: 4),
+        Center(child: LinkButton(t.rcEaseKeep, onTap: () => fit.keepDay(today))),
+      ],
+    );
   }
 }

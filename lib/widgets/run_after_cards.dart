@@ -16,7 +16,9 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'check_in.dart';
+import 'look/look_icon.dart';
 import 'plan_parts.dart';
+import 'race_parts.dart';
 import 'route_view.dart' show RouteStats, routeClock;
 import 'run_plan_parts.dart';
 import 'shoe_sheet.dart';
@@ -45,7 +47,8 @@ List<Widget> runCards(LoggedSession s, {bool rate = true}) {
   return [
     if (run && planRunWeek(s) != null) RunWeekCard(s),
     if (run || (_wearsShoes(s) && (fit.shoes.isNotEmpty || s.run?.shoe != null))) RunFeelCard(s, rate: rate && run),
-    if (s.run?.laps.isNotEmpty ?? false) RunLapsCard(s),
+    if (fit.withStations(s)) StationPartsCard(s) else if (s.run?.laps.isNotEmpty ?? false) RunLapsCard(s),
+    if (raceWeekOf(s) != null) RaceWeekCard(s),
     if (RunBestsCard.shows(s)) RunBestsCard(s),
   ];
 }
@@ -95,6 +98,79 @@ class RunWeekCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+RaceWeekView? raceWeekOf(LoggedSession s) {
+  if (fit.racePlan == null || runMonday(s.dayKey) != runMonday(todayDate())) return null;
+  final week = fit.raceWeekView(runMonday(s.dayKey));
+  return week != null && week.done.any((d) => d.contains(s)) ? week : null;
+}
+
+class RaceWeekCard extends StatelessWidget {
+  const RaceWeekCard(this.session, {super.key});
+
+  final LoggedSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final week = raceWeekOf(session)!;
+    final done = week.done.where((d) => d.isNotEmpty && !d.contains(null)).length;
+    return OptionGroup([
+      OptionItem('${t.rpWeekOf(week.index + 1, fit.racePlan!.weeks)} · ${t.rcDone(done, week.sessions.length)}',
+          icon: PhosphorIconsRegular.flagCheckered, detail: programmeLine(), onTap: fit.goRunPlan),
+    ]);
+  }
+}
+
+class StationPartsCard extends StatelessWidget {
+  const StationPartsCard(this.session, {super.key});
+
+  final LoggedSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final run = session.run!;
+    final runs = [for (final l in run.laps) if (l.kind == RunStepKind.work && l.meters >= 20) l];
+    final stations = [for (final l in run.laps) if (l.kind == RunStepKind.station) l];
+    int sum(Iterable<RunLap> all) => all.fold(0.0, (a, l) => a + l.sec).round();
+    final even = runs.length > 1 && runs.every((l) => (l.meters - runs.first.meters).abs() < runs.first.meters * .1);
+    final fastest = even ? runs.reduce((a, b) => b.sec < a.sec ? b : a) : null;
+    Widget row(LookIconData look, String name, String time, {String? tag, bool strong = false}) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: MergeSemantics(
+            child: Row(children: [
+              LookIcon(look, size: 21),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  Text(name,
+                      style: AppTheme.f(14.5,
+                          weight: strong ? FontWeight.w800 : FontWeight.w600, color: gc.text, height: 1.3)),
+                  if (tag != null) Text(tag, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.sage)),
+                ]),
+              ),
+              const SizedBox(width: 10),
+              Text(time,
+                  style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text).copyWith(fontFeatures: _tabular)),
+            ]),
+          ),
+        );
+    String clock(num sec) => ltr(routeClock(sec.round()));
+    return PlanCard(title: t.rcPartsTitle, children: [
+      row(LookIcons.stopwatch, t.rcTotal, clock(sum(run.laps)), strong: true),
+      if (runs.isNotEmpty) row(LookIcons.run, t.rcRunning, clock(sum(runs)), strong: true),
+      if (stations.isNotEmpty) row(LookIcons.sled, t.rcStationsWord, clock(sum(stations)), strong: true),
+      Divider(height: 18, thickness: 1, color: gc.border),
+      for (final l in run.laps)
+        if (l.kind == RunStepKind.work)
+          row(LookIcons.run, '${t.rcRun} ${l.rep}, ${stationMeters((l.meters / 10).round() * 10)}', clock(l.sec),
+              tag: l == fastest ? t.rcFastest : null)
+        else if (l.kind == RunStepKind.station && l.rep >= 1 && l.rep <= run.stations.length)
+          if (run.stations[l.rep - 1] case final s when s.meters + s.reps + s.sec > 0)
+            row(stationLook(s.id), '${stationName(s.id)}, ${stationAmount(s)}', clock(l.sec)),
+    ]);
   }
 }
 

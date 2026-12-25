@@ -302,6 +302,18 @@ void main() {
         ..done = true;
     }
 
+    test('a workout over midnight is named by the day it began', () {
+      final now = DateTime.now();
+      final end = DateTime(now.year, now.month, now.day - 3, 0, 20);
+      fit.sessions.add(LoggedSession(end, 1800, [
+        LoggedExercise(bench, bench, fit.exerciseById(bench)!.primary, [LoggedSet(10, 40)]),
+      ]));
+      start();
+      done(0, 12, 40);
+      final began = DateTime(now.year, now.month, now.day - 4);
+      expect(beatText(bench, fit.beatFor(0)!.stand!, fit.beatFor(0)!.day), '2 reps ahead of ${t.weekdayInline(began.weekday)}');
+    });
+
     test('live standing against the same sets, in words', () {
       final last = day(2, [LoggedSet(10, 40), LoggedSet(9, 40), LoggedSet(8, 40)]);
       start();
