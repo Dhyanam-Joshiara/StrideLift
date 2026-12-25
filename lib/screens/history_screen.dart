@@ -8,6 +8,7 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/look/look_kit.dart' show FitTitle;
 import '../widgets/route_view.dart';
 import '../widgets/entrance.dart';
 import '../widgets/sheet_page.dart';
@@ -349,9 +350,8 @@ class WorkoutHistoryCard extends StatelessWidget {
               style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary)),
         ),
         Expanded(
-          child: Text(t.catalogName(e.id, e.name),
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
+          child: FitTitle(t.catalogName(e.id, e.name),
+              lines: 3,
               style: AppTheme.f(13, weight: FontWeight.w600, color: gc.text)),
         ),
         if (e.workingSets.any(fit.recordSets.contains)) ...[

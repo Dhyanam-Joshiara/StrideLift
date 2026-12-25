@@ -239,7 +239,9 @@ class _CircuitEditorState extends State<_CircuitEditor> {
           child: Align(
               widthFactor: 1,
               heightFactor: 1,
-              child: Text('$label $value', style: AppTheme.f(12.5, weight: FontWeight.w700, color: tone))),
+              child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('$label $value', maxLines: 1, style: AppTheme.f(12.5, weight: FontWeight.w700, color: tone)))),
         ),
       );
 

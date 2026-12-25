@@ -19,7 +19,9 @@ class MedalShelf extends StatelessWidget {
   final double size;
 
   static double heightOf(BuildContext context, double size) =>
-      size + 9 + (MediaQuery.textScalerOf(context).scale(13) * 1.2 * 2).ceilToDouble();
+      size + 9 + (MediaQuery.textScalerOf(context).scale(13) * 1.2 * _lines(context)).ceilToDouble();
+
+  static int _lines(BuildContext context) => MediaQuery.textScalerOf(context).scale(10) >= 13 ? 3 : 2;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +92,7 @@ class MedalShelf extends StatelessWidget {
               Flexible(
                 child: Text(
                   won ? awardName(id) : t.medalNotYet,
-                  maxLines: 2,
+                  maxLines: _lines(context),
                   textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(13,
