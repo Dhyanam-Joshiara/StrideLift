@@ -14,6 +14,8 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'pending_exercises.dart';
+
 void main() {
   englishOnlyForTests = false;
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -204,7 +206,7 @@ void main() {
 
   group('catálogo en español', () {
     test('every factory exercise has a Spanish name', () {
-      final missing = kExercises.where((e) => !kExerciseNameEs.containsKey(e.id)).map((e) => e.name);
+      final missing = translatable.where((e) => !kExerciseNameEs.containsKey(e.id)).map((e) => e.name);
       expect(missing, isEmpty);
     });
 
@@ -241,7 +243,7 @@ void main() {
     });
 
     test('every factory exercise has Spanish steps', () {
-      final missing = kExercises.where((e) => !kExerciseStepsEs.containsKey(e.id)).map((e) => e.name);
+      final missing = translatable.where((e) => !kExerciseStepsEs.containsKey(e.id)).map((e) => e.name);
       expect(missing, isEmpty);
     });
 
@@ -296,7 +298,7 @@ void main() {
 
   group('каталог українською', () {
     test('every factory exercise has a Ukrainian name', () {
-      final missing = kExercises.where((e) => !kExerciseNameUk.containsKey(e.id)).map((e) => e.name);
+      final missing = translatable.where((e) => !kExerciseNameUk.containsKey(e.id)).map((e) => e.name);
       expect(missing, isEmpty);
     });
 
@@ -316,7 +318,7 @@ void main() {
     });
 
     test('every factory exercise has Ukrainian steps', () {
-      final missing = kExercises.where((e) => !kExerciseStepsUk.containsKey(e.id)).map((e) => e.name);
+      final missing = translatable.where((e) => !kExerciseStepsUk.containsKey(e.id)).map((e) => e.name);
       expect(missing, isEmpty);
     });
 

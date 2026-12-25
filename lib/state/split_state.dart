@@ -25,7 +25,7 @@ mixin SplitState on FitCore {
     final week = weekPlanOn(day), run = _runSplitOn(day);
     return week == null || run == null
         ? week ?? run
-        : SplitDay(muscles: week.muscles, sports: {...week.sports, ...run.sports}.toList());
+        : SplitDay(muscles: week.muscles.isEmpty ? run.muscles : week.muscles, sports: {...week.sports, ...run.sports}.toList());
   }
 
   void pickToday(SplitDay? day) => pickDay(todayDate(), day);

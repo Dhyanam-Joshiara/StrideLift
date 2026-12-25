@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../models/best_efforts.dart';
 import '../models/interval_plan.dart';
 import '../models/route_track.dart' show kKmPerMile;
+import '../models/race_data.dart';
 import '../models/run_details.dart';
 import '../models/run_plan.dart';
 import '../models/workout.dart';
@@ -14,6 +15,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'dialogs.dart';
 import 'glass.dart';
+import 'race_parts.dart' show raceKindName;
 import 'route_view.dart' show routeClock;
 import 'split_names.dart' show sportName;
 import 'ui_kit.dart';
@@ -33,9 +35,23 @@ String distanceName(double km) {
   return runLength(km);
 }
 
-String runGoalName(RunGoal g) => g == RunGoal.first5k ? t.rpGoal5k : distanceName(g.km);
+String runGoalName(RunGoal g) => switch (g) {
+      RunGoal.first5k => t.rpGoal5k,
+      RunGoal.faster5k => t.rcFaster5k,
+      _ => distanceName(g.km),
+    };
 
-String raceName(GoalRace r) => r.name.isEmpty ? distanceName(r.km) : r.name;
+String raceName(GoalRace r) => r.name.isNotEmpty
+    ? r.name
+    : switch (RaceKind.values.asNameMap()[r.kind]) {
+        RaceKind.stations => t.rcFitnessRace,
+        final k? => raceKindName(k),
+        _ => distanceName(r.km),
+      };
+
+String raceResultText(GoalRace r, LoggedSession s) => r.kind.isEmpty
+    ? runResultText(s)
+    : routeClock([for (final x in fit.sessions) if (x.dayKey == r.date) x.durationSec].fold(0, (a, b) => a + b));
 
 String runKindName(RunKind k) => switch (k) {
       RunKind.walkRun => t.rpKindWalkRun,
@@ -249,7 +265,7 @@ class _RaceSheetState extends State<_RaceSheet> {
   void _save() {
     final was = widget.race;
     final race = GoalRace(was?.id ?? 'r${DateTime.now().microsecondsSinceEpoch}',
-        name: _name.text.trim(), date: _date, km: _km, goalSec: _goal);
+        name: _name.text.trim(), date: _date, km: _km, goalSec: _goal, kind: was?.kind ?? '');
     fit.saveRace(race);
     HapticFeedback.lightImpact();
     Navigator.of(context).pop(race);
@@ -276,12 +292,14 @@ class _RaceSheetState extends State<_RaceSheet> {
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
         ),
       ),
-      const SizedBox(height: 16),
-      Wrap(spacing: 8, runSpacing: 8, children: [
-        for (final km in _usual)
-          ChoicePill(distanceName(km), on: (km - _km).abs() < 0.05, onTap: () => setState(() => _km = km)),
-        ChoicePill(other ? runLength(_km) : t.grOther, on: other, onTap: _other),
-      ]),
+      if (widget.race?.kind.isEmpty ?? true) ...[
+        const SizedBox(height: 16),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final km in _usual)
+            ChoicePill(distanceName(km), on: (km - _km).abs() < 0.05, onTap: () => setState(() => _km = km)),
+          ChoicePill(other ? runLength(_km) : t.grOther, on: other, onTap: _other),
+        ]),
+      ],
       const SizedBox(height: 14),
       OptionGroup([
         OptionItem(t.grDate,

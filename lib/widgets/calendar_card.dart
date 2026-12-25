@@ -9,6 +9,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'body_map.dart' show heatLevelColor;
 import 'day_off_sheet.dart';
+import 'race_parts.dart' show joinSession;
 import 'run_plan_parts.dart' show joinRun, raceName;
 import 'split_names.dart';
 
@@ -213,13 +214,19 @@ class _CalendarViewState extends State<CalendarView> {
 
 String planTitleOn(DateTime day) {
   final pick = fit.dayPickOn(day);
-  final run = fit.runPlannedOn(day);
+  final race = fit.raceSessionOn(day);
+  final run = race == null ? fit.runPlannedOn(day) : null;
   if (pick != null) {
     final title = splitDayTitle(pick);
     return run != null && pick.sports.contains('outdoor-run') ? joinRun(title, run) : title;
   }
   final rotated = fit.rotating && day.isAfter(todayDate());
   final routine = rotated ? null : fit.routineOn(day);
+  if (race != null) {
+    final week = rotated ? null : fit.weekPlanOn(day);
+    return joinSession(
+        routine != null ? fit.routineTitle(routine) : week == null || week.isRest ? '' : splitDayTitle(week), race);
+  }
   if (run != null) {
     final week = rotated ? null : fit.weekPlanOn(day);
     return joinRun(routine != null

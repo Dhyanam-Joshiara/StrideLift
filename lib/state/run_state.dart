@@ -15,6 +15,7 @@ typedef RunWeekView = ({int index, DateTime monday, List<DatedRun> runs, List<Lo
 
 mixin RunState on SplitState, FitCore, StatsState {
   RunPlan? runProgram;
+  RacePlan? racePlan;
   final List<GoalRace> races = [];
   final List<Shoe> shoes = [];
   DateTime? _runPlanOff;
@@ -36,10 +37,18 @@ mixin RunState on SplitState, FitCore, StatsState {
   List<LoggedSession> get runSessions =>
       _remember('runSessions', () => [for (final s in sessions) if (isRunSession(s)) s]);
 
+  bool withStations(LoggedSession s) => s.run?.stations.isNotEmpty ?? false;
+
+  List<LoggedSession> get plainRuns =>
+      _remember('plainRuns', () => [for (final s in runSessions) if (!withStations(s)) s]);
+
   bool _sickOn(DateTime day) => const {'sick', 'injury'}.contains(daysOff[_dayId(day)]);
+
+  PlannedRun? raceRunOn(DateTime day) => null;
 
   void startRunProgram(RunPlan plan) {
     runProgram = plan;
+    racePlan = null;
     final race = plan.race;
     if (race != null && raceOn(race) == null) {
       races.add(GoalRace('r${DateTime.now().microsecondsSinceEpoch}', name: '', date: race, km: plan.goal.km));
@@ -56,7 +65,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   void setRunDays(List<int> days) {
     final plan = runProgram;
     if (plan == null || days.length != plan.days.length || days.toSet().length != days.length) return;
-    runProgram = plan.copyWith(days: days);
+    runProgram = plan.copyWith(days: days, moves: const []);
     _runChanged();
   }
 
@@ -135,13 +144,13 @@ mixin RunState on SplitState, FitCore, StatsState {
         return out;
       }, todayDate());
 
-  PlannedRun? runPlannedOn(DateTime day) => runProgram == null ? null : _runSchedule[dayOf(day)];
+  PlannedRun? runPlannedOn(DateTime day) => runProgram == null ? raceRunOn(dayOf(day)) : _runSchedule[dayOf(day)];
 
   bool get runDoneToday => runSessions.any((s) => s.dayKey == todayDate());
 
   PlannedRun? get runToday {
     final today = todayDate(), pick = dayPick;
-    if (runProgram == null || runDoneToday || dayOffOn(today) != null) return null;
+    if ((runProgram == null && racePlan == null) || runDoneToday || dayOffOn(today) != null) return null;
     if (pick == null) return runPlannedOn(today);
     return pick.sports.contains('outdoor-run') ? runPlannedOn(today) ?? _missedRun : null;
   }
@@ -187,7 +196,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   }
 
   LoggedSession? raceResult(GoalRace race) {
-    final ran = runSessions.where((s) => s.dayKey == race.date).toList()
+    final ran = (race.kind.isEmpty ? runSessions : sessions).where((s) => s.dayKey == race.date).toList()
       ..sort((a, b) => runKmOf(b).compareTo(runKmOf(a)));
     return ran.firstOrNull;
   }
@@ -203,6 +212,11 @@ mixin RunState on SplitState, FitCore, StatsState {
       final fit = RunPlan.fitTo(plan.goal, todayDate(), race: race.date);
       runProgram = plan.copyWith(race: () => race.date, from: fit.from, first: fit.first);
     }
+    final program = racePlan;
+    if (program != null && was != null && program.race == was.date && was.date != race.date) {
+      final fit = RacePlan.fitTo(program.kind, program.weeks, todayDate(), race: race.date);
+      racePlan = program.copyWith(race: () => race.date, from: fit.from, first: fit.first, weeks: fit.weeks);
+    }
     _runChanged();
   }
 
@@ -214,7 +228,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   double? longestRunBefore(DateTime at, {int days = 30, LoggedSession? except}) {
     final from = shiftDays(dayOf(at), -days);
     double? best;
-    for (final s in runSessions) {
+    for (final s in plainRuns) {
       if (s == except || !s.date.isBefore(at) || s.dayKey.isBefore(from)) continue;
       final km = runKmOf(s);
       if (km > 0 && (best == null || km > best)) best = km;
@@ -225,7 +239,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   double? get usualRunPace {
     final from = shiftDays(todayDate(), -30);
     var km = 0.0, sec = 0;
-    for (final s in runSessions) {
+    for (final s in plainRuns) {
       if (s.dayKey.isBefore(from) || runKmOf(s) <= 0) continue;
       km += runKmOf(s);
       sec += runSecOf(s);
@@ -247,7 +261,7 @@ mixin RunState on SplitState, FitCore, StatsState {
   }
 
   bool get ranFarLately {
-    final last = runSessions.lastOrNull;
+    final last = plainRuns.lastOrNull;
     if (last == null || daysBetween(last.dayKey, todayDate()) > 2 || raceOn(last.dayKey) != null) return false;
     final before = longestRunBefore(last.day, except: last);
     return before != null && runKmOf(last) > before * 1.1 + 0.05;
@@ -259,7 +273,7 @@ mixin RunState on SplitState, FitCore, StatsState {
 
   Map<int, double> effortsOf(LoggedSession s) {
     final track = s.route;
-    if (track == null || !isRunSession(s)) return const {};
+    if (track == null || !isRunSession(s) || withStations(s)) return const {};
     final km = runKmOf(s);
     return track.efforts ?? (_rough[track] ??= track.roughEfforts(km > 0 ? km * 1000 : track.length));
   }
@@ -316,7 +330,7 @@ mixin RunState on SplitState, FitCore, StatsState {
             take(RunFitness(effortLength(m), b.sec), b.session, m, b.approx);
           }
         }
-        for (final s in runSessions) {
+        for (final s in plainRuns) {
           if (s.route != null || s.dayKey.isBefore(from)) continue;
           final meters = runKmOf(s) * 1000, sec = runSecOf(s);
           if (meters < 1500 || meters > 42300 || sec <= 0) continue;
@@ -379,10 +393,11 @@ mixin RunState on SplitState, FitCore, StatsState {
     notifyListeners();
   }
 
-  Map<String, dynamic>? runningJson() => runProgram == null && races.isEmpty && shoes.isEmpty
+  Map<String, dynamic>? runningJson() => runProgram == null && racePlan == null && races.isEmpty && shoes.isEmpty
       ? null
       : {
           if (runProgram != null) 'plan': runProgram!.toJson(),
+          if (racePlan != null) 'race': racePlan!.toJson(),
           if (races.isNotEmpty) 'races': [for (final r in races) r.toJson()],
           if (shoes.isNotEmpty) 'shoes': [for (final s in shoes) s.toJson()],
         };
@@ -391,6 +406,7 @@ mixin RunState on SplitState, FitCore, StatsState {
     final data = raw is Map ? raw : const {};
     List<Object?> list(String k) => data[k] is List ? data[k] as List : const [];
     runProgram = RunPlan.fromJson(data['plan']);
+    racePlan = runProgram == null ? RacePlan.fromJson(data['race']) : null;
     _runPlanOff = null;
     races
       ..clear()
