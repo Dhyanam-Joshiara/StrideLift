@@ -540,7 +540,7 @@ class _LineRow extends StatelessWidget {
         ],
       );
     }
-    final under = time != null && stop.time.length > 8 && lookBig(context);
+    final under = time != null && lookBig(context) && stop.time.length > (lookNarrow(context) ? 6 : 8);
     final name = Wrap(
       spacing: 10,
       crossAxisAlignment: WrapCrossAlignment.center,

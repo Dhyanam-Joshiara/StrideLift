@@ -997,6 +997,7 @@ class FitState extends FitCore
     noteFolders.clear();
     moments.clear();
     RunPhotos.instance.clear();
+    Store.instance.setNote('run_view', '');
     loadNutrition(null);
     loadEnergyPlan(null);
     _clearPlanSafety();

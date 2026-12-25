@@ -53,7 +53,7 @@ class NoJournal implements RunJournal {
 }
 
 class Walker {
-  Walker() : now = DateTime.now().subtract(const Duration(minutes: 5)) {
+  Walker() : now = todayDate().add(const Duration(hours: 12)) {
     run = RunTracker(source: source, journal: NoJournal(), now: () => now, notice: (_, _) {});
   }
 
@@ -354,9 +354,8 @@ void main() {
       if (still.evaluate().isNotEmpty) expect(times(still), 0);
     }
     expect(find.byElementPredicate((e) => e.renderObject is RenderBox && painted.containsKey(e.renderObject) && e.widget is Ground), findsNothing);
-    expect(times(find.text(t.runTime)), greaterThanOrEqualTo(20));
-    print('$count render objects painted each second: ${painted.keys.map((r) => r.debugCreator).take(60).join('\n')}');
-    expect(count, lessThan(400));
+    expect(times(find.descendant(of: find.byType(RunStatRow), matching: find.byType(FittedBox)).first), 20);
+    expect(count, lessThan(60));
     for (final quiet in ['RunScreen', 'RunLive', 'Ground', 'LineTrack', 'LineTrackView', '_LineRow', 'HoldButton']) {
       expect(built.keys, isNot(contains(quiet)));
     }
