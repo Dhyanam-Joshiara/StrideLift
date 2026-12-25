@@ -21,15 +21,16 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/drive_backup_sheet.dart';
-import '../widgets/track_lanes.dart';
-import '../widgets/app_background.dart';
 import '../widgets/body_rulers.dart';
 import '../widgets/body_map.dart';
 import '../widgets/entrance.dart';
 import '../widgets/keyboard_guard.dart';
+import '../widgets/look/look_icon.dart';
+import '../widgets/look/look_kit.dart';
 import '../widgets/more_below.dart';
 import '../widgets/own_backup_sheet.dart' show bringBackFromFile;
 import '../widgets/photo_source_sheet.dart';
+import '../widgets/road.dart';
 import '../widgets/rolling_text.dart';
 import '../widgets/speed_panel.dart';
 import '../widgets/ui_kit.dart';
@@ -312,92 +313,88 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ValueListenableBuilder<int>(valueListenable: _at, builder: (_, _, _) => _bottomBar(gc)),
       ],
     );
-    return Scaffold(
-      backgroundColor: gc.bg,
-      resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          Positioned.fill(child: RepaintBoundary(child: _Glow(gc))),
-          const Positioned.fill(child: RepaintBoundary(child: AppBackground(pattern: 'dots'))),
-          SafeArea(
-            child: _wide
-                ? LayoutBuilder(
-                    builder: (context, box) => Center(
-                      child: Container(
-                        width: math.min(1080, box.maxWidth - 64),
-                        height: math.min(660, box.maxHeight - 48),
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(
-                          color: gc.bg.withValues(alpha: 0.72),
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: content,
-                      ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: _wide ? (fit.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark) : SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: gc.bg,
+        resizeToAvoidBottomInset: false,
+        body: _wide
+            ? SafeArea(
+                child: LayoutBuilder(
+                  builder: (context, box) => Center(
+                    child: Container(
+                      width: math.min(1080, box.maxWidth - 64),
+                      height: math.min(660, box.maxHeight - 48),
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(28)),
+                      child: content,
                     ),
-                  )
-                : content,
-          ),
-        ],
+                  ),
+                ),
+              )
+            : SafeArea(top: false, child: content),
       ),
     );
   }
 
   Widget _topBar(GymColors gc) {
-    return Padding(
-      padding: _wide ? const EdgeInsets.fromLTRB(44, 30, 36, 0) : const EdgeInsets.fromLTRB(24, 16, 16, 0),
-      child: Row(
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                for (int i = 0; i <= _last; i++)
-                  Expanded(
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 280),
-                      curve: Curves.easeOutCubic,
-                      margin: const EdgeInsetsDirectional.only(end: 6),
-                      height: 3,
-                      decoration: BoxDecoration(
-                        color: i <= _index ? gc.text : gc.bgRaised2,
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 10),
-          Semantics(
-            button: true,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _finish,
-              child: Container(
-                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text(t.skip2,
-                    style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textTertiary)),
-              ),
-            ),
-          ),
-        ],
+    final first = _index == 0;
+    final safe = _wide ? 0.0 : MediaQuery.paddingOf(context).top;
+    final skip = Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _finish,
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: Text(t.skip2, style: AppTheme.f(15, weight: FontWeight.w700, color: Colors.white)),
+        ),
       ),
+    );
+    final bar = Row(children: [
+      Expanded(
+        child: Semantics(
+          label: sentenceCase(t.onbStep(_index, _last)),
+          child: RoadStrip(at: _index, stops: _last + 1),
+        ),
+      ),
+      const SizedBox(width: 10),
+      skip,
+    ]);
+    if (_wide) {
+      return Container(color: kTrack, padding: const EdgeInsets.fromLTRB(44, 14, 36, 14), child: bar);
+    }
+    return AnimatedSize(
+      duration: Duration(milliseconds: lookStill(context) ? 0 : 280),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: first
+          ? const SizedBox(width: double.infinity)
+          : Container(
+              color: kTrack,
+              padding: EdgeInsets.fromLTRB(lookSide(context), safe + 10, lookSide(context) - 6, 10),
+              child: bar,
+            ),
     );
   }
 
   Widget _bottomBar(GymColors gc) {
     final waiting = _index == _goalPage && !fit.hasWeeklyGoal;
-    final next = Opacity(opacity: waiting ? 0.4 : 1, child: PrimaryButton(
-      label: _index == _last
-          ? t.welcomeStart
+    if (_index == 0 && !_wide) return _firstBar(gc);
+    final next = GoButton(
+      label: _index == 0
+          ? sentenceCase(t.welcomeStart)
+          : _index == _last
+          ? sentenceCase(t.welcomeStart)
           : _index == 3 && fit.profile.photo.isEmpty
-              ? t.onbPhotoLater
-              : t.next,
+              ? sentenceCase(t.onbPhotoLater)
+              : sentenceCase(t.next),
       onTap: waiting ? null : () => _index == _last ? _finish() : _go(_index + 1),
-    ));
+    );
     final bar = Padding(
-      padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 32) : const EdgeInsets.fromLTRB(24, 8, 24, 22),
+      padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 32) : const EdgeInsets.fromLTRB(20, 8, 20, 16),
       child: Row(
         children: [
           TweenAnimationBuilder<double>(
@@ -429,8 +426,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 width: 56,
                 height: 56,
                 margin: const EdgeInsetsDirectional.only(end: 12),
-                decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
-                child: Icon(PhosphorIconsBold.arrowLeft, size: 18, color: gc.textSecondary),
+                decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
+                child: Icon(PhosphorIconsBold.arrowLeft, size: 18, color: gc.text),
               ),
             ),
             ),
@@ -468,7 +465,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 }(),
                 const SizedBox(height: 22),
               ],
-              _in(0, Padding(padding: const EdgeInsetsDirectional.only(start: 4), child: _label(gc, t.onbStep(step, _last)))),
+              _in(0, Padding(padding: const EdgeInsetsDirectional.only(start: 4), child: _label(gc, sentenceCase(t.onbStep(step, _last))))),
               const SizedBox(height: 10),
               _in(
                 1,
@@ -520,7 +517,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _in(0, _label(gc, t.onbStep(step, _last))),
+                      _in(0, _label(gc, sentenceCase(t.onbStep(step, _last)))),
                       const SizedBox(height: 14),
                       _in(1, Text(title, style: AppTheme.f(40, weight: FontWeight.w800, color: gc.text, height: 1.08))),
                       const SizedBox(height: 16),
@@ -564,8 +561,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _label(GymColors gc, String text) => Text(text.toUpperCase(),
-      style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4));
+  Widget _firstBar(GymColors gc) => Padding(
+        padding: EdgeInsets.fromLTRB(lookSide(context), 6, lookSide(context), 6),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          GoButton(label: sentenceCase(t.welcomeStart), onTap: () => _go(1)),
+          if (OwnBackup.instance.supported)
+            LinkButton(t.bkUsedBefore, size: 15, onTap: () => bringBackFromFile(context))
+          else
+            const SizedBox(height: 12),
+          if (DriveBackup.instance.supported)
+            LinkButton(t.onbRestoreDrive, size: 15, onTap: () => showDriveBackupSheet(context)),
+        ]),
+      );
+
+  Widget _label(GymColors gc, String text) =>
+      Text(text, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary));
 
   Widget _group(GymColors gc, List<Widget> rows) {
     return Container(
@@ -601,9 +611,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _in(0, const TrackCard(height: 170, progress: 0.72, child: SizedBox.expand(child: _WelcomeMark()))),
+                  _in(0, Container(
+                    height: 230,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(color: kTrack, borderRadius: BorderRadius.circular(20)),
+                    child: const RoadPicture(),
+                  )),
                   const SizedBox(height: 22),
-                  _in(1, _label(gc, t.welcomeKicker)),
+                  _in(1, _label(gc, sentenceCase(t.welcomeKicker))),
                   const SizedBox(height: 8),
                   _in(2, Text('StrideLift', style: AppTheme.f(52, weight: FontWeight.w800, color: gc.text, height: 1))),
                   const SizedBox(height: 12),
@@ -643,77 +658,98 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       );
     }
-    return LayoutBuilder(
-      builder: (context, box) => MoreBelow(child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight - 40),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _in(
-                0,
-                const TrackCard(height: 150, progress: 0.72, child: SizedBox.expand(child: _WelcomeMark())),
-              ),
-              const SizedBox(height: 26),
-              _in(
-                1,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(t.welcomeKicker.toUpperCase(),
-                      style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-                ),
-              ),
-              const SizedBox(height: 8),
-              _in(
-                2,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text('StrideLift',
-                      style: AppTheme.f(44, weight: FontWeight.w800, color: gc.text, height: 1)),
-                ),
-              ),
-              const SizedBox(height: 12),
-              _in(
-                3,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(kIsWeb ? t.webWelcomeBlurb : t.welcomeBlurb,
-                      style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.5)),
-                ),
-              ),
-              if (OwnBackup.instance.supported)
-                _in(3, Align(alignment: AlignmentDirectional.centerStart, child: _usedBefore(gc)))
-              else
-                const SizedBox(height: 22),
-              _in(
-                4,
-                _group(gc, [
-                  _promise(gc, PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
-                  kIsWeb
-                      ? _promise(gc, PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
-                      : _promise(gc, PhosphorIconsRegular.shieldCheck, t.fullyOffline, t.fullyOfflineWhy),
-                  _promise(gc, PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
+    final tight = lookNarrow(context) || lookBig(context);
+    final roomy = MediaQuery.sizeOf(context).height >= 780 && !lookBig(context);
+    return CustomScrollView(slivers: [
+      SliverFillRemaining(
+        hasScrollBody: false,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(
+            child: ColoredBox(
+              color: kTrack,
+              child: Padding(
+                padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + (tight ? 10 : 30), bottom: 24),
+                child: Column(children: [
+                  Semantics(
+                    label: 'StrideLift',
+                    excludeSemantics: true,
+                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Image.asset('assets/img/mark.png',
+                          height: tight ? 32 : 44, color: Colors.white, colorBlendMode: BlendMode.srcIn),
+                      const SizedBox(width: 11),
+                      Text('StrideLift',
+                          textScaler: TextScaler.noScaling,
+                          style: AppTheme.d(tight ? 24 : 29, weight: FontWeight.w800, color: Colors.white, letterSpacing: -0.5, height: 1.1)),
+                    ]),
+                  ),
+                  SizedBox(height: tight ? 6 : 18),
+                  Expanded(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 120),
+                      child: const SizedBox(width: double.infinity, child: RoadPicture()),
+                    ),
+                  ),
                 ]),
               ),
-              if (DriveBackup.instance.supported) ...[
-                const SizedBox(height: 12),
-                _in(
-                  5,
-                  GhostButton(
-                    label: t.onbRestoreDrive,
-                    icon: PhosphorIconsRegular.cloudArrowDown,
-                    onTap: () => showDriveBackupSheet(context),
+            ),
+          ),
+          Stack(clipBehavior: Clip.none, children: [
+            const Positioned(left: 0, right: 0, top: -1, height: 30, child: ColoredBox(color: kTrack)),
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.fromLTRB(lookSide(context), tight ? 16 : 22, lookSide(context), 8),
+              decoration: BoxDecoration(color: gc.bg, borderRadius: const BorderRadius.vertical(top: Radius.circular(28))),
+              child: Column(children: [
+                Semantics(
+                  header: true,
+                  child: DisplayScale(
+                    child: Text(t.hmWelTitle,
+                        textAlign: TextAlign.center,
+                        style: AppTheme.f(tight ? 23 : 28, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.5, height: 1.15)),
                   ),
                 ),
-              ],
-            ],
-          ),
-        ),
-      )),
-    );
+                SizedBox(height: tight ? 7 : 10),
+                Text(kIsWeb ? t.webWelcomeBlurb : t.hmWelBody,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(tight ? 14 : 16, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                SizedBox(height: tight ? 12 : 18),
+                if (!(lookNarrow(context) && lookBig(context)))
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    _reason(gc, LookIcons.heart, t.freeForever),
+                    _reason(gc, LookIcons.home, kIsWeb ? t.webOwnServer : t.fullyOffline),
+                    _reason(gc, LookIcons.journal, t.yoursToTake),
+                  ])
+                else
+                  Text([t.freeForever, t.fullyOffline, t.yoursToTake].join(', '),
+                      textAlign: TextAlign.center,
+                      style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.35)),
+                if (roomy && !kIsWeb) ...[
+                  const SizedBox(height: 14),
+                  Text(t.hmPhoneFree,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                ],
+                SizedBox(height: tight ? 4 : 10),
+              ]),
+            ),
+          ]),
+        ]),
+      ),
+    ]);
   }
+
+  Widget _reason(GymColors gc, LookIconData look, String title) => Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5),
+          child: Column(children: [
+            LookIcon(look, size: 28),
+            const SizedBox(height: 6),
+            Text(title,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.25)),
+          ]),
+        ),
+      );
 
   Widget _usedBefore(GymColors gc) =>
       Transform.translate(
@@ -1342,43 +1378,4 @@ class _WeekRing extends CustomPainter {
 
   @override
   bool shouldRepaint(_WeekRing old) => old.lit != lit || old.on != on || old.off != off;
-}
-
-class _Glow extends StatelessWidget {
-  const _Glow(this.gc);
-
-  final GymColors gc;
-
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: const Alignment(0.9, -0.85),
-              radius: 1.1,
-              colors: [gc.ember.withValues(alpha: 0.12), gc.bg.withValues(alpha: 0)],
-            ),
-          ),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: RadialGradient(
-                center: const Alignment(-0.9, 0.9),
-                radius: 1.0,
-                colors: [gc.brass.withValues(alpha: 0.07), gc.bg.withValues(alpha: 0)],
-              ),
-            ),
-            child: const SizedBox.expand(),
-          ),
-        ),
-      );
-}
-
-class _WelcomeMark extends StatelessWidget {
-  const _WelcomeMark();
-
-  @override
-  Widget build(BuildContext context) => Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Image.asset('assets/img/mark.png', height: 84, color: Colors.white, colorBlendMode: BlendMode.srcIn),
-      );
 }

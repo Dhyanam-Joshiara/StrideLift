@@ -24,6 +24,7 @@ import '../widgets/log_sheet.dart' show LogTile;
 import '../widgets/look/ground.dart';
 import '../widgets/look/look_icon.dart';
 import '../widgets/look/look_kit.dart';
+import '../widgets/medal.dart' show Medal;
 import '../widgets/medal_shelf.dart';
 import '../widgets/name_ticker.dart';
 import '../widgets/photo_source_sheet.dart';
@@ -426,6 +427,30 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
 
   Widget _medals(BuildContext context, GymColors gc) {
     const size = 58.0;
+    if (fit.awardCount == 0) {
+      final id = AwardId.firstWorkout;
+      return _card(gc,
+          title: t.awardsTitle,
+          more: t.healthSeeAll,
+          onMore: fit.goAwards,
+          child: Semantics(
+            button: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => showMedalSheet(context, id),
+              child: Row(children: [
+                Medal(id: id, size: size, locked: true),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(t.hmFirstMedal, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.3)),
+                    Text(t.hmFirstMedalHow, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                  ]),
+                ),
+              ]),
+            ),
+          ));
+    }
     final shelf = SizedBox(height: MedalShelf.heightOf(context, size), child: const MedalShelf(size: size));
     return _card(gc,
         title: t.awardsTitle,

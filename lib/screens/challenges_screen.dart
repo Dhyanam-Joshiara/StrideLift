@@ -41,7 +41,13 @@ class ChallengesScreen extends StatelessWidget {
         sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (fit.gamification) ...[const MissionSection(), const SizedBox(height: 14)],
           if (plan == null)
-            _card(gc, t.chMonth, null, [_note(gc, t.chFirstWorkout)])
+            _card(gc, t.chMonth, null, [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(t.chFirstWorkout,
+                    style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+              ),
+            ])
           else ...[
             if (fit.goalsDone(plan) == plan.goals.length) _gold(gc),
             _card(gc, t.chMonth, t.hmGoals(fit.goalsDone(plan), plan.goals.length), [

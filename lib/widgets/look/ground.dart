@@ -85,16 +85,22 @@ class _GroundState extends State<Ground> {
     final bridge = widget.bridge;
     final padding = widget.sheetPadding ?? EdgeInsets.fromLTRB(side, bridge == null ? 18 : 12, side, 24);
     final sheet = bridge == null
-        ? AnimatedContainer(
-            duration: duration,
-            color: cover == null ? tone.color : Colors.transparent,
-            child: Container(
+        ? Stack(clipBehavior: Clip.none, fit: widget.scrolls ? StackFit.loose : StackFit.expand, children: [
+            if (cover == null)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: -1,
+                height: 30,
+                child: AnimatedContainer(duration: duration, color: tone.color),
+              ),
+            Container(
               width: double.infinity,
               padding: padding,
               decoration: BoxDecoration(color: gc.bg, borderRadius: _round),
               child: widget.sheet,
             ),
-          )
+          ])
         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Stack(clipBehavior: Clip.none, children: [
               Positioned(

@@ -3443,3 +3443,13 @@ hmYou
 hmLevel
 hmGoals
 hmPoints
+hmWelTitle
+hmWelBody
+hmRoadYou
+hmRoadLift
+hmRoadRun
+hmRoadMedal
+hmRoadRace
+hmRoadSaid
+hmPhoneFree
+hmFirstMedalHow
