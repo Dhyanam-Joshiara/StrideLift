@@ -2142,12 +2142,12 @@ class _WeightTile extends StatelessWidget {
         : fit.weightKnown
             ? fit.profile.weightKg
             : 0.0;
-    final goal = fit.weightGoalKg;
+    final goal = fit.liveWeightGoal;
     final diff = goal > 0 && kg > 0 ? goal - kg : 0.0;
     final recent = trend.reversed.take(7).toList().reversed.toList();
     final lines = <String>[
       if (latest != null && trend.length > 1) t.weightLastLine(fit.weightLabel(latest.kg)),
-      if (goal > 0 && !fit.eatingCare) t.weightGoalLine(fit.weightLabel(goal)) else t.weightGoalNone,
+      if (goal > 0 && !fit.eatingCare) t.weightGoalLine(fit.weightLabel(goal)) else if (!fit.expecting) t.weightGoalNone,
       if (goal > 0)
         diff.abs() < 0.05
             ? t.weightGoalReached
@@ -2176,7 +2176,7 @@ class _WeightTile extends StatelessWidget {
               height: 150,
             ),
       onTap: () => showBodyweightSheet(context),
-      onLongPress: () => _editWeightGoal(context),
+      onLongPress: fit.expecting ? null : () => _editWeightGoal(context),
     );
   }
 }

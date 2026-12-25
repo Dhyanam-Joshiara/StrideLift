@@ -2,7 +2,7 @@
 
 Three features made only from what you already log. The app shows and suggests. Nothing changes without your tap. None of this is a medical value.
 
-Periods and lifestyle notes are not used in any of the three, and never named.
+Periods and lifestyle notes are not used in any of the three, and never named. One answer counts: "Pregnancy" on the Cycle page or in My plan. Then the score never asks for more than last time and says "because of an answer you gave", without the word.
 
 # Ready score
 
@@ -36,7 +36,7 @@ The number is the average of the parts that are known.
 |---|---|---|
 | Rest: "A walk is enough today" | Sick today, 3 tired points or more, or 6 hard days in a row | 5 to 34 |
 | Lighter: "One set less for each exercise" | 2 tired points | 35 to 54 |
-| As usual: "with the weights of last time" | 1 tired point, one sore muscle, an injury, a note about pain, sick in the last days, or 14 days without lifting | 55 to 74 |
+| As usual: "with the weights of last time" | 1 tired point, one sore muscle, an injury, a note about pain, sick in the last days, 14 days without lifting, or a pregnancy answer | 55 to 74 |
 | Good day | Nothing of that | 75 to 100 |
 
 The tired points are the ones of the weight hints, from the same code. If the sum would fall outside the range, the number is moved to its edge, and the page behind the card says so.

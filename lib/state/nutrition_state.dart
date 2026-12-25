@@ -54,7 +54,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
 
   bool get showFoodGoals => foodGoalKnown && !eatingCare;
 
-  bool get fastNeedsDoctor => false;
+  bool get toldOnCyclePage => false;
+
+  bool get expecting => toldOnCyclePage;
+
+  double get liveWeightGoal => expecting ? 0 : weightGoalKg;
+
+  bool get fastNeedsDoctor => expecting;
 
   bool get mayFast => !eatingCare;
 
@@ -89,7 +95,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
     if (!bodyKnown) return nutritionGoals.copyWith(kcal: 0, protein: 0, carbs: 0, fat: 0);
     final kg = _nutritionWeight;
     final base = tdee > 0 ? tdee : (kg * 30).round();
-    final aim = weightGoalKg <= 0 ? 0.0 : weightGoalKg - kg;
+    final aim = liveWeightGoal <= 0 ? 0.0 : weightGoalKg - kg;
     final cutting = aim < -0.5 && mayCutCalories, bulking = aim > 0.5;
     final floor = profile.sex == 'male' ? 1500 : 1200;
     final kcal = (base + (cutting ? -500 : bulking ? 300 : 0)).clamp(floor, 9000).toInt();
@@ -275,6 +281,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   }
 
   String get effectiveWeightAim {
+    if (expecting) return '';
     if (weightAim.isNotEmpty) return weightAim;
     final kg = latestBodyweight?.kg ?? 0;
     if (weightGoalKg <= 0 || kg <= 0) return '';

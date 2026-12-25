@@ -485,7 +485,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         ],
         ToolGroup([
           if (known && fit.showEnergy) toggle(t.addBurnedLabel, fit.addBurned, fit.setAddBurned),
-          if (fit.showWeight && !fit.eatingCare) ToolRow(
+          if (fit.showWeight && !fit.eatingCare && !fit.expecting) ToolRow(
             label: t.weightGoalLabel,
             control: GestureDetector(
               behavior: HitTestBehavior.opaque,

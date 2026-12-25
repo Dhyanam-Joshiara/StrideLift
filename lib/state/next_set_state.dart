@@ -105,7 +105,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
       injured: days.contains('injury'),
       hardRow: hardDaysInARow,
       hardWeek: trainingForm?.zone == FormZone.tooHard,
-      steadyPlan: const [HealthFact.pregnant, HealthFact.heart].any((f) => planSafety?.has(f) ?? false),
+      steadyPlan: expecting || (planSafety?.has(HealthFact.heart) ?? false),
     );
   }
 

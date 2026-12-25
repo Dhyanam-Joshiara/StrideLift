@@ -30,7 +30,10 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
       planSafety?.has(HealthFact.eating) ?? ((energyPlan?.habits ?? false) && hiddenByPlan.contains(Tracker.calories));
 
   @override
-  bool get fastNeedsDoctor => const [HealthFact.pregnant, HealthFact.diabetes].any((f) => planSafety?.has(f) ?? false);
+  bool get expecting => super.expecting || (planSafety?.has(HealthFact.pregnant) ?? false);
+
+  @override
+  bool get fastNeedsDoctor => super.fastNeedsDoctor || (planSafety?.has(HealthFact.diabetes) ?? false);
 
   void setPlanSafety(PlanSafety safety) {
     _safety = safety;
@@ -159,6 +162,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
         targetKg: targetKg,
         style: style ?? energyPlan?.style ?? EatStyle.anything,
         safety: safety ?? planSafety ?? const PlanSafety.unsaid(),
+        expecting: safety == null ? expecting : toldOnCyclePage,
         knownMaintenance: knownMaintenance,
       );
 
@@ -242,10 +246,13 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
   NutritionGoals get activeGoalsBase => nutritionGoalsSet ? nutritionGoals : super.suggestedGoals;
 
   @override
-  bool get mayCutCalories => super.mayCutCalories && (planSafety == null || planInput().mayCut);
+  bool get mayCutCalories => super.mayCutCalories && !expecting && (planSafety == null || planInput().mayCut);
 
   @override
-  NutritionGoals get suggestedGoals => energyPlan == null ? super.suggestedGoals : _planGoals(energyPlan!);
+  NutritionGoals get suggestedGoals => switch (energyPlan) {
+        final plan? when !expecting || plan.weeklyKg >= 0 => _planGoals(plan),
+        _ => super.suggestedGoals,
+      };
 
   @override
   (double, double)? get paceBand {

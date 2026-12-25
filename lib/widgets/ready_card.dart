@@ -115,6 +115,7 @@ String _factText(AdviceFact f) {
 
 String readyReasonText(ReadyReason r) => switch (r.why) {
       ReadyWhy.sick => t.rdWhySick,
+      ReadyWhy.careful => t.rdWhyAnswer,
       ReadyWhy.pain => r.id.isEmpty ? t.rdWhyPainOnly : t.rdWhyPain(t.catalogName(r.id, fit.exerciseById(r.id)?.name ?? '')),
       ReadyWhy.fact => _factText(r.fact!),
       ReadyWhy.sore => t.rdWhySore(readyMuscles(r.muscles)),

@@ -90,7 +90,7 @@ It is rounded to a weight you can load and never goes below the empty bar. If no
 ## When it never adds weight
 
 - A sick day in the last 3 days, or an injury day in the last 8 days, today included. "Unwell" chosen with today's mood counts as a sick day.
-- You told My plan about a heart condition or a pregnancy.
+- You told My plan about a heart condition, or My plan or the Cycle page about a pregnancy.
 - You wrote about pain (see below).
 
 The card then says that the same again is a good plan, or how to go lighter. It gives no medical advice.

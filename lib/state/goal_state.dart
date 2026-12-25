@@ -250,7 +250,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
       !lacks('age') &&
       profile.age >= EnergyInput.adultAge &&
       !(energyPlan?.habits ?? false) &&
-      !(planSafety?.has(HealthFact.pregnant) ?? false) &&
+      !expecting &&
       !(planSafety?.has(HealthFact.eating) ?? false);
 
   double? get lowestWeightAim => profile.heightCm > 0 && !lacks('height') ? EnergyInput.lowestTarget(profile.heightCm) : null;
@@ -329,7 +329,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
             final by = a.rank.compareTo(b.rank);
             return by != 0 ? by : seat[a.key]!.compareTo(seat[b.key]!);
           });
-      }, (todayDate(), planSafety));
+      }, (todayDate(), planSafety, expecting));
 
   List<GoalView> goalsReachedIn(LoggedSession s) => [
         for (final g in goalViews)
@@ -400,7 +400,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
         final off = _offerOff;
         final today = todayDate();
         if (off != null && daysBetween(off, today) < offerRestDays) return null;
-        if (goalViews.isNotEmpty || planSafety?.has(HealthFact.pregnant) == true) return null;
+        if (goalViews.isNotEmpty || expecting) return null;
         for (final e in [...trackedExercises]..sort((a, b) => b.sessions.compareTo(a.sessions))) {
           if (!goalFits(e.id) || !countsForMuscles(e.id)) continue;
           final spot = liftSpot(e.id);
@@ -411,7 +411,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
         final aim = runSpot;
         final v = aim == null ? null : runView(aim);
         return v != null && !v.resting && v.answer?.answer == GoalAnswer.range ? v : null;
-      }, (todayDate(), planSafety));
+      }, (todayDate(), planSafety, expecting));
 
   int _perWeek(Iterable<DateTime> days) {
     final from = shiftDays(todayDate(), -28);

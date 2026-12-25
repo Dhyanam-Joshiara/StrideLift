@@ -13,6 +13,9 @@ mixin CycleState on CareState {
 
   DateTime get cycleToday => cycleDate(todayDate());
 
+  @override
+  bool get toldOnCyclePage => cycleOn && cycle.lifeOn(cycleToday) == CycleLife.pregnant;
+
   int? get _cycleAge => lacks('age') ? null : profile.age;
 
   bool get cycleForMe => cycleOn || (!lacks('sex') && profile.sex == 'female');

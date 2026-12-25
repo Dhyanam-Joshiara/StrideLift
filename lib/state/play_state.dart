@@ -273,8 +273,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     final today = todayDate();
     final lately = [for (var i = 0; i < 3; i++) shiftDays(today, -i)];
     if (lately.any((d) => excusedCare.contains(dayOffOn(d)) || (moodOn(d)?.feltSick ?? false))) return true;
-    if (_painSince(shiftDays(today, -7)) || (planSafety?.has(HealthFact.pregnant) ?? false)) return true;
-    return cycleOn && cycle.lifeOn(cycleToday) == CycleLife.pregnant;
+    return expecting || _painSince(shiftDays(today, -7));
   }
 
   MissionCare get missionCare {
@@ -390,7 +389,6 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     final eating = eatingCare;
     final kidney = planSafety?.has(HealthFact.kidney) ?? false;
     final heart = planSafety?.has(HealthFact.heart) ?? false;
-    final pregnant = planSafety?.has(HealthFact.pregnant) ?? false;
     final fed = [for (final d in past) if (entriesOn(d).length >= 2) d];
     final shares = [for (final d in fed) _proteinShareOn(d)];
     final fasts = ramadanOn || fastStart != null || this.fasts.any((f) => !dayOf(f.start).isBefore(shiftDays(today, -14)));
@@ -434,7 +432,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
       breakfastOk: !fasts && mealIds.containsAll(_threeMeals),
       breakfasts: count((d) => _mealsOn(d).contains(Meal.breakfast.id)),
       fullDays: count((d) => _mealsOn(d).containsAll(_threeMeals)),
-      proteinOk: nutritionGoalsSet && showFoodGoals && trackerOn(Tracker.protein) && !kidney && !pregnant && fed.length >= 3,
+      proteinOk: nutritionGoalsSet && showFoodGoals && trackerOn(Tracker.protein) && !kidney && !expecting && fed.length >= 3,
       proteinDays: count(_proteinOn),
       proteinShare: shares.isEmpty ? 0 : shares.reduce((a, b) => a + b) / shares.length,
       waterOk: nutritionBeta && trackerOn(Tracker.water) && !ramadanOn && !kidney && !heart && !eating,

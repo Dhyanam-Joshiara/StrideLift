@@ -132,7 +132,7 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
     final known = fit.adultForRaces;
     final under = _adultOnly && (known == false || _adult == false);
     final askAge = _adultOnly && known == null && _adult == null;
-    final care = _hard ? fit.raceCare : const <RaceCare>{};
+    final care = _hard ? fit.raceCare : {if (fit.expecting) RaceCare.pregnant};
     final ready = _baseSeen || _base == true;
     final notes = under || !ready ? const <Widget>[] : _dateNotes();
     final (warn, better) = _warning();

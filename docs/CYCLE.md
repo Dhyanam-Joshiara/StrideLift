@@ -59,9 +59,19 @@ These limits are choices of this app, not from a study.
 
 ## Training and food
 
-The app never changes a plan, a weight or a calorie goal because of a phase. Reviews of the studies call the effect trivial or unclear and the studies weak. So only the day itself counts: when pain or "Tired" is logged, the page says that an easy day is fine and offers mobility or a walk. Nothing is forbidden.
+The app never changes a plan, a weight or a calorie goal because of a phase. Reviews of the studies call the effect trivial or unclear and the studies weak. One answer is different: see the next part. Otherwise only the day itself counts: when pain or "Tired" is logged, the page says that an easy day is fine and offers mobility or a walk. Nothing is forbidden.
 
 The weight page has one quiet line when the last weigh-in is 0.4 to 3 kg above the days before **and** it was in the PMS days or the first three days of a period.
+
+## Pregnancy, or a birth not long ago
+
+The app has one question for this (`fit.expecting`). It is yes when the Cycle page **or** My plan says so. A Cycle page that is switched off does not count. Then:
+
+- No calorie cut is suggested, body weight goals and the weekly rate rest, and there are no hints about eating less. A running diet is not changed by itself: My plan offers the number that keeps the weight.
+- Fasting asks for the doctor first. So do all running goals and races.
+- Weight hints never add weight, the ready score stays at "as usual" or below, and the app offers no goals and no missions.
+
+Outside this page and My plan the word is never shown. The other pages say "because of an answer you gave".
 
 ## When the page mentions a doctor
 

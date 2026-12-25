@@ -1275,7 +1275,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
         final trendShown = trend.where(inRange).toList();
         final latest = fit.latestBodyweight;
         final kg = latest?.kg ?? 0.0;
-        final goal = fit.weightGoalKg;
+        final goal = fit.liveWeightGoal;
         final diff = goal > 0 && kg > 0 ? goal - kg : 0.0;
         final by = _groupBy(shown);
         final groups = _groups(shown, by);
@@ -1361,7 +1361,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                   onTap: () => showLogBodyweightSheet(context),
                 ),
                 const SizedBox(height: 12),
-                ToolGroup([
+                if (!fit.expecting) ToolGroup([
                   ToolRow(
                     label: t.weightGoalLabel,
                     control: GestureDetector(
@@ -1388,7 +1388,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     style: AppTheme.f(12.5, weight: FontWeight.w700, color: diff.abs() < 0.05 ? gc.sage : gc.textSecondary),
                   ),
                 ],
-                if (fit.weightPace != null) ...[
+                if (fit.weightPace != null && !fit.expecting) ...[
                   _kicker(gc, t.paceTitle),
                   _paceCard(gc),
                 ],

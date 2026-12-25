@@ -129,7 +129,7 @@ mixin PlateState on SplitState, StatsState, RunState, NutritionState, EnergyPlan
         for (final s in mealSlots)
           if (usualMealMinute(s.meal) case final minute?) (meal: s.meal.id, minute: minute),
       ],
-      snack: !_snackOff && (planSafety?.facts.isEmpty ?? true) && !eatingCare,
+      snack: !_snackOff && (planSafety?.facts.isEmpty ?? true) && !expecting && !eatingCare,
     );
     return day.stops.length < 2 ? null : day;
   }

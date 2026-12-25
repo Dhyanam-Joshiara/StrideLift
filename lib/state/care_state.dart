@@ -237,6 +237,7 @@ mixin CareState on EnergyPlanState, WellnessState {
       nutritionBeta &&
       foodGoalKnown &&
       !(energyPlan?.habits ?? false) &&
+      !expecting &&
       profile.age >= EnergyInput.adultAge &&
       !(planSafety?.has(HealthFact.eating) ?? false);
 
