@@ -107,6 +107,20 @@ Asked for on 24 December 2026.
 | Priya, 27, only a mat | Plans for a mat contained pull-ups. Unnamed buttons for the screen reader |
 | Tom, 41, two years of data | Nothing lost, faster than before. Level 50 became 25 without a word |
 
+### Second check
+
+Two new testers repeated the findings on the repaired app without believing that anything was fixed. 71 repairs were confirmed. They tried to get around the safety rules at 16, with 800 kcal, with a 38 kg goal, with a pregnancy and with high blood pressure, and could not. What they still found is fixed too:
+
+- Back stays in sight on every page after scrolling (tested on eight pages at 320 x 640 with the largest text)
+- A planned workout that was missed stays on the week line as an open ring
+- Calendars start on the first day of the week chosen in Settings
+- The year alone is enough for a birthday. When it could be 17 or 18, the app takes the younger age
+- Circuits offer only what fits the equipment, and search says what is missing
+- The monthly look back fits a small phone with large text
+- A set and the plate calculator suggest the same plates
+- A running fast ends when somebody says they are pregnant. One started later with a doctor's yes goes on
+- The ready score shows a number only when three of its four parts are known
+
 ## Version 1.9.0: published
 
 | # | Wish | Status |
@@ -228,6 +242,7 @@ Found, but not decided or not solved yet.
 | O49 | Change | Naps and a second sleep a day cannot be logged. "The day starts at" stops at 6 am | 1.10.0 |
 | O50 | Change | After a wrong tap on "Pregnancy" the goal weight must be set again | 1.10.0 |
 | O51 | Change | The first tip covers much of a very small screen | 1.10.0 |
+| O54 | Not checked | Findings nobody could repeat: likely race times that show the same time twice, a few low ones from Kabir, Dev and Priya. See the testers' notes | 1.10.0 |
 | O52 | Change | The page of an exercise and the Food page on a wide window keep the older look | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
 | O42 | Limit | Goal dates: with simulated people about 1 range in 4 was wrong. The app says "an estimate, not a promise" | 1.10.0 |
