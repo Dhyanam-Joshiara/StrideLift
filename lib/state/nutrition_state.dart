@@ -1129,6 +1129,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   String energyOfMacros(Macros m) =>
       showEnergy ? ltr('${gapText('${energyOf(m.kcal)}', m.kcal, !m.knows('k'))} $energyUnit') : '';
 
+  String energyOfFoods(Iterable<FoodEntry> foods) {
+    final total = foods.fold(Macros.zero, (s, e) => s + e.total);
+    return showEnergy ? ltr('${gapText('${energySum(foods)}', total.kcal, !total.knows('k'))} $energyUnit') : '';
+  }
+
+  int energySum(Iterable<FoodEntry> foods) => foods.fold(0, (s, e) => s + energyOf(e.total.kcal));
+
   String gramsOf(Macros m, String key) => gapText('${m.valueOf(key).round()}', m.valueOf(key), !m.knows(key));
 
   Set<String> get _shownNumbers => {

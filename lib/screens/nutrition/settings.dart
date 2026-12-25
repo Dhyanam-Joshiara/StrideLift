@@ -491,20 +491,26 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
           ],
           const SizedBox(height: 12),
         ],
-        ToolGroup([
-          if (known && fit.showEnergy) toggle(t.addBurnedLabel, fit.addBurned, fit.setAddBurned),
-          if (fit.showWeight && fit.foodRules.mayAimWeight) ToolRow(
-            label: t.weightGoalLabel,
-            control: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => askWeightGoal(context),
-              child: _value(gc, fit.weightGoalKg > 0 ? fit.weightLabel(fit.weightGoalKg) : '—'),
+        if (known && fit.showEnergy) ...[
+          ToolGroup([toggle(t.addBurnedLabel, fit.addBurned, fit.setAddBurned)]),
+          const SizedBox(height: 8),
+          Text(fit.energyPlan == null ? t.addBurnedHint : t.epBurnedHint,
+              textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
+          const SizedBox(height: 12),
+        ],
+        if (fit.showWeight && fit.foodRules.mayAimWeight) ...[
+          ToolGroup([
+            ToolRow(
+              label: t.weightGoalLabel,
+              control: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => askWeightGoal(context),
+                child: _value(gc, fit.weightGoalKg > 0 ? fit.weightLabel(fit.weightGoalKg) : '—'),
+              ),
             ),
-          ),
-        ]),
-        if (known && fit.showEnergy) const SizedBox(height: 10),
-        if (known && fit.showEnergy) Text(fit.energyPlan == null ? t.addBurnedHint : t.epBurnedHint, textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
-        const SizedBox(height: 12),
+          ]),
+          const SizedBox(height: 12),
+        ],
         ToolGroup(_waterRows(context)),
         if (fit.trackerOn(Tracker.fiber) || fit.trackerOn(Tracker.sugarSodium) || fit.trackerOn(Tracker.minerals)) ...[
           const SizedBox(height: 12),
@@ -546,9 +552,12 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         ],
         if (fit.bodyKnown && !fit.eatingCare) ...[
           const SizedBox(height: 16),
-          GhostButton(label: t.goalsFromProfile, icon: PhosphorIconsBold.sparkle, onTap: fit.useSuggestedGoals),
+          GhostButton(label: fit.energyPlan != null ? t.goalsFromPlan : t.goalsFromProfile, icon: PhosphorIconsBold.sparkle, onTap: fit.useSuggestedGoals),
           const SizedBox(height: 10),
-          Text(t.goalsFromProfileHint,
+          Text(
+              fit.energyPlan != null
+                  ? t.goalsFromPlanWhy
+                  : t.goalsFromProfileWhy(decimalText(fit.bodyFor(fit.foodAim).proteinPerKg.toStringAsFixed(1))),
               textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         ],
       ]);

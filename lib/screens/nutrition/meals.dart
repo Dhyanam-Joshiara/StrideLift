@@ -630,7 +630,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
 String _detailOf(List<String> parts) => parts.where((x) => x.isNotEmpty).join(' · ');
 
 String _mealDetail(Iterable<FoodEntry> items) => fit.showEnergy
-    ? fit.energyOfMacros(items.fold(Macros.zero, (s, e) => s + e.total))
+    ? fit.energyOfFoods(items)
     : t.recipeItems(items.length);
 
 String _dishDetail(Recipe r) => _detailOf([
@@ -955,6 +955,7 @@ class _EntryRow extends StatelessWidget {
     final total = entry.total;
     final line = _servingLine(entry, food);
     final name = entry.name.isEmpty ? t.quickAdd : entry.name;
+    final big = lookBig(context);
     return Dismissible(
       key: ValueKey('entry-${entry.id}'),
       direction: DismissDirection.endToStart,
@@ -986,7 +987,7 @@ class _EntryRow extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Row(children: [
-            SizedBox(
+            if (!big) SizedBox(
               width: 50,
               child: Center(
                 child: entry.isDish
@@ -998,18 +999,24 @@ class _EntryRow extends StatelessWidget {
                         : FoodSticker(photo: fit.photoForEntry(entry), name: entry.name, size: 46, tilt: false),
               ),
             ),
-            const SizedBox(width: 10),
+            SizedBox(width: big ? 8 : 10),
             Expanded(
               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(name,
-                    maxLines: 1,
+                    maxLines: big ? 2 : 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 3),
                 Text.rich(
                   TextSpan(children: [
                     if (line.isNotEmpty) TextSpan(text: '$line  '),
-                    if (!fit.eatingCare)
+                    if (big && fit.plateNumbers)
+                      TextSpan(
+                          text: '${fit.energyOfMacros(total)}  ',
+                          style: TextStyle(color: gc.text, fontWeight: FontWeight.w800)),
+                    if (!fit.eatingCare && !const ['p', 'c', 'f'].any(total.knows))
+                      TextSpan(text: t.macrosUnknown)
+                    else if (!fit.eatingCare)
                     for (final (letter, key, color) in [
                       (t.proteinLetter, 'p', gc.protein),
                       (t.carbsLetter, 'c', gc.carbs),
@@ -1019,13 +1026,13 @@ class _EntryRow extends StatelessWidget {
                       TextSpan(text: '${fit.gramsOf(total, key)}  '),
                     ],
                   ]),
-                  maxLines: 1,
+                  maxLines: big ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary),
                 ),
               ]),
             ),
-            if (fit.plateNumbers) ...[
+            if (fit.plateNumbers && !big) ...[
               const SizedBox(width: 8),
               Text(fit.energyOfMacros(total), style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
             ],
@@ -1043,7 +1050,7 @@ class _EntryList extends StatelessWidget {
 
   static double rowHeightOf(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
-    return math.max(62, (scaler.scale(14) + scaler.scale(12)) * 1.2 + 18);
+    return math.max(62, (scaler.scale(14) + scaler.scale(12)) * 1.2 * (lookBig(context) ? 2 : 1) + 18);
   }
 
   static const gap = 6.0;

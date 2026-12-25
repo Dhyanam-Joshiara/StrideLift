@@ -498,24 +498,23 @@ class GhostButton extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       child: Container(
-        height: 46,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        alignment: Alignment.center,
+        constraints: const BoxConstraints(minHeight: 46),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
         decoration: BoxDecoration(
           color: highlight ? gc.accentSoft : gc.bgRaised2,
           borderRadius: BorderRadius.circular(12),
           border: highlight ? Border.all(color: gc.accent.withValues(alpha: 0.55), width: 1.2) : null,
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, size: 16, color: highlight ? gc.accent : gc.ember),
             const SizedBox(width: 8),
             Flexible(
               child: Text(titleCase(label),
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.accent : gc.text)),
+                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.accent : gc.text, height: 1.2)),
             ),
           ],
         ),
@@ -1125,6 +1124,8 @@ class StepName extends InheritedWidget {
 
   static String? of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<StepName>()?.name;
 
+  static bool inRow(BuildContext context) => context.dependOnInheritedWidgetOfExactType<StepName>()?.names ?? false;
+
   @override
   bool updateShouldNotify(StepName old) => old.name != name;
 }
@@ -1163,6 +1164,8 @@ class StepperControl extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final what = (name ?? StepName.of(context))?.toLowerCase();
+    final touch = btnSize < 44 && StepName.inRow(context) ? 44.0 : btnSize;
+    final gap = math.max(0.0, this.gap - (touch - btnSize) / 2);
     Widget btn(String glyph, VoidCallback onTap) => Semantics(
           button: true,
           label: glyph == '+'
@@ -1175,11 +1178,18 @@ class StepperControl extends StatelessWidget {
             onTap: onTap,
             repeat: repeat,
             child: Container(
-              width: btnSize,
-              height: btnSize,
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
+              width: touch,
+              height: touch,
+              color: Colors.transparent,
               alignment: Alignment.center,
-              child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+              child: Container(
+                width: btnSize,
+                height: btnSize,
+                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
+                alignment: Alignment.center,
+                child: Text(glyph,
+                    style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+              ),
             ),
           ),
         );
@@ -1225,21 +1235,30 @@ class ToolRow extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: LayoutBuilder(
-          builder: (context, box) => Row(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: control is StepperControl ? 6 : 8),
+        child: LayoutBuilder(builder: (context, box) {
+          final words = Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text));
+          final end = FittedBox(
+              fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: StepName(label, names: true, child: control));
+          if (control is StepperControl && box.maxWidth < 300 && MediaQuery.textScalerOf(context).scale(10) >= 13) {
+            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const SizedBox(height: 4),
+              words,
+              Align(alignment: AlignmentDirectional.centerEnd, child: end),
+            ]);
+          }
+          return Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Flexible(
-                  child: Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
+              Flexible(child: words),
               const SizedBox(width: 12),
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: math.max(0.0, box.maxWidth - 84)),
-                child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: StepName(label, names: true, child: control)),
+                child: end,
               ),
             ],
-          ),
-        ),
+          );
+        }),
       ),
     );
   }

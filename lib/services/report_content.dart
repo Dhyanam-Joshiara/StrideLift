@@ -412,7 +412,7 @@ List<ReportBlock> _mealGroups(DateTime d) {
       if (entries.where((e) => e.meal == meal).toList() case final list when list.isNotEmpty)
         RepGroup(
           fit.mealLabel(meal),
-          trailing: fit.energyOfMacros(list.fold(Macros.zero, (s, e) => s + e.total)),
+          trailing: fit.energyOfFoods(list),
           lines: [
             for (final e in list)
               [
