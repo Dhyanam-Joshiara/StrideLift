@@ -283,7 +283,7 @@ void main() {
   }
 
   Future<void> tapText(WidgetTester tester, String text) async {
-    await tester.ensureVisible(find.text(text).first);
+    await Scrollable.ensureVisible(tester.element(find.text(text).first), alignment: 0.5);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text(text).first);
     await settle(tester);
