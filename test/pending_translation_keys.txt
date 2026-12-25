@@ -3421,3 +3421,9 @@ hmRaceDay
 loadsAutos
 loadsRice
 loadsEach
+hmWorkouts
+hmMinutes
+hmSets
+hmRecords
+hmStartAny
+hmAddLow

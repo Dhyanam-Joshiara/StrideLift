@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-enum HomeExtraKind { raceDay, recovery, evening, photo, missions, race }
+enum HomeExtraKind { raceDay, reminders, recovery, evening, update, backup, cycle, photo, missions, race, challenge }
 
 class HomeExtra {
   const HomeExtra(this.kind);
@@ -24,17 +24,29 @@ mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskSta
     return since != null && daysBetween(dayOf(since), todayDate()) >= 2;
   }
 
-  HomeExtra? homeExtra(DateTime now) {
+  bool get _challengeOpen {
+    if (!gamification || challengeCardHidden || missionCardDue) return false;
+    final plan = currentPlan;
+    return (plan != null && goalsDone(plan) < plan.goals.length) || runningChallenges.any((c) => !ownReached(c));
+  }
+
+  HomeExtra? homeExtra(DateTime now, {bool update = false, bool backup = false, bool hint = false}) {
     if (!onboarded) return null;
     final race = raceCard;
     if (race != null && race.date == dayOf(now)) return const HomeExtra(HomeExtraKind.raceDay);
-    if (nudgeAskWaiting) return null;
+    if (nudgeAskWaiting) return const HomeExtra(HomeExtraKind.reminders);
     final photo = daysUntilPhoto;
     final photoNew = photo != null && photo <= 0 && photo > -photoFirstDays;
     final kind = soreAskAt(now) != null
         ? HomeExtraKind.recovery
         : eveningDue(now)
         ? HomeExtraKind.evening
+        : update
+        ? HomeExtraKind.update
+        : backup && !hint
+        ? HomeExtraKind.backup
+        : cycleOfferDue && !hint
+        ? HomeExtraKind.cycle
         : photoNew
         ? HomeExtraKind.photo
         : missionCardDue
@@ -43,9 +55,9 @@ mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskSta
         ? HomeExtraKind.photo
         : race != null && !RunTracker.instance.active
         ? HomeExtraKind.race
+        : _challengeOpen && !hint
+        ? HomeExtraKind.challenge
         : null;
     return kind == null ? null : HomeExtra(kind);
   }
-
-  HomeExtra? get homeExtraNow => homeExtra(soreClock());
 }

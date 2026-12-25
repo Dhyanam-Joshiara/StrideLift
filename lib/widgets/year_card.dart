@@ -6,6 +6,7 @@ import '../screens/recap_screen.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/ground_tone.dart';
 import 'ui_kit.dart';
 
 int? yearPillYear() {
@@ -15,13 +16,15 @@ int? yearPillYear() {
 }
 
 class YearPill extends StatelessWidget {
-  const YearPill({super.key, required this.year});
+  const YearPill({super.key, required this.year, this.tone});
 
   final int year;
+  final GroundTone? tone;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final ink = tone?.text ?? gc.text;
     return Semantics(
       button: true,
       label: t.yearCardTitle('$year'),
@@ -31,14 +34,15 @@ class YearPill extends StatelessWidget {
         scale: 0.94,
         child: Stack(clipBehavior: Clip.none, children: [
           Container(
+            constraints: BoxConstraints(minHeight: tone == null ? 0 : 44),
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+            decoration: BoxDecoration(color: tone?.deep ?? gc.bgRaised, borderRadius: BorderRadius.circular(100)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(PhosphorIconsRegular.snowflake, size: 15, color: gc.text),
+                Icon(PhosphorIconsRegular.snowflake, size: 15, color: ink),
                 const SizedBox(width: 6),
-                Text('$year', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
+                Text('$year', style: AppTheme.f(14, weight: FontWeight.w800, color: ink)),
               ],
             ),
           ),

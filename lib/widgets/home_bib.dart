@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
-import '../models/exercise.dart' show exerciseName;
 import '../models/home_day.dart';
 import '../models/ready_score.dart';
 import '../models/run_details.dart' show GoalRace;
@@ -59,7 +58,7 @@ class HomeBib extends StatelessWidget {
           : routine != null
               ? fit.routineTitle(routine)
               : t.hmLive,
-      detail: ex == null ? '' : exerciseName(ex),
+      detail: ex == null ? '' : t.catalogName(ex.id, ex.name),
       action: t.hmBack,
       onAction: fit.stepBackIntoSession,
     );

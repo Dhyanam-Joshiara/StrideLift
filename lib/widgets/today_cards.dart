@@ -28,8 +28,9 @@ class LiveRunCard extends StatelessWidget {
             scale: 0.98,
             onTap: fit.goRun,
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 14),
+              padding: const EdgeInsets.only(bottom: 12),
               child: SoftCard(
+              radius: 20,
               borderColor: gc.accent,
               padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
               child: Row(children: [

@@ -90,8 +90,14 @@ class _GroundState extends State<Ground> {
             ),
           )
         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Stack(children: [
-              Positioned.fill(child: AnimatedContainer(duration: duration, color: tone.color)),
+            Stack(clipBehavior: Clip.none, children: [
+              Positioned(
+                left: 0,
+                right: 0,
+                top: -1,
+                height: widget.lift + 30,
+                child: AnimatedContainer(duration: duration, color: tone.color),
+              ),
               Positioned.fill(
                 top: widget.lift,
                 child: DecoratedBox(decoration: BoxDecoration(color: gc.bg, borderRadius: _round)),

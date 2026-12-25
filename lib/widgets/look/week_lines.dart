@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
@@ -9,21 +10,27 @@ enum DayStop { none, planned, done }
 
 @immutable
 class WeekLineDay {
-  const WeekLineDay(this.letter, {required this.said, this.lift = DayStop.none, this.run = DayStop.none});
+  const WeekLineDay(this.letter, {required this.said, this.lift = DayStop.none, this.run = DayStop.none, this.runLook});
 
   final String letter;
   final String said;
   final DayStop lift;
   final DayStop run;
+  final LookIconData? runLook;
 
   bool get both => lift != DayStop.none && run != DayStop.none;
 
   @override
   bool operator ==(Object other) =>
-      other is WeekLineDay && other.letter == letter && other.said == said && other.lift == lift && other.run == run;
+      other is WeekLineDay &&
+      other.letter == letter &&
+      other.said == said &&
+      other.lift == lift &&
+      other.run == run &&
+      other.runLook == runLook;
 
   @override
-  int get hashCode => Object.hash(letter, said, lift, run);
+  int get hashCode => Object.hash(letter, said, lift, run, runLook);
 }
 
 class WeekLines extends StatelessWidget {
@@ -39,6 +46,7 @@ class WeekLines extends StatelessWidget {
     this.showRun = true,
     this.empty = false,
     this.onDay,
+    this.onDayHold,
     this.onTitle,
     this.titleHint,
     this.foot,
@@ -54,6 +62,7 @@ class WeekLines extends StatelessWidget {
   final bool showRun;
   final bool empty;
   final ValueChanged<int>? onDay;
+  final ValueChanged<int>? onDayHold;
   final VoidCallback? onTitle;
   final String? titleHint;
   final Widget? foot;
@@ -75,14 +84,22 @@ class WeekLines extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         spacing: 8,
         children: [
-          Semantics(
-              header: true, child: Text(title, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3))),
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Flexible(
+              child: Semantics(
+                  header: true, child: Text(title, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3))),
+            ),
+            if (onTitle != null) ...[
+              const SizedBox(width: 6),
+              Icon(PhosphorIconsBold.caretDown, size: 13, color: gc.textSecondary),
+            ],
+          ]),
           if (summary.isNotEmpty)
             Text(summary, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3)),
         ],
       ),
     );
-    return Container(
+    final card = Container(
       padding: EdgeInsets.only(top: 13, bottom: foot == null ? 4 : 12),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -140,19 +157,24 @@ class WeekLines extends StatelessWidget {
         if (foot case final below?) Padding(padding: const EdgeInsets.fromLTRB(14, 0, 14, 0), child: below),
       ]),
     );
+    return onTitle == null
+        ? card
+        : GestureDetector(excludeFromSemantics: true, behavior: HitTestBehavior.opaque, onTap: onTitle, child: card);
   }
 
   Widget _day(GymColors gc, int i, String? word) {
     final now = i == today;
-    final tap = onDay;
+    final tap = onDay, hold = onDayHold;
     return Semantics(
       button: tap != null,
       label: days[i].said,
       excludeSemantics: true,
       onTap: tap == null ? null : () => tap(i),
+      onLongPress: hold == null ? null : () => hold(i),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: tap == null ? null : () => tap(i),
+        onLongPress: hold == null ? null : () => hold(i),
         child: Align(
           alignment: Alignment.topCenter,
           child: Padding(
@@ -234,7 +256,7 @@ class _WeekPainter extends CustomPainter {
               ..strokeWidth = 5);
       }
       if (lift case final y?) _stop(canvas, Offset(x(i), y), day.lift, i, LookIcons.barbell);
-      if (run case final y?) _stop(canvas, Offset(x(i), y), day.run, i, LookIcons.shoe);
+      if (run case final y?) _stop(canvas, Offset(x(i), y), day.run, i, day.runLook ?? LookIcons.shoe);
     }
   }
 

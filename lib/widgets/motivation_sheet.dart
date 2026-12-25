@@ -43,7 +43,9 @@ Future<void> showMotivationSheet(BuildContext context) => showAppSheet<void>(
     );
 
 class DayLine extends StatelessWidget {
-  const DayLine({super.key});
+  const DayLine({super.key, this.color});
+
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -55,7 +57,7 @@ class DayLine extends StatelessWidget {
             child: Text(dayLineFor(todayDate()),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(12.5, weight: FontWeight.w500, color: context.gc.textSecondary, height: 1.3)),
+                style: AppTheme.f(12.5, weight: FontWeight.w500, color: color ?? context.gc.textSecondary, height: 1.3)),
           );
         },
       );
@@ -77,11 +79,13 @@ class NudgeAskCard extends StatelessWidget {
   Widget _view(BuildContext context) {
     final gc = context.gc;
     return SoftCard(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      radius: 20,
+      borderColor: Colors.transparent,
+      padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.motAskTitle, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+        Text(t.motAskTitle, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.25)),
         const SizedBox(height: 3),
-        Text(t.motAskBody, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+        Text(t.motAskBody, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
         const SizedBox(height: 12),
         Wrap(spacing: 8, runSpacing: 8, children: [
           PickChip(label: t.motDaily, on: false, onTap: () => _yes(context, 'daily')),

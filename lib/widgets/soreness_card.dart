@@ -71,16 +71,16 @@ class _SorenessCardState extends State<SorenessCard> {
     final about = one == null ? all : [one];
     final chip = widget.flat ? gc.bgRaised : gc.bgRaised2;
     return SoftCard(
-      radius: 16,
+      radius: 20,
       color: widget.flat ? gc.bgRaised2 : null,
       borderColor: Colors.transparent,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+      padding: const EdgeInsets.fromLTRB(14, 13, 14, 2),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(_question(about), style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text, height: 1.25)),
+        Text(_question(about), style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.25)),
         if (ask.daysAgo case final days?) ...[
           const SizedBox(height: 3),
           Text(days == 1 ? t.soreAfterOne : t.soreAfterTwo,
-              style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+              style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
         ],
         if (all.length > 1) ...[
           const SizedBox(height: 12),
@@ -92,8 +92,8 @@ class _SorenessCardState extends State<SorenessCard> {
         const SizedBox(height: 12),
         SorePick(color: chip, onPick: (v) => _answer(ask, v)),
         Wrap(alignment: WrapAlignment.spaceBetween, children: [
-          LinkButton(t.sorePain, onTap: () => fit.writePain([for (final g in about) ...?ask.groups[g]]), size: 12.5, color: gc.textSecondary),
-          LinkButton(t.soreSkip, onTap: fit.skipSoreness, size: 12.5),
+          LinkButton(t.sorePain, onTap: () => fit.writePain([for (final g in about) ...?ask.groups[g]]), size: 14),
+          LinkButton(t.soreSkip, onTap: fit.skipSoreness, size: 14, color: gc.textSecondary),
         ]),
       ]),
     );
@@ -147,8 +147,16 @@ class SorePick extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    Widget option(Soreness s) {
+    Widget option(Soreness s, {bool tall = false}) {
       final on = value == s;
+      final dot = Container(
+        width: 12,
+        height: 12,
+        decoration: BoxDecoration(color: recoveryColor(gc, s.recovered), shape: BoxShape.circle),
+      );
+      final word = Text(sorenessWord(s),
+          textAlign: tall ? TextAlign.center : TextAlign.start,
+          style: AppTheme.f(tall ? 13 : 14, weight: FontWeight.w700, color: gc.text, height: 1.2));
       return Semantics(
         button: true,
         selected: on,
@@ -156,24 +164,16 @@ class SorePick extends StatelessWidget {
           scale: 0.97,
           onTap: () => onPick(s),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 48),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            constraints: BoxConstraints(minHeight: tall ? 60 : 48),
+            padding: EdgeInsets.symmetric(horizontal: tall ? 3 : 12, vertical: tall ? 10 : 8),
             decoration: BoxDecoration(
               color: color ?? gc.bgRaised2,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: on ? gc.text : Colors.transparent, width: 1.5),
             ),
-            child: Row(children: [
-              Container(
-                width: 12,
-                height: 12,
-                decoration: BoxDecoration(color: recoveryColor(gc, s.recovered), shape: BoxShape.circle),
-              ),
-              const SizedBox(width: 9),
-              Expanded(
-                child: Text(sorenessWord(s), style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text, height: 1.2)),
-              ),
-            ]),
+            child: tall
+                ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [dot, const SizedBox(height: 7), word])
+                : Row(children: [dot, const SizedBox(width: 9), Expanded(child: word)]),
           ),
         ),
       );
@@ -187,6 +187,16 @@ class SorePick extends StatelessWidget {
           ]),
         );
     return LayoutBuilder(builder: (context, box) {
+      if ((box.maxWidth - 24) / 4 >= MediaQuery.textScalerOf(context).scale(70)) {
+        return IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (final s in Soreness.values) ...[
+              if (s.index > 0) const SizedBox(width: 8),
+              Expanded(child: option(s, tall: true)),
+            ],
+          ]),
+        );
+      }
       final narrow = (box.maxWidth - 8) / 2 < MediaQuery.textScalerOf(context).scale(84);
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (narrow)

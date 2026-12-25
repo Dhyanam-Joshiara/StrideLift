@@ -118,7 +118,7 @@ void _showOrderSheet(BuildContext context) {
   final gc = context.gc;
   var order = [
     for (final id in fit.homeOrderShown)
-      if ((id != 'steps' || (fit.stepsOn && fit.stepsAvailable)) && (id != 'cycle' || fit.cycleOn)) id,
+      if (id != 'coach' && (id != 'steps' || (fit.stepsOn && fit.stepsAvailable)) && (id != 'cycle' || fit.cycleOn)) id,
   ];
   showAppSheet<void>(
     context: context,
@@ -313,7 +313,6 @@ class _HomeSketch extends StatelessWidget {
             ),
         ]),
       ),
-      'coach': (true, _box(24, child: Align(alignment: Alignment.centerLeft, child: _bar(60, 6, soft)))),
     };
     final byId = <String, (bool, Widget)>{
       'weekdays': blocks[1],

@@ -41,6 +41,7 @@ class MissionCard extends StatelessWidget {
           final tight = MediaQuery.sizeOf(context).height / MediaQuery.textScalerOf(context).scale(1) < 500;
           final shown = tight ? [open.firstOrNull ?? 0] : [for (var i = 0; i < w.items.length; i++) i];
           return SoftCard(
+            radius: 20,
             borderColor: Colors.transparent,
             padding: const EdgeInsets.only(bottom: 8),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -53,12 +54,12 @@ class MissionCard extends StatelessWidget {
                       onTap: fit.goChallenges,
                       child: Container(
                         constraints: const BoxConstraints(minHeight: 48),
-                        padding: const EdgeInsetsDirectional.only(start: 16, top: 6, bottom: 4),
+                        padding: const EdgeInsetsDirectional.only(start: 14, top: 8, bottom: 4),
                         alignment: AlignmentDirectional.centerStart,
                         child: Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                          Text(t.misTitle, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text, height: 1.25)),
+                          Text(t.misTitle, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.25)),
                           Text(t.misDone(w.doneCount, w.items.length),
-                              style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                              style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
                         ]),
                       ),
                     ),

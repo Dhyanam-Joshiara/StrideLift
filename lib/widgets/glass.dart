@@ -71,6 +71,7 @@ Future<T?> showAppSheet<T>({
   bool useSafeArea = false,
   double maxWidth = 600,
   bool keep = false,
+  Color? scrim,
 }) {
   final nav = Navigator.of(context);
   final desk = DesktopScope.wideFor(MediaQuery.sizeOf(context).width);
@@ -88,7 +89,7 @@ Future<T?> showAppSheet<T>({
     enableDrag: enableDrag && !keep,
     useSafeArea: useSafeArea,
     constraints: desk ? BoxConstraints(maxWidth: maxWidth) : null,
-    modalBarrierColor: Colors.black.withValues(alpha: 0.38),
+    modalBarrierColor: scrim ?? Colors.black.withValues(alpha: 0.38),
     capturedThemes: InheritedTheme.capture(from: context, to: nav.context),
     barrierLabel: MaterialLocalizations.of(context).scrimLabel,
   ));

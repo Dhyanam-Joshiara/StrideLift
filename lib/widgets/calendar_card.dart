@@ -13,9 +13,10 @@ import 'run_plan_parts.dart' show joinRun, raceName;
 import 'split_names.dart';
 
 class CalendarView extends StatefulWidget {
-  const CalendarView({super.key, this.week = false});
+  const CalendarView({super.key, this.week = false, this.onFold});
 
   final bool week;
+  final VoidCallback? onFold;
 
   @override
   State<CalendarView> createState() => _CalendarViewState();
@@ -69,7 +70,7 @@ class _CalendarViewState extends State<CalendarView> {
           child: Text(_title, maxLines: 1, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
         ),
       ),
-      if (widget.week) ...[
+      if (widget.week || widget.onFold != null) ...[
         const SizedBox(width: 6),
         Icon(_month ? PhosphorIconsBold.caretUp : PhosphorIconsBold.caretDown, size: 13, color: gc.textSecondary),
       ],
@@ -85,13 +86,13 @@ class _CalendarViewState extends State<CalendarView> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(
-            child: widget.week
+            child: widget.week || widget.onFold != null
                 ? Semantics(
                     button: true,
                     label: _month ? t.calShowWeek : t.calShowMonth,
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: _toggle,
+                      onTap: widget.onFold ?? _toggle,
                       child: SizedBox(height: 44, child: Align(alignment: AlignmentDirectional.centerStart, child: title)),
                     ),
                   )

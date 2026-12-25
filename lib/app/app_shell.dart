@@ -110,7 +110,6 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   static const _blurTop = {
-    'home',
     'progress',
     'session',
     'about',
@@ -468,13 +467,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
 
   bool _still(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-  double _navSide(BuildContext context) => MediaQuery.sizeOf(context).width < 360 ? 6 : 24;
-
   Rect _snowBar(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final bottom = size.height - 18 - MediaQuery.viewPaddingOf(context).bottom;
-    final side = _navSide(context);
-    return Rect.fromLTRB(side, bottom - _NavBarState.height, size.width - side, bottom);
+    final bar = _NavBarState.heightOf(context);
+    return Rect.fromLTRB(-bar / 2, size.height - bar, size.width + bar / 2, size.height);
   }
 
   void _queueCelebration() {
@@ -716,29 +712,21 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                         : const SizedBox.shrink(),
                   ),
                 ),
-                if (fit.showNav && !wide)
+                if (!wide) Positioned.fill(child: IgnorePointer(child: SnowLayer(active: _snowing(context), still: _still(context), bar: _snowBar(context), front: false))),
+                if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[
                   Positioned(
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    child: EdgeBlur(
-                        top: false, height: 128 + MediaQuery.viewPaddingOf(context).bottom + (parked ? _pillSpace : 0)),
-                  ),
-                if (!wide) Positioned.fill(child: IgnorePointer(child: SnowLayer(active: _snowing(context), still: _still(context), bar: _snowBar(context), front: false))),
-                if (fit.showNav && !wide && MediaQuery.viewInsetsOf(context).bottom < 60) ...[
-                  Positioned(
-                    left: _navSide(context),
-                    right: _navSide(context),
-                    bottom: 18 + MediaQuery.viewPaddingOf(context).bottom,
                     child: RepaintBoundary(
                       child: Directionality(textDirection: TextDirection.ltr, child: _NavBar()),
                     ),
                   ),
                   Positioned.fill(child: SnowSweeper(child: IgnorePointer(child: SnowLayer(active: _snowing(context), still: _still(context), bar: _snowBar(context), front: true)))),
                   Positioned(
-                    left: 24,
-                    right: 24,
-                    bottom: 18 + _NavBarState.height + 10 + MediaQuery.viewPaddingOf(context).bottom,
+                    left: 16,
+                    right: 16,
+                    bottom: _NavBarState.heightOf(context) + 10,
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 320),
                       switchInCurve: Curves.easeOutCubic,
@@ -1106,15 +1094,13 @@ class _ParkedPill extends StatelessWidget {
       child: Semantics(
         button: true,
         label: t.resumeWorkout,
-        child: DecoratedBox(
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 24, offset: Offset(0, 10))],
+            color: gc.bgRaised2,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: gc.border),
           ),
-          child: GlassSurface(
-            radius: 16,
-            blur: 16,
-            padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
             child: Material(
               type: MaterialType.transparency,
               child: Row(children: [
@@ -1128,18 +1114,17 @@ class _ParkedPill extends StatelessWidget {
                       builder: (_, _, _) {
                         final resting = !fit.sessionPaused && fit.session?.restRemaining != null;
                         return Text(
-                            fit.sessionPaused ? t.paused : resting ? t.liveResting.toUpperCase() : t.inProgress,
-                            style: AppTheme.f(10.5,
+                            sentenceCase(fit.sessionPaused ? t.paused : resting ? t.liveResting : t.inProgress),
+                            style: AppTheme.f(13,
                                 weight: FontWeight.w700,
-                                color: resting ? gc.accent : gc.textTertiary,
-                                letterSpacing: 1.2));
+                                color: resting ? gc.accent : gc.textSecondary));
                       },
                     ),
                     const SizedBox(height: 2),
                     Text(ex == null ? '' : t.catalogName(ex.id, ex.name),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+                        style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text)),
                   ],
                 ),
               ),
@@ -1154,14 +1139,13 @@ class _ParkedPill extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
-                child: Icon(PhosphorIconsFill.play, size: 16, color: gc.onEmber),
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(color: gc.go, shape: BoxShape.circle),
+                child: Icon(PhosphorIconsFill.play, size: 16, color: gc.onGo),
               ),
               ]),
             ),
-          ),
         ),
       ),
     );
@@ -1200,9 +1184,11 @@ class _NavBar extends StatefulWidget {
 
 class _NavBarState extends State<_NavBar> {
   static const height = 68.0;
-  static const _iw = 58.0;
-  static const _fabW = 48.0;
+  static const _iw = 62.0;
+  static const _fabW = 52.0;
   static List<String> get _routes => ['home', fit.nutritionBeta ? 'nutrition' : 'exercises', 'progress', 'settings'];
+
+  static double heightOf(BuildContext context) => height + math.max(16, MediaQuery.viewPaddingOf(context).bottom);
 
   double? _dragX;
   int? _hover;
@@ -1254,93 +1240,47 @@ class _NavBarState extends State<_NavBar> {
 
   @override
   Widget build(BuildContext context) {
-
-    return SizedBox(height: height, child: _bar(context, height));
-  }
-
-  Widget _bar(BuildContext context, double h) {
     final gc = context.gc;
-    return LayoutBuilder(
-        builder: (context, c) {
-          _slotW = c.maxWidth - 28;
-          _gap = ((_slotW - 4 * _iw - _fabW) / 4).clamp(0.0, 40.0);
-          final drag = _dragX;
-
-          return Stack(
-            clipBehavior: Clip.none,
+    final side = MediaQuery.sizeOf(context).width < 360 ? 4.0 : 14.0;
+    return Container(
+      height: heightOf(context),
+      padding: EdgeInsets.fromLTRB(side, 0, side, heightOf(context) - height),
+      decoration: BoxDecoration(color: gc.barBg, border: Border(top: BorderSide(color: gc.border))),
+      child: LayoutBuilder(builder: (context, c) {
+        _slotW = c.maxWidth;
+        _gap = math.max(0, (_slotW - 4 * _iw - _fabW) / 4);
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onHorizontalDragStart: (d) {
+            final fab = 2 * _iw + 2 * _gap + _fabW / 2;
+            if ((d.localPosition.dx - fab).abs() < _fabW / 2 + 4) return;
+            HapticFeedback.selectionClick();
+            _dragTo(d.localPosition.dx);
+          },
+          onHorizontalDragUpdate: (d) {
+            if (_dragX != null) _dragTo(d.localPosition.dx);
+          },
+          onHorizontalDragEnd: (_) {
+            if (_dragX != null) _dragEnd();
+          },
+          onHorizontalDragCancel: () {
+            if (_dragX != null) _dragEnd();
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(color: const Color(0x66000000), blurRadius: 28, offset: const Offset(0, 10)),
-                    ],
-                  ),
-                  child: GlassSurface(
-                    radius: 18,
-                    blur: 30,
-                    tint: fit.dark ? const Color(0xFF111A2B).withValues(alpha: 0.86) : null,
-                    child: const SizedBox.expand(),
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 14,
-                right: 14,
-                top: 0,
-                bottom: 0,
-                child: _LiquidPill(
-                  left: _slotX(_selectedIndex) - _gap * 0.2,
-                  dragLeft: drag == null ? null : drag - _iw / 2 - _gap * 0.2,
-                  width: _iw + _gap * 0.4,
-                  color: gc.text.withValues(alpha: fit.dark ? 0.13 : 0.08),
-                ),
-              ),
-              Positioned(
-                left: 14,
-                right: 14,
-                top: 0,
-                bottom: 0,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onHorizontalDragStart: (d) {
-                    final fab = 2 * _iw + 2 * _gap + _fabW / 2;
-                    if ((d.localPosition.dx - fab).abs() < _fabW / 2 + 4) return;
-                    HapticFeedback.selectionClick();
-                    _dragTo(d.localPosition.dx);
-                  },
-                  onHorizontalDragUpdate: (d) {
-                    if (_dragX != null) _dragTo(d.localPosition.dx);
-                  },
-                  onHorizontalDragEnd: (_) {
-                    if (_dragX != null) _dragEnd();
-                  },
-                  onHorizontalDragCancel: () {
-                    if (_dragX != null) _dragEnd();
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _item(context, 0, LookIcons.home, t.home, fit.goHome),
-                      fit.nutritionBeta
-                          ? TourTarget('food',
-                              child: _item(context, 1, LookIcons.bowl, t.navFood, _second))
-                          : _item(context, 1, LookIcons.barbell, t.exercises, _second),
-                      TourTarget('add', child: _fab(context)),
-                      _item(context, 2, LookIcons.progress, t.progress,
-                          fit.goProgress),
-                      _item(context, 3, null, t.profile.toUpperCase(),
-                          fit.goSettings,
-                          photo: fit.profilePhoto),
-                    ],
-                  ),
-                ),
-              ),
+              _item(context, 0, LookIcons.home, t.home, fit.goHome),
+              fit.nutritionBeta
+                  ? TourTarget('food', child: _item(context, 1, LookIcons.bowl, t.navFood, _second))
+                  : _item(context, 1, LookIcons.barbell, t.exercises, _second),
+              TourTarget('add', child: _fab(context)),
+              _item(context, 2, LookIcons.progress, t.progress, fit.goProgress),
+              _item(context, 3, null, t.profile.toUpperCase(), fit.goSettings, photo: fit.profilePhoto),
             ],
-          );
-        },
-      );
+          ),
+        );
+      }),
+    );
   }
 
   Widget _item(BuildContext context, int index, LookIconData? look, String label, VoidCallback onTap,
@@ -1370,8 +1310,8 @@ class _NavBarState extends State<_NavBar> {
           if (_dragX != null) _dragEnd();
         },
         child: AnimatedScale(
-          scale: pressed ? 0.85 : (lifted ? 1.08 : 1),
-          duration: Duration(milliseconds: pressed ? 110 : 340),
+          scale: pressed ? 0.9 : (lifted ? 1.12 : 1),
+          duration: Duration(milliseconds: pressed ? 110 : 260),
           curve: pressed ? Curves.easeOut : Curves.easeOutBack,
           child: SizedBox(
             width: _iw,
@@ -1380,38 +1320,38 @@ class _NavBarState extends State<_NavBar> {
               tween: Tween(begin: selected ? 1 : 0, end: selected ? 1 : 0),
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeOut,
-              builder: (context, v, _) => Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (photo != null)
-                    _TabPhoto(bytes: photo, on: v)
-                  else if (look != null)
-                    LookIcon(look,
-                        size: 23,
-                        color: Color.lerp(gc.textSecondary, gc.text, v),
-                        accent: Color.lerp(gc.textSecondary, gc.ember, v))
-                  else
-                    Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Opacity(opacity: 0.7 * (1 - v), child: Icon(PhosphorIconsRegular.userCircle, size: 23, color: gc.text)),
-                        Opacity(opacity: v, child: Icon(PhosphorIconsFill.userCircle, size: 23, color: gc.text)),
-                      ],
+              builder: (context, v, _) {
+                final tint = Color.lerp(gc.textSecondary, gc.ember, v)!;
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 28,
+                      child: Center(
+                        child: photo != null
+                            ? _TabPhoto(bytes: photo, on: v)
+                            : look != null
+                                ? LookIcon(look, size: 24, color: tint, accent: tint)
+                                : Icon(selected ? PhosphorIconsFill.userCircle : PhosphorIconsRegular.userCircle,
+                                    size: 26, color: tint),
+                      ),
                     ),
-                  const SizedBox(height: 3),
-                  ExcludeSemantics(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(titleCase(label),
-                          maxLines: 1,
-                          style: AppTheme.f(11,
-                                  weight: selected ? FontWeight.w800 : FontWeight.w600,
-                                  color: selected ? gc.text : gc.textSecondary)
-                              .copyWith(decoration: TextDecoration.none)),
+                    const SizedBox(height: 4),
+                    ExcludeSemantics(
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.1,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(titleCase(label),
+                              maxLines: 1,
+                              style: AppTheme.f(12, weight: selected ? FontWeight.w700 : FontWeight.w600, color: tint, height: 1.2)
+                                  .copyWith(decoration: TextDecoration.none)),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -1425,18 +1365,17 @@ class _NavBarState extends State<_NavBar> {
       button: true,
       label: fit.sessionParked ? t.keepTraining : t.addTitle,
       child: GestureDetector(
-      onTap: () => fit.sessionParked ? playWorkout(context) : showAddSheet(context),
-      onLongPress: () => playWorkout(context),
-      child: Container(
-        width: _fabW,
-        height: _fabW,
-        decoration: BoxDecoration(
-          color: gc.ember,
-          borderRadius: BorderRadius.circular(14),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => fit.sessionParked ? playWorkout(context) : showAddSheet(context),
+        onLongPress: () => playWorkout(context),
+        child: Container(
+          width: _fabW,
+          height: _fabW,
+          decoration: BoxDecoration(color: gc.go, shape: BoxShape.circle),
+          child: Icon(fit.sessionParked ? PhosphorIconsFill.play : PhosphorIconsBold.plus, size: 22, color: gc.onGo),
         ),
-        child: Icon(fit.sessionParked ? PhosphorIconsFill.play : PhosphorIconsBold.plus, size: 22, color: gc.onEmber),
       ),
-    ));
+    );
   }
 }
 
@@ -1450,136 +1389,30 @@ class _TabPhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return SizedBox(
-      width: 28,
-      height: 23,
+      width: 32,
+      height: 28,
       child: OverflowBox(
-        maxWidth: 28,
-        maxHeight: 28,
+        maxWidth: 32,
+        maxHeight: 32,
         child: Container(
           key: const ValueKey('tab-photo'),
-          width: 28,
-          height: 28,
+          width: 32,
+          height: 32,
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(width: 1.5, color: Color.lerp(gc.textSecondary.withValues(alpha: 0.45), gc.ember, on)!),
+            border: Border.all(width: 2, color: Color.lerp(gc.border, gc.ember, on)!),
           ),
           child: ClipOval(
             child: Image(
               image: ResizeImage(MemoryImage(bytes), width: 96, policy: ResizeImagePolicy.fit),
               fit: BoxFit.cover,
               gaplessPlayback: true,
-              errorBuilder: (_, _, _) => Icon(PhosphorIconsFill.userCircle, size: 21, color: gc.text),
+              errorBuilder: (_, _, _) => Icon(PhosphorIconsFill.userCircle, size: 24, color: gc.text),
             ),
           ),
         ),
       ),
-    );
-  }
-}
-
-class _LiquidPill extends StatefulWidget {
-  const _LiquidPill({required this.left, required this.width, required this.color, this.dragLeft});
-
-  final double left;
-  final double? dragLeft;
-  final double width;
-  final Color color;
-
-  @override
-  State<_LiquidPill> createState() => _LiquidPillState();
-}
-
-class _LiquidPillState extends State<_LiquidPill> with TickerProviderStateMixin {
-  late final AnimationController _move =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 460), value: 1);
-  late final AnimationController _lift = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 260),
-    reverseDuration: const Duration(milliseconds: 380),
-  );
-  late double _from = widget.left;
-  late double _shown = widget.left;
-
-  @override
-  void didUpdateWidget(_LiquidPill old) {
-    super.didUpdateWidget(old);
-    final dragging = widget.dragLeft != null;
-    if (dragging != (old.dragLeft != null)) {
-      dragging ? _lift.forward() : _lift.reverse();
-    }
-    if (dragging) return;
-    if (old.left == widget.left && old.dragLeft == null) return;
-    _from = _shown;
-    _move.forward(from: 0);
-  }
-
-  static double _lerp(double a, double b, double t) => a + (b - a) * t;
-
-  static const _liftCurve = Cubic(0.3, 1.25, 0.5, 1);
-
-  @override
-  void dispose() {
-    _move.dispose();
-    _lift.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: Listenable.merge([_move, _lift]),
-      builder: (context, _) {
-        final lift = _liftCurve.transform(_lift.value.clamp(0.0, 1.0));
-        final double l, r;
-        var squash = 1.0;
-        final drag = widget.dragLeft;
-        if (drag != null) {
-          l = drag;
-          r = drag + widget.width;
-        } else {
-          final t = _move.value;
-          final to = widget.left;
-          final right = to >= _from;
-          final lead = const Cubic(0.2, 1.35, 0.35, 1).transform(t);
-          final trail = const Cubic(0.45, 0, 0.2, 1).transform(t);
-          l = _lerp(_from, to, right ? trail : lead);
-          r = _lerp(_from + widget.width, to + widget.width, right ? lead : trail);
-          squash = 1 - 0.14 * (1 - (2 * t - 1).abs()) * (to == _from ? 0 : 1);
-        }
-        _shown = l;
-        final base = Color.lerp(widget.color, widget.color.withValues(alpha: (widget.color.a * 2.4).clamp(0.0, 1.0)), lift)!;
-        final grow = 6 * lift;
-        final inset = 10 + 8 * (1 - squash) - 5 * lift;
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned(
-              left: l - grow,
-              width: r - l + 2 * grow,
-              top: inset,
-              bottom: inset,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.16 * lift), width: 1),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color.alphaBlend(Colors.white.withValues(alpha: 0.12 * lift), base),
-                      base,
-                    ],
-                  ),
-                  boxShadow: lift <= 0
-                      ? null
-                      : [BoxShadow(color: Colors.black.withValues(alpha: 0.28 * lift), blurRadius: 22, offset: const Offset(0, 8))],
-                ),
-              ),
-            ),
-          ],
-        );
-      },
     );
   }
 }
@@ -1636,10 +1469,10 @@ class _Sidebar extends StatelessWidget {
   const _Sidebar();
 
   static const _main = [
-    ('home', PhosphorIconsRegular.house, PhosphorIconsFill.house),
-    ('progress', PhosphorIconsRegular.chartLineUp, PhosphorIconsFill.chartLineUp),
-    ('exercises', PhosphorIconsRegular.barbell, PhosphorIconsFill.barbell),
-    ('settings', PhosphorIconsRegular.userCircle, PhosphorIconsFill.userCircle),
+    ('home', LookIcons.home),
+    ('progress', LookIcons.progress),
+    ('exercises', LookIcons.barbell),
+    ('settings', null),
   ];
 
   String _label(String id) => switch (id) {
@@ -1735,11 +1568,11 @@ class _Sidebar extends StatelessWidget {
         const SizedBox(height: 24),
         _StartButton(live: live),
         const SizedBox(height: 22),
-        for (final (id, icon, fill) in _main) ...[
+        for (final (id, look) in _main) ...[
           _SideItem(
             label: _label(id),
-            icon: icon,
-            iconFill: fill,
+            look: look,
+            icon: PhosphorIconsRegular.userCircle,
             selected: active == id,
             photo: id == 'settings' ? fit.profilePhoto : null,
             onTap: () => _go(id),
@@ -1747,18 +1580,17 @@ class _Sidebar extends StatelessWidget {
           const SizedBox(height: 4),
         ],
         const SizedBox(height: 18),
-        for (final (id, icon, fill) in [
-          ('routines', PhosphorIconsRegular.listChecks, PhosphorIconsFill.listChecks),
-          ('notes', PhosphorIconsRegular.notebook, PhosphorIconsFill.notebook),
-          ('tools', PhosphorIconsRegular.calculator, PhosphorIconsFill.calculator),
-          if (fit.nutritionBeta) ('nutrition', PhosphorIconsRegular.forkKnife, PhosphorIconsFill.forkKnife),
-          if (fit.recoveryOn) ('recovery', PhosphorIconsRegular.thermometerSimple, PhosphorIconsFill.thermometerSimple),
-          if (fit.routesOn) ('routes', PhosphorIconsRegular.mapTrifold, PhosphorIconsFill.mapTrifold),
+        for (final (id, look) in [
+          ('routines', LookIcons.routine),
+          ('notes', LookIcons.journal),
+          ('tools', LookIcons.tools),
+          if (fit.nutritionBeta) ('nutrition', LookIcons.bowl),
+          if (fit.recoveryOn) ('recovery', LookIcons.recovery),
+          if (fit.routesOn) ('routes', LookIcons.route),
         ]) ...[
           _SideItem(
             label: _label(id),
-            icon: icon,
-            iconFill: fill,
+            look: look,
             selected: active == id,
             small: true,
             onTap: () => _go(id),
@@ -1769,7 +1601,6 @@ class _Sidebar extends StatelessWidget {
         _SideItem(
           label: _label('preferences'),
           icon: PhosphorIconsRegular.gearSix,
-          iconFill: PhosphorIconsFill.gearSix,
           selected: active == 'preferences',
           small: true,
           onTap: () => _go('preferences'),
@@ -1796,14 +1627,14 @@ class _StartButton extends StatelessWidget {
         button: true,
         child: Container(
           height: 48,
-          decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(100)),
+          decoration: BoxDecoration(color: gc.go, borderRadius: BorderRadius.circular(100)),
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(PhosphorIconsFill.play, size: 15, color: gc.onEmber),
+            Icon(PhosphorIconsFill.play, size: 15, color: gc.onGo),
             const SizedBox(width: 9),
             Flexible(
               child: FitText(live ? t.keepTraining : sentenceCase(t.startWorkout),
-                  style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.onEmber)),
+                  style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.onGo)),
             ),
           ]),
         ),
@@ -1815,8 +1646,8 @@ class _StartButton extends StatelessWidget {
 class _SideItem extends StatefulWidget {
   const _SideItem({
     required this.label,
-    required this.icon,
-    required this.iconFill,
+    this.look,
+    this.icon = PhosphorIconsRegular.circle,
     required this.selected,
     required this.onTap,
     this.photo,
@@ -1824,8 +1655,8 @@ class _SideItem extends StatefulWidget {
   });
 
   final String label;
+  final LookIconData? look;
   final IconData icon;
-  final IconData iconFill;
   final bool selected;
   final bool small;
   final VoidCallback onTap;
@@ -1866,9 +1697,13 @@ class _SideItemState extends State<_SideItem> {
             child: Row(children: [
               if (widget.photo case final photo?)
                 _TabPhoto(bytes: photo, on: on ? 1 : 0)
+              else if (widget.look case final look?)
+                LookIcon(look,
+                    size: widget.small ? 21 : 24,
+                    color: on ? gc.text : gc.textSecondary,
+                    accent: on ? gc.ember : gc.textSecondary)
               else
-                Icon(on ? widget.iconFill : widget.icon,
-                  size: widget.small ? 17 : 19, color: on ? gc.text : gc.textSecondary),
+                Icon(widget.icon, size: widget.small ? 20 : 24, color: on ? gc.text : gc.textSecondary),
               const SizedBox(width: 13),
               Expanded(
                 child: Text(widget.label,

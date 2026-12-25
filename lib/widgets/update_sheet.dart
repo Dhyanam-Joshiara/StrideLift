@@ -126,9 +126,10 @@ class _UpdateSheet extends StatelessWidget {
 }
 
 class UpdateCard extends StatelessWidget {
-  const UpdateCard({super.key, this.updater});
+  const UpdateCard({super.key, this.updater, this.gap = 14});
 
   final AppUpdater? updater;
+  final double gap;
 
   @override
   Widget build(BuildContext context) {
@@ -140,13 +141,14 @@ class UpdateCard extends StatelessWidget {
         final gc = context.gc;
         final loading = u.stage == UpdateStage.downloading;
         return Padding(
-          padding: const EdgeInsets.only(bottom: 14),
+          padding: EdgeInsets.only(bottom: gap),
           child: Semantics(
             button: true,
             child: Pressable(
               scale: 0.98,
               onTap: () => showUpdateSheet(context, updater: u),
               child: SoftCard(
+                radius: 20,
                 borderColor: gc.ember,
                 padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
                 child: Row(children: [

@@ -14,7 +14,9 @@ import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/home_row.dart';
 import '../widgets/log_sheet.dart' show DaySwitch;
+import '../widgets/look/look_icon.dart';
 import '../widgets/ui_kit.dart';
 import 'wellness_screen.dart' show hoursText;
 
@@ -78,31 +80,14 @@ class LifeHomeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gc = context.gc;
     final done = fit.lifeAnswered(todayDate());
-    return Semantics(
-      button: true,
-      label: done ? t.lifeHomeDone : t.lifeTitle,
-      excludeSemantics: true,
+    return HomeRow(
+      look: LookIcons.leaf,
+      title: t.lifeTitle,
+      detail: done ? t.hmLifeDone : t.hmLifeOpen,
+      said: done ? t.lifeHomeDone : t.lifeTitle,
+      end: done ? Icon(PhosphorIconsBold.check, size: 16, color: context.gc.sage) : null,
       onTap: fit.goLifestyle,
-      child: Pressable(
-        scale: 0.98,
-        onTap: fit.goLifestyle,
-        child: SoftCard(
-          borderColor: Colors.transparent,
-          padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
-            child: Row(children: [
-              Icon(PhosphorIconsRegular.leaf, size: 21, color: gc.accent),
-              const SizedBox(width: 12),
-              Expanded(child: Text(t.lifeTitle, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text))),
-              Icon(done ? PhosphorIconsBold.check : PhosphorIconsRegular.caretRight,
-                  size: done ? 16 : 14, color: done ? gc.accent : gc.textTertiary),
-            ]),
-          ),
-        ),
-      ),
     );
   }
 }

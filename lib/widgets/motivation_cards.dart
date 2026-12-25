@@ -14,9 +14,10 @@ import 'motivation_sheet.dart' show nudgeAskDue;
 import 'ui_kit.dart';
 
 class HomeMotivationCards extends StatelessWidget {
-  const HomeMotivationCards({super.key, this.updater});
+  const HomeMotivationCards({super.key, this.updater, this.only});
 
   final AppUpdater? updater;
+  final HomeExtraKind? only;
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +25,13 @@ class HomeMotivationCards extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([fit, u, Guide.instance, OwnBackup.instance]),
       builder: (context, _) {
+        final one = switch (only) {
+          HomeExtraKind.backup => _backup(context),
+          HomeExtraKind.cycle => _cycle(context),
+          HomeExtraKind.challenge => _challenge(context),
+          _ => null,
+        };
+        if (only != null) return one ?? const SizedBox.shrink();
         final waiting = !fit.onboarded ||
             nudgeAskDue ||
             u.offer ||
@@ -106,7 +114,8 @@ class HomeMotivationCards extends StatelessWidget {
     final gc = context.gc;
     return SoftCard(
       borderColor: Colors.transparent,
-      padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 4, 6).resolve(Directionality.of(context)),
+      radius: 20,
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 4, 8).resolve(Directionality.of(context)),
       child: Row(children: [
         Expanded(
           child: Semantics(
@@ -124,7 +133,7 @@ class HomeMotivationCards extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text, height: 1.3)),
+                        Text(title, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.3)),
                         if (progress != null) ...[
                           const SizedBox(height: 7),
                           ClipRRect(
@@ -154,7 +163,7 @@ class HomeMotivationCards extends StatelessWidget {
             onTap: onClose,
             child: SizedBox.square(
               dimension: 44,
-              child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textTertiary),
+              child: Icon(PhosphorIconsRegular.x, size: 16, color: gc.textSecondary),
             ),
           ),
         ),

@@ -9,6 +9,8 @@ import '../models/cycle.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'home_row.dart';
+import 'look/look_icon.dart';
 import 'ui_kit.dart';
 
 String cyclePhaseName(CyclePhase p) => switch (p) {
@@ -282,55 +284,20 @@ class CycleHomeCard extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
 
   Widget _view(BuildContext context) {
-    final gc = context.gc;
     final quiet = fit.cycleQuiet;
     final today = fit.cycleToday;
     final guess = fit.cycle.guess(today).$1;
-    final phase = quiet ? null : fit.cycle.phaseOn(today, today: today);
-    final sub = quiet
-        ? null
-        : guess == null
-            ? t.cycHomeHint
-            : fit.cycle.lateBy(today) > 0
-                ? t.cycLate(cycleRangeText(guess.early, guess.late))
-                : '${t.cycNext}: ${t.cycExpected(cycleRangeText(guess.early, guess.late))}';
-    return Semantics(
-      button: true,
-      child: Pressable(
-        scale: 0.98,
-        onTap: fit.goCycle,
-        child: SoftCard(
-          borderColor: Colors.transparent,
-          padding: const EdgeInsets.fromLTRB(16, 13, 14, 13),
-          child: Row(children: [
-            if (quiet || guess == null)
-              Icon(PhosphorIconsRegular.circleDashed, size: 26, color: gc.accent)
-            else
-              ExcludeSemantics(
-                child: CycleRing(
-                  size: 42,
-                  thick: 5,
-                  child: phase == null
-                      ? null
-                      : Icon(cyclePhaseIcon(phase), size: 15, color: cyclePhaseColor(gc, phase)),
-                ),
-              ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(quiet ? t.cycTitle : cycleHeadline(),
-                    style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
-                if (sub != null) ...[
-                  const SizedBox(height: 2),
-                  Text(sub, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
-                ],
-              ]),
-            ),
-            const SizedBox(width: 8),
-            Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
-          ]),
-        ),
-      ),
+    return HomeRow(
+      look: LookIcons.cycle,
+      title: quiet ? t.cycTitle : cycleHeadline(),
+      detail: quiet
+          ? null
+          : guess == null
+              ? t.cycHomeHint
+              : fit.cycle.lateBy(today) > 0
+                  ? t.cycLate(cycleRangeText(guess.early, guess.late))
+                  : '${t.cycNext}: ${t.cycExpected(cycleRangeText(guess.early, guess.late))}',
+      onTap: fit.goCycle,
     );
   }
 }
