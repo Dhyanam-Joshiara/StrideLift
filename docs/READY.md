@@ -22,7 +22,7 @@ Shown at the top of Home until you have trained that day. When the advice is not
 
 The number is the average of the parts that are known.
 
-**Your usual sleep** is the middle of your nights 3 to 30 days ago, as in the [weight hints](WEIGHT_HINTS.md). Until 5 nights are known it is 7 hours. A person who always sleeps 5h 40m is not marked down for it.
+**Your usual sleep** is the middle of your nights 3 to 30 days ago, as in the [weight hints](WEIGHT_HINTS.md). Until 5 nights are known it is 7 hours, and the app does not call that your usual. A person who always sleeps 5h 40m is not marked down for it.
 
 **A hard day** has lifting, a run, or a sport as hard as badminton or harder. Walks and yoga do not count.
 
@@ -42,6 +42,8 @@ The number is the average of the parts that are known.
 The tired points are the ones of the weight hints, from the same code. If the sum would fall outside the range, the number is moved to its edge, and the page behind the card says so.
 
 **It cannot disagree with the weight hints.** On a good day no hint holds you back for being tired. On other days no hint asks for more. A test compares both for 20,000 random days. To make this true the hints learned two new facts: 6 hard days in a row (2 points) and much more training than usual (1 point).
+
+**Starting anyway.** When the day says walk or rest and you start the planned workout, the workout page says "A walk would be enough today" until the first set is ticked. A walk mission does not wait on such a day.
 
 ## The tap
 

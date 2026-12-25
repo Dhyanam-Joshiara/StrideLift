@@ -479,7 +479,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
         var km = 0.0;
         for (final s in sessions) {
           for (final e in s.exercises) {
-            if (onFoot && !walksOrRuns(e)) continue;
+            if (onFoot && !walksOrRuns(e) && !(exerciseById(e.id) == null && StatsState._walkRunName.hasMatch(e.name.toLowerCase()))) continue;
             for (final x in e.workingSets) {
               km += x.km ?? 0;
             }

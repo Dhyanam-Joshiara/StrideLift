@@ -56,7 +56,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 |---|---|---|
 | Sleep, average of the last 2 nights | 1 hour or more below your usual | 2 hours or more below your usual, or under 5 hours. Also when only last night was under 5 hours and at least half an hour below your usual |
 | Last night rated Bad or Awful, whatever the hours | yes, unless the hours already count | |
-| Energy today (five faces, one tap), otherwise mood today, otherwise yesterday | Low | Awful (today only) |
+| Energy today (five faces, one tap), otherwise mood today, otherwise yesterday (then the card says yesterday) | Low | Awful (today only) |
 | "Tired", "Sore", "Pain" or "Slept badly" chosen with your mood ("Slept badly" only if no night is logged, so a night never counts twice) | yes | |
 | Recovery of the muscle. If you said how it feels, your answer counts ([how](RECOVERY.md)) | below 40 percent, or "Sore" | below 20 percent, or "Very sore" |
 | Run or sport in the last days, for leg exercises. Not used if you said how the muscle feels | a lot | |
