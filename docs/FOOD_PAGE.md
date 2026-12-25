@@ -40,7 +40,7 @@ When a run or race is planned today and not done yet, the top shows the order of
 |---|---|
 | Logged meal | When you logged it |
 | Meal still open | The middle of its times on the last 14 days, with at least 3 days. Without that it is not shown |
-| Run | The time you set for today, else the middle start of your runs in the last 8 weeks. It needs 3 runs, and more than half of them within 90 minutes of each other |
+| Run | The time you set for today, else the middle start of your runs in the last 8 weeks. It needs 3 runs, and more than half of them within 90 minutes of that time |
 | Snack | 90 minutes before the run |
 
 Without a time for the run the plate stays, and one card asks for it. A meal you did not log never stays the next stop for longer than an hour.
