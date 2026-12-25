@@ -112,7 +112,9 @@ class _GroundState extends State<Ground> {
               onNotification: _moved,
               child: SingleChildScrollView(
                 controller: widget.controller,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]),
+                child: bridge == null
+                    ? ColoredBox(color: tone.color, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]))
+                    : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]),
               ),
             ),
             if (pinned != null)
@@ -140,7 +142,9 @@ class _GroundState extends State<Ground> {
                 ),
               ),
           ])
-        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, Expanded(child: sheet)]);
+        : ColoredBox(
+            color: tone.color,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, Expanded(child: sheet)]));
     final bar = widget.bar;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: tone.color.computeLuminance() > 0.3 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,

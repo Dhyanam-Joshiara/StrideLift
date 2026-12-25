@@ -721,9 +721,10 @@ class _ClimbStrip extends StatelessWidget {
 }
 
 class RouteHeroCard extends StatelessWidget {
-  const RouteHeroCard({super.key, required this.session, this.records = 0});
+  const RouteHeroCard({super.key, required this.session, this.records = 0, this.bare = false});
 
   final LoggedSession session;
+  final bool bare;
   final int records;
 
   @override
@@ -775,7 +776,7 @@ class RouteHeroCard extends StatelessWidget {
             ),
           ),
         ]),
-        Pressable(
+        if (!bare) Pressable(
           scale: 0.98,
           onTap: history == null ? null : () => showExerciseHistorySheet(context, history.id),
           child: Padding(

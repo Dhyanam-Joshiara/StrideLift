@@ -47,6 +47,7 @@ import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/pain_words.dart';
 import '../models/sanity.dart';
+import '../models/progress_line.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
 import '../models/interval_plan.dart';
@@ -127,6 +128,7 @@ part 'patterns_state.dart';
 part 'places_state.dart';
 part 'plate_state.dart';
 part 'play_state.dart';
+part 'progress_line_state.dart';
 part 'race_state.dart';
 part 'ready_state.dart';
 part 'recovery_state.dart';
@@ -147,7 +149,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, RaceState, PlateState {
+    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState {
   FitState() {
     setLoad = loadOf;
   }
@@ -1005,6 +1007,7 @@ class FitState extends FitCore
     noteFolders.clear();
     moments.clear();
     RunPhotos.instance.clear();
+    Store.instance.setNote('run_view', '');
     loadNutrition(null);
     loadEnergyPlan(null);
     _clearPlanSafety();

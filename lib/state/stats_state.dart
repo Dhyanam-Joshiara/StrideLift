@@ -171,6 +171,11 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     return _volumeBetween(now.subtract(const Duration(days: 30)), now);
   }
 
+  double get volumeBefore30dKg {
+    final now = DateTime.now();
+    return _volumeBetween(now.subtract(const Duration(days: 60)), now.subtract(const Duration(days: 30)));
+  }
+
   int? get volumeChangePct {
     final now = DateTime.now();
     final cur = _volumeBetween(now.subtract(const Duration(days: 30)), now);

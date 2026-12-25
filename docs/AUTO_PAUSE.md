@@ -4,14 +4,14 @@ The clock stops when you stand still, for example at a traffic light, and goes o
 
 ## What you see
 
-- The run page says "Paused by itself. Move to go on." The time is shown in another colour and is labelled "Paused".
+- The run page says "Paused" at the top and "Paused by itself. Move to go on." under the distance. The dot on the line shows the pause sign.
 - The notification of the run says the same.
 - A short buzz. If the workout voice is on, it says "Paused" and "Going on". There is no other sound.
 - "Go on" starts the clock again at once. It then stays on until you have really moved and stopped again.
 - The Pause button still works. A pause made with the button stays until you press Resume.
-- The first time, a short note explains it and leads to the switches.
+- The first time, a short note explains it and leads to the switches. "Go on" is in the same note.
 - After 30 minutes standing still it asks once: "Still running?" with Finish or Go on.
-- On the result page, "Moving 31:20, total 34:05" appears when the two times differ.
+- At the end of the result page, "Moving 31:20, total 34:05" appears when the two times differ.
 
 ## Where to switch it
 

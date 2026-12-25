@@ -502,6 +502,12 @@ void main() {
 
       fit.goProgress();
       await look();
+      Future<void> down(Finder what) async {
+        await tester.scrollUntilVisible(what, 150, scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical).first);
+        await look();
+      }
+
+      await down(find.text(t.gdOffer));
       expect(find.text(t.gdOffer), findsOneWidget);
       unawaited(showGoalSheet(page(), AimKind.lift, id: bench));
       await look();

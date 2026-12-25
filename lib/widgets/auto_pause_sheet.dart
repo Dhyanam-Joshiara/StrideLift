@@ -7,15 +7,17 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'glass.dart';
+import 'look/look_icon.dart';
 import 'ui_kit.dart';
 
 class AutoPauseRow extends StatelessWidget {
-  const AutoPauseRow({super.key, required this.activity, required this.title, this.detail, this.icon});
+  const AutoPauseRow({super.key, required this.activity, required this.title, this.detail, this.icon, this.look});
 
   final RunActivity activity;
   final String title;
   final String? detail;
   final IconData? icon;
+  final LookIconData? look;
 
   @override
   Widget build(BuildContext context) {
@@ -37,13 +39,14 @@ class AutoPauseRow extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 10),
             child: Row(children: [
+              if (look != null) ...[LookIcon(look!, size: 28), const SizedBox(width: 12)],
               if (icon != null) ...[Icon(icon, size: 22, color: gc.accent), const SizedBox(width: 14)],
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                  Text(title, style: AppTheme.f(look == null ? 15 : 16, weight: FontWeight.w700, color: gc.text)),
                   if (detail != null) ...[
                     const SizedBox(height: 2),
-                    Text(detail!, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                    Text(detail!, style: AppTheme.f(look == null ? 12.5 : 14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
                   ],
                 ]),
               ),
