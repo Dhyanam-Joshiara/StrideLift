@@ -15,6 +15,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/meal_ai.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/food_limits.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show titleCase;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void riya([int age = 16]) {
@@ -231,6 +232,71 @@ void main() {
       fit.updateProfile(ageDelta: -1);
       expect(fit.energyPlan!.habits, isTrue);
       expect(fit.nutritionGoals.kcal, greaterThanOrEqualTo(fit.lowestCalories));
+    });
+  });
+
+  group('doors on the screen', () {
+    Future<BuildContext> open(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(393, 852);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const GymManeApp());
+      fit.goNutrition();
+      await tester.pump(const Duration(seconds: 1));
+      return tester.element(find.byType(Scaffold).first);
+    }
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 120));
+      }
+    }
+
+    Future<void> close(WidgetTester tester) async {
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 6));
+    }
+
+    testWidgets('a fast asks for the birthday first when the age is not known', (tester) async {
+      fit.profile.open.add('age');
+      final ctx = await open(tester);
+      var may = true;
+      oldEnoughToFast(ctx).then((v) => may = v);
+      await settle(tester);
+      expect(find.text(t.limFastTitle), findsOneWidget);
+      await tester.tap(find.text(t.todayNotNow));
+      await settle(tester);
+      expect(may, isFalse);
+      await close(tester);
+    });
+
+    testWidgets('typing 800 sets the lowest and says why, typing 38 kg saves nothing and says why', (tester) async {
+      riya(30);
+      final ctx = await open(tester);
+      typeCalories(ctx, 800, fit.setOwnCalories);
+      await settle(tester);
+      expect(fit.nutritionGoals.kcal, 1200);
+      expect(find.text(t.limFloor('1,200 kcal')), findsOneWidget);
+      await tester.tap(find.text(titleCase(t.apGotIt)));
+      await settle(tester);
+      askWeightGoal(ctx);
+      await settle(tester);
+      await tester.enterText(find.byType(EditableText).last, '38');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await settle(tester);
+      expect(fit.weightGoalKg, 0);
+      expect(find.text(t.epTargetLow('46.5 kg')), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('under 18 a goal weight is explained, not asked', (tester) async {
+      final ctx = await open(tester);
+      askWeightGoal(ctx);
+      await settle(tester);
+      expect(find.text(t.limWeightGrown), findsOneWidget);
+      expect(find.byType(EditableText), findsNothing);
+      await close(tester);
     });
   });
 
