@@ -23,7 +23,9 @@ class FacePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
         final most = math.min(size, box.maxWidth / 5 - 10);
-        return Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        return MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.2,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           for (var i = 1; i <= 5; i++)
             Expanded(
               child: Semantics(
@@ -42,14 +44,17 @@ class FacePicker extends StatelessWidget {
                       BigFace.disc(i, size: value == i ? most + 6 : most, chosen: value == i),
                       const SizedBox(height: 5),
                       ExcludeSemantics(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2),
-                            child: Text(word(i),
-                                maxLines: 1,
-                                style: AppTheme.f(14,
-                                    weight: value == i ? FontWeight.w800 : FontWeight.w600, color: tone.text, height: 1.1)),
+                        child: SizedBox(
+                          height: 20.5,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              child: Text(word(i),
+                                  maxLines: 1,
+                                  style: AppTheme.f(14,
+                                      weight: value == i ? FontWeight.w800 : FontWeight.w600, color: tone.text, height: 1.1)),
+                            ),
                           ),
                         ),
                       ),
@@ -58,7 +63,8 @@ class FacePicker extends StatelessWidget {
                 ),
               ),
             ),
-        ]);
+          ]),
+        );
       });
 }
 
@@ -78,7 +84,7 @@ class DayHead extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       DisplayScale(
         child: FitTitle(ask,
-            align: TextAlign.center, style: AppTheme.f(27, weight: FontWeight.w800, color: tone.text, height: 1.1)),
+            align: TextAlign.center, lines: lookBig(context) ? 2 : 1, least: 0.86, style: AppTheme.f(27, weight: FontWeight.w800, color: tone.text, height: 1.1)),
       ),
       const SizedBox(height: 6),
       Center(child: BigFace(v, size: face, color: tone.text)),

@@ -18,6 +18,7 @@ import '../widgets/look/ground.dart';
 import '../widgets/look/look_icon.dart';
 import '../widgets/look/look_kit.dart';
 import '../widgets/mobility_sheet.dart';
+import '../widgets/quiet_button.dart';
 import '../widgets/ui_kit.dart';
 import 'run_screen.dart' show RunScreen;
 import 'wellness_screen.dart' show hoursText;
@@ -338,10 +339,9 @@ class _CyclePageState extends State<_CyclePage> {
       label: ending ? (predicts ? t.cycEnded : t.cycBleedEnded) : (predicts ? t.cycStarted : t.cycBleedStarted),
       onTap: () => ending ? endCyclePeriod(context, today) : startCyclePeriod(context, today),
     );
-    final other = GoButton(
+    final other = QuietButton(
       label: t.cycOtherDay,
-      color: gc.bgRaised2,
-      onColor: gc.text,
+      height: 56,
       onTap: () async {
         final day = await pickCycleDay(context);
         if (day != null && context.mounted) showCycleDaySheet(context, day);
@@ -351,7 +351,7 @@ class _CyclePageState extends State<_CyclePage> {
       if (said.isNotEmpty) _card(said),
       if (asking) ...[_endAsk(context, gc, open!), const SizedBox(height: 12)],
       if (lookBig(context)) ...[go, const SizedBox(height: 8), other] else
-        Row(children: [Expanded(flex: 5, child: go), const SizedBox(width: 8), Expanded(flex: 3, child: other)]),
+        Row(children: [Expanded(child: go), const SizedBox(width: 8), other]),
       const SizedBox(height: 12),
     ];
   }

@@ -15,6 +15,7 @@ import '../widgets/entrance.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/log_sheet.dart' show DaySwitch;
+import '../widgets/look/look_kit.dart';
 import '../widgets/ui_kit.dart';
 import 'wellness_screen.dart' show hoursText;
 
@@ -89,6 +90,7 @@ class LifeHomeCard extends StatelessWidget {
         scale: 0.98,
         onTap: fit.goLifestyle,
         child: SoftCard(
+          radius: 20,
           borderColor: Colors.transparent,
           padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
           child: ConstrainedBox(
@@ -153,6 +155,7 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
             if (!fit.lifeAllowed) ...[
               if (fit.lifeNeedsAge)
                 SoftCard(
+                  radius: 20,
                   borderColor: Colors.transparent,
                   padding: const EdgeInsets.all(18),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -160,7 +163,7 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
                     const SizedBox(height: 6),
                     Text(t.lifeAgeBody, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
                     const SizedBox(height: 16),
-                    PrimaryButton(label: t.lifeAgeAdd, onTap: _age),
+                    GoButton(label: t.lifeAgeAdd, onTap: _age),
                   ]),
                 ),
             ] else ...[
@@ -184,6 +187,7 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
               Text(kinds.isEmpty && !fit.hasLifeData ? t.lifeIntro : t.lifeChooseHint, style: small),
               const SizedBox(height: 10),
               SoftCard(
+                radius: 20,
                 borderColor: Colors.transparent,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: Column(children: [
@@ -203,6 +207,7 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
               if (kinds.isNotEmpty) ...[
                 const SizedBox(height: 14),
                 SoftCard(
+                  radius: 20,
                   borderColor: Colors.transparent,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   child: _Switch(t.lifeOnHome, fit.lifeOnHome, () => fit.setLifeOnHome(!fit.lifeOnHome), hint: t.lifeOnHomeHint),
@@ -303,6 +308,7 @@ class _KindCard extends StatelessWidget {
           ),
         );
     return SoftCard(
+      radius: 20,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -546,6 +552,7 @@ class _Says extends StatelessWidget {
           if (fit.lifeCompare(k, o) case final c?) (k, o, c),
     ];
     return SoftCard(
+      radius: 20,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.all(16),
       child: rows.isEmpty
@@ -579,7 +586,7 @@ void showLifeHelpSheet(BuildContext context, LifeKind kind) => showAppSheet<void
           CallLine(kind == LifeKind.cigarettes ? HelpNumber.quitline : HelpNumber.deaddiction),
           Text(t.callHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
           const SizedBox(height: 18),
-          PrimaryButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),
+          GoButton(label: sentenceCase(t.done), onTap: () => Navigator.of(sheet).pop()),
         ]);
       },
     );
@@ -641,7 +648,7 @@ class _AimSheet extends StatelessWidget {
             style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
       ],
       const SizedBox(height: 18),
-      PrimaryButton(label: sentenceCase(t.done), onTap: () => Navigator.of(context).pop()),
+      GoButton(label: sentenceCase(t.done), onTap: () => Navigator.of(context).pop()),
     ]);
   }
 }

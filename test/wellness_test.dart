@@ -9,6 +9,7 @@ import 'package:gymmane/screens/wellness_screen.dart';
 import 'package:gymmane/services/health_metrics.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/models/ready_score.dart';
+import 'package:gymmane/models/wellness.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -123,6 +124,14 @@ void main() {
       expect(fit.runWeek!.done, 20);
       expect(fit.ready!.reasons.map((r) => r.why), contains(ReadyWhy.runLimit));
     });
+  });
+
+  test('the page asks for what is missing, sleep before noon', () {
+    expect(asksSleepFirst(night: true, mood: false, hour: 7), isFalse);
+    expect(asksSleepFirst(night: true, mood: true, hour: 7), isFalse);
+    expect(asksSleepFirst(night: false, mood: false, hour: 7), isTrue);
+    expect(asksSleepFirst(night: false, mood: false, hour: 20), isFalse);
+    expect(asksSleepFirst(night: false, mood: true, hour: 20), isTrue);
   });
 
   for (final (name, size, scale) in [

@@ -46,9 +46,11 @@ class WellnessScreen extends StatefulWidget {
 
 class _WellnessScreenState extends State<WellnessScreen> {
   final _answers = GlobalKey<DayAnswersState>();
-  late bool _sleepFirst = fit.moodOn(todayDate()) != null || DateTime.now().hour < 12;
+  bool get _slept => fit.sleepOn(todayDate()) != null || fit.sleepHoursOn(todayDate()) != null;
 
-  bool get _asksSleep => _sleepFirst && fit.sleepOn(todayDate()) == null && fit.sleepHoursOn(todayDate()) == null;
+  late bool _sleepFirst = asksSleepFirst(night: _slept, mood: fit.moodOn(todayDate()) != null, hour: DateTime.now().hour);
+
+  bool get _asksSleep => _sleepFirst && !_slept;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
@@ -303,10 +305,13 @@ class _WeekFaces extends StatelessWidget {
                           ? Icon(PhosphorIconsRegular.circleDashed, size: 32, color: gc.textSecondary)
                           : Padding(padding: const EdgeInsets.all(1), child: BigFace.disc(mood, size: 30)),
                       const SizedBox(height: 5),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(i == 0 ? sentenceCase(t.today) : t.weekdayInitial(day.weekday),
-                            style: AppTheme.f(13, weight: i == 0 ? FontWeight.w700 : FontWeight.w600, color: gc.textSecondary)),
+                      SizedBox(
+                        height: MediaQuery.textScalerOf(context).scale(13) * 1.2,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(i == 0 ? sentenceCase(t.today) : t.weekdayInitial(day.weekday),
+                              style: AppTheme.f(13, weight: i == 0 ? FontWeight.w700 : FontWeight.w600, color: gc.textSecondary)),
+                        ),
                       ),
                     ]),
                   ),

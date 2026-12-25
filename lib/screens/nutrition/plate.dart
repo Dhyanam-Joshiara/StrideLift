@@ -526,7 +526,7 @@ class _FuelNext extends StatelessWidget {
     ]);
     final buttons = [
       if (go != null) GoButton(label: go.$1, height: 50, onTap: go.$2),
-      if (other != null) _quietButton(gc, other.$1, other.$2),
+      if (other != null) QuietButton(label: other.$1, onTap: other.$2),
     ];
     return _FoodCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -562,23 +562,6 @@ class _FuelNext extends StatelessWidget {
     );
   }
 }
-
-Widget _quietButton(GymColors gc, String label, VoidCallback onTap) => Semantics(
-      button: true,
-      child: Pressable(
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 50),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(25)),
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Text(label, textAlign: TextAlign.center, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-          ),
-        ),
-      ),
-    );
 
 class _FoodCard extends StatelessWidget {
   const _FoodCard({required this.child, this.padding = const EdgeInsets.fromLTRB(14, 13, 14, 14)});

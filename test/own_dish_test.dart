@@ -209,7 +209,15 @@ void main() {
       await open(tester, size, (c) => showDishEditor(c, recipe: saveDal(servings: 1)));
       expect(tester.takeException(), isNull);
       expect(find.text(t.dishMakes).hitTestable(), findsOneWidget);
-      expect(find.text(t.dishSodium('2,360'), skipOffstage: false), findsOneWidget);
+      final salt = find.text(t.dishSodium('2,360'), skipOffstage: false);
+      final page = find.byType(Scrollable).evaluate().map((e) => (e as StatefulElement).state as ScrollableState).lastWhere((s) => s.position.maxScrollExtent > 0 && s.axisDirection == AxisDirection.down).position;
+      for (var i = 0; i < 12 && salt.evaluate().isEmpty; i++) {
+        page.jumpTo((page.pixels + 80).clamp(0, page.maxScrollExtent));
+        await tester.pump();
+      }
+      expect(salt, findsOneWidget);
+      page.jumpTo(0);
+      await tester.pump();
       final more = find.descendant(
           of: find.ancestor(of: find.text(t.dishMakes), matching: find.byType(Row)), matching: find.byType(RoundAction));
       for (var i = 0; i < 3; i++) {
