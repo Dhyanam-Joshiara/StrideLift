@@ -181,6 +181,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
           Semantics(
             button: true,
             selected: kFolderHues[i] == current,
+            label: t.routineColorN(i + 1),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => fit.setRoutineColor(_id, i),
@@ -258,12 +259,16 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
             ),
           ),
           const SizedBox(width: 4),
-          Pressable(
-            scale: 0.85,
-            onTap: _confirmDelete,
-            child: Padding(
-              padding: const EdgeInsets.all(6),
-              child: Icon(PhosphorIconsRegular.trash, size: 20, color: gc.textTertiary),
+          Semantics(
+            button: true,
+            label: t.delete,
+            child: Pressable(
+              scale: 0.85,
+              onTap: _confirmDelete,
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Icon(PhosphorIconsRegular.trash, size: 20, color: gc.textTertiary),
+              ),
             ),
           ),
         ]),

@@ -172,7 +172,7 @@ class SessionScreen extends StatelessWidget {
     return [
       if (fit.idleAsking) ...[_side(context, _idleCard(gc)), SizedBox(height: 12)],
       if (s.deload) ...[_guard(locked, _side(context, _deloadNote(gc))), const SizedBox(height: 12)],
-      if (restNote(s) case final note?) ...[_side(context, _calmNote(gc, note)), const SizedBox(height: 12)],
+      if (restNote(s) case final note?) ...[_side(context, _calmNote(gc, note, short: lookBig(context) || workoutTiny(context))), const SizedBox(height: 12)],
       if (cells.isNotEmpty) ...[_side(context, Row(children: cells)), const SizedBox(height: 12)],
     ];
   }
@@ -590,7 +590,7 @@ class SessionScreen extends StatelessWidget {
     };
   }
 
-  Widget _calmNote(GymColors gc, String title) => Container(
+  Widget _calmNote(GymColors gc, String title, {bool short = false}) => Container(
         padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
         child: Row(children: [
@@ -599,8 +599,10 @@ class SessionScreen extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(title, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-              const SizedBox(height: 2),
-              Text(t.rdNoteBody, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+              if (!short) ...[
+                const SizedBox(height: 2),
+                Text(t.rdNoteBody, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+              ],
             ]),
           ),
         ]),

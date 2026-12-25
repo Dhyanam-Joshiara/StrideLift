@@ -568,6 +568,8 @@
   "addFromList": "Add exercises from the list below.",
   "addExercises": "Add exercises",
   "deleteRoutine": "Delete this routine?",
+  "routineColorN": "Colour {n}",
+  "@routineColorN": {"placeholders": {"n": {"type": "int"}}},
   "exercisesWithCount": "EXERCISES · {n}",
   "@exercisesWithCount": { "placeholders": { "n": { "type": "int" } } },
   "setDay": "SET {day}",

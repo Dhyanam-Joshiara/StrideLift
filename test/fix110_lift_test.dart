@@ -300,11 +300,12 @@ void main() {
 
     testWidgets('no long decimals', (tester) async {
       fit.setUnits('lb');
-      await openApp(tester);
+      await openApp(tester, w: 320, h: 640, scale: 1.6);
       showPlateSheet(tester.element(find.byType(Scaffold).first), 93.69635, startBar: 45);
       await settle(tester);
       expect(find.text('93.7 lb'), findsOneWidget);
       expect(find.text(t.plateAchievable('95 lb')), findsOneWidget);
+      expect(tester.takeException(), isNull);
       await closeApp(tester);
     });
   });
@@ -361,7 +362,6 @@ void main() {
       await openApp(tester, w: 320, h: 640, scale: 1.6);
       await settle(tester);
       expect(find.text(t.rdNoteWalk), findsOneWidget);
-      expect(find.text(t.rdNoteBody), findsOneWidget);
       fit.toggleSet(0, 0);
       await settle(tester);
       expect(find.text(t.rdNoteWalk), findsNothing);

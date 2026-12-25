@@ -904,7 +904,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                             _cardLabel(gc, values[i].$1),
                             const SizedBox(height: 4),
                             Text(values[i].$2,
-                                maxLines: 1,
+                                maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
                           ],
@@ -1944,8 +1944,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             const SizedBox(width: 12),
             Flexible(
               child: Text(progressRuleName(fit.progressRule(id)),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
                   style: AppTheme.f(13, weight: FontWeight.w600, color: on ? gc.accent : gc.textSecondary)),
             ),
             const SizedBox(width: 6),
