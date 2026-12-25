@@ -189,13 +189,13 @@ class _TypeCodeState extends State<_TypeCode> {
             ],
             onChanged: (_) => _problem.isEmpty ? null : setState(() => _problem = ''),
             onSubmitted: (_) => _go(),
-            style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, letterSpacing: 1.2),
+            style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text),
             cursorColor: gc.accent,
             decoration: InputDecoration(
               isDense: true,
               border: InputBorder.none,
               hintText: '8901234567894',
-              hintStyle: AppTheme.f(22, weight: FontWeight.w600, color: gc.textTertiary, letterSpacing: 1.2),
+              hintStyle: AppTheme.f(22, weight: FontWeight.w600, color: gc.textTertiary),
             ),
           ),
         ),
@@ -412,7 +412,7 @@ class _WaitingPacks extends StatelessWidget {
     final gc = context.gc;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 18),
-      _kicker(gc, t.packWaitTitle.toUpperCase()),
+      _kicker(gc, t.packWaitTitle),
       const SizedBox(height: 6),
       for (final w in fit.waitingCodes.take(5))
         Row(children: [

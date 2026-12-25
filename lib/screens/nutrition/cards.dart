@@ -66,7 +66,8 @@ class _HeroCard extends StatelessWidget {
       if (fit.trackerOn(Tracker.fat)) macro(PhosphorIconsFill.drop, t.macroFat, 'f', goals.fat, gc.fat),
     ];
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(10, 16, 10, 18),
       child: Column(children: [
         if (fit.restGoals != null && known) ...[
@@ -108,7 +109,7 @@ class _HeroCard extends StatelessWidget {
                   child: RollingText('${left.abs()}', style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, height: 1.15)),
                 ),
                 Text(t.ofGoal(fit.energyOf(budget), fit.energyUnit),
-                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               ]),
             ),
             side(PhosphorIconsFill.fire, gc.warn, '${fit.energyOf(burned)}', t.kcalBurned),
@@ -155,7 +156,8 @@ class _RingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       child: Row(children: [
         CalorieRing(
@@ -168,8 +170,8 @@ class _RingCard extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            FitText(label.toUpperCase(),
-                style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.8)),
+            FitText(label,
+                style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
             const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -184,7 +186,7 @@ class _RingCard extends StatelessWidget {
               )),
             ),
             const SizedBox(height: 2),
-            Text(sub, maxLines: 1, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textSecondary)),
+            Text(sub, maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
           ]),
         ),
       ]),
@@ -282,7 +284,7 @@ class _DetailGrid extends StatelessWidget {
         const SizedBox(height: 8),
         Text(t.mineralsCoverage(cover.known, cover.total),
             textAlign: TextAlign.center,
-            style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.35)),
+            style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary, height: 1.35)),
       ],
     ]);
   }
@@ -343,13 +345,14 @@ class _QualityCard extends StatelessWidget {
           Text('${_g(grams)} g', style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
         ]);
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Icon(PhosphorIconsFill.dna, size: 14, color: color),
           const SizedBox(width: 7),
-          Expanded(child: _kicker(gc, t.proteinQuality.toUpperCase())),
+          Expanded(child: _kicker(gc, t.proteinQuality)),
         ]),
         const SizedBox(height: 10),
         Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -399,7 +402,7 @@ class _QualityCard extends StatelessWidget {
                     : limiting == null
                         ? t.qualityAllCovered
                         : t.qualityLimiting(aminoName(limiting)),
-                style: AppTheme.s(11.5, color: gc.textSecondary, height: 1.35),
+                style: AppTheme.s(12, color: gc.textSecondary, height: 1.35),
               ),
             ]),
           ),
@@ -417,7 +420,7 @@ class _QualityCard extends StatelessWidget {
         if (scores.isNotEmpty && coverage < 0.9) ...[
           const SizedBox(height: 10),
           Text(t.qualityCoverage((coverage * 100).round()),
-              style: AppTheme.s(11, color: gc.textTertiary, height: 1.35)),
+              style: AppTheme.s(12, color: gc.textTertiary, height: 1.35)),
         ],
       ]),
     );
@@ -575,7 +578,7 @@ class _FatTypesCard extends StatelessWidget {
                 child: Text(name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textSecondary)),
+                    style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
               ),
             ]),
             const SizedBox(height: 3),
@@ -583,13 +586,14 @@ class _FatTypesCard extends StatelessWidget {
           ]),
         );
     return SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Icon(PhosphorIconsFill.drop, size: 14, color: gc.fat),
           const SizedBox(width: 7),
-          Expanded(child: _kicker(gc, t.fatTypes.toUpperCase())),
+          Expanded(child: _kicker(gc, t.fatTypes)),
           Text('${gapText(_g(total.fat), total.fat, !total.knows('f'))} g', style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
         ]),
         const SizedBox(height: 14),
@@ -604,7 +608,7 @@ class _FatTypesCard extends StatelessWidget {
         if (of == null && fit.foodGoalKnown) ...[
           const SizedBox(height: 12),
           Text(t.satLimitLine(gapText(_g(total.sat), total.sat, !total.knows('sa')), limit),
-              style: AppTheme.f(11.5, weight: FontWeight.w600, color: over ? gc.danger : gc.textTertiary)),
+              style: AppTheme.f(12, weight: FontWeight.w600, color: over ? gc.danger : gc.textTertiary)),
         ],
       ]),
     );
@@ -638,8 +642,7 @@ class _Tile extends StatelessWidget {
     final glow = this.glow;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: gc.border),
+        borderRadius: BorderRadius.circular(20),
         color: gc.bgRaised,
         gradient: glow == null
             ? null
@@ -683,7 +686,7 @@ class _Tile extends StatelessWidget {
                 ),
               ])),
               const SizedBox(height: 4),
-              FitText(hint, style: AppTheme.f(11.5, weight: FontWeight.w700, color: hintColor)),
+              FitText(hint, style: AppTheme.f(12, weight: FontWeight.w700, color: hintColor)),
             ]),
           ),
     );
@@ -776,7 +779,7 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
               _QuickChip(label: t.waterCustom, selected: false, onTap: () => _customWater(context)),
             ]),
             const SizedBox(height: 18),
-            _kicker(gc, (fit.nutritionOnToday ? t.nutritionToday : t.longDate(day)).toUpperCase()),
+            _kicker(gc, (fit.nutritionOnToday ? t.nutritionToday : t.longDate(day))),
             const SizedBox(height: 8),
             if (sips.isEmpty && drinks.isEmpty)
               Padding(
@@ -787,7 +790,8 @@ Future<void> showWaterSheet(BuildContext context) => _sheet<void>(context, (cont
               ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 220),
                 child: SoftCard(
-                  radius: 16,
+                  radius: 20,
+                  borderColor: Colors.transparent,
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: ScrollFade(child: ListView(shrinkWrap: true, padding: EdgeInsets.zero, children: [
                     for (final e in drinks)
@@ -965,7 +969,7 @@ Future<void> showShakePicker(BuildContext context) => _sheet<void>(context, (con
         if (others.isNotEmpty) ...[
           const SizedBox(height: 18),
           Text(t.shakeMarkLabel,
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
           const SizedBox(height: 8),
           SizedBox(
             height: 44,
@@ -1073,7 +1077,8 @@ class _SupplementsCardState extends State<_SupplementsCard> {
     final later = [for (final s in list) if (!s.dueOn(day)) s];
     final done = due.where((s) => taken.contains(s.id)).length;
     return KeyedSubtree(key: _key, child: SoftCard(
-      radius: 16,
+      radius: 20,
+      borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -1127,7 +1132,7 @@ class _SupplementsCardState extends State<_SupplementsCard> {
               _Chip(label: name, icon: PhosphorIconsBold.plus, onTap: () => showSupplementEditor(context, name: name)),
           ]),
           const SizedBox(height: 10),
-          Text(t.supplementsEmpty, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.35)),
+          Text(t.supplementsEmpty, style: AppTheme.s(12, color: gc.textTertiary, height: 1.35)),
         ] else ...[
           if (due.isEmpty)
             Padding(
@@ -1146,7 +1151,7 @@ class _SupplementsCardState extends State<_SupplementsCard> {
           if (later.isNotEmpty) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(2, 4, 0, 8),
-              child: _kicker(gc, t.suppOtherDays.toUpperCase()),
+              child: _kicker(gc, t.suppOtherDays),
             ),
             _CappedList(
               count: later.length,
@@ -1184,7 +1189,7 @@ class _SupplementsCardState extends State<_SupplementsCard> {
               Text(t.addSupplement, style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.accent)),
               const Spacer(),
               if (due.isNotEmpty && done == 0)
-                Text(t.suppRowHint, style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
+                Text(t.suppRowHint, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
             ]),
           ),
         ),
@@ -1241,7 +1246,7 @@ Future<void> showSuppOrder(BuildContext context) => _sheet<void>(context, (conte
                                 Text(line,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                               ],
                             ]),
                       ),
@@ -1399,12 +1404,12 @@ class _SupplementRow extends StatelessWidget {
                           if (low != null)
                             TextSpan(
                                 text: detail.isEmpty ? low : '$low · ',
-                                style: AppTheme.f(11.5, weight: FontWeight.w800, color: gc.accent)),
+                                style: AppTheme.f(12, weight: FontWeight.w800, color: gc.accent)),
                           TextSpan(text: detail),
                         ]),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                        style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
                   ),
                 ]),
                 ],
@@ -1503,7 +1508,7 @@ Future<void> showSupplementInfo(BuildContext context, Supplement supp) => _sheet
           behavior: HitTestBehavior.opaque,
           onTap: () => showSuppProgress(context, id: s.id),
           child: Row(children: [
-            Expanded(child: _kicker(gc, t.suppHistory.toUpperCase())),
+            Expanded(child: _kicker(gc, t.suppHistory)),
             if (due.isNotEmpty)
               Text(t.suppTakenOf(done, due.length), style: AppTheme.f(12, weight: FontWeight.w800, color: gc.textSecondary)),
             const SizedBox(width: 10),
@@ -1800,7 +1805,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
         );
     Widget section(String title) => Padding(
           padding: const EdgeInsets.only(top: 20, bottom: 10),
-          child: _kicker(gc, title.toUpperCase()),
+          child: _kicker(gc, title),
         );
     final at = _at;
     final start = fit.weekStartDay;
@@ -1812,7 +1817,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
     return _sheetFrame(context, [
       SheetTitle(widget.supp == null ? t.addSupplement : widget.supp!.name),
       const SizedBox(height: 16),
-      _kicker(gc, t.suppPhoto.toUpperCase()),
+      _kicker(gc, t.suppPhoto),
       const SizedBox(height: 10),
       SizedBox(
         height: 64,
@@ -1862,7 +1867,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       Row(children: [
         Expanded(
           child: _NumberField(
-            label: t.suppDose.toUpperCase(),
+            label: t.suppDose,
             controller: _amount,
             color: gc.textTertiary,
             suffix: fit.suppUnitLabel(_unit, _parsed(_amount) ?? 1),
@@ -1872,7 +1877,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
         const SizedBox(width: 8),
         Expanded(
           child: _NumberField(
-            label: t.suppLeft.toUpperCase(),
+            label: t.suppLeft,
             controller: _stock,
             color: gc.textTertiary,
             suffix: _stock.text.trim().isEmpty ? '' : fit.suppUnitLabel(_unit, _parsed(_stock) ?? 2),
@@ -2087,13 +2092,14 @@ class _ChartCard extends StatelessWidget {
       onLongPress: onLongPress,
       scale: 0.98,
       child: SoftCard(
-        radius: 16,
+        radius: 20,
+        borderColor: Colors.transparent,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Icon(icon, size: 14, color: color),
             const SizedBox(width: 7),
-            Expanded(child: _kicker(gc, title.toUpperCase())),
+            Expanded(child: _kicker(gc, title)),
             Icon(PhosphorIconsBold.caretRight, size: 12, color: gc.textTertiary),
           ]),
           const SizedBox(height: 10),
@@ -2108,9 +2114,10 @@ class _ChartCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 for (final l in lines)
                   Text(l,
-                      maxLines: 1,
+                      maxLines: 2,
+                      textAlign: TextAlign.end,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.4)),
+                      style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary, height: 1.4)),
               ]),
             ),
           ]),

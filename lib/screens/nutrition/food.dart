@@ -221,8 +221,8 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
   Widget _section(GymColors gc, String title, {String? trailing}) => Padding(
         padding: const EdgeInsets.only(top: 20, bottom: 10, left: 2),
         child: Row(children: [
-          Expanded(child: _kicker(gc, title.toUpperCase())),
-          if (trailing != null) Text(trailing, style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textTertiary)),
+          Expanded(child: _kicker(gc, title)),
+          if (trailing != null) Text(trailing, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
         ]),
       );
 
@@ -317,7 +317,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
                     Text(catName(c),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(11, weight: FontWeight.w700, color: _cat == c ? gc.accent : gc.textSecondary)),
+                        style: AppTheme.f(12, weight: FontWeight.w700, color: _cat == c ? gc.accent : gc.textSecondary)),
                   ]),
                 ),
               ),
@@ -417,7 +417,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
             Text(label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(11, weight: FontWeight.w700, color: selected ? gc.accent : gc.textSecondary)),
+                style: AppTheme.f(12, weight: FontWeight.w700, color: selected ? gc.accent : gc.textSecondary)),
           ]),
         ),
       );
@@ -522,7 +522,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
             child: Row(children: [
               Icon(PhosphorIconsRegular.barcode, size: 18, color: gc.textSecondary),
               const SizedBox(width: 10),
-              Expanded(child: _kicker(gc, '${t.packWaitTitle.toUpperCase()} · $count')),
+              Expanded(child: _kicker(gc, '${t.packWaitTitle} · $count')),
               Icon(_showWaiting ? PhosphorIconsBold.caretUp : PhosphorIconsBold.caretDown,
                   size: 13, color: gc.textTertiary),
             ]),
@@ -798,7 +798,7 @@ class _FoodTile extends StatelessWidget {
             maxLines: 2,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.text, height: 1.2)),
+            style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text, height: 1.2)),
         const SizedBox(height: 2),
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -808,7 +808,7 @@ class _FoodTile extends StatelessWidget {
               if (one) portionName(f.portion!) else if (f.isLibrary || (f.code.isNotEmpty && f.grams == 100)) '100 ${_unitOf(f.liquid)}',
             ].join(' · '),
             maxLines: 1,
-            style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary),
+            style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary),
           ),
         ),
       ]),
@@ -863,7 +863,7 @@ class _FoodRow extends StatelessWidget {
               Text(detail,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
             ]),
           ),
           Icon(PhosphorIconsBold.plus, size: 15, color: gc.accent),
@@ -993,7 +993,7 @@ class _LeftAfter extends StatelessWidget {
         Flexible(
           child: Text(text,
               textAlign: TextAlign.center,
-              style: AppTheme.f(11.5, weight: FontWeight.w600, color: over ? gc.warn : gc.textTertiary)),
+              style: AppTheme.f(12, weight: FontWeight.w600, color: over ? gc.warn : gc.textTertiary)),
         ),
       ]),
     );
@@ -1064,11 +1064,11 @@ class _ValueRows extends StatelessWidget {
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          Expanded(child: _kicker(gc, title.toUpperCase())),
+          Expanded(child: _kicker(gc, title)),
           if (approx) ...[
             Icon(PhosphorIconsBold.approximateEquals, size: 12, color: gc.warn),
             const SizedBox(width: 4),
-            Text(t.approxValues, style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.warn)),
+            Text(t.approxValues, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.warn)),
             const SizedBox(width: 10),
           ],
           if (onEdit != null)
@@ -1536,7 +1536,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
         Text(
           _cooked ? t.cookedHint(fmt(food.cookedYield)) : t.rawHint,
           textAlign: TextAlign.center,
-          style: AppTheme.s(11.5, color: gc.textTertiary),
+          style: AppTheme.s(12, color: gc.textTertiary),
         ),
         const SizedBox(height: 8),
       ],
@@ -1732,7 +1732,7 @@ class _FoodFacts extends StatelessWidget {
                 child: Text(sentenceCase(p.$3),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textSecondary)),
+                    style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
               ),
             ]),
             const SizedBox(height: 3),
@@ -1756,7 +1756,7 @@ class _FoodFacts extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            _kicker(gc, t.energySplit.toUpperCase()),
+            _kicker(gc, t.energySplit),
             const SizedBox(height: 12),
             _SplitBar(parts: [for (final p in split) (p.$1, p.$2)]),
             const SizedBox(height: 12),
@@ -1899,7 +1899,7 @@ class _EntrySheetState extends State<_EntrySheet> {
       _macroSummary(context, e.per * _servings),
       _GapNote([e]),
       const SizedBox(height: 16),
-      _kicker(gc, t.dishIngredients.toUpperCase()),
+      _kicker(gc, t.dishIngredients),
       const SizedBox(height: 8),
       for (final i in items) _IngredientRow(i),
       ..._place(context, e, e.name),
@@ -2014,7 +2014,7 @@ class _IngredientRow extends StatelessWidget {
                 style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
             Text(
               _detailOf([_servingLine(entry, fit.foodById(entry.foodId)), fit.energyOfMacros(entry.total)]),
-              style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
+              style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary),
             ),
           ]),
         ),
@@ -2085,7 +2085,7 @@ class _EntryValuesSheetState extends State<_EntryValuesSheet> {
       const SizedBox(height: 10),
       _MacroInputs(kcal: _kcal, protein: _p, carbs: _c, fat: _f, hint: e.per.missing.isEmpty ? '0' : '–'),
       const SizedBox(height: 10),
-      Text(t.editValuesHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: context.gc.textTertiary, height: 1.4)),
+      Text(t.editValuesHint, textAlign: TextAlign.center, style: AppTheme.s(12, color: context.gc.textTertiary, height: 1.4)),
       const SizedBox(height: 18),
       PrimaryButton(
         label: t.save,
@@ -2140,7 +2140,7 @@ class _NumberField extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        FitText(label, style: AppTheme.f(9.5, weight: FontWeight.w700, color: color, letterSpacing: 0.9)),
+        FitText(label, style: AppTheme.f(12, weight: FontWeight.w700, color: color)),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(
             child: TextField(
@@ -2160,7 +2160,7 @@ class _NumberField extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 3),
-            child: Text(suffix, style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary)),
+            child: Text(suffix, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
           ),
         ]),
       ]),
@@ -2357,8 +2357,8 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
       const SizedBox(height: 14),
       Row(children: [
         Expanded(
-          child: Text(_per100 ? t.per100(_unitOf(false)).toUpperCase() : t.perServing,
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: context.gc.textTertiary, letterSpacing: 1.4)),
+          child: Text(_per100 ? t.per100(_unitOf(false)) : t.perServing,
+              style: AppTheme.f(12, weight: FontWeight.w700, color: context.gc.textTertiary)),
         ),
         Flexible(
           flex: 2,
@@ -2381,7 +2381,7 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
             ? Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: _NumberField(
-                    label: t.quickAddAmount.toUpperCase(),
+                    label: t.quickAddAmount,
                     controller: _amount,
                     color: context.gc.textTertiary,
                     suffix: _amtUnit(false)),
@@ -2411,7 +2411,7 @@ class _TextInput extends StatelessWidget {
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (label != null)
-          Text(label!, style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.9)),
+          Text(label!, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
         TextField(
           controller: controller,
           textCapitalization: TextCapitalization.sentences,
@@ -2993,14 +2993,14 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
         ),
       ]),
       const SizedBox(height: 14),
-      Text(t.foodCategory, style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+      Text(t.foodCategory, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
       const SizedBox(height: 8),
       _catPicker(gc),
       const SizedBox(height: 14),
       Row(children: [
         Expanded(
-          child: Text(_per100 ? t.per100(_unitOf(_liquid)).toUpperCase() : t.perServing,
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+          child: Text(_per100 ? t.per100(_unitOf(_liquid)) : t.perServing,
+              style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
         ),
         Flexible(
           flex: 2,
@@ -3018,51 +3018,51 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
       const SizedBox(height: 8),
       if (_extras) ...[
         Row(children: [
-          Expanded(child: _NumberField(label: t.fiberLabel.toUpperCase(), controller: _fi, color: gc.sage)),
+          Expanded(child: _NumberField(label: t.fiberLabel, controller: _fi, color: gc.sage)),
           const SizedBox(width: 8),
-          Expanded(child: _NumberField(label: t.sugarLabel.toUpperCase(), controller: _su, color: gc.warn)),
+          Expanded(child: _NumberField(label: t.sugarLabel, controller: _su, color: gc.warn)),
           const SizedBox(width: 8),
           Expanded(
             child: _NumberField(
-                label: t.sodiumLabel.toUpperCase(), controller: _na, color: gc.textSecondary, suffix: 'mg'),
+                label: t.sodiumLabel, controller: _na, color: gc.textSecondary, suffix: 'mg'),
           ),
         ]),
         const SizedBox(height: 8),
         Row(children: [
           Expanded(
             child: _NumberField(
-                label: t.cholesterolLabel.toUpperCase(), controller: _chol, color: gc.textSecondary, suffix: 'mg'),
+                label: t.cholesterolLabel, controller: _chol, color: gc.textSecondary, suffix: 'mg'),
           ),
           const SizedBox(width: 8),
           if (_minerals) ...[
             Expanded(
-              child: _NumberField(label: t.ironLabel.toUpperCase(), controller: _fe, color: gc.danger, suffix: 'mg'),
+              child: _NumberField(label: t.ironLabel, controller: _fe, color: gc.danger, suffix: 'mg'),
             ),
             const SizedBox(width: 8),
             Expanded(
               child:
-                  _NumberField(label: t.potassiumLabel.toUpperCase(), controller: _ka, color: gc.sage, suffix: 'mg'),
+                  _NumberField(label: t.potassiumLabel, controller: _ka, color: gc.sage, suffix: 'mg'),
             ),
           ] else
             const Spacer(flex: 2),
         ]),
         const SizedBox(height: 14),
-        Text(t.fatTypes.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        Text(t.fatTypes,
+            style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textTertiary)),
         const SizedBox(height: 8),
         Row(children: [
-          Expanded(child: _NumberField(label: t.fatSaturated.toUpperCase(), controller: _sat, color: gc.warn)),
+          Expanded(child: _NumberField(label: t.fatSaturated, controller: _sat, color: gc.warn)),
           const SizedBox(width: 8),
-          Expanded(child: _NumberField(label: t.fatTrans.toUpperCase(), controller: _trans, color: gc.danger)),
+          Expanded(child: _NumberField(label: t.fatTrans, controller: _trans, color: gc.danger)),
         ]),
         const SizedBox(height: 8),
         Row(children: [
-          Expanded(child: _NumberField(label: t.fatMono.toUpperCase(), controller: _mono, color: gc.sage)),
+          Expanded(child: _NumberField(label: t.fatMono, controller: _mono, color: gc.sage)),
           const SizedBox(width: 8),
-          Expanded(child: _NumberField(label: t.fatPoly.toUpperCase(), controller: _poly, color: gc.info)),
+          Expanded(child: _NumberField(label: t.fatPoly, controller: _poly, color: gc.info)),
         ]),
         const SizedBox(height: 6),
-        Text(t.fatTypesHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        Text(t.fatTypesHint, textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
       ] else
         Center(
           child: LinkButton(t.moreNutrients, onTap: () => setState(() => _extras = true), size: 12.5),

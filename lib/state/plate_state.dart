@@ -7,6 +7,14 @@ class FuelRun {
   final PlannedRun? run;
 }
 
+class PlateIdea {
+  const PlateIdea(this.foods, {this.plan, this.times = 0});
+
+  final List<FoodEntry> foods;
+  final MealPlan? plan;
+  final int times;
+}
+
 mixin PlateState on SplitState, StatsState, RunState, NutritionState, EnergyPlanState, RoutinesState {
   DateTime? _plateDay;
   final Set<String> _plateOff = {};
@@ -21,19 +29,28 @@ mixin PlateState on SplitState, StatsState, RunState, NutritionState, EnergyPlan
 
   List<FoodEntry> mealFoods(DateTime day, Meal meal) => [for (final e in entriesOn(day)) if (e.meal == meal) e];
 
-  MealPlan? plannedMeal(Meal meal) {
+  bool _plateFree(Meal meal) =>
+      !fastingNow &&
+      !_plateClosed(nutritionDay, meal) &&
+      !entriesOn(nutritionDay).any((e) => e.meal == meal) &&
+      memoOn(nutritionDay, meal) == null;
+
+  PlateIdea? plateIdea(Meal meal) {
+    if (!_plateFree(meal)) return null;
     final plan = trackerOn(Tracker.plans) ? planOn(nutritionDay) : null;
-    return plan == null || plan.itemsOf(meal).isEmpty ? null : plan;
+    final planned = plan?.itemsOf(meal) ?? const <FoodEntry>[];
+    if (plan != null && planned.isNotEmpty) return PlateIdea(planned, plan: plan);
+    final usual = usualFor(meal);
+    return usual == null ? null : PlateIdea(usual.foods, times: usual.times);
   }
+
+  List<FoodEntry> logIdea(PlateIdea idea, Meal meal) => _logCopies(idea.foods, meal);
 
   UsualMeal? usualFor(Meal meal) {
     final day = nutritionDay;
-    if (day.isAfter(todayDate()) || eatingCare || fastingNow || _plateClosed(day, meal)) return null;
-    if (entriesOn(day).any((e) => e.meal == meal) || memoOn(day, meal) != null) return null;
+    if (day.isAfter(todayDate()) || eatingCare || !_plateFree(meal)) return null;
     return usualMeal([for (var i = 1; i <= kUsualDays; i++) mealFoods(shiftDays(day, -i), meal)]);
   }
-
-  List<FoodEntry> logUsual(UsualMeal usual, Meal meal) => _logCopies(usual.foods, meal);
 
   String _plateId(DateTime day, Meal meal) => '${NutritionState._dk(day)}|${meal.id}';
 

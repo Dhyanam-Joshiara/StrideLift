@@ -102,7 +102,7 @@ void main() {
       expect(usual.foods.map((e) => e.servings), [3, 3], reason: 'the amounts of the last time');
       expect(fit.usualFor(Meal.dinner), isNull);
       expect(fit.entriesOn(todayDate()), isEmpty, reason: 'nothing is logged by looking');
-      final added = fit.logUsual(usual, Meal.lunch);
+      final added = fit.logIdea(fit.plateIdea(Meal.lunch)!, Meal.lunch);
       expect(fit.entriesOn(todayDate()).map((e) => e.foodId), ['a:roti', 'a:dahi']);
       expect(fit.usualFor(Meal.lunch), isNull, reason: 'it is logged now');
       for (final e in added) {

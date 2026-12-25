@@ -78,7 +78,8 @@ class InsightCard extends StatelessWidget {
         scale: 0.98,
         onTap: () => showInsightsSheet(context, training: training),
         child: SoftCard(
-          radius: 16,
+          radius: 20,
+          borderColor: Colors.transparent,
           padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
           child: Row(children: [
             Icon(first.icon, size: 22, color: gc.accent),
@@ -123,7 +124,8 @@ Future<void> showInsightsSheet(BuildContext context, {bool training = false}) =>
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: SoftCard(
-                  radius: 16,
+                  radius: 20,
+                  borderColor: Colors.transparent,
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

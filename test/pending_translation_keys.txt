@@ -3386,7 +3386,6 @@ plateType
 plateDay
 plateMenu
 plateNew
-plateNewTitle
 plateCopyDay
 plateCustom
 plateOften
@@ -3401,7 +3400,6 @@ fuelSnackWord
 fuelRunWord
 fuelSnackTitle
 fuelSnackBody
-fuelSnackSource
 fuelSnackAdd
 fuelElse
 fuelSnackClose

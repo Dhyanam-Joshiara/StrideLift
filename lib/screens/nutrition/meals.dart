@@ -89,7 +89,7 @@ class _FoodShelf extends StatelessWidget {
       );
     }
     return SizedBox(
-      height: 112,
+      height: 90 + MediaQuery.textScalerOf(context).scale(12.5) * 2.5,
       child: ListView.separated(
         key: const PageStorageKey('h-meals-86'),
         scrollDirection: Axis.horizontal,
@@ -299,109 +299,14 @@ class _ShelfTile extends StatelessWidget {
             child: art,
           ),
           const SizedBox(height: 7),
-          Text(name,
-              maxLines: 1,
+          Text(name.replaceFirst(_aside, ''),
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textSecondary)),
+              style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.2)),
         ]),
       ),
     );
-  }
-}
-
-class _MealTabs extends StatefulWidget {
-  const _MealTabs();
-
-  @override
-  State<_MealTabs> createState() => _MealTabsState();
-}
-
-class _MealTabsState extends State<_MealTabs> {
-  Meal? _visible;
-  final _keys = <Meal, GlobalKey>{};
-
-  final _scroll = ScrollController();
-
-  @override
-  void dispose() {
-    fit.pickedMeal = null;
-    _scroll.dispose();
-    super.dispose();
-  }
-
-  void _reveal(Meal meal) {
-    if (_visible == meal) return;
-    final first = _visible == null;
-    _visible = meal;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final box = _keys[meal]?.currentContext?.findRenderObject() as RenderBox?;
-      final bar = context.findRenderObject() as RenderBox?;
-      if (!mounted || box == null || bar == null || !_scroll.hasClients) return;
-      final x = box.localToGlobal(Offset.zero, ancestor: bar).dx + _scroll.offset;
-      final target = (x + box.size.width / 2 - bar.size.width / 2).clamp(0.0, _scroll.position.maxScrollExtent);
-      if (first) {
-        _scroll.jumpTo(target);
-      } else {
-        _scroll.animateTo(target, duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic);
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    final entries = fit.entriesOn(fit.nutritionDay);
-    final meals = fit.mealsShown;
-    final meal = fit.openMeal;
-    _reveal(meal);
-    int count(Meal m) => entries.where((e) => e.meal == m).length + (fit.memoOn(fit.nutritionDay, m) == null ? 0 : 1);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      SingleChildScrollView(
-        controller: _scroll,
-        key: const PageStorageKey('h-meals-322'),
-        scrollDirection: Axis.horizontal,
-        clipBehavior: Clip.none,
-        child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          for (final m in meals) ...[
-            GestureDetector(
-              key: _keys.putIfAbsent(m, GlobalKey.new),
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                HapticFeedback.selectionClick();
-                fit.pickMeal(m);
-              },
-              child: Semantics(
-                button: true,
-                selected: m == meal,
-                child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                AnimatedDefaultTextStyle(
-                  duration: const Duration(milliseconds: 180),
-                  style: m == meal
-                      ? AppTheme.f(21, weight: FontWeight.w800, color: gc.text)
-                      : AppTheme.f(16, weight: FontWeight.w700, color: gc.textTertiary),
-                  child: Text(mealName(m)),
-                ),
-                if (count(m) > 0 && m != meal)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 3),
-                    child: Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(color: gc.accent, shape: BoxShape.circle),
-                    ),
-                  ),
-              ]))),
-            ),
-            const SizedBox(width: 18),
-          ],
-        ]),
-      ),
-      const SizedBox(height: 14),
-      _MealCard(meal: meal),
-    ]);
   }
 }
 
@@ -607,7 +512,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
             },
           ),
           const SizedBox(height: 18),
-          _kicker(gc, t.mealMoveTo.toUpperCase()),
+          _kicker(gc, t.mealMoveTo),
           const SizedBox(height: 8),
           _MealPicker(
             value: meal,
@@ -629,7 +534,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
           ),
           const SizedBox(height: 18),
         ],
-        _kicker(gc, t.repeatFrom.toUpperCase()),
+        _kicker(gc, t.repeatFrom),
         const SizedBox(height: 8),
         if (days.isEmpty)
           Text(t.repeatNone, style: AppTheme.s(13, color: gc.textTertiary))
@@ -663,7 +568,7 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
           ]),
         if (dayList.isNotEmpty) ...[
           const SizedBox(height: 18),
-          _kicker(gc, t.repeatWholeDay.toUpperCase()),
+          _kicker(gc, t.repeatWholeDay),
           const SizedBox(height: 8),
           OptionGroup([
             for (final d in dayList)
@@ -879,7 +784,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
       const SizedBox(height: 12),
       _MealPicker(value: _meal, onPick: (m) => setState(() => _meal = m)),
       const SizedBox(height: 18),
-      _kicker(gc, (r.servings == 1 ? t.dishIngredients : t.dishFor(fit.dishServings(r.servings.toDouble()))).toUpperCase()),
+      _kicker(gc, (r.servings == 1 ? t.dishIngredients : t.dishFor(fit.dishServings(r.servings.toDouble())))),
       const SizedBox(height: 8),
       for (var i = 0; i < items.length; i++)
         _IngredientRow(items[i],
@@ -966,7 +871,7 @@ class _Seasonings extends StatelessWidget {
     if (foods.isEmpty) return const SizedBox.shrink();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const SizedBox(height: 18),
-      _kicker(gc, t.spicesBasics.toUpperCase()),
+      _kicker(gc, t.spicesBasics),
       const SizedBox(height: 6),
       Text(t.spicesHint, style: AppTheme.s(12, color: gc.textSecondary, height: 1.4)),
       const SizedBox(height: 10),
@@ -1032,7 +937,7 @@ class _MacroPill extends StatelessWidget {
           child: Text(letter, style: AppTheme.f(8.5, weight: FontWeight.w900, color: color)),
         ),
         const SizedBox(width: 4),
-        Text('${value}g', style: AppTheme.f(11, weight: FontWeight.w700, color: gc.text)),
+        Text('${value}g', style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
       ]),
     );
   }
@@ -1077,7 +982,7 @@ class _EntryRow extends StatelessWidget {
         onTap: () => showEntrySheet(context, entry),
         scale: 0.98,
         child: Container(
-          height: _EntryList.rowHeight,
+          height: _EntryList.rowHeightOf(context),
           padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Row(children: [
@@ -1104,6 +1009,7 @@ class _EntryRow extends StatelessWidget {
                 Text.rich(
                   TextSpan(children: [
                     if (line.isNotEmpty) TextSpan(text: '$line  '),
+                    if (!fit.eatingCare)
                     for (final (letter, key, color) in [
                       (t.proteinLetter, 'p', gc.protein),
                       (t.carbsLetter, 'c', gc.carbs),
@@ -1115,11 +1021,11 @@ class _EntryRow extends StatelessWidget {
                   ]),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
+                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary),
                 ),
               ]),
             ),
-            if (fit.showEnergy) ...[
+            if (fit.plateNumbers) ...[
               const SizedBox(width: 8),
               Text(fit.energyOfMacros(total), style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
             ],
@@ -1135,7 +1041,11 @@ class _EntryList extends StatelessWidget {
 
   final List<FoodEntry> entries;
 
-  static const rowHeight = 62.0;
+  static double rowHeightOf(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return math.max(62, (scaler.scale(14) + scaler.scale(12)) * 1.2 + 18);
+  }
+
   static const gap = 6.0;
   static const maxRows = 8;
 
@@ -1143,7 +1053,7 @@ class _EntryList extends StatelessWidget {
   Widget build(BuildContext context) => _CappedList(
         count: entries.length,
         itemBuilder: (_, i) => _EntryRow(entry: entries[i]),
-        rowHeight: rowHeight,
+        rowHeight: rowHeightOf(context),
         gap: gap,
         maxRows: maxRows,
         fade: context.gc.bgRaised,
@@ -1195,7 +1105,7 @@ class _MealPicker extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(mealName(m),
-                style: AppTheme.f(11, weight: FontWeight.w700, color: m == value ? gc.accent : gc.textSecondary)),
+                style: AppTheme.f(12, weight: FontWeight.w700, color: m == value ? gc.accent : gc.textSecondary)),
           ),
         ]),
       ),
@@ -1426,7 +1336,7 @@ class _DishEditorState extends State<_DishEditor> {
                 _SodiumNote(one),
                 const SizedBox(height: 16),
                 _kicker(gc,
-                    (_servings == 1 ? t.dishIngredients : t.dishFor(fit.dishServings(_servings.toDouble()))).toUpperCase()),
+                    (_servings == 1 ? t.dishIngredients : t.dishFor(fit.dishServings(_servings.toDouble())))),
                 const SizedBox(height: 8),
                 if (_items.isEmpty)
                   Padding(
