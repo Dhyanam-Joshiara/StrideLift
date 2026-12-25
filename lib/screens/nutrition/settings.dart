@@ -19,7 +19,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
           );
       Widget label(String text) => Padding(
             padding: const EdgeInsets.only(left: 4, top: 18, bottom: 8),
-            child: _kicker(gc, text.toUpperCase()),
+            child: _kicker(gc, text),
           );
       Future<void> rename(MealSlot s) async {
         final name = await askText(context, title: t.renameLabel, initial: mealName(s.meal));
@@ -77,7 +77,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
           ),
         ]),
         const SizedBox(height: 6),
-        Text(t.packSwitchHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        Text(t.packSwitchHint, textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         label(t.trackersScreen),
         ToolGroup([
           ToolRow(
@@ -94,7 +94,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         ]),
         const SizedBox(height: 6),
         Text(t.vesselMotionHint,
-            textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+            textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         if (fit.lineChoices.isNotEmpty) ...[
           const SizedBox(height: 14),
           GhostButton(
@@ -107,7 +107,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
           ),
           const SizedBox(height: 6),
           Text(t.mealLineForgetHint,
-              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+              textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         ],
         label(t.mealsOfDay),
         ToolGroup([
@@ -125,7 +125,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
         const SizedBox(height: 10),
         GhostButton(label: t.mealAdd, icon: PhosphorIconsBold.plus, onTap: add),
         const SizedBox(height: 6),
-        Text(t.mealsHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        Text(t.mealsHint, textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && fit.stepsAvailable) ...[
           label(t.hcSection),
           ToolGroup([
@@ -154,7 +154,7 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
           ]),
           const SizedBox(height: 6),
           Text(t.hcFoodWriteHint,
-              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+              textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         ],
       ]);
     });
@@ -192,7 +192,7 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
               Row(children: [
                 Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
                 const SizedBox(width: 7),
-                _kicker(gc, title.toUpperCase()),
+                _kicker(gc, title),
               ]),
               const SizedBox(height: 4),
               chart,
@@ -251,7 +251,7 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
         ],
         if (fit.showFoodGoals && fit.showEnergy) ...[
           const SizedBox(height: 10),
-          Text(t.weekOnTargetHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+          Text(t.weekOnTargetHint, textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         ],
       ]);
     });
@@ -438,7 +438,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
           ];
       Widget label(String text) => Padding(
             padding: const EdgeInsets.only(left: 4, bottom: 8),
-            child: _kicker(gc, text.toUpperCase()),
+            child: _kicker(gc, text),
           );
       return _sheetFrame(context, [
         SheetTitle(t.nutritionGoals, subtitle: known ? t.goalsFromToday : null),
@@ -495,7 +495,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
           ),
         ]),
         if (known && fit.showEnergy) const SizedBox(height: 10),
-        if (known && fit.showEnergy) Text(fit.energyPlan == null ? t.addBurnedHint : t.epBurnedHint, textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        if (known && fit.showEnergy) Text(fit.energyPlan == null ? t.addBurnedHint : t.epBurnedHint, textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         const SizedBox(height: 12),
         ToolGroup(_waterRows(context)),
         if (fit.trackerOn(Tracker.fiber) || fit.trackerOn(Tracker.sugarSodium) || fit.trackerOn(Tracker.minerals)) ...[
@@ -533,7 +533,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
           if (fit.trackerOn(Tracker.minerals)) ...[
             const SizedBox(height: 8),
             Text(t.mineralsHint,
-                textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+                textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
           ],
         ],
         if (fit.bodyKnown && !fit.eatingCare) ...[
@@ -541,7 +541,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
           GhostButton(label: t.goalsFromProfile, icon: PhosphorIconsBold.sparkle, onTap: fit.useSuggestedGoals),
           const SizedBox(height: 10),
           Text(t.goalsFromProfileHint,
-              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+              textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary, height: 1.4)),
         ],
       ]);
     });

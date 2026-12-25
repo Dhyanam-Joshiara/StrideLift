@@ -550,7 +550,7 @@ void main() {
         await settle(tester);
         showAddFoodSheet(ctx(tester), Meal.lunch);
         await settle(tester);
-        await tap(tester, find.textContaining(t.packWaitTitle.toUpperCase()));
+        await tap(tester, find.textContaining(t.packWaitTitle));
         expect(find.textContaining(t.packWaitUnknown), findsOneWidget);
         Navigator.of(ctx(tester)).popUntil((r) => r.isFirst);
         await settle(tester);

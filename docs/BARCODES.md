@@ -4,7 +4,7 @@ Tap the barcode button next to the food search, hold the barcode of a packet ins
 
 ## Where the button is
 
-- Food page, next to "What did you eat?"
+- Food page, next to the typing box
 - "Add to a meal", next to the search. The same page is used to add an ingredient to a dish.
 - The "+" sheet: "Scan a food pack".
 - Shopping list: puts the name of the pack on the list.

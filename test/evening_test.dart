@@ -11,7 +11,6 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/evening_row.dart';
-import 'package:gymmane/widgets/mood_face.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -144,7 +143,7 @@ void main() {
       await settle();
       expect(find.text('You did 3 sets today.'), findsOneWidget);
       final wide = fit.toJson().keys.toSet();
-      await tap(find.byType(MoodFace).at(3));
+      await tap(find.text(t.wellMood4));
       expect(fit.moodOn(todayDate())!.value, 4);
       final before = fit.waterOn(todayDate());
       await tap(find.text(t.evWaterAdd(fit.waterLabel(fit.activeGoals.glassMl))));

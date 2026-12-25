@@ -81,7 +81,7 @@ class _GroundState extends State<Ground> {
     final sheet = bridge == null
         ? AnimatedContainer(
             duration: duration,
-            color: tone.color,
+            decoration: BoxDecoration(color: tone.color, boxShadow: [BoxShadow(color: tone.color, offset: const Offset(0, -1))]),
             child: Container(
               width: double.infinity,
               padding: padding,
@@ -91,7 +91,12 @@ class _GroundState extends State<Ground> {
           )
         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Stack(children: [
-              Positioned.fill(child: AnimatedContainer(duration: duration, color: tone.color)),
+              Positioned.fill(
+                child: AnimatedContainer(
+                  duration: duration,
+                  decoration: BoxDecoration(color: tone.color, boxShadow: [BoxShadow(color: tone.color, offset: const Offset(0, -1))]),
+                ),
+              ),
               Positioned.fill(
                 top: widget.lift,
                 child: DecoratedBox(decoration: BoxDecoration(color: gc.bg, borderRadius: _round)),

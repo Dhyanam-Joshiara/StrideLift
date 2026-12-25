@@ -9,12 +9,18 @@ import '../models/wellness.dart' show tagsForStep;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/ground_tone.dart';
 import '../widgets/calendar_card.dart' show planTitleOn;
 import '../widgets/check_in.dart' show strainWord;
-import '../widgets/day_answers.dart' show MoodPicker;
+import '../widgets/day_answers.dart' show moodWord;
+import '../widgets/day_head.dart';
 import '../widgets/entrance.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/look/ground.dart';
+import '../widgets/look/look_icon.dart';
+import '../widgets/look/look_kit.dart';
 import '../widgets/nutrition_art.dart' show NutritionColors;
+import '../widgets/quiet_button.dart';
 import '../widgets/ui_kit.dart';
 import 'nutrition_screen.dart' show mealName, showAddFoodSheet;
 import 'split_screen.dart' show PickChip, showDayPickSheet;
@@ -61,16 +67,16 @@ class _EveningScreenState extends State<EveningScreen> {
     final workout = fit.eveningWorkout;
     final meal = fit.missingMeal(DateTime.now());
     final parts = <Widget>[
-      _good(gc),
       _card(gc, t.evMood, [
-        MoodPicker(
+        DayStrip(
           value: mood?.value,
+          word: moodWord,
           onPick: (v) => _touched(() => fit.saveMood(v, tags: tagsForStep(mood?.tags ?? const [], v, sleep: false).kept)),
         ),
       ]),
       if (fit.eveningWater) _water(context, gc, today),
       if (meal != null)
-        _line(gc, PhosphorIconsRegular.forkKnife, t.evMeal(mealName(meal)), t.evMealAdd, () {
+        _line(gc, LookIcons.bowl, t.evMeal(mealName(meal)), t.evMealAdd, () {
           fit.setNutritionDay(today);
           showAddFoodSheet(context, meal);
         }),
@@ -80,73 +86,76 @@ class _EveningScreenState extends State<EveningScreen> {
         ]),
       _tomorrow(context, gc),
     ];
-    return SafeArea(
-      bottom: false,
-      child: RiseScope(
-        id: 'evening',
-        child: ListView(
-          key: const PageStorageKey('evening'),
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
-          children: riseAll([
-            ScreenHeader(title: t.evTitle, onBack: fit.popRoute, titleSize: 22),
-            const SizedBox(height: 16),
-            for (final p in parts) ...[p, const SizedBox(height: 12)],
-            const SizedBox(height: 4),
-            PrimaryButton(
-              label: t.evClose,
-              onTap: () {
-                fit.closeEvening();
-                fit.popRoute();
-              },
-            ),
-            const SizedBox(height: 10),
-            Text(t.evSkipLine,
-                textAlign: TextAlign.center, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
-            const SizedBox(height: 18),
-            const EveningReminderRow(),
+    const tone = GroundTone.track;
+    return RiseScope(
+      id: 'evening',
+      child: Ground(
+        tone: tone,
+        pinned: t.evTitle,
+        top: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            GroundButton(
+                tone: tone,
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                icon: PhosphorIconsBold.caretLeft,
+                onTap: fit.popRoute),
+            const SizedBox(width: 10),
+            Expanded(child: Text(t.evTitle, style: AppTheme.f(18, weight: FontWeight.w700, color: tone.text))),
           ]),
+          const SizedBox(height: 14),
+          MergeSemantics(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text(t.evGoodLabel, style: AppTheme.f(15, weight: FontWeight.w600, color: tone.soft)),
+              const SizedBox(height: 4),
+              DisplayScale(
+                child: FitTitle(goodText(fit.goodToday),
+                    lines: 3, style: AppTheme.f(27, weight: FontWeight.w800, color: tone.text, height: 1.15)),
+              ),
+            ]),
+          ),
+          const SizedBox(height: 4),
+        ]),
+        bar: GoButton(
+          label: t.evClose,
+          onTap: () {
+            fit.closeEvening();
+            fit.popRoute();
+          },
         ),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: riseAll([
+          for (final p in parts) ...[p, const SizedBox(height: 12)],
+          Text(t.evSkipLine,
+              textAlign: TextAlign.center, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+          const SizedBox(height: 18),
+          const EveningReminderRow(),
+        ])),
       ),
     );
   }
 
-  Widget _good(GymColors gc) => SoftCard(
-        borderColor: Colors.transparent,
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-        child: Row(children: [
-          Icon(PhosphorIconsFill.star, size: 24, color: gc.brass),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.evGoodLabel, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-              const SizedBox(height: 3),
-              Text(goodText(fit.goodToday), style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text, height: 1.3)),
-            ]),
-          ),
-        ]),
-      );
-
   Widget _card(GymColors gc, String title, List<Widget> children) => SoftCard(
+        radius: 20,
         borderColor: Colors.transparent,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(title, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text, height: 1.3)),
-          const SizedBox(height: 8),
+          Text(title, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3)),
+          const SizedBox(height: 10),
           ...children,
         ]),
       );
 
-  Widget _line(GymColors gc, IconData icon, String text, String action, VoidCallback onTap) => SoftCard(
+  Widget _line(GymColors gc, LookIconData icon, String text, String action, VoidCallback onTap) => SoftCard(
+        radius: 20,
         borderColor: Colors.transparent,
-        padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8).resolve(Directionality.of(context)),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 8, 8).resolve(Directionality.of(context)),
         child: Row(children: [
-          Icon(icon, size: 20, color: gc.accent),
+          LookIcon(icon, size: 28),
           const SizedBox(width: 12),
-          Expanded(child: Text(text, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text, height: 1.3))),
+          Expanded(child: Text(text, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.3))),
           const SizedBox(width: 8),
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.42),
-            child: PickChip(label: action, on: false, onTap: onTap),
+            child: QuietButton(label: action, height: 44, onTap: onTap),
           ),
         ]),
       );
@@ -154,7 +163,7 @@ class _EveningScreenState extends State<EveningScreen> {
   Widget _water(BuildContext context, GymColors gc, DateTime today) {
     final goal = fit.activeGoals;
     final ml = fit.waterOn(today);
-    return _line(gc, PhosphorIconsRegular.drop, t.evWaterOf(fit.waterLabel(ml), fit.waterLabel(goal.waterMl)),
+    return _line(gc, LookIcons.bottle, t.evWaterOf(fit.waterLabel(ml), fit.waterLabel(goal.waterMl)),
         t.evWaterAdd(fit.waterLabel(goal.glassMl)), () {
       _touched(() {
         final sip = fit.addGlass(today);

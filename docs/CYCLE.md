@@ -23,9 +23,13 @@ The answer can be changed at any time. Cycles from before or during hormonal bir
 | Ovulation (estimate) | Counted back 13 to 15 days from the earliest and the latest expected period. At least five days, more when cycles vary |
 | Luteal | After that, until the next period. The last 7 days are marked as PMS days |
 
-Ovulation is counted back from the next period, not forward to "day 14". With a cycle of 21 days that is about day 8, with 35 days about day 22. The ring, the text, the calendar and the screen reader all show the same days. A cycle of about 28 days that varies by a day gives five days, with only a typed length it is eleven. Days with a period never count as ovulation.
+Ovulation is counted back from the next period, not forward to "day 14". With a cycle of 21 days that is about day 8, with 35 days about day 22. The lap, the text, the calendar and the screen reader all show the same days. A cycle of about 28 days that varies by a day gives five days, with only a typed length it is eleven. Days with a period never count as ovulation.
 
 For cycles that are over, the app uses their real length: 12 to 16 days before the next period.
+
+## The lap
+
+The top of the page shows one cycle as a lap on a running track. It starts in the middle at the top and goes clockwise. Each part is as long as its phase, with gaps between them and the four names below. The white dot is today, with the day in it. When a period is later than expected, the dot waits at the end of the lap. Without a known start the lap is empty and asks for it. With hormonal birth control, pregnancy or menopause there is no lap. The calendar button jumps to the calendar below.
 
 ## The next period
 

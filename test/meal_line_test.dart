@@ -551,7 +551,7 @@ void main() {
       }
       await open(tester);
       expect(find.text('8901063162426'), findsNothing);
-      await tapOn(tester, find.textContaining(t.packWaitTitle.toUpperCase()));
+      await tapOn(tester, find.textContaining(t.packWaitTitle));
       expect(find.text('8901063162426'), findsOneWidget);
       await close(tester);
     });

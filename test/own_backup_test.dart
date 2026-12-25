@@ -135,7 +135,7 @@ const everything = <String, Object?>{
   'circuits': [{'id': 'c1', 'n': 'Core', 's': [{'e': 'EIeI8Vf', 'w': 30, 'r': 10}], 'rn': 3, 'rr': 60}],
 };
 
-const deviceOnly = {'alarmSound', 'alarmSoundName', 'alarmAskedAt', 'recoveryLive', 'media', 'shots', 'moments', 'homeOrder'};
+const deviceOnly = {'alarmSound', 'alarmSoundName', 'alarmAskedAt', 'recoveryLive', 'media', 'shots', 'moments', 'homeOrder', 'plate'};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -149,3 +149,5 @@ class MoodEntry {
     );
   }
 }
+
+bool asksSleepFirst({required bool night, required bool mood, required int hour}) => !night && (mood || hour < 12);

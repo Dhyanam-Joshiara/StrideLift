@@ -88,7 +88,7 @@ class _ShoppingListState extends State<_ShoppingList> {
     return _sheetFrame(context, [
       SheetTitle(t.shopTitle),
       const SizedBox(height: 16),
-      _kicker(gc, t.shopFromPlan.toUpperCase()),
+      _kicker(gc, t.shopFromPlan),
       const SizedBox(height: 6),
       if (plan.isEmpty)
         Text(t.shopPlanEmpty, style: AppTheme.s(13, color: gc.textSecondary, height: 1.4))
@@ -105,7 +105,7 @@ class _ShoppingListState extends State<_ShoppingList> {
           if (r.done) planRow(r),
       ],
       const SizedBox(height: 18),
-      _kicker(gc, t.shopMine.toUpperCase()),
+      _kicker(gc, t.shopMine),
       const SizedBox(height: 6),
       if (mine.isEmpty) Text(t.shopMineEmpty, style: AppTheme.s(13, color: gc.textSecondary, height: 1.4)),
       for (final s in mine) _row(gc, s.text, '', s.done, () => fit.toggleShopOwn(s.id)),

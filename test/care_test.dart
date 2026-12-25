@@ -348,7 +348,7 @@ void main() {
       await settle();
       await tester.scrollUntilVisible(find.text(t.insProteinTitle), 100, scrollable: find.byType(Scrollable).first);
       await settle();
-      for (final what in [t.memoLogged, t.shopTitle, t.prepTitle.toUpperCase()]) {
+      for (final what in [t.memoLogged, t.shopTitle, t.prepTitle]) {
         final found = find.text(what, skipOffstage: false);
         for (var i = 0; i < 60 && found.evaluate().isEmpty; i++) {
           await tester.drag(find.byType(Scrollable).first, const Offset(0, -250));

@@ -278,6 +278,7 @@ void main() {
       expect(find.text(t.kcalRemaining), findsNothing);
       final other = fit.defaultMeal == Meal.breakfast ? Meal.dinner : Meal.breakfast;
       fit.pickMeal(other);
+      await settle(tester);
       await tap(tester, find.text(t.searchFoodsPrompt));
       expect(find.text(t.addToMeal(mealInSentence(other))), findsWidgets);
 
@@ -287,7 +288,7 @@ void main() {
       final log = find.textContaining('Log ·');
       expect(tester.getRect(log).bottom, lessThan(size.height));
       expect(find.text('1 katori'), findsOneWidget);
-      expect(find.text(t.per100('g').toUpperCase()), findsNothing);
+      expect(find.text(t.per100('g')), findsNothing);
       await tester.tap(log);
       await settle(tester);
       expect(find.text(t.foodAdded), findsOneWidget);
@@ -303,7 +304,7 @@ void main() {
       await tap(tester, find.text('3'));
       expect(find.text('3 pieces'), findsOneWidget);
       await tap(tester, find.text(t.foodMore));
-      expect(find.text(t.per100('g').toUpperCase()), findsOneWidget);
+      expect(find.text(t.per100('g')), findsOneWidget);
       await tester.tap(find.textContaining('Log ·'));
       await settle(tester);
       expect(find.text('Dal Tadka, 1 katori'), findsOneWidget);
