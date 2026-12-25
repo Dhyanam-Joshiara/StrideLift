@@ -16,13 +16,16 @@ import '../widgets/calendar_card.dart' show planTitleOn;
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import '../widgets/look/look_icon.dart';
+import '../widgets/race_parts.dart' show programmeLine;
 import '../widgets/split_names.dart';
 import '../widgets/ui_kit.dart';
 import 'log_sport_sheet.dart';
+import 'race_setup.dart' show LegDayNote;
 import 'routines_screen.dart';
 import 'run_screen.dart';
 
 void startSport(BuildContext context, String id) {
+  if (id == kStationSport || (fit.raceToday?.session.parts.length ?? 0) > 1) return fit.goRunPlan();
   final gps = RunActivity.values.where((a) => a.exerciseId == id).firstOrNull;
   if (gps == null) return showLogSportSheet(context, sport: id);
   RunScreen.next = gps;
@@ -318,6 +321,14 @@ class SplitScreen extends StatelessWidget {
             ],
             const SizedBox(height: 14),
             GhostButton(label: t.routines, icon: PhosphorIconsRegular.listChecks, onTap: fit.goRoutines),
+            const SizedBox(height: 10),
+            OptionGroup([
+              OptionItem(t.rcTitle,
+                  icon: PhosphorIconsRegular.flagCheckered,
+                  detail: programmeLine(),
+                  onTap: fit.hasProgramme ? fit.goRunPlan : fit.goRaces),
+            ]),
+            const LegDayNote(),
             const SizedBox(height: 24),
             Text(t.weekStartFrom, style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
             const SizedBox(height: 12),

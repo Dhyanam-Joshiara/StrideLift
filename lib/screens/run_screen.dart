@@ -29,6 +29,7 @@ import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart' show routeClock, routeLineColor;
 import '../widgets/mobility_sheet.dart';
 import '../widgets/rival_bar.dart';
+import '../widgets/race_parts.dart';
 import '../widgets/run_plan_parts.dart';
 import '../widgets/shoe_sheet.dart';
 import '../widgets/ui_kit.dart';
@@ -36,6 +37,7 @@ import 'connect_health_screen.dart';
 import 'form_screen.dart' show formZoneText;
 import 'interval_sheet.dart';
 import 'log_sport_sheet.dart';
+import 'station_live.dart';
 
 String runActivityName(RunActivity a) => switch (a) {
       RunActivity.run => t.runRun,
@@ -77,6 +79,7 @@ class RunScreen extends StatefulWidget {
   const RunScreen({super.key});
 
   static RunActivity? next;
+  static IntervalPlan? mix;
 
   @override
   State<RunScreen> createState() => _RunScreenState();
@@ -89,11 +92,14 @@ class _RunScreenState extends State<RunScreen> {
   RunActivity _picked = RunScreen.next ?? RunActivity.run;
   RunPermission? _problem;
   bool _busy = false;
+  IntervalPlan? _mix = RunScreen.mix;
 
   @override
   void initState() {
     super.initState();
     RunScreen.next = null;
+    RunScreen.mix = null;
+    if (_mix != null && !run.active) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _start() : null);
     if (run.active) unawaited(photos.restore(run));
     if (run.recovered) _race(run.activity);
     run.onSplit = (count, sec, miles) {
@@ -137,11 +143,11 @@ class _RunScreenState extends State<RunScreen> {
     });
   }
 
-  IntervalPlan? get _plan => _picked != RunActivity.run
+  IntervalPlan? get _plan => _mix ?? (_picked != RunActivity.run
       ? null
       : fit.followsRunPlan
           ? fit.runToday?.guide
-          : fit.runPlan;
+          : fit.runPlan);
 
   void _start() => _go(() async {
         final result =
@@ -230,7 +236,25 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+      listenable: run,
+      builder: (context, _) => run.active && run.hasStations
+          ? StationLive(
+              run: run,
+              onPause: () {
+                HapticFeedback.mediumImpact();
+                run.pause();
+              },
+              onResume: _resume,
+              onFinish: _finish,
+              onThrow: () {
+                _mix = null;
+                unawaited(run.discard());
+                fit.popRoute();
+              })
+          : _page(context));
+
+  Widget _page(BuildContext context) {
     final gc = context.gc;
     return SafeArea(
       child: ListenableBuilder(
@@ -287,7 +311,8 @@ class _RunScreenState extends State<RunScreen> {
                                         : '${intervalName(_plan!)}, ${intervalSummary(_plan!)}',
                                 () => showIntervalSheet(context)),
                           if (_picked == RunActivity.run)
-                            _link(gc, PhosphorIconsRegular.path, t.rpTitle, runPlanLine(), fit.goRunPlan),
+                            _link(gc, PhosphorIconsRegular.flagCheckered, t.rcTitle, programmeLine(),
+                                fit.hasProgramme ? fit.goRunPlan : fit.goRaces),
                           if (_plan == null && fit.rivalsFor(_picked.exerciseId) != null)
                             _link(gc, PhosphorIconsRegular.users, t.rivalTitle, switch (fit.rivalFor(_picked.exerciseId)) {
                               final r? => rivalLine(r),

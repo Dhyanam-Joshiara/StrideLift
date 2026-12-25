@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.10.0
+
+A new look, made for people who lift and run, and an app that asks before it assumes.
+
+**The new look**
+
+1. **Every area has its own face.** Home with your workout number, a big rest clock and numbered lanes for your sets, your meal on a thali, one big face for sleep and mood. 61 own icons, dark and light, up to extra large text.
+2. **The line for running.** Every kilometre is a stop with its time, with "You are here" and the runner you were last time beside it. Progress shows your running as a line first.
+3. Your own photo in the bottom bar.
+
+**Races**
+
+4. **Training programmes in one place:** 5 km (from zero, or faster), 10 km, half marathon, marathon, Hyrox races and triathlons from sprint to the full long distance. They look at what you can do today, leave room for lifting, and get easier when you are ill or tired. [How they are built](RACES.md)
+
+**Your body**
+
+5. **See which part of a muscle works.** Tap the body on an exercise: "Chest, 3 parts", which one works most, which helps, which gets little. [All parts](MUSCLE_PARTS.md)
+6. **A woman's body** for women, everywhere in the app, and the first exercise drawings with a woman.
+7. **After the third exercise for the same part** the app says so and offers another one, also over several workouts on one day.
+8. **How do your legs feel?** The recovery chart asks one and two days after a workout. Your answer counts, the rest is marked as an estimate. [How it works](RECOVERY.md)
+9. **Period log:** phases, calendar, symptoms and your own patterns. Off until you switch it on, and only on your phone and in your backups. [How it works](CYCLE.md)
+
+**Your day**
+
+10. **Ready score** from 0 to 100 each morning, with its reasons and one tip for today. [How it is made](READY.md)
+11. **Mood and sleep ask something different on each step**, with colours from red to green. [All answers](MOOD_AND_SLEEP.md)
+12. **Lifestyle notes** for adults: alcohol, cigarettes, weed and more. Private, off until you switch them on, without judging. [How it works](LIFESTYLE.md)
+13. **Evening minute:** close the day in five taps.
+
+**Coming back**
+
+14. **Three small missions a week**, made from what is missing, and **30 levels for showing up**, not for heavy weights. [The rules](MISSIONS.md)
+15. **Goal date:** in how many weeks you may bench 60 kg or run 5 km under 30 minutes. **Beat your last time:** your last workout or run goes along live. [How it is worked out](GOALS.md)
+16. **What works for you:** your own patterns, such as "After 7 h 30 m of sleep or more you lift 5% more", only when the numbers are clear.
+
+**Private stays private:** period, lifestyle and written notes never appear in shared pictures, reports, notifications or on a watch.
+
 ## 1.9.0
 
 Logging food takes seconds, and the clock waits for you at the traffic light.

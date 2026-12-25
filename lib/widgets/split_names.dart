@@ -27,7 +27,7 @@ String splitName(String id) => switch (id) {
       _ => t.splitAuto,
     };
 
-String sportName(String id) => t.catalogName(id, fit.exerciseById(id)?.name ?? id);
+String sportName(String id) => id == kStationSport ? t.rcMixName : t.catalogName(id, fit.exerciseById(id)?.name ?? id);
 
 String musclesTitle(List<String> muscles) {
   for (final e in kMuscleSets.entries) {

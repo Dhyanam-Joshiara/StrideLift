@@ -21,13 +21,15 @@ class RunLap {
 }
 
 class RunDetails {
-  const RunDetails({this.laps = const [], this.walks = false, this.shoe, this.left = const {}, this.kept = const {}});
+  const RunDetails(
+      {this.laps = const [], this.walks = false, this.shoe, this.left = const {}, this.kept = const {}, this.stations = const []});
 
   final List<RunLap> laps;
   final bool walks;
   final String? shoe;
   final Set<int> left;
   final Set<int> kept;
+  final List<StationTarget> stations;
 
   bool get isEmpty => laps.isEmpty && shoe == null && left.isEmpty && kept.isEmpty;
 
@@ -38,12 +40,13 @@ class RunDetails {
         work.fold(0.0, (a, l) => a + l.meters) / work.length);
   }
 
-  RunDetails withShoe(String? id) => RunDetails(laps: laps, walks: walks, shoe: id, left: left, kept: kept);
+  RunDetails withShoe(String? id) => RunDetails(laps: laps, walks: walks, shoe: id, left: left, kept: kept, stations: stations);
 
   RunDetails withEffort(int meters, {required bool keep}) => RunDetails(
       laps: laps,
       walks: walks,
       shoe: shoe,
+      stations: stations,
       left: keep ? ({...left}..remove(meters)) : {...left, meters},
       kept: keep ? {...kept, meters} : ({...kept}..remove(meters)));
 
@@ -53,6 +56,7 @@ class RunDetails {
         if (shoe != null) 's': shoe,
         if (left.isNotEmpty) 'x': left.toList(),
         if (kept.isNotEmpty) 'k': kept.toList(),
+        if (stations.isNotEmpty) 'st': [for (final s in stations) s.toJson()],
       };
 
   static RunDetails? fromJson(Object? raw) {
@@ -64,13 +68,15 @@ class RunDetails {
       shoe: raw['s'] is String ? raw['s'] as String : null,
       left: ints(raw['x']),
       kept: ints(raw['k']),
+      stations: raw['st'] is List ? [for (final s in raw['st'] as List) ?StationTarget.fromJson(s)] : const [],
     );
     return out.isEmpty ? null : out;
   }
 }
 
 class GoalRace {
-  const GoalRace(this.id, {required this.name, required this.date, required this.km, this.goalSec, this.hidden = false});
+  const GoalRace(this.id,
+      {required this.name, required this.date, required this.km, this.goalSec, this.hidden = false, this.kind = ''});
 
   final String id;
   final String name;
@@ -78,8 +84,9 @@ class GoalRace {
   final double km;
   final int? goalSec;
   final bool hidden;
+  final String kind;
 
-  GoalRace hide() => GoalRace(id, name: name, date: date, km: km, goalSec: goalSec, hidden: true);
+  GoalRace hide() => GoalRace(id, name: name, date: date, km: km, goalSec: goalSec, hidden: true, kind: kind);
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -88,6 +95,7 @@ class GoalRace {
         'km': km,
         if (goalSec != null) 't': goalSec,
         if (hidden) 'h': true,
+        if (kind.isNotEmpty) 'k': kind,
       };
 
   static GoalRace? fromJson(Object? raw) {
@@ -100,7 +108,8 @@ class GoalRace {
         date: DateTime(date.year, date.month, date.day),
         km: km,
         goalSec: raw['t'] is num ? (raw['t'] as num).toInt() : null,
-        hidden: raw['h'] == true);
+        hidden: raw['h'] == true,
+        kind: raw['k'] is String ? raw['k'] as String : '');
   }
 }
 

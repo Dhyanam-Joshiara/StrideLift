@@ -28616,6 +28616,1488 @@ abstract class AppLocalizations {
   /// **'Done on {day}'**
   String rpDoneOn(String day);
 
+  /// No description provided for @rcStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Station'**
+  String get rcStation;
+
+  /// No description provided for @rcMixName.
+  ///
+  /// In en, this message translates to:
+  /// **'Run and stations'**
+  String get rcMixName;
+
+  /// No description provided for @rcFitnessRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness race'**
+  String get rcFitnessRace;
+
+  /// No description provided for @rcHoursRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} h'**
+  String rcHoursRange(String low, String high);
+
+  /// No description provided for @rcOpenQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'One question above is still open'**
+  String get rcOpenQuestion;
+
+  /// No description provided for @rcLeftMetres.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} m to go'**
+  String rcLeftMetres(String n);
+
+  /// No description provided for @rcAboutKm.
+  ///
+  /// In en, this message translates to:
+  /// **'about {distance} at your usual pace'**
+  String rcAboutKm(String distance);
+
+  /// No description provided for @rcDayMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String rcDayMin(int minutes);
+
+  /// No description provided for @rcShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get rcShow;
+
+  /// No description provided for @rcHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get rcHide;
+
+  /// No description provided for @rcFirstWeekSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String rcFirstWeekSoon(String date);
+
+  /// No description provided for @rcDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your days'**
+  String get rcDaysTitle;
+
+  /// No description provided for @rcRunAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Go for a run anyway'**
+  String get rcRunAnyway;
+
+  /// No description provided for @rcLater.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is still to come. You can look at it, move it or make it easier.'**
+  String get rcLater;
+
+  /// No description provided for @rcLift.
+  ///
+  /// In en, this message translates to:
+  /// **'legs'**
+  String get rcLift;
+
+  /// No description provided for @rcNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get rcNo;
+
+  /// No description provided for @rcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Races'**
+  String get rcTitle;
+
+  /// No description provided for @rcTileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Programmes from a first 5 km to a triathlon'**
+  String get rcTileHint;
+
+  /// No description provided for @rcAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you training for?'**
+  String get rcAsk;
+
+  /// No description provided for @rcLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Each one gets a programme that leaves room for your lifting.'**
+  String get rcLead;
+
+  /// No description provided for @rcNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New to this? Start with 5 km. It begins with one minute of running.'**
+  String get rcNew;
+
+  /// No description provided for @rcRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get rcRunning;
+
+  /// No description provided for @rcMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More than running'**
+  String get rcMore;
+
+  /// No description provided for @rcMyRaces.
+  ///
+  /// In en, this message translates to:
+  /// **'My races'**
+  String get rcMyRaces;
+
+  /// No description provided for @rcNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'StrideLift is not connected with HYROX or IRONMAN. The names only say which race a programme prepares for.'**
+  String get rcNotLinked;
+
+  /// No description provided for @rcRowFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} weeks, from zero'**
+  String rcRowFirst(int weeks);
+
+  /// No description provided for @rcRowFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} weeks, from {distance}'**
+  String rcRowFrom(int weeks, String distance);
+
+  /// No description provided for @rcRowRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} weeks, {what}'**
+  String rcRowRange(int low, int high, String what);
+
+  /// No description provided for @rcStations.
+  ///
+  /// In en, this message translates to:
+  /// **'For Hyrox races'**
+  String get rcStations;
+
+  /// No description provided for @rcSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Triathlon, sprint'**
+  String get rcSprint;
+
+  /// No description provided for @rcOlympic.
+  ///
+  /// In en, this message translates to:
+  /// **'Triathlon, olympic'**
+  String get rcOlympic;
+
+  /// No description provided for @rcHalfTri.
+  ///
+  /// In en, this message translates to:
+  /// **'Triathlon, half'**
+  String get rcHalfTri;
+
+  /// No description provided for @rcFullTri.
+  ///
+  /// In en, this message translates to:
+  /// **'Triathlon, full'**
+  String get rcFullTri;
+
+  /// No description provided for @rcStationsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'8 x 1 km and 8 stations'**
+  String get rcStationsShort;
+
+  /// No description provided for @rcTriShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{swim}, {ride} and {run} km'**
+  String rcTriShort(String swim, String ride, String run);
+
+  /// No description provided for @rcWhatFirst5k.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk and run in turns, until you run 30 minutes in one go. That is close to 5 km for many people.'**
+  String get rcWhatFirst5k;
+
+  /// No description provided for @rcWhatFaster5k.
+  ///
+  /// In en, this message translates to:
+  /// **'For people who can run 5 km and want to be faster. One or two faster runs a week, the rest slow.'**
+  String get rcWhatFaster5k;
+
+  /// No description provided for @rcWhatTenK.
+  ///
+  /// In en, this message translates to:
+  /// **'10 km in one go. Mostly slow runs, with one or two faster ones a week.'**
+  String get rcWhatTenK;
+
+  /// No description provided for @rcWhatHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'21.1 km. The long run grows slowly, with easier weeks in between.'**
+  String get rcWhatHalf;
+
+  /// No description provided for @rcWhatMarathon.
+  ///
+  /// In en, this message translates to:
+  /// **'42.2 km. It takes a lot of time and patience. Most of the running is slow.'**
+  String get rcWhatMarathon;
+
+  /// No description provided for @rcWhatStations.
+  ///
+  /// In en, this message translates to:
+  /// **'A fitness race in a hall: 1 km of running, then a station, eight times. The programme mixes running, strength and practice at the stations.'**
+  String get rcWhatStations;
+
+  /// No description provided for @rcWhatSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim 750 m, ride 20 km, run 5 km. A good first triathlon.'**
+  String get rcWhatSprint;
+
+  /// No description provided for @rcWhatOlympic.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim 1.5 km, ride 40 km, run 10 km, one after the other.'**
+  String get rcWhatOlympic;
+
+  /// No description provided for @rcWhatHalfTri.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim 1.9 km, ride 90 km, run 21.1 km. For races like Ironman 70.3.'**
+  String get rcWhatHalfTri;
+
+  /// No description provided for @rcWhatFullTri.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim 3.8 km, ride 180 km, run 42.2 km. For Ironman races. Training takes much of your free time for half a year.'**
+  String get rcWhatFullTri;
+
+  /// No description provided for @rcWeeksN.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, =1{1 week} other{{weeks} weeks}}'**
+  String rcWeeksN(int weeks);
+
+  /// No description provided for @rcLongestByWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest run by week'**
+  String get rcLongestByWeek;
+
+  /// No description provided for @rcHoursByWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours by week'**
+  String get rcHoursByWeek;
+
+  /// No description provided for @rcBarsSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}. It starts with {first}, the most is {top} in week {week}.'**
+  String rcBarsSaid(String title, String first, String top, int week);
+
+  /// No description provided for @rcInWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in week {week}'**
+  String rcInWeek(String amount, int week);
+
+  /// No description provided for @rcHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String rcHours(String hours);
+
+  /// No description provided for @rcMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String rcMin(int minutes);
+
+  /// No description provided for @rcAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'What it asks for'**
+  String get rcAsks;
+
+  /// No description provided for @rcBaseRun.
+  ///
+  /// In en, this message translates to:
+  /// **'A run of {distance}'**
+  String rcBaseRun(String distance);
+
+  /// No description provided for @rcBaseTri.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim {swim}, ride {ride}, run {run}'**
+  String rcBaseTri(String swim, String ride, String run);
+
+  /// No description provided for @rcBaseSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim 100 m without holding on, ride 30 minutes, run 2 km'**
+  String get rcBaseSprint;
+
+  /// No description provided for @rcBaseSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'You did that in the last 3 months'**
+  String get rcBaseSeen;
+
+  /// No description provided for @rcBaseSeenMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Your longest lately: {distance}'**
+  String rcBaseSeenMonth(String distance);
+
+  /// No description provided for @rcBaseSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You said yes'**
+  String get rcBaseSaid;
+
+  /// No description provided for @rcBaseAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you done this in the last 3 months? Different days are fine.'**
+  String get rcBaseAsk;
+
+  /// No description provided for @rcBaseNoTri.
+  ///
+  /// In en, this message translates to:
+  /// **'Then start with something shorter. {goal} is a good next step, and it builds what you need here.'**
+  String rcBaseNoTri(String goal);
+
+  /// No description provided for @rcBaseNoSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Then first take a few swimming lessons, and run and ride easily for some weeks. The first 5 km programme is a good start.'**
+  String get rcBaseNoSprint;
+
+  /// No description provided for @rcBaseNoStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Then first build up to running without stopping. The first 5 km programme is a good start, and this one is waiting for you.'**
+  String get rcBaseNoStations;
+
+  /// No description provided for @rcNeedShoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Running shoes'**
+  String get rcNeedShoes;
+
+  /// No description provided for @rcNeedShoesMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing else. Outside or on a treadmill.'**
+  String get rcNeedShoesMore;
+
+  /// No description provided for @rcNeedTri.
+  ///
+  /// In en, this message translates to:
+  /// **'A bike, a helmet and a pool'**
+  String get rcNeedTri;
+
+  /// No description provided for @rcNeedTriMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Later a try in open water, never alone and only where swimming is allowed.'**
+  String get rcNeedTriMore;
+
+  /// No description provided for @rcNeedGym.
+  ///
+  /// In en, this message translates to:
+  /// **'A gym'**
+  String get rcNeedGym;
+
+  /// No description provided for @rcNeedGymMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Best with a sled, a ski machine and a rower. For what is missing you get another exercise.'**
+  String get rcNeedGymMore;
+
+  /// No description provided for @rcNeedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} hours a week'**
+  String rcNeedTime(String low, String high);
+
+  /// No description provided for @rcNeedTimeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Little at first, about {usual} hours on average.'**
+  String rcNeedTimeMore(String usual);
+
+  /// No description provided for @rcNeedLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'Leg day away from the long day'**
+  String get rcNeedLegs;
+
+  /// No description provided for @rcNeedLegsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'The app suggests a day, you decide.'**
+  String get rcNeedLegsMore;
+
+  /// No description provided for @rcTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time you have'**
+  String get rcTime;
+
+  /// No description provided for @rcTimeLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get rcTimeLow;
+
+  /// No description provided for @rcTimeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get rcTimeNormal;
+
+  /// No description provided for @rcWho.
+  ///
+  /// In en, this message translates to:
+  /// **'This race for me'**
+  String get rcWho;
+
+  /// No description provided for @rcFirstTime.
+  ///
+  /// In en, this message translates to:
+  /// **'First time'**
+  String get rcFirstTime;
+
+  /// No description provided for @rcAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Done before'**
+  String get rcAgain;
+
+  /// No description provided for @rcAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Alone'**
+  String get rcAlone;
+
+  /// No description provided for @rcPair.
+  ///
+  /// In en, this message translates to:
+  /// **'As a pair'**
+  String get rcPair;
+
+  /// No description provided for @rcClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Weights'**
+  String get rcClass;
+
+  /// No description provided for @rcClassWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get rcClassWomen;
+
+  /// No description provided for @rcClassMen.
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get rcClassMen;
+
+  /// No description provided for @rcClassMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed pair'**
+  String get rcClassMixed;
+
+  /// No description provided for @rcClassWomenPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Women, pro'**
+  String get rcClassWomenPro;
+
+  /// No description provided for @rcClassMenPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Men, pro'**
+  String get rcClassMenPro;
+
+  /// No description provided for @rcClassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In the race: sled {push} and {pull} kg, 2 x {carry} kg to carry, bag {bag} kg, ball {ball} kg. Training starts lighter.'**
+  String rcClassHint(String push, String pull, String carry, String bag, String ball);
+
+  /// No description provided for @rcGym.
+  ///
+  /// In en, this message translates to:
+  /// **'What your gym does not have'**
+  String get rcGym;
+
+  /// No description provided for @rcGymHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap what is missing. You get another exercise for it.'**
+  String get rcGymHint;
+
+  /// No description provided for @rcGymSled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sled'**
+  String get rcGymSled;
+
+  /// No description provided for @rcGymSki.
+  ///
+  /// In en, this message translates to:
+  /// **'Ski machine'**
+  String get rcGymSki;
+
+  /// No description provided for @rcGymRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rower'**
+  String get rcGymRow;
+
+  /// No description provided for @rcGymBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandbag'**
+  String get rcGymBag;
+
+  /// No description provided for @rcGymBall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall ball'**
+  String get rcGymBall;
+
+  /// No description provided for @rcWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get rcWeeks;
+
+  /// No description provided for @rcDaysWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Days a week'**
+  String get rcDaysWeek;
+
+  /// No description provided for @rcWhichDay.
+  ///
+  /// In en, this message translates to:
+  /// **'What on which day'**
+  String get rcWhichDay;
+
+  /// No description provided for @rcTrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Trades places with: {session}'**
+  String rcTrades(String session);
+
+  /// No description provided for @rcFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get rcFree;
+
+  /// No description provided for @rcClose.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b} are two hard days in a row. An easier day between them helps your legs.'**
+  String rcClose(String a, String b);
+
+  /// No description provided for @rcLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leg day on {legs} comes right before {big}, a long or hard day. Tired legs make it harder than it needs to be.'**
+  String rcLegs(String legs, String big);
+
+  /// No description provided for @rcLegsMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move leg day to {day}'**
+  String rcLegsMove(String day);
+
+  /// No description provided for @rcLegsMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Leg day is on {day} now'**
+  String rcLegsMoved(String day);
+
+  /// No description provided for @rcLegsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open My week'**
+  String get rcLegsOpen;
+
+  /// No description provided for @rcDoctorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First a word with your doctor'**
+  String get rcDoctorTitle;
+
+  /// No description provided for @rcDoctorAge.
+  ///
+  /// In en, this message translates to:
+  /// **'From 40 on, a check is wise before a programme like this.'**
+  String get rcDoctorAge;
+
+  /// No description provided for @rcDoctorHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'You told My plan about a heart condition. Ask your doctor before you train hard.'**
+  String get rcDoctorHeart;
+
+  /// No description provided for @rcDoctorPregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'In pregnancy this is not the time to start hard training. Your doctor or midwife can tell you what is good for you now.'**
+  String get rcDoctorPregnant;
+
+  /// No description provided for @rcDoctorPause.
+  ///
+  /// In en, this message translates to:
+  /// **'You had a long break. Ask your doctor first if you were ill, and start gently.'**
+  String get rcDoctorPause;
+
+  /// No description provided for @rcDoctorOk.
+  ///
+  /// In en, this message translates to:
+  /// **'I asked, and my doctor says yes'**
+  String get rcDoctorOk;
+
+  /// No description provided for @rcUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'This programme is for people from 18 years. Until then, 5 km and 10 km are great goals.'**
+  String get rcUnder;
+
+  /// No description provided for @rcAdultAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'This programme is for people from 18 years. Are you 18 or older?'**
+  String get rcAdultAsk;
+
+  /// No description provided for @rcNoPromise.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a careful plan, not a promise to finish or to reach a time. No coach has checked it.'**
+  String get rcNoPromise;
+
+  /// No description provided for @rcStartsLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your race is {weeks} weeks away, so you join at week {week}.'**
+  String rcStartsLate(int weeks, int week);
+
+  /// No description provided for @rcStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'There is plenty of time. The programme starts on {date}.'**
+  String rcStartsOn(String date);
+
+  /// No description provided for @rcStartsMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first day is in the week from {date}.'**
+  String rcStartsMonday(String date);
+
+  /// No description provided for @rcTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, =1{One week} other{{weeks} weeks}} is too short to get ready safely. A race from {date}, or a shorter one, is wiser.'**
+  String rcTooShort(int weeks, String date);
+
+  /// No description provided for @rcStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start this programme'**
+  String get rcStart;
+
+  /// No description provided for @rcSwapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your programme?'**
+  String get rcSwapTitle;
+
+  /// No description provided for @rcSwapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are following: {now}. It ends when you start this one. Everything you logged stays.'**
+  String rcSwapBody(String now);
+
+  /// No description provided for @rcSwapGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get rcSwapGo;
+
+  /// No description provided for @rcDaysToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{day to go} other{days to go}}'**
+  String rcDaysToGo(int days);
+
+  /// No description provided for @rcOfWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'of {weeks}'**
+  String rcOfWeeks(int weeks);
+
+  /// No description provided for @rcWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}'**
+  String rcWeek(int week);
+
+  /// No description provided for @rcWeeksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks {a} to {b}'**
+  String rcWeeksDone(int a, int b);
+
+  /// No description provided for @rcDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {all} done'**
+  String rcDone(int done, int all);
+
+  /// No description provided for @rcEasier.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}, easier'**
+  String rcEasier(int week);
+
+  /// No description provided for @rcTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}, the top'**
+  String rcTop(int week);
+
+  /// No description provided for @rcLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'longest {minutes} min'**
+  String rcLongest(int minutes);
+
+  /// No description provided for @rcAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'about {hours} h'**
+  String rcAbout(String hours);
+
+  /// No description provided for @rcRaceDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Race day'**
+  String get rcRaceDay;
+
+  /// No description provided for @rcToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rcToday;
+
+  /// No description provided for @rcNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned today'**
+  String get rcNone;
+
+  /// No description provided for @rcAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today'**
+  String get rcAllDone;
+
+  /// No description provided for @rcOpenDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the day'**
+  String get rcOpenDay;
+
+  /// No description provided for @rcMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get rcMenu;
+
+  /// No description provided for @rcEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End this programme'**
+  String get rcEnd;
+
+  /// No description provided for @rcEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you logged stays. Only the planned days go away.'**
+  String get rcEndBody;
+
+  /// No description provided for @rcOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another programme'**
+  String get rcOther;
+
+  /// No description provided for @rcMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'A missed day just stays open. No need to catch up.'**
+  String get rcMissed;
+
+  /// No description provided for @rcSwim.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim'**
+  String get rcSwim;
+
+  /// No description provided for @rcRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get rcRide;
+
+  /// No description provided for @rcRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get rcRun;
+
+  /// No description provided for @rcStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get rcStrength;
+
+  /// No description provided for @rcStationsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations'**
+  String get rcStationsWord;
+
+  /// No description provided for @rcBrick.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride, then run'**
+  String get rcBrick;
+
+  /// No description provided for @rcSwimStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim and strength'**
+  String get rcSwimStrength;
+
+  /// No description provided for @rcSwimRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Swim and easy run'**
+  String get rcSwimRun;
+
+  /// No description provided for @rcRunStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy run and strength'**
+  String get rcRunStrength;
+
+  /// No description provided for @rcRunSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy run and station practice'**
+  String get rcRunSkill;
+
+  /// No description provided for @rcMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Run, then station'**
+  String get rcMix;
+
+  /// No description provided for @rcRehearsal.
+  ///
+  /// In en, this message translates to:
+  /// **'Rehearsal, all stations'**
+  String get rcRehearsal;
+
+  /// No description provided for @rcRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest, or an easy walk'**
+  String get rcRest;
+
+  /// No description provided for @rcEasySwim.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy swim'**
+  String get rcEasySwim;
+
+  /// No description provided for @rcEasyRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy ride'**
+  String get rcEasyRide;
+
+  /// No description provided for @rcNameMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {minutes} min'**
+  String rcNameMin(String name, int minutes);
+
+  /// No description provided for @rcFeelEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy: you can still talk in full sentences.'**
+  String get rcFeelEasy;
+
+  /// No description provided for @rcFeelSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady: only short sentences.'**
+  String get rcFeelSteady;
+
+  /// No description provided for @rcFeelHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard: a few words, then you need air.'**
+  String get rcFeelHard;
+
+  /// No description provided for @rcSwimSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy lengths with breaks. Work on one thing: a long body, breathing out in the water, or a calm pull.'**
+  String get rcSwimSkill;
+
+  /// No description provided for @rcSwimLong.
+  ///
+  /// In en, this message translates to:
+  /// **'One longer swim, as calm as you can. Rest at the wall whenever you need it.'**
+  String get rcSwimLong;
+
+  /// No description provided for @rcRidePlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy gears, quick and light legs.'**
+  String get rcRidePlain;
+
+  /// No description provided for @rcRideBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'10 easy minutes, then 3 blocks at a steady effort with a few easy minutes between them, then easy home.'**
+  String get rcRideBlocks;
+
+  /// No description provided for @rcRideLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm all the way. Drink early, before you are thirsty.'**
+  String get rcRideLong;
+
+  /// No description provided for @rcRunAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your shoes and start right after the ride. Heavy legs are normal and get better after some minutes.'**
+  String get rcRunAfter;
+
+  /// No description provided for @rcStrengthText.
+  ///
+  /// In en, this message translates to:
+  /// **'The app puts exercises for the whole body together. Stop every set while 2 or 3 more reps would still go.'**
+  String get rcStrengthText;
+
+  /// No description provided for @rcStrengthOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own lifting day counts too.'**
+  String get rcStrengthOwn;
+
+  /// No description provided for @rcMixText.
+  ///
+  /// In en, this message translates to:
+  /// **'{rounds} rounds, each {meters} of running and then a station.'**
+  String rcMixText(int rounds, String meters);
+
+  /// No description provided for @rcSkillText.
+  ///
+  /// In en, this message translates to:
+  /// **'No clock. Try the movement with a light weight until it feels tidy.'**
+  String get rcSkillText;
+
+  /// No description provided for @rcDress.
+  ///
+  /// In en, this message translates to:
+  /// **'A rehearsal: use the shoes, clothes and food you plan for the race.'**
+  String get rcDress;
+
+  /// No description provided for @rcFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'On long days take water and something small to eat, and find out what your stomach likes.'**
+  String get rcFuel;
+
+  /// No description provided for @rcHeat.
+  ///
+  /// In en, this message translates to:
+  /// **'When it is hot, go early or late, drink more and slow down.'**
+  String get rcHeat;
+
+  /// No description provided for @rcWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Open water: never alone, only where swimming is allowed, with a bright cap.'**
+  String get rcWater;
+
+  /// No description provided for @rcStartRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the ride'**
+  String get rcStartRide;
+
+  /// No description provided for @rcStartRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the run'**
+  String get rcStartRun;
+
+  /// No description provided for @rcStartStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Start strength'**
+  String get rcStartStrength;
+
+  /// No description provided for @rcStartStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the session'**
+  String get rcStartStations;
+
+  /// No description provided for @rcLogSwim.
+  ///
+  /// In en, this message translates to:
+  /// **'Log the swim'**
+  String get rcLogSwim;
+
+  /// No description provided for @rcLogRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Log the ride'**
+  String get rcLogRide;
+
+  /// No description provided for @rcLogRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Log the run'**
+  String get rcLogRun;
+
+  /// No description provided for @rcMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another day'**
+  String get rcMove;
+
+  /// No description provided for @rcMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day suits you?'**
+  String get rcMoveTitle;
+
+  /// No description provided for @rcMovedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {day}'**
+  String rcMovedTo(String day);
+
+  /// No description provided for @rcMakeEasier.
+  ///
+  /// In en, this message translates to:
+  /// **'Make this day easier'**
+  String get rcMakeEasier;
+
+  /// No description provided for @rcMakeRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it out'**
+  String get rcMakeRest;
+
+  /// No description provided for @rcEaseUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the plan'**
+  String get rcEaseUndo;
+
+  /// No description provided for @rcEased.
+  ///
+  /// In en, this message translates to:
+  /// **'Made easier'**
+  String get rcEased;
+
+  /// No description provided for @rcEaseSick.
+  ///
+  /// In en, this message translates to:
+  /// **'You feel ill'**
+  String get rcEaseSick;
+
+  /// No description provided for @rcEaseSickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest comes first. The programme waits.'**
+  String get rcEaseSickBody;
+
+  /// No description provided for @rcEasePain.
+  ///
+  /// In en, this message translates to:
+  /// **'You noted pain'**
+  String get rcEasePain;
+
+  /// No description provided for @rcEasePainBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not train into pain. Rest, and let a doctor or physiotherapist look at it if it stays.'**
+  String get rcEasePainBody;
+
+  /// No description provided for @rcEaseTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it easier today?'**
+  String get rcEaseTired;
+
+  /// No description provided for @rcEaseTiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, mood or your muscles say so. How about: {session}?'**
+  String rcEaseTiredBody(String session);
+
+  /// No description provided for @rcEaseTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the easier one'**
+  String get rcEaseTake;
+
+  /// No description provided for @rcEaseRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest today'**
+  String get rcEaseRest;
+
+  /// No description provided for @rcEaseKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the plan'**
+  String get rcEaseKeep;
+
+  /// No description provided for @rcFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished the programme'**
+  String get rcFinished;
+
+  /// No description provided for @rcFinishedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take one or two easy weeks. Then choose what comes next.'**
+  String get rcFinishedBody;
+
+  /// No description provided for @rcWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you run?'**
+  String get rcWhere;
+
+  /// No description provided for @rcOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside'**
+  String get rcOutside;
+
+  /// No description provided for @rcOutsideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS ends each run by itself'**
+  String get rcOutsideHint;
+
+  /// No description provided for @rcInside.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside'**
+  String get rcInside;
+
+  /// No description provided for @rcInsideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Treadmill or hall. You tap when the distance is done'**
+  String get rcInsideHint;
+
+  /// No description provided for @rcStationOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Station {n} of {all}'**
+  String rcStationOf(int n, int all);
+
+  /// No description provided for @rcRunOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Run {n} of {all}'**
+  String rcRunOf(int n, int all);
+
+  /// No description provided for @rcTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get rcTotal;
+
+  /// No description provided for @rcRunDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Run done, {next}'**
+  String rcRunDone(String next);
+
+  /// No description provided for @rcStationDoneRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Station done, run {distance}'**
+  String rcStationDoneRun(String distance);
+
+  /// No description provided for @rcPartDoneNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, next: {next}'**
+  String rcPartDoneNext(String next);
+
+  /// No description provided for @rcLastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, finish'**
+  String get rcLastDone;
+
+  /// No description provided for @rcThenStation.
+  ///
+  /// In en, this message translates to:
+  /// **'then a station'**
+  String get rcThenStation;
+
+  /// No description provided for @rcNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'No {station} here?'**
+  String rcNotHere(String station);
+
+  /// No description provided for @rcNotHereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Another exercise'**
+  String get rcNotHereTitle;
+
+  /// No description provided for @rcNotHereBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what works for you. The clock keeps running.'**
+  String get rcNotHereBody;
+
+  /// No description provided for @rcAsPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'As planned'**
+  String get rcAsPlanned;
+
+  /// No description provided for @rcUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get rcUndo;
+
+  /// No description provided for @rcSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this part'**
+  String get rcSkip;
+
+  /// No description provided for @rcWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the weight'**
+  String get rcWeight;
+
+  /// No description provided for @rcFinishNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish now'**
+  String get rcFinishNow;
+
+  /// No description provided for @rcFinishNowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you did so far is saved.'**
+  String get rcFinishNowBody;
+
+  /// No description provided for @rcThrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw away'**
+  String get rcThrow;
+
+  /// No description provided for @rcThrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw this session away?'**
+  String get rcThrowTitle;
+
+  /// No description provided for @rcThrowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of it is saved.'**
+  String get rcThrowBody;
+
+  /// No description provided for @rcNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get rcNow;
+
+  /// No description provided for @rcAllRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'All rounds'**
+  String get rcAllRounds;
+
+  /// No description provided for @rcFewRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this round and the next'**
+  String get rcFewRounds;
+
+  /// No description provided for @rcSaidRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Now run {distance}.'**
+  String rcSaidRun(String distance);
+
+  /// No description provided for @rcSaidStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Now {station}, {amount}.'**
+  String rcSaidStation(String station, String amount);
+
+  /// No description provided for @rcSaidEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'That was the last part. Well done.'**
+  String get rcSaidEnd;
+
+  /// No description provided for @rcPartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Part by part'**
+  String get rcPartsTitle;
+
+  /// No description provided for @rcFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'fastest'**
+  String get rcFastest;
+
+  /// No description provided for @rcAmountMetres.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} m'**
+  String rcAmountMetres(String n);
+
+  /// No description provided for @rcAmountTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} times'**
+  String rcAmountTimes(int n);
+
+  /// No description provided for @rcSki.
+  ///
+  /// In en, this message translates to:
+  /// **'Ski machine'**
+  String get rcSki;
+
+  /// No description provided for @rcSledPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Sled push'**
+  String get rcSledPush;
+
+  /// No description provided for @rcSledPull.
+  ///
+  /// In en, this message translates to:
+  /// **'Sled pull'**
+  String get rcSledPull;
+
+  /// No description provided for @rcBurpee.
+  ///
+  /// In en, this message translates to:
+  /// **'Burpee jumps'**
+  String get rcBurpee;
+
+  /// No description provided for @rcRower.
+  ///
+  /// In en, this message translates to:
+  /// **'Rower'**
+  String get rcRower;
+
+  /// No description provided for @rcCarry.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers carry'**
+  String get rcCarry;
+
+  /// No description provided for @rcLunge.
+  ///
+  /// In en, this message translates to:
+  /// **'Bag lunges'**
+  String get rcLunge;
+
+  /// No description provided for @rcWallBall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall balls'**
+  String get rcWallBall;
+
+  /// No description provided for @rcTryRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the whole race'**
+  String get rcTryRace;
+
+  /// No description provided for @rcTryRaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'8 x 1 km and all 8 stations, on a day you choose'**
+  String get rcTryRaceHint;
+
+  /// No description provided for @rcHelpQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I train for a 5 km, a marathon, a Hyrox race or a triathlon?'**
+  String get rcHelpQ;
+
+  /// No description provided for @rcHelpA.
+  ///
+  /// In en, this message translates to:
+  /// **'Open “{races}” on Home, on the run page or in My week. Pick a race and say how much time you have and on which days. You get a programme week by week, can move days, make a day easier, and keep lifting next to it.'**
+  String rcHelpA(String races);
+
+  /// No description provided for @rcFaster5k.
+  ///
+  /// In en, this message translates to:
+  /// **'A faster 5 km'**
+  String get rcFaster5k;
+
   /// No description provided for @sleepRatedBad.
   ///
   /// In en, this message translates to:
@@ -36511,6 +37993,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap the barcode button next to the food search and hold the bars in the frame.'**
   String get tipScanBody;
+
+  /// No description provided for @tipRacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train for a race'**
+  String get tipRacesTitle;
+
+  /// No description provided for @tipRacesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From your first 5 km to a marathon, Hyrox or a triathlon. Pick a race and see what it asks for.'**
+  String get tipRacesBody;
+
+  /// No description provided for @tipBodyPartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which part works?'**
+  String get tipBodyPartsTitle;
+
+  /// No description provided for @tipBodyPartsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the body on an exercise page to see the upper, middle or lower chest and more.'**
+  String get tipBodyPartsBody;
+
+  /// No description provided for @tipReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ready score'**
+  String get tipReadyTitle;
+
+  /// No description provided for @tipReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One number each morning from sleep, mood and rest. Tap it to see why.'**
+  String get tipReadyBody;
+
+  /// No description provided for @tipFacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Five faces, five questions'**
+  String get tipFacesTitle;
+
+  /// No description provided for @tipFacesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick how you slept or feel. Each face asks something that fits.'**
+  String get tipFacesBody;
+
+  /// No description provided for @tipMissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three for this week'**
+  String get tipMissionsTitle;
+
+  /// No description provided for @tipMissionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Three small missions, made from what is missing. They tick by themselves.'**
+  String get tipMissionsBody;
 
   /// No description provided for @tipPauseTitle.
   ///
