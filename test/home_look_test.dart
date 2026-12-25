@@ -31,7 +31,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 DateTime ago(int days, [int hour = 12]) => atClock(shiftDays(todayDate(), -days), hour, 0);
 
 LoggedSession lift(DateTime at, {String? routine}) =>
-    LoggedSession(at, 1800, [LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 60)])], routineId: routine);
+    LoggedSession(at, 1800, [LoggedExercise('EIeI8Vf', 'Bench', 'chest', [for (var i = 0; i < 3; i++) LoggedSet(8, 60)])], routineId: routine);
 
 void eat(int days, Meal meal, List<String> names) {
   fit.setNutritionDay(shiftDays(todayDate(), -days));

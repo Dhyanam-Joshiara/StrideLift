@@ -14,6 +14,7 @@ import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/body_rulers.dart';
 import 'package:gymmane/widgets/glass.dart';
 import 'package:gymmane/widgets/import_card.dart';
+import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -56,7 +57,7 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
   }
 
-  Finder next() => find.byType(PrimaryButton).last;
+  Finder next() => find.byType(GoButton).last;
 
   Future<void> press(WidgetTester tester, Finder f) async {
     await tester.ensureVisible(f);
@@ -95,7 +96,7 @@ void main() {
       }
       expect(find.text(t.onbBodyTitle), findsOneWidget);
       expect(find.text(t.startAdd), findsNWidgets(3));
-      expect(find.text(t.onbStep(5, 7).toUpperCase()), findsOneWidget);
+      expect(find.text(sentenceCase(t.onbStep(5, 7))), findsOneWidget);
       await press(tester, find.text(t.startAdd).last);
       await press(tester, find.text(titleCase(t.save)).evaluate().isEmpty ? find.byType(PrimaryButton).last : find.text(titleCase(t.save)));
       expect(fit.bodyweight, isEmpty, reason: 'nothing is written before the end');

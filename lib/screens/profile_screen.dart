@@ -162,8 +162,8 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
         cover: banner == null
             ? null
             : DecoratedBox(
-                decoration: BoxDecoration(image: DecorationImage(image: MemoryImage(banner), fit: BoxFit.cover)),
-                child: ColoredBox(color: kInk.withValues(alpha: 0.55)),
+                decoration: BoxDecoration(color: kTrack, image: DecorationImage(image: MemoryImage(banner), fit: BoxFit.cover)),
+                child: ColoredBox(color: kInk.withValues(alpha: 0.62)),
               ),
         sheetPadding: wide ? const EdgeInsets.fromLTRB(32, 26, 32, 48) : EdgeInsets.fromLTRB(lookSide(context), 18, lookSide(context), 104),
         top: _top(context),

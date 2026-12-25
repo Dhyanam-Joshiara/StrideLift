@@ -42,6 +42,38 @@ class Ground extends StatefulWidget {
   State<Ground> createState() => _GroundState();
 }
 
+class GroundBackdrop extends InheritedWidget {
+  const GroundBackdrop({super.key, required this.own, required super.child});
+
+  final bool own;
+
+  static bool of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<GroundBackdrop>()?.own ?? false;
+
+  @override
+  bool updateShouldNotify(GroundBackdrop old) => old.own != own;
+}
+
+class _Corners extends CustomPainter {
+  const _Corners(this.color, this.from);
+
+  final Color color;
+  final double from;
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawPath(
+      Path.combine(
+        PathOperation.difference,
+        Path()..addRect(Offset.zero & size),
+        Path()
+          ..addRRect(RRect.fromRectAndCorners(Rect.fromLTWH(0, from, size.width, 80),
+              topLeft: const Radius.circular(28), topRight: const Radius.circular(28))),
+      ),
+      Paint()..color = color);
+
+  @override
+  bool shouldRepaint(_Corners old) => old.color != color || old.from != from;
+}
+
 class _GroundState extends State<Ground> {
   static const _round = BorderRadius.vertical(top: Radius.circular(28));
 
@@ -71,6 +103,8 @@ class _GroundState extends State<Ground> {
     final duration = Duration(milliseconds: still ? 0 : 220);
     final safe = widget.inset ? MediaQuery.paddingOf(context).top : 0.0;
     final cover = widget.cover;
+    final own = GroundBackdrop.of(context) && cover == null;
+    final page = own ? Colors.transparent : gc.bg;
     final plain = AnimatedContainer(
       key: _head,
       duration: duration,
@@ -92,12 +126,14 @@ class _GroundState extends State<Ground> {
                 right: 0,
                 top: -1,
                 height: 30,
-                child: AnimatedContainer(duration: duration, color: tone.color),
+                child: own
+                    ? CustomPaint(painter: _Corners(tone.color, 1))
+                    : AnimatedContainer(duration: duration, color: tone.color),
               ),
             Container(
               width: double.infinity,
               padding: padding,
-              decoration: BoxDecoration(color: gc.bg, borderRadius: _round),
+              decoration: BoxDecoration(color: page, borderRadius: _round),
               child: widget.sheet,
             ),
           ])
@@ -108,18 +144,20 @@ class _GroundState extends State<Ground> {
                 right: 0,
                 top: -1,
                 height: widget.lift + 30,
-                child: AnimatedContainer(duration: duration, color: tone.color),
+                child: own
+                    ? CustomPaint(painter: _Corners(tone.color, widget.lift + 1))
+                    : AnimatedContainer(duration: duration, color: tone.color),
               ),
               Positioned.fill(
                 top: widget.lift,
-                child: DecoratedBox(decoration: BoxDecoration(color: gc.bg, borderRadius: _round)),
+                child: DecoratedBox(decoration: BoxDecoration(color: page, borderRadius: _round)),
               ),
               Padding(padding: EdgeInsets.symmetric(horizontal: side), child: bridge),
             ]),
             Padding(padding: padding, child: widget.sheet),
           ]);
     final pinned = widget.pinned;
-    final page = widget.scrolls
+    final body = widget.scrolls
         ? Stack(children: [
             NotificationListener<ScrollNotification>(
               onNotification: _moved,
@@ -158,10 +196,10 @@ class _GroundState extends State<Ground> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: tone.color.computeLuminance() > 0.3 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
       child: ColoredBox(
-        color: gc.bg,
+        color: page,
         child: bar == null
-            ? page
-            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: page), GroundBar(child: bar)]),
+            ? body
+            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: body), GroundBar(child: bar)]),
       ),
     );
   }

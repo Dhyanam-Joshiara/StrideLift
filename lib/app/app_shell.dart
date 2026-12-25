@@ -96,6 +96,7 @@ import '../widgets/steps_card.dart';
 import '../widgets/glass.dart';
 import '../widgets/health_cards.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/look/ground.dart' show GroundBackdrop;
 import '../widgets/look/look_icon.dart';
 import '../widgets/start_countdown.dart';
 import '../widgets/ui_kit.dart';
@@ -680,13 +681,15 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                                       ? 0
                                       : MediaQuery.viewPaddingOf(context).bottom) +
                                   (parked ? _pillSpace : 0)),
-                          child: DesktopScope(
+                          child: GroundBackdrop(
+                            own: fit.bgPattern == 'photo' || fit.bgPattern == 'grid',
+                            child: DesktopScope(
                             wide: wide,
                             child: NotificationListener<ScrollNotification>(
                               onNotification: _onScroll,
                               child: RepaintBoundary(child: _animatedScreen()),
                             ),
-                          ),
+                          )),
                         ),
                       ),
                     ]),

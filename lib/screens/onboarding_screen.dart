@@ -340,28 +340,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _topBar(GymColors gc) {
     final first = _index == 0;
     final safe = _wide ? 0.0 : MediaQuery.paddingOf(context).top;
-    final skip = Semantics(
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _finish,
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          child: Text(t.skip2, style: AppTheme.f(15, weight: FontWeight.w700, color: Colors.white)),
-        ),
-      ),
-    );
     final bar = Row(children: [
       Expanded(
         child: Semantics(
+          container: true,
           label: sentenceCase(t.onbStep(_index, _last)),
           child: RoadStrip(at: _index, stops: _last + 1),
         ),
       ),
       const SizedBox(width: 10),
-      skip,
+      _skip(),
     ]);
     if (_wide) {
       return Container(color: kTrack, padding: const EdgeInsets.fromLTRB(44, 14, 36, 14), child: bar);
@@ -660,6 +648,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
     final tight = lookNarrow(context) || lookBig(context);
     final roomy = MediaQuery.sizeOf(context).height >= 780 && !lookBig(context);
+    return Stack(children: [
+      _welcomePage(gc, tight, roomy),
+      PositionedDirectional(top: MediaQuery.paddingOf(context).top + 4, end: 10, child: _skip()),
+    ]);
+  }
+
+  Widget _skip() => Semantics(
+        button: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _finish,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Text(t.skip2, style: AppTheme.f(15, weight: FontWeight.w700, color: Colors.white)),
+          ),
+        ),
+      );
+
+  Widget _welcomePage(GymColors gc, bool tight, bool roomy) {
     return CustomScrollView(slivers: [
       SliverFillRemaining(
         hasScrollBody: false,

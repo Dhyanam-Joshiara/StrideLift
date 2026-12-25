@@ -12,6 +12,7 @@ import 'package:gymmane/models/interval_plan.dart';
 import 'package:gymmane/screens/run_plan_screen.dart';
 import 'package:gymmane/models/run_plan.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -239,17 +240,17 @@ void main() {
       }
       await settle();
       for (var i = 0; i < 8 && find.text(t.onbGoalTitle).evaluate().isEmpty; i++) {
-        await tester.tap(find.byType(PrimaryButton).last);
+        await tester.tap(find.byType(GoButton).last);
         await settle();
       }
       expect(find.text(t.onbGoalTitle), findsOneWidget);
-      await tester.tap(find.byType(PrimaryButton).last);
+      await tester.tap(find.byType(GoButton).last);
       await settle();
       expect(find.text(t.onbGoalTitle), findsOneWidget, reason: 'Next waits for a choice');
       await tester.tap(find.text('3').last);
       await settle();
       expect(fit.profile.weeklyGoal, 3);
-      await tester.tap(find.byType(PrimaryButton).last);
+      await tester.tap(find.byType(GoButton).last);
       await settle();
       expect(find.text(t.onbGoalTitle), findsNothing);
       expect(tester.takeException(), isNull);
