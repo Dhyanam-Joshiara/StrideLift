@@ -1,6 +1,19 @@
 # Mood and sleep: what the app asks on each step
 
-You pick one of five faces. Each face then asks its own question, with its own answers. You can pick none, one or many. The rules are in `lib/models/wellness.dart`, the page parts in `lib/widgets/day_answers.dart`, the colours in `lib/theme/mood_scale.dart`, the tests in `test/lifestyle_mood_test.dart`.
+You pick one of five faces. Each face then asks its own question, with its own answers. You can pick none, one or many. The rules are in `lib/models/wellness.dart`, the page parts in `lib/widgets/day_answers.dart`, the big face in `lib/widgets/day_head.dart`, the colours in `lib/theme/mood_scale.dart`, the tests in `test/lifestyle_mood_test.dart`.
+
+## What the page asks first
+
+The big face asks for what is missing today:
+
+| Known today | The face asks |
+|---|---|
+| Nothing, before noon | How did you sleep? A tap on a face opens the sleep page with that face chosen |
+| Nothing, from noon on | How do you feel today? |
+| Only the mood | How did you sleep? |
+| Only the night, or both | How do you feel today? |
+
+The other question is always one row below. The page takes the colour of the answer, from red to green. Without an answer it is blue and the face has no mouth. The seven small faces are the moods of the last seven days, a dashed circle is a day without one. Bedtime reminder and sleep goal are behind the three dots. The goal also stands below the 14 days.
 
 ## Mood
 
@@ -55,8 +68,8 @@ Reports and the workout CSV do not contain mood or sleep answers.
 
 One order from bad to good, the same in the picker, the 14-day chart and the lists of nights and moods, in light and dark.
 
-- Not chosen: the face is a soft tint with a ring in the full colour.
-- Chosen: the full colour, a ring around it and a bold word.
+- On Sleep & mood, in its sheets and in the Evening minute: five faces in full colour on the colour of the answer. The chosen one is white and larger, with a bold word.
+- In the questions around a workout: a soft tint with a ring when not chosen, the full colour with a ring and a bold word when chosen. The table is about these.
 - Without any colour the scale still works: every face has a different mouth, and the word stands below it. Screen readers say the word.
 - Step 5 is a wide smile. It was a wink before.
 

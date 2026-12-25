@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
+import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/energy_plan.dart';
 import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/models/run_details.dart';
@@ -11,6 +14,10 @@ import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/food_library.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/fuel_line.dart';
+import 'package:gymmane/widgets/look/thali.dart';
+import 'package:gymmane/widgets/tour_target.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show sentenceCase;
 import 'package:shared_preferences/shared_preferences.dart';
 
 FoodItem food(String slug) => FoodLibrary.byId('a:$slug')!.item('en');
@@ -250,5 +257,161 @@ void main() {
       fit.startFast();
       expect(fit.fuelToday(noon), isNull);
     });
+  });
+
+  group('the page', () {
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expect(tester.takeException(), isNull);
+    }
+
+    Future<void> open(WidgetTester tester, Size size, double text) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = text;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      fit.goNutritionTab();
+      fit.pickMeal(Meal.lunch);
+      await tester.pumpWidget(const GymManeApp());
+      await settle(tester);
+    }
+
+    Future<void> tap(WidgetTester tester, Finder f) async {
+      await Scrollable.ensureVisible(tester.element(f.first), alignment: 0.4);
+      await settle(tester);
+      await tester.tap(f.first);
+      await settle(tester);
+    }
+
+    Future<void> close(WidgetTester tester) async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 12));
+    }
+
+    Future<void> back(WidgetTester tester) async {
+      Navigator.of(tester.element(find.byType(BottomSheet).last)).pop();
+      await settle(tester);
+    }
+
+    Iterable<String> words(WidgetTester tester) =>
+        [for (final w in tester.widgetList<Text>(find.byType(Text, skipOffstage: false))) w.data ?? w.textSpan?.toPlainText() ?? ''];
+
+    for (final (size, text) in const [(Size(320, 640), 1.6), (Size(360, 780), 1.3), (Size(393, 852), 1.0)]) {
+      final name = '${size.width.round()} at $text';
+
+      testWidgets('the usual lunch: one tap logs it, undo takes it back, $name', (tester) async {
+        fit.confirmBody(68);
+        eat(['roti', 'dahi'], Meal.lunch, 1);
+        eat(['roti', 'dahi'], Meal.lunch, 2);
+        await open(tester, size, text);
+        expect(find.text(t.plateUsual('lunch')), findsOneWidget);
+        expect(find.text(t.plateWhy(2)), findsOneWidget);
+        expect(tester.widget<Thali>(find.byType(Thali)).pale, isTrue);
+        await tap(tester, find.text(t.plateSame));
+        expect(fit.entriesOn(todayDate()).map((e) => e.foodId), ['a:roti', 'a:dahi']);
+        expect(tester.widget<Thali>(find.byType(Thali)).pale, isFalse);
+        expect(find.text(t.plateSame), findsNothing);
+        await tester.tap(find.text(t.undo));
+        await settle(tester);
+        expect(fit.entriesOn(todayDate()), isEmpty);
+        await tap(tester, find.text(t.plateNotToday));
+        expect(find.text(t.plateSame), findsNothing);
+        expect(find.text(t.plateAsk('lunch')).evaluate().isNotEmpty || find.text(t.nothingLogged).evaluate().isNotEmpty, isTrue);
+        await close(tester);
+      });
+
+      testWidgets('tapping a food on the plate opens it, +19 opens all, $name', (tester) async {
+        fit.confirmBody(68);
+        eat([for (final f in FoodLibrary.foods.where((f) => f.item('en').macros.kcal > 0).take(25)) f.item('en').id.substring(2)], Meal.lunch, 0);
+        await open(tester, size, text);
+        final plate = tester.widget<Thali>(find.byType(Thali));
+        expect(plate.foods, hasLength(25));
+        plate.onFood!(plate.foods.first);
+        await settle(tester);
+        expect(find.byType(BottomSheet), findsOneWidget);
+        await back(tester);
+        plate.onMore!();
+        await settle(tester);
+        expect(find.text(t.recipeItems(25)), findsWidgets);
+        await back(tester);
+        await close(tester);
+      });
+
+      testWidgets('everything of the old page can still be reached, $name', (tester) async {
+        fit.confirmBody(68);
+        eat(['roti'], Meal.lunch, 0);
+        await open(tester, size, text);
+        final seen = <String>{};
+        for (final open in [
+          find.bySemanticsLabel(t.plateMenu),
+          find.bySemanticsLabel(t.plateNew),
+          find.bySemanticsLabel(t.mealOptions),
+          find.bySemanticsLabel(t.nutritionGoals),
+          find.bySemanticsLabel(t.memoTitle),
+          find.bySemanticsLabel(t.quickAdd),
+        ]) {
+          await tap(tester, open);
+          expect(find.byType(BottomSheet), findsOneWidget);
+          seen.addAll(words(tester));
+          await back(tester);
+        }
+        seen.addAll(words(tester));
+        for (final want in [
+          t.nutritionCopyDay, t.trackersTitle, t.quickAdd, t.memoTitle, t.plateCopyDay, t.newFood, t.dishNew, t.saveAsMeal,
+          t.mealClear, t.epTitle, t.favouritesOnly, t.savedMeals, sentenceCase(t.waterLabel), t.prepTitle, t.mealPlansTitle, t.shopTitle,
+          t.trackersDetail,
+        ]) {
+          expect(seen, contains(want));
+        }
+        for (final id in ['food-log', 'food-meals', 'food-water', 'food-plan']) {
+          expect(TourTarget.find(id), isNotNull, reason: id);
+        }
+        await tap(tester, find.text(t.nutritionToday));
+        fit.setNutritionDay(day(-1));
+        await settle(tester);
+        expect(find.text(t.nutritionYesterday), findsWidgets);
+        await close(tester);
+      });
+
+      testWidgets('after an eating disorder answer the page has no calories, no "left" and no gram race, $name', (tester) async {
+        fit.confirmBody(68);
+        fit.useEnergyPlan(fit.planInput(goal: PlanGoal.healthy, safety: const PlanSafety({HealthFact.eating})));
+        eat(['roti', 'dahi'], Meal.lunch, 1);
+        eat(['roti', 'dahi'], Meal.lunch, 2);
+        eat(['roti'], Meal.lunch, 0);
+        fit.setTracker(Tracker.week, false);
+        await open(tester, size, text);
+        final bad = RegExp(r'kcal|\bkJ\b|\d \w* ?left| of \d+ g');
+        expect(words(tester).where(bad.hasMatch), isEmpty);
+        expect(find.text(t.plateMealsLogged(1)), findsOneWidget);
+        await close(tester);
+      });
+
+      testWidgets('a race day shows the order, a tap on a meal shows its plate, $name', (tester) async {
+        fit.confirmBody(68);
+        for (final i in [1, 2, 3]) {
+          eat(['roti', 'dahi'], Meal.lunch, i);
+        }
+        fit.saveRace(GoalRace('r', name: 'City run', date: todayDate(), km: 10));
+        await open(tester, size, text);
+        fit.pickedMeal = null;
+        fit.notifyListeners();
+        await settle(tester);
+        expect(find.byType(FuelLine), findsNothing, reason: 'no time is known yet');
+        expect(find.text(t.fuelTimeAsk), findsOneWidget);
+        fit.setFuelRunMinute(23 * 60 + 45);
+        await settle(tester);
+        expect(find.byType(FuelLine), findsOneWidget);
+        expect(find.byType(Thali), findsNothing);
+        await tap(tester, find.bySemanticsLabel(RegExp('^${t.mealLunch}, ')).last);
+        expect(find.byType(Thali), findsOneWidget);
+        await tap(tester, find.bySemanticsLabel(t.fuelShow));
+        expect(find.byType(FuelLine), findsOneWidget);
+        await close(tester);
+      });
+    }
   });
 }

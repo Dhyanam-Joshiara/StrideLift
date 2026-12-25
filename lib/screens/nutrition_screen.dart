@@ -421,10 +421,39 @@ class _NutritionScreenState extends State<NutritionScreen> {
           shown: order,
           onOrder: () => setState(() => fit.pickedMeal = null),
         ),
-        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: riseAll([...near, ...far])),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          ...riseAll(near),
+          _Later(children: riseAll(far, from: near.length)),
+        ]),
       ),
     );
   }
+}
+
+class _Later extends StatefulWidget {
+  const _Later({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  State<_Later> createState() => _LaterState();
+}
+
+class _LaterState extends State<_Later> {
+  bool _ready = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _ready = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => _ready
+      ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children)
+      : const SizedBox(height: 900);
 }
 
 class _Heading extends StatelessWidget {

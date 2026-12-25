@@ -20,7 +20,7 @@ class QuietButton extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: BoxConstraints(minHeight: height),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(height / 2)),
           child: Center(
             widthFactor: 1,

@@ -217,7 +217,7 @@ class _PlateTop extends StatelessWidget {
     final idea = fit.plateIdea(meal);
     final name = mealName(meal);
     final tight = lookNarrow(context) && lookBig(context);
-    final most = tight ? 3 : 6;
+    final most = tight ? 4 : 6;
     final photo = foods.isEmpty ? _memoImage(memo?.photo ?? '', 200) : null;
     final (String title, String line, String amount) = foods.isNotEmpty
         ? (
@@ -554,7 +554,7 @@ class _FuelNext extends StatelessWidget {
           IntrinsicHeight(
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Expanded(child: buttons.first),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               ConstrainedBox(constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.38), child: buttons.last),
             ]),
           ),

@@ -936,7 +936,7 @@ class _AmountDial extends StatelessWidget {
       GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _type(context),
-        child: Ltr(child: Row(
+        child: FittedBox(fit: BoxFit.scaleDown, child: Ltr(child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
@@ -947,7 +947,7 @@ class _AmountDial extends StatelessWidget {
             const SizedBox(width: 6),
             Icon(PhosphorIconsBold.pencilSimple, size: 13, color: gc.textTertiary),
           ],
-        )),
+        ))),
       ),
       const SizedBox(height: 6),
       RulerPicker(
