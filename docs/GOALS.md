@@ -79,7 +79,7 @@ So about 1 range in 4 is wrong, a fresh plateau is noticed after 5 to 7 weeks, a
 
 ### In a workout
 
-Under the exercise name stands one quiet line. First last time's sets, then the standing: "2 reps ahead of Monday", "Level with Monday", "Monday had 1 rep more", with last time's next set beside it when there is room. After the workout one card adds it up. The code is in `lib/models/beat_last.dart`.
+Beside the muscle under the exercise name stands one quiet line: "2 reps ahead of Monday", "Level with Monday", "Monday had 1 rep more". When it is your turn, last time's same set stands beside the set number. After the workout one card adds it up. The code is in `lib/models/beat_last.dart`.
 
 What makes it fair:
 

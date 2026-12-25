@@ -130,7 +130,7 @@ void main() {
       }
       fit.startRoutine(fit.routines.single);
       await _settle(tester);
-      expect(_shown(tester), contains('squat.f'));
+      if (size.width >= 360) expect(_shown(tester), contains('squat.f'), reason: 'the smallest phone with large text has no drawing');
       expect(_shown(tester).intersection(kWomanArt), isEmpty);
       expect(tester.takeException(), isNull);
       fit.saveAndExit();

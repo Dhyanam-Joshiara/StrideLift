@@ -148,6 +148,7 @@ void main() {
 
     testWidgets('names warm-ups, sides and the end', (tester) async {
       did(3, {bench: three(8, 60)});
+      fit.autoAdvance = false;
       start([bench]);
       fit.addWarmupSets(0);
       final warm = sets().where((s) => !s.counts).length;
@@ -173,9 +174,9 @@ void main() {
     });
 
     testWidgets('one side after the other', (tester) async {
-      final one = fit.allExercises.firstWhere((e) => fit.isSidedReps(e.id)).id;
+      if (!fit.isSidedReps(raise)) fit.toggleSidedReps(raise);
       fit.sideRestSeconds = 20;
-      start([one]);
+      start([raise]);
       await open(tester);
       expect(find.widgetWithText(GoButton, t.lwSideDone(1)), findsOneWidget);
       await tap(tester, main());
@@ -222,6 +223,7 @@ void main() {
 
     testWidgets('typing, the kind, the note, copy and delete are all there', (tester) async {
       start([press]);
+      fit.setTypeNumbers(true);
       await open(tester);
       await tester.tap(find.descendant(of: lane(0, 0), matching: find.bySemanticsLabel('${sets().first.reps} ${t.lwUnitReps}')));
       await settle(tester);
@@ -370,7 +372,7 @@ void main() {
           final long = [...fit.allExercises]..sort((a, b) => b.name.length.compareTo(a.name.length));
           final plans = [
             [bench],
-            [idOf('push-up'), idOf('plank'), idOf('running')],
+            [idOf('push-up'), idOf('plank'), 'outdoor-run'],
             [long.first.id, long[1].id, bench, for (final e in fit.allExercises.take(22)) e.id],
           ];
           await open(tester, size, scale);

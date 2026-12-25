@@ -69,7 +69,7 @@ void main() {
 
     await tester.tap(find.text('Triceps').first);
     await tester.pumpAndSettle();
-    expect(find.text('ALSO WORKS TRICEPS, FOREARM'), findsOneWidget);
+    expect(find.text(t.alsoWorksMuscles('Triceps, Forearm')), findsOneWidget);
 
     fit.route = 'home';
   });

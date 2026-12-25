@@ -79,7 +79,7 @@ This comes on the last exercise, when you open "Add exercise", or after the work
 
 ## When the app speaks
 
-- **During the workout** the line stands under the name of the exercise, where you see it without scrolling. On a small screen it is one line, tap it for the exercises.
+- **During the workout** one line stands above your sets, where you see it without scrolling. Tap it for the exercises.
 - **Order:** a note about pain first, then the weight hint, then this. It is not lost: it comes as soon as the weight hint is answered or the first set is ticked.
 - **After the workout**: "Next time" puts the exercise into your next workout with that muscle. You can take it out there. It is forgotten after 21 days.
 
@@ -128,12 +128,12 @@ Under the numbers, "See the parts on the body" opens the same picture as on the 
 
 There are two figures, a man and a woman, each from the front and the back. The app uses the one that fits the sex in the profile. If nobody entered a sex, the large picture asks quietly "Show: Man / Woman". "Body picture" in the general settings has the same choice: automatic, man, woman. This choice changes only the picture. It never fills in the profile, so no calculation changes.
 
-Tap the body on an exercise page to open it. The heading says how many parts the muscle has. The list shows each part with its real name and whether the exercise "works most" there, "helps", or gives it "little or no work". Tapping a part on the picture or in the list marks it in both places. Screen readers can choose the parts too.
+The exercise page shows the body with the parts beside it: "works most", "helps" and, after "Show all parts", "little or no work". Tap the body to open it large. The heading says how many parts the muscle has. The list shows each part with its real name and whether the exercise "works most" there, "helps", or gives it "little or no work". Tapping a part on the picture or in the list marks it in both places. Screen readers can choose the parts too.
 
 | Colour | Meaning |
 |---|---|
-| Strong colour | the exercise works most here (counts 1) |
-| Helper colour | helps (counts half) |
+| Yellow | the exercise works most here (counts 1) |
+| Blue | helps (counts half) |
 | Pale | the rest of the same muscle |
 | Grey | another muscle |
 
