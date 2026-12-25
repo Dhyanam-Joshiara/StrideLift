@@ -174,7 +174,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           Rise(
             index: 3,
             child: HomePages([
-              LogTile(PhosphorIconsRegular.flagBanner, t.hmRaces, fit.goRunPlan, look: LookIcons.finish),
+              LogTile(PhosphorIconsRegular.flagBanner, t.hmRaces, fit.goRaces, look: LookIcons.finish),
               LogTile(PhosphorIconsRegular.clockCounterClockwise, sentenceCase(t.historyTitle), fit.goHistory, look: LookIcons.history),
               LogTile(PhosphorIconsRegular.camera, t.snapshots, fit.momentCount > 0 ? fit.goMoments : _snapshot, look: LookIcons.camera),
               if (fit.passOn) LogTile(PhosphorIconsRegular.barcode, t.gymPass, fit.goGymPasses, look: LookIcons.journal),

@@ -82,7 +82,7 @@ HomeWeek homeWeek() {
           : runLeft
               ? null
               : sportLeft
-                  ? [for (final id in plan.sports) if (!kRunIds.contains(id)) sportLook(id)].first ?? LookIcons.run
+                  ? [for (final id in plan.sports) if (!kRunIds.contains(id)) id == kStationSport ? LookIcons.sled : sportLook(id)].first ?? LookIcons.run
                   : null,
     ));
   }

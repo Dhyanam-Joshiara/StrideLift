@@ -15,7 +15,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'day_answers.dart';
 import 'glass.dart';
-import 'home_bib.dart' show raceToday;
+import 'home_bib.dart' show programmeToday, raceToday;
 import 'liquid_notch.dart';
 import 'look/look_icon.dart';
 import 'look/look_kit.dart';
@@ -279,7 +279,16 @@ class _AddSheetState extends State<AddSheet> {
     if (fit.sessionParked) return (label: t.hmBack, run: fit.stepBackIntoSession);
     final today = todayDate();
     final race = raceToday;
-    if (race != null) return (label: t.addStart(raceName(race)), run: () => startSport(context, 'outdoor-run'));
+    if (race != null) {
+      return (
+        label: t.addStart(raceName(race)),
+        run: () => race.kind.isEmpty ? startSport(context, 'outdoor-run') : fit.goRunPlan(),
+      );
+    }
+    final programme = programmeToday;
+    if (programme != null && !fit.trainedToday && (programme.parts.length != 1 || programme.run == null)) {
+      return (label: t.hmSession, run: fit.goRunPlan);
+    }
     final routine = fit.dayPick == null ? fit.todayRoutine : null;
     final planned = routine != null && routine.exerciseIds.isNotEmpty;
     final split = fit.activeSplit;

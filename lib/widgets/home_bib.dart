@@ -3,6 +3,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/home_day.dart';
+import '../models/race_plan.dart' show RaceSession;
 import '../models/ready_score.dart';
 import '../models/run_details.dart' show GoalRace;
 import '../models/run_plan.dart' show PlannedRun, RunKind;
@@ -20,6 +21,7 @@ import 'liquid_notch.dart' show showNotchToast;
 import 'look/bib_card.dart';
 import 'look/look_icon.dart';
 import 'mobility_sheet.dart' show mobilityMinutes, showMobilitySheet;
+import 'race_parts.dart' show partName, sessionName, sessionTitle;
 import 'ready_card.dart' show readyAction, readyMove;
 import 'run_plan_parts.dart';
 import 'split_names.dart';
@@ -29,6 +31,13 @@ GoalRace? get raceToday => switch (fit.raceCard) {
       final r? when r.date == todayDate() => r,
       _ => null,
     };
+
+RaceSession? get programmeToday {
+  final race = fit.raceToday;
+  if (race == null || race.done.every((d) => d != null) || fit.dayPick != null) return null;
+  if (fit.todayRoutine != null || (fit.weekPlanOn(todayDate())?.muscles.isNotEmpty ?? false)) return null;
+  return race.session;
+}
 
 int get nextWorkoutNumber => fit.totalSessions + 1;
 
@@ -89,6 +98,11 @@ class HomeBib extends StatelessWidget {
 
     final race = raceToday;
     if (race != null) return _race(context, race, routine: isRoutine && !done ? routine : null);
+
+    final programme = done ? null : programmeToday;
+    if (programme != null && (programme.parts.length != 1 || programme.run == null)) {
+      return _programme(context, programme);
+    }
 
     final work = done
         ? did
@@ -261,18 +275,33 @@ class HomeBib extends StatelessWidget {
     );
   }
 
+  Widget _programme(BuildContext context, RaceSession session) => BibCard(
+        number: nextWorkoutNumber,
+        kicker: nthWorkout(nextWorkoutNumber),
+        title: sessionTitle(session),
+        detail: session.parts.length < 2 ? '' : [for (final p in session.parts) partName(p)].join(', '),
+        action: t.hmSession,
+        actionIcon: null,
+        onAction: fit.goRunPlan,
+        links: [
+          BibLink(t.pickChange, () => showDayPickSheet(context)),
+          BibLink(t.homeMore, () => _menu(context, null, sessionName(session), const [])),
+        ],
+      );
+
   Widget _race(BuildContext context, GoalRace race, {Routine? routine}) => BibCard(
         number: nextWorkoutNumber,
         kicker: nthWorkout(nextWorkoutNumber),
         title: raceName(race),
-        detail: race.name.isEmpty ? t.grToday : t.hmRaceDay(distanceName(race.km)),
-        action: t.hmStartRun,
-        onAction: () => startSport(context, 'outdoor-run'),
+        detail: race.name.isEmpty || race.kind.isNotEmpty ? t.grToday : t.hmRaceDay(distanceName(race.km)),
+        action: race.kind.isEmpty ? t.hmStartRun : t.hmSession,
+        actionIcon: race.kind.isEmpty ? PhosphorIconsFill.play : null,
+        onAction: race.kind.isEmpty ? () => startSport(context, 'outdoor-run') : fit.hasProgramme ? fit.goRunPlan : fit.goRaces,
         links: [
           BibLink(t.hmWarmMin(mobilityMinutes(const SplitDay(sports: ['outdoor-run']), warm: true)),
               () => showMobilitySheet(context, const SplitDay(sports: ['outdoor-run']), warm: true),
               look: LookIcons.streak),
-          BibLink(t.grTitle, fit.goRunPlan),
+          BibLink(t.grTitle, fit.hasProgramme ? fit.goRunPlan : fit.goRaces),
           BibLink(
               t.homeMore,
               () => _menu(context, routine, raceName(race), [

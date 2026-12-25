@@ -13,7 +13,6 @@ import 'package:gymmane/screens/run_plan_screen.dart';
 import 'package:gymmane/models/run_plan.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/widgets/look/look_kit.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';

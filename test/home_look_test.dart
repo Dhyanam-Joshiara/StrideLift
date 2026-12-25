@@ -8,6 +8,8 @@ import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/cycle.dart';
 import 'package:gymmane/models/home_day.dart';
 import 'package:gymmane/models/nutrition.dart';
+import 'package:gymmane/models/race_data.dart';
+import 'package:gymmane/models/race_plan.dart';
 import 'package:gymmane/models/run_details.dart';
 import 'package:gymmane/models/run_plan.dart';
 import 'package:gymmane/models/split.dart';
@@ -264,6 +266,13 @@ void main() {
       fit.sessions.add(lift(ago(2)));
       fit.switchCycleOn(life: CycleLife.pregnant);
     },
+    'triathlon': () {
+      fit.startRacePlan(RacePlan(
+          kind: RaceKind.olympic,
+          weeks: 12,
+          days: [for (var i = 0; i < 5; i++) shiftDays(todayDate(), i).weekday]..sort(),
+          from: shiftDays(runMonday(todayDate()), -14)));
+    },
     'run plan': () {
       fit.runProgram = RunPlan(goal: RunGoal.tenK, days: [for (final i in [0, 2, 4]) shiftDays(todayDate(), i).weekday]..sort(), from: shiftDays(runMonday(todayDate()), -7));
       for (var i = 1; i < 5; i++) {
@@ -384,6 +393,27 @@ void main() {
     await settle(tester);
     expect((bib(tester).action, bib(tester).title), (t.hmBack, 'Legs'));
     fit.discardSession();
+    await close(tester);
+  });
+
+  testWidgets('every day of a race programme has a card that leads somewhere', (tester) async {
+    await open(tester);
+    for (final kind in [RaceKind.stations, RaceKind.olympic]) {
+      for (var back = 0; back < 7; back++) {
+        final monday = runMonday(todayDate());
+        fit.startRacePlan(RacePlan(
+            kind: kind, weeks: 12, days: [for (var i = 0; i < 5; i++) (i + back) % 7 + 1]..sort(), from: shiftDays(monday, -14)));
+        await settle(tester, 2);
+        final session = fit.raceToday?.session;
+        final card = bib(tester);
+        expect(card.onAction, isNotNull);
+        if (session == null) continue;
+        final single = session.parts.length == 1 && session.run != null;
+        expect(card.action, single ? t.hmStartRun : t.hmSession, reason: '$kind ${card.title}');
+        expect(card.title, isNotEmpty);
+        expect(homeWeek().days[homeWeek().today].said, isNot(contains(t.heatNothing)));
+      }
+    }
     await close(tester);
   });
 
