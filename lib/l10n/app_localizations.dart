@@ -36122,6 +36122,66 @@ abstract class AppLocalizations {
   /// **'Tap the barcode button next to the food search and hold the bars in the frame.'**
   String get tipScanBody;
 
+  /// No description provided for @tipRacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train for a race'**
+  String get tipRacesTitle;
+
+  /// No description provided for @tipRacesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From your first 5 km to a marathon, Hyrox or a triathlon. Pick a race and see what it asks for.'**
+  String get tipRacesBody;
+
+  /// No description provided for @tipBodyPartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which part works?'**
+  String get tipBodyPartsTitle;
+
+  /// No description provided for @tipBodyPartsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the body on an exercise page to see the upper, middle or lower chest and more.'**
+  String get tipBodyPartsBody;
+
+  /// No description provided for @tipReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ready score'**
+  String get tipReadyTitle;
+
+  /// No description provided for @tipReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One number each morning from sleep, mood and rest. Tap it to see why.'**
+  String get tipReadyBody;
+
+  /// No description provided for @tipFacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Five faces, five questions'**
+  String get tipFacesTitle;
+
+  /// No description provided for @tipFacesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick how you slept or feel. Each face asks something that fits.'**
+  String get tipFacesBody;
+
+  /// No description provided for @tipMissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three for this week'**
+  String get tipMissionsTitle;
+
+  /// No description provided for @tipMissionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Three small missions, made from what is missing. They tick by themselves.'**
+  String get tipMissionsBody;
+
   /// No description provided for @tipPauseTitle.
   ///
   /// In en, this message translates to:

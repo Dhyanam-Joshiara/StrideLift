@@ -3420,3 +3420,13 @@ rdHeart
 rdEarlier
 rdFastestSaid
 rdNoDistance
+tipRacesTitle
+tipRacesBody
+tipBodyPartsTitle
+tipBodyPartsBody
+tipReadyTitle
+tipReadyBody
+tipFacesTitle
+tipFacesBody
+tipMissionsTitle
+tipMissionsBody
