@@ -11,10 +11,11 @@ import 'look_kit.dart';
 enum ThaliKind { bread, bowl, piece, beside }
 
 class ThaliFood {
-  const ThaliFood({required this.id, required this.name, this.image, this.kind = ThaliKind.piece});
+  const ThaliFood({required this.id, required this.name, this.image, this.art, this.kind = ThaliKind.piece});
 
   final Object id;
   final String name;
+  final Widget? art;
   final ImageProvider? image;
   final ThaliKind kind;
 }
@@ -168,7 +169,9 @@ class Thali extends StatelessWidget {
               child: Opacity(opacity: 0.42 + 0.58 * v, child: child),
             ),
           ),
-          child: picture == null
+          child: food.art != null
+              ? FittedBox(child: food.art)
+              : picture == null
               ? _Plain(food.name)
               : Image(image: picture, fit: BoxFit.contain, errorBuilder: (_, _, _) => _Plain(food.name)),
         ),

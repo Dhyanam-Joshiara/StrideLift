@@ -53,7 +53,7 @@ The next step for a lift is a second day in the week if you train it less than 6
 
 - Only when weight and food goals are visible.
 - Not under 18, not without an age, not in pregnancy, not after an eating disorder answer, not with a habits plan.
-- A goal below the lowest weight My plan uses (BMI 18.5) gets no date, and the goal sheet refuses it.
+- A goal below the lowest weight My plan uses (BMI 18.5) is refused everywhere, also on Food and in the weight window. An old one is raised once, with one sentence. Without a height the app asks for it before a lower goal. All limits: [My plan](CALORIE_PLAN.md#the-same-limits-at-every-door).
 - People who may not cut in My plan get no weight loss goal here either.
 - The speed limits are the ones in [My plan](CALORIE_PLAN.md): 0.25, 0.5, 0.75 or 1 percent a week for losing, 0.5 percent for gaining. If you change faster than 1.2 times that, there is no date, but the sentence "This is faster than My plan goes."
 

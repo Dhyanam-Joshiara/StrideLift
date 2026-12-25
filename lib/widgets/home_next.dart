@@ -40,7 +40,7 @@ List<NextThing> homeNext(DateTime now) {
   final meal = mealNow(now);
   final recent = [for (var i = 1; i <= _lookBack; i++) shiftDays(today, -i)];
   final goal = fit.activeGoals.waterMl;
-  final evening = fit.homeExtra(now)?.kind == HomeExtraKind.evening;
+  final evening = fit.isEvening(now) && (!fit.eveningOpen || fit.homeExtra(now)?.kind == HomeExtraKind.evening);
   return nextOpen(
     part: dayPartAt(now.hour),
     fresh: fit.fresh(today),
@@ -80,7 +80,13 @@ List<FoodEntry> usualFor(Meal meal, DateTime today) {
 
 String foodNames(List<FoodEntry> foods) {
   final names = {for (final e in foods) e.name.trim()}.toList();
-  final said = [for (final (i, n) in names.indexed) i == 0 || n.isEmpty ? n : '${n[0].toLowerCase()}${n.substring(1)}'];
+  final said = [
+    for (final (i, n) in names.indexed)
+      if (i == 0)
+        n
+      else
+        [for (final w in n.split(' ')) w.length > 1 && w.substring(1) == w.substring(1).toLowerCase() ? w.toLowerCase() : w].join(' ')
+  ];
   return switch (said.length) {
     0 => '',
     1 => said.first,
@@ -330,7 +336,10 @@ class HomeQuickRow extends StatelessWidget {
       return Column(children: [
         for (var r = 0; r < tiles.length; r += 2) ...[
           if (r > 0) const SizedBox(height: 8),
-          Row(children: [Expanded(child: pill(r)), const SizedBox(width: 8), Expanded(child: pill(r + 1))]),
+          Row(children: [
+            Expanded(child: pill(r)),
+            if (r + 1 < tiles.length) ...[const SizedBox(width: 8), Expanded(child: pill(r + 1))],
+          ]),
         ],
       ]);
     });

@@ -11,6 +11,8 @@ The plate shows one meal: the meal for this time of day, or the one you tap belo
 | Empty | Nothing logged and no habit. Tap it to add |
 | Your photo | You saved a photo for this meal instead of foods |
 
+A single dish with several foods, such as a thali, is laid out with its foods. Next to other foods it is a small plate of its own. If the dish has a photo of yours, that is used.
+
 Up to six foods lie on the plate and two drinks stand beside it. The rest is behind "+3". The dashed circle with the plus adds a food.
 
 ## Your usual meal
@@ -51,6 +53,7 @@ It is not shown when you ate or usually eat in the 2.5 hours before, when it wou
 
 ## Numbers
 
+- A meal's calories are the sum of the rows as you see them, so 205, 98 and 93 make 396. The day adds up the same way.
 - Calories switched off: no calories on the plate, the meals, the run day or the day bar. The bar says how many meals are logged.
 - After an eating disorder answer: also no "left", no goals and no grams on the page.
 - `?` and `42+` mean the same as [everywhere](BARCODES.md#when-the-pack-does-not-give-a-value).

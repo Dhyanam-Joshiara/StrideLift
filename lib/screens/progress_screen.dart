@@ -240,7 +240,7 @@ class ProgressScreen extends StatelessWidget {
     final before = fit.volumeBefore30dKg;
     return Loads(
       kg: now,
-      amount: ltr(fit.volumeLabel(now)),
+      amount: ltr(fit.volumeUnit(now) == 't' ? '${fit.volumeValue(now)} ${t.unitTonnes}' : fit.volumeLabel(now)),
       span: before > 0 ? t.pgIn30Before(ltr(fit.volumeLabel(before))) : t.pgIn30,
     );
   }
@@ -1413,8 +1413,8 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                           padding: const EdgeInsets.symmetric(vertical: 8),
                           child: Row(children: [
                             Expanded(
-                              child: Text(_groupLabel(rows[i].$1, by),
-                                  maxLines: 1,
+                              child: Text(_groupLabel(rows[i].$1, by, short: lookBig(context)),
+                                  maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTheme.s(12.5, color: gc.textSecondary)),
                             ),

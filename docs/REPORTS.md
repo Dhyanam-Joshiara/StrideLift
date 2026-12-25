@@ -33,7 +33,9 @@ The app stays silent for a period with almost no data:
 
 ## What is in them
 
-**Weekly** is the same short summary as before: workouts, time against the week before, top muscles, runs, longest session, records and average sleep.
+**Weekly** is a short summary of what you really did: workouts, time against the week before, top muscles, runs, longest session, records, days with food and water, body weight, average sleep and days with a mood. A line without anything to say is left out, so someone who only logs food never reads "Workouts 0". Weight and mood are not in the text you can share.
+
+The report button on Progress is there as soon as anything a report can show is logged, not only after a workout.
 
 **Monthly**
 

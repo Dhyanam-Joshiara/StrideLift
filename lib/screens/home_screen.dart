@@ -339,7 +339,7 @@ class HomeTop extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           if (yearPillYear() case final year?) ...[YearPill(year: year, tone: tone), const SizedBox(width: 8)],
-          if (fit.readyKnown || fit.shownStreak > 0) GroundButton(
+          if (fit.shownStreak > 0 || fit.sessions.isNotEmpty) GroundButton(
             key: const ValueKey('streak-pill'),
             tone: tone,
             label: fit.shownStreakText,

@@ -71,6 +71,8 @@ HomeWeek homeWeek() {
       if (race != null) raceName(race) else if (runLeft) t.hmRunPlan,
       if (sportLeft) t.hmSportPlan,
       if (offReason != null) dayOffLabel(offReason),
+      if (fit.nutritionBeta && fit.entriesOn(day).isNotEmpty) t.hmFoodDone,
+      if (fit.nutritionBeta && fit.waterOn(day) > 0) t.hmWaterDone,
     ];
     days.add(WeekLineDay(
       t.weekdayInitial(fit.weekdayAt(i)).toUpperCase(),

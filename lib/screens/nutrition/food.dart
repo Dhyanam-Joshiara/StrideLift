@@ -850,18 +850,16 @@ class _FoodRow extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Flexible(
-                  child: Text(title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
-                ),
-                if (badge != null) ...[const SizedBox(width: 8), badge!],
+              Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Text(title,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                ?badge,
               ]),
               const SizedBox(height: 2),
               Text(detail,
-                  maxLines: 1,
+                  maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
             ]),

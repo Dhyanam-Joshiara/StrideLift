@@ -516,7 +516,7 @@ class _MealLineSheetState extends State<_MealLineSheet> {
     final missing = _rows.length - ready.length;
     final meals = <Meal>{for (final r in _rows) r.meal};
     final sum = [
-      if (fit.showEnergy) fit.energyOfMacros(total),
+      if (fit.showEnergy) fit.energyOfFoods([for (final r in ready) r.entry]),
       t.mealLineProtein(fit.gramsOf(total, 'p')),
     ].join(' · ');
     return _sheetFrame(

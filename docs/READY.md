@@ -111,13 +111,15 @@ It uses the same storage as the rest of the app. Only the switch, the time and "
 - No streak, no count, nothing is said about skipped evenings.
 - Reminder: **off** by default, 20:30 when switched on, no sound, not on a day that is closed. Text: "StrideLift: a minute for today?"
 - Days of a rotation or a running plan cannot be moved from here, only made free.
+- With nothing planned for tomorrow it offers "Rest tomorrow" and "Plan a workout".
+- After "Good night" the rows under "Next today" on Home stay as they were. The mood is not asked a second time that evening.
 
 # One extra card on Home
 
 Never more than one, under the race card. `homeExtra` in `lib/state/home_extra_state.dart` picks it, `lib/widgets/home_slot.dart` draws it:
 
 1. Race today (the race card itself says it, so nothing is added)
-2. The app asks about reminders
+2. The app asks about reminders. In the evening the evening minute goes first, and the question waits
 3. How do your muscles feel
 4. Evening minute
 5. A new version of the app

@@ -135,7 +135,19 @@ class _ReportSheetState extends State<ReportSheet> {
       if (food0) (ReportKind.nutrition, PhosphorIconsRegular.forkKnife, t.reportKindNutrition, t.reportKindNutritionHint),
       (ReportKind.full, PhosphorIconsRegular.files, t.reportKindFull, food0 ? t.reportKindFullHint : t.reportKindFullNoFoodHint),
     ];
-    Widget stat(String label, String value) => Expanded(
+    final big = lookBig(context);
+    Widget stat(String label, String value) => big
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Row(children: [
+              Expanded(
+                child: Text(sentenceCase(label), style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
+              ),
+              const SizedBox(width: 10),
+              Text(value, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
+            ]),
+          )
+        : Expanded(
           child: Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
             decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
@@ -223,7 +235,7 @@ class _ReportSheetState extends State<ReportSheet> {
                   textAlign: TextAlign.center, style: AppTheme.s(13, color: gc.textSecondary, height: 1.4)),
             )
           else if (!r.empty) ...[
-            if (lifting) Row(children: [
+            if (lifting) Flex(direction: big ? Axis.vertical : Axis.horizontal, children: [
               stat(t.reportWorkouts, '${r.sessions}'),
               const SizedBox(width: 8),
               stat(t.setsCaps, '${r.sets}'),

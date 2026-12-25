@@ -4019,3 +4019,8 @@ medalNotYetOf
 sportAll
 lvNew
 hmWeekNumbers
+macrosUnknown
+goalsFromPlan
+hmFoodDone
+hmWaterDone
+evRestDay
