@@ -34,7 +34,7 @@ mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskSta
     if (!onboarded) return null;
     final race = raceCard;
     if (race != null && race.date == dayOf(now)) return const HomeExtra(HomeExtraKind.raceDay);
-    if (nudgeAskWaiting && !eveningDue(now)) return const HomeExtra(HomeExtraKind.reminders);
+    if (nudgeAskWaiting) return HomeExtra(eveningDue(now) ? HomeExtraKind.evening : HomeExtraKind.reminders);
     final photo = daysUntilPhoto;
     final photoNew = photo != null && photo <= 0 && photo > -photoFirstDays;
     final kind = soreAskAt(now) != null

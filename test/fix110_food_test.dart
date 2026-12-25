@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter/rendering.dart' show RenderBox, RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/models/energy_plan.dart';
@@ -232,17 +232,15 @@ void main() {
     });
 
     testWidgets('the days under the sleep chart stay on one line', (tester) async {
-      final ctx = await open(tester, fit.goHome);
-      await tester.pumpWidget(MaterialApp(
-          home: MediaQuery(
-              data: MediaQuery.of(ctx).copyWith(textScaler: const TextScaler.linear(1.6)),
-              child: const Material(child: Center(child: SizedBox(width: 250, child: WellnessChart()))))));
-      await settle(tester);
-      final days = find.byType(Text);
+      final wake = shiftDays(todayDate(), -1).add(const Duration(hours: 7));
+      fit.saveSleep(bed: wake.subtract(const Duration(hours: 7)), wake: wake, quality: 3);
+      await open(tester, () => fit.pushRoute('wellness'));
+      await tester.scrollUntilVisible(find.byType(WellnessChart, skipOffstage: false), 200, scrollable: find.byType(Scrollable).first);
+      final days = find.descendant(of: find.byType(WellnessChart), matching: find.byType(Text));
       expect(days.evaluate().length, inInclusiveRange(3, 7));
-      expect(find.text('${todayDate().day}'), findsOneWidget);
+      expect(find.descendant(of: find.byType(WellnessChart), matching: find.text('${todayDate().day}')), findsOneWidget);
       for (final e in days.evaluate()) {
-        expect((e.renderObject! as RenderParagraph).size.height, lessThan(30));
+        expect((e.findRenderObject()! as RenderBox).size.height, lessThan(30));
       }
       await close(tester);
     });
