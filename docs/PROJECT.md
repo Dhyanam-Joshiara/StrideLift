@@ -242,7 +242,7 @@ Found, but not decided or not solved yet.
 | O49 | Change | Naps and a second sleep a day cannot be logged. "The day starts at" stops at 6 am | 1.10.0 |
 | O50 | Change | After a wrong tap on "Pregnancy" the goal weight must be set again | 1.10.0 |
 | O51 | Change | The first tip covers much of a very small screen | 1.10.0 |
-| O54 | Not checked | Findings nobody could repeat: likely race times that show the same time twice, a few low ones from Kabir, Dev and Priya. See the testers' notes | 1.10.0 |
+| O54 | Not checked | Not repeated in the second check: a few low ones from Kabir, Dev and Priya. See the testers' notes | 1.10.0 |
 | O52 | Change | The page of an exercise and the Food page on a wide window keep the older look | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
 | O42 | Limit | Goal dates: with simulated people about 1 range in 4 was wrong. The app says "an estimate, not a promise" | 1.10.0 |

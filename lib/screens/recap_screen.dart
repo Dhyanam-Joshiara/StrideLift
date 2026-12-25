@@ -706,7 +706,7 @@ class _RecapScreenState extends State<RecapScreen> {
             style: AppTheme.f(20, weight: FontWeight.w800, color: gc.textSecondary)),
       ),
       const SizedBox(height: 26),
-      Row(children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _chip(gc, _Count(s.volume, style: _num(34, gc.text), delay: 350, format: (v) => fit.volumeValue(v, like: s.volume)),
             '${t.statLifted} · ${fit.volumeUnit(s.volume)}', 350),
         _chip(gc, _Count(fit.minutesOf(s.durationSec).toDouble(), style: _num(34, gc.text), delay: 500), '${t.duration} · min',
@@ -815,7 +815,7 @@ class _RecapScreenState extends State<RecapScreen> {
         ),
       ]),
       const SizedBox(height: 18),
-      Row(children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         chip(_Count(l.sets.toDouble(), style: _num(34, gc.text), delay: 300), t.setsCaps, 300),
         if (l.bestKg > 0)
           chip(
@@ -1094,7 +1094,7 @@ class _RecapScreenState extends State<RecapScreen> {
         Text(f.goal > 0 ? t.recapFoodProtein(f.goal) : t.recapFoodProteinLabel, style: AppTheme.f(18, weight: FontWeight.w800, color: gc.textSecondary)),
       ],
       const SizedBox(height: 22),
-      Row(children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (star != null && f.proteinKnown)
           _chip(gc, _Count(f.protein.toDouble(), style: _num(30, gc.text), delay: 400), t.recapFoodProteinLabel, 400),
         if (f.goal > 0 && f.hitDays > 0) _chip(gc, Text('${f.hit}/${f.hitDays}', style: _num(30, gc.text)), t.recapFoodGoalDays, 550),
