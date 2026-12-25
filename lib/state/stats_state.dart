@@ -1758,9 +1758,9 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     final d = id == null ? distanceLabel(km) : distanceLabelFor(id, km);
     if (km > 0) return sec == null ? d : '$d · ${durationLabel(sec)}';
     if (sec != null && s.reps <= 0) {
-      return s.weight > 0 ? '$w × ${durationLabel(sec)}' : durationLabel(sec);
+      return s.weight > 0 ? '$w${unit ? ' ${id == null ? units : unitsFor(id)}' : ''} × ${durationLabel(sec)}' : durationLabel(sec);
     }
-    if (s.weight <= 0) return s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps} ${t.repsCol.toLowerCase()}';
+    if (s.weight <= 0) return s.sided ? t.sidesReps(s.left!, s.right!) : t.repCount(s.reps);
     final reps = s.sided ? t.sidesReps(s.left!, s.right!) : '${s.reps}';
     return unit ? ltr('$w ${id == null ? units : unitsFor(id)} × $reps') : '$w×$reps';
   }

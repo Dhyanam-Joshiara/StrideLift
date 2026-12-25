@@ -6,6 +6,11 @@ import 'package:gymmane/models/live_session.dart';
 import 'package:gymmane/models/next_set_advice.dart';
 import 'package:gymmane/models/progress_line.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/models/muscle_parts.dart';
+import 'package:gymmane/screens/tool_detail_screen.dart';
+import 'package:gymmane/services/guide.dart';
+import 'package:gymmane/widgets/check_in.dart';
+import 'package:gymmane/widgets/workout/set_words.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/exercise_history_sheet.dart';
@@ -234,5 +239,87 @@ void main() {
     expect(said(), 'Yesterday you said your energy was low.');
     add(benchId, 0, [LoggedSet(8, 60)]).energy = 2;
     expect(said(), 'You said your energy is low.');
+  });
+
+  group('set numbers', () {
+    LoggedExercise edited() => LoggedExercise(benchId, 'Bench', 'chest', [
+          for (var i = 0; i < 3; i++) LoggedSet(10, 20, kind: SetKind.warmup, note: i == 0 ? 'easy' : ''),
+          LoggedSet(8, 60, note: 'grip'),
+          LoggedSet(8, 60),
+        ]);
+
+    test('work sets start at 1 after the warm-ups', () {
+      final e = edited();
+      expect([e.setNo(3), e.setNo(4)], [1, 2]);
+      expect([setNoteText(e, 0), setNoteText(e, 3)], ['Warm-up · easy', 'Set 1 · grip']);
+      fit.sessions.add(LoggedSession(atClock(shiftDays(todayDate(), -2), 12, 0), 2400, [e]));
+      fit.persistNow();
+      expect(fit.lastSetNotes(benchId), [(0, 'easy'), (1, 'grip')]);
+    });
+
+    test('the folded line names warm-ups and sets', () {
+      final s = startThree(), ex = s.exercises.first;
+      fit.addWarmupSets(0);
+      final warm = ex.sets.where((x) => !x.counts).length;
+      expect(warm, greaterThan(0));
+      expect(foldedSets(ex, warm), 'Warm-up done');
+      expect(foldedSets(ex, warm + 1), 'Warm-up and 1 set done');
+      expect(foldedSets(ex, warm + 2), 'Warm-up and 2 sets done');
+      fit.removeWarmupSets(0);
+      expect(foldedSets(ex, 1), '1 set done');
+    });
+  });
+
+  test('one of something is written as one', () {
+    expect([t.lwSets(1), t.lwExercises(1), t.lwSets(2), t.setsThisWeek(1), t.exercisesInside(1)], ['set', 'exercise', 'sets', '1 set', '1 exercise']);
+    expect(fit.loggedSetLabel(LoggedSet(1, 0)), '1 rep');
+    expect(fit.loggedSetLabel(LoggedSet(0, 60, sec: 181), unit: true), '60 kg × 3:01');
+  });
+
+  group('plate calculator', () {
+    test('the closest load can be above the weight', () {
+      fit.setUnits('lb');
+      expect(fit.shownTarget(93.69635), 93.7);
+      expect(fit.closestTotal(93.7, 45), 95);
+      expect(fit.closestTotal(92, 45), 90);
+      expect(fit.closestTotal(135, 45), 135);
+      expect([for (final p in fit.platesPerSide(95, 45)) (p.weight, p.count)], [(25.0, 1)]);
+      fit.setUnits('kg');
+      expect(fit.closestTotal(61, 20), 60);
+      expect(fit.closestTotal(62, 20), 62.5);
+      expect(fit.closestTotal(15, 20), 20);
+    });
+
+    testWidgets('no long decimals', (tester) async {
+      fit.setUnits('lb');
+      await openApp(tester);
+      showPlateSheet(tester.element(find.byType(Scaffold).first), 93.69635, startBar: 45);
+      await settle(tester);
+      expect(find.text('93.7 lb'), findsOneWidget);
+      expect(find.text(t.plateAchievable('95 lb')), findsOneWidget);
+      await closeApp(tester);
+    });
+  });
+
+  test('the same exercise twice a day is one exercise for its part', () {
+    final w = fit.partWork(benchId, 3)!;
+    final hits = mainHits([w, w, w]);
+    expect(hits.values.single, [benchId]);
+  });
+
+  test('sleep that is logged is not asked again after the workout', () {
+    final s = add(benchId, 0, [LoggedSet(8, 60)]);
+    expect(CheckInCard.asksSleep(s), isTrue);
+    fit.saveSleep(bed: atClock(shiftDays(todayDate(), -1), 23, 0), wake: atClock(todayDate(), 7, 0));
+    expect(CheckInCard.asksSleep(s), isFalse);
+    s.sleep = 4;
+    expect(CheckInCard.asksSleep(s), isTrue);
+  });
+
+  test('the routine tip is quiet once there is a routine', () {
+    final guide = Guide()..active = true;
+    expect(guide.hintFor('routines'), isNotNull);
+    fit.createRoutine('Mine');
+    expect(guide.hintFor('routines'), isNull);
   });
 }

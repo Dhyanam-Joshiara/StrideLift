@@ -60,6 +60,7 @@ import '../widgets/strength_level_card.dart';
 import '../widgets/tour_target.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
+import '../widgets/workout/set_words.dart' show setNoteText;
 import 'nutrition_screen.dart' show InsightCard;
 import 'session_photos.dart';
 import 'sticker_screen.dart';
@@ -3012,7 +3013,7 @@ class _DaySheet extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Expanded(
-                        child: Text(t.setNoteLine(i + 1, e.sets[i].note),
+                        child: Text(setNoteText(e, i),
                             style: AppTheme.s(12, color: gc.textSecondary, height: 1.3)),
                       ),
                     ]),
@@ -3405,7 +3406,7 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
               padding: const EdgeInsets.only(top: 15),
               child: SizedBox(
                 width: 22,
-                child: Text(set.kind == SetKind.normal ? '${i + 1}' : setKindTag(set.kind),
+                child: Text(set.kind == SetKind.normal ? '${e.setNo(i)}' : setKindTag(set.kind),
                     style: AppTheme.d(15, weight: FontWeight.w700, color: setKindColor(gc, set.kind))),
               ),
             ),

@@ -10,6 +10,19 @@ int setNo(SessionExercise ex, int j) => ex.sets.take(j + 1).where((s) => s.count
 
 String setName(SessionExercise ex, int j) => ex.sets[j].counts ? t.setNumber(setNo(ex, j)) : t.lwWarm;
 
+String noteLine(int no, String note) => no == 0 ? '${t.lwWarm} · $note' : t.setNoteLine(no, note);
+
+String setNoteText(LoggedExercise e, int i) => noteLine(e.sets[i].counts ? e.setNo(i) : 0, e.sets[i].note);
+
+String foldedSets(SessionExercise ex, int n) {
+  final work = setNo(ex, n - 1);
+  return work == 0
+      ? t.lwWarmDone
+      : work == n
+          ? t.lwSetsDone(work)
+          : t.lwWarmAndSets(work);
+}
+
 String setWords(String id, LoggedSet s, {bool short = false}) {
   final weight = s.weight > 0 ? hintWeight(id, s.weight) : null;
   final km = s.km ?? 0;

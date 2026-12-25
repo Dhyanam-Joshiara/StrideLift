@@ -2718,7 +2718,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final last = lastSetsFor(exId, nth);
     return [
       for (var i = 0; i < last.length; i++)
-        if (last[i].note.isNotEmpty) (i + 1, last[i].note),
+        if (last[i].note.isNotEmpty)
+          (last[i].counts ? last.take(i + 1).where((s) => s.counts).length : 0, last[i].note),
     ];
   }
 

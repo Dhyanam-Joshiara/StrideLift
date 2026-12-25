@@ -23,18 +23,21 @@ class CheckInCard extends StatelessWidget {
   final LoggedSession session;
   final bool flat;
 
+  static bool asksSleep(LoggedSession s) => s.sleep != null || fit.sleepOn(s.dayKey) == null;
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    final asks = asksSleep(session);
     final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text(sentenceCase(t.checkInTitle),
           style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
       const SizedBox(height: 12),
       for (final (sleep, label, value) in [
-        (true, t.checkInSleep, session.sleep),
+        if (asks) (true, t.checkInSleep, session.sleep),
         (false, t.checkInEnergy, session.energy),
       ]) ...[
-        if (!sleep) const SizedBox(height: 12),
+        if (!sleep && asks) const SizedBox(height: 12),
         Text(label, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
         MoodPicker(
           word: sleep ? sleepWord : moodWord,

@@ -15,6 +15,7 @@ import '../part_hints.dart';
 import '../ui_kit.dart' show Pressable;
 import '../weight_hint.dart';
 import '../workout_notes.dart';
+import 'set_words.dart' show noteLine;
 
 bool coaches(SessionExercise ex) =>
     fit.barWeightNote(ex.id) != null || fit.session?.manual != true && fit.trained != 'regular' && fit.neverDone(ex.id);
@@ -93,7 +94,7 @@ class _WorkoutHintsState extends State<WorkoutHints> {
         HintRow(
           icon: PhosphorIconsRegular.clockCounterClockwise,
           title: t.lastTimeNotes,
-          body: [for (final (n, note) in notes) t.setNoteLine(n, note.replaceAll(RegExp(r'\s*\n\s*'), ' '))].join('\n'),
+          body: [for (final (n, note) in notes) noteLine(n, note.replaceAll(RegExp(r'\s*\n\s*'), ' '))].join('\n'),
           onTap: () => showExerciseHistorySheet(context, id),
         ),
       if (widget.beat && beat != null && beat.stand != null) BeatLine(i, beat, short: true),

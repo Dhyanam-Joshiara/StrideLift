@@ -190,7 +190,7 @@ mixin ToolsState on FitCore {
       isLb ? const [45, 35, 25, 10, 5, 2.5] : const [25, 20, 15, 10, 5, 2.5, 1.25];
 
   List<({double weight, int count})> get plateBreakdown =>
-      platesPerSide(toDisplayWeight(plateTarget), plateBarDisplay);
+      platesPerSide(closestTotal(toDisplayWeight(plateTarget), plateBarDisplay), plateBarDisplay);
 
   double get defaultBar {
     final placeBar = placeBarKg;
@@ -228,6 +228,16 @@ mixin ToolsState on FitCore {
     final parts = platesPerSide(displayTarget, displayBar);
     return _round1(displayBar + parts.fold<double>(0, (a, p) => a + p.weight * p.count) * 2);
   }
+
+  double closestTotal(double displayTarget, double displayBar) {
+    final low = loadableTotal(displayTarget, displayBar);
+    if (displayTarget <= displayBar) return low;
+    final steps = plateStockDisplay?.keys ?? _plateSteps;
+    return [for (final p in steps) loadableTotal(low + 2 * p, displayBar)]
+        .fold(low, (best, v) => (v - displayTarget).abs() < (best - displayTarget).abs() - 0.001 ? v : best);
+  }
+
+  double shownTarget(double shown) => _roundWeight(shown);
 
   bool hasOwnBar(String id) => exerciseBar.containsKey(id);
 

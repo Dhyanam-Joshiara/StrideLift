@@ -530,7 +530,7 @@ class ToolDetailScreen extends StatelessWidget {
   Widget _perSideCard(BuildContext context, GymColors gc) {
     final rows = fit.plateBreakdown;
     final target = fit.toDisplayWeight(fit.plateTarget);
-    final loadable = fit.loadableTotal(target, fit.plateBarDisplay);
+    final loadable = fit.closestTotal(target, fit.plateBarDisplay);
     return SoftCard(
       radius: 16,
       borderColor: Colors.transparent,
@@ -554,7 +554,7 @@ class ToolDetailScreen extends StatelessWidget {
                   ],
                 ),
               ),
-          if (loadable < target - 0.01)
+          if ((loadable - target).abs() > 0.01 && target > fit.plateBarDisplay)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(t.plateAchievable('${fmt(loadable)} ${fit.units}'),
@@ -727,14 +727,15 @@ class ToolDetailScreen extends StatelessWidget {
 
 void showPlateSheet(BuildContext context, double displayTarget, {double? startBar}) {
   final gc = context.gc;
+  final target = fit.shownTarget(displayTarget);
   var bar = startBar ?? fit.defaultBar;
   showAppSheet<void>(
     context: context,
     backgroundColor: Colors.transparent,
     builder: (sheet) => StatefulBuilder(
       builder: (sheet, setSheet) {
-        final rows = fit.platesPerSide(displayTarget, bar);
-        final loadable = fit.loadableTotal(displayTarget, bar);
+        final loadable = fit.closestTotal(target, bar);
+        final rows = fit.platesPerSide(loadable, bar);
         return Container(
           padding: sheetPad(sheet),
           decoration: sheetDecoration(gc),
@@ -746,7 +747,7 @@ void showPlateSheet(BuildContext context, double displayTarget, {double? startBa
               const SizedBox(height: 16),
               SheetTitle(t.toolTitle('plate')),
               const SizedBox(height: 4),
-              Text('${fmt(displayTarget)} ${fit.units}',
+              Text('${fmt(target)} ${fit.units}',
                   textAlign: TextAlign.center,
                   style: AppTheme.f(30, weight: FontWeight.w700, color: gc.ember)),
               const SizedBox(height: 18),
@@ -785,7 +786,7 @@ void showPlateSheet(BuildContext context, double displayTarget, {double? startBa
                       ],
                     ),
                   ),
-              if (loadable < displayTarget - 0.01) ...[
+              if ((loadable - target).abs() > 0.01 && target > bar) ...[
                 const SizedBox(height: 2),
                 Text(t.plateAchievable('${fmt(loadable)} ${fit.units}'),
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.brass)),

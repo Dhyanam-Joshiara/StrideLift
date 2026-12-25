@@ -729,7 +729,7 @@ class ShareLook extends StatelessWidget {
       const SizedBox(height: 10),
       Ltr(
         child: Row(children: [
-          Text('${facts.volume} · ${facts.sets} ${t.setsCaps.toLowerCase()}', style: _mono(10.5, bold: true)),
+          Text('${facts.volume} · ${t.setCount(facts.sets)}', style: _mono(10.5, bold: true)),
           const Spacer(),
           Text(routeClock(facts.session.durationSec), style: _mono(10.5, bold: true)),
         ]),
@@ -774,7 +774,7 @@ class ShareLook extends StatelessWidget {
       const SizedBox(height: 4),
       Ltr(
         child: Text(
-          [facts.volume, '${facts.sets} ${t.setsCaps.toLowerCase()}', routeClock(facts.session.durationSec), if (showDate) facts.weekday].join('  ·  '),
+          [facts.volume, t.setCount(facts.sets), routeClock(facts.session.durationSec), if (showDate) facts.weekday].join('  ·  '),
           style: _mono(10, alpha: 0.85),
         ),
       ),
@@ -800,7 +800,7 @@ class ShareLook extends StatelessWidget {
       const SizedBox(height: 4),
       _fade(
         shareStep(at, 0.1, 0.35),
-        Ltr(child: Text('${facts.volume}  ·  ${facts.sets} ${t.setsCaps.toLowerCase()}  ·  ${routeClock(facts.session.durationSec)}', style: _mono(10.5, alpha: 0.85))),
+        Ltr(child: Text('${facts.volume}  ·  ${t.setCount(facts.sets)}  ·  ${routeClock(facts.session.durationSec)}', style: _mono(10.5, alpha: 0.85))),
       ),
       const SizedBox(height: 12),
       Center(
@@ -1229,7 +1229,7 @@ class ShareLook extends StatelessWidget {
         foot,
         Ltr(
           child: Row(children: [
-            Text('${facts.sets} ${t.setsCaps}', style: _anton(22)),
+            Text(t.setCount(facts.sets).toUpperCase(), style: _anton(22)),
             const Spacer(),
             Text(_hm(facts.session.durationSec), style: _anton(22)),
           ]),
@@ -1252,7 +1252,7 @@ class ShareLook extends StatelessWidget {
     final lines = [facts.weekday.toUpperCase(), facts.title.toUpperCase(), facts.volume.toUpperCase()];
     final small = [
       _hm(facts.session.durationSec),
-      '${facts.sets} ${t.setsCaps}',
+      t.setCount(facts.sets).toUpperCase(),
       if (facts.prs > 0) t.prCount(facts.prs).toUpperCase(),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
@@ -1280,8 +1280,8 @@ class ShareLook extends StatelessWidget {
     final cells = [
       (t.timeCaps.toLowerCase(), routeClock(facts.session.durationSec)),
       (t.volume.toLowerCase(), facts.volume),
-      (t.setsCaps.toLowerCase(), '${facts.sets}'),
-      (t.exercises.toLowerCase(), '${facts.lifts.length}'),
+      (t.lwSets(facts.sets), '${facts.sets}'),
+      (t.lwExercises(facts.lifts.length), '${facts.lifts.length}'),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       _fade(

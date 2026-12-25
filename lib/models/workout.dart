@@ -175,6 +175,8 @@ class LoggedExercise {
     return w.isEmpty ? 0 : w.map((s) => s.weight).reduce((a, b) => a > b ? a : b);
   }
 
+  int setNo(int i) => sets.take(i + 1).where((s) => s.counts).length;
+
   double get bestOneRm {
     final w = workingSets;
     return w.isEmpty ? 0 : w.map((s) => s.oneRm).reduce((a, b) => a > b ? a : b);

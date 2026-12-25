@@ -153,7 +153,7 @@ class Guide extends ChangeNotifier {
   Tip? shownHint(String route) => dueOnRoute(route) ? null : hintFor(route);
 
   Tip? hintFor(String route) {
-    if (!active) return null;
+    if (!active || route == 'routines' && fit.routines.isNotEmpty) return null;
     for (final tip in kTips) {
       if (tip.kind == TipKind.page && tip.route == route) return closed.contains(tip.id) ? null : tip;
     }

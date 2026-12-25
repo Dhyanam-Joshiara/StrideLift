@@ -227,8 +227,8 @@ class LiftSeen extends StatelessWidget {
         const SizedBox(height: 12),
         LiftStats([
           if (minutes > 0) ('$minutes min', t.lwTime),
-          ('${s.shownSetCount}', t.lwSets),
-          if (s.volume > 0) (fit.volumeLabel(s.volume), t.lwLifted) else ('${ids.length}', t.lwExercises),
+          ('${s.shownSetCount}', t.lwSets(s.shownSetCount)),
+          if (s.volume > 0) (fit.volumeLabel(s.volume), t.lwLifted) else ('${ids.length}', t.lwExercises(ids.length)),
         ]),
         if (body != null && big) ...[const SizedBox(height: 10), Center(child: body)],
       ]),
@@ -289,6 +289,10 @@ class DoneLine extends StatelessWidget {
   }
 }
 
+String _glued(String s) => s
+    .replaceAll(' × ', '\u00a0×\u00a0')
+    .replaceAllMapped(RegExp(r'(\d) (kg|lb|reps?)\b'), (m) => '${m[1]}\u00a0${m[2]}');
+
 class RecordRow extends StatelessWidget {
   const RecordRow(this.records, {super.key});
 
@@ -325,7 +329,7 @@ class RecordRow extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t.lwRecordNew, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.25)),
-              Text(words(first), style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.25)),
+              Text(_glued(words(first)), style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.25)),
               if (more > 0) Text(t.lwAndMore(more), style: AppTheme.f(14, weight: FontWeight.w600, color: gc.accent, height: 1.3)),
             ]),
           ),

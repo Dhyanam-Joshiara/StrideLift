@@ -65,10 +65,10 @@ class WorkoutLanes extends StatelessWidget {
           LaneRow(
             Lane(
               id: 'fold',
-              number: '$hidden',
-              text: t.lwSetsDone,
+              number: '',
+              text: foldedSets(ex, hidden),
               state: LaneState.done,
-              said: '$hidden ${t.lwSetsDone}. ${t.lwShowSets}',
+              said: '${foldedSets(ex, hidden)}. ${t.lwShowSets}',
               onTap: locked ? null : () => pick.unfold(ex),
               tail: Row(mainAxisSize: MainAxisSize.min, children: const [
                 Icon(PhosphorIconsBold.caretDown, size: 16, color: kTartanSoft),
@@ -470,7 +470,7 @@ class _SetEditor extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: t.partGroup(j + 1, p + 1),
+      label: t.partGroup(setNo(ex, j), p + 1),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(child: Text(t.partThen, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary))),

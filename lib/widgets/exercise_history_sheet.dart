@@ -14,6 +14,7 @@ import '../theme/app_theme.dart';
 import 'charts.dart';
 import 'glass.dart';
 import 'ui_kit.dart';
+import 'workout/set_words.dart' show setNoteText;
 
 void showExerciseHistorySheet(BuildContext context, String exerciseId) {
   showAppSheet<void>(
@@ -129,7 +130,7 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                           for (var k = 0; k < rows[i].ex.sets.length; k++)
                             if (rows[i].ex.sets[k].note.isNotEmpty) ...[
                               const SizedBox(height: 3),
-                              Text(t.setNoteLine(k + 1, rows[i].ex.sets[k].note),
+                              Text(setNoteText(rows[i].ex, k),
                                   style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary, height: 1.35)),
                             ],
                         ]),

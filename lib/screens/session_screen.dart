@@ -920,8 +920,8 @@ class SessionScreen extends StatelessWidget {
             onBody: () => showSessionMusclesSheet(context),
             stats: [
               (fit.summaryDurationLabel, t.lwTime),
-              ('$sets', t.lwSets),
-              vol > 0 ? (fit.liftedLabel(v.roundToDouble()), t.lwLifted) : ('${ids.length}', t.lwExercises),
+              ('$sets', t.lwSets(sets)),
+              vol > 0 ? (fit.liftedLabel(v.roundToDouble()), t.lwLifted) : ('${ids.length}', t.lwExercises(ids.length)),
             ],
           ),
         ),
