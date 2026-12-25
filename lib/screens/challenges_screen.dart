@@ -10,10 +10,14 @@ import '../models/challenge.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/ground_tone.dart';
 import '../widgets/challenge_text.dart';
 import '../widgets/glass.dart' show showAppSheet;
 import '../widgets/ui_kit.dart';
+import '../widgets/level_line.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/look/ground.dart';
+import '../widgets/look/look_kit.dart';
 import '../widgets/mission_card.dart' show MissionSection;
 import 'split_screen.dart' show PickChip;
 
@@ -26,59 +30,123 @@ class ChallengesScreen extends StatelessWidget {
     fit.settleChallenges();
     final plan = fit.currentPlan;
     final running = fit.runningChallenges;
-    return SafeArea(
-      bottom: false,
-      child: ListView(
-        key: const PageStorageKey('challenges'),
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 116),
-        children: [
-          ScreenHeader(title: t.challengesTitle, onBack: () => fit.popRoute()),
-          const SizedBox(height: 20),
-          if (fit.gamification) ...[
-            _heading(gc, t.misTitle),
-            const MissionSection(),
-            const SizedBox(height: 18),
-          ],
-          _heading(gc, t.chMonth),
+    final side = lookSide(context);
+    return KeyedSubtree(
+      key: const PageStorageKey('challenges'),
+      child: Ground(
+        tone: GroundTone.track,
+        pinned: t.challengesTitle,
+        sheetPadding: EdgeInsets.fromLTRB(side, 18, side, 24),
+        top: _top(context),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (fit.gamification) ...[const MissionSection(), const SizedBox(height: 14)],
           if (plan == null)
-            _note(gc, t.chFirstWorkout)
+            _card(gc, t.chMonth, null, [_note(gc, t.chFirstWorkout)])
           else ...[
             if (fit.goalsDone(plan) == plan.goals.length) _gold(gc),
-            for (final g in plan.goals) _goal(gc, plan, g),
-            if (fit.missionWeek != null) _note(gc, t.misBoth),
+            _card(gc, t.chMonth, t.hmGoals(fit.goalsDone(plan), plan.goals.length), [
+              for (final (i, g) in plan.goals.indexed) ...[
+                if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
+                _goal(gc, plan, g),
+              ],
+            ]),
+            if (fit.missionWeek != null) _note(gc, t.misBoth, top: 8),
           ],
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           _heading(gc, t.chOwn),
           if (running.isEmpty) _note(gc, t.chEmpty),
           for (final c in running) _Running(c),
-          const SizedBox(height: 6),
-          if (fit.canAddChallenge)
-            PrimaryButton(label: t.chNew, onTap: () => showNewChallengeSheet(context))
-          else
-            _note(gc, t.chFull),
+          if (!fit.canAddChallenge) _note(gc, t.chFull),
           if (fit.pastChallenges.isNotEmpty) ...[
-            const SizedBox(height: 22),
+            const SizedBox(height: 14),
             _heading(gc, t.chPast),
             for (final c in fit.pastChallenges) _past(context, gc, c),
           ],
-        ],
+        ]),
+        bar: fit.canAddChallenge ? GoButton(label: t.chNew, onTap: () => showNewChallengeSheet(context)) : null,
       ),
     );
   }
 
-  Widget _heading(GymColors gc, String text) => Padding(
-        padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
-        child: Text(text, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textTertiary)),
+  Widget _top(BuildContext context) {
+    const tone = GroundTone.track;
+    final v = fit.level;
+    final words = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      DisplayScale(
+        child: FitTitle(levelName(v.level),
+            style: AppTheme.f(24, weight: FontWeight.w800, color: tone.text, letterSpacing: -0.4, height: 1.15)),
+      ),
+      const SizedBox(height: 3),
+      Text([levelLeft(v), if (!v.top) levelName(v.level + 1)].join(', '),
+          style: AppTheme.f(14, weight: FontWeight.w600, color: tone.soft, height: 1.3)),
+      const SizedBox(height: 10),
+      LevelBar(share: v.share, height: 12, track: tone.deep),
+    ]);
+    final number = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      Text(t.hmLevel, style: AppTheme.f(14, weight: FontWeight.w600, color: tone.soft, height: 1.2)),
+      DisplayScale(
+        child: Text('${v.level}',
+            style: AppTheme.d(v.level > 9 ? 62 : 76, weight: FontWeight.w800, color: tone.text, letterSpacing: -2, height: 0.95)
+                .copyWith(fontFeatures: kTabular)),
+      ),
+    ]);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        GroundButton(tone: tone, label: titleCase(t.back), icon: PhosphorIconsBold.caretLeft, onTap: () => fit.popRoute()),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Semantics(
+              header: true,
+              child: Text(t.challengesTitle, style: AppTheme.f(18, weight: FontWeight.w700, color: tone.text, height: 1.25))),
+        ),
+      ]),
+      if (fit.showsLevel)
+        MergeSemantics(
+          child: Semantics(
+            button: true,
+            child: Pressable(
+              scale: 0.98,
+              onTap: () => showLevelSheet(context),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Row(children: [number, const SizedBox(width: 18), Expanded(child: words)]),
+              ),
+            ),
+          ),
+        ),
+    ]);
+  }
+
+  Widget _card(GymColors gc, String title, String? right, List<Widget> children) => Container(
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 5),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+            Semantics(
+                header: true, child: Text(title, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3))),
+            if (right != null)
+              Text(right, style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3)),
+          ]),
+          const SizedBox(height: 4),
+          ...children,
+        ]),
       );
 
-  Widget _note(GymColors gc, String text) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-        child: Text(text, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+  Widget _heading(GymColors gc, String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+        child: Semantics(
+            header: true, child: Text(text, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3))),
+      );
+
+  Widget _note(GymColors gc, String text, {double top = 0}) => Padding(
+        padding: EdgeInsets.fromLTRB(4, top, 4, 10),
+        child: Text(text, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
       );
 
   Widget _gold(GymColors gc) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: SoftCard(
+          radius: 20,
           borderColor: gc.brass,
           padding: const EdgeInsets.all(14),
           child: Row(children: [
@@ -86,8 +154,8 @@ class ChallengesScreen extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(t.chGold, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
-                Text(t.chGoldBody, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+                Text(t.chGold, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
+                Text(t.chGoldBody, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
               ]),
             ),
           ]),
@@ -96,26 +164,24 @@ class ChallengesScreen extends StatelessWidget {
 
   Widget _goal(GymColors gc, MonthPlan plan, MonthGoal g) {
     final done = fit.goalDone(plan, g);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: MergeSemantics(
-        child: SoftCard(
-          borderColor: Colors.transparent,
-          padding: const EdgeInsets.all(14),
-          child: Row(children: [
-            Icon(done ? PhosphorIconsFill.checkCircle : PhosphorIconsRegular.circle,
-                size: 22, color: done ? gc.sage : gc.textTertiary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(goalTitle(g), style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
-                const SizedBox(height: 3),
-                Text(goalProgress(plan, g),
-                    style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-                const SizedBox(height: 7),
-                _bar(gc, fit.goalValue(plan, g.kind) / g.target),
+    return MergeSemantics(
+      child: Semantics(
+        checked: done,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 9),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+              Text(goalTitle(g), style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.3)),
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Flexible(
+                  child: Text(goalProgress(plan, g),
+                      style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3)),
+                ),
+                if (done) ...[const SizedBox(width: 6), Icon(PhosphorIconsBold.check, size: 15, color: gc.sage)],
               ]),
-            ),
+            ]),
+            const SizedBox(height: 7),
+            _bar(gc, fit.goalValue(plan, g.kind) / g.target, done: done),
           ]),
         ),
       ),
@@ -127,15 +193,16 @@ class ChallengesScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: SoftCard(
+        radius: 20,
         borderColor: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(challengeName(c), style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+              Text(challengeName(c), style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text)),
               const SizedBox(height: 2),
               Text('$result · ${challengeProgress(c)}',
-                  style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
+                  style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
             ]),
           ),
           _iconAction(gc, PhosphorIconsRegular.shareNetwork, t.chShare,
@@ -153,13 +220,13 @@ void _remove(BuildContext context, OwnChallenge c) {
       icon: PhosphorIconsRegular.x, accent: context.gc.textSecondary, action: t.undo, onTap: back);
 }
 
-Widget _bar(GymColors gc, double value) => ClipRRect(
+Widget _bar(GymColors gc, double value, {bool done = false}) => ClipRRect(
       borderRadius: BorderRadius.circular(100),
       child: LinearProgressIndicator(
         value: value.clamp(0.0, 1.0),
-        minHeight: 5,
-        backgroundColor: gc.text.withValues(alpha: 0.07),
-        valueColor: AlwaysStoppedAnimation<Color>(gc.accent),
+        minHeight: 8,
+        backgroundColor: gc.bgRaised2,
+        valueColor: AlwaysStoppedAnimation<Color>(done ? gc.sage : gc.accent),
       ),
     );
 
@@ -189,18 +256,19 @@ class _Running extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: SoftCard(
+        radius: 20,
         borderColor: Colors.transparent,
         padding: const EdgeInsets.fromLTRB(14, 6, 6, 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Expanded(child: Text(challengeName(c), style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text))),
+            Expanded(child: Text(challengeName(c), style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text))),
             _iconAction(gc, PhosphorIconsRegular.x, t.chRemove, () => _remove(context, c)),
           ]),
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text('${challengeProgress(c)} · ${reached ? t.chDone : t.chDaysLeft(left)}',
-                  style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                  style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
               const SizedBox(height: 7),
               _bar(gc, fit.ownValue(c) / c.target),
               if (c.metric == OwnMetric.habit) ...[
@@ -344,7 +412,7 @@ class _NewChallengeSheetState extends State<NewChallengeSheet> {
           ),
         ),
         const SizedBox(height: 18),
-        PrimaryButton(
+        GoButton(
           label: t.chStart,
           onTap: () {
             fit.addChallenge(_metric, target: _target, days: _days, name: _name.text);
@@ -357,6 +425,6 @@ class _NewChallengeSheetState extends State<NewChallengeSheet> {
 
   Widget _label(GymColors gc, String text) => Padding(
         padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
-        child: Text(text, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.textTertiary)),
+        child: Text(text, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.textSecondary)),
       );
 }

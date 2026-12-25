@@ -4,6 +4,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
+import '../models/levels.dart' show kPointsMission;
 import '../models/missions.dart';
 import '../models/split.dart';
 import '../screens/start_sheet.dart' show showStartSheet;
@@ -14,6 +15,7 @@ import 'exercise_media.dart';
 import 'exercise_preview.dart' show showExercisePreview;
 import 'glass.dart' show showAppSheet;
 import 'liquid_notch.dart' show showNotchToast;
+import 'look/look_icon.dart';
 import 'mission_text.dart';
 import 'mobility_sheet.dart' show showMobilitySheet;
 import 'ui_kit.dart';
@@ -88,7 +90,7 @@ class MissionCard extends StatelessWidget {
               for (final i in shown) MissionRow(week: w, slot: i, mission: w.items[i]),
               if (shown.length < w.items.length)
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 44),
+                  padding: const EdgeInsetsDirectional.only(start: 42),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: LinkButton(t.misMore(w.items.length - shown.length), onTap: fit.goChallenges),
@@ -96,7 +98,7 @@ class MissionCard extends StatelessWidget {
                 ),
               if (_foot(w) case final foot?)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 6),
                   child: Text(foot, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                 ),
             ]),
@@ -134,16 +136,24 @@ class MissionRow extends StatelessWidget {
           onTap: () => showMissionSheet(context, slot),
           child: Container(
             constraints: const BoxConstraints(minHeight: 48),
-            padding: const EdgeInsets.fromLTRB(16, 7, 16, 7),
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
             color: Colors.transparent,
             child: Row(children: [
-              Icon(done ? PhosphorIconsFill.checkCircle : missionIcon(mission.kind),
-                  size: 22, color: done ? gc.sage : gc.accent),
+              SizedBox(
+                width: 28,
+                child: Center(
+                  child: done
+                      ? Icon(PhosphorIconsFill.checkCircle, size: 25, color: gc.sage)
+                      : missionLook(mission.kind) == null
+                          ? Icon(missionIcon(mission.kind), size: 24, color: gc.text)
+                          : LookIcon(missionLook(mission.kind)!, size: 27),
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(missionTitle(mission),
-                      style: AppTheme.f(14, weight: FontWeight.w700, color: done ? gc.textSecondary : gc.text, height: 1.3)),
+                      style: AppTheme.f(16, weight: FontWeight.w700, color: done ? gc.textSecondary : gc.text, height: 1.25)),
                   if (line.isNotEmpty) const SizedBox(height: 4),
                   if (line.isNotEmpty) Row(children: [
                     if (!waits && !done && mission.target > 1) ...[
@@ -153,8 +163,8 @@ class MissionRow extends StatelessWidget {
                           borderRadius: BorderRadius.circular(100),
                           child: LinearProgressIndicator(
                             value: value.clamp(0.0, 1.0),
-                            minHeight: 4,
-                            backgroundColor: gc.text.withValues(alpha: 0.09),
+                            minHeight: 7,
+                            backgroundColor: gc.bgRaised2,
                             valueColor: AlwaysStoppedAnimation<Color>(gc.accent),
                           ),
                         ),
@@ -164,12 +174,18 @@ class MissionRow extends StatelessWidget {
                     Expanded(
                       child: Text(
                         line,
-                        style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3),
+                        style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3),
                       ),
                     ),
                   ]),
                 ]),
               ),
+              if (tier && fit.showsLevel) ...[
+                const SizedBox(width: 8),
+                Text('+$kPointsMission',
+                    semanticsLabel: t.hmPoints(kPointsMission),
+                    style: AppTheme.f(15, weight: FontWeight.w700, color: done ? gc.sage : gc.textSecondary)),
+              ],
             ]),
           ),
         ),
@@ -188,10 +204,24 @@ class MissionSection extends StatelessWidget {
     if (w == null) return _note(gc, t.misEmpty);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SoftCard(
+        radius: 20,
         borderColor: Colors.transparent,
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.only(top: 13, bottom: 5),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (final (i, m) in w.items.indexed) MissionRow(week: w, slot: i, mission: m, tier: true),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+              Semantics(
+                  header: true,
+                  child: Text(t.misTitle, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3))),
+              Text(t.misDone(w.doneCount, w.items.length),
+                  style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3)),
+            ]),
+          ),
+          for (final (i, m) in w.items.indexed) ...[
+            if (i > 0) Divider(height: 1, thickness: 1, indent: 14, endIndent: 14, color: gc.border),
+            MissionRow(week: w, slot: i, mission: m, tier: true),
+          ],
         ]),
       ),
       const SizedBox(height: 8),
@@ -206,7 +236,7 @@ class MissionSection extends StatelessWidget {
 
   Widget _note(GymColors gc, String text) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
-        child: Text(text, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+        child: Text(text, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
       );
 }
 

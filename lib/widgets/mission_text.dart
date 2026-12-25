@@ -5,6 +5,7 @@ import '../l10n/l10n.dart';
 import '../models/missions.dart';
 import '../state/fit_state.dart';
 import 'part_hints.dart' show partName;
+import 'look/look_icon.dart';
 
 String missionTitle(Mission m) => switch (m.kind) {
       MissionKind.part => t.misPart(m.target, partName(m.part!)),
@@ -71,4 +72,18 @@ IconData missionIcon(MissionKind kind) => switch (kind) {
       MissionKind.breakfast => PhosphorIconsRegular.coffee,
       MissionKind.meals => PhosphorIconsRegular.forkKnife,
       MissionKind.water => PhosphorIconsRegular.drop,
+    };
+
+LookIconData? missionLook(MissionKind kind) => switch (kind) {
+      MissionKind.part || MissionKind.rep || MissionKind.fresh || MissionKind.back => LookIcons.barbell,
+      MissionKind.run => LookIcons.run,
+      MissionKind.walk => LookIcons.steps,
+      MissionKind.mobility => LookIcons.yogaMat,
+      MissionKind.rest => LookIcons.moon,
+      MissionKind.sleep || MissionKind.sleepLog => LookIcons.bed,
+      MissionKind.mood => LookIcons.mood,
+      MissionKind.sore => LookIcons.recovery,
+      MissionKind.note => LookIcons.journal,
+      MissionKind.protein || MissionKind.breakfast || MissionKind.meals => LookIcons.bowl,
+      MissionKind.water => LookIcons.bottle,
     };

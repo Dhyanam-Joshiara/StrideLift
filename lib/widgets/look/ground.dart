@@ -22,6 +22,7 @@ class Ground extends StatefulWidget {
     this.bar,
     this.sheetPadding,
     this.inset = true,
+    this.cover,
   });
 
   final GroundTone tone;
@@ -35,6 +36,7 @@ class Ground extends StatefulWidget {
   final Widget? bar;
   final EdgeInsetsGeometry? sheetPadding;
   final bool inset;
+  final Widget? cover;
 
   @override
   State<Ground> createState() => _GroundState();
@@ -68,20 +70,24 @@ class _GroundState extends State<Ground> {
     final still = lookStill(context);
     final duration = Duration(milliseconds: still ? 0 : 220);
     final safe = widget.inset ? MediaQuery.paddingOf(context).top : 0.0;
-    final head = AnimatedContainer(
+    final cover = widget.cover;
+    final plain = AnimatedContainer(
       key: _head,
       duration: duration,
-      color: tone.color,
+      color: cover == null ? tone.color : Colors.transparent,
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(side, safe + 12, side, 16),
       child: DefaultTextStyle.merge(style: TextStyle(color: tone.text), child: widget.top),
     );
+    final head = cover == null
+        ? plain
+        : Stack(clipBehavior: Clip.none, children: [Positioned(left: 0, right: 0, top: 0, bottom: -28, child: cover), plain]);
     final bridge = widget.bridge;
     final padding = widget.sheetPadding ?? EdgeInsets.fromLTRB(side, bridge == null ? 18 : 12, side, 24);
     final sheet = bridge == null
         ? AnimatedContainer(
             duration: duration,
-            color: tone.color,
+            color: cover == null ? tone.color : Colors.transparent,
             child: Container(
               width: double.infinity,
               padding: padding,

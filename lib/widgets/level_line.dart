@@ -66,12 +66,30 @@ class _RingPainter extends CustomPainter {
 
 String _left(LevelView v) => v.top ? t.lvTop : t.lvLeft(v.left, v.level + 1);
 
+class LevelBar extends StatelessWidget {
+  const LevelBar({super.key, required this.share, this.height = 10, this.track = const Color(0x40FFFFFF)});
+
+  final double share;
+  final double height;
+  final Color track;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(height),
+          child: LinearProgressIndicator(
+              value: share.clamp(0.0, 1.0), minHeight: height, backgroundColor: track, color: kBib, borderRadius: BorderRadius.circular(height)),
+        ),
+      );
+}
+
+String levelLeft(LevelView v) => _left(v);
+
 class LevelLine extends StatelessWidget {
   const LevelLine({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final gc = context.gc;
     final v = fit.level;
     return MergeSemantics(
       child: Semantics(
@@ -80,22 +98,22 @@ class LevelLine extends StatelessWidget {
           scale: 0.98,
           onTap: () => showLevelSheet(context),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 60),
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-            color: Colors.transparent,
-            child: Row(children: [
-              ExcludeSemantics(child: LevelRing(view: v)),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(t.lvUp(v.level, levelName(v.level)),
-                      style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text, height: 1.25)),
-                  const SizedBox(height: 2),
-                  Text(_left(v), style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-                ]),
-              ),
-              const SizedBox(width: 8),
-              Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textSecondary),
+            padding: const EdgeInsets.fromLTRB(14, 11, 14, 12),
+            decoration: BoxDecoration(color: kTrackDeep, borderRadius: BorderRadius.circular(20)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                Expanded(
+                  child: Text(t.lvUp(v.level, levelName(v.level)),
+                      style: AppTheme.f(17, weight: FontWeight.w700, color: Colors.white, height: 1.25)),
+                ),
+                const SizedBox(width: 8),
+                const Icon(PhosphorIconsBold.caretRight, size: 14, color: Colors.white),
+              ]),
+              const SizedBox(height: 9),
+              LevelBar(share: v.share),
+              const SizedBox(height: 9),
+              Text(v.top ? _left(v) : '${_left(v)}. ${t.hmLevelWhy}',
+                  style: AppTheme.f(14, weight: FontWeight.w500, color: kTrackSoft, height: 1.35)),
             ]),
           ),
         ),

@@ -18,14 +18,19 @@ class MedalShelf extends StatelessWidget {
 
   final double size;
 
+  static double heightOf(BuildContext context, double size) =>
+      size + 9 + (MediaQuery.textScalerOf(context).scale(13) * 1.2 * 2).ceilToDouble();
+
   @override
   Widget build(BuildContext context) {
-    final order = fit.profileMedals;
+    final day = fit.awards;
+    final order = [...fit.profileMedals]
+      ..sort((a, b) => (day[b.name] ?? DateTime(0)).compareTo(day[a.name] ?? DateTime(0)));
     warmMedalSpins(order);
     return SizedBox(
-      height: size + 32,
+      height: heightOf(context, size),
       child: LayoutBuilder(builder: (context, box) {
-        final wide = order.length * (size + 12) + (order.length - 1) * 12;
+        final wide = order.length * (size + 20) + (order.length - 1) * 4;
         if (wide <= box.maxWidth) {
           return Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -37,7 +42,7 @@ class MedalShelf extends StatelessWidget {
           key: const PageStorageKey('h-medal_shelf-32'),
           scrollDirection: Axis.horizontal,
           itemCount: order.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          separatorBuilder: (_, _) => const SizedBox(width: 4),
           itemBuilder: (_, i) => _slot(context, order[i]),
         );
       }),
@@ -55,7 +60,7 @@ class MedalShelf extends StatelessWidget {
         button: true,
         label: awardName(id),
         child: SizedBox(
-          width: size + 12,
+          width: size + 20,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -87,8 +92,8 @@ class MedalShelf extends StatelessWidget {
                     maxLines: 2,
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(9.5,
-                        weight: FontWeight.w600, color: context.gc.textSecondary, height: 1.15),
+                    style: AppTheme.f(13,
+                        weight: FontWeight.w600, color: context.gc.text, height: 1.2),
                   ),
                 ),
               ],
