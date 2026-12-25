@@ -16635,6 +16635,879 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get rcStation => 'Station';
+
+  @override
+  String get rcMixName => 'Run and stations';
+
+  @override
+  String get rcFitnessRace => 'Fitness race';
+
+  @override
+  String rcHoursRange(String low, String high) {
+    return '$low to $high h';
+  }
+
+  @override
+  String get rcOpenQuestion => 'One question above is still open';
+
+  @override
+  String rcLeftMetres(String n) {
+    return '$n m to go';
+  }
+
+  @override
+  String rcAboutKm(String distance) {
+    return 'about $distance at your usual pace';
+  }
+
+  @override
+  String rcDayMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get rcShow => 'Show';
+
+  @override
+  String get rcHide => 'Hide';
+
+  @override
+  String rcFirstWeekSoon(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get rcDaysTitle => 'Your days';
+
+  @override
+  String get rcRunAnyway => 'Go for a run anyway';
+
+  @override
+  String get rcLater => 'This day is still to come. You can look at it, move it or make it easier.';
+
+  @override
+  String get rcLift => 'legs';
+
+  @override
+  String get rcNo => 'No';
+
+  @override
+  String get rcTitle => 'Races';
+
+  @override
+  String get rcTileHint => 'Programmes from a first 5 km to a triathlon';
+
+  @override
+  String get rcAsk => 'What are you training for?';
+
+  @override
+  String get rcLead => 'Each one gets a programme that leaves room for your lifting.';
+
+  @override
+  String get rcNew => 'New to this? Start with 5 km. It begins with one minute of running.';
+
+  @override
+  String get rcRunning => 'Running';
+
+  @override
+  String get rcMore => 'More than running';
+
+  @override
+  String get rcMyRaces => 'My races';
+
+  @override
+  String get rcNotLinked =>
+      'StrideLift is not connected with HYROX or IRONMAN. The names only say which race a programme prepares for.';
+
+  @override
+  String rcRowFirst(int weeks) {
+    return '$weeks weeks, from zero';
+  }
+
+  @override
+  String rcRowFrom(int weeks, String distance) {
+    return '$weeks weeks, from $distance';
+  }
+
+  @override
+  String rcRowRange(int low, int high, String what) {
+    return '$low to $high weeks, $what';
+  }
+
+  @override
+  String get rcStations => 'For Hyrox races';
+
+  @override
+  String get rcSprint => 'Triathlon, sprint';
+
+  @override
+  String get rcOlympic => 'Triathlon, olympic';
+
+  @override
+  String get rcHalfTri => 'Triathlon, half';
+
+  @override
+  String get rcFullTri => 'Triathlon, full';
+
+  @override
+  String get rcStationsShort => '8 x 1 km and 8 stations';
+
+  @override
+  String rcTriShort(String swim, String ride, String run) {
+    return '$swim, $ride and $run km';
+  }
+
+  @override
+  String get rcWhatFirst5k =>
+      'Walk and run in turns, until you run 30 minutes in one go. That is close to 5 km for many people.';
+
+  @override
+  String get rcWhatFaster5k =>
+      'For people who can run 5 km and want to be faster. One or two faster runs a week, the rest slow.';
+
+  @override
+  String get rcWhatTenK => '10 km in one go. Mostly slow runs, with one or two faster ones a week.';
+
+  @override
+  String get rcWhatHalf => '21.1 km. The long run grows slowly, with easier weeks in between.';
+
+  @override
+  String get rcWhatMarathon => '42.2 km. It takes a lot of time and patience. Most of the running is slow.';
+
+  @override
+  String get rcWhatStations =>
+      'A fitness race in a hall: 1 km of running, then a station, eight times. The programme mixes running, strength and practice at the stations.';
+
+  @override
+  String get rcWhatSprint => 'Swim 750 m, ride 20 km, run 5 km. A good first triathlon.';
+
+  @override
+  String get rcWhatOlympic => 'Swim 1.5 km, ride 40 km, run 10 km, one after the other.';
+
+  @override
+  String get rcWhatHalfTri => 'Swim 1.9 km, ride 90 km, run 21.1 km. For races like Ironman 70.3.';
+
+  @override
+  String get rcWhatFullTri =>
+      'Swim 3.8 km, ride 180 km, run 42.2 km. For Ironman races. Training takes much of your free time for half a year.';
+
+  @override
+  String rcWeeksN(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: '$weeks weeks', one: '1 week');
+    return '$_temp0';
+  }
+
+  @override
+  String get rcLongestByWeek => 'Longest run by week';
+
+  @override
+  String get rcHoursByWeek => 'Hours by week';
+
+  @override
+  String rcBarsSaid(String title, String first, String top, int week) {
+    return '$title. It starts with $first, the most is $top in week $week.';
+  }
+
+  @override
+  String rcInWeek(String amount, int week) {
+    return '$amount in week $week';
+  }
+
+  @override
+  String rcHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String rcMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get rcAsks => 'What it asks for';
+
+  @override
+  String rcBaseRun(String distance) {
+    return 'A run of $distance';
+  }
+
+  @override
+  String rcBaseTri(String swim, String ride, String run) {
+    return 'Swim $swim, ride $ride, run $run';
+  }
+
+  @override
+  String get rcBaseSprint => 'Swim 100 m without holding on, ride 30 minutes, run 2 km';
+
+  @override
+  String get rcBaseSeen => 'You did that in the last 3 months';
+
+  @override
+  String rcBaseSeenMonth(String distance) {
+    return 'Your longest lately: $distance';
+  }
+
+  @override
+  String get rcBaseSaid => 'You said yes';
+
+  @override
+  String get rcBaseAsk => 'Have you done this in the last 3 months? Different days are fine.';
+
+  @override
+  String rcBaseNoTri(String goal) {
+    return 'Then start with something shorter. $goal is a good next step, and it builds what you need here.';
+  }
+
+  @override
+  String get rcBaseNoSprint =>
+      'Then first take a few swimming lessons, and run and ride easily for some weeks. The first 5 km programme is a good start.';
+
+  @override
+  String get rcBaseNoStations =>
+      'Then first build up to running without stopping. The first 5 km programme is a good start, and this one is waiting for you.';
+
+  @override
+  String get rcNeedShoes => 'Running shoes';
+
+  @override
+  String get rcNeedShoesMore => 'Nothing else. Outside or on a treadmill.';
+
+  @override
+  String get rcNeedTri => 'A bike, a helmet and a pool';
+
+  @override
+  String get rcNeedTriMore => 'Later a try in open water, never alone and only where swimming is allowed.';
+
+  @override
+  String get rcNeedGym => 'A gym';
+
+  @override
+  String get rcNeedGymMore =>
+      'Best with a sled, a ski machine and a rower. For what is missing you get another exercise.';
+
+  @override
+  String rcNeedTime(String low, String high) {
+    return '$low to $high hours a week';
+  }
+
+  @override
+  String rcNeedTimeMore(String usual) {
+    return 'Little at first, about $usual hours on average.';
+  }
+
+  @override
+  String get rcNeedLegs => 'Leg day away from the long day';
+
+  @override
+  String get rcNeedLegsMore => 'The app suggests a day, you decide.';
+
+  @override
+  String get rcTime => 'Time you have';
+
+  @override
+  String get rcTimeLow => 'Less';
+
+  @override
+  String get rcTimeNormal => 'Normal';
+
+  @override
+  String get rcWho => 'This race for me';
+
+  @override
+  String get rcFirstTime => 'First time';
+
+  @override
+  String get rcAgain => 'Done before';
+
+  @override
+  String get rcAlone => 'Alone';
+
+  @override
+  String get rcPair => 'As a pair';
+
+  @override
+  String get rcClass => 'Weights';
+
+  @override
+  String get rcClassWomen => 'Women';
+
+  @override
+  String get rcClassMen => 'Men';
+
+  @override
+  String get rcClassMixed => 'Mixed pair';
+
+  @override
+  String get rcClassWomenPro => 'Women, pro';
+
+  @override
+  String get rcClassMenPro => 'Men, pro';
+
+  @override
+  String rcClassHint(String push, String pull, String carry, String bag, String ball) {
+    return 'In the race: sled $push and $pull kg, 2 x $carry kg to carry, bag $bag kg, ball $ball kg. Training starts lighter.';
+  }
+
+  @override
+  String get rcGym => 'What your gym does not have';
+
+  @override
+  String get rcGymHint => 'Tap what is missing. You get another exercise for it.';
+
+  @override
+  String get rcGymSled => 'Sled';
+
+  @override
+  String get rcGymSki => 'Ski machine';
+
+  @override
+  String get rcGymRow => 'Rower';
+
+  @override
+  String get rcGymBag => 'Sandbag';
+
+  @override
+  String get rcGymBall => 'Wall ball';
+
+  @override
+  String get rcWeeks => 'Weeks';
+
+  @override
+  String get rcDaysWeek => 'Days a week';
+
+  @override
+  String get rcWhichDay => 'What on which day';
+
+  @override
+  String rcTrades(String session) {
+    return 'Trades places with: $session';
+  }
+
+  @override
+  String get rcFree => 'Free';
+
+  @override
+  String rcClose(String a, String b) {
+    return '$a and $b are two hard days in a row. An easier day between them helps your legs.';
+  }
+
+  @override
+  String rcLegs(String legs, String big) {
+    return 'Your leg day on $legs comes right before $big, a long or hard day. Tired legs make it harder than it needs to be.';
+  }
+
+  @override
+  String rcLegsMove(String day) {
+    return 'Move leg day to $day';
+  }
+
+  @override
+  String rcLegsMoved(String day) {
+    return 'Leg day is on $day now';
+  }
+
+  @override
+  String get rcLegsOpen => 'Open My week';
+
+  @override
+  String get rcDoctorTitle => 'First a word with your doctor';
+
+  @override
+  String get rcDoctorAge => 'From 40 on, a check is wise before a programme like this.';
+
+  @override
+  String get rcDoctorHeart =>
+      'You told My plan about a heart condition. Ask your doctor before you train hard.';
+
+  @override
+  String get rcDoctorPregnant =>
+      'In pregnancy this is not the time to start hard training. Your doctor or midwife can tell you what is good for you now.';
+
+  @override
+  String get rcDoctorPause =>
+      'You had a long break. Ask your doctor first if you were ill, and start gently.';
+
+  @override
+  String get rcDoctorOk => 'I asked, and my doctor says yes';
+
+  @override
+  String get rcUnder =>
+      'This programme is for people from 18 years. Until then, 5 km and 10 km are great goals.';
+
+  @override
+  String get rcAdultAsk => 'This programme is for people from 18 years. Are you 18 or older?';
+
+  @override
+  String get rcNoPromise =>
+      'It is a careful plan, not a promise to finish or to reach a time. No coach has checked it.';
+
+  @override
+  String rcStartsLate(int weeks, int week) {
+    return 'Your race is $weeks weeks away, so you join at week $week.';
+  }
+
+  @override
+  String rcStartsOn(String date) {
+    return 'There is plenty of time. The programme starts on $date.';
+  }
+
+  @override
+  String rcStartsMonday(String date) {
+    return 'Your first day is in the week from $date.';
+  }
+
+  @override
+  String rcTooShort(int weeks, String date) {
+    String _temp0 = intl.Intl.pluralLogic(weeks, locale: localeName, other: '$weeks weeks', one: 'One week');
+    return '$_temp0 is too short to get ready safely. A race from $date, or a shorter one, is wiser.';
+  }
+
+  @override
+  String get rcStart => 'Start this programme';
+
+  @override
+  String get rcSwapTitle => 'Change your programme?';
+
+  @override
+  String rcSwapBody(String now) {
+    return 'You are following: $now. It ends when you start this one. Everything you logged stays.';
+  }
+
+  @override
+  String get rcSwapGo => 'Change';
+
+  @override
+  String rcDaysToGo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: 'days to go', one: 'day to go');
+    return '$_temp0';
+  }
+
+  @override
+  String rcOfWeeks(int weeks) {
+    return 'of $weeks';
+  }
+
+  @override
+  String rcWeek(int week) {
+    return 'Week $week';
+  }
+
+  @override
+  String rcWeeksDone(int a, int b) {
+    return 'Weeks $a to $b';
+  }
+
+  @override
+  String rcDone(int done, int all) {
+    return '$done of $all done';
+  }
+
+  @override
+  String rcEasier(int week) {
+    return 'Week $week, easier';
+  }
+
+  @override
+  String rcTop(int week) {
+    return 'Week $week, the top';
+  }
+
+  @override
+  String rcLongest(int minutes) {
+    return 'longest $minutes min';
+  }
+
+  @override
+  String rcAbout(String hours) {
+    return 'about $hours h';
+  }
+
+  @override
+  String get rcRaceDay => 'Race day';
+
+  @override
+  String get rcToday => 'Today';
+
+  @override
+  String get rcNone => 'Nothing planned today';
+
+  @override
+  String get rcAllDone => 'Done for today';
+
+  @override
+  String get rcOpenDay => 'Open the day';
+
+  @override
+  String get rcMenu => 'More';
+
+  @override
+  String get rcEnd => 'End this programme';
+
+  @override
+  String get rcEndBody => 'What you logged stays. Only the planned days go away.';
+
+  @override
+  String get rcOther => 'Choose another programme';
+
+  @override
+  String get rcMissed => 'A missed day just stays open. No need to catch up.';
+
+  @override
+  String get rcSwim => 'Swim';
+
+  @override
+  String get rcRide => 'Ride';
+
+  @override
+  String get rcRun => 'Run';
+
+  @override
+  String get rcStrength => 'Strength';
+
+  @override
+  String get rcStationsWord => 'Stations';
+
+  @override
+  String get rcBrick => 'Ride, then run';
+
+  @override
+  String get rcSwimStrength => 'Swim and strength';
+
+  @override
+  String get rcSwimRun => 'Swim and easy run';
+
+  @override
+  String get rcRunStrength => 'Easy run and strength';
+
+  @override
+  String get rcRunSkill => 'Easy run and station practice';
+
+  @override
+  String get rcMix => 'Run, then station';
+
+  @override
+  String get rcRehearsal => 'Rehearsal, all stations';
+
+  @override
+  String get rcRest => 'Rest, or an easy walk';
+
+  @override
+  String get rcEasySwim => 'Easy swim';
+
+  @override
+  String get rcEasyRide => 'Easy ride';
+
+  @override
+  String rcNameMin(String name, int minutes) {
+    return '$name, $minutes min';
+  }
+
+  @override
+  String get rcFeelEasy => 'Easy: you can still talk in full sentences.';
+
+  @override
+  String get rcFeelSteady => 'Steady: only short sentences.';
+
+  @override
+  String get rcFeelHard => 'Hard: a few words, then you need air.';
+
+  @override
+  String get rcSwimSkill =>
+      'Easy lengths with breaks. Work on one thing: a long body, breathing out in the water, or a calm pull.';
+
+  @override
+  String get rcSwimLong => 'One longer swim, as calm as you can. Rest at the wall whenever you need it.';
+
+  @override
+  String get rcRidePlain => 'Easy gears, quick and light legs.';
+
+  @override
+  String get rcRideBlocks =>
+      '10 easy minutes, then 3 blocks at a steady effort with a few easy minutes between them, then easy home.';
+
+  @override
+  String get rcRideLong => 'Calm all the way. Drink early, before you are thirsty.';
+
+  @override
+  String get rcRunAfter =>
+      'Change your shoes and start right after the ride. Heavy legs are normal and get better after some minutes.';
+
+  @override
+  String get rcStrengthText =>
+      'The app puts exercises for the whole body together. Stop every set while 2 or 3 more reps would still go.';
+
+  @override
+  String get rcStrengthOwn => 'Your own lifting day counts too.';
+
+  @override
+  String rcMixText(int rounds, String meters) {
+    return '$rounds rounds, each $meters of running and then a station.';
+  }
+
+  @override
+  String get rcSkillText => 'No clock. Try the movement with a light weight until it feels tidy.';
+
+  @override
+  String get rcDress => 'A rehearsal: use the shoes, clothes and food you plan for the race.';
+
+  @override
+  String get rcFuel =>
+      'On long days take water and something small to eat, and find out what your stomach likes.';
+
+  @override
+  String get rcHeat => 'When it is hot, go early or late, drink more and slow down.';
+
+  @override
+  String get rcWater => 'Open water: never alone, only where swimming is allowed, with a bright cap.';
+
+  @override
+  String get rcStartRide => 'Start the ride';
+
+  @override
+  String get rcStartRun => 'Start the run';
+
+  @override
+  String get rcStartStrength => 'Start strength';
+
+  @override
+  String get rcStartStations => 'Start the session';
+
+  @override
+  String get rcLogSwim => 'Log the swim';
+
+  @override
+  String get rcLogRide => 'Log the ride';
+
+  @override
+  String get rcLogRun => 'Log the run';
+
+  @override
+  String get rcMove => 'Move to another day';
+
+  @override
+  String get rcMoveTitle => 'Which day suits you?';
+
+  @override
+  String rcMovedTo(String day) {
+    return 'Moved to $day';
+  }
+
+  @override
+  String get rcMakeEasier => 'Make this day easier';
+
+  @override
+  String get rcMakeRest => 'Leave it out';
+
+  @override
+  String get rcEaseUndo => 'Back to the plan';
+
+  @override
+  String get rcEased => 'Made easier';
+
+  @override
+  String get rcEaseSick => 'You feel ill';
+
+  @override
+  String get rcEaseSickBody => 'Rest comes first. The programme waits.';
+
+  @override
+  String get rcEasePain => 'You noted pain';
+
+  @override
+  String get rcEasePainBody =>
+      'Do not train into pain. Rest, and let a doctor or physiotherapist look at it if it stays.';
+
+  @override
+  String get rcEaseTired => 'Take it easier today?';
+
+  @override
+  String rcEaseTiredBody(String session) {
+    return 'Sleep, mood or your muscles say so. How about: $session?';
+  }
+
+  @override
+  String get rcEaseTake => 'Take the easier one';
+
+  @override
+  String get rcEaseRest => 'Rest today';
+
+  @override
+  String get rcEaseKeep => 'Keep the plan';
+
+  @override
+  String get rcFinished => 'You finished the programme';
+
+  @override
+  String get rcFinishedBody => 'Take one or two easy weeks. Then choose what comes next.';
+
+  @override
+  String get rcWhere => 'Where do you run?';
+
+  @override
+  String get rcOutside => 'Outside';
+
+  @override
+  String get rcOutsideHint => 'GPS ends each run by itself';
+
+  @override
+  String get rcInside => 'Inside';
+
+  @override
+  String get rcInsideHint => 'Treadmill or hall. You tap when the distance is done';
+
+  @override
+  String rcStationOf(int n, int all) {
+    return 'Station $n of $all';
+  }
+
+  @override
+  String rcRunOf(int n, int all) {
+    return 'Run $n of $all';
+  }
+
+  @override
+  String get rcTotal => 'Total';
+
+  @override
+  String rcRunDone(String next) {
+    return 'Run done, $next';
+  }
+
+  @override
+  String rcStationDoneRun(String distance) {
+    return 'Station done, run $distance';
+  }
+
+  @override
+  String rcPartDoneNext(String next) {
+    return 'Done, next: $next';
+  }
+
+  @override
+  String get rcLastDone => 'Done, finish';
+
+  @override
+  String get rcThenStation => 'then a station';
+
+  @override
+  String rcNotHere(String station) {
+    return 'No $station here?';
+  }
+
+  @override
+  String get rcNotHereTitle => 'Another exercise';
+
+  @override
+  String get rcNotHereBody => 'Pick what works for you. The clock keeps running.';
+
+  @override
+  String get rcAsPlanned => 'As planned';
+
+  @override
+  String get rcUndo => 'Undo';
+
+  @override
+  String get rcSkip => 'Skip this part';
+
+  @override
+  String get rcWeight => 'Change the weight';
+
+  @override
+  String get rcFinishNow => 'Finish now';
+
+  @override
+  String get rcFinishNowBody => 'What you did so far is saved.';
+
+  @override
+  String get rcThrow => 'Throw away';
+
+  @override
+  String get rcThrowTitle => 'Throw this session away?';
+
+  @override
+  String get rcThrowBody => 'Nothing of it is saved.';
+
+  @override
+  String get rcNow => 'now';
+
+  @override
+  String get rcAllRounds => 'All rounds';
+
+  @override
+  String get rcFewRounds => 'Only this round and the next';
+
+  @override
+  String rcSaidRun(String distance) {
+    return 'Now run $distance.';
+  }
+
+  @override
+  String rcSaidStation(String station, String amount) {
+    return 'Now $station, $amount.';
+  }
+
+  @override
+  String get rcSaidEnd => 'That was the last part. Well done.';
+
+  @override
+  String get rcPartsTitle => 'Part by part';
+
+  @override
+  String get rcFastest => 'fastest';
+
+  @override
+  String rcAmountMetres(String n) {
+    return '$n m';
+  }
+
+  @override
+  String rcAmountTimes(int n) {
+    return '$n times';
+  }
+
+  @override
+  String get rcSki => 'Ski machine';
+
+  @override
+  String get rcSledPush => 'Sled push';
+
+  @override
+  String get rcSledPull => 'Sled pull';
+
+  @override
+  String get rcBurpee => 'Burpee jumps';
+
+  @override
+  String get rcRower => 'Rower';
+
+  @override
+  String get rcCarry => 'Farmers carry';
+
+  @override
+  String get rcLunge => 'Bag lunges';
+
+  @override
+  String get rcWallBall => 'Wall balls';
+
+  @override
+  String get rcTryRace => 'Try the whole race';
+
+  @override
+  String get rcTryRaceHint => '8 x 1 km and all 8 stations, on a day you choose';
+
+  @override
+  String get rcHelpQ => 'How do I train for a 5 km, a marathon, a Hyrox race or a triathlon?';
+
+  @override
+  String rcHelpA(String races) {
+    return 'Open “$races” on Home, on the run page or in My week. Pick a race and say how much time you have and on which days. You get a programme week by week, can move days, make a day easier, and keep lifting next to it.';
+  }
+
+  @override
+  String get rcFaster5k => 'A faster 5 km';
+
+  @override
   String get sleepRatedBad => 'Bad';
 
   @override
