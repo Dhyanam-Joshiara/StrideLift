@@ -470,6 +470,438 @@ abstract class AppLocalizations {
   /// **'SET DONE'**
   String get setDone;
 
+  /// No description provided for @lwRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get lwRest;
+
+  /// No description provided for @lwYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get lwYourTurn;
+
+  /// No description provided for @lwSetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n} done'**
+  String lwSetDone(int n);
+
+  /// No description provided for @lwWarmDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up done'**
+  String get lwWarmDone;
+
+  /// No description provided for @lwWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up'**
+  String get lwWarm;
+
+  /// No description provided for @lwSideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n}, first side done'**
+  String lwSideDone(int n);
+
+  /// No description provided for @lwHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'First side done'**
+  String get lwHalf;
+
+  /// No description provided for @lwReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} rep} other{{n} reps}}'**
+  String lwReps(int n);
+
+  /// No description provided for @lwSides.
+  ///
+  /// In en, this message translates to:
+  /// **'{l} left, {r} right'**
+  String lwSides(int l, int r);
+
+  /// No description provided for @lwWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} with {weight}'**
+  String lwWith(String what, String weight);
+
+  /// No description provided for @lwIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{far} in {time}'**
+  String lwIn(String far, String time);
+
+  /// No description provided for @lwUnitReps.
+  ///
+  /// In en, this message translates to:
+  /// **'reps'**
+  String get lwUnitReps;
+
+  /// No description provided for @lwUnitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get lwUnitLeft;
+
+  /// No description provided for @lwUnitRight.
+  ///
+  /// In en, this message translates to:
+  /// **'right'**
+  String get lwUnitRight;
+
+  /// No description provided for @lwUnitTime.
+  ///
+  /// In en, this message translates to:
+  /// **'time'**
+  String get lwUnitTime;
+
+  /// No description provided for @lwUnitSide.
+  ///
+  /// In en, this message translates to:
+  /// **'each side'**
+  String get lwUnitSide;
+
+  /// No description provided for @lwGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {reps} reps'**
+  String lwGoal(String reps);
+
+  /// No description provided for @lwSetsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'sets done'**
+  String get lwSetsDone;
+
+  /// No description provided for @lwShowSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the sets again'**
+  String get lwShowSets;
+
+  /// No description provided for @lwOpenSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this set'**
+  String get lwOpenSet;
+
+  /// No description provided for @lwPickSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Do this set next'**
+  String get lwPickSet;
+
+  /// No description provided for @lwNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get lwNotYet;
+
+  /// No description provided for @lwFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get lwFold;
+
+  /// No description provided for @lwAddSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add set'**
+  String get lwAddSet;
+
+  /// No description provided for @lwWarmSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up sets'**
+  String get lwWarmSets;
+
+  /// No description provided for @lwHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How to, swap'**
+  String get lwHow;
+
+  /// No description provided for @lwMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more'**
+  String lwMore(int n);
+
+  /// No description provided for @lwMoreHints.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} more hint} other{{n} more hints}}'**
+  String lwMoreHints(int n);
+
+  /// No description provided for @lwFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish workout'**
+  String get lwFinish;
+
+  /// No description provided for @lwAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get lwAllDone;
+
+  /// No description provided for @lwAllDoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every set is ticked'**
+  String get lwAllDoneSub;
+
+  /// No description provided for @lwNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get lwNext;
+
+  /// No description provided for @lwPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get lwPause;
+
+  /// No description provided for @lwGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get lwGoOn;
+
+  /// No description provided for @lwLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time {set}'**
+  String lwLast(String set);
+
+  /// No description provided for @lwResting.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest, {time} left'**
+  String lwResting(String time);
+
+  /// No description provided for @lwPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pinned note'**
+  String get lwPinned;
+
+  /// No description provided for @lwSetsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} sets'**
+  String lwSetsOf(int done, int total);
+
+  /// No description provided for @lwPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim for {next}'**
+  String lwPlan(String next);
+
+  /// No description provided for @lwHowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'How to, more'**
+  String get lwHowMore;
+
+  /// No description provided for @lwDoneYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, your'**
+  String get lwDoneYour;
+
+  /// No description provided for @lwWorkoutWord.
+  ///
+  /// In en, this message translates to:
+  /// **'workout'**
+  String get lwWorkoutWord;
+
+  /// No description provided for @lwLogYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged, your'**
+  String get lwLogYour;
+
+  /// No description provided for @lwTime.
+  ///
+  /// In en, this message translates to:
+  /// **'time'**
+  String get lwTime;
+
+  /// No description provided for @lwSets.
+  ///
+  /// In en, this message translates to:
+  /// **'sets'**
+  String get lwSets;
+
+  /// No description provided for @lwLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'lifted'**
+  String get lwLifted;
+
+  /// No description provided for @lwExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'exercises'**
+  String get lwExercises;
+
+  /// No description provided for @lwWorked.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked: {muscles}'**
+  String lwWorked(String muscles);
+
+  /// No description provided for @lwHard.
+  ///
+  /// In en, this message translates to:
+  /// **'How hard was it?'**
+  String get lwHard;
+
+  /// No description provided for @lwRecordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get lwRecordNew;
+
+  /// No description provided for @lwAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {n} more'**
+  String lwAndMore(int n);
+
+  /// No description provided for @lwAddPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get lwAddPhotos;
+
+  /// No description provided for @lwSaveRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save routine'**
+  String get lwSaveRoutine;
+
+  /// No description provided for @lwSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get lwSaveChanges;
+
+  /// No description provided for @lwSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See or change every set'**
+  String get lwSeeAll;
+
+  /// No description provided for @lwFirstMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first time. This is the mark to beat.'**
+  String get lwFirstMark;
+
+  /// No description provided for @exPartsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts of the {muscle}'**
+  String exPartsOf(String muscle);
+
+  /// No description provided for @exMostOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{a, plural, one{{a} of {b} works most} other{{a} of {b} work most}}'**
+  String exMostOf(int a, int b);
+
+  /// No description provided for @exMost.
+  ///
+  /// In en, this message translates to:
+  /// **'works most'**
+  String get exMost;
+
+  /// No description provided for @exHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'helps'**
+  String get exHelps;
+
+  /// No description provided for @exNone.
+  ///
+  /// In en, this message translates to:
+  /// **'little or no work'**
+  String get exNone;
+
+  /// No description provided for @exMoreParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all parts'**
+  String get exMoreParts;
+
+  /// No description provided for @exFewerParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get exFewerParts;
+
+  /// No description provided for @exChangeMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the muscles'**
+  String get exChangeMuscles;
+
+  /// No description provided for @exOneRep.
+  ///
+  /// In en, this message translates to:
+  /// **'Best for one rep'**
+  String get exOneRep;
+
+  /// No description provided for @exOurEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'our estimate'**
+  String get exOurEstimate;
+
+  /// No description provided for @exStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with this exercise'**
+  String get exStart;
+
+  /// No description provided for @exAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this workout'**
+  String get exAdd;
+
+  /// No description provided for @exBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the workout'**
+  String get exBack;
+
+  /// No description provided for @exRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get exRoutines;
+
+  /// No description provided for @exTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} workout} other{{n} workouts}} since {day}'**
+  String exTimes(int n, String day);
+
+  /// No description provided for @trainMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles'**
+  String get trainMuscles;
+
   /// No description provided for @nextExercise.
   ///
   /// In en, this message translates to:
@@ -36497,7 +36929,7 @@ abstract class AppLocalizations {
   /// No description provided for @recClose.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, one{{n} more rep} other{{n} more reps}} would be a record at this weight'**
+  /// **'{n, plural, one{{n} more rep} other{{n} more reps}} would be a record here'**
   String recClose(int n);
 
   /// No description provided for @trendUpSet.

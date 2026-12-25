@@ -189,6 +189,267 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setDone => 'SATZ ERLEDIGT';
 
   @override
+  String get lwRest => 'Rest';
+
+  @override
+  String get lwYourTurn => 'Your turn';
+
+  @override
+  String lwSetDone(int n) {
+    return 'Set $n done';
+  }
+
+  @override
+  String get lwWarmDone => 'Warm-up done';
+
+  @override
+  String get lwWarm => 'Warm-up';
+
+  @override
+  String lwSideDone(int n) {
+    return 'Set $n, first side done';
+  }
+
+  @override
+  String get lwHalf => 'First side done';
+
+  @override
+  String lwReps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n reps', one: '$n rep');
+    return '$_temp0';
+  }
+
+  @override
+  String lwSides(int l, int r) {
+    return '$l left, $r right';
+  }
+
+  @override
+  String lwWith(String what, String weight) {
+    return '$what with $weight';
+  }
+
+  @override
+  String lwIn(String far, String time) {
+    return '$far in $time';
+  }
+
+  @override
+  String get lwUnitReps => 'reps';
+
+  @override
+  String get lwUnitLeft => 'left';
+
+  @override
+  String get lwUnitRight => 'right';
+
+  @override
+  String get lwUnitTime => 'time';
+
+  @override
+  String get lwUnitSide => 'each side';
+
+  @override
+  String lwGoal(String reps) {
+    return 'Goal: $reps reps';
+  }
+
+  @override
+  String get lwSetsDone => 'sets done';
+
+  @override
+  String get lwShowSets => 'Show the sets again';
+
+  @override
+  String get lwOpenSet => 'Change this set';
+
+  @override
+  String get lwPickSet => 'Do this set next';
+
+  @override
+  String get lwNotYet => 'Not done yet';
+
+  @override
+  String get lwFold => 'Close';
+
+  @override
+  String get lwAddSet => 'Add set';
+
+  @override
+  String get lwWarmSets => 'Warm-up sets';
+
+  @override
+  String get lwHow => 'How to, swap';
+
+  @override
+  String lwMore(int n) {
+    return '$n more';
+  }
+
+  @override
+  String lwMoreHints(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more hints', one: '$n more hint');
+    return '$_temp0';
+  }
+
+  @override
+  String get lwFinish => 'Finish workout';
+
+  @override
+  String get lwAllDone => 'All done';
+
+  @override
+  String get lwAllDoneSub => 'Every set is ticked';
+
+  @override
+  String get lwNext => 'Next';
+
+  @override
+  String get lwPause => 'Pause';
+
+  @override
+  String get lwGoOn => 'Go on';
+
+  @override
+  String lwLast(String set) {
+    return 'Last time $set';
+  }
+
+  @override
+  String lwResting(String time) {
+    return 'Rest, $time left';
+  }
+
+  @override
+  String get lwPinned => 'Your pinned note';
+
+  @override
+  String lwSetsOf(int done, int total) {
+    return '$done of $total sets';
+  }
+
+  @override
+  String lwPlan(String next) {
+    return 'Aim for $next';
+  }
+
+  @override
+  String get lwHowMore => 'How to, more';
+
+  @override
+  String get lwDoneYour => 'Done, your';
+
+  @override
+  String get lwWorkoutWord => 'workout';
+
+  @override
+  String get lwLogYour => 'Logged, your';
+
+  @override
+  String get lwTime => 'time';
+
+  @override
+  String get lwSets => 'sets';
+
+  @override
+  String get lwLifted => 'lifted';
+
+  @override
+  String get lwExercises => 'exercises';
+
+  @override
+  String lwWorked(String muscles) {
+    return 'Worked: $muscles';
+  }
+
+  @override
+  String get lwHard => 'How hard was it?';
+
+  @override
+  String get lwRecordNew => 'New record';
+
+  @override
+  String lwAndMore(int n) {
+    return 'and $n more';
+  }
+
+  @override
+  String get lwAddPhotos => 'Add photos';
+
+  @override
+  String get lwSaveRoutine => 'Save routine';
+
+  @override
+  String get lwSaveChanges => 'Save changes';
+
+  @override
+  String get lwSeeAll => 'See or change every set';
+
+  @override
+  String get lwFirstMark => 'Your first time. This is the mark to beat.';
+
+  @override
+  String exPartsOf(String muscle) {
+    return 'Parts of the $muscle';
+  }
+
+  @override
+  String exMostOf(int a, int b) {
+    String _temp0 = intl.Intl.pluralLogic(
+      a,
+      locale: localeName,
+      other: '$a of $b work most',
+      one: '$a of $b works most',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exMost => 'works most';
+
+  @override
+  String get exHelps => 'helps';
+
+  @override
+  String get exNone => 'little or no work';
+
+  @override
+  String get exMoreParts => 'Show all parts';
+
+  @override
+  String get exFewerParts => 'Show fewer';
+
+  @override
+  String get exChangeMuscles => 'Change the muscles';
+
+  @override
+  String get exOneRep => 'Best for one rep';
+
+  @override
+  String get exOurEstimate => 'our estimate';
+
+  @override
+  String get exStart => 'Start with this exercise';
+
+  @override
+  String get exAdd => 'Add to this workout';
+
+  @override
+  String get exBack => 'Back to the workout';
+
+  @override
+  String get exRoutines => 'Routines';
+
+  @override
+  String exTimes(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n workouts', one: '$n workout');
+    return '$_temp0 since $day';
+  }
+
+  @override
+  String get trainMuscles => 'Muscles';
+
+  @override
   String get nextExercise => 'NÄCHSTE ÜBUNG';
 
   @override
@@ -21664,7 +21925,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String recClose(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n more reps', one: '$n more rep');
-    return '$_temp0 would be a record at this weight';
+    return '$_temp0 would be a record here';
   }
 
   @override

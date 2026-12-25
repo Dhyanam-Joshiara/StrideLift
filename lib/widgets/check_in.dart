@@ -27,8 +27,8 @@ class CheckInCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t.checkInTitle.toUpperCase(),
-          style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+      Text(sentenceCase(t.checkInTitle),
+          style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
       const SizedBox(height: 12),
       for (final (sleep, label, value) in [
         (true, t.checkInSleep, session.sleep),
@@ -44,7 +44,7 @@ class CheckInCard extends StatelessWidget {
       ],
     ]);
     if (flat) return body;
-    return SoftCard(radius: 16, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);
+    return SoftCard(radius: 20, borderColor: Colors.transparent, padding: const EdgeInsets.fromLTRB(14, 13, 14, 13), child: body);
   }
 }
 
@@ -155,17 +155,18 @@ class StarIcon extends StatelessWidget {
 }
 
 class SessionFeelCard extends StatelessWidget {
-  const SessionFeelCard(this.session, {super.key, this.flat = false});
+  const SessionFeelCard(this.session, {super.key, this.flat = false, this.effort = true});
   final LoggedSession session;
   final bool flat;
+  final bool effort;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final stars = session.stars;
     final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t.feelTitle.toUpperCase(),
-          style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+      Text(sentenceCase(t.feelTitle),
+          style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
       const SizedBox(height: 10),
       Row(children: [
         for (var i = 1; i <= 5; i++)
@@ -203,8 +204,8 @@ class SessionFeelCard extends StatelessWidget {
         Text(stars == null ? t.checkInSkip : '${starsText(stars)} · ${checkInWord(stars.floor().clamp(1, 5))}',
             style: AppTheme.f(12, weight: FontWeight.w600, color: stars == null ? gc.textTertiary : gc.accent)),
       ]),
-      const SizedBox(height: 12),
-      CheckInRow(
+      if (effort) const SizedBox(height: 12),
+      if (effort) CheckInRow(
         icon: PhosphorIconsRegular.heartbeat,
         label: t.feelStrain,
         value: session.strain,
@@ -214,6 +215,6 @@ class SessionFeelCard extends StatelessWidget {
       ),
     ]);
     if (flat) return body;
-    return SoftCard(radius: 16, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), child: body);
+    return SoftCard(radius: 20, borderColor: Colors.transparent, padding: const EdgeInsets.fromLTRB(14, 13, 14, 13), child: body);
   }
 }

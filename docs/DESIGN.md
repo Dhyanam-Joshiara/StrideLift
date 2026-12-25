@@ -77,3 +77,26 @@ A font has one colour for each letter, so every icon would need two letters on t
 | Big bag of rice | 25 kg | A usual size in Indian shops and markets, seen in shop listings. There is no rule behind it |
 
 Under 800 kg you see bags of rice, from 800 kg on auto-rickshaws. One picture stands for 1, 5, 10, 50 or more, so there are never more than twelve. From 100 on the count is rounded. It says "about as heavy as", because it is a picture and not a measurement.
+
+## The workout (`lib/widgets/workout/`, `lib/screens/session_screen.dart`)
+
+One question decides here: what does a tired person with sweaty hands need at this moment?
+
+| File | What is in it |
+|---|---|
+| `workout_ground.dart` | The red top: leave, time, pause, menu, Finish, the strip, the name, the rest clock, "Your turn", the clock of a hold, start and length of a past workout |
+| `workout_lanes.dart` | The sets as lanes with everything a set can do |
+| `workout_hints.dart` | The one hint row |
+| `set_sheet.dart` | Kind, own rest, note, copy, delete, lighter part |
+| `set_words.dart` | "8 reps with 40 kg", the number of a set, and which lane is chosen or open |
+
+- **The main button** stays in one place and says which set it ticks. For 0.8 seconds after any tick it does nothing, so a double tap cannot tick the next set.
+- **Done sets are one line.** Tap one to change it or to take the tick away. Tap a set to come to do it next. The three dots under the number open everything else, so do a long press and the swipes.
+- **Folding.** When the done sets do not fit, they become one lane, "6 sets done". The current set stays in sight. Tap the lane to see them all.
+- **Steppers** stand side by side only when the longest number of the exercise fits. This is decided for the whole exercise, so a button never moves away under the finger.
+- **One hint at a time:** pain, exercises left from last time, weight hint, muscle part, your progression rule, first time, notes, the hint you already used. The rest waits behind "+1".
+- **Finish** is in the head. On the smallest phone with large text it is the first row of the menu. It is also at the end of the page, and the main button says it after the last set.
+- **Scrolling:** the head stays, and shows the rest when the big clock is out of sight.
+- **List layout** and past workouts have a circle for every set.
+
+The finish page and a lift from the history use `lib/widgets/lift_done.dart`. The number is the count of all workouts and runs up to that day. The figure is the one from the profile, yellow for the main muscles and pale for the helpers.

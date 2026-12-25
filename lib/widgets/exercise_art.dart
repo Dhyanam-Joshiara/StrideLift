@@ -112,8 +112,10 @@ class ExerciseArt extends StatefulWidget {
     this.bordered = true,
     this.loops,
     this.icon,
+    this.ink,
   });
 
+  final Color? ink;
   final String slug;
   final IconData? icon;
   final double height;
@@ -203,7 +205,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       final c = _c!;
       child = RepaintBoundary(
         child: CustomPaint(
-          painter: _ArtPainter(art, gc.text, c),
+          painter: _ArtPainter(art, widget.ink ?? gc.text, c),
           size: Size.infinite,
         ),
       );
@@ -212,13 +214,14 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
         final size = box.biggest;
         if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
         return RawImage(
-          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), gc.text).clone(),
+          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), widget.ink ?? gc.text).clone(),
           width: size.width,
           height: size.height,
         );
       });
     }
 
+    if (widget.ink != null) return SizedBox(height: widget.height, child: art == null && !_failed && widget.slug.isNotEmpty ? null : child);
     return Container(
       height: widget.height,
       decoration: BoxDecoration(
@@ -233,7 +236,8 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
 
   Widget _fallback(GymColors gc, double height) => Center(
         child: Icon(widget.icon ?? PhosphorIconsRegular.barbell,
-            size: height * (widget.icon == null ? 0.32 : 0.4), color: widget.icon == null ? gc.textTertiary : gc.textSecondary),
+            size: height * (widget.icon == null ? 0.32 : 0.4),
+            color: widget.ink ?? (widget.icon == null ? gc.textTertiary : gc.textSecondary)),
       );
 }
 

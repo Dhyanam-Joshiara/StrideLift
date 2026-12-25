@@ -113,10 +113,8 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   static const _blurTop = {
     'home',
-    'session',
     'about',
     'ai-plan',
-    'exercise-detail',
     'measures',
     'routines',
     'tools',

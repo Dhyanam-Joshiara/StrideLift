@@ -1465,8 +1465,16 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return false;
   }
 
+  static const tickGuard = Duration(milliseconds: 800);
+  DateTime? _tickedAt;
+
+  bool get justTicked {
+    final at = _tickedAt;
+    return at != null && tapNow().difference(at).abs() < tickGuard;
+  }
+
   void tapMain(VoidCallback action) {
-    if (!_tapTwice('main')) action();
+    if (!justTicked && !_tapTwice('main')) action();
   }
 
   void tapSet(int exIdx, int setIdx) {
@@ -1567,6 +1575,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
     st.half = false;
     st.done = !st.done;
+    _tickedAt = st.done ? tapNow() : null;
     if (st.done) {
       session!
         ..lastDoneAt = DateTime.now()
@@ -1619,11 +1628,19 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return setIdx >= 0 && setIdx < last.length ? last[setIdx] : null;
   }
 
+  LoggedSet? previousFor(int exIdx, int setIdx) {
+    final ex = session?.exercises.elementAtOrNull(exIdx);
+    if (ex == null || setIdx < 0 || setIdx >= ex.sets.length) return null;
+    final works = ex.sets[setIdx].counts;
+    final at = ex.sets.take(setIdx).where((x) => x.counts == works).length;
+    return lastSetsFor(ex.id, nthInSession(ex)).where((x) => x.counts == works).elementAtOrNull(at);
+  }
+
   void copyPreviousSet(int exIdx, int setIdx) {
     final s = session;
     if (s == null || exIdx < 0 || exIdx >= s.exercises.length) return;
     final sets = s.exercises[exIdx].sets;
-    final prev = previousSet(s.exercises[exIdx].id, setIdx);
+    final prev = previousFor(exIdx, setIdx);
     if (prev == null || setIdx >= sets.length) return;
     final st = sets[setIdx];
     if (st.repsR != null) {

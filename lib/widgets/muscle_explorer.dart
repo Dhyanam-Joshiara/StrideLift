@@ -124,7 +124,7 @@ class _MuscleExplorerState extends State<MuscleExplorer> {
       real: areaReal(a),
       status: share >= kMainShare ? t.areaMost : share > 0 ? t.areaHelps : t.areaNone,
       line: share >= kMainShare ? t.areaMostLine(name) : share > 0 ? t.areaHelpsLine(name) : t.areaNoneLine(name),
-      color: share >= kMainShare ? context.gc.ember : share > 0 ? helperColor(context) : idleMuscle(context.gc),
+      color: share >= kMainShare ? mainWorkColor(context) : share > 0 ? helperColor(context) : idleMuscle(context.gc),
       areas: {a},
     );
   }

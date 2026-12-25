@@ -14,9 +14,12 @@ import '../widgets/body_map.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
 import '../widgets/svg_icon.dart';
-import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/part_hints.dart';
+import '../theme/ground_tone.dart';
+import '../widgets/lift_done.dart' show WorkedBody;
+import '../widgets/look/ground.dart';
+import '../widgets/look/look_kit.dart';
 import '../widgets/ui_kit.dart';
 import 'exercises_screen.dart' show showCreateExerciseSheet;
 
@@ -50,53 +53,68 @@ class _TrainScreenState extends State<TrainScreen> {
     final asking = fit.askTrained;
     final first = fit.trainKind == 'first';
     final review = fit.trainStep == 'review' && !asking;
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                RoundBtn(icon: Ic.closeThin, onTap: fit.closeTrain),
-                Text(titleCase(t.train), style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
-                const SizedBox(width: 36),
-              ],
-            ),
-          ),
-          if (fit.logDay case final day?)
-            Container(
-              margin: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-              decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(12)),
-              child: Row(children: [
-                Icon(PhosphorIconsRegular.calendarCheck, size: 18, color: gc.accent),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(t.trainLogging(t.longDate(day)),
-                      style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
-                ),
-              ]),
-            ),
+    const tone = GroundTone.tartan;
+    final day = fit.logDay;
+    final done = math.min(TrainingState.firstWorkouts, fit.liftCount + 1);
+    final (String? small, String title, String? sub) = asking
+        ? (null, t.trainedTitle, t.trainedSub)
+        : first && review
+            ? (t.firstPlanDone(done), t.firstPlanTitle, t.firstPlanBody(fit.pickSeed.length))
+            : review
+                ? (sentenceCase(t.step2), sentenceCase(t.buildSession), null)
+                : (sentenceCase(t.step1), sentenceCase(t.chooseFocus), null);
+    final body = review && WorkedBody.shows([...fit.sessionPicks]) && !lookBig(context) ? WorkedBody([...fit.sessionPicks], height: 118) : null;
+    final back = review && !first;
+    return Ground(
+      key: ValueKey(asking ? 'ask' : fit.trainStep),
+      tone: tone,
+      pinned: title,
+      bar: review ? MediaQuery.removePadding(context: context, removeBottom: true, child: _startBar(context, gc)) : null,
+      top: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          GroundButton(
+              tone: tone,
+              label: MaterialLocalizations.of(context).closeButtonLabel,
+              icon: PhosphorIconsBold.x,
+              onTap: fit.closeTrain),
+          const SizedBox(width: 10),
+          Expanded(child: Text(titleCase(t.train), style: AppTheme.f(18, weight: FontWeight.w700, color: Colors.white))),
+          if (back)
+            GroundButton(
+                tone: tone,
+                label: MaterialLocalizations.of(context).backButtonTooltip,
+                icon: PhosphorIconsBold.caretLeft,
+                text: t.trainMuscles,
+                onTap: fit.trainBack),
+        ]),
+        const SizedBox(height: 12),
+        Row(children: [
           Expanded(
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(20, 20, 20, review ? (fit.partOfferForPicks == null ? 112 : 180) : 12),
-                    child: asking ? _trainedAsk(gc) : first && review ? _firstPlan(context, gc) : review ? _review(context, gc) : _select(context, gc),
-                  ),
-                ),
-                if (review) ...[
-                  const Positioned(left: 0, right: 0, bottom: 0, child: EdgeBlur(top: false, height: 112, sigma: 11, shade: 0.35)),
-                  Positioned(left: 0, right: 0, bottom: 0, child: _startBar(context, gc)),
-                ],
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              if (small != null) Text(small, style: AppTheme.f(14, weight: FontWeight.w600, color: kTartanSoft, height: 1.3)),
+              const SizedBox(height: 2),
+              DisplayScale(child: FitTitle(title, lines: 3, style: AppTheme.d(27, weight: FontWeight.w800, color: Colors.white, height: 1.1))),
+              if (sub != null) ...[
+                const SizedBox(height: 7),
+                Text(sub, style: AppTheme.f(15, weight: FontWeight.w500, color: kTartanSoft, height: 1.35)),
               ],
-            ),
+              if (day != null) ...[
+                const SizedBox(height: 10),
+                Row(children: [
+                  const Icon(PhosphorIconsRegular.calendarCheck, size: 20, color: kBib),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(t.trainLogging(t.longDate(day)),
+                        style: AppTheme.f(15, weight: FontWeight.w700, color: Colors.white, height: 1.25)),
+                  ),
+                ]),
+              ],
+            ]),
           ),
-        ],
-      ),
+          if (body != null) ...[const SizedBox(width: 10), body],
+        ]),
+      ]),
+      sheet: asking ? _trainedAsk(gc) : first && review ? _firstPlan(context, gc) : review ? _review(context, gc) : _select(context, gc),
     );
   }
 
@@ -107,11 +125,6 @@ class _TrainScreenState extends State<TrainScreen> {
         trailing: Icon(PhosphorIconsBold.caretRight, size: 13, color: gc.textTertiary),
         onTap: () => fit.answerTrained(id));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const SizedBox(height: 12),
-      Text(t.trainedTitle, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-      const SizedBox(height: 8),
-      Text(t.trainedSub, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
-      const SizedBox(height: 22),
       OptionGroup([
         answer('never', t.trainedNever, t.trainedNeverSub, PhosphorIconsRegular.plant),
         answer('bit', t.trainedBit, t.trainedBitSub, PhosphorIconsRegular.personSimpleRun),
@@ -123,14 +136,6 @@ class _TrainScreenState extends State<TrainScreen> {
   Widget _firstPlan(BuildContext context, GymColors gc) {
     final moves = [for (final id in fit.pickSeed) ?fit.exerciseById(id)];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t.firstPlanDone(math.min(TrainingState.firstWorkouts, fit.liftCount + 1)),
-          style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.accent)),
-      const SizedBox(height: 6),
-      Text(t.firstPlanTitle, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-      const SizedBox(height: 8),
-      Text(t.firstPlanBody(moves.length),
-          style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
-      const SizedBox(height: 18),
       for (final ex in moves) ...[
         _firstMove(context, gc, ex),
         const SizedBox(height: 10),
@@ -150,7 +155,7 @@ class _TrainScreenState extends State<TrainScreen> {
         onTap: how,
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
           child: Row(children: [
             SizedBox(width: 64, child: ExerciseMedia(ex: ex, height: 64, radius: 12, bordered: false)),
             const SizedBox(width: 14),
@@ -176,18 +181,14 @@ class _TrainScreenState extends State<TrainScreen> {
 
   Widget _startBar(BuildContext context, GymColors gc) {
     final n = fit.sessionPicks.length;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(20, 8, 20, 14 + MediaQuery.of(context).padding.bottom),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const PartPlanLine(padding: EdgeInsets.only(bottom: 8)),
-        PrimaryButton(
-          label: n == 0 ? t.pickAnExercise : '${t.startCount(n)} · ${t.pdfMinutes(fit.trainMinutes).toUpperCase()}',
-          bg: n == 0 ? gc.bgRaised2 : gc.ember,
-          fg: n == 0 ? gc.textTertiary : gc.onEmber,
-          onTap: fit.startSession,
-        ),
-      ]),
-    );
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const PartPlanLine(padding: EdgeInsets.only(bottom: 10)),
+      GoButton(
+        label: n == 0 ? sentenceCase(t.pickAnExercise) : '${sentenceCase(t.startCount(n))} · ${t.pdfMinutes(fit.trainMinutes)}',
+        height: 58,
+        onTap: n == 0 ? null : fit.startSession,
+      ),
+    ]);
   }
 
   Widget _select(BuildContext context, GymColors gc) {
@@ -195,17 +196,11 @@ class _TrainScreenState extends State<TrainScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(t.step1.toUpperCase(),
-            style: AppTheme.f(10.5,
-                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
-        const SizedBox(height: 4),
-        Text(t.chooseFocus, style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text)),
-        const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: gc.bgRaised,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: Semantics(
             container: true,
@@ -218,7 +213,7 @@ class _TrainScreenState extends State<TrainScreen> {
         ),
         const SizedBox(height: 6),
         Text(t.tapMuscles,
-            textAlign: TextAlign.center, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+            textAlign: TextAlign.center, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
         const SizedBox(height: 14),
         Container(
           constraints: const BoxConstraints(minHeight: 38),
@@ -232,15 +227,9 @@ class _TrainScreenState extends State<TrainScreen> {
               : const SizedBox.shrink(),
         ),
         const SizedBox(height: 18),
-        PrimaryButton(
-          label: t.continueBtn,
-          bg: hasSel ? gc.ember : gc.bgRaised2,
-          fg: hasSel ? gc.onEmber : gc.textTertiary,
-          onTap: fit.trainContinue,
-        ),
+        GoButton(label: sentenceCase(t.continueBtn), onTap: hasSel ? fit.trainContinue : null),
         const SizedBox(height: 26),
-        Text(t.orStartWith.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        Text(t.orStartWith, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
         const SizedBox(height: 10),
         IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -261,7 +250,7 @@ class _TrainScreenState extends State<TrainScreen> {
         onTap: () => fit.startKindWorkout(kind),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
+          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               width: 36,
@@ -321,27 +310,6 @@ class _TrainScreenState extends State<TrainScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Semantics(button: true, label: MaterialLocalizations.of(context).backButtonTooltip, child: GestureDetector(
-              onTap: fit.trainBack,
-              child: SvgPathIcon(Ic.chevronLeft, size: 20, color: gc.textSecondary),
-            )),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(t.step2.toUpperCase(),
-                      style: AppTheme.f(10.5,
-                          weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
-                  Text(t.buildSession, style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text)),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
         if (fit.timedPlan) ...[
           _timeRow(gc),
           const SizedBox(height: 12),
@@ -375,7 +343,7 @@ class _TrainScreenState extends State<TrainScreen> {
           const SizedBox(height: 6),
         if (!searching && all.isNotEmpty && (fit.trainKind != null || fit.selectedMuscles.isNotEmpty)) ...[
           Text(t.pickedHint(all.length),
-              style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
+              style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
           const SizedBox(height: 12),
         ],
         if (exercises.isEmpty)
@@ -451,8 +419,7 @@ class _TrainScreenState extends State<TrainScreen> {
 
   Widget _suggestedHeader(GymColors gc) => Row(children: [
         Expanded(
-          child: Text(t.suggestedPicks.toUpperCase(),
-              style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+          child: Text(sentenceCase(t.suggestedPicks), style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
         ),
         Semantics(
           button: true,
@@ -510,8 +477,7 @@ class _TrainScreenState extends State<TrainScreen> {
 
   Widget _sectionLabel(GymColors gc, String label) => Padding(
         padding: const EdgeInsets.only(bottom: 10, left: 2),
-        child: Text(label.toUpperCase(),
-            style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        child: Text(sentenceCase(label), style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
       );
 
   Widget _gearChip(GymColors gc, String label, bool on, VoidCallback pick) => Padding(
@@ -658,25 +624,25 @@ class _TrainScreenState extends State<TrainScreen> {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: gc.bgRaised,
-          border: Border.all(color: picked ? gc.ember : gc.border),
-          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: picked ? gc.go : Colors.transparent, width: 1.5),
+          borderRadius: BorderRadius.circular(20),
         ),
         child: Row(children: [
           Semantics(button: true, label: t.a11yHowTo(exerciseName(ex)), child: GestureDetector(
             onTap: () => showExercisePreview(context, ex, suggestions: true),
-            child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 12)),
+            child: SizedBox(width: 48, child: ExerciseMedia(ex: ex, height: 48, radius: 12, bordered: false)),
           )),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(exerciseName(ex), style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
+                Text(exerciseName(ex), style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.2)),
                 const SizedBox(height: 2),
                 Text(_pickLine(ex),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
+                    style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.25)),
               ],
             ),
           ),
@@ -689,11 +655,11 @@ class _TrainScreenState extends State<TrainScreen> {
             width: 26,
             height: 26,
             decoration: BoxDecoration(
-              color: picked ? gc.ember : Colors.transparent,
+              color: picked ? gc.go : Colors.transparent,
               shape: BoxShape.circle,
-              border: Border.all(color: picked ? gc.ember : gc.textTertiary, width: 2),
+              border: Border.all(color: picked ? gc.go : gc.textSecondary, width: 2),
             ),
-            child: picked ? Center(child: SvgPathIcon(Ic.checkBold, size: 13, color: gc.onEmber)) : null,
+            child: picked ? Center(child: SvgPathIcon(Ic.checkBold, size: 13, color: gc.onGo)) : null,
           ),
         ]),
       ),

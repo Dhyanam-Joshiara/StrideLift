@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -60,15 +61,15 @@ void main() {
 
     expect(find.text('Triceps'), findsWidgets);
     expect(find.text('Forearm'), findsWidgets);
-    expect(find.textContaining('ALSO WORKS'), findsOneWidget);
+    expect(find.textContaining('lso works'), findsOneWidget);
 
     await tester.tap(find.text('Triceps').first);
     await tester.pumpAndSettle();
-    expect(find.text('ALSO WORKS TRICEPS'), findsOneWidget);
+    expect(find.text(t.alsoWorksMuscles('Triceps')), findsOneWidget);
 
     await tester.tap(find.text('Triceps').first);
     await tester.pumpAndSettle();
-    expect(find.text('ALSO WORKS TRICEPS, FOREARM'), findsOneWidget);
+    expect(find.text(t.alsoWorksMuscles('Triceps, Forearm')), findsOneWidget);
 
     fit.route = 'home';
   });
