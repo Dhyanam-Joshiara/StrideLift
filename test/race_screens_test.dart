@@ -153,6 +153,15 @@ void main() {
       expect(fit.moveTarget(fit.workPlannedOn(todayDate()), fit.workOf(fit.sessionsOn(todayDate()))), isNull);
     });
 
+    test('a session never trades places with one that is done', () {
+      fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.longRun));
+      final week = fit.raceWeekView(runMonday(todayDate()))!;
+      final other = week.sessions.where((s) => s.day != todayDate()).first.day;
+      expect(fit.moveChoices(other), contains(todayDate()));
+      log('outdoor-run', 0, 60, 9);
+      expect(fit.moveChoices(other), isNot(contains(todayDate())));
+    });
+
     test('moving an open session moves it in the programme and plans nothing twice', () {
       final plan = planWith(RaceKind.stations, RaceSlot.gym);
       fit.startRacePlan(plan);
@@ -500,6 +509,28 @@ void main() {
     expect(after.sessions.where((s) => s.session.kind == RaceDayKind.longRun), hasLength(1));
     final next = fit.raceWeekView(shiftDays(runMonday(todayDate()), 7))!;
     expect(next.sessions.singleWhere((s) => s.session.kind == RaceDayKind.longRun).day.weekday, free);
+  });
+
+  testWidgets('a finished planned run keeps the name of the plan', (tester) async {
+    fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.longRun));
+    await open(tester, 393, 852, 1);
+    final run = RunTracker.instance;
+    await run.start(RunActivity.run, title: 'x', text: 'y', plan: fit.runToday!.guide);
+    clock = clock.add(const Duration(minutes: 50));
+    fit.goRun();
+    await settle(tester);
+    run.pause();
+    await settle(tester);
+    final hold = await tester.startGesture(tester.getCenter(find.text(t.runFinish).first));
+    await tester.pump(const Duration(milliseconds: 100));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    await hold.up();
+    await settle(tester);
+    expect(fit.sessionHeading(fit.sessions.single), t.rpKindLong);
+    expect(tester.takeException(), isNull);
+    await close(tester);
   });
 
   test('station sets show metres, kilos and time', () {

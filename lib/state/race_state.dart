@@ -39,11 +39,7 @@ mixin RaceState on RunState, NextSetState, ReadyState {
     final plan = racePlan;
     if (plan == null || days.length != plan.days.length || days.toSet().length != days.length) return;
     final monday = runMonday(todayDate());
-    final week = raceWeekView(monday);
-    racePlan = plan.withDays(days, monday, _sickOn, _keepsDay({
-      for (final (i, s) in (week?.sessions ?? const <DatedSession>[]).indexed)
-        if (week!.done[i].any((d) => d != null)) s.day,
-    }));
+    racePlan = plan.withDays(days, monday, _sickOn, _keepsDay(_doneDays(monday)));
     _runChanged();
   }
 
@@ -131,13 +127,24 @@ mixin RaceState on RunState, NextSetState, ReadyState {
     return {for (final e in all.entries) if (!e.key.isBefore(from)) e.key: e.value};
   }
 
+  Set<DateTime> _doneDays(DateTime monday) {
+    final race = raceWeekView(monday), run = runWeekView(monday);
+    return {
+      if (race != null)
+        for (final (i, s) in race.sessions.indexed) if (race.done[i].any((d) => d != null)) s.day,
+      if (run != null)
+        for (final (i, r) in run.runs.indexed) if (run.done[i] != null) r.day,
+    };
+  }
+
   List<DateTime> moveChoices(DateTime day) {
     final race = runProgram?.race ?? racePlan?.race;
     final monday = runMonday(day), today = todayDate();
+    final done = _doneDays(monday);
     return [
       for (var i = 0; i < 7; i++)
         if (shiftDays(monday, i) case final d
-            when d != day && !d.isBefore(today) && !_sickOn(d) && (race == null || d.isBefore(shiftDays(race, -1))))
+            when d != day && !d.isBefore(today) && !done.contains(d) && !_sickOn(d) && (race == null || d.isBefore(shiftDays(race, -1))))
           d,
     ];
   }
