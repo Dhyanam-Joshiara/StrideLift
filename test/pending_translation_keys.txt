@@ -3956,3 +3956,10 @@ pgNewestToday
 rlAgainst
 pgNextLap
 pgRow
+runLogMeters
+runLogCheckTitle
+runLogCheckFast
+runLogCheckLong
+runLogCheckShort
+runLogCheckKeep
+runLogCheckBack

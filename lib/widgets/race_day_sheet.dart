@@ -131,7 +131,7 @@ String? _sportOf(RaceWork w) => switch (w) {
 void startPart(BuildContext context, RaceSession session, RacePart part, DateTime day) {
   switch (part.work) {
     case RaceWork.swim:
-      showLogSportSheet(context, sport: 'swim', day: day);
+      showLogSportSheet(context, sport: 'swim', day: day, minutes: part.minutes);
     case RaceWork.ride:
       RunScreen.next = RunActivity.ride;
       fit.goRun();
@@ -330,7 +330,7 @@ class _DaySheet extends StatelessWidget {
             Center(
               child: LinkButton(
                   switch (p.work) { RaceWork.swim => t.rcLogSwim, RaceWork.ride => t.rcLogRide, _ => t.rcLogRun },
-                  onTap: () => go(() => showLogSportSheet(page, sport: sport, day: d.day))),
+                  onTap: () => go(() => showLogSportSheet(page, sport: sport, day: d.day, minutes: p.minutes))),
             ),
         ],
       ],
@@ -369,7 +369,7 @@ class _DaySheet extends StatelessWidget {
           if (!d.day.isAfter(todayDate()))
             Center(
               child: LinkButton(t.rcLogRun,
-                  onTap: () => go(() => showLogSportSheet(page, sport: 'outdoor-run', day: d.day))),
+                  onTap: () => go(() => showLogSportSheet(page, sport: 'outdoor-run', day: d.day, minutes: r.minutes))),
             ),
         ],
       ]),

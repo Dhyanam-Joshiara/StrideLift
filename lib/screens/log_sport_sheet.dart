@@ -6,14 +6,17 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
+import '../models/sanity.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/dialogs.dart';
 import '../widgets/exercise_art.dart' show sportIcon;
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/look/look_icon.dart';
+import '../widgets/race_parts.dart' show swimLength;
 import '../widgets/ui_kit.dart';
 
 final List<String> kLoggableSports = [
@@ -44,18 +47,28 @@ IconData loggableSportIcon(String id) => switch (id) {
 
 const _withDistance = {'outdoor-run', 'outdoor-walk', 'outdoor-hike', 'outdoor-cycling', 'swim', 'skiing'};
 
-void showLogSportSheet(BuildContext context, {String? sport, DateTime? day}) => showAppSheet<void>(
+const _usualMinutes = {
+  'outdoor-run': 30,
+  'outdoor-walk': 30,
+  'swim': 30,
+  'jump-rope': 10,
+  'yoga': 30,
+  'surya-namaskar': 15,
+};
+
+void showLogSportSheet(BuildContext context, {String? sport, DateTime? day, int minutes = 0}) => showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => LogSportSheet(sport: sport, day: day),
+      builder: (_) => LogSportSheet(sport: sport, day: day, minutes: minutes),
     );
 
 class LogSportSheet extends StatefulWidget {
-  const LogSportSheet({super.key, this.sport, this.day});
+  const LogSportSheet({super.key, this.sport, this.day, this.minutes = 0});
 
   final String? sport;
   final DateTime? day;
+  final int minutes;
 
   @override
   State<LogSportSheet> createState() => _LogSportSheetState();
@@ -64,7 +77,8 @@ class LogSportSheet extends StatefulWidget {
 class _LogSportSheetState extends State<LogSportSheet> {
   final _distance = TextEditingController();
   late String? _id = widget.sport ?? _lastUsed();
-  int _sec = 3600;
+  late int _sec = widget.minutes > 0 ? widget.minutes * 60 : _usualSec(_id);
+  late bool _timed = widget.minutes > 0;
   late DateTime _end = switch (widget.day) {
     final day? when day != todayDate() => atClock(day, 19, 0),
     _ => DateTime.now(),
@@ -86,8 +100,20 @@ class _LogSportSheetState extends State<LogSportSheet> {
     return best?.exercises.single.id;
   }
 
+  static int _usualSec(String? id) => (_usualMinutes[id] ?? 60) * 60;
+
+  void _choose(String id) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      if ((id == 'swim') != (_id == 'swim')) _distance.clear();
+      _id = id;
+      if (!_timed) _sec = _usualSec(id);
+    });
+  }
+
   void _bump(int by) {
     HapticFeedback.selectionClick();
+    _timed = true;
     setState(() => _sec = math.max(60, math.min(24 * 3600, _sec + by)));
   }
 
@@ -105,7 +131,9 @@ class _LogSportSheetState extends State<LogSportSheet> {
       backgroundColor: Colors.transparent,
       builder: (_) => _LengthSheet(sec: _sec),
     );
-    if (typed != null && typed > 0 && mounted) setState(() => _sec = math.min(24 * 3600, typed));
+    if (typed == null || typed <= 0 || !mounted) return;
+    _timed = true;
+    setState(() => _sec = math.min(24 * 3600, typed));
   }
 
   Future<void> _pickEnd() async {
@@ -119,13 +147,33 @@ class _LogSportSheetState extends State<LogSportSheet> {
     setState(() => _end = at.isAfter(now) ? now : at);
   }
 
-  void _save() {
+  double? _typedKm(String id) {
+    final typed = double.tryParse(_distance.text.trim().replaceAll(',', '.'));
+    if (!_withDistance.contains(id) || typed == null || typed <= 0) return null;
+    return (id == 'swim' ? typed / 1000 : fit.fromDisplayKmFor(id, typed)).clamp(0.0, 2000.0);
+  }
+
+  Future<bool> _sure(String id, double km) async {
+    final slip = sportSlip(id, km, _sec);
+    if (slip == null) return true;
+    final distance = id == 'swim' ? swimLength((km * 1000).round()) : fit.distanceLabelFor(id, km);
+    return askConfirm(context,
+        title: t.runLogCheckTitle,
+        body: switch (slip) {
+          SportSlip.long => t.runLogCheckLong(distance),
+          SportSlip.fast => t.runLogCheckFast(distance, _length, fit.distanceLabelFor(id, km / (_sec / 3600))),
+          SportSlip.short => t.runLogCheckShort(distance),
+        },
+        confirmLabel: t.runLogCheckKeep,
+        cancelLabel: t.runLogCheckBack);
+  }
+
+  Future<void> _save() async {
     final id = _id;
     if (id == null) return;
-    final typed = double.tryParse(_distance.text.trim().replaceAll(',', '.'));
-    final km = !_withDistance.contains(id) || typed == null
-        ? null
-        : fit.fromDisplayKmFor(id, typed).clamp(0.0, 2000.0);
+    final km = _typedKm(id);
+    if (km != null && !await _sure(id, km)) return;
+    if (!mounted) return;
     fit.logActivity(id, end: _end, sec: _sec, km: km);
     HapticFeedback.mediumImpact();
     final gc = context.gc;
@@ -146,10 +194,7 @@ class _LogSportSheetState extends State<LogSportSheet> {
             button: true,
             selected: id == _id,
             child: Pressable(
-              onTap: () {
-                HapticFeedback.selectionClick();
-                setState(() => _id = id);
-              },
+              onTap: () => _choose(id),
               child: Container(
                 height: 44,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -193,9 +238,10 @@ class _LogSportSheetState extends State<LogSportSheet> {
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')), LengthLimitingTextInputFormatter(7)],
           style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text),
           decoration: InputDecoration(
-            labelText: t.runLogDistance,
+            labelText: _id == 'swim' ? t.runLogMeters : t.runLogDistance,
+            floatingLabelBehavior: FloatingLabelBehavior.always,
             labelStyle: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary),
-            suffixText: fit.distanceUnitFor(_id!),
+            suffixText: _id == 'swim' ? 'm' : fit.distanceUnitFor(_id!),
             filled: true,
             fillColor: gc.bgRaised2,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),

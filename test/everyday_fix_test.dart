@@ -330,8 +330,8 @@ void main() {
         await tester.ensureVisible(find.text(t.catalogName('outdoor-run', fit.exerciseById('outdoor-run')!.name)));
         await tester.tap(find.text(t.catalogName('outdoor-run', fit.exerciseById('outdoor-run')!.name)));
         await settle(tester);
-        await tester.ensureVisible(shows(t.wellHours(1, 0)));
-        await tester.tap(shows(t.wellHours(1, 0)));
+        await tester.ensureVisible(shows(t.wellHours(0, 30)));
+        await tester.tap(shows(t.wellHours(0, 30)));
         await settle(tester);
         final boxes = find.byType(TextField);
         await tester.enterText(boxes.at(boxes.evaluate().length - 3), '0');
