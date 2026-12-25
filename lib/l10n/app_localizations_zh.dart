@@ -6005,6 +6005,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supplementsLabel => '补剂';
 
   @override
+  String get suppDoctor => 'From my doctor, such as iron';
+
+  @override
   String get supplementsEmpty => '点一下添加，或点 + 添加自己的。';
 
   @override
@@ -6128,6 +6131,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get goalsFromProfile => '按我的资料计算';
+
+  @override
+  String get goalsFromPlan => 'Use the numbers of My plan';
 
   @override
   String get goalsFromProfileHint => '热量来自你的资料，每公斤体重 1.8 克蛋白质和 35 毫升水。';
@@ -13862,6 +13868,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gapLegend => '+ means at least, ? means not known.';
 
   @override
+  String get macrosUnknown => 'Protein, carbs and fat not known';
+
+  @override
   String gapAverage(String names) {
     return 'Days with a missing value are left out of the average for $names.';
   }
@@ -19039,6 +19048,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get evKeep => 'Keep it';
 
   @override
+  String get evRestDay => 'Rest tomorrow';
+
+  @override
   String get evRest => 'Make it a free day';
 
   @override
@@ -20104,7 +20116,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get heatTrained => 'trained';
 
   @override
-  String get heatNothing => 'nothing logged';
+  String get heatNothing => 'no workout';
 
   @override
   String get routesRecord => 'Record a run';
@@ -21022,6 +21034,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hmLiftDone => 'lifting done';
+
+  @override
+  String get hmFoodDone => 'food logged';
+
+  @override
+  String get hmWaterDone => 'water logged';
 
   @override
   String get hmLiftPlan => 'lifting planned';

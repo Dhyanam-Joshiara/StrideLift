@@ -2060,6 +2060,7 @@
   "waterCustom": "Other amount",
   "glassSize": "Glass size",
   "supplementsLabel": "SUPPLEMENTS",
+  "suppDoctor": "From my doctor, such as iron",
   "supplementsEmpty": "Tap one to add it, or + for your own.",
   "supplementsOwn": "If you take something regularly, you can add it here.",
   "addSupplement": "New supplement",

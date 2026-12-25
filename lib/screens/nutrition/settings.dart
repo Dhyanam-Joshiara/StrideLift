@@ -56,7 +56,21 @@ Future<void> showTrackersSheet(BuildContext context) => _sheet<void>(context, (c
           if (fit.foodRules.offersSupplements || fit.shakeFoods.isNotEmpty)
             toggle(Tracker.shake, PhosphorIconsRegular.egg, gc.protein, t.shakeCard),
           if (fit.foodRules.offersSupplements || fit.supplements.isNotEmpty)
-            toggle(Tracker.supplements, PhosphorIconsRegular.pill, gc.sage, t.supplementsLabel),
+            toggle(Tracker.supplements, PhosphorIconsRegular.pill, gc.sage, t.supplementsLabel)
+          else
+            ToolRow(
+              label: t.suppDoctor,
+              control: Semantics(
+                button: true,
+                label: '${t.addTitle}: ${t.suppDoctor}',
+                excludeSemantics: true,
+                child: Pressable(
+                  onTap: () => showSupplementEditor(context),
+                  child: SizedBox(
+                      width: 44, height: 44, child: Icon(PhosphorIconsBold.plus, size: 18, color: gc.accent)),
+                ),
+              ),
+            ),
           if (fit.fastOffered) toggle(Tracker.fasting, PhosphorIconsRegular.hourglassMedium, gc.brass, t.fastTracker),
           toggle(Tracker.weight, PhosphorIconsRegular.scales, gc.water, t.bodyweightLabel),
           toggle(Tracker.week, PhosphorIconsRegular.chartLineUp, gc.sage, t.weekAverage),

@@ -10496,6 +10496,12 @@ abstract class AppLocalizations {
   /// **'SUPPLEMENTS'**
   String get supplementsLabel;
 
+  /// No description provided for @suppDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'From my doctor, such as iron'**
+  String get suppDoctor;
+
   /// No description provided for @supplementsEmpty.
   ///
   /// In en, this message translates to:
@@ -10729,6 +10735,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calculate from my profile'**
   String get goalsFromProfile;
+
+  /// No description provided for @goalsFromPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the numbers of My plan'**
+  String get goalsFromPlan;
 
   /// No description provided for @goalsFromProfileHint.
   ///
@@ -24182,6 +24194,12 @@ abstract class AppLocalizations {
   /// **'+ means at least, ? means not known.'**
   String get gapLegend;
 
+  /// No description provided for @macrosUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein, carbs and fat not known'**
+  String get macrosUnknown;
+
   /// No description provided for @gapAverage.
   ///
   /// In en, this message translates to:
@@ -33014,6 +33032,12 @@ abstract class AppLocalizations {
   /// **'Keep it'**
   String get evKeep;
 
+  /// No description provided for @evRestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest tomorrow'**
+  String get evRestDay;
+
   /// No description provided for @evRest.
   ///
   /// In en, this message translates to:
@@ -34625,7 +34649,7 @@ abstract class AppLocalizations {
   /// No description provided for @heatNothing.
   ///
   /// In en, this message translates to:
-  /// **'nothing logged'**
+  /// **'no workout'**
   String get heatNothing;
 
   /// No description provided for @routesRecord.
@@ -36121,6 +36145,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'lifting done'**
   String get hmLiftDone;
+
+  /// No description provided for @hmFoodDone.
+  ///
+  /// In en, this message translates to:
+  /// **'food logged'**
+  String get hmFoodDone;
+
+  /// No description provided for @hmWaterDone.
+  ///
+  /// In en, this message translates to:
+  /// **'water logged'**
+  String get hmWaterDone;
 
   /// No description provided for @hmLiftPlan.
   ///

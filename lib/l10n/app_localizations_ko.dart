@@ -6060,6 +6060,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supplementsLabel => '보충제';
 
   @override
+  String get suppDoctor => 'From my doctor, such as iron';
+
+  @override
   String get supplementsEmpty => '눌러서 추가하거나 +로 직접 추가하세요.';
 
   @override
@@ -6183,6 +6186,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalsFromProfile => '내 프로필로 계산';
+
+  @override
+  String get goalsFromPlan => 'Use the numbers of My plan';
 
   @override
   String get goalsFromProfileHint => '프로필의 칼로리, 체중 1kg당 단백질 1.8g과 물 35ml.';
@@ -13938,6 +13944,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gapLegend => '+ means at least, ? means not known.';
 
   @override
+  String get macrosUnknown => 'Protein, carbs and fat not known';
+
+  @override
   String gapAverage(String names) {
     return 'Days with a missing value are left out of the average for $names.';
   }
@@ -19115,6 +19124,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get evKeep => 'Keep it';
 
   @override
+  String get evRestDay => 'Rest tomorrow';
+
+  @override
   String get evRest => 'Make it a free day';
 
   @override
@@ -20180,7 +20192,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get heatTrained => 'trained';
 
   @override
-  String get heatNothing => 'nothing logged';
+  String get heatNothing => 'no workout';
 
   @override
   String get routesRecord => 'Record a run';
@@ -21098,6 +21110,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hmLiftDone => 'lifting done';
+
+  @override
+  String get hmFoodDone => 'food logged';
+
+  @override
+  String get hmWaterDone => 'water logged';
 
   @override
   String get hmLiftPlan => 'lifting planned';
