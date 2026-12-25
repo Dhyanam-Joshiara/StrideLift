@@ -515,9 +515,18 @@ class _LineRow extends StatelessWidget {
             ).copyWith(fontFeatures: kTabular),
           );
     if (bar != null) {
+      final most = lookNarrow(context) ? 84.0 : 104.0;
+      Widget held(Widget child, double least) => ConstrainedBox(
+            constraints: BoxConstraints(minWidth: least, maxWidth: most),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: least > 0 ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
+              child: child,
+            ),
+          );
       return Row(
         children: [
-          ConstrainedBox(constraints: const BoxConstraints(minWidth: 50), child: title),
+          held(title, 50),
           const SizedBox(width: 8),
           Expanded(
             child: FractionallySizedBox(
@@ -536,11 +545,11 @@ class _LineRow extends StatelessWidget {
           const SizedBox(width: 8),
           SizedBox(width: 22, child: stop.best ? const LookIcon(LookIcons.medal, size: 22) : null),
           const SizedBox(width: 8),
-          ?time,
+          if (time != null) held(time, 0),
         ],
       );
     }
-    final under = time != null && stop.time.length > 8 && lookBig(context);
+    final under = time != null && lookBig(context) && stop.time.length > (lookNarrow(context) ? 6 : 8);
     final name = Wrap(
       spacing: 10,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -583,7 +592,16 @@ class _LineRow extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           if (open && beside != null) Flexible(child: named) else Expanded(child: named),
-          if (beside != null) ...[const SizedBox(width: 10), if (open) Flexible(child: beside) else beside],
+          if (beside != null) ...[
+            const SizedBox(width: 10),
+            if (open)
+              Flexible(child: beside)
+            else
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: lookNarrow(context) ? 110 : 160),
+                child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: beside),
+              ),
+          ],
         ],
       ),
     );
@@ -843,8 +861,8 @@ class _RailPainter extends CustomPainter {
       canvas.drawRect(box, paint);
     }
 
-    if (above != null) rail(0, y, above!, live != null || aboveDone);
-    if (below != null) rail(y, h, below!, live == null && belowDone);
+    if (above != null) rail(-0.5, y, above!, live != null || aboveDone);
+    if (below != null) rail(y, h + 0.5, below!, live == null && belowDone);
     live == null ? _stop(canvas, Offset(x, y)) : _here(canvas, Offset(x, y), live.mark);
     final other = live?.ghost;
     if (other != null && live != null) _other(canvas, rtl ? size.width - 12 : 12, h, live.at + other.clamp(-1.0, 1.0));

@@ -16,17 +16,19 @@ import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
 import '../services/file_share.dart';
 
-void showStravaSheet(BuildContext context) => showAppSheet<void>(
+void showStravaSheet(BuildContext context, {DateTime? on}) => showAppSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (_) => const _StravaSheet(),
+      builder: (_) => _StravaSheet(on),
     );
 
 const _brand = 'Strava';
 
 class _StravaSheet extends StatefulWidget {
-  const _StravaSheet();
+  const _StravaSheet(this.on);
+
+  final DateTime? on;
 
   @override
   State<_StravaSheet> createState() => _StravaSheetState();
@@ -46,7 +48,8 @@ class _StravaSheetState extends State<_StravaSheet> {
     for (final s in list) {
       (_byDay[_key(s.day)] ??= []).add(s);
     }
-    _day = list.isEmpty ? null : _key(list.first.day);
+    final on = widget.on;
+    _day = list.isEmpty ? null : on != null && _byDay.containsKey(_key(on)) ? _key(on) : _key(list.first.day);
     final base = _day ?? todayDate();
     _month = DateTime(base.year, base.month);
   }

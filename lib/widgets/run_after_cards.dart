@@ -42,11 +42,11 @@ String paceText(double secPerKm) {
 bool _wearsShoes(LoggedSession s) =>
     s.exercises.any((e) => [RunActivity.run, RunActivity.walk, RunActivity.hike].any((a) => a.exerciseId == e.id) || e.id == 'running');
 
-List<Widget> runCards(LoggedSession s) {
+List<Widget> runCards(LoggedSession s, {bool rate = true}) {
   final run = fit.isRunSession(s);
   return [
     if (run && planRunWeek(s) != null) RunWeekCard(s),
-    if (run || (_wearsShoes(s) && (fit.shoes.isNotEmpty || s.run?.shoe != null))) RunFeelCard(s, rate: run),
+    if (run || (_wearsShoes(s) && (fit.shoes.isNotEmpty || s.run?.shoe != null))) RunFeelCard(s, rate: rate && run),
     if (fit.withStations(s)) StationPartsCard(s) else if (s.run?.laps.isNotEmpty ?? false) RunLapsCard(s),
     if (raceWeekOf(s) != null) RaceWeekCard(s),
     if (RunBestsCard.shows(s)) RunBestsCard(s),

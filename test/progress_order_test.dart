@@ -10,6 +10,8 @@ import 'package:gymmane/services/train_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/charts.dart';
+import 'package:gymmane/widgets/look/loads.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show sentenceCase;
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -58,8 +60,8 @@ void main() {
     await pumpTall(tester);
     await tester.pumpAndSettle();
 
-    final volume = await yOf(tester, t.tileVolume30.toUpperCase());
-    final heat = await yOf(tester, t.consistency.toUpperCase());
+    final volume = tester.getTopLeft(find.byType(Loads)).dy;
+    final heat = await yOf(tester, sentenceCase(t.consistency));
     final body = await yOf(tester, t.muscleMap);
 
     expect(volume, lessThan(heat));
@@ -72,7 +74,7 @@ void main() {
     await pumpTall(tester);
     await tester.pumpAndSettle();
 
-    expect(find.text(t.measures), findsNothing, reason: 'sin medidas, no hay tarjeta de medidas');
+    expect(find.text(sentenceCase(t.measures)), findsNothing, reason: 'sin medidas, no hay tarjeta de medidas');
     expect(find.text(t.setupMeasures), findsOneWidget,
         reason: 'lo que falta se cuenta una sola vez, en la tarjeta de arranque');
   });
@@ -85,7 +87,7 @@ void main() {
     await pumpTall(tester);
     await tester.pumpAndSettle();
 
-    expect(find.text(t.measures), findsWidgets);
+    expect(find.text(sentenceCase(t.measures)), findsWidgets);
     expect(find.byIcon(PhosphorIconsFill.checkCircle), findsWidgets,
         reason: 'lo ya hecho se queda listado, pero con su tic');
   });
@@ -96,10 +98,10 @@ void main() {
     await tester.pumpAndSettle();
 
     final setup = await yOf(tester, t.setupTitle);
-    final volume = await yOf(tester, t.tileVolume30.toUpperCase());
+    final weight = await yOf(tester, sentenceCase(t.weightLabel));
 
-    expect(setup, lessThan(volume));
-    expect(find.text(t.consistency.toUpperCase()), findsOneWidget,
+    expect(setup, lessThan(weight));
+    expect(find.text(sentenceCase(t.consistency)), findsOneWidget,
         reason: 'la rejilla vacía invita a rellenarla');
   });
   testWidgets('the weight scale shows clean numbers, not float noise', (tester) async {
