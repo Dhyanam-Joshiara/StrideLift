@@ -5045,7 +5045,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplHome.
   ///
   /// In en, this message translates to:
-  /// **'Nothing but a bar to hang from and the floor.'**
+  /// **'A bar to hang from, a sturdy chair and the floor.'**
   String get tplHome;
 
   /// No description provided for @dayCount.
@@ -5306,6 +5306,18 @@ abstract class AppLocalizations {
   /// **'New achievement unlocked'**
   String get awardUnlocked;
 
+  /// No description provided for @medalNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get medalNotYet;
+
+  /// No description provided for @medalNotYetOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, not yet'**
+  String medalNotYetOf(String name);
+
   /// No description provided for @awardNice.
   ///
   /// In en, this message translates to:
@@ -5443,6 +5455,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'h'**
   String get unitHours;
+
+  /// No description provided for @unitTonnes.
+  ///
+  /// In en, this message translates to:
+  /// **'tonnes'**
+  String get unitTonnes;
 
   /// No description provided for @unitDays.
   ///
@@ -7175,7 +7193,7 @@ abstract class AppLocalizations {
   /// No description provided for @themeAutoHint.
   ///
   /// In en, this message translates to:
-  /// **'Follows your phone'**
+  /// **'Auto follows your phone: light when it is light, dark when it is dark.'**
   String get themeAutoHint;
 
   /// No description provided for @lookDone.
@@ -7333,6 +7351,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What do you have there?'**
   String get onbPlaceGear;
+
+  /// No description provided for @onbNoGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing, just my body'**
+  String get onbNoGear;
+
+  /// No description provided for @onbGoalLater.
+  ///
+  /// In en, this message translates to:
+  /// **'I do not know yet'**
+  String get onbGoalLater;
+
+  /// No description provided for @birthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year you were born'**
+  String get birthYear;
 
   /// No description provided for @distanceCol.
   ///
@@ -10466,6 +10502,12 @@ abstract class AppLocalizations {
   /// **'Tap one to add it, or + for your own.'**
   String get supplementsEmpty;
 
+  /// No description provided for @supplementsOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'If you take something regularly, you can add it here.'**
+  String get supplementsOwn;
+
   /// No description provided for @addSupplement.
   ///
   /// In en, this message translates to:
@@ -10693,6 +10735,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calories from your profile, 1.8 g of protein and 35 ml of water per kg of bodyweight.'**
   String get goalsFromProfileHint;
+
+  /// No description provided for @goalsFromProfileWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories, {g} g of protein and 35 ml of water per kg of body weight, worked out from your profile.'**
+  String goalsFromProfileWhy(String g);
+
+  /// No description provided for @goalsFromPlanWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings back the numbers of My plan.'**
+  String get goalsFromPlanWhy;
 
   /// No description provided for @epTitle.
   ///
@@ -11114,6 +11168,12 @@ abstract class AppLocalizations {
   /// **'Heart disease'**
   String get epFactHeart;
 
+  /// No description provided for @epFactPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'High blood pressure or regular medicines'**
+  String get epFactPressure;
+
   /// No description provided for @epFactNone.
   ///
   /// In en, this message translates to:
@@ -11413,6 +11473,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please show this plan to your doctor before you start, also for how much to drink and how hard to train.'**
   String get epNoteHeart;
+
+  /// No description provided for @epNotePressure.
+  ///
+  /// In en, this message translates to:
+  /// **'Please talk with your doctor before you change how you eat or train. Ask about your medicines too.'**
+  String get epNotePressure;
 
   /// No description provided for @epNoteOlder.
   ///
@@ -12151,6 +12217,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to set a goal'**
   String get weightGoalNone;
+
+  /// No description provided for @limTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this goal'**
+  String get limTitle;
+
+  /// No description provided for @limFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not go below {energy} a day, so that is your goal now.'**
+  String limFloor(String energy);
+
+  /// No description provided for @limFloorLine.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not go below {energy} a day.'**
+  String limFloorLine(String energy);
+
+  /// No description provided for @limGrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'You are still growing, so there are no calorie cuts here.'**
+  String get limGrowing;
+
+  /// No description provided for @limGrowingGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'You are still growing, so there are no calorie cuts here. Your body uses about {energy} a day, so that is your goal now.'**
+  String limGrowingGoal(String energy);
+
+  /// No description provided for @limHold.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a time to eat less than your body uses. That is about {energy} a day, so that is your goal now.'**
+  String limHold(String energy);
+
+  /// No description provided for @limHoldLine.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a time to eat less than your body uses, about {energy} a day.'**
+  String limHoldLine(String energy);
+
+  /// No description provided for @limQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your food goal was very low, so we raised it.'**
+  String get limQuiet;
+
+  /// No description provided for @limGone.
+  ///
+  /// In en, this message translates to:
+  /// **'You are still growing, so we took your calorie goal away. My plan helps with good habits instead.'**
+  String get limGone;
+
+  /// No description provided for @limWeightGrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal weights are for adults. You can still log your weight.'**
+  String get limWeightGrown;
+
+  /// No description provided for @limWeightGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal weights are for adults, so we took yours away. You can still log your weight.'**
+  String get limWeightGone;
+
+  /// No description provided for @limWeightRest.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no goal weight for now. You can still log your weight.'**
+  String get limWeightRest;
+
+  /// No description provided for @limWeightLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal weight was below the healthy range for your height. It is now {kg}.'**
+  String limWeightLow(String kg);
+
+  /// No description provided for @limWeightHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your height in your profile first. Then the app can check that a goal weight is healthy for you.'**
+  String get limWeightHeight;
+
+  /// No description provided for @limFastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First, your birthday'**
+  String get limFastTitle;
+
+  /// No description provided for @limFastAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting here is for adults only.'**
+  String get limFastAge;
+
+  /// No description provided for @limFastMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting is for adults, so it is not part of your app.'**
+  String get limFastMinor;
 
   /// No description provided for @weightGoalReached.
   ///
@@ -20042,6 +20210,12 @@ abstract class AppLocalizations {
   /// **'Food, supplements and fasting'**
   String get notifSoundFood;
 
+  /// No description provided for @notifSoundFoodOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get notifSoundFoodOnly;
+
   /// No description provided for @notifSoundOther.
   ///
   /// In en, this message translates to:
@@ -21181,6 +21355,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Based on the range most studies agree on for people who train: more when you are losing weight, to keep your muscle. Going over it is safe, it just adds little.'**
   String get proteinExplain;
+
+  /// No description provided for @protToolWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{g} g for each kg of body weight, the same rule as My plan. More when you lose weight or train for muscle. Extra body fat counts only in part.'**
+  String protToolWhy(String g);
+
+  /// No description provided for @bmiGrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'The usual BMI groups are for adults from 18. Under 18, BMI is read by age and with a parent. A nurse or doctor can help you with it.'**
+  String get bmiGrowing;
 
   /// No description provided for @toolNameWater.
   ///
@@ -22507,6 +22693,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drink water, get out if you feel dizzy and never do intense cold alone. If you have a heart or blood pressure condition, ask your doctor first.'**
   String get recoveryTipBody;
+
+  /// No description provided for @recoveryMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18? Talk with a parent and your doctor first, and never do this alone.'**
+  String get recoveryMinor;
 
   /// No description provided for @recoveryTipOk.
   ///
@@ -27938,6 +28130,12 @@ abstract class AppLocalizations {
   /// **'Log another sport'**
   String get runLogSport;
 
+  /// No description provided for @sportAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All sports'**
+  String get sportAll;
+
   /// No description provided for @runLogHint.
   ///
   /// In en, this message translates to:
@@ -30325,6 +30523,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You told My plan about a heart condition. Ask your doctor before you train hard.'**
   String get rcDoctorHeart;
+
+  /// No description provided for @rcDoctorPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'You told My plan about high blood pressure or regular medicines. Ask your doctor before you train hard.'**
+  String get rcDoctorPressure;
 
   /// No description provided for @rcDoctorPregnant.
   ///
@@ -34403,7 +34607,7 @@ abstract class AppLocalizations {
   /// No description provided for @logRunSport.
   ///
   /// In en, this message translates to:
-  /// **'Run or sport'**
+  /// **'Walk, run or sport'**
   String get logRunSport;
 
   /// No description provided for @logMoodPast.
@@ -35462,6 +35666,12 @@ abstract class AppLocalizations {
   /// **'Coming back counts, heavy weights do not.'**
   String get hmLevelWhy;
 
+  /// No description provided for @hmWeekNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'This week in numbers'**
+  String get hmWeekNumbers;
+
   /// No description provided for @hmStartsCount.
   ///
   /// In en, this message translates to:
@@ -35783,7 +35993,7 @@ abstract class AppLocalizations {
   /// No description provided for @hmStops.
   ///
   /// In en, this message translates to:
-  /// **'Your days appear here as stops.'**
+  /// **'Every workout and run you do shows up on this line.'**
   String get hmStops;
 
   /// No description provided for @hmLiftDone.
@@ -36890,6 +37100,12 @@ abstract class AppLocalizations {
   /// **'Heavy weights, long sessions, eating less and weighing give no points. Points are never taken away.'**
   String get lvNever;
 
+  /// No description provided for @lvNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels are new: 30 levels for showing up. You start at {level}, with all your workouts counted.'**
+  String lvNew(int level);
+
   /// No description provided for @lvDiff.
   ///
   /// In en, this message translates to:
@@ -37213,6 +37429,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Average sleep'**
   String get wkSleep;
+
+  /// No description provided for @wkWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with water logged'**
+  String get wkWater;
+
+  /// No description provided for @wkMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with a mood'**
+  String get wkMood;
 
   /// No description provided for @wkPlanned.
   ///
@@ -39047,7 +39275,7 @@ abstract class AppLocalizations {
   /// No description provided for @keepBody.
   ///
   /// In en, this message translates to:
-  /// **'What you typed is not saved yet.'**
+  /// **'Your change is not saved yet.'**
   String get keepBody;
 
   /// No description provided for @keepDrop.
@@ -39059,7 +39287,7 @@ abstract class AppLocalizations {
   /// No description provided for @keepWriting.
   ///
   /// In en, this message translates to:
-  /// **'Keep writing'**
+  /// **'Keep editing'**
   String get keepWriting;
 
   /// No description provided for @planShape.
@@ -39079,6 +39307,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You need: {list}'**
   String planNeeds(String list);
+
+  /// No description provided for @planNeedsNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'You need no equipment.'**
+  String get planNeedsNothing;
+
+  /// No description provided for @planLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out, it needs equipment you do not have: {list}'**
+  String planLeftOut(String list);
+
+  /// No description provided for @equipPullUpBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull-up bar'**
+  String get equipPullUpBar;
+
+  /// No description provided for @equipDipBars.
+  ///
+  /// In en, this message translates to:
+  /// **'Dip bars'**
+  String get equipDipBars;
+
+  /// No description provided for @equipBench.
+  ///
+  /// In en, this message translates to:
+  /// **'Bench or sturdy chair'**
+  String get equipBench;
 
   /// No description provided for @planAdd.
   ///
