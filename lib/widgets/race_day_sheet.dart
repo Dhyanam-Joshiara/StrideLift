@@ -51,7 +51,7 @@ class ProgDay {
           ? [LookIcons.shoe]
           : {for (final p in session!.parts) workLook(p.work)}.toList();
 
-  String get state => doneOn ?? (done ? t.rpDone : t.rpPlanned);
+  String get state => doneOn ?? (done ? t.rpDone : day.isBefore(todayDate()) ? t.rpOpen : t.rpPlanned);
   String get said => '${t.weekday(day.weekday)}, $title, $state';
 }
 

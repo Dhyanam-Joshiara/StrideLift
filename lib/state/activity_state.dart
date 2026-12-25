@@ -142,7 +142,7 @@ mixin ActivityState on SplitState, FitCore, StatsState, RunState {
     ];
   }
 
-  LoggedSession saveRun(RunResult r) {
+  LoggedSession saveRun(RunResult r, {String? name}) {
     if (r.stations.isNotEmpty) return _saveStations(r);
     final build = r.build;
     return _fileActivity(
@@ -160,7 +160,22 @@ mixin ActivityState on SplitState, FitCore, StatsState, RunState {
               efforts: r.activity == RunActivity.run ? build.track.efforts : null),
       laps: r.laps,
       walks: r.walks,
+      name: name,
     );
+  }
+
+  @override
+  int stationMetersOf(LoggedSession s, LoggedExercise e, LoggedSet x) {
+    final run = s.run;
+    if (run == null || (x.km ?? 0) > 0) return 0;
+    final far = [
+      for (final l in run.laps)
+        if (l.kind == RunStepKind.station && l.rep >= 1 && l.rep <= run.stations.length && l.sec >= 1)
+          if (run.stations[l.rep - 1] case final target when target.id == e.id && target.meters + target.reps + target.sec > 0)
+            target.meters,
+    ];
+    final at = e.sets.indexWhere((y) => identical(x, y));
+    return far.length == e.sets.length && at >= 0 ? far[at] : 0;
   }
 
   LoggedSession _saveStations(RunResult r) {
@@ -222,7 +237,8 @@ mixin ActivityState on SplitState, FitCore, StatsState, RunState {
       double? km,
       RouteTrack? route,
       List<RunLap> laps = const [],
-      bool walks = false}) {
+      bool walks = false,
+      String? name}) {
     final ex = exerciseById(id);
     final guided = laps.any((l) => l.kind == RunStepKind.work);
     final run = RunDetails(laps: guided ? laps : const [], walks: guided && walks, shoe: shoeFor(id)?.id);
@@ -232,6 +248,7 @@ mixin ActivityState on SplitState, FitCore, StatsState, RunState {
       [
         LoggedExercise(id, ex?.name ?? id, ex?.primary ?? 'quads', [LoggedSet(0, 0, sec: sec, km: km)]),
       ],
+      name: name,
       route: route,
       run: run.isEmpty ? null : run,
     );

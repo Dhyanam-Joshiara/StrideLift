@@ -558,7 +558,8 @@ class _LineRow extends StatelessWidget {
         if (stop.tag.isNotEmpty)
           Text(
             stop.tag,
-            style: AppTheme.f(13, weight: FontWeight.w700, color: gc.sage, height: 1.2),
+            style: AppTheme.f(13,
+                weight: open ? FontWeight.w600 : FontWeight.w700, color: open ? gc.textSecondary : gc.sage, height: 1.2),
           ),
       ],
     );

@@ -108,9 +108,12 @@ class RacePlan {
     this.race,
     this.stationClass = StationClass.women,
     this.doubles = false,
+    this.young = false,
     this.missing = const {},
     this.moves = const [],
     this.eases = const {},
+    this.skipped = 0,
+    this.pastDays = const [],
   });
 
   final RaceKind kind;
@@ -122,9 +125,12 @@ class RacePlan {
   final DateTime? race;
   final StationClass stationClass;
   final bool doubles;
+  final bool young;
   final Set<Station> missing;
   final List<(DateTime, DateTime)> moves;
   final Map<DateTime, bool> eases;
+  final int skipped;
+  final List<PastDays> pastDays;
 
   static List<RaceSlot> slotsFor(RaceKind kind, int days) => (kind.tri ? kTriSlots : kStationSlots)[days]!;
   static List<int> usualDays(RaceKind kind, int days) => (kind.tri ? kTriDays : kStationDays)[days]!;
@@ -135,6 +141,13 @@ class RacePlan {
 
   int get building => weeks - kind.taper.length;
 
+  int get _tail => math.min(kind.taper.length, weeks - first - skipped - 1);
+
+  List<int> get order => orderOf(first, weeks, skipped, skipped == 0 ? 0 : _tail);
+
+  int get shownWeeks => weeks - skipped;
+  int shownWeek(int index) => skipped == 0 ? index + 1 : first + order.indexOf(index) + 1;
+
   bool restWeek(int i) => i < building && i > 1 && (building - 1 - i) % 4 == 3;
 
   int get _steps => [for (var i = 0; i < building; i++) if (!restWeek(i)) i].length - 1;
@@ -142,11 +155,20 @@ class RacePlan {
   double get startFactor => math.max(kind.floor, math.pow(1.075, -_steps).toDouble());
 
   double factor(int i) {
-    if (i >= building) return kind.taper[math.min(i - building, kind.taper.length - 1)];
+    if (i >= building) return kind.taper[math.min(i - building, kind.taper.length - 1)] * _reached;
     final grow = math.pow(1 / startFactor, 1 / math.max(1, _steps));
     final done = [for (var k = 0; k < i; k++) if (!restWeek(k)) k].length;
     if (restWeek(i)) return startFactor * math.pow(grow, done - 1) * .7;
     return startFactor * math.pow(grow, done).toDouble();
+  }
+
+  double get _reached => skipped == 0 ? 1 : [for (final i in order) if (i < building) factor(i)].fold(0, math.max);
+
+  int _mostRun(int i) {
+    if (i >= building) return 300;
+    final grown = [for (var k = 0; k <= i; k++) if (!restWeek(k)) k].length;
+    final can = kind.baseFor(weeks).runKm * kSlowMinPerKm * math.pow(kRunGrowth, math.max(1, grown));
+    return restWeek(i) ? math.max(20, can * .8 ~/ 5 * 5) : math.max(25, can ~/ 5 * 5);
   }
 
   double _progress(int i) => ((factor(i) - kind.floor) / (1 - kind.floor)).clamp(0.0, 1.0);
@@ -160,6 +182,8 @@ class RacePlan {
     final easy = light || restWeek(i) || i >= building;
     final lifts = !(kind.tri && restWeek(i)) && (i < weeks - 2 || (kind == RaceKind.sprint || kind == RaceKind.stations) && i < weeks - 1);
     final set = i % 2;
+    final most = _mostRun(i);
+    final longRun = math.min(most, _min(p.longRun, f, 25)), easyRun = math.min(math.max(20, fiveMinutes(most * .8)), _min(p.easyRun, f, 20));
 
     RacePart swim(bool long) => RacePart(RaceWork.swim, _min(long ? p.swimLong : p.swimSkill, f, 20),
         tag: long ? RaceTag.long : RaceTag.skill);
@@ -176,7 +200,7 @@ class RacePlan {
         return RaceSession(lifts ? RaceDayKind.swimStrength : RaceDayKind.swim, [part, if (lifts) strength()],
             strengthSet: set);
       case RaceSlot.swimRun:
-        return RaceSession(RaceDayKind.swimRun, [swim(true), run(_min(p.easyRun, f, 20))]);
+        return RaceSession(RaceDayKind.swimRun, [swim(true), run(easyRun)]);
       case RaceSlot.ride:
         final minutes = _min(p.ride, f, 25);
         final blocks = !easy && i >= 2;
@@ -188,20 +212,19 @@ class RacePlan {
             ],
             hard: blocks);
       case RaceSlot.easyRun:
-        return RaceSession(RaceDayKind.run, [run(_min(p.easyRun, f, 20))]);
+        return RaceSession(RaceDayKind.run, [run(easyRun)]);
       case RaceSlot.runStrength:
         return RaceSession(lifts ? RaceDayKind.runStrength : RaceDayKind.run,
-            [run(_min(p.easyRun, f, 20)), if (lifts) strength()],
+            [run(easyRun), if (lifts) strength()],
             strengthSet: set);
       case RaceSlot.longRun:
-        return RaceSession(RaceDayKind.longRun, [run(_min(p.longRun, f, 25), tag: RaceTag.long)], big: !light);
+        return RaceSession(RaceDayKind.longRun, [run(longRun, tag: RaceTag.long)], big: !light);
       case RaceSlot.run:
         if (easy || i < 1 || i.isEven) {
-          final minutes = _min(p.longRun, f, 25);
-          return RaceSession(easy ? RaceDayKind.run : RaceDayKind.longRun, [run(minutes, tag: easy ? RaceTag.plain : RaceTag.long)],
+          return RaceSession(easy ? RaceDayKind.run : RaceDayKind.longRun, [run(longRun, tag: easy ? RaceTag.plain : RaceTag.long)],
               big: !easy);
         }
-        final fast = _fastRun(i, f, _min(p.longRun, f, 25));
+        final fast = _fastRun(i, f, longRun);
         return RaceSession(RaceDayKind.run,
             [RacePart(RaceWork.run, fast.minutes, feel: RaceFeel.hard, tag: RaceTag.blocks, run: fast)],
             hard: true);
@@ -222,7 +245,7 @@ class RacePlan {
         return RaceSession(RaceDayKind.strength, [strength()], hard: !easy, strengthSet: set);
       case RaceSlot.skill:
         return RaceSession(RaceDayKind.runSkill, [
-          run(_min(p.easyRun, f, 20)),
+          run(easyRun),
           RacePart(RaceWork.stations, 15, tag: RaceTag.skill, mix: _skillMix(i)),
         ]);
       case RaceSlot.mix:
@@ -236,8 +259,8 @@ class RacePlan {
   }
 
   PlannedRun _fastRun(int i, double f, int minutes) {
-    final (push, rest) = switch (i % 4) { 1 => (60, 90), _ => (180, 120) };
     final room = math.max(8, minutes - 15) * 60;
+    final (push, rest) = i % 4 == 1 || room < 780 ? (60, 90) : (180, 120);
     final most = push == 60 ? 10 : 6;
     final n = ((room + rest) ~/ (push + rest)).clamp(3, most);
     final spare = math.max(0, fiveMinutes(minutes * .95) * 60 - 900 - n * push - (n - 1) * rest);
@@ -263,12 +286,12 @@ class RacePlan {
                       _ => 10,
                     })),
             reps: s.reps == 0 ? 0 : near(s.reps, 5),
-            kg: s.kg(stationClass) == 0 ? 0 : _weight(s, load));
+            kg: s.kg(stationClass) == 0 ? 0 : _weight(s, young ? math.min(load, .6) : load));
     return StationRound(meters, s, target, s.sec * share + 20, swapped: swap);
   }
 
   double _weight(Station s, double load) {
-    final kg = s.kg(stationClass);
+    final kg = s.kg(young ? StationClass.women : stationClass);
     if (load >= .99 || s == Station.wallBall) return kg;
     double down(List<double> have) => have.lastWhere((x) => x <= kg * load + .01, orElse: () => have.first);
     return switch (s) {
@@ -303,9 +326,9 @@ class RacePlan {
     ], warm: 0, cool: 0);
   }
 
-  static StationMix raceMix(StationClass c, {bool doubles = false, Set<Station> missing = const {}}) {
+  static StationMix raceMix(StationClass c, {bool doubles = false, bool young = false, Set<Station> missing = const {}}) {
     final plan = RacePlan(
-        kind: RaceKind.stations, weeks: 8, days: const [1, 3, 5], from: DateTime(2026), stationClass: c, missing: missing);
+        kind: RaceKind.stations, weeks: 8, days: const [1, 3, 5], from: DateTime(2026), stationClass: c, young: young, missing: missing);
     return StationMix([for (final s in Station.values) plan._round(s, 1000, 1, 1)], warm: 0, cool: 0);
   }
 
@@ -315,7 +338,7 @@ class RacePlan {
           const RacePart(RaceWork.ride, 0, tag: RaceTag.race),
           const RacePart(RaceWork.run, 0, tag: RaceTag.race),
         ] else
-          RacePart(RaceWork.stations, 0, tag: RaceTag.race, mix: raceMix(stationClass, doubles: doubles, missing: missing)),
+          RacePart(RaceWork.stations, 0, tag: RaceTag.race, mix: raceMix(stationClass, doubles: doubles, young: young, missing: missing)),
       ]);
 
   List<RaceSession> plainWeek(int i) => [for (final s in slots) sessionFor(s, i)];
@@ -323,13 +346,33 @@ class RacePlan {
   int weekMinutes(int i) => plainWeek(i).fold(0, (a, s) => a + s.minutes);
 
   ({double first, double peak, double usual}) get hours {
-    final all = [for (var i = first; i < weeks - 1; i++) weekMinutes(i) / 60];
+    final all = [for (final i in order) if (i < weeks - 1) weekMinutes(i) / 60];
     if (all.isEmpty) return (first: 0, peak: 0, usual: 0);
     return (first: all.first, peak: all.reduce(math.max), usual: all.reduce((a, b) => a + b) / all.length);
   }
 
-  static ({PlanStart start, DateTime from, int first, int weeks, DateTime? better}) fitTo(RaceKind kind, int weeks, DateTime today,
-      {DateTime? race, List<int>? days}) {
+  int longestIn(int i) => plainWeek(i).fold(0, (m, s) => math.max(m, s.minutesOf(RaceWork.run)));
+
+  static int _safeFirst(RacePlan plan, int first, ({int run, int ride}) longest) {
+    final base = plan.kind.baseFor(plan.weeks);
+    final run = math.max(longest.run * kRunGrowth, base.runKm * kSlowMinPerKm);
+    final ride = math.max(longest.ride * kRunGrowth, base.rideKm * 3);
+    if (first == plan.weeks - 1) return first;
+    var at = 0, topRun = 0, topRide = 0;
+    for (var i = 0; i <= first; i++) {
+      for (final s in plan.plainWeek(i)) {
+        topRun = math.max(topRun, s.minutesOf(RaceWork.run));
+        topRide = math.max(topRide, s.minutesOf(RaceWork.ride));
+      }
+      if (i > 0 && (topRun > run || topRide > ride)) return at;
+      if (!plan.restWeek(i)) at = i;
+    }
+    return first;
+  }
+
+  static ({PlanStart start, DateTime from, int first, int skipped, int weeks, DateTime? better}) fitTo(
+      RaceKind kind, int weeks, DateTime today,
+      {DateTime? race, List<int>? days, RaceSize size = RaceSize.gentle, ({int run, int ride})? longest}) {
     final monday = runMonday(today);
     if (race == null) {
       final all = days ?? usualDays(kind, kind.usualDays);
@@ -338,6 +381,7 @@ class RacePlan {
         start: PlanStart.now,
         from: left * 2 >= all.length ? today : addDays(monday, 7),
         first: 0,
+        skipped: 0,
         weeks: weeks,
         better: null
       );
@@ -346,8 +390,15 @@ class RacePlan {
     final use = kind.weekChoices.lastWhere((w) => w <= have, orElse: () => kind.weekChoices.first);
     final need = have >= weeks ? weeks : use;
     if (have > need) {
-      return (start: PlanStart.later, from: addDays(monday, 7 * (have - need)), first: 0, weeks: need, better: null);
+      return (start: PlanStart.later, from: addDays(monday, 7 * (have - need)), first: 0, skipped: 0, weeks: need, better: null);
     }
+    final late = (need - have).clamp(0, need - 1);
+    final first = longest == null
+        ? late
+        : _safeFirst(
+            RacePlan(kind: kind, weeks: need, days: days ?? usualDays(kind, kind.usualDays), from: today, size: size),
+            late,
+            longest);
     return (
       start: have == need
           ? PlanStart.now
@@ -355,7 +406,8 @@ class RacePlan {
               ? PlanStart.late
               : PlanStart.tooShort,
       from: today,
-      first: (need - have).clamp(0, need - 1),
+      first: first,
+      skipped: late - first,
       weeks: need,
       better: have >= kind.atLeast ? null : addDays(race, 7 * (need - have)),
     );
@@ -364,29 +416,37 @@ class RacePlan {
   int? weekOn(DateTime monday, bool Function(DateTime day) sick) {
     final at = daysApart(this.monday, monday) ~/ 7;
     if (at < 0) return null;
-    var index = first + at;
+    var place = at;
     if (race == null) {
       for (var w = 0; w < at; w++) {
-        if (_sickDays(addDays(this.monday, 7 * w), sick) >= 3) index--;
+        if (_sickDays(addDays(this.monday, 7 * w), sick) >= 3) place--;
       }
     }
-    return index >= weeks ? null : index;
+    return order.elementAtOrNull(place);
   }
 
   static int _sickDays(DateTime monday, bool Function(DateTime day) sick) =>
       [for (var d = 0; d < 7; d++) if (sick(addDays(monday, d))) d].length;
+
+  bool _open(DateTime d) => !d.isBefore(from) && (race == null || d.isBefore(addDays(race!, -1)));
+
+  RacePlan withDays(List<int> days, DateTime monday, bool Function(DateTime day) sick, bool Function(DateTime was, DateTime now) keep) =>
+      copyWith(
+          days: days,
+          pastDays: this.monday.isBefore(monday) ? addPastDays(pastDays, monday, this.days) : pastDays,
+          moves: movesForNewDays(
+              was: this.days, now: days, monday: monday, moves: moves, free: (d) => !sick(d) && _open(d), keep: keep));
 
   List<DatedSession> weekSessions(DateTime monday, bool Function(DateTime day) sick) {
     final index = weekOn(monday, sick);
     if (index == null) return const [];
     final eased = _sickDays(addDays(monday, -7), sick) >= 3 && !monday.isBefore(from);
     final race = this.race;
-    bool open(DateTime d) => !d.isBefore(from) && (race == null || d.isBefore(addDays(race, -1)));
     final out = <DateTime, RaceSession>{};
     final moved = <RaceSession>[], gone = <DateTime>[];
-    for (final (n, weekday) in days.indexed) {
+    for (final (n, weekday) in daysIn(monday, days, pastDays).indexed) {
       final day = addDays(monday, weekday - 1);
-      if (!open(day)) continue;
+      if (!_open(day)) continue;
       final slot = slots[n];
       final left = race == null ? 99 : daysApart(day, race);
       final short = left < 4 || slot.big && left < 7;
@@ -403,12 +463,12 @@ class RacePlan {
       final easy = moved[n].easier;
       if (easy == null || easy.minutes == 0) continue;
       for (var next = addDays(day, 1); next.isBefore(addDays(monday, 7)); next = addDays(next, 1)) {
-        if (sick(next) || out.containsKey(next) || !open(next)) continue;
+        if (sick(next) || out.containsKey(next) || !_open(next)) continue;
         out[next] = easy;
         break;
       }
     }
-    applyMoves(out, moves, monday, (d) => !sick(d) && open(d));
+    applyMoves(out, moves, monday, (d) => !sick(d) && _open(d));
     for (final MapEntry(key: day, value: rest) in eases.entries) {
       final session = out[day];
       if (session == null) continue;
@@ -450,9 +510,12 @@ class RacePlan {
           int? weeks,
           DateTime? Function()? race,
           Set<Station>? missing,
+          bool? young,
           StationClass? stationClass,
           List<(DateTime, DateTime)>? moves,
-          Map<DateTime, bool>? eases}) =>
+          Map<DateTime, bool>? eases,
+          int? skipped,
+          List<PastDays>? pastDays}) =>
       RacePlan(
         kind: kind,
         weeks: weeks ?? this.weeks,
@@ -463,9 +526,12 @@ class RacePlan {
         race: race == null ? this.race : race(),
         stationClass: stationClass ?? this.stationClass,
         doubles: doubles,
+        young: young ?? this.young,
         missing: missing ?? this.missing,
         moves: moves ?? this.moves,
         eases: eases ?? this.eases,
+        skipped: skipped ?? this.skipped,
+        pastDays: pastDays ?? this.pastDays,
       );
 
   Map<String, dynamic> toJson() => {
@@ -478,9 +544,12 @@ class RacePlan {
         if (race != null) 'r': dayText(race!),
         if (kind == RaceKind.stations) 'c': stationClass.name,
         if (doubles) 'two': true,
+        if (young) 'y': true,
         if (missing.isNotEmpty) 'no': [for (final s in missing) s.name],
         if (moves.isNotEmpty) 'm': movesJson(moves),
         if (eases.isNotEmpty) 'e': easesJson(eases),
+        if (skipped > 0) 'x': skipped,
+        if (pastDays.isNotEmpty) 'h': pastDaysJson(pastDays),
       };
 
   static RacePlan? fromJson(Object? raw) {
@@ -494,16 +563,20 @@ class RacePlan {
         : const <int>[];
     if (!kind.dayChoices.contains(days.length)) return null;
     final race = DateTime.tryParse('${raw['r']}');
+    final first = raw['f'] is num ? (raw['f'] as num).toInt().clamp(0, (weeks as int) - 1) : 0;
     return RacePlan(
       kind: kind,
       weeks: weeks as int,
       days: days,
       from: DateTime(from.year, from.month, from.day),
       size: raw['n'] == true ? RaceSize.normal : RaceSize.gentle,
-      first: raw['f'] is num ? (raw['f'] as num).toInt().clamp(0, weeks - 1) : 0,
+      first: first,
+      skipped: raw['x'] is num ? (raw['x'] as num).toInt().clamp(0, weeks - 1 - first) : 0,
+      pastDays: readPastDays(raw['h'], days.length),
       race: race == null ? null : DateTime(race.year, race.month, race.day),
       stationClass: StationClass.values.asNameMap()[raw['c']] ?? StationClass.women,
       doubles: raw['two'] == true,
+      young: raw['y'] == true,
       missing: {for (final s in raw['no'] is List ? raw['no'] as List : const []) ?Station.values.asNameMap()[s]},
       moves: readMoves(raw['m']),
       eases: readEases(raw['e']),

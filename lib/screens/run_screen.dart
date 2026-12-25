@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../models/split.dart';
 import '../models/interval_plan.dart';
 import '../models/route_track.dart';
+import '../models/run_plan.dart' show RunKind;
 import '../models/run_rival.dart';
 import '../services/host.dart';
 import '../services/run_photos.dart';
@@ -180,13 +181,15 @@ class _RunScreenState extends State<RunScreen> {
   Future<void> _finish() async {
     if (_busy) return;
     run.pause();
+    final planned = run.guide?.planned ?? false ? fit.runToday : null;
+    final name = planned == null || run.hasStations || planned.kind == RunKind.race ? null : plannedRunName(planned);
     final result = run.result();
     if (result == null) {
       showNotchToast(context, t.runTooShort, icon: PhosphorIconsRegular.timer, accent: context.gc.textSecondary);
       return;
     }
     setState(() => _busy = true);
-    final saved = fit.saveRun(result);
+    final saved = fit.saveRun(result, name: name);
     photos.attach(result.start, saved, (m) => runDistanceText(m / 1000, digits: 1, activity: result.activity));
     await run.discard();
     HapticFeedback.heavyImpact();
@@ -434,7 +437,7 @@ class _RunScreenState extends State<RunScreen> {
     final plan = _plan;
     final place = runPlanPlace();
     final (title, body) = race != null
-        ? (t.grTodayTitle(raceName(race)), t.grToday)
+        ? (t.grTodayTitle(raceName(race)), raceDayLine())
         : today != null && fit.followsRunPlan
             ? (plannedRunTitle(today), [if (place.isNotEmpty) '$place.', plannedRunDetail(today)].join(' '))
             : plan != null

@@ -86,7 +86,7 @@ class RunWeekCard extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${t.rpWeekOf(week.index + 1, plan.weeks)} · ${t.rpDoneOf(done > of ? of : done, of)}',
+                Text('${t.rpWeekOf(plan.shownWeek(week.index), plan.shownWeeks)} · ${t.rpDoneOf(done > of ? of : done, of)}',
                     style: AppTheme.f(14.5, weight: FontWeight.w800, color: gc.text)),
                 const SizedBox(height: 2),
                 Text(up ? t.rpStepDoneBody : runPlanLine(), style: planBody(gc, size: 13)),
@@ -117,7 +117,7 @@ class RaceWeekCard extends StatelessWidget {
     final week = raceWeekOf(session)!;
     final done = week.done.where((d) => d.isNotEmpty && !d.contains(null)).length;
     return OptionGroup([
-      OptionItem('${t.rpWeekOf(week.index + 1, fit.racePlan!.weeks)} · ${t.rcDone(done, week.sessions.length)}',
+      OptionItem('${t.rpWeekOf(fit.racePlan!.shownWeek(week.index), fit.racePlan!.shownWeeks)} · ${t.rcDone(done, week.sessions.length)}',
           icon: PhosphorIconsRegular.flagCheckered, detail: programmeLine(), onTap: fit.goRunPlan),
     ]);
   }
@@ -461,6 +461,8 @@ class AllBestsCard extends StatelessWidget {
 class PacesCard extends StatelessWidget {
   const PacesCard({super.key});
 
+  static String _span(String a, String b) => a == b ? a : t.tpRange(a, b);
+
   static String _about(double sec) {
     final step = sec < 3600 ? 5 : 60;
     return routeClock((sec / step).round() * step);
@@ -476,7 +478,7 @@ class PacesCard extends StatelessWidget {
     final time = routeClock(f.sec.round());
     final targets = [
       for (final m in const [5000.0, 10000.0, kHalfMeters, kMarathonMeters])
-        if (f.predict(m) case final p?) (distanceName(m / 1000), t.tpRange(_about(p.low), _about(p.high))),
+        if (f.predict(m) case final p?) (distanceName(m / 1000), _span(_about(p.low), _about(p.high))),
     ];
     Widget row(String name, String? hint, String value) => Padding(
           padding: const EdgeInsets.only(top: 12),

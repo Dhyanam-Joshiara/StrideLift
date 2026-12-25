@@ -65,9 +65,31 @@ mixin RunState on SplitState, FitCore, StatsState {
   void setRunDays(List<int> days) {
     final plan = runProgram;
     if (plan == null || days.length != plan.days.length || days.toSet().length != days.length) return;
-    runProgram = plan.copyWith(days: days, moves: const []);
+    final monday = runMonday(todayDate());
+    final week = runWeekView(monday);
+    runProgram = plan.withDays(days, monday, _sickOn, _keepsDay({
+      for (final (i, r) in (week?.runs ?? const <DatedRun>[]).indexed) if (week!.done[i] != null) r.day,
+    }));
     _runChanged();
   }
+
+  bool Function(DateTime was, DateTime now) _keepsDay(Set<DateTime> done) {
+    final today = todayDate();
+    return (was, now) => done.contains(was) || (!was.isBefore(today) && now.isBefore(today));
+  }
+
+  ({int run, int ride}) get longestMinutes => _remember('longestMinutes', () {
+        final from = shiftDays(todayDate(), -30);
+        var run = 0, ride = 0;
+        for (final s in sessions) {
+          if (s.dayKey.isBefore(from) || withStations(s)) continue;
+          int of(bool Function(String id) sport) =>
+              s.exercises.where((e) => sport(e.id)).fold(0, (a, e) => a + e.sets.fold(0, (b, x) => b + (x.sec ?? 0))) ~/ 60;
+          run = math.max(run, of(kRunIds.contains));
+          ride = math.max(ride, of(const {'outdoor-cycling', 'cycling'}.contains));
+        }
+        return (run: run, ride: ride);
+      }, todayDate());
 
   void setRunLevel(int level) {
     final plan = runProgram;
@@ -209,13 +231,15 @@ mixin RunState on SplitState, FitCore, StatsState {
     _sortRaces();
     final plan = runProgram;
     if (plan != null && was != null && plan.race == was.date && was.date != race.date) {
-      final fit = RunPlan.fitTo(plan.goal, todayDate(), race: race.date);
-      runProgram = plan.copyWith(race: () => race.date, from: fit.from, first: fit.first);
+      final fit = RunPlan.fitTo(plan.goal, todayDate(), race: race.date, days: plan.days, longest: longestMinutes.run);
+      runProgram = plan.copyWith(race: () => race.date, from: fit.from, first: fit.first, skipped: fit.skipped, pastDays: const []);
     }
     final program = racePlan;
     if (program != null && was != null && program.race == was.date && was.date != race.date) {
-      final fit = RacePlan.fitTo(program.kind, program.weeks, todayDate(), race: race.date);
-      racePlan = program.copyWith(race: () => race.date, from: fit.from, first: fit.first, weeks: fit.weeks);
+      final fit = RacePlan.fitTo(program.kind, program.weeks, todayDate(),
+          race: race.date, days: program.days, size: program.size, longest: longestMinutes);
+      racePlan = program.copyWith(
+          race: () => race.date, from: fit.from, first: fit.first, skipped: fit.skipped, pastDays: const [], weeks: fit.weeks);
     }
     _runChanged();
   }

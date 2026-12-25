@@ -49,6 +49,7 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
   StationClass _class = !fit.lacks('sex') && fit.profile.sex == 'male' ? StationClass.men : StationClass.women;
   bool _pair = false;
   final Set<Station> _missing = {};
+  bool _daysPicked = false;
 
   RunGoal? get goal => _choice.goal;
   RaceKind? get kind => _choice.kind;
@@ -60,19 +61,20 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
     _reset();
   }
 
-  void _reset() {
+  void _reset({({DateTime? race, List<int> days})? keep}) {
     final k = kind;
     _base = null;
     _doctor = false;
     final next = fit.nextRace;
     final fits = next != null &&
         (k == null ? next.kind.isEmpty && (RunGoal.forKm(next.km) ?? RunGoal.faster5k) == goal : next.kind == k.name);
-    _race = fits ? next.date : null;
+    _race = keep?.race ?? (fits ? next.date : null);
+    final count = keep?.days.length;
     if (k == null) {
-      _days = RunPlan.usualDays[goal == RunGoal.marathon ? 4 : 3]!;
+      _days = RunPlan.usualDays[count] ?? RunPlan.usualDays[goal == RunGoal.marathon ? 4 : 3]!;
       _weeks = goal!.weeks;
     } else {
-      _days = RacePlan.usualDays(k, k.long ? k.dayChoices.first : k.usualDays);
+      _days = RacePlan.usualDays(k, k.dayChoices.contains(count) ? count! : k.long ? k.dayChoices.first : k.usualDays);
       _weeks = k.weekChoices[k.weekChoices.length ~/ 2];
     }
   }
@@ -80,31 +82,42 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
   void _switch(RaceChoice c) {
     HapticFeedback.selectionClick();
     setState(() {
+      final keep = (race: _race, days: _daysPicked ? _days : const <int>[]);
       _choice = RaceSetupScreen.choice = c;
-      _reset();
+      _reset(keep: keep);
     });
   }
 
+  ({PlanStart start, DateTime from, int first, int skipped, DateTime? better}) get _runFit => RunPlan.fitTo(goal!, todayDate(), race: _race, days: _days, longest: fit.longestMinutes.run);
+
+  ({PlanStart start, DateTime from, int first, int skipped, int weeks, DateTime? better}) get _raceFit => RacePlan.fitTo(kind!, _weeks, todayDate(),
+      race: _race, days: _days, size: _size, longest: fit.longestMinutes);
+
   RunPlan _runPlan() {
-    final f = RunPlan.fitTo(goal!, todayDate(), race: _race, days: _days);
-    return RunPlan(goal: goal!, days: _days, from: f.from, first: f.first, race: beginner ? null : _race);
+    final f = _runFit;
+    return RunPlan(
+        goal: goal!, days: _days, from: f.from, first: f.first, skipped: f.skipped, race: beginner ? null : _race);
   }
 
   RacePlan _racePlan() {
     final k = kind!;
-    final f = RacePlan.fitTo(k, _weeks, todayDate(), race: _race, days: _days);
+    final f = _raceFit;
     return RacePlan(
         kind: k,
         weeks: f.weeks,
         days: _days,
         from: f.from,
         first: f.first,
+        skipped: f.skipped,
+        young: _young,
         race: _race,
         size: _size,
         stationClass: _class,
         doubles: k == RaceKind.stations && _pair,
         missing: k == RaceKind.stations ? {..._missing} : const {});
   }
+
+  bool get _young => kind != null && (fit.adultForRaces == false || _adult == false);
 
   bool get _hard => kind != null || goal == RunGoal.half || goal == RunGoal.marathon;
   bool get _adultOnly => kind?.adult ?? (goal == RunGoal.half || goal == RunGoal.marathon);
@@ -156,6 +169,10 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
           if (!beginner) ...[const SizedBox(height: 12), _which(gc)],
           for (final n in _clashNotes()) ...[const SizedBox(height: 12), n],
           for (final n in notes) ...[const SizedBox(height: 12), n],
+          if (ready ? _safeNote() : null case final text?) ...[
+            const SizedBox(height: 12),
+            RaceNote(lines: [text], look: LookIcons.shoe),
+          ],
           if (ready && warn != null) ...[
             const SizedBox(height: 12),
             RaceNote(lines: [warn], look: LookIcons.calendar),
@@ -239,6 +256,22 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
     ]);
   }
 
+  String? _safeNote() {
+    final (first, top) = switch (kind) {
+      null => switch (_runPlan()) {
+          final p when p.skipped > 0 => _span([for (final i in p.order.take(p.order.length - 1)) p.longestIn(i)]),
+          _ => (0, 0),
+        },
+      _ => switch (_racePlan()) {
+          final p when p.skipped > 0 => _span([for (final i in p.order.take(p.order.length - 1)) p.longestIn(i)]),
+          _ => (0, 0),
+        },
+    };
+    return first == 0 ? null : t.rcSafeStart(first, top);
+  }
+
+  static (int, int) _span(List<int> all) => all.isEmpty ? (0, 0) : (all.first, all.reduce(math.max));
+
   int get _planWeeks => kind == null ? goal!.weeks : _racePlan().weeks;
 
   Widget _bars() {
@@ -246,16 +279,18 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
       final p = _racePlan();
       return BarsByWeek(
           title: t.rcHoursByWeek,
-          values: [for (var i = 0; i < p.weeks; i++) p.weekMinutes(i) / 60],
+          first: p.skipped > 0 ? p.first + 1 : 1,
+          values: [for (final i in p.skipped > 0 ? p.order : [for (var i = 0; i < p.weeks; i++) i]) p.weekMinutes(i) / 60],
           text: (h) => t.rcHours(hoursText(h)));
     }
     final values = [
       if (beginner)
         for (final l in kRunLadder) l.run / 60
-      else
-        for (final f in kRunFactors[goal]!) RunPlan.longMinutes(goal!, _days.length, f).toDouble(),
+      else if (_runPlan() case final p)
+        for (final i in p.skipped > 0 ? p.order : [for (var i = 0; i < p.weeks; i++) i]) p.longestIn(i).toDouble(),
     ];
     return BarsByWeek(
+        first: beginner || _runFit.skipped == 0 ? 1 : _runFit.first + 1,
         title: t.rcLongestByWeek,
         values: values,
         text: (m) => m >= 60
@@ -276,7 +311,11 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
     }
     final p = _runPlan();
     final all = [
-      for (var i = 0; i < p.weeks - (beginner ? 0 : 1); i++)
+      for (final i in beginner
+          ? [for (var i = 0; i < p.weeks; i++) i]
+          : p.order.length > 1
+              ? p.order.take(p.order.length - 1)
+              : p.order)
         (beginner
                 ? RunPlan.ladderRun(i).minutes * 3
                 : RunPlan.slots[_days.length]!.fold(0, (a, s) => a + p.runFor(s, i).minutes)) /
@@ -459,7 +498,10 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
             k == null ? t.rpPerWeek : t.rcDaysWeek,
             [for (final n in k?.dayChoices ?? RunPlan.slots.keys) (n, '$n')],
             (n) => n == _days.length,
-            (n) => _days = k == null ? RunPlan.usualDays[n]! : RacePlan.usualDays(k, n))
+            (n) {
+              _daysPicked = true;
+              _days = k == null ? RunPlan.usualDays[n]! : RacePlan.usualDays(k, n);
+            })
       else ...[
         Padding(
           padding: const EdgeInsets.only(top: 6, bottom: 8),
@@ -530,7 +572,13 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
         if (v && _class.pro) _class = _class == StationClass.menPro ? StationClass.men : StationClass.women;
         if (!v && _class == StationClass.mixed) _class = StationClass.women;
       }),
-      _pills(
+      if (_young)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Text(t.rcYoung, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text, height: 1.4)),
+        )
+      else
+        _pills(
           gc,
           t.rcClass,
           [
@@ -569,37 +617,32 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
   }
 
   (String?, DateTime?) _warning() {
-    final race = _race;
     if (beginner) return (null, null);
     final k = kind;
     if (k == null) {
-      final g = goal!;
-      final f = RunPlan.fitTo(g, todayDate(), race: race, days: _days);
-      if (f.start == PlanStart.tooShort) return (t.rcTooShort(g.weeks - f.first, t.shortDateYear(f.better!)), f.better);
-      final first = RunPlan.longMinutes(g, _days.length, kRunFactors[g]![f.first]);
-      final longest = _longestMinutes();
-      return (f.first > 0 && longest > 0 && first > longest * 1.4 ? t.rpBigStep(first) : null, null);
+      final f = _runFit, p = _runPlan();
+      if (f.start == PlanStart.tooShort) return (t.rcTooShort(p.order.length, t.shortDateYear(f.better!)), f.better);
+      return (_bigStep(p.longestIn(f.first)), null);
     }
-    final f = RacePlan.fitTo(k, _weeks, todayDate(), race: race, days: _days);
-    if (f.start == PlanStart.tooShort) return (t.rcTooShort(f.weeks - f.first, t.shortDateYear(f.better!)), f.better);
-    final first = _racePlan().plainWeek(f.first).fold(0, (m, s) => math.max(m, s.minutesOf(RaceWork.run)));
-    final longest = _longestMinutes();
-    return (f.first > 0 && longest > 0 && first > longest * 1.4 ? t.rpBigStep(first) : null, null);
+    final f = _raceFit, p = _racePlan();
+    if (f.start == PlanStart.tooShort) return (t.rcTooShort(p.order.length, t.shortDateYear(f.better!)), f.better);
+    return (_bigStep(p.longestIn(f.first)), null);
+  }
+
+  String? _bigStep(int first) {
+    final longest = fit.longestMinutes.run;
+    return longest > 0 && first > longest * 1.4 ? t.rpBigStep(first) : null;
   }
 
   List<Widget> _dateNotes() {
     if (beginner) return const [];
     final (start, from, first, weeks) = switch (kind) {
-      null => switch (RunPlan.fitTo(goal!, todayDate(), race: _race, days: _days)) {
-          final f => (f.start, f.from, f.first, goal!.weeks),
-        },
-      final k => switch (RacePlan.fitTo(k, _weeks, todayDate(), race: _race, days: _days)) {
-          final f => (f.start, f.from, f.first, f.weeks),
-        },
+      null => switch ((_runFit, _runPlan())) { (final f, final p) => (f.start, f.from, f.first, p.order.length) },
+      _ => switch ((_raceFit, _racePlan())) { (final f, final p) => (f.start, f.from, f.first, p.order.length) },
     };
     final text = switch (start) {
       PlanStart.later => t.rcStartsOn(t.longDate(from)),
-      PlanStart.late => t.rcStartsLate(weeks - first, first + 1),
+      PlanStart.late when first > 0 => t.rcStartsLate(weeks, first + 1),
       PlanStart.now when from.isAfter(todayDate()) => t.rcStartsMonday(t.longDate(from)),
       _ => null,
     };
@@ -610,19 +653,9 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
     final style = AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text, height: 1.45);
     if (beginner) return Text(t.rpPreview5k, style: style);
     if (kind != null) return const SizedBox.shrink();
-    final g = goal!;
-    final f = RunPlan.fitTo(g, todayDate(), race: _race, days: _days);
-    return Text(
-        t.rpPreview(_days.length, RunPlan.longMinutes(g, _days.length, kRunFactors[g]![f.first]),
-            RunPlan.longMinutes(g, _days.length, 1)),
-        style: style);
-  }
-
-  int _longestMinutes() {
-    final from = shiftDays(todayDate(), -30);
-    return fit.plainRuns
-        .where((s) => !s.dayKey.isBefore(from))
-        .fold(0, (m, s) => math.max(m, fit.runSecOf(s) ~/ 60));
+    final p = _runPlan();
+    final (first, top) = _span([for (final i in p.order) p.longestIn(i)]);
+    return Text(t.rpPreview(_days.length, first, top), style: style);
   }
 }
 
@@ -761,6 +794,8 @@ class LegDayNote extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: fit,
         builder: (context, _) {
+          final close = big == null ? fit.legsBeforeRace : null;
+          if (close != null) return RaceNote(look: LookIcons.leg, lines: [t.rcLegsRace(t.weekday(close.weekday))]);
           final clash = fit.legClashes(big).firstOrNull;
           if (clash == null) return const SizedBox.shrink();
           final to = fit.betterLegDay(clash.legs, big);

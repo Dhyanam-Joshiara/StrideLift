@@ -160,7 +160,7 @@ class RaceList extends StatelessWidget {
     final next = [for (final r in fit.races) if (!r.date.isBefore(today)) r];
     final past = [for (final r in fit.races.reversed) if (r.date.isBefore(today)) r];
     String when(GoalRace r) => [
-          if (r.date == today) t.grToday else t.grIn(daysBetween(today, r.date)),
+          if (r.date == today) raceDayLine() else t.grIn(daysBetween(today, r.date)),
           t.shortDateYear(r.date),
           if (r.goalSec != null) t.grGoalLine(ltr(goalClock(r.goalSec!))),
         ].join(' · ');

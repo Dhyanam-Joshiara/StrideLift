@@ -3963,3 +3963,13 @@ runLogCheckLong
 runLogCheckShort
 runLogCheckKeep
 runLogCheckBack
+rcLeftOut
+rcOver
+rcOverBody
+rcOverNone
+rcRaceCalm
+rcDaysKept
+rcLegsRace
+rcSafeStart
+rcYoung
+rpOpen

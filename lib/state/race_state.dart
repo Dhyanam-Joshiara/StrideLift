@@ -20,7 +20,7 @@ mixin RaceState on RunState, NextSetState, ReadyState {
 
   void startRacePlan(RacePlan plan) {
     runProgram = null;
-    racePlan = plan;
+    racePlan = plan.copyWith(young: adultForRaces == false);
     final race = plan.race;
     if (race != null && raceOn(race) == null) {
       races.add(GoalRace('r${DateTime.now().microsecondsSinceEpoch}',
@@ -38,7 +38,12 @@ mixin RaceState on RunState, NextSetState, ReadyState {
   void setRaceDays(List<int> days) {
     final plan = racePlan;
     if (plan == null || days.length != plan.days.length || days.toSet().length != days.length) return;
-    racePlan = plan.copyWith(days: days, moves: const []);
+    final monday = runMonday(todayDate());
+    final week = raceWeekView(monday);
+    racePlan = plan.withDays(days, monday, _sickOn, _keepsDay({
+      for (final (i, s) in (week?.sessions ?? const <DatedSession>[]).indexed)
+        if (week!.done[i].any((d) => d != null)) s.day,
+    }));
     _runChanged();
   }
 
@@ -69,6 +74,13 @@ mixin RaceState on RunState, NextSetState, ReadyState {
     if (run != null) runProgram = run.copyWith(eases: {...run.eases}..remove(day));
     if (race != null) racePlan = race.copyWith(eases: {...race.eases}..remove(day));
     _runChanged();
+  }
+
+  ({int done, int all}) get programmeDone {
+    final race = [for (final w in raceWeeks) ...w.done.map((d) => d.isNotEmpty && !d.contains(null))];
+    final run = [for (final w in runProgramWeeks) ...w.done.map((d) => d != null)];
+    final all = [...race, ...run];
+    return (done: all.where((d) => d).length, all: all.length);
   }
 
   bool get programmeStarted {
@@ -287,6 +299,17 @@ mixin RaceState on RunState, NextSetState, ReadyState {
   bool _legNear(int d, int moving) =>
       [d % 7 + 1, (d + 5) % 7 + 1].any((x) => x != moving && _legDay(x));
 
+  int _after(int d, Set<int> big) => big.contains((d + 5) % 7 + 1) ? 1 : 0;
+
+  DateTime? get legsBeforeRace {
+    final race = runProgram?.race ?? racePlan?.race;
+    final today = todayDate();
+    if (race == null || race.isBefore(today)) return null;
+    return [for (var i = 3; i > 0; i--) shiftDays(race, -i)]
+        .where((d) => !d.isBefore(today) && daysBetween(today, d) < 7 && _legDay(d.weekday))
+        .firstOrNull;
+  }
+
   int? betterLegDay(int from, [Set<int>? big]) {
     final days = big ?? bigWeekdays;
     if (splitId.isEmpty) return null;
@@ -294,6 +317,7 @@ mixin RaceState on RunState, NextSetState, ReadyState {
     final free = [for (var i = 1; i < 7; i++) (from - 1 + i) % 7 + 1].where((d) {
       return !bad(d) && !_legDay(d) && !_legNear(d, from);
     }).toList();
+    free.sort((a, b) => _after(a, days).compareTo(_after(b, days)));
     return free.where((d) => splitWeek[d]?.isRest ?? true).firstOrNull ?? free.firstOrNull;
   }
 
