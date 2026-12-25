@@ -74,11 +74,14 @@ class _Summary extends StatelessWidget {
     final notes = [for (final n in input.notes) if (_lasting.contains(n)) planNoteText(n, input)];
     return SafeArea(
       bottom: false,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+      child: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),
+          child: ScreenHeader(title: t.epTitle, subtitle: planGoalName(plan.goal), onBack: fit.popRoute),
+        ),
+        Expanded(child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          ScreenHeader(title: t.epTitle, subtitle: planGoalName(plan.goal), onBack: fit.popRoute),
-          const SizedBox(height: 18),
           if (plan.habits) ...[
             if (notes.isNotEmpty) ...[PlanNotes(notes), gap],
             const PlanHabits(),
@@ -107,7 +110,8 @@ class _Summary extends StatelessWidget {
             Text(t.epEstimate, textAlign: TextAlign.center, style: planBody(gc, size: 12)),
           ],
         ]),
-      ),
+      )),
+      ]),
     );
   }
 

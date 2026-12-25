@@ -174,7 +174,10 @@ class _WeekCard extends StatelessWidget {
             Text((heat ? t.recoveryHeat : t.recoveryCold).toUpperCase(),
                 style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.2)),
             const SizedBox(height: 4),
-            Ltr(
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Ltr(
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -184,6 +187,7 @@ class _WeekCard extends StatelessWidget {
                   const SizedBox(width: 5),
                   Text('min', style: AppTheme.f(size * 0.36, weight: FontWeight.w700, color: gc.textSecondary)),
                 ],
+              ),
               ),
             ),
             if (!growing) ...[

@@ -63,6 +63,18 @@ void main() {
         expect(fit.fastNeedsDoctor, isTrue);
       });
 
+      test('a fast that runs ends at once, one allowed by the doctor later goes on', () {
+        fit.keepLimits();
+        fit.startFast(at: DateTime.now().subtract(const Duration(hours: 3)));
+        expect(fit.fasting, isTrue);
+        say();
+        expect(fit.fasting, isFalse);
+        expect(fit.fasts, hasLength(1));
+        fit.startFast();
+        fit.keepLimits();
+        expect(fit.fasting, isTrue);
+      });
+
       test('no calorie cut is suggested, with or without a plan', () {
         fit.setWeightGoal(65);
         final keep = ((10 * 80 + 6.25 * 165 - 5 * 31 - 161) * fit.profile.activity).round();

@@ -477,7 +477,7 @@ class _RecapScreenState extends State<RecapScreen> {
       delay: 1200,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(same ? PhosphorIconsBold.equals : (up ? PhosphorIconsBold.arrowUp : PhosphorIconsBold.arrowDown),
               size: 12, color: tone),
@@ -487,7 +487,7 @@ class _RecapScreenState extends State<RecapScreen> {
               same
                   ? t.recapSameAs(_prevMonth)
                   : (up ? t.recapMoreThan(say(diff.abs()), _prevMonth) : t.recapLessThan(say(diff.abs()), _prevMonth)),
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.f(12.5, weight: FontWeight.w800, color: tone),
             ),
@@ -662,12 +662,21 @@ class _RecapScreenState extends State<RecapScreen> {
         child: _Enter(
           delay: delay,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: value),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 12),
+              child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: value),
+            ),
             const SizedBox(height: 4),
-            Text(label.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.f(9.5, weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 1.2)),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.2,
+                child: Text(label.replaceFirst(' · ', '\n').toUpperCase(),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(9.5, weight: FontWeight.w800, color: gc.textTertiary, letterSpacing: 0.8, height: 1.3)),
+              ),
+            ),
           ]),
         ),
       );
@@ -1853,12 +1862,16 @@ class _WorkoutsPageState extends State<_WorkoutsPage> with SingleTickerProviderS
     return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.end, children: [
       widget.kicker,
       const SizedBox(height: 6),
-      Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-        Text('$shown', style: _num(112, gc.text)),
-        const SizedBox(width: 10),
-        Text(t.recapWorkouts(widget.recap.workouts),
-            style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.6)),
-      ])),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Ltr(child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+          Text('$shown', style: _num(112, gc.text)),
+          const SizedBox(width: 10),
+          Text(t.recapWorkouts(widget.recap.workouts),
+              style: AppTheme.f(28, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.6)),
+        ])),
+      ),
       const SizedBox(height: 14),
       widget.versus,
       const SizedBox(height: 22),

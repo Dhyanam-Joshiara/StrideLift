@@ -2928,7 +2928,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tplStartingstrength => 'Squat every session, two alternating workouts.';
 
   @override
-  String get tplHome => 'A bar to hang from, a sturdy chair and the floor.';
+  String get tplHome => 'The floor and a sturdy chair. A bar to hang from helps.';
 
   @override
   String dayCount(int n) {
@@ -4133,7 +4133,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String weekOfGoal(int n, int goal) {
-    return '$n of $goal this week';
+    return '$n of your $goal days this week';
   }
 
   @override

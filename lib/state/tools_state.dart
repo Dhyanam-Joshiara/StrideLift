@@ -258,11 +258,11 @@ mixin ToolsState on FitCore {
     final bar = barFor(id, equipment: equipment);
     final target = _roundWeight(toDisplayWeight(weightKg));
     if (target <= bar) return null;
-    final parts = platesPerSide(target, bar);
+    final total = closestTotal(target, bar);
+    final parts = platesPerSide(total, bar);
     if (parts.isEmpty) return null;
-    return parts
-        .map((p) => p.count == 1 ? fmt(p.weight) : '${fmt(p.weight)}×${p.count}')
-        .join(' · ');
+    final plates = parts.map((p) => p.count == 1 ? fmt(p.weight) : '${fmt(p.weight)}×${p.count}').join(' · ');
+    return (total - target).abs() < 0.05 ? plates : '$plates (${fmt(total)} $units)';
   }
 
   bool get customRamp =>

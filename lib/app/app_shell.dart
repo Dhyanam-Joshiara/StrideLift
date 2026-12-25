@@ -102,6 +102,7 @@ import '../widgets/look/ground.dart' show GroundBackdrop;
 import '../widgets/look/look_icon.dart';
 import '../widgets/start_countdown.dart';
 import '../widgets/ui_kit.dart';
+import '../widgets/svg_icon.dart';
 import 'desktop.dart';
 
 class AppShell extends StatefulWidget {
@@ -120,6 +121,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     'tools',
     'tools-detail',
     'health',
+    'recovery',
+    'routes',
+    'split',
+    'form',
+    'lifestyle',
+    'tips',
   };
 
   static const _noParty = {'session', 'run', 'plan'};
@@ -346,7 +353,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   bool _onScroll(ScrollNotification n) {
     if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
     final y = n.metrics.pixels;
-    final next = y > 44 ? true : (y < 16 ? false : _collapsed);
+    final next = y > 28 ? true : (y < 12 ? false : _collapsed);
     if (next != _collapsed) {
       _collapsed = next;
       next ? _collapse.forward() : _collapse.reverse();
@@ -722,7 +729,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                     listenable: Guide.instance,
                     builder: (context, _) => _blurTop.contains(fit.route) &&
                             !(Guide.instance.active && Guide.instance.shownHint(fit.route) != null)
-                        ? _CollapsedBar(progress: _collapse, title: _compactTitle())
+                        ? _CollapsedBar(progress: _collapse, title: _compactTitle(), onBack: _barBack)
                         : const SizedBox.shrink(),
                   ),
                 ),
@@ -881,6 +888,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     );
   }
 
+  static void _barBack() => fit.popRoute(
+      fallback: switch (fit.route) { 'ai-plan' => 'routines', 'tools-detail' => 'tools', _ => 'home' });
+
   String? _compactTitle() => switch (fit.route) {
         'exercises' => t.exercises,
         'preferences' => t.settings,
@@ -892,6 +902,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'health' => t.healthTitle,
         'recovery' => t.recoveryTitle,
         'routes' => t.routesBeta,
+        'split' => t.splitTitle,
+        'form' => t.formTitle,
+        'lifestyle' => t.lifeTitle,
+        'tips' => t.tipsTitle,
+        'ai-plan' => t.aiRoutine,
         _ when fit.route.startsWith('preferences/') => SettingsScreen.sectionTitleOf(fit.route.substring(12)),
         _ => null,
       };
@@ -1017,9 +1032,10 @@ final _overlayLight = _overlayBase.copyWith(
 );
 
 class _CollapsedBar extends StatelessWidget {
-  const _CollapsedBar({required this.progress, required this.title});
+  const _CollapsedBar({required this.progress, required this.title, required this.onBack});
 
   final Animation<double> progress;
+  final VoidCallback onBack;
   final String? title;
 
   static const _ease = Cubic(0.22, 1, 0.36, 1);
@@ -1056,7 +1072,8 @@ class _CollapsedBar extends StatelessWidget {
         final p = _ease.transform(progress.value.clamp(0.0, 1.0));
         if (p <= 0.001) return const SizedBox.shrink();
         final soft = math.sin(p * math.pi) * 7;
-        return IgnorePointer(
+        return Stack(children: [
+          IgnorePointer(
           child: Stack(
             children: [
               p >= 0.999 ? blur : Opacity(opacity: p, child: blur),
@@ -1089,7 +1106,16 @@ class _CollapsedBar extends StatelessWidget {
                 ),
             ],
           ),
-        );
+          ),
+          PositionedDirectional(
+            start: 20,
+            top: top + 4,
+            child: IgnorePointer(
+              ignoring: p < 0.5,
+              child: Opacity(opacity: p, child: RoundBtn(icon: Ic.chevronLeft, onTap: onBack)),
+            ),
+          ),
+        ]);
       },
     );
   }

@@ -987,7 +987,7 @@
   "tplUpperlower": "Upper and lower body, four days a week.",
   "tplStronglifts": "Five sets of five. The two workouts take turns.",
   "tplStartingstrength": "Squat every session, two alternating workouts.",
-  "tplHome": "A bar to hang from, a sturdy chair and the floor.",
+  "tplHome": "The floor and a sturdy chair. A bar to hang from helps.",
   "dayCount": "{n, plural, one{{n} day} other{{n} days}}",
   "@dayCount": { "placeholders": { "n": { "type": "int" } } },
 
@@ -1360,7 +1360,7 @@
   "@heatToneName": {"placeholders": {"id": {"type": "String"}}},
   "setsThisWeek": "{n, plural, =1{1 set} other{{n} sets}}",
   "@setsThisWeek": {"placeholders": {"n": {"type": "int"}}},
-  "weekOfGoal": "{n} of {goal} this week",
+  "weekOfGoal": "{n} of your {goal} days this week",
   "@weekOfGoal": {"placeholders": {"n": {"type": "int"}, "goal": {"type": "int"}}},
   "momentCount": "{n} photos",
   "@momentCount": {"placeholders": {"n": {"type": "int"}}},

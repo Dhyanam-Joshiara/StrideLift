@@ -56,11 +56,17 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
   @override
   EnergyInput bodyFor(PlanGoal goal) => planInput(goal: goal, safety: planSafety ?? const PlanSafety({}));
 
+  bool? _wasExpecting;
+
   @override
   void keepLimits() {
     if (_loading) return;
     final rules = foodRules;
-    if (!rules.mayFast && fastStart != null) _syncFast();
+    final since = expecting && _wasExpecting == false;
+    _wasExpecting = expecting;
+    final running = fastStart != null;
+    if (since) _restFast();
+    if (running && (since || !rules.mayFast)) _syncFast();
     final notes = <String>{};
     final aim = weightGoalKg > 0 ? _round3(rules.safeWeight(weightGoalKg)) : 0.0;
     var changed = aim != weightGoalKg;

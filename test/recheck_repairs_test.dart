@@ -12,7 +12,9 @@ import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/body_rulers.dart';
 import 'package:gymmane/widgets/exercise_media.dart';
 import 'package:gymmane/widgets/home_week.dart';
+import 'package:gymmane/widgets/look/ground.dart';
 import 'package:gymmane/widgets/look/week_lines.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show RoundBtn;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -81,6 +83,15 @@ void main() {
     expect(fit.distanceLabelFor('cycling', 12.5), '12.5 km');
   });
 
+  test('the plates of a set and of the calculator agree', () {
+    fit.setUnits('lb');
+    final hint = fit.plateHint('Barbell', fit.fromDisplayWeight(93.7))!;
+    final total = fit.closestTotal(93.7, fit.defaultBar);
+    expect(hint, contains('${total.round()} lb'));
+    expect(fit.plateHint('Barbell', fit.fromDisplayWeight(95)), isNot(contains('lb')));
+    fit.setUnits('kg');
+  });
+
   test('a new calorie goal clears the old sentence about a low one', () {
     fit
       ..bodyKnown = true
@@ -116,4 +127,44 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   });
+
+  for (final route in ['wellness', 'recovery', 'form', 'split', 'tips', 'routes', 'lifestyle', 'plan']) {
+    testWidgets('Back stays in sight after scrolling on $route', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 640)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      fit
+        ..bodyKnown = true
+        ..setUnits('kg');
+      fit.profile
+        ..sex = 'female'
+        ..age = 63
+        ..heightCm = 160
+        ..weightKg = 66;
+      if (route == 'plan') fit.useEnergyPlan(fit.planInput(goal: PlanGoal.healthy));
+      fit.setTextSize('xlarge');
+      await tester.pumpWidget(const GymManeApp());
+      await tester.pump(const Duration(seconds: 1));
+      fit.pushRoute(route);
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      await tester.dragFrom(const Offset(160, 420), const Offset(0, -130));
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expect(fit.route, route);
+      final back = find.byWidgetPredicate((w) => w is RoundBtn || w is GroundButton).hitTestable();
+      expect(back, findsWidgets);
+      await tester.tap(back.last);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expect(fit.route, isNot(route));
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 6));
+    });
+  }
 }

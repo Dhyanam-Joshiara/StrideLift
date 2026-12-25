@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -105,7 +107,8 @@ class _GroundState extends State<Ground> {
   bool _moved(ScrollNotification n) {
     if (n.depth == 0 && n.metrics.axis == Axis.vertical) {
       final head = _head.currentContext?.size?.height ?? 0;
-      _past.value = n.metrics.pixels > head - MediaQuery.paddingOf(context).top - 44;
+      final gone = head - MediaQuery.paddingOf(context).top - 44;
+      _past.value = n.metrics.pixels > (_back == null ? gone : math.min(gone, 40));
     }
     return false;
   }

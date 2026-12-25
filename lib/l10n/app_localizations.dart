@@ -5069,7 +5069,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplHome.
   ///
   /// In en, this message translates to:
-  /// **'A bar to hang from, a sturdy chair and the floor.'**
+  /// **'The floor and a sturdy chair. A bar to hang from helps.'**
   String get tplHome;
 
   /// No description provided for @dayCount.
@@ -7037,7 +7037,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekOfGoal.
   ///
   /// In en, this message translates to:
-  /// **'{n} of {goal} this week'**
+  /// **'{n} of your {goal} days this week'**
   String weekOfGoal(int n, int goal);
 
   /// No description provided for @momentCount.
