@@ -198,7 +198,12 @@ class _RaceSetupScreenState extends State<RaceSetupScreen> {
   }
 
   void _missingStep(Set<RaceCare> care) => showNotchToast(
-      context, care.isEmpty || !_baseSeen && _base != true ? t.rcOpenQuestion : t.rcDoctorTitle,
+      context,
+      !_baseSeen && _base == false
+          ? t.rcBaseFirst
+          : care.isEmpty || !_baseSeen && _base != true
+              ? t.rcOpenQuestion
+              : t.rcDoctorTitle,
       icon: PhosphorIconsRegular.info, accent: context.gc.warn);
 
   RaceChoice? get _shorter => switch ((goal?.shorter, kind?.shorter)) {

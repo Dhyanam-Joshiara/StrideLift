@@ -249,7 +249,7 @@ String programmePlace() {
   if (plan == null) return runPlanPlace();
   final week = fit.raceWeekView(runMonday(todayDate()));
   if (week != null) return t.rpWeekOf(plan.shownWeek(week.index), plan.shownWeeks);
-  return todayDate().isBefore(plan.from) ? t.rpNotStarted(t.shortDate(plan.from)) : programmeEnd();
+  return todayDate().isBefore(plan.from) ? t.rpNotStarted(t.aheadDate(plan.from)) : programmeEnd();
 }
 
 String programmeLine() {

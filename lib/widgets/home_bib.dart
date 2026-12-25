@@ -285,7 +285,9 @@ class HomeBib extends StatelessWidget {
               BibLink(t.hmWalkRun, fit.goRun, look: LookIcons.run),
             ]
           : [
-              if (warm > 0)
+              if (fit.totalSessions == 0 && !sportOnly)
+                BibLink(t.hmWalkRun, fit.goRun, look: LookIcons.run)
+              else if (warm > 0)
                 BibLink(t.hmWarmMin(warm), () => showMobilitySheet(context, work, warm: true), look: LookIcons.streak),
               BibLink(t.pickChange, () => showDayPickSheet(context)),
               BibLink(t.homeMore, menu),

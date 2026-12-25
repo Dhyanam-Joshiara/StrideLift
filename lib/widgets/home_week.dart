@@ -56,6 +56,10 @@ HomeWeek homeWeek() {
     final liftLeft = ahead && !lifted && plan.muscles.isNotEmpty;
     final runLeft = ahead && planRun && !_ran(did) && (race != null || fit.runPlannedOn(day) != null || _ran(plan));
     final sportLeft = ahead && !moved && _other(plan);
+    final gone = day.isBefore(today);
+    final liftGone = gone && !lifted && plan.muscles.isNotEmpty;
+    final runGone = gone && planRun && !moved;
+    final sportGone = gone && !moved && _other(plan);
     if (lifted) lifts++;
     if (liftLeft) liftsLeft++;
     if (plan.muscles.isNotEmpty) liftPlans++;
@@ -65,11 +69,11 @@ HomeWeek homeWeek() {
     runs = runs || _ran(did) || planRun;
     sports = sports || _other(did) || _other(plan);
     final said = [
-      if (lifted) t.hmLiftDone else if (liftLeft) t.hmLiftPlan,
+      if (lifted) t.hmLiftDone else if (liftLeft) t.hmLiftPlan else if (liftGone) t.hmLiftMissed,
       if (_ran(did)) t.hmRunDone,
       if (_other(did)) t.hmSportDone,
-      if (race != null) raceName(race) else if (runLeft) t.hmRunPlan,
-      if (sportLeft) t.hmSportPlan,
+      if (race != null) raceName(race) else if (runLeft) t.hmRunPlan else if (runGone) t.hmRunMissed,
+      if (sportLeft) t.hmSportPlan else if (sportGone) t.hmSportMissed,
       if (offReason != null) dayOffLabel(offReason),
       if (fit.nutritionBeta && fit.entriesOn(day).isNotEmpty) t.hmFoodDone,
       if (fit.nutritionBeta && fit.waterOn(day) > 0) t.hmWaterDone,
@@ -77,8 +81,8 @@ HomeWeek homeWeek() {
     days.add(WeekLineDay(
       t.weekdayInitial(fit.weekdayAt(i)).toUpperCase(),
       said: [t.fullDate(day), if (said.isEmpty) t.heatNothing, ...said].join(', '),
-      lift: lifted ? DayStop.done : liftLeft ? DayStop.planned : DayStop.none,
-      run: moved && !runLeft ? DayStop.done : runLeft || sportLeft ? DayStop.planned : DayStop.none,
+      lift: lifted ? DayStop.done : liftLeft ? DayStop.planned : liftGone ? DayStop.missed : DayStop.none,
+      run: moved && !runLeft ? DayStop.done : runLeft || sportLeft ? DayStop.planned : runGone || sportGone ? DayStop.missed : DayStop.none,
       runLook: race != null
           ? LookIcons.finish
           : sportLeft

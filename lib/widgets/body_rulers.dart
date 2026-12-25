@@ -27,14 +27,22 @@ Future<DateTime?> askBirthday(BuildContext context, DateTime? known) async {
         icon: PhosphorIconsRegular.warningCircle, accent: context.gc.warn);
     return null;
   }
-  final guess = DateTime(year.toInt(), known?.month ?? 6, known?.day ?? 15);
-  return showDatePicker(
+  final y = year.toInt();
+  final guess = known != null
+      ? DateTime(y, known.month, known.day)
+      : now.year - y == 18
+          ? DateTime(y, 12, 31)
+          : DateTime(y, 6, 15);
+  final start = guess.isBefore(first) ? first : (guess.isAfter(last) ? last : guess);
+  final day = await showDatePicker(
     context: context,
-    initialDate: guess.isBefore(first) ? first : (guess.isAfter(last) ? last : guess),
+    initialDate: start,
     firstDate: first,
     lastDate: last,
     helpText: t.birthDate,
+    cancelText: t.birthYearOnly,
   );
+  return day ?? start;
 }
 
 Future<bool> editHeight(BuildContext context) async {

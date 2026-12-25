@@ -24,7 +24,7 @@ class GymManeApp extends StatefulWidget {
 }
 
 class _GymManeAppState extends State<GymManeApp> {
-  var _look = (fit.themeMode, fit.locale, fit.themePref == 'amoled', fit.textSize, fit.calmMotion);
+  var _look = (fit.themeMode, fit.locale, fit.themePref == 'amoled', fit.textSize, fit.calmMotion, fit.weekStartDay);
 
   @override
   void initState() {
@@ -39,7 +39,7 @@ class _GymManeAppState extends State<GymManeApp> {
   }
 
   void _watch() {
-    final look = (fit.themeMode, fit.locale, fit.themePref == 'amoled', fit.textSize, fit.calmMotion);
+    final look = (fit.themeMode, fit.locale, fit.themePref == 'amoled', fit.textSize, fit.calmMotion, fit.weekStartDay);
     if (look != _look) setState(() => _look = look);
   }
 
@@ -63,6 +63,7 @@ class _GymManeAppState extends State<GymManeApp> {
           GlobalCupertinoLocalizations.delegate,
         ],
         builder: (context, child) {
+          if (english) pickerWeekStart(fit.weekStartDay);
           final media = MediaQuery.of(context);
           final system = media.textScaler.clamp(maxScaleFactor: GymManeApp.maxTextScale).scale(100) / 100;
           return MediaQuery(

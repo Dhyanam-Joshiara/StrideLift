@@ -4330,6 +4330,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get birthYear => 'Year you were born';
 
   @override
+  String get birthYearOnly => 'Only the year';
+
+  @override
   String distanceCol(String unit) {
     return 'DISTANZA ($unit)';
   }
@@ -17693,6 +17696,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rcOpenQuestion => 'One question above is still open';
 
   @override
+  String get rcBaseFirst => 'This one needs a base first. Pick the smaller goal above.';
+
+  @override
   String rcLeftMetres(String n) {
     return '$n m to go';
   }
@@ -21528,6 +21534,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hmLiftPlan => 'lifting planned';
+
+  @override
+  String get hmLiftMissed => 'planned lifting not done';
+
+  @override
+  String get hmRunMissed => 'planned run not done';
+
+  @override
+  String get hmSportMissed => 'planned sport not done';
 
   @override
   String get hmRunDone => 'run done';

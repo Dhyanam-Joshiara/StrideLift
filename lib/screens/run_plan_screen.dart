@@ -232,7 +232,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
       title: t.rcNone,
       line: day == null
           ? ''
-          : t.rpNext(daysBetween(today, day) < 7 ? t.weekday(day.weekday) : t.shortDate(day), name),
+          : t.rpNext(daysBetween(today, day) < 7 ? t.weekday(day.weekday) : t.aheadDate(day), name),
       look: LookIcons.bed,
     );
   }
@@ -261,6 +261,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
                   ? t.rcEasier(w.number)
                   : t.rcWeek(w.number),
           time: past ? t.rcDone(w.done, w.days.length) : amount(w),
+          past: past,
           state: past ? kept(w.done, w.days.length) : StopState.open,
           body: _open.contains(w.index) ? _weekRows(gc, w, past) : null,
           onTap: () => _toggle(w.index),
@@ -275,6 +276,7 @@ class _RunPlanScreenState extends State<RunPlanScreen> {
               title: t.rcWeeksDone(past.first.number, past.last.number),
               time: t.rcDone(done, all),
               state: kept(done, all),
+              past: true,
               onTap: () => setState(() => _past = true))
         else
           for (final w in past) stop(w, past: true),

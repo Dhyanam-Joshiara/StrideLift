@@ -4059,3 +4059,8 @@ hmWaterDone
 evRestDay
 suppDoctor
 rdNeedWork
+hmLiftMissed
+hmRunMissed
+hmSportMissed
+rcBaseFirst
+birthYearOnly

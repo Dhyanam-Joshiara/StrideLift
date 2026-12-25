@@ -32,11 +32,13 @@ class LineStop {
     this.bar,
     this.best = false,
     this.said,
+    this.past = false,
     this.body,
     this.onTap,
   });
 
   final String id;
+  final bool past;
   final String title;
   final StopState state;
   final LineKind line;
@@ -470,7 +472,7 @@ class _LineRow extends StatelessWidget {
     final said = stop.said ?? [stop.lead, stop.title, stop.tag, stop.time].where((w) => w.isNotEmpty).join(', ');
     return Semantics(
       container: true,
-      label: '$said, ${open ? t.lookOpen : t.lookDone}',
+      label: stop.past ? said : '$said, ${open ? t.lookOpen : t.lookDone}',
       button: stop.onTap == null ? null : true,
       onTap: stop.onTap,
       excludeSemantics: stop.body == null,

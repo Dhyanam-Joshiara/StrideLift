@@ -6,7 +6,7 @@ import '../../theme/app_theme.dart';
 import 'look_icon.dart';
 import 'look_kit.dart';
 
-enum DayStop { none, planned, done }
+enum DayStop { none, planned, missed, done }
 
 @immutable
 class WeekLineDay {
@@ -18,7 +18,9 @@ class WeekLineDay {
   final DayStop run;
   final LookIconData? runLook;
 
-  bool get both => lift != DayStop.none && run != DayStop.none;
+  static bool _counts(DayStop s) => s == DayStop.planned || s == DayStop.done;
+
+  bool get both => _counts(lift) && _counts(run);
 
   @override
   bool operator ==(Object other) =>
@@ -262,6 +264,11 @@ class _WeekPainter extends CustomPainter {
 
   void _stop(Canvas canvas, Offset c, DayStop stop, int i, LookIconData icon) {
     if (stop == DayStop.none) return;
+    if (stop == DayStop.missed) {
+      canvas.drawCircle(c, 9, Paint()..color = gc.textSecondary);
+      canvas.drawCircle(c, 6.5, Paint()..color = gc.bgRaised);
+      return;
+    }
     canvas.save();
     canvas.translate(c.dx, c.dy);
     if (rtl) canvas.scale(-1, 1);

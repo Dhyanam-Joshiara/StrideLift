@@ -95,7 +95,7 @@ String runPlanPlace() {
   if (plan == null) return '';
   final index = fit.runWeekView(runMonday(todayDate()))?.index;
   if (index != null) return t.rpWeekOf(plan.shownWeek(index), plan.shownWeeks);
-  return todayDate().isBefore(plan.from) ? t.rpNotStarted(t.shortDate(plan.from)) : programmeEnd();
+  return todayDate().isBefore(plan.from) ? t.rpNotStarted(t.aheadDate(plan.from)) : programmeEnd();
 }
 
 String runPlanLine() {

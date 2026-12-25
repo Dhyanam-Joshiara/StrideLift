@@ -7388,6 +7388,12 @@ abstract class AppLocalizations {
   /// **'Year you were born'**
   String get birthYear;
 
+  /// No description provided for @birthYearOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the year'**
+  String get birthYearOnly;
+
   /// No description provided for @distanceCol.
   ///
   /// In en, this message translates to:
@@ -30086,6 +30092,12 @@ abstract class AppLocalizations {
   /// **'One question above is still open'**
   String get rcOpenQuestion;
 
+  /// No description provided for @rcBaseFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'This one needs a base first. Pick the smaller goal above.'**
+  String get rcBaseFirst;
+
   /// No description provided for @rcLeftMetres.
   ///
   /// In en, this message translates to:
@@ -36319,6 +36331,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'lifting planned'**
   String get hmLiftPlan;
+
+  /// No description provided for @hmLiftMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'planned lifting not done'**
+  String get hmLiftMissed;
+
+  /// No description provided for @hmRunMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'planned run not done'**
+  String get hmRunMissed;
+
+  /// No description provided for @hmSportMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'planned sport not done'**
+  String get hmSportMissed;
 
   /// No description provided for @hmRunDone.
   ///

@@ -376,7 +376,9 @@ extension GymL10n on AppLocalizations {
 
   String fullDate(DateTime d) => '${weekday(d.weekday)}, ${shortDateYear(d)}';
 
-  String longDate(DateTime d) => '${weekday(d.weekday)}, ${shortDate(d)}';
+  String longDate(DateTime d) => '${weekday(d.weekday)}, ${aheadDate(d)}';
+
+  String aheadDate(DateTime d) => d.difference(DateTime.now()).inDays > 300 ? shortDateYear(d) : shortDate(d);
 
   String shortDate(DateTime d) => _dates(DateFormat.MMMd).format(d);
 

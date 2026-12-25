@@ -10,6 +10,9 @@ Locale get pickerLocale {
   return Locale('en', !phoneUses24h && const {'GB', 'IE', 'ZA'}.contains(region) ? 'IN' : region);
 }
 
+void pickerWeekStart(int weekday) =>
+    DateFormat.yMMMMEEEEd(pickerLocale.toString()).dateSymbols.FIRSTDAYOFWEEK = weekday - 1;
+
 class EnglishDatesDelegate extends LocalizationsDelegate<MaterialLocalizations> {
   const EnglishDatesDelegate();
 
