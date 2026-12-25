@@ -30,6 +30,7 @@ import '../widgets/look/look_kit.dart';
 import '../widgets/route_view.dart' show routeClock;
 import '../widgets/mobility_sheet.dart';
 import '../widgets/rival_bar.dart';
+import '../widgets/run_done.dart';
 import '../widgets/run_live.dart';
 import '../widgets/run_plan_parts.dart';
 import '../widgets/shoe_sheet.dart';
@@ -185,6 +186,7 @@ class _RunScreenState extends State<RunScreen> {
     HapticFeedback.heavyImpact();
     if (mounted) setState(() => _busy = false);
     fit.popRoute();
+    RunDone.fresh = saved;
     fit.openWorkout(saved);
   }
 

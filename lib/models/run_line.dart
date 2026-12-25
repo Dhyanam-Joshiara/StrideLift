@@ -176,3 +176,10 @@ double? ghostOffset(RunLine line, double mine, double theirs) {
 
 double barShare(num value, num slowest, num fastest) =>
     fastest == slowest ? 0.7 : 0.35 + 0.65 * ((value - slowest) / (fastest - slowest)).clamp(0.0, 1.0);
+
+({int units, int gap})? splitGap(List<int> mine, double otherMeters, double Function(double meters) otherSecAt, double unit) {
+  final n = math.min(mine.length, ((otherMeters + 1) / unit).floor());
+  if (n < 1) return null;
+  final ours = mine.take(n).fold(0, (a, b) => a + b);
+  return (units: n, gap: otherSecAt(n * unit).round() - ours);
+}

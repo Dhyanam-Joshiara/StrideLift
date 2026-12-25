@@ -16,6 +16,7 @@ import '../widgets/exercise_history_sheet.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/route_view.dart';
 import '../widgets/run_after_cards.dart';
+import '../widgets/run_done.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/ui_kit.dart';
@@ -75,6 +76,7 @@ class _WorkoutViewScreenState extends State<WorkoutViewScreen> {
     }
     final records = fit.recordSets;
     final broke = fit.recordsIn(s);
+    if (RunDone.fits(s)) return RunDone(session: s, records: broke);
     return RiseScope(
       id: 'workout-view',
       once: false,
