@@ -1,0 +1,379 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gymmane/app/gymmane_app.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/note.dart';
+import 'package:gymmane/models/race_data.dart';
+import 'package:gymmane/models/race_plan.dart';
+import 'package:gymmane/models/run_details.dart';
+import 'package:gymmane/models/run_plan.dart';
+import 'package:gymmane/models/split.dart';
+import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/help_topics.dart';
+import 'package:gymmane/screens/race_setup.dart';
+import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/services/run_tracker.dart';
+import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/calendar_card.dart';
+import 'package:gymmane/widgets/race_day_sheet.dart';
+import 'package:gymmane/widgets/race_parts.dart';
+import 'package:gymmane/widgets/run_after_cards.dart';
+import 'package:gymmane/widgets/run_plan_parts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'station_session_test.dart' show NoJournal, QuietSource;
+
+LoggedSession log(String id, int ago, int min, double km) {
+  final s = LoggedSession(atClock(shiftDays(todayDate(), -ago), 12, 0), min * 60, [
+    LoggedExercise(id, id, 'quads', [LoggedSet(0, 0, sec: min * 60, km: km)]),
+  ]);
+  fit.sessions
+    ..add(s)
+    ..sort((a, b) => a.date.compareTo(b.date));
+  fit.persistNow();
+  return s;
+}
+
+RacePlan planWith(RaceKind kind, RaceSlot today, {DateTime? race, int weeks = 0}) {
+  final w = todayDate().weekday;
+  final n = kind.usualDays;
+  final slots = RacePlan.slotsFor(kind, n);
+  final at = slots.indexOf(today);
+  final days = [for (var i = 0; i < n; i++) (w - 1 + i - at + 14) % 7 + 1];
+  return RacePlan(
+      kind: kind,
+      weeks: weeks == 0 ? kind.weekChoices.first : weeks,
+      days: days,
+      from: shiftDays(runMonday(todayDate()), -21),
+      race: race);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  var clock = DateTime(2026);
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    setAppLanguage('en');
+    fit.onboarded = true;
+    clock = DateTime.now().subtract(const Duration(hours: 2));
+    RunTracker.instance = RunTracker(
+        source: QuietSource(), journal: NoJournal(), now: () => clock, autoPauses: (_) => false, notice: (_, _) {});
+  });
+
+  tearDown(fit.persistNow);
+
+  group('state', () {
+    test('a race programme replaces a running plan, is saved, and reset clears it', () {
+      fit.startRunProgram(RunPlan(goal: RunGoal.tenK, days: const [2, 4, 7], from: todayDate()));
+      final race = shiftDays(todayDate(), 90);
+      fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.ride, race: race));
+      expect((fit.runProgram, fit.racePlan!.kind), (null, RaceKind.olympic));
+      expect(fit.races.single.kind, 'olympic');
+      expect(raceName(fit.races.single), t.rcOlympic);
+      final saved = fit.runningJson();
+      fit.loadRunning(saved);
+      expect(fit.runningJson(), saved);
+      fit.startRunProgram(RunPlan(goal: RunGoal.tenK, days: const [2, 4, 7], from: todayDate()));
+      expect(fit.racePlan, isNull);
+      fit
+        ..startRacePlan(planWith(RaceKind.sprint, RaceSlot.run))
+        ..resetAllData();
+      expect((fit.racePlan, fit.hasProgramme, fit.runningJson()), (null, false, null));
+    });
+
+    test('old saves without races still load, and strange ones do no harm', () {
+      fit.loadRunning({'plan': {'g': 'half', 'd': [2, 4, 7], 's': '2026-01-05'}, 'races': [{'id': 'a', 'd': '2026-03-01', 'km': 21.1}]});
+      expect((fit.runProgram!.goal, fit.races.single.kind), (RunGoal.half, ''));
+      fit.loadRunning({'race': 'broken', 'races': 7});
+      expect(fit.hasProgramme, isFalse);
+    });
+
+    test('a new race date moves the programme', () {
+      final race = shiftDays(todayDate(), 7 * 9);
+      final f = RacePlan.fitTo(RaceKind.stations, 8, todayDate(), race: race);
+      fit.startRacePlan(RacePlan(
+          kind: RaceKind.stations, weeks: f.weeks, days: const [2, 4, 5, 7], from: f.from, first: f.first, race: race));
+      final was = fit.races.single, later = shiftDays(race, 28);
+      fit.saveRace(GoalRace(was.id, name: '', date: later, km: 8, kind: was.kind));
+      expect(fit.racePlan!.race, later);
+      expect(fit.raceWeeks.last.sessions.last.day, later);
+    });
+
+    test('done sports tick their part, lifting counts as strength', () {
+      fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.swimStrength));
+      expect(fit.raceToday!.session.kind, RaceDayKind.swimStrength);
+      log('swim', 0, 45, 1.5);
+      expect(fit.raceToday!.done.map((d) => d != null), [true, false]);
+      expect(fit.nextSession!.day, todayDate());
+      fit.sessions.add(LoggedSession(atClock(todayDate(), 13, 0), 2400, [
+        for (final id in ['EIeI8Vf', 'qXTaZnJ']) LoggedExercise(id, id, 'chest', [LoggedSet(8, 40)]),
+      ]));
+      fit.persistNow();
+      expect(fit.raceToday!.done.every((d) => d != null), isTrue);
+      expect(fit.nextSession!.day.isAfter(todayDate()), isTrue);
+    });
+
+    test('the day in the calendar and the run page know the session', () {
+      fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.longRun));
+      expect(planTitleOn(todayDate()), sessionTitle(fit.raceToday!.session));
+      expect(fit.runToday!.kind, RunKind.long);
+      expect(fit.followsRunPlan, isTrue);
+      expect(fit.splitOn(todayDate())!.sports, ['outdoor-run']);
+      fit.useSplit('one');
+      final own = fit.weekPlanOn(todayDate())!;
+      expect(fit.splitOn(todayDate())!.muscles, own.muscles);
+    });
+
+    test('pain means rest, a rough night means easier, and nothing changes without a tap', () {
+      fit.startRacePlan(planWith(RaceKind.olympic, RaceSlot.longRun));
+      final planned = fit.raceToday!.session.minutes;
+      expect(fit.dayEase, isNull);
+      fit.saveNote(text: 'knee', date: DateTime.now(), exerciseId: '', kind: NoteKind.pain);
+      expect(fit.dayEase, DayEase.pain);
+      expect(fit.raceToday!.session.minutes, planned);
+      fit.keepDay(todayDate());
+      expect(fit.dayEase, isNull);
+      fit.easeDay(todayDate(), rest: false);
+      expect(fit.raceToday!.session.kind, RaceDayKind.easier);
+      expect(fit.raceToday!.session.minutes, lessThanOrEqualTo(planned));
+      fit.undoEase(todayDate());
+      expect(fit.raceToday!.session.minutes, planned);
+      fit.easeDay(todayDate(), rest: true);
+      expect(fit.raceToday, isNull);
+      expect(RacePlan.fromJson(fit.racePlan!.toJson())!.eases, fit.racePlan!.eases);
+    });
+
+    test('leg day before a long day is noticed and can trade places', () {
+      fit.startRacePlan(RacePlan(
+          kind: RaceKind.stations, weeks: 12, days: const [2, 4, 5, 7], from: runMonday(todayDate())));
+      fit
+        ..setSplitDay(6, const SplitDay(muscles: ['quads', 'glutes']))
+        ..setSplitDay(1, const SplitDay(muscles: ['chest']));
+      final clash = fit.legClashes().single;
+      expect((clash.legs, clash.big), (6, 7));
+      final to = fit.betterLegDay(6)!;
+      expect(fit.bigWeekdays.contains(to) || fit.bigWeekdays.contains(to % 7 + 1), isFalse);
+      fit.swapSplitDays(6, to);
+      expect(fit.legClashes(), isEmpty);
+    });
+
+    test('base is read from the last three months', () {
+      expect(fit.raceBaseLogged(RaceKind.halfTri, 16), isFalse);
+      log('swim', 20, 30, .8);
+      log('outdoor-cycling', 30, 90, 32);
+      log('outdoor-run', 100, 70, 12);
+      expect(fit.raceBaseLogged(RaceKind.halfTri, 16), isFalse);
+      log('outdoor-run', 40, 65, 10);
+      expect(fit.raceBaseLogged(RaceKind.halfTri, 16), isTrue);
+      expect(fit.raceBaseLogged(RaceKind.fullTri, 24), isFalse);
+    });
+
+    test('strength for the race uses what the place has', () {
+      fit.startRacePlan(planWith(RaceKind.stations, RaceSlot.gym));
+      final ids = fit.raceStrengthIds(fit.raceToday!.session);
+      expect(ids.length, 5);
+      expect(ids.every((id) => fit.exerciseById(id) != null), isTrue);
+    });
+
+    test('races can be found in help', () {
+      expect(helpTopics().where((h) => h.matches('triathlon')).map((h) => h.id), contains('races'));
+      expect(helpTopics().where((h) => h.matches('hyrox')).map((h) => h.id), contains('races'));
+    });
+  });
+
+  Future<void> open(WidgetTester tester, double w, double h, double scale) async {
+    tester.view.physicalSize = Size(w, h);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = scale;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 350));
+    }
+  }
+
+  Future<void> close(WidgetTester tester) async {
+    await RunTracker.instance.discard();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 20));
+  }
+
+  Future<void> tapText(WidgetTester tester, String text) async {
+    await tester.ensureVisible(find.text(text).first);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text(text).first);
+    await settle(tester);
+  }
+
+  for (final (w, h, scale) in [(320.0, 640.0, 1.3), (320.0, 640.0, 1.6), (360.0, 780.0, 1.3), (393.0, 852.0, 1.0)]) {
+    testWidgets('all pages fit $w at $scale', (tester) async {
+      await open(tester, w, h, scale);
+      fit.goRaces();
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      for (final c in [...RaceChoice.running, ...RaceChoice.more]) {
+        openRaceSetup(c);
+        await settle(tester);
+        await tester.drag(find.byType(Scrollable).last, const Offset(0, -900));
+        await settle(tester);
+        expect(tester.takeException(), isNull, reason: c.name);
+        fit.popRoute();
+        await settle(tester);
+      }
+      for (final k in RaceKind.values) {
+        fit
+          ..startRacePlan(planWith(k, k.tri ? RaceSlot.brick : RaceSlot.mix, race: shiftDays(todayDate(), 40)))
+          ..goRunPlan();
+        await settle(tester);
+        expect(tester.takeException(), isNull, reason: k.name);
+        final today = fit.raceToday!;
+        showProgDay(tester.element(find.byType(Scaffold).first), ProgDay.race(todayDate(), today.session, today.done));
+        await settle(tester);
+        expect(tester.takeException(), isNull, reason: '${k.name} day');
+        Navigator.of(tester.element(find.byType(Scaffold).first)).pop();
+        await settle(tester);
+        fit.popRoute();
+        await settle(tester);
+      }
+      for (final goal in [RunGoal.first5k, RunGoal.faster5k]) {
+        fit
+          ..startRunProgram(RunPlan(goal: goal, days: const [2, 4, 7], from: shiftDays(runMonday(todayDate()), -14)))
+          ..goRunPlan();
+        await settle(tester);
+        expect(tester.takeException(), isNull, reason: goal.name);
+        fit.popRoute();
+        await settle(tester);
+      }
+      await close(tester);
+    });
+
+    testWidgets('a live session and its result fit $w at $scale', (tester) async {
+      await open(tester, w, h, scale);
+      final run = RunTracker.instance;
+      await run.start(RunActivity.run, title: 'x', text: 'y', plan: RacePlan.raceMix(StationClass.menPro).guide(indoor: true));
+      fit.goRun();
+      await settle(tester);
+      for (var i = 0; i < 16; i++) {
+        expect(tester.takeException(), isNull, reason: 'part $i');
+        clock = clock.add(const Duration(seconds: 200));
+        run.skipStep();
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.text(t.runFinish), findsOneWidget);
+      await tester.tap(find.text(t.runFinish));
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      await tester.scrollUntilVisible(find.byType(StationPartsCard), 250, scrollable: find.byType(Scrollable).first);
+      expect(tester.takeException(), isNull);
+      expect(fit.sessions.single.run!.stations, hasLength(8));
+      await close(tester);
+    });
+  }
+
+  testWidgets('from Home to a first 5 km programme in plain steps', (tester) async {
+    await open(tester, 393, 852, 1);
+    fit.goRaces();
+    await settle(tester);
+    expect(find.text(t.rcNew), findsOneWidget);
+    expect(find.text(t.rcNotLinked), findsOneWidget);
+    await tapText(tester, t.rpGoal5k);
+    expect(find.text(t.rpCalm), findsOneWidget);
+    await tapText(tester, t.rcStart);
+    expect(fit.runProgram!.goal, RunGoal.first5k);
+    expect(fit.route, 'run-plan');
+    fit.popRoute();
+    await settle(tester);
+    expect(fit.route, 'races');
+    expect(find.text(t.rpWeekOf(1, 9)), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('the long triathlon asks for a base, a doctor from 40, and leads to the shorter one', (tester) async {
+    fit.profile
+      ..age = 45
+      ..open.remove('age');
+    await open(tester, 393, 852, 1);
+    openRaceSetup(const RaceChoice.race(RaceKind.fullTri));
+    await settle(tester);
+    await tapText(tester, t.rcStart);
+    expect(fit.racePlan, isNull);
+    await tapText(tester, t.rpNotYet);
+    expect(find.text(t.rcBaseNoTri(t.rcHalfTri)), findsOneWidget);
+    await tapText(tester, t.rpYes);
+    await tapText(tester, t.rcStart);
+    expect(fit.racePlan, isNull);
+    await tapText(tester, t.rcDoctorOk);
+    await tapText(tester, t.rcStart);
+    expect((fit.racePlan!.kind, fit.racePlan!.days.length), (RaceKind.fullTri, 5));
+    await close(tester);
+  });
+
+  testWidgets('under 18 there is no half marathon and no long triathlon', (tester) async {
+    fit.profile
+      ..age = 16
+      ..open.remove('age');
+    await open(tester, 393, 852, 1);
+    for (final c in const [RaceChoice.run(RunGoal.half), RaceChoice.race(RaceKind.olympic)]) {
+      openRaceSetup(c);
+      await settle(tester);
+      expect(find.text(t.rcUnder), findsOneWidget);
+      expect(find.text(t.rcStart), findsNothing);
+      fit.popRoute();
+      await settle(tester);
+    }
+    await close(tester);
+  });
+
+  testWidgets('a race too soon offers the shorter goal first', (tester) async {
+    log('outdoor-run', 3, 60, 10);
+    fit.races.add(GoalRace('r', name: '', date: shiftDays(todayDate(), 20), km: 21.0975));
+    await open(tester, 393, 852, 1);
+    openRaceSetup(const RaceChoice.run(RunGoal.half));
+    await settle(tester);
+    expect(find.text(t.rcStart), findsNothing);
+    expect(find.text(t.rpStartAnyway), findsOneWidget);
+    await tapText(tester, t.rpChooseGoal('10 km'));
+    expect(RaceSetupScreen.choice, const RaceChoice.run(RunGoal.tenK));
+    await close(tester);
+  });
+
+  testWidgets('one button walks through the session, a wrong tap can be taken back, a station swapped', (tester) async {
+    await open(tester, 393, 852, 1);
+    final run = RunTracker.instance;
+    await run.start(RunActivity.run, title: 'x', text: 'y', plan: RacePlan.raceMix(StationClass.women).guide(indoor: true));
+    fit.goRun();
+    await settle(tester);
+    await tester.tap(find.text(t.rcRunDone('ski machine')));
+    await settle(tester);
+    expect(run.guide!.index, 1);
+    await tester.tap(find.text(t.rcStationDoneRun(stationMeters(1000))));
+    await settle(tester);
+    expect(run.guide!.index, 1, reason: 'a second tap right away does nothing');
+    await tester.tap(find.text(t.rcUndo));
+    await settle(tester);
+    expect(run.guide!.index, 0);
+    run.skipStep();
+    await settle(tester);
+    await tester.tap(find.text(t.rcNotHere('ski machine')));
+    await settle(tester);
+    await tester.tap(find.text('Straight-Arm Pulldown'));
+    await settle(tester);
+    expect(run.guide!.stations.first.id, 'straight-arm-pulldown');
+    expect(run.guide!.stations.first.reps, 60);
+    await tester.tap(find.bySemanticsLabel(t.runPause));
+    await settle(tester);
+    expect(run.phase, RunPhase.paused);
+    await tester.tap(find.text(t.runResume).last);
+    await settle(tester);
+    expect(run.phase, RunPhase.running);
+    await close(tester);
+  });
+}

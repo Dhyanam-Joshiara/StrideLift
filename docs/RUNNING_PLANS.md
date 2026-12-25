@@ -1,5 +1,7 @@
 # Running plans
 
+They are part of [Races](RACES.md), together with the programmes for Hyrox races and triathlons.
+
 How the running features decide things. Everything is worked out on the phone, from your own runs. Nothing here is medical advice: if you are new to exercise, pregnant or living with a heart condition, check with your doctor first.
 
 ## The plans
@@ -7,7 +9,8 @@ How the running features decide things. Everything is worked out on the phone, f
 | Goal | Weeks | Runs a week | Asked for before the start |
 |---|---|---|---|
 | Run 5 km without stopping | 9 | 3 | Nothing |
-| 10 km | 10 | 3 to 5 | A run of 4 km in the last month |
+| A faster 5 km | 8 | 3 to 5 | A run of 5 km in the last month |
+| 10 km | 10 | 3 to 5 | A run of 4 km |
 | Half marathon | 12 | 3 to 5 | A run of 8 km |
 | Marathon | 16 | 3 to 5 | A run of 12 km |
 
@@ -17,17 +20,20 @@ If the logged runs do not show that base, the app asks. "Not yet" leads to the n
 
 **Race plans.** Each week has a factor, 1 is the peak:
 
-- 10 km: .70 .78 .86 .62 .86 .93 1 .72 .78 .45
-- Half: .66 .74 .82 .60 .80 .88 .95 .68 .94 1 .72 .42
-- Marathon: .60 .67 .74 .55 .74 .81 .88 .64 .88 .95 1 .72 .97 .78 .60 .38
+- Faster 5 km: .78 .84 .91 .68 .92 1 .74 .50
+- 10 km: .70 .77 .84 .62 .86 .93 1 .72 .78 .45
+- Half: .66 .72 .78 .58 .80 .87 .94 .68 .94 1 .72 .42
+- Marathon: .62 .65 .70 .54 .74 .80 .86 .63 .88 .94 1 .72 .97 .78 .60 .38
 
-Long run = peak x factor^1.3. Peak minutes for 3, 4 and 5 runs a week: 10 km 65, 70, 80. Half 100, 100, 105. Marathon 160, 170, 180.
+Version 1.10.0 made the first weeks grow a little slower. The race dates and the biggest weeks stayed the same. All weeks are printed in [RACES.md](RACES.md).
+
+Long run = peak x factor^1.3. Peak minutes for 3, 4 and 5 runs a week: faster 5 km 55, 60, 65. 10 km 65, 70, 80. Half 100, 100, 105. Marathon 160, 170, 180.
 Easy run = easy peak x (.35 + .65 x factor), at least 25 min. Everything is rounded to 5 min.
 Faster runs change between 1 min repeats, 8 to 10 min blocks and 3 min repeats. They are light in the easier weeks and in race week.
 
-**Days.** Three runs: Tuesday faster, Thursday easy, Sunday long. Four add an easy Wednesday and a steady Friday. Five are Tuesday, Wednesday, Thursday, Saturday (slow) and Sunday. Every run can move to another weekday. Plan weeks run from Monday to Sunday.
+**Days.** Three runs: Tuesday faster, Thursday easy, Sunday long. Four add an easy Wednesday and a steady Friday. Five are Tuesday, Wednesday, Thursday, Saturday (slow) and Sunday. Every run can move to another weekday, for good or only this week. With 3 runs a week the long run of the marathon is more than half of all running, so the app suggests 4. Plan weeks run from Monday to Sunday.
 
-**Race date.** The race is always in the last week, with no run the day before and nothing hard close to it. More time than needed: the plan starts later. Less time: you join at the matching week. Under 4 weeks (10 km), 6 (half) or 10 (marathon) the app says it is too short and suggests a later date or a shorter goal. It can still be started.
+**Race date.** The race is always in the last week, with no run the day before and nothing hard close to it. More time than needed: the plan starts later. Less time: you join at the matching week. Under 4 weeks (faster 5 km and 10 km), 6 (half) or 10 (marathon) the app says it is too short and suggests a later date or a shorter goal. It can still be started.
 
 ## Together with lifting
 

@@ -53,8 +53,8 @@ void main() {
   test('reviewed catalogue includes the nine approved scope extensions', () {
     final source = kExercises.map((exercise) => exercise.id).toSet();
     final seeded = kDetailedDefaults.values.expand((targets) => targets).toSet();
-    expect(source, hasLength(522));
-    expect(kDetailedDefaults, hasLength(419));
+    expect(source, hasLength(527));
+    expect(kDetailedDefaults, hasLength(424));
     expect(seeded, hasLength(45));
     expect(DetailedTarget.byId, hasLength(154));
     expect(DetailedTarget.values, hasLength(154));
