@@ -23,6 +23,7 @@ import '../widgets/weight_check.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../theme/ground_tone.dart';
 import '../widgets/snow.dart';
 import '../widgets/body_map.dart';
 import '../widgets/check_in.dart';
@@ -35,7 +36,6 @@ import '../widgets/file_thumb.dart';
 import '../widgets/glass.dart';
 import '../widgets/health_cards.dart';
 import '../widgets/liquid_notch.dart';
-import '../widgets/report_sheet.dart';
 import '../widgets/muscle_colors.dart';
 import '../widgets/muscle_explorer.dart';
 import '../widgets/muscle_radar.dart';
@@ -47,6 +47,14 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/recovery_hatch.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/goal_cards.dart';
+import '../widgets/look/laps.dart';
+import '../widgets/look/loads.dart';
+import '../widgets/look/look_icon.dart';
+import '../widgets/look/look_kit.dart';
+import '../widgets/medal.dart';
+import '../widgets/progress_head.dart';
+import '../widgets/run_after_cards.dart' show effortName, effortTime;
+import '../widgets/streak_sheet.dart';
 import '../widgets/soreness_card.dart';
 import '../widgets/strength_level_card.dart';
 import '../widgets/tour_target.dart';
@@ -54,7 +62,6 @@ import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
 import 'nutrition_screen.dart' show InsightCard;
 import 'session_photos.dart';
-import 'share_sheet.dart';
 import 'sticker_screen.dart';
 import 'start_sheet.dart';
 import 'split_screen.dart' show showDayPickSheet;
@@ -70,7 +77,6 @@ class ProgressScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final change = fit.volumeChangePct;
     final split = fit.muscleSplit;
     final prs = fit.personalRecords;
     final bw = fit.bodyweightSeries;
@@ -80,24 +86,15 @@ class ProgressScreen extends StatelessWidget {
       for (final i in fit.insightsAbout(training: true))
         if (i.kind != InsightKind.stalled || i.exerciseId != goalId) i,
     ];
-    final header = Row(
-      children: [
-        Expanded(
-          child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(t.progressTitle,
-                  maxLines: 1,
-                  style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1))),
-        ),
-        const SizedBox(width: 12),
-        _headerActions(context, gc),
-      ],
-    );
+    final newest = fit.newestRecord;
+    final loads = _loads();
     final cards = <Widget>[
       if (fit.sessions.isEmpty) _setupCard(context, gc),
-      _heroRow(context, gc, change, bw),
+      if (fit.sessions.isNotEmpty || fit.weekStreak.current > 0) _laps(context),
+      if (newest != null) _newest(context, gc, newest),
       ?goal,
+      ?loads,
+      if (fit.showWeight) _bodyweight(context, gc, bw),
       if (noticed.isNotEmpty) InsightCard(noticed, training: true),
       if (PatternsCard.due) const PatternsCard(),
       TourTarget('progress-calendar', child: _consistency(context, gc)),
@@ -108,6 +105,7 @@ class ProgressScreen extends StatelessWidget {
       ?_reports(),
       if (fit.sessions.isNotEmpty && _missing.isNotEmpty) _setupCard(context, gc),
     ];
+    const tone = GroundTone.track;
     if (DesktopScope.of(context)) {
       return RiseScope(
         id: 'progress',
@@ -115,114 +113,153 @@ class ProgressScreen extends StatelessWidget {
           clipBehavior: Clip.none,
           padding: const EdgeInsets.fromLTRB(32, 30, 32, 48),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Rise(index: 0, child: header),
-            const SizedBox(height: 24),
+            Rise(
+              index: 0,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(24, 18, 24, 14),
+                decoration: BoxDecoration(color: tone.color, borderRadius: BorderRadius.circular(28)),
+                child: LayoutBuilder(
+                  builder: (context, box) => MediaQuery(
+                    data: MediaQuery.of(context).copyWith(size: Size(box.maxWidth, MediaQuery.sizeOf(context).height)),
+                    child: const ProgressHead(),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
             CardFlow(minColumn: 360, gap: 18, children: riseAll(cards, from: 1)),
           ]),
         ),
       );
     }
 
+    final side = lookSide(context);
     return RiseScope(
       id: 'progress',
-      child: SafeArea(
-      bottom: false,
-      child: ListView(
-        clipBehavior: Clip.none,
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 110),
-        children: riseAll([
-            Row(
-              children: [
-                Expanded(
-                  child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(t.progressTitle,
-                  maxLines: 1,
-                  style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1))),
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: ListView(
+          clipBehavior: Clip.none,
+          padding: EdgeInsets.only(bottom: 116 + MediaQuery.viewPaddingOf(context).bottom),
+          children: [
+            ColoredBox(
+              color: tone.color,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Padding(
+                  padding: EdgeInsets.fromLTRB(side, MediaQuery.paddingOf(context).top + 12, side, 8),
+                  child: const RepaintBoundary(child: ProgressHead()),
                 ),
-                const SizedBox(width: 12),
-                _headerActions(context, gc),
-              ],
+                Container(
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: gc.bg,
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                  ),
+                ),
+              ]),
             ),
-            const SizedBox(height: 20),
-            if (fit.sessions.isEmpty) ...[
-              _setupCard(context, gc),
-              const SizedBox(height: 12),
-            ],
-            _heroRow(context, gc, change, bw),
-            const SizedBox(height: 12),
-            if (goal != null) ...[goal, const SizedBox(height: 12)],
-            if (noticed.isNotEmpty) ...[InsightCard(noticed, training: true), const SizedBox(height: 12)],
-            if (PatternsCard.due) ...[const PatternsCard(), const SizedBox(height: 12)],
-            TourTarget('progress-calendar', child: _consistency(context, gc)),
-            const SizedBox(height: 12),
-            _totals(gc),
-            const SizedBox(height: 12),
-            TourTarget('progress-body', child: _MuscleMapCard()),
-            if (fit.sessions.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              MuscleRadarCard(),
-            ],
-            for (final block in _blocks(context, gc, bw, split, prs)) ...[
-              const SizedBox(height: 12),
-              block,
-            ],
-            if (_reports() case final reports?) ...[const SizedBox(height: 12), reports],
-            if (fit.sessions.isNotEmpty && _missing.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              _setupCard(context, gc),
-            ],
-          ]),
-      ),
+            for (final c in riseAll(cards, from: 1))
+              Padding(padding: EdgeInsets.fromLTRB(side, 0, side, 12), child: c),
+          ],
+        ),
       ),
     );
+  }
+
+  Widget _laps(BuildContext context) {
+    final streak = fit.weekStreak.current;
+    final goal = fit.hasWeeklyGoal ? fit.weeklyTarget : 0, done = fit.daysDoneThisWeek;
+    final share = goal > 0 ? (done / goal).clamp(0.0, 1.0) : (done > 0 ? 1.0 : 0.0);
+    final past = streak - (done > 0 ? 1 : 0);
+    return Laps(
+      weeks: share >= 1 ? streak : past,
+      share: share,
+      title: streak <= 1 && fit.sessions.length < 8 ? t.pgFirstLap : t.weekStreakN(streak),
+      summary: goal > 0 ? t.pgThisWeek(done, goal) : '',
+      onTap: () => showStreakSheet(context),
+    );
+  }
+
+  Widget _newest(BuildContext context, GymColors gc, NewestRecord r) {
+    final day = r.session.dayKey;
+    final when = daysBetween(day, todayDate()) < 7 && day != todayDate() ? t.weekdayInline(day.weekday) : t.shortDate(day);
+    final e = r.exercise, set = r.set;
+    final text = e != null && set != null
+        ? '${t.catalogName(e.id, e.name)}, ${fit.loggedSetLabel(set, id: e.id, unit: true)}'
+        : t.rlAgainst(effortName(r.meters), effortTime(fit.effortIn(r.session, r.meters)!));
+    final medal = r.meters == 5000
+        ? AwardId.km5
+        : r.meters > 42000
+            ? AwardId.km42
+            : r.meters > 21000
+                ? AwardId.km21
+                : AwardId.firstRecord;
+    return Semantics(
+      button: true,
+      child: Pressable(
+        scale: 0.98,
+        onTap: () => fit.openWorkout(r.session),
+        child: SoftCard(
+          radius: 20,
+          borderColor: Colors.transparent,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: Row(children: [
+            if (fit.gamification)
+              ExcludeSemantics(child: Medal(id: medal, size: 54))
+            else
+              const LookIcon(LookIcons.medal, size: 34),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(day == todayDate() ? t.pgNewestToday : t.pgNewest(when),
+                    style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                Text(text, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.2)),
+              ]),
+            ),
+            const SizedBox(width: 8),
+            Icon(PhosphorIconsBold.caretRight, size: 16, color: gc.textSecondary),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget? _loads() {
+    final now = fit.volume30dKg;
+    if (now <= 0) return null;
+    final before = fit.volumeBefore30dKg;
+    return Loads(
+      kg: now,
+      amount: ltr(fit.volumeLabel(now)),
+      span: before > 0 ? t.pgIn30Before(ltr(fit.volumeLabel(before))) : t.pgIn30,
+    );
+  }
+
+  Widget _bodyweight(BuildContext context, GymColors gc, List<double> bw) {
+    final weight = fit.latestBodyweight;
+    return weight == null
+        ? _tile(gc, label: t.weightLabel, value: '—', note: t.tileAddWeight, onTap: () => _logBodyweight(context))
+        : _tile(
+            gc,
+            label: t.weightLabel,
+            value: fit.weightValue(weight.kg),
+            unit: fit.units,
+            note: t.shortDate(weight.date),
+            chart: bw.length < 2
+                ? null
+                : Sparkline(
+                    values: [for (final v in bw) fit.toDisplayWeight(v)],
+                    height: 40,
+                    color: gc.textSecondary,
+                    scale: fmt,
+                  ),
+            onTap: () => showBodyweightSheet(context),
+          );
   }
 
   Widget? _reports() {
     final periods = ProgressReports.instance.periods();
     return periods.isEmpty ? null : TourTarget('progress-reports', child: MyReportsCard(periods));
-  }
-
-  Widget _headerActions(BuildContext context, GymColors gc) {
-    Widget half(String label, VoidCallback onTap, List<Widget> children, EdgeInsets pad) => Semantics(
-          button: true,
-          label: label,
-          child: Pressable(
-            scale: 0.92,
-            onTap: onTap,
-            child: Container(
-              height: 44,
-              padding: pad,
-              child: Row(mainAxisSize: MainAxisSize.min, children: children),
-            ),
-          ),
-        );
-    return Container(
-      height: 46,
-      decoration: BoxDecoration(
-        color: gc.bgRaised,
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: gc.border.withValues(alpha: 0.6)),
-      ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (fit.sessions.isNotEmpty) ...[
-          half(sentenceCase(t.historyTitle), fit.goHistory, [
-            Icon(PhosphorIconsBold.clockCounterClockwise, size: 16, color: gc.textSecondary),
-          ], const EdgeInsets.fromLTRB(16, 0, 14, 0)),
-          Container(width: 1, height: 18, color: gc.border),
-          half(t.reportTitle, () => showReportSheet(context), [
-            Icon(PhosphorIconsBold.fileText, size: 16, color: gc.textSecondary),
-          ], const EdgeInsets.fromLTRB(14, 0, 14, 0)),
-          Container(width: 1, height: 18, color: gc.border),
-        ],
-        half(t.share, () => showShareSheet(context), [
-          Icon(PhosphorIconsBold.export, size: 15, color: gc.accent),
-          const SizedBox(width: 7),
-          Text(sentenceCase(t.share), style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text)),
-        ], EdgeInsets.fromLTRB(fit.sessions.isNotEmpty ? 12 : 14, 0, 16, 0)),
-      ]),
-    );
   }
 
   Widget _tile(
@@ -280,71 +317,6 @@ class ProgressScreen extends StatelessWidget {
           ],
         ],
       ),
-      ),
-    );
-  }
-
-  Widget _delta(GymColors gc, int pct) {
-    final up = pct >= 0;
-    final color = up ? gc.sage : gc.accent;
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      Icon(up ? PhosphorIconsBold.trendUp : PhosphorIconsBold.trendDown, size: 11, color: color),
-      const SizedBox(width: 3),
-      Text('${pct.abs()}%', style: AppTheme.f(11, weight: FontWeight.w700, color: color)),
-    ]);
-  }
-
-  Widget _heroRow(BuildContext context, GymColors gc, int? change, List<double> bw) {
-    final weight = fit.latestBodyweight;
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: _tile(
-              gc,
-              label: t.tileVolume30,
-              value: fit.volumeValue(fit.volume30dKg),
-              unit: fit.volumeUnit(fit.volume30dKg),
-              badge: change == null ? null : _delta(gc, change),
-              chart: fit.sessions.isEmpty
-                  ? const SizedBox(height: 40)
-                  : Sparkline(
-                      values: [for (final v in fit.volumeChartPoints) fit.toDisplayWeight(v) / (fit.toDisplayWeight(fit.volume30dKg) < 1000 ? 1 : 1000)],
-                      height: 40,
-                      color: gc.textSecondary,
-                      scale: fmt,
-                    ),
-            ),
-          ),
-          if (fit.showWeight) ...[
-          const SizedBox(width: 12),
-          Expanded(
-            child: weight == null
-                ? _tile(gc,
-                    label: t.weightLabel,
-                    value: '—',
-                    note: t.tileAddWeight,
-                    onTap: () => _logBodyweight(context))
-                : _tile(
-                    gc,
-                    label: t.weightLabel,
-                    value: fit.weightValue(weight.kg),
-                    unit: fit.units,
-                    note: t.shortDate(weight.date),
-                    chart: bw.length < 2
-                        ? const SizedBox(height: 40)
-                        : Sparkline(
-                            values: [for (final v in bw) fit.toDisplayWeight(v)],
-                            height: 40,
-                            color: gc.textSecondary,
-                            scale: fmt,
-                          ),
-                    onTap: () => showBodyweightSheet(context),
-                  ),
-          ),
-          ],
-        ],
       ),
     );
   }

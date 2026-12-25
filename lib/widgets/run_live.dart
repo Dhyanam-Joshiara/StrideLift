@@ -957,7 +957,13 @@ class RunStatRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(label, style: AppTheme.f(14, weight: FontWeight.w600, color: kBibSoft, height: 1.2)),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(label, maxLines: 1, style: AppTheme.f(14, weight: FontWeight.w600, color: kBibSoft, height: 1.2)),
+                  ),
+                ),
               ]),
             ),
           ),

@@ -70,7 +70,7 @@ class RunFacts {
   String get average {
     final p = secPerKm;
     if (p == null) return '–';
-    if (ride) return ltr('${decimalText((3600 / p / (miles ? kKmPerMile : 1)).toStringAsFixed(1))} ${miles ? 'mph' : 'km/h'}');
+    if (ride) return decimalText((3600 / p / (miles ? kKmPerMile : 1)).toStringAsFixed(1));
     return ltr(routeClock((miles ? p * kKmPerMile : p).round()));
   }
 }
@@ -226,7 +226,7 @@ class _RunDoneState extends State<RunDone> {
     final kcal = fit.showEnergy ? fit.cardioKcal(s, s.exercises.first) : null;
     final moving = movingAndTotal(s);
     final cards = <Widget>[
-      if (routed || runDoneStops(f).isNotEmpty) _line(gc, f, routed),
+      if (routed || f.splits.isNotEmpty) _line(gc, f, routed),
       if (f.km <= 0) Text(t.rdNoDistance, style: AppTheme.f(15, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
       if (record != null) _best(gc, record),
       ReachedGoals(s),
@@ -287,7 +287,13 @@ class _RunDoneState extends State<RunDone> {
     ]);
     final items = [
       if (f.km > 0) (ltr(routeClock(f.sec)), t.runTime),
-      if (f.km > 0) (f.average, lookBig(context) ? t.rlAverageShort : t.rlAverage),
+      if (f.km > 0)
+        (
+          f.average,
+          f.ride
+              ? (lookBig(context) ? t.rlUnitAverageShort : t.rlUnitAverage)(f.miles ? 'mph' : 'km/h')
+              : (lookBig(context) ? t.rlAverageShort : t.rlAverage)
+        ),
       if (climb > 0) (ltr('$climb m'), t.rdClimbed),
       if (hr != null) (ltr('$hr ${t.routeBpm}'), t.rdHeart),
     ];
@@ -346,7 +352,7 @@ class _RunDoneState extends State<RunDone> {
     final units = stops.where((x) => x.id != 'finish').length;
     final folds = units > 10 && !_all;
     final shown = folds ? stops.take(_few).toList() : stops;
-    final route = routed && (_route || stops.isEmpty);
+    final route = routed && (_route || units == 0);
     final bars = stops.any((x) => x.bar != null);
     final title = f.every > 1 ? t.rlEveryFew(ltr('${f.every} ${f.unitName}')) : (f.miles ? t.rlEveryMile : t.rlEveryKm);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -359,7 +365,7 @@ class _RunDoneState extends State<RunDone> {
                   style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.25)),
           ]),
         ),
-        if (routed && stops.isNotEmpty) ...[
+        if (routed && units > 0) ...[
           const SizedBox(width: 8),
           RunViewButton(
             route: route,

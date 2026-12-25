@@ -76,7 +76,7 @@ class _WorkoutViewScreenState extends State<WorkoutViewScreen> {
     }
     final records = fit.recordSets;
     final broke = fit.recordsIn(s);
-    if (RunDone.fits(s)) return RunDone(session: s, records: broke);
+    if (RunDone.fits(s)) return RunDone(key: ObjectKey(s), session: s, records: broke);
     return RiseScope(
       id: 'workout-view',
       once: false,
