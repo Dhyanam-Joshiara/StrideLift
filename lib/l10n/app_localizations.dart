@@ -6746,6 +6746,42 @@ abstract class AppLocalizations {
   /// **'Follows your phone'**
   String get themeAutoHint;
 
+  /// No description provided for @lookDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get lookDone;
+
+  /// No description provided for @lookNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get lookNow;
+
+  /// No description provided for @lookOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'to come'**
+  String get lookOpen;
+
+  /// No description provided for @loadsAutos.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{About as heavy as 1 auto-rickshaw.} other{About as heavy as {n} auto-rickshaws.}}'**
+  String loadsAutos(int n);
+
+  /// No description provided for @loadsRice.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{About as heavy as 1 big bag of rice.} other{About as heavy as {n} big bags of rice.}}'**
+  String loadsRice(int n);
+
+  /// No description provided for @loadsEach.
+  ///
+  /// In en, this message translates to:
+  /// **'Each one here is {n}.'**
+  String loadsEach(int n);
+
   /// No description provided for @demoSizeTitle.
   ///
   /// In en, this message translates to:
