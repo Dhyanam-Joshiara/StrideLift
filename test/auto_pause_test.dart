@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/models/auto_pause.dart';
 import 'package:gymmane/models/interval_plan.dart';
 import 'package:gymmane/models/route_track.dart';
+import 'package:gymmane/models/run_plan.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/run_journal.dart';
 import 'package:gymmane/services/run_notice.dart';
@@ -394,6 +395,37 @@ void main() {
     s.stand(80);
     expect(s.run.autoPaused, isFalse);
     expect(s.pauses, 1);
+  });
+
+  for (final kind in [RunKind.easy, RunKind.long, RunKind.recovery]) {
+    test('a planned ${kind.name} run pauses by itself and its minutes are moving time', () async {
+      final s = Sim();
+      await s.start(RunActivity.run, RunPlan.flat(kind, 5).guide);
+      addTearDown(() => s.run.discard());
+      s.move(2.7, 120);
+      s.stand(200);
+      expect(s.run.autoPaused, isTrue);
+      expect(s.run.guide!.finished, isFalse);
+      s.move(2.7, 170);
+      expect(s.pauses, 1);
+      expect(s.run.guide!.finished, isFalse);
+      expect((s.run.activeSec - s.truthMoving).abs(), lessThan(6));
+      s.move(2.7, 20);
+      expect(s.run.guide!.finished, isTrue);
+      s.stand(40);
+      expect(s.run.autoPaused, isTrue);
+    });
+  }
+
+  test('running and walking in turn keeps the clock running', () async {
+    final s = Sim();
+    await s.start(RunActivity.run, RunPlan.ladderRun(0).guide);
+    addTearDown(() => s.run.discard());
+    s.move(1.4, 290);
+    s.stand(60);
+    s.move(2.5, 40);
+    s.stand(60);
+    expect(s.pauses, 0);
   });
 
   test('skipping into a timed step ends the automatic pause', () async {

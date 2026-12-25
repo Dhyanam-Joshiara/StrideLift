@@ -17,7 +17,9 @@ The clock stops when you stand still, for example at a traffic light, and goes o
 
 On for runs and rides, off for walks and hikes. Each has its own switch: under Start on the run page, and in Settings, Training, Automatic pause. The choice is kept in backups.
 
-It is off while an interval step is running by time, because standing is part of the rest. During a step measured by distance it works as usual.
+Planned easy, long and recovery runs pause like any other run. Their minutes are moving time, so standing at a traffic light does not use them up.
+
+In a run with intervals (fast parts and rests, or running and walking in turn) it is off while a step is running by time, warm-up and cool-down included, because standing is part of the rest. During a step measured by distance it works as usual. In a session with stations it is off.
 
 ## The rules and numbers
 
