@@ -209,7 +209,9 @@ class EnergyInput {
 
   double get resting => usesBodyFat
       ? 370 + 21.6 * weightKg * (1 - bodyFat! / 100)
-      : 10 * weightKg + 6.25 * heightCm - 5 * age + (male ? 5 : -161);
+      : restingFor(weightKg);
+
+  double restingFor(double kg) => 10 * kg + 6.25 * heightCm - 5 * age + (male ? 5 : -161);
 
   double get kcalPerSession => sessionKcal ?? 4 * weightKg * defaultSessionMinutes / 60;
 

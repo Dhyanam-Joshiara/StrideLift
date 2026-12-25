@@ -150,6 +150,16 @@ void main() {
       expect(fit.activeGoals.protein, 60);
     });
 
+    test('playing with the calorie tool does not move the food goal', () {
+      riya(30);
+      fit.updateProfile(name: 'Asha');
+      final was = fit.suggestedGoals.kcal;
+      expect(was, (1176.5 * fit.profile.activity).round());
+      fit.bumpCalAge(40);
+      fit.bumpCalWeight(-10);
+      expect(fit.suggestedGoals.kcal, was);
+    });
+
     test('the text for an AI never asks for a deficit under 18', () {
       String text(bool growing) => buildMealAiPrompt(MealAiBrief(
           language: 'English', day: true, mealId: 'lunch', mealLabel: 'Lunch', slots: const [('lunch', 'Lunch')],
@@ -168,6 +178,7 @@ void main() {
       food['goals'] = goals800.toJson();
       food['goalsSet'] = true;
       food['rest'] = goals800.toJson();
+      food['goalLog'] = [GoalRecord(shiftDays(todayDate(), -9), goals800, null).toJson()];
       food['wGoal'] = 38;
       food['wAim'] = 'lose';
       food['fast'] = {'h': 16, 'on': DateTime.now().subtract(const Duration(hours: 2)).toIso8601String()};
@@ -178,7 +189,8 @@ void main() {
       fit.applyBackup(backup(16));
       expect(fit.nutritionGoals.kcal, 1670);
       expect(fit.restGoals!.kcal, 1670);
-      expect(fit.nutritionGoals.protein, 83);
+      expect(fit.goalsFor(shiftDays(todayDate(), -5)).kcal, 1670);
+      expect(fit.nutritionGoals.protein, 60);
       expect([fit.weightGoalKg, fit.weightAim, fit.fasting], [0, '', false]);
       expect(LimitNotes.texts(), [t.limGrowingGoal('1,670 kcal'), t.limWeightGone]);
       fit.closeLimitNotes();

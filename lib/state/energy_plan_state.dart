@@ -70,6 +70,17 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
       weightAim = '';
       changed = true;
     }
+    final body = planInput();
+    final safe = rules.lowestKcal(body);
+    NutritionGoals up(NutritionGoals g) => rules.minor ? _withMacros(g, bodyFor(PlanGoal.healthy).macrosFor(safe), safe) : _raised(g, safe);
+    for (final (i, r) in goalHistory.indexed) {
+      final rest = r.rest;
+      final low = rules.kcalTooLow(r.goals.kcal, body) && r.goals.kcal > 0;
+      final restLow = rest != null && rules.kcalTooLow(rest.kcal, body);
+      if (!low && !restLow) continue;
+      goalHistory[i] = GoalRecord(r.from, low ? up(r.goals) : r.goals, restLow ? up(rest) : rest);
+      changed = true;
+    }
     if (nutritionGoalsSet && !rules.mayTypeCalories) {
       keepGoalHistory(() {
         nutritionGoalsSet = false;
@@ -78,7 +89,6 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
       notes.add('kcal');
       changed = true;
     } else if (nutritionGoalsSet) {
-      final body = planInput();
       if (rules.minor && energyPlan != null && !energyPlan!.habits) {
         final low = rules.kcalTooLow(nutritionGoals.kcal, body);
         final said = planSafety;
@@ -91,10 +101,9 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
       final low = rules.kcalTooLow(nutritionGoals.kcal, body);
       final restLow = rest != null && rules.kcalTooLow(rest.kcal, body);
       if (low || restLow) {
-        final to = rules.lowestKcal(body);
         keepGoalHistory(() {
-          if (low) nutritionGoals = _raised(nutritionGoals, to);
-          if (restLow) restGoals = _raised(rest, to);
+          if (low) nutritionGoals = up(nutritionGoals);
+          if (restLow) restGoals = up(rest);
         });
         notes.add('kcal');
         changed = true;
@@ -104,6 +113,9 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     if (!rules.eating) limitNotes.addAll(notes);
     _persist();
   }
+
+  static NutritionGoals _withMacros(NutritionGoals g, PlanMacros m, int kcal) =>
+      g.copyWith(kcal: kcal, protein: m.protein, carbs: m.carbs, fat: m.fat);
 
   static NutritionGoals _raised(NutritionGoals g, int kcal) {
     final eaten = g.protein * 4 + g.carbs * 4 + g.fat * 9;

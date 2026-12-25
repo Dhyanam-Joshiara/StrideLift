@@ -118,7 +118,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   NutritionGoals get suggestedGoals {
     if (!bodyKnown) return nutritionGoals.copyWith(kcal: 0, protein: 0, carbs: 0, fat: 0);
     final kg = _nutritionWeight;
-    final base = tdee > 0 ? tdee : (kg * 30).round();
+    final rest = bodyFor(PlanGoal.healthy).restingFor(profile.weightKg);
+    final base = rest > 0 ? (rest * profile.activity).round() : (kg * 30).round();
     final aim = foodAim;
     final change = switch (aim) {
       PlanGoal.lose => -math.min(500, (base * EnergyInput.maxCut).round()),
