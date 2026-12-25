@@ -8,6 +8,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
+import '../widgets/look/look_kit.dart';
 import '../widgets/route_view.dart' show routeClock;
 import '../widgets/run_plan_parts.dart' show plannedRunDetail, plannedRunTitle;
 import '../widgets/ui_kit.dart';
@@ -59,7 +60,6 @@ class IntervalBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gc = context.gc;
     final g = run.guide!;
     final s = g.step;
     final next = g.next;
@@ -72,7 +72,7 @@ class IntervalBanner extends StatelessWidget {
             ? intervalMeters((g.leftMeters(run.meters) / 10).ceil() * 10)
             : routeClock(g.leftSec(sec).ceil());
     return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(20),
       child: ColoredBox(
         color: hard ? kBib : kTrack,
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -87,21 +87,34 @@ class IntervalBanner extends StatelessWidget {
                           : hard
                               ? (g.walks ? t.rpRunRep(s.rep, g.reps) : t.intRep(s.rep, g.reps))
                               : runStepName(s.kind, walks: g.walks),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.f(15, weight: FontWeight.w800, color: fg)),
+                      style: AppTheme.f(18, weight: FontWeight.w700, color: fg, height: 1.2)),
                   if (next != null)
                     Text(t.intNext(runStepName(next.kind, walks: g.walks)),
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(12, weight: FontWeight.w600, color: fg.withValues(alpha: 0.85))),
+                        style: AppTheme.f(14, weight: FontWeight.w600, color: hard ? kBibSoft : kTrackSoft, height: 1.2)),
                 ]),
               ),
               if (s != null) ...[
                 const SizedBox(width: 10),
-                Text(left,
-                    style: AppTheme.d(23, weight: FontWeight.w800, color: fg)
-                        .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                DisplayScale(
+                  child: Builder(builder: (context) {
+                    final scaler = MediaQuery.textScalerOf(context);
+                    return SizedBox(
+                      width: scaler.scale(104),
+                      height: scaler.scale(36),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Text(left,
+                            style: AppTheme.d(32, weight: FontWeight.w800, color: fg)
+                                .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                      ),
+                    );
+                  }),
+                ),
                 Semantics(
                   button: true,
                   label: t.intSkip,
@@ -109,20 +122,20 @@ class IntervalBanner extends StatelessWidget {
                     behavior: HitTestBehavior.opaque,
                     onTap: run.skipStep,
                     child: SizedBox(
-                        width: 44, height: 40, child: Icon(PhosphorIconsFill.skipForward, size: 18, color: fg)),
+                        width: 48, height: 48, child: Icon(PhosphorIconsFill.skipForward, size: 20, color: fg)),
                   ),
                 ),
               ],
             ]),
           ),
           SizedBox(
-            height: 4,
+            height: 5,
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: FractionallySizedBox(
                 widthFactor: g.progress(sec, run.meters),
                 heightFactor: 1,
-                child: ColoredBox(color: hard ? gc.danger : kBib),
+                child: ColoredBox(color: hard ? kInk : kBib),
               ),
             ),
           ),

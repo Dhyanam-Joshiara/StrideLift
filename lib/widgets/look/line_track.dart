@@ -843,8 +843,8 @@ class _RailPainter extends CustomPainter {
       canvas.drawRect(box, paint);
     }
 
-    if (above != null) rail(0, y, above!, live != null || aboveDone);
-    if (below != null) rail(y, h, below!, live == null && belowDone);
+    if (above != null) rail(-0.5, y, above!, live != null || aboveDone);
+    if (below != null) rail(y, h + 0.5, below!, live == null && belowDone);
     live == null ? _stop(canvas, Offset(x, y)) : _here(canvas, Offset(x, y), live.mark);
     final other = live?.ghost;
     if (other != null && live != null) _other(canvas, rtl ? size.width - 12 : 12, h, live.at + other.clamp(-1.0, 1.0));

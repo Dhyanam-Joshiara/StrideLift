@@ -89,7 +89,7 @@ String runLiveName(RunTracker run) {
   return planned == null ? runActivityName(run.activity) : plannedRunName(planned);
 }
 
-enum RunState { recording, paused, resting, searching, weak }
+enum RunSignal { recording, paused, resting, searching, weak }
 
 @immutable
 class RunFrame {
@@ -109,7 +109,7 @@ class RunFrame {
     required this.miles,
   });
 
-  final RunState state;
+  final RunSignal state;
   final String name;
   final String heading;
   final List<LineStop> stops;
@@ -123,14 +123,14 @@ class RunFrame {
   final LineGhost? ghost;
   final bool miles;
 
-  bool get paused => state == RunState.paused;
-  bool get resting => state == RunState.resting;
+  bool get paused => state == RunSignal.paused;
+  bool get resting => state == RunSignal.resting;
 
   String get status => switch (state) {
-        RunState.paused || RunState.resting => t.runPaused,
-        RunState.searching => t.runSearching,
-        RunState.weak => t.runGpsWeak,
-        RunState.recording => t.runRecording,
+        RunSignal.paused || RunSignal.resting => t.runPaused,
+        RunSignal.searching => t.runSearching,
+        RunSignal.weak => t.runGpsWeak,
+        RunSignal.recording => t.runRecording,
       };
 
   @override
@@ -155,7 +155,6 @@ class RunFrame {
       everRested, cap, ghost, miles);
 }
 
-typedef RunNumbers = ({String time, String pace, String average});
 typedef RunRivalLine = ({String text, int sign, bool waits});
 
 class RunBoard {
@@ -167,7 +166,9 @@ class RunBoard {
 
   final distance = ValueNotifier('');
   final next = ValueNotifier((long: '', short: ''));
-  final numbers = ValueNotifier<RunNumbers>((time: '', pace: '', average: ''));
+  final time = ValueNotifier('');
+  final pace = ValueNotifier('');
+  final average = ValueNotifier('');
   final here = ValueNotifier(const LineNow());
   final rival = ValueNotifier<RunRivalLine?>(null);
   late final frame = ValueNotifier<RunFrame>(_frame());
@@ -185,7 +186,7 @@ class RunBoard {
   bool get miles => fit.isMiFor(run.activity.exerciseId);
 
   void dispose() {
-    for (final n in [distance, next, numbers, here, rival, frame]) {
+    for (final n in [distance, next, time, pace, average, here, rival, frame]) {
       n.dispose();
     }
   }
@@ -218,11 +219,9 @@ class RunBoard {
     );
     _end = _line.end;
     distance.value = runDistanceText(run.km, activity: run.activity);
-    numbers.value = (
-      time: ltr(routeClock(run.activeSec)),
-      pace: _short(run.recentSecPerKm),
-      average: _short(run.secPerKm),
-    );
+    time.value = ltr(routeClock(run.activeSec));
+    pace.value = _short(run.recentSecPerKm);
+    average.value = _short(run.secPerKm);
     next.value = _next(target);
     here.value = _here();
     rival.value = _rival();
@@ -255,12 +254,10 @@ class RunBoard {
   }
 
   String _short(double? secPerKm) {
-    final text = runPaceText(secPerKm, run.activity);
-    return run.activity == RunActivity.ride ? text : text.replaceFirst(RegExp(r' /(km|mi)'), '');
+    return runPaceText(secPerKm, run.activity).replaceFirst(RegExp(r' (/km|/mi|km/h|mph)'), '');
   }
 
   ({String long, String short}) _next(RunTarget? target) {
-    if (run.autoPaused) return (long: t.apPaused, short: t.apPaused);
     if (RunLine.stepped(run.guide)) return (long: '', short: '');
     if (_doneAt != null) {
       final text = run.guide?.planned ?? false ? t.rpRunDone : t.rlFinished;
@@ -298,18 +295,18 @@ class RunBoard {
       good: gap > 0,
       mark: run.phase == RunPhase.paused || run.autoPaused
           ? NowMark.paused
-          : _signal == RunState.recording
+          : _signal == RunSignal.recording
               ? NowMark.here
               : NowMark.lost,
       ghost: stand == null ? null : ghostOffset(_line, stand.mine, stand.theirs),
     );
   }
 
-  RunState get _signal => run.samples.isEmpty
-      ? RunState.searching
+  RunSignal get _signal => run.samples.isEmpty
+      ? RunSignal.searching
       : run.signalLost || (run.accuracy ?? 0) > RunTracker.maxAccuracy
-          ? RunState.weak
-          : RunState.recording;
+          ? RunSignal.weak
+          : RunSignal.recording;
 
   RunRivalLine? _rival() {
     final race = run.race, stand = run.rivalStand;
@@ -331,9 +328,9 @@ class RunBoard {
     final next = !stepped || run.autoPaused;
     return RunFrame(
       state: run.phase == RunPhase.paused
-          ? RunState.paused
+          ? RunSignal.paused
           : run.autoPaused
-              ? RunState.resting
+              ? RunSignal.resting
               : _signal,
       name: runLiveName(run),
       heading: stepped
@@ -386,7 +383,7 @@ class RunBoard {
               ? ''
               : s.meters > 0 || m.meters < 10
                   ? ltr(routeClock(m.sec!))
-                  : runLeft((m.meters / 10).floor() * 10, miles),
+                  : runLeft((m.meters / 10).round() * 10, miles),
       state: m.done ? StopState.done : StopState.open,
     );
   }
@@ -495,27 +492,28 @@ class _RunLiveState extends State<RunLive> {
   }
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) {
-          final small = lookNarrow(context) || lookBig(context);
-          final flat = small || box.maxHeight < 700;
-          final scrolls = box.maxHeight < 500;
-          return ValueListenableBuilder<RunFrame>(
-            valueListenable: _board.frame,
-            builder: (context, frame, _) => Ground(
-              tone: _tone,
-              scrolls: scrolls,
-              sheetPadding: EdgeInsets.fromLTRB(lookSide(context), 14, lookSide(context), 0),
-              top: AbsorbPointer(absorbing: _locked, child: _head(context, frame, small)),
-              sheet: AbsorbPointer(absorbing: _locked, child: scrolls ? _short(context, frame) : _sheet(context, frame, small)),
-              bar: RepaintBoundary(child: _locked ? _unlock() : _bar(context, frame, flat)),
-            ),
-          );
-        },
-      );
+  Widget build(BuildContext context) {
+    final small = lookNarrow(context) || lookBig(context);
+    final height = MediaQuery.sizeOf(context).height;
+    final flat = small || height < 700;
+    final scrolls = height < 500;
+    return ValueListenableBuilder<RunFrame>(
+      valueListenable: _board.frame,
+      builder: (context, frame, _) => Ground(
+        tone: _tone,
+        scrolls: scrolls,
+        sheetPadding: EdgeInsets.fromLTRB(lookSide(context) - 4, 14, lookSide(context) - 4, 0),
+        top: AbsorbPointer(absorbing: _locked, child: _head(context, frame, small)),
+        sheet: AbsorbPointer(absorbing: _locked, child: scrolls ? _short(context, frame) : _sheet(context, frame, small, height)),
+        bar: RepaintBoundary(child: _locked ? _unlock() : _bar(context, frame, flat)),
+      ),
+    );
+  }
 
   Widget _head(BuildContext context, RunFrame frame, bool small) {
-    final tight = lookNarrow(context) && lookBig(context);
+    final big = lookBig(context);
+    final tight = lookNarrow(context) && big;
+    final unit = frame.miles ? 'mph' : 'km/h';
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
         GroundButton(
@@ -525,15 +523,14 @@ class _RunLiveState extends State<RunLive> {
             onTap: widget.onBack),
         const SizedBox(width: 10),
         Expanded(
+          flex: small ? 1 : 5,
           child: small
               ? const SizedBox()
-              : Text(frame.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(18, weight: FontWeight.w700, color: _tone.text, height: 1.15)),
+              : FitTitle(frame.name,
+                  least: 0.75, style: AppTheme.f(18, weight: FontWeight.w700, color: _tone.text, height: 1.15)),
         ),
         const SizedBox(width: 8),
-        Flexible(flex: small ? 3 : 1, child: _status(frame)),
+        Flexible(flex: small ? 9 : 4, child: _status(frame)),
         const SizedBox(width: 10),
         if (frame.paused)
           GroundButton(tone: _tone, label: t.runDiscard, icon: PhosphorIconsRegular.trash, onTap: widget.onDiscard)
@@ -544,34 +541,39 @@ class _RunLiveState extends State<RunLive> {
       ]),
       SizedBox(height: tight ? 6 : 9),
       _distance(tight),
-      SizedBox(height: tight ? 4 : 8),
-      if (frame.next)
-        RepaintBoundary(
-          child: ValueListenableBuilder(
-            valueListenable: _board.next,
-            builder: (context, next, _) => Semantics(
-              liveRegion: frame.resting,
-              child: Text(tight ? next.short : next.long,
-                  style: AppTheme.f(17, weight: FontWeight.w700, color: _tone.text, height: 1.3).copyWith(fontFeatures: kTabular)),
+      SizedBox(height: tight ? 2 : 3),
+      if (frame.resting)
+        Semantics(liveRegion: true, child: Text(t.apPaused, style: _nextStyle))
+      else if (frame.next)
+        SizedBox(
+          height: MediaQuery.textScalerOf(context).scale(17) * 1.3,
+          child: RepaintBoundary(
+            child: ValueListenableBuilder(
+              valueListenable: _board.next,
+              builder: (context, next, _) => FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(tight ? next.short : next.long, maxLines: 1, style: _nextStyle),
+              ),
             ),
           ),
         ),
       SizedBox(height: tight ? 6 : 9),
-      RepaintBoundary(
-        child: ValueListenableBuilder<RunNumbers>(
-          valueListenable: _board.numbers,
-          builder: (context, n, _) {
-            final ride = run.activity == RunActivity.ride;
-            return RunStatRow([
-              (n.time, t.runTime),
-              (n.pace, lookBig(context) ? t.rlNow : (ride ? t.runSpeedNow : t.runPaceNow)),
-              (n.average, lookBig(context) ? t.rlAverageShort : t.rlAverage),
-            ]);
-          },
-        ),
-      ),
+      RunStatRow([
+        (_board.time, t.runTime),
+        if (run.activity == RunActivity.ride) ...[
+          (_board.pace, t.rlUnitNow(unit)),
+          (_board.average, big ? t.rlUnitAverageShort(unit) : t.rlUnitAverage(unit)),
+        ] else ...[
+          (_board.pace, big ? t.rlNow : t.runPaceNow),
+          (_board.average, big ? t.rlAverageShort : t.rlAverage),
+        ],
+      ]),
     ]);
   }
+
+  TextStyle get _nextStyle =>
+      AppTheme.f(17, weight: FontWeight.w700, color: _tone.text, height: 1.3).copyWith(fontFeatures: kTabular);
 
   Widget _status(RunFrame frame) => Semantics(
         liveRegion: true,
@@ -587,12 +589,12 @@ class _RunLiveState extends State<RunLive> {
         ]),
       );
 
-  Widget _dot(RunState state) => switch (state) {
-        RunState.recording => Container(
+  Widget _dot(RunSignal state) => switch (state) {
+        RunSignal.recording => Container(
             width: 15,
             height: 15,
             decoration: BoxDecoration(color: kLeaf, shape: BoxShape.circle, border: Border.all(color: kInk, width: 2))),
-        RunState.paused || RunState.resting => const Icon(PhosphorIconsFill.pause, size: 16, color: kInk),
+        RunSignal.paused || RunSignal.resting => const Icon(PhosphorIconsFill.pause, size: 16, color: kInk),
         _ => Container(
             width: 15, height: 15, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: kInk, width: 3))),
       };
@@ -639,7 +641,6 @@ class _RunLiveState extends State<RunLive> {
           ]),
         )
       else ...[
-        if (frame.resting) _pill(gc, t.apGoOn, PhosphorIconsFill.play, run.goNow),
         if (frame.everRested && !fit.autoPauseHintSeen)
           SoftCard(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 2),
@@ -648,6 +649,7 @@ class _RunLiveState extends State<RunLive> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text(t.apFirst, style: quiet),
               Wrap(alignment: WrapAlignment.end, spacing: 4, children: [
+                if (frame.resting) _hintAction(gc, t.apGoOn, run.goNow),
                 _hintAction(gc, t.apChange, () {
                   fit.seeAutoPauseHint();
                   setState(() {});
@@ -659,7 +661,9 @@ class _RunLiveState extends State<RunLive> {
                 }),
               ]),
             ]),
-          ),
+          )
+        else if (frame.resting)
+          _pill(gc, t.apGoOn, PhosphorIconsFill.play, run.goNow),
         if (frame.banner)
           RepaintBoundary(child: ListenableBuilder(listenable: run, builder: (_, _) => run.guide == null ? const SizedBox() : IntervalBanner(run: run))),
       ],
@@ -677,30 +681,23 @@ class _RunLiveState extends State<RunLive> {
 
   Widget _title(BuildContext context, RunFrame frame, bool small) {
     final gc = context.gc;
-    return ConstrainedBox(
+    return Container(
       constraints: const BoxConstraints(minHeight: 44),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(children: [
         Expanded(
-          child: RepaintBoundary(
-            child: ValueListenableBuilder<RunRivalLine?>(
-              valueListenable: _board.rival,
-              builder: (context, rival, _) {
-                if (rival == null) {
-                  return Text(_route ? t.rlRoute : frame.heading, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.2));
-                }
-                final color = rival.sign > 0 ? gc.sage : gc.textSecondary;
-                return Row(children: [
-                  Icon(rival.waits ? PhosphorIconsRegular.gps : standIcon(rival.sign), size: 18, color: color),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(rival.text,
-                        style: AppTheme.f(16, weight: FontWeight.w700, color: rival.waits ? gc.textSecondary : gc.text, height: 1.2)
-                            .copyWith(fontFeatures: kTabular)),
+          child: frame.ghost == null
+              ? Text(_route ? t.rlRoute : frame.heading,
+                  style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.2))
+              : SizedBox(
+                  height: math.max(44, MediaQuery.textScalerOf(context).scale(16) * 2.4 + 1),
+                  child: RepaintBoundary(
+                    child: ValueListenableBuilder<RunRivalLine?>(
+                      valueListenable: _board.rival,
+                      builder: (context, rival, _) => rival == null ? const SizedBox() : _against(gc, rival),
+                    ),
                   ),
-                ]);
-              },
-            ),
-          ),
+                ),
         ),
         const SizedBox(width: 8),
         RunViewButton(
@@ -713,57 +710,80 @@ class _RunLiveState extends State<RunLive> {
     );
   }
 
+  Widget _against(GymColors gc, RunRivalLine rival) => Row(children: [
+        Icon(rival.waits ? PhosphorIconsRegular.gps : standIcon(rival.sign),
+            size: 18, color: rival.sign > 0 ? gc.sage : gc.textSecondary),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(rival.text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTheme.f(16, weight: FontWeight.w700, color: rival.waits ? gc.textSecondary : gc.text, height: 1.2)
+                  .copyWith(fontFeatures: kTabular)),
+        ),
+      ]);
+
   Widget _capLine(GymColors gc, double cap) => Padding(
-        padding: const EdgeInsets.only(top: 4, bottom: 2),
+        padding: const EdgeInsets.fromLTRB(4, 4, 4, 2),
         child: Text(t.rpCapPassed(runLength(cap)),
             style: AppTheme.f(15, weight: FontWeight.w600, color: gc.textSecondary, height: 1.3)),
       );
 
-  Widget _sheet(BuildContext context, RunFrame frame, bool small) => LayoutBuilder(builder: (context, box) {
-        final cards = _cards(context, frame);
-        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (cards.isNotEmpty)
-            ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: frame.askStill ? box.maxHeight : math.max(0, box.maxHeight - 130)),
-              child: SingleChildScrollView(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  for (final c in cards) Padding(padding: const EdgeInsets.only(bottom: 10), child: c),
-                ]),
+  Widget _sheet(BuildContext context, RunFrame frame, bool small, double height) {
+    final cards = _cards(context, frame);
+    final padded = [for (final c in cards) Padding(padding: const EdgeInsets.fromLTRB(4, 0, 4, 10), child: c)];
+    if (frame.askStill) {
+      return SingleChildScrollView(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: padded));
+    }
+    final steady = cards.length == 1 && frame.banner;
+    if (cards.isNotEmpty && (height < 700 || !steady && (cards.length > 1 || lookBig(context)))) {
+      return SingleChildScrollView(child: _short(context, frame, folded: true));
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      ...padded,
+      _title(context, frame, small),
+      if (frame.cap case final cap?) _capLine(context.gc, cap),
+      Expanded(
+        child: _route
+            ? Padding(padding: const EdgeInsets.fromLTRB(4, 6, 4, 12), child: _map(context))
+            : LineTrackView(
+                stops: frame.stops,
+                now: _board.here,
+                ghost: frame.ghost,
+                openEnd: frame.openEnd,
+                keep: small ? 1 : 3,
+                folded: _fold,
+                label: t.rlLabel,
+                padding: const EdgeInsets.fromLTRB(4, 6, 4, 14),
               ),
-            ),
-          if (!frame.askStill) ...[
-            _title(context, frame, small),
-            if (frame.cap case final cap?) _capLine(context.gc, cap),
-            Expanded(
-              child: _route
-                  ? Padding(padding: const EdgeInsets.only(top: 6, bottom: 12), child: _map(context))
-                  : ClipRect(
-                      child: LineTrackView(
-                        stops: frame.stops,
-                        now: _board.here,
-                        ghost: frame.ghost,
-                        openEnd: frame.openEnd,
-                        keep: small ? 1 : 3,
-                        folded: _fold,
-                        label: t.rlLabel,
-                        padding: const EdgeInsets.only(top: 6, bottom: 14),
-                      ),
-                    ),
-            ),
-          ],
-        ]);
-      });
+      ),
+    ]);
+  }
 
-  Widget _short(BuildContext context, RunFrame frame) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        for (final c in _cards(context, frame)) Padding(padding: const EdgeInsets.only(bottom: 10), child: c),
+  Widget _short(BuildContext context, RunFrame frame, {bool folded = false}) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final c in _cards(context, frame)) Padding(padding: const EdgeInsets.fromLTRB(4, 0, 4, 10), child: c),
         _title(context, frame, false),
         if (frame.cap case final cap?) _capLine(context.gc, cap),
         const SizedBox(height: 6),
         if (_route)
           SizedBox(height: 240, child: _map(context))
         else
-          LineTrack(stops: frame.stops, now: _board.here, ghost: frame.ghost, openEnd: frame.openEnd, label: t.rlLabel),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: LineTrack(
+                stops: folded ? _few(frame.stops) : frame.stops,
+                now: _board.here,
+                ghost: frame.ghost,
+                openEnd: frame.openEnd,
+                label: t.rlLabel),
+          ),
+        const SizedBox(height: 20),
       ]);
+
+  List<LineStop> _few(List<LineStop> stops) {
+    final older = stops.indexWhere((s) => s.state == StopState.now) - 1;
+    return older < 2 ? stops : [_fold(stops.sublist(0, older)), ...stops.skip(older)];
+  }
 
   LineStop _fold(List<LineStop> older) {
     final miles = _board.miles, every = runStopEvery(run.activity);
@@ -829,7 +849,7 @@ class _RunLiveState extends State<RunLive> {
     final camera = widget.photos.supported ? _RunCamera(run: run, photos: widget.photos, onTap: widget.onPhoto, word: !flat) : null;
     if (flat) {
       return Row(children: [
-        Expanded(child: GoButton(label: word, icon: icon, onTap: press)),
+        Expanded(child: _RunPill(label: word, icon: icon, onTap: press)),
         const SizedBox(width: 8),
         if (camera != null) ...[camera, const SizedBox(width: 8)],
         Expanded(child: HoldButton(label: t.runFinish, short: t.rlHold, look: HoldLook.pill, onDone: widget.onFinish)),
@@ -903,32 +923,49 @@ class RunDistance extends StatelessWidget {
 class RunStatRow extends StatelessWidget {
   const RunStatRow(this.items, {super.key});
 
-  final List<(String value, String label)> items;
+  final List<(ValueListenable<String> value, String label)> items;
 
   @override
-  Widget build(BuildContext context) => IntrinsicHeight(
-        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (final (i, (value, label)) in items.indexed) ...[
-            if (i > 0) ...[Container(width: 2, color: kInk.withValues(alpha: 0.22)), const SizedBox(width: 12)],
-            Expanded(
-              child: MergeSemantics(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(value,
-                        maxLines: 1,
-                        style: AppTheme.f(23, weight: FontWeight.w700, color: kInk, height: 1.1).copyWith(fontFeatures: kTabular)),
+  Widget build(BuildContext context) {
+    final most = lookNarrow(context) ? 1.1 : 1.3;
+    final tall = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: most).scale(23) * 1.15;
+    return IntrinsicHeight(
+      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final (i, (value, label)) in items.indexed) ...[
+          if (i > 0) ...[Container(width: 2, color: kInk.withValues(alpha: 0.22)), const SizedBox(width: 12)],
+          Expanded(
+            flex: i == 0 ? 6 : 5,
+            child: MergeSemantics(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                SizedBox(
+                  height: tall,
+                  child: RepaintBoundary(
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: most,
+                      child: ValueListenableBuilder<String>(
+                        valueListenable: value,
+                        builder: (context, text, _) => FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(text,
+                              maxLines: 1,
+                              style: AppTheme.f(23, weight: FontWeight.w700, color: kInk, height: 1.1)
+                                  .copyWith(fontFeatures: kTabular)),
+                        ),
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(label, style: AppTheme.f(14, weight: FontWeight.w600, color: kBibSoft, height: 1.2)),
-                ]),
-              ),
+                ),
+                const SizedBox(height: 2),
+                Text(label, style: AppTheme.f(14, weight: FontWeight.w600, color: kBibSoft, height: 1.2)),
+              ]),
             ),
-            if (i < items.length - 1) const SizedBox(width: 8),
-          ],
-        ]),
-      );
+          ),
+          if (i < items.length - 1) const SizedBox(width: 8),
+        ],
+      ]),
+    );
+  }
 }
 
 class RunViewButton extends StatelessWidget {
@@ -1025,6 +1062,60 @@ class _RunCamera extends StatelessWidget {
       );
 }
 
+class _PillWords extends StatelessWidget {
+  const _PillWords({required this.icon, required this.tint, required this.text, required this.color});
+
+  final IconData icon;
+  final Color tint;
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        height: 56,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(icon, size: 20, color: tint),
+                const SizedBox(width: 8),
+                Text(text, maxLines: 1, style: AppTheme.f(18, weight: FontWeight.w700, color: color)),
+              ]),
+            ),
+          ),
+        ),
+      );
+}
+
+class _RunPill extends StatelessWidget {
+  const _RunPill({required this.label, required this.icon, required this.onTap});
+
+  final String label;
+  final IconData icon;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Pressable(
+        scale: 0.96,
+        onTap: onTap,
+        child: DecoratedBox(
+          decoration: BoxDecoration(color: gc.go, borderRadius: BorderRadius.circular(28)),
+          child: _PillWords(icon: icon, tint: gc.onGo, text: label, color: gc.onGo),
+        ),
+      ),
+    );
+  }
+}
+
 enum HoldLook { round, pill, main }
 
 class HoldButton extends StatefulWidget {
@@ -1111,20 +1202,7 @@ class _HoldButtonState extends State<HoldButton> with SingleTickerProviderStateM
             ),
           ),
         ),
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(widget.icon ?? PhosphorIconsFill.stop, size: 20, color: main ? fg : gc.danger),
-              const SizedBox(width: 9),
-              Flexible(
-                child: Text(widget.short ?? widget.label,
-                    textAlign: TextAlign.center, style: AppTheme.f(18, weight: FontWeight.w700, color: fg, height: 1.15)),
-              ),
-            ]),
-          ),
-        ),
+        _PillWords(icon: widget.icon ?? PhosphorIconsFill.stop, tint: main ? fg : gc.danger, text: widget.short ?? widget.label, color: fg),
       ]),
     );
   }

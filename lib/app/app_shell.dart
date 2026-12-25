@@ -125,6 +125,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   };
 
   static const _noParty = {'session', 'run', 'plan'};
+  static const _toTheEdge = {'run', 'workout'};
   static const _pillSpace = 68.0;
   static const _firstAwardWait = Duration(milliseconds: 4000);
   static const _nextAwardWait = Duration(milliseconds: 6000);
@@ -680,7 +681,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                         body: Padding(
                           padding: EdgeInsetsDirectional.only(
                               start: wide ? DesktopScope.sidebarWidth : 0,
-                              bottom: (MediaQuery.viewInsetsOf(context).bottom > 0
+                              bottom: (MediaQuery.viewInsetsOf(context).bottom > 0 || _toTheEdge.contains(fit.route)
                                       ? 0
                                       : MediaQuery.viewPaddingOf(context).bottom) +
                                   (parked ? _pillSpace : 0)),

@@ -251,10 +251,8 @@ class _RunScreenState extends State<RunScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => MediaQuery.removePadding(
-        context: context,
-        removeBottom: true,
-        child: _active && run.active
+  Widget build(BuildContext context) =>
+        _active && run.active
             ? RunLive(
                 key: ValueKey(run.startedAt),
                 run: run,
@@ -271,8 +269,7 @@ class _RunScreenState extends State<RunScreen> {
                 onDiscard: _discard,
                 onPhoto: _photo,
               )
-            : ListenableBuilder(listenable: fit, builder: (context, _) => _ready(context, context.gc)),
-      );
+            : ListenableBuilder(listenable: fit, builder: (context, _) => _ready(context, context.gc));
 
   Widget _ready(BuildContext context, GymColors gc) {
     const tone = GroundTone.bib;
@@ -280,6 +277,7 @@ class _RunScreenState extends State<RunScreen> {
     final id = _picked.exerciseId;
     final note = run ? runCapText() ?? (fit.ranFarLately ? t.rpJumped : null) : null;
     final small = lookNarrow(context) && lookBig(context);
+    final start = GoButton(label: t.runStart, icon: PhosphorIconsFill.play, height: small ? 60 : 72, onTap: _busy ? null : _start);
     return Ground(
       tone: tone,
       pinned: t.runTitle,
@@ -348,7 +346,7 @@ class _RunScreenState extends State<RunScreen> {
           if (onAndroid)
             _link(gc, LookIcons.track, t.connectHealthTitle, t.connectHealthHint, () => openConnectHealth(context)),
         ]),
-        if (small) ...[
+        if (lookBig(context)) ...[
           const SizedBox(height: 14),
           Text(t.runIntro, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
         ],
@@ -358,19 +356,13 @@ class _RunScreenState extends State<RunScreen> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t.rbScreen, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.2)),
-              const SizedBox(height: 2),
-              Text(t.rbStays, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.25)),
+              if (!lookBig(context)) const SizedBox(height: 2),
+              if (!lookBig(context)) Text(t.rbStays, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.25)),
             ]),
           ),
           const SizedBox(width: 12),
         ],
-        Flexible(
-          flex: small ? 1 : 0,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 153),
-            child: GoButton(label: t.runStart, icon: PhosphorIconsFill.play, height: small ? 60 : 72, onTap: _busy ? null : _start),
-          ),
-        ),
+        small ? Expanded(child: start) : SizedBox(width: lookBig(context) ? 176 : 153, child: start),
       ]),
     );
   }
@@ -405,7 +397,7 @@ class _RunScreenState extends State<RunScreen> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: flip,
-        child: _row(gc, LookIcons.journal, t.voiceSetting, hint, TinySwitch(on: on)),
+        child: _row(gc, null, t.voiceSetting, hint, TinySwitch(on: on), icon: PhosphorIconsRegular.speakerHigh),
       ),
     );
   }
@@ -432,12 +424,12 @@ class _RunScreenState extends State<RunScreen> {
     ];
   }
 
-  Widget _row(GymColors gc, LookIconData look, String title, String detail, Widget end) => ConstrainedBox(
+  Widget _row(GymColors gc, LookIconData? look, String title, String detail, Widget end, {IconData? icon}) => ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 56),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 9),
           child: Row(children: [
-            LookIcon(look, size: 28),
+            if (look != null) LookIcon(look, size: 28) else Icon(icon, size: 28, color: gc.text),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -570,7 +562,8 @@ class LiveRoutePainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round
           ..color = color);
     canvas.drawCircle(at(pts.first.$1), 5, Paint()..color = color);
-    canvas.drawCircle(at(pts.last.$1), 8, Paint()..color = head);
+    canvas.drawCircle(at(pts.last.$1), 11, Paint()..color = color);
+    canvas.drawCircle(at(pts.last.$1), 7.5, Paint()..color = head);
   }
 
   @override

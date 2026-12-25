@@ -3399,3 +3399,6 @@ rbVoiceHintMi
 loadsAutos
 loadsRice
 loadsEach
+rlUnitNow
+rlUnitAverage
+rlUnitAverageShort
