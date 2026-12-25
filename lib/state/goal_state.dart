@@ -432,7 +432,10 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
     final nth = nthInSession(e);
     final sets = lastSetsFor(e.id, nth);
     for (final h in progressHistory(e.id)) {
-      if (identical(h.ex.sets, sets)) return (day: h.date, sets: _plainSets(sets));
+      if (identical(h.ex.sets, sets)) {
+        final whole = sessions.where((s) => s.exercises.any((x) => identical(x, h.ex))).firstOrNull;
+        return (day: whole?.dayKey ?? h.date, sets: _plainSets(sets));
+      }
     }
     return null;
   }

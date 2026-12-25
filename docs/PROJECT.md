@@ -87,7 +87,7 @@ Asked for on 24 December 2026.
 | 9 | Ideas that make people want to come back | "Start building all": I11 to I17. Goal date and beat your last time are built ([how](GOALS.md)). Missions and levels are built too ([how](MISSIONS.md)). Ready score, what works for you and evening minute are built ([how](READY.md)). All seven wait for the new look and the full test |
 | 10 | A better design | Picked: a mix of the best pieces. Home: race number (C), week as lines (E), what is next (B). Workout: big rest clock (B), lanes (C). Run: a line with a stop for every kilometre (E). Food: thali (C), same again (B), fuel stops (E). Progress: a sentence (B), line charts with running first (E), auto-rickshaws and laps (C). Sleep and mood: the big face (C) with red to green. 39 own icons everywhere. Being built |
 | 11 | Straighten the yellow race card on Home. A few more screens for the final design | Done: the card is straight, 12 more screens are drawn (24 in all) |
-| 12 | Training programmes for 5 km, 10 km, half marathon, marathon, Hyrox and Ironman | 5 km to marathon exist since 1.7.0, but were hard to find. All get one place, Hyrox and long triathlons are being built |
+| 12 | Training programmes for 5 km, 10 km, half marathon, marathon, Hyrox and Ironman ([every week](RACES.md)) | Built: 10 programmes in one place, with a live view for Hyrox sessions. No coach has checked them, the app says so. Waiting for the full test |
 | 13 | Ten new-user tests with people of different ages and needs, then fix everything they find | After the screens are built |
 
 ## Version 1.9.0: published
@@ -198,6 +198,8 @@ Found, but not decided or not solved yet.
 | O39 | Decision | Three exercise drawings with a woman are done (lateral raise, squat, incline bench press) and look as good as the originals. 470 still show a man. Draw the 50 most used next? | 1.10.0 |
 | O40 | Change | The same part is called "Top of the back" in one place and "Upper back" in another | 1.10.0 |
 | O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
+| O46 | Limit | Sled push, sled pull, burpee broad jump, sandbag lunge and wall ball have no drawing yet, only words and an icon | 1.10.0 |
+| O47 | Check | The pages of World Triathlon and the Hyrox rule books could not be opened. The triathlon distances come from search results | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
 | O42 | Limit | Goal dates: with simulated people about 1 range in 4 was wrong. The app says "an estimate, not a promise" | 1.10.0 |
 | O43 | Check | On a real phone: opening the dialler with a help number, the reminders for recovery and period, the voice against the last run | 1.10.0 |
