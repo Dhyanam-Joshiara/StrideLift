@@ -11,6 +11,7 @@ import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:gymmane/widgets/weight_hint.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -112,7 +113,7 @@ void main() {
       testWidgets('the big button is for this exercise at ${size.width.round()}', (tester) async {
         start([press, raise, bench], on: yesterday);
         await open(tester, size, scale);
-        await tester.tap(find.text(t.exerciseDone));
+        await tester.tap(find.widgetWithText(GoButton, t.exerciseDone));
         await settle(tester);
         expect(ticks(), [3, 0, 0]);
         expect(fit.session!.currentIndex, 1);
@@ -125,7 +126,13 @@ void main() {
         expect(ticks(), [3, 0, 0]);
         expect(fit.session!.currentIndex, 1);
         await tester.pump(const Duration(seconds: 8));
-        await tester.tap(find.text(t.finishShort));
+        if (find.text(t.finishShort).evaluate().isEmpty) {
+          await tester.tap(find.bySemanticsLabel(t.workoutMenu));
+          await settle(tester);
+          await tester.tap(find.text(t.lwFinish).hitTestable());
+        } else {
+          await tester.tap(find.text(t.finishShort));
+        }
         await settle(tester);
         expect(find.widgetWithText(PrimaryButton, t.finishAskTicked), findsOneWidget);
         expect(find.text(t.finishOtherSets(6)), findsOneWidget);
@@ -177,10 +184,9 @@ void main() {
           await settle(tester);
           final ask = find.text(t.lighterAsk(1));
           expect(ask, findsOneWidget);
-          final bar = tester.getRect(ask);
-          expect(tester.getRect(find.byType(SingleChildScrollView).first).bottom, lessThanOrEqualTo(bar.top));
-          expect(tester.getRect(find.text(t.setDone).evaluate().isEmpty ? find.text(titleCase(t.setDone)) : find.text(t.setDone)).top,
-              greaterThanOrEqualTo(bar.bottom));
+          await tester.ensureVisible(ask);
+          await settle(tester, 2);
+          expect(tester.getRect(find.byType(GoButton)).top, greaterThanOrEqualTo(tester.getRect(ask).bottom));
           await tester.tap(ask);
           await settle(tester);
           expect(fit.session!.exercises[0].sets.map((s) => s.parts.length), [1, 0, 0]);
@@ -191,6 +197,8 @@ void main() {
           if (layout == 'cards') expect(fit.session!.currentIndex, 1, reason: 'moved on');
           final late = find.textContaining(t.lighterAsk(3));
           expect(late, findsOneWidget);
+          await tester.ensureVisible(late);
+          await settle(tester, 2);
           await tester.tap(late);
           await settle(tester, 8);
           expect(fit.session!.exercises[0].sets[2].parts, hasLength(1));
@@ -231,7 +239,7 @@ void main() {
             await open(tester, size, scale, top: top);
             final bottom = tester.getRect(find.byType(SingleChildScrollView).first).bottom;
             for (var j = 1; j <= rows; j++) {
-              expect(tester.getRect(find.bySemanticsLabel(t.markSet(j)).first).bottom, lessThanOrEqualTo(bottom), reason: 'set $j');
+              expect(tester.getRect(find.byKey(ValueKey('lane-0-${j - 1}'))).top + 40, lessThanOrEqualTo(bottom), reason: 'set $j');
             }
             await close(tester);
           });

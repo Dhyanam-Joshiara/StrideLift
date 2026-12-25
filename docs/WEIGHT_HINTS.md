@@ -109,7 +109,7 @@ The app reads the notes of your sets from the last time you did the exercise, an
 
 ## The record line
 
-"1 more rep would be a record at this weight" can stand under your next set. It always agrees with the hint. It is hidden for the whole workout when the hint says the same, lighter, or back after a break, after a note about pain, on sick and injury days, and in a light workout.
+"1 more rep would be a record here" (at this weight) can stand under your next set. It always agrees with the hint. It is hidden for the whole workout when the hint says the same, lighter, or back after a break, after a note about pain, on sick and injury days, and in a light workout.
 
 ## One voice with progression rules
 

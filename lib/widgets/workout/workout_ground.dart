@@ -332,7 +332,7 @@ class ExerciseHead extends StatelessWidget {
     final def = fit.exerciseById(ex.id);
     final size = workoutTiny(context) || def == null ? 'off' : fit.demoSize;
     final name = FitTitle(t.catalogName(ex.id, ex.name),
-        lines: 3, style: AppTheme.d(24, weight: FontWeight.w800, color: Colors.white, height: 1.12));
+        lines: 2, least: 0.8, style: AppTheme.d(24, weight: FontWeight.w800, color: Colors.white, height: 1.12));
     if (size == 'off') return Padding(padding: const EdgeInsets.only(top: 2), child: DisplayScale(child: name));
     final side = size == 'large' ? 88.0 : 60.0;
     return ConstrainedBox(
@@ -447,7 +447,6 @@ class WorkoutClock extends StatelessWidget {
                 child: ticking(() => _rest(context, s)),
               )
             : KeyedSubtree(key: const ValueKey('turn'), child: _turn(context, s));
-    if (list) return ConstrainedBox(constraints: const BoxConstraints(minHeight: 128), child: Align(alignment: AlignmentDirectional.centerStart, heightFactor: 1, child: child));
     if (lookStill(context)) return child;
     return AnimatedSize(duration: const Duration(milliseconds: 220), curve: Curves.easeOutCubic, alignment: Alignment.topCenter, child: child);
   }
@@ -520,7 +519,7 @@ class WorkoutClock extends StatelessWidget {
     final st = ex.sets[j];
     final last = st.counts ? fit.previousFor(at, j) : null;
     return BigClock(
-      label: fit.sessionPaused ? sentenceCase(t.paused) : (list ? name : t.lwYourTurn),
+      label: fit.sessionPaused ? sentenceCase(t.paused) : (list && !lookBig(context) ? name : t.lwYourTurn),
       time: setName(ex, j),
       aside: last == null
           ? null

@@ -509,6 +509,7 @@ void main() {
           fit.setSessionReps(0, 1, 8);
           await tester.pump(const Duration(milliseconds: 500));
           expect(find.text(t.idleTitle), findsOneWidget);
+          await tester.ensureVisible(find.text(t.idleKeep));
           await tester.tap(find.text(t.idleKeep));
           await tester.pump(const Duration(milliseconds: 500));
           expect(find.text(t.idleTitle), findsNothing);

@@ -37,11 +37,12 @@ String recordText(RecordWord word, int reps) => switch (word) {
 bool showsEffort(String id) => fit.logRpe && fit.modeOf(id) != 'cardio';
 
 class WorkoutLanes extends StatelessWidget {
-  const WorkoutLanes(this.exIdx, {super.key, this.locked = false, this.circles = false});
+  const WorkoutLanes(this.exIdx, {super.key, this.locked = false, this.circles = false, this.fits = 3});
 
   final int exIdx;
   final bool locked;
   final bool circles;
+  final int fits;
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +53,9 @@ class WorkoutLanes extends StatelessWidget {
     final sets = ex.sets;
     final small = lookNarrow(context) && lookBig(context);
     final first = sets.indexed.takeWhile((x) => x.$2.done && !pick.isOpen(exIdx, x.$1)).length;
-    final keep = small && !showsEffort(ex.id) ? 0 : 1;
-    final folds = !circles && !pick.spread(ex) && (small ? first > 1 : first > 2 && sets.length > 5);
+    final most = sets.length > 5 ? math.min(2, fits) : fits;
+    final keep = showsEffort(ex.id) ? 1 : (most - 1).clamp(0, 1);
+    final folds = !circles && !pick.spread(ex) && first > math.max(1, most);
     final hidden = folds ? math.max(0, first - keep) : 0;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -110,6 +112,7 @@ class WorkoutLanes extends StatelessWidget {
       },
       onDismissed: (_) => deleteSet(context, exIdx, j),
       child: GestureDetector(
+        excludeFromSemantics: true,
         onLongPress: () {
           HapticFeedback.mediumImpact();
           showSetSheet(context, exIdx, j);
@@ -219,15 +222,20 @@ class WorkoutLanes extends StatelessWidget {
   Widget _circle(BuildContext context, int j, SessionSet st) {
     final gc = context.gc;
     if (!st.done && _holdable(st)) return _holdButton(gc, j);
+    void tick() {
+      if (!st.done && fit.justTicked && !fit.session!.manual) return;
+      fit.tapSet(exIdx, j);
+    }
+
     return Semantics(
       button: true,
       checked: st.done,
-      label: t.markSet(j + 1),
+      label: st.counts ? t.markSet(setNo(fit.session!.exercises[exIdx], j)) : '${t.lwWarm}, ${t.markSet(j + 1)}',
       excludeSemantics: true,
-      onTap: () => fit.tapSet(exIdx, j),
+      onTap: tick,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => fit.tapSet(exIdx, j),
+        onTap: tick,
         child: SizedBox(
           width: 48,
           height: 48,
@@ -364,7 +372,7 @@ class _SetEditor extends StatelessWidget {
     final st = ex.sets[j];
     final word = st.done ? fit.recordWord(exIdx, j) : null;
     final more = st.done ? null : fit.closeToRecord(exIdx, j);
-    final prev = circle != null ? fit.previousFor(exIdx, j) : null;
+    final prev = s.manual ? fit.previousFor(exIdx, j) : null;
     final note = st.note.trim();
     final exercise = fit.exerciseById(ex.id);
     final plates = exercise == null || fit.modeOf(ex.id).isNotEmpty || fit.isRepsOnly(ex.id)
@@ -397,17 +405,24 @@ class _SetEditor extends StatelessWidget {
         for (final line in lines.take(math.max(0, lines.length - 1))) line,
         if (lines.isNotEmpty || effort || circle != null)
           Row(children: [
-            Expanded(child: lines.isEmpty ? const SizedBox.shrink() : lines.last),
+            Expanded(
+              child: lines.isNotEmpty
+                  ? lines.last
+                  : open && circle != null
+                      ? LaneLink(t.lwFold, onTap: () => LanePick.instance.close(ex))
+                      : const SizedBox.shrink(),
+            ),
             if (effort) ...[const SizedBox(width: 4), EffortPill(exIdx, j, onSheet: true)],
             if (circle != null) ...[const SizedBox(width: 4), circle!],
           ])
         else
           const SizedBox(height: 6),
-        if (open)
+        if (open && circle != null && lines.isNotEmpty) LaneLink(t.lwFold, onTap: () => LanePick.instance.close(ex)),
+        if (open && circle == null)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Row(children: [
-              if (st.done && circle == null)
+              if (st.done)
                 Flexible(
                   child: LaneLink(t.lwNotYet, onTap: () {
                     LanePick.instance.close(ex);

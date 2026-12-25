@@ -522,8 +522,9 @@ void main() {
       fit.persistNow();
       fit.setSessionEnergy(4);
       await look();
-      expect(find.byType(BeatLine), findsOneWidget);
-      expect(tester.getTopLeft(find.byType(BeatLine)).dy, lessThan(size.height));
+      final stand = find.text(beatText(bench, fit.beatFor(0)!.stand!, fit.beatFor(0)!.day));
+      expect(stand, findsOneWidget);
+      expect(tester.getTopLeft(stand).dy, lessThan(size.height));
       fit.finishSession();
       await look();
       expect(find.byType(BeatTotalCard), findsOneWidget);

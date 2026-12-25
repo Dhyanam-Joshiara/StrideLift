@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/next_set_advice.dart' show AdviceKind;
 import '../models/split.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
@@ -117,7 +118,7 @@ class SessionScreen extends StatelessWidget {
                   tone: GroundTone.tartan,
                   inset: false,
                   controller: scroll,
-                  sheetPadding: const EdgeInsets.only(top: 16, bottom: 24),
+                  sheetPadding: EdgeInsets.only(top: room < 640 ? 12 : 16, bottom: 24),
                   top: fit.listLayout ? _listTop(context, s, locked, clock) : _cardTop(context, s, locked, clock),
                   sheet: fit.listLayout ? _listSheet(context, gc, s, warm, room, locked) : _cardSheet(context, gc, s, warm, room, locked),
                 ),
@@ -154,7 +155,7 @@ class SessionScreen extends StatelessWidget {
     final count = fit.sessionSetCount;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (s.manual) const ManualTimes(),
-      WorkoutStrip(
+      if (!workoutTiny(context)) WorkoutStrip(
         line: [
           t.lwSetsOf(count.done, count.total),
           if (fit.sessionVolumeKg > 0) t.liftedSoFar(fit.liftedLabel(fit.sessionVolumeKg)),
@@ -170,7 +171,7 @@ class SessionScreen extends StatelessWidget {
   List<Widget> _firstRows(BuildContext context, GymColors gc, WorkoutSession s, bool warm, bool locked) {
     final cells = locked ? const <Widget>[] : _topCells(context, s, warm);
     return [
-      if (fit.idleAsking) ...[_side(context, _idleCard(gc)), const SizedBox(height: 12)],
+      if (fit.idleAsking) ...[_side(context, _idleCard(gc)), SizedBox(height: 12)],
       if (s.deload) ...[_side(context, _deloadNote(gc)), const SizedBox(height: 12)],
       if (cells.isNotEmpty) ...[_side(context, Row(children: cells)), const SizedBox(height: 12)],
     ];
@@ -191,22 +192,29 @@ class SessionScreen extends StatelessWidget {
         62 -
         (cells ? 60 : 0) -
         (s.deload ? 76 : 0);
+    final begun = ex.sets.any((x) => x.done);
+    final below = (tiny || room < 560) && begun && fit.hintFor(at)?.kind != AdviceKind.pain;
+    final fits = ((room - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
+    final hints = locked
+        ? null
+        : WorkoutHints(
+            at,
+            key: ValueKey('hints-${identityHashCode(ex)}'),
+            slim: free < 100 * scale,
+            beat: tiny,
+            tight: room < 640,
+            onLeft: (left) => _leftSheet(context, left),
+            padding: EdgeInsets.fromLTRB(lookSide(context), below ? 12 : 0, lookSide(context), below ? 0 : 12),
+          );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       ..._firstRows(context, gc, s, warm, locked),
-      if (!locked)
-        WorkoutHints(
-          at,
-          key: ValueKey('hints-${identityHashCode(ex)}'),
-          slim: free < 118 * scale,
-          beat: tiny,
-          onLeft: (left) => _leftSheet(context, left),
-          padding: EdgeInsets.fromLTRB(lookSide(context), 0, lookSide(context), 12),
-        ),
+      if (!below) ?hints,
       if (!locked) _stopwatch(context, ex),
       _ExerciseStage(
         index: at,
-        child: WorkoutLanes(at, locked: locked, circles: s.manual, key: ValueKey('lanes-${identityHashCode(ex)}')),
+        child: WorkoutLanes(at, locked: locked, circles: s.manual, fits: fits.clamp(1, 5), key: ValueKey('lanes-${identityHashCode(ex)}')),
       ),
+      if (below) ?hints,
       _guard(locked, _side(context, _links(context, ex, at, more: () => _exerciseMenu(context, at)))),
       const SizedBox(height: 18),
       _guard(locked, _side(context, _endButtons(context, gc, ex, at, locked))),
@@ -288,14 +296,14 @@ class SessionScreen extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       ..._firstRows(context, gc, s, warm, locked),
       for (var i = 0; i < s.exercises.length; i++) ...[
-        _listExercise(context, gc, s, i, locked, coach: identical(s.exercises[i], coached), slim: room < 540),
+        _listExercise(context, gc, s, i, locked, coach: identical(s.exercises[i], coached)),
         SizedBox(height: s.exercises[i].linkedNext && i < s.exercises.length - 1 ? 8 : 26),
       ],
       _guard(locked, _side(context, _endButtons(context, gc, null, s.currentIndex, locked))),
     ]);
   }
 
-  Widget _listExercise(BuildContext context, GymColors gc, WorkoutSession s, int i, bool locked, {bool coach = false, bool slim = false}) {
+  Widget _listExercise(BuildContext context, GymColors gc, WorkoutSession s, int i, bool locked, {bool coach = false}) {
     final ex = s.exercises[i];
     final def = fit.exerciseById(ex.id);
     final linked = i > 0 && s.exercises[i - 1].linkedNext || ex.linkedNext && i < s.exercises.length - 1;
@@ -311,7 +319,7 @@ class SessionScreen extends StatelessWidget {
       _side(
         context,
         Row(children: [
-          if (def != null)
+          if (def != null && !workoutTiny(context))
             _guard(
               locked,
               Semantics(
@@ -327,11 +335,11 @@ class SessionScreen extends StatelessWidget {
                 ),
               ),
             ),
-          const SizedBox(width: 12),
+          if (!workoutTiny(context)) const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.catalogName(ex.id, ex.name),
-                  style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text, height: 1.18)),
+              FitTitle(t.catalogName(ex.id, ex.name),
+                  least: 0.8, style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text, height: 1.18)),
               const SizedBox(height: 2),
               Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
                 if (linked) ...[
@@ -369,7 +377,7 @@ class SessionScreen extends StatelessWidget {
         WorkoutHints(
           i,
           key: ValueKey('hints-${identityHashCode(ex)}'),
-          slim: slim,
+          slim: true,
           speaks: spot,
           coach: coach,
           onLeft: (left) => _leftSheet(context, left),
@@ -392,7 +400,8 @@ class SessionScreen extends StatelessWidget {
     final ex = s.exercises.elementAtOrNull(at);
     final next = !list || !(ex?.hasUndone ?? false) ? null : t.catalogName(ex!.id, ex.name);
     final open = s.manual ? fit.openExercises.length : 0;
-    final main = _mainAction(context, s, ex, at, locked);
+    final main = MediaQuery.withClampedTextScaling(
+        maxScaleFactor: lookNarrow(context) ? 1.3 : 1.6, child: _mainAction(context, s, ex, at, locked));
     return WorkoutBar(
       foot: open > 1 ? Center(child: LinkButton(t.tickAllExercises(open), size: 15, onTap: () => _tickAll(context, gc))) : null,
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [

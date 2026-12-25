@@ -120,11 +120,11 @@ class PartPlanLine extends StatelessWidget {
       );
 }
 
-Widget _slim(BuildContext context, PartAsk ask, PartOffer offer, Color? color) => SlimRow(
+Widget _slim(BuildContext context, PartAsk ask, PartOffer offer, Color? color, [int lines = 6]) => SlimRow(
       icon: PhosphorIconsRegular.target,
       look: muscleLook(offer.gap.missing.muscle),
       text: partLine(offer, plan: ask.plan),
-      lines: 6,
+      lines: lines,
       color: color,
       onTap: () => _showPartSheet(context, ask, offer),
     );
@@ -141,9 +141,10 @@ void _showPartSheet(BuildContext context, PartAsk ask, PartOffer offer) => showA
     );
 
 class PartHint extends StatelessWidget {
-  const PartHint({super.key, this.adding = false, this.slim = false, this.flat = false, this.padding = EdgeInsets.zero, this.onTaken});
+  const PartHint({super.key, this.adding = false, this.slim = false, this.lines = 6, this.flat = false, this.padding = EdgeInsets.zero, this.onTaken});
 
   final bool adding;
+  final int lines;
   final bool slim;
   final bool flat;
   final EdgeInsets padding;
@@ -160,7 +161,7 @@ class PartHint extends StatelessWidget {
               : Padding(
                   padding: padding,
                   child: slim
-                      ? _slim(context, ask, offer, flat ? context.gc.bgRaised2 : null)
+                      ? _slim(context, ask, offer, flat ? context.gc.bgRaised2 : null, lines)
                       : _card(context, ask, offer),
                 );
           if (MediaQuery.disableAnimationsOf(context)) return box;

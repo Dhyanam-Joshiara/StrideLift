@@ -10,6 +10,7 @@ import '../../theme/app_theme.dart';
 import '../beat_line.dart';
 import '../exercise_history_sheet.dart';
 import '../exercise_preview.dart';
+import '../look/look_kit.dart';
 import '../part_hints.dart';
 import '../ui_kit.dart' show Pressable;
 import '../weight_hint.dart';
@@ -26,6 +27,7 @@ class WorkoutHints extends StatefulWidget {
     this.speaks = true,
     this.coach = true,
     this.beat = false,
+    this.tight = false,
     this.onLeft,
     this.padding = EdgeInsets.zero,
   });
@@ -35,6 +37,7 @@ class WorkoutHints extends StatefulWidget {
   final bool speaks;
   final bool coach;
   final bool beat;
+  final bool tight;
   final void Function(List<SessionExercise> left)? onLeft;
   final EdgeInsets padding;
 
@@ -72,7 +75,7 @@ class _WorkoutHintsState extends State<WorkoutHints> {
             text: t.leftSlim([for (final e in left) t.catalogName(e.id, e.name)].join(', ')),
             onTap: () => widget.onLeft!(left)),
       if (weight && !pain) card(),
-      if (!quiet && PartHint.offers) const PartHint(slim: true),
+      if (!quiet && PartHint.offers) PartHint(slim: true, lines: widget.tight || lookNarrow(context) && lookBig(context) ? 3 : 6),
       if (!weight && !folded && !fit.hintSpeaksFor(id) && fit.lastSummaryFor(id, nth) != null)
         if (fit.nextTargetLabel(id) case final next?)
           HintRow(
@@ -81,15 +84,24 @@ class _WorkoutHintsState extends State<WorkoutHints> {
             body: fit.nextWhy(id) ?? '',
             onTap: () => showExerciseHistorySheet(context, id),
           ),
-      if (widget.coach && coaches(ex)) _coach(context, id),
+      if (widget.coach && coaches(ex))
+        _coach(context, id, !ex.sets.any((x) => x.done))
+      else if (fit.session?.manual != true && fit.lastSummaryFor(id, nth) == null && fit.exerciseById(id) != null)
+        _coach(context, id, false),
       if (WorkoutNoteStrip.offers(id, slot: ex.routineSlot)) WorkoutNoteStrip(exerciseId: id, slot: ex.routineSlot),
-      if (fit.lastSetNotes(id, nth).isNotEmpty) LastSetNotes(exerciseId: id, nth: nth),
+      if (fit.lastSetNotes(id, nth) case final notes when notes.isNotEmpty)
+        HintRow(
+          icon: PhosphorIconsRegular.clockCounterClockwise,
+          title: t.lastTimeNotes,
+          body: [for (final (n, note) in notes) t.setNoteLine(n, note.replaceAll(RegExp(r'\s*\n\s*'), ' '))].join('\n'),
+          onTap: () => showExerciseHistorySheet(context, id),
+        ),
       if (widget.beat && beat != null && beat.stand != null) BeatLine(i, beat, short: true),
       if (folded) card(),
     ];
   }
 
-  Widget _coach(BuildContext context, String id) {
+  Widget _coach(BuildContext context, String id, bool words) {
     final def = fit.exerciseById(id);
     final bar = fit.barWeightNote(id);
     final live = fit.session?.manual != true;
@@ -97,8 +109,8 @@ class _WorkoutHintsState extends State<WorkoutHints> {
       icon: PhosphorIconsRegular.personSimpleTaiChi,
       title: live ? t.howToDoIt : null,
       body: [
-        if (live) t.firstTimeLight,
-        if (bar != null) t.barAlready(bar) else if (!fit.newToTheBar && def?.equipment == 'Barbell') t.firstTimeBar,
+        if (words && live) t.firstTimeLight,
+        if (words && bar != null) t.barAlready(bar) else if (words && !fit.newToTheBar && def?.equipment == 'Barbell') t.firstTimeBar,
       ].join(' '),
       onTap: def == null ? null : () => showExercisePreview(context, def, details: true),
     );
@@ -112,7 +124,8 @@ class _WorkoutHintsState extends State<WorkoutHints> {
     final rows = _rows(context, ex);
     if (rows.isEmpty) return const SizedBox(width: double.infinity);
     final more = rows.length - 1;
-    return Padding(
+    final tiny = lookNarrow(context) && lookBig(context);
+    final all = Padding(
       padding: widget.padding,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
         Row(children: [
@@ -148,6 +161,7 @@ class _WorkoutHintsState extends State<WorkoutHints> {
           for (final row in rows.skip(1)) ...[const SizedBox(height: 8), row],
       ]),
     );
+    return tiny ? MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: all) : all;
   }
 }
 
@@ -180,7 +194,10 @@ class HintRow extends StatelessWidget {
                 if (head != null) Text(head, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.25)),
                 if (body.isNotEmpty) ...[
                   if (head != null) const SizedBox(height: 2),
-                  Text(body, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                  Text(body,
+                      maxLines: lookNarrow(context) && lookBig(context) ? 3 : null,
+                      overflow: lookNarrow(context) && lookBig(context) ? TextOverflow.ellipsis : null,
+                      style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
                 ],
               ]),
             ),

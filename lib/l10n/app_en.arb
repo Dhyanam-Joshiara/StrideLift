@@ -6816,7 +6816,7 @@
   "recMostReps": "Most reps yet",
   "recLongest": "Longest yet",
   "recFarthest": "Farthest yet",
-  "recClose": "{n, plural, one{{n} more rep} other{{n} more reps}} would be a record at this weight",
+  "recClose": "{n, plural, one{{n} more rep} other{{n} more reps}} would be a record here",
   "@recClose": {"placeholders": {"n": {"type": "int"}}},
   "trendUpSet": "Better than last time",
   "trendSameSet": "Same as last time",
