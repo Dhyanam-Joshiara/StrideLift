@@ -128,7 +128,7 @@ const Map<String, List<String>> kExerciseAliases = {
     'Lever Shrug',
     'Smith Back Shrug',
   ],
-  'Barbell Single Leg Split Squat': ['Bulgarian Split Squat (Barbell)'],
+  'Barbell Bulgarian Split Squat': ['Barbell Single Leg Split Squat', 'Bulgarian Split Squat (Barbell)'],
   'Barbell Standing Calf Raise': [
     'Standing Calf Raise (Barbell)',
     'Barbell Floor Calf Raise',

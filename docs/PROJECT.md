@@ -76,7 +76,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | # | Request | Status |
 |---|---|---|
 | 1 | Food: too many plus signs. A saved meal must be changeable for one day | Being built: one add button, one list "On your plate" |
-| 2 | Exercise names and drawings must agree | Names, steps and muscles done. All 527 were looked at: 30 renamed, 20 main muscles corrected, 3 machines added. Drawings being corrected |
+| 2 | Exercise names and drawings must agree | Done. All 527 were looked at: 31 renamed, 20 main muscles corrected, 3 machines added, 19 drawings corrected. Tests keep names, steps and drawings together |
 | 3 | The weight of the bar is missing on barbell exercises | Done, see [BAR_WEIGHT.md](BAR_WEIGHT.md) |
 | 4 | The last block of a finished workout was hidden by the phone's buttons | Fixed. A test checks the bottom of 40 pages |
 | A | About 20 everyday foods | Done: 49, with fasting foods |

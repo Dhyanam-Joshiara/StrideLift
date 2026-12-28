@@ -57,14 +57,16 @@ void main() {
       ..padding = const FakeViewPadding(top: 28, bottom: bar)
       ..viewPadding = const FakeViewPadding(top: 28, bottom: bar);
     addTearDown(tester.view.reset);
-    fit.saveMood(4);
+    fit
+      ..saveSleep(bed: todayDate().subtract(const Duration(hours: 1)), wake: atClock(todayDate(), 7, 0))
+      ..saveMood(4);
     await tester.pumpWidget(const GymManeApp());
     await tester.pump(const Duration(seconds: 1));
     fit.goWellness();
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
-    final done = tester.getRect(find.byType(GoButton).last);
+    final done = tester.getRect(find.widgetWithText(GoButton, 'Done'));
     expect(852 - bar - done.bottom, inInclusiveRange(8, 24));
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 6));

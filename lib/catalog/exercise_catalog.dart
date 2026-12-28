@@ -88,7 +88,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Dumbbell',
     difficulty: 'Beginner',
-    art: 'dumbbell-fly',
+    art: 'flat-dumbbell-fly',
     steps: [
       'Lie flat on a bench with a dumbbell in each hand, palms facing each other.',
       'Extend your arms straight up over your chest, with a slight bend in your elbows.',
@@ -610,7 +610,7 @@ const List<Exercise> kExercises = [
     secondary: ['hamstrings'],
     equipment: 'Barbell',
     difficulty: 'Beginner',
-    art: 'seated-calf-raise',
+    art: 'barbell-seated-calf-raise',
     steps: [
       'Sit on a bench with your feet flat on the floor and a barbell resting on your thighs.',
       'Place the balls of your feet on a raised platform, such as a block or step.',
@@ -882,7 +882,7 @@ const List<Exercise> kExercises = [
     secondary: ['biceps'],
     equipment: 'Dumbbell',
     difficulty: 'Intermediate',
-    art: 'chest-supported-row',
+    art: 'dumbbell-incline-row',
     steps: [
       'Set up an incline bench at a 45-degree angle.',
       'Grab a dumbbell in each hand and sit on the bench with your chest against the incline.',
@@ -1554,7 +1554,7 @@ const List<Exercise> kExercises = [
     secondary: ['triceps', 'shoulders'],
     equipment: 'Machine',
     difficulty: 'Beginner',
-    art: 'assisted-dip',
+    art: 'assisted-dip-kneeling',
     steps: [
       'Adjust the machine to your desired height and secure your knees on the pad.',
       'Grasp the handles with your palms facing down and your arms fully extended.',
@@ -2114,7 +2114,7 @@ const List<Exercise> kExercises = [
     secondary: ['triceps', 'back'],
     equipment: 'Machine',
     difficulty: 'Beginner',
-    art: 'machine-shoulder-press',
+    art: 'smith-shoulder-press',
     steps: [
       'Adjust the seat height and position yourself on the smith machine with your feet shoulder-width apart.',
       'Grasp the bar with an overhand grip, slightly wider than shoulder-width apart.',
@@ -3146,18 +3146,18 @@ const List<Exercise> kExercises = [
   ),
   Exercise(
     id: 'gGNQmVt',
-    name: 'Barbell Single Leg Split Squat',
+    name: 'Barbell Bulgarian Split Squat',
     primary: 'quads',
     secondary: ['glutes', 'hamstrings', 'calves'],
     equipment: 'Barbell',
     difficulty: 'Intermediate',
-    art: 'barbell-single-leg-split-squat',
+    art: 'barbell-bulgarian-split-squat',
     steps: [
-      'Stand with your feet shoulder-width apart, holding a barbell across your upper back.',
-      'Take a large step forward with one leg, keeping your torso upright.',
-      'Lower your body by bending your front knee and hip, while keeping your back leg straight.',
-      'Continue lowering until your front thigh is parallel to the ground.',
-      'Pause for a moment, then push through your front heel to return to the starting position.',
+      'Stand with a barbell across your upper back and a low bench behind you.',
+      'Put the top of one foot on the bench and step the other foot far enough forward.',
+      'Lower straight down until your back knee is close to the floor.',
+      'Keep your chest up and your front heel on the floor.',
+      'Push through the front heel to come up. Finish all reps, then switch legs.',
     ],
   ),
   Exercise(
@@ -3327,7 +3327,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'abdomen'],
     equipment: 'Machine',
     difficulty: 'Intermediate',
-    art: 'smith-machine-bulgarian-split-squat',
+    art: 'smith-bulgarian-split-squat',
     steps: [
       'Set the smith machine bar on your upper back and rest one foot on a bench behind you.',
       'Place the front foot far enough forward to keep the knee stacked over the ankle.',
@@ -3983,7 +3983,7 @@ const List<Exercise> kExercises = [
     secondary: ['chest'],
     equipment: 'Dumbbell',
     difficulty: 'Intermediate',
-    art: 'close-grip-bench-press',
+    art: 'dumbbell-close-grip-press',
     steps: [
       'Sit on a flat bench with a dumbbell in each hand, resting on your thighs.',
       'Using your thighs to help raise the dumbbells, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.',
@@ -5212,7 +5212,7 @@ const List<Exercise> kExercises = [
     secondary: ['hamstrings', 'glutes'],
     equipment: 'Bodyweight',
     difficulty: 'Beginner',
-    art: 'donkey-calf-raise',
+    art: 'donkey-calf-raise-bodyweight',
     steps: [
       'Stand with your toes on an elevated surface, such as a step or block.',
       'Place your hands on a stable support, such as a wall or railing, for balance.',
@@ -5629,7 +5629,7 @@ const List<Exercise> kExercises = [
     secondary: ['hamstrings', 'quads', 'lowerback'],
     equipment: 'Kettlebell',
     difficulty: 'Beginner',
-    art: 'dumbbell-sumo-deadlift',
+    art: 'kettlebell-sumo-deadlift',
     steps: [
       'Stand over the kettlebell with a wide stance and your toes turned out.',
       'Hinge down and grab the handle with both hands, arms straight.',
@@ -5645,7 +5645,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'lowerback'],
     equipment: 'Kettlebell',
     difficulty: 'Advanced',
-    art: 'single-leg-romanian-deadlift',
+    art: 'kettlebell-single-leg-deadlift',
     steps: [
       'Hold a kettlebell in one hand and stand on the opposite leg.',
       'Hinge forward, letting the free leg extend straight behind you.',
@@ -5661,7 +5661,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes'],
     equipment: 'Kettlebell',
     difficulty: 'Beginner',
-    art: 'reverse-lunge',
+    art: 'kettlebell-reverse-lunge',
     steps: [
       'Hold the kettlebell against your chest in the goblet position.',
       'Step one foot back and lower until the back knee nearly touches the floor.',
@@ -5677,7 +5677,7 @@ const List<Exercise> kExercises = [
     secondary: ['biceps'],
     equipment: 'Kettlebell',
     difficulty: 'Beginner',
-    art: 'one-arm-dumbbell-row',
+    art: 'kettlebell-single-arm-row',
     steps: [
       'Hinge forward with one hand braced on a bench or your thigh.',
       'Let the kettlebell hang at full stretch from the other hand.',
@@ -5741,7 +5741,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Kettlebell',
     difficulty: 'Beginner',
-    art: 'dumbbell-shrug',
+    art: 'kettlebell-shrug',
     steps: [
       'Stand tall holding a kettlebell in each hand at your sides.',
       'Keep your arms straight and your chin tucked.',
@@ -5773,7 +5773,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Kettlebell',
     difficulty: 'Beginner',
-    art: 'dumbbell-overhead-tricep-extension',
+    art: 'kettlebell-overhead-triceps-extension',
     steps: [
       'Hold one kettlebell by the horns with both hands overhead.',
       'Keep your elbows pointing forward and close to your head.',
@@ -5789,7 +5789,7 @@ const List<Exercise> kExercises = [
     secondary: ['abdomen'],
     equipment: 'Kettlebell',
     difficulty: 'Intermediate',
-    art: 'weighted-russian-twist',
+    art: 'kettlebell-russian-twist',
     steps: [
       'Sit on the floor with your knees bent and heels lightly down.',
       'Hold the kettlebell by the horns in front of your chest.',
@@ -5805,7 +5805,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Kettlebell',
     difficulty: 'Beginner',
-    art: 'dumbbell-side-bend',
+    art: 'kettlebell-side-bend',
     steps: [
       'Stand tall with a kettlebell hanging in one hand.',
       'Put your free hand behind your head and keep your hips square.',
@@ -7325,7 +7325,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'calves'],
     equipment: 'Bodyweight',
     difficulty: 'Advanced',
-    art: 'nordic-hamstring-curl',
+    art: 'nordic-curl',
     steps: [
       'Kneel on a pad with your ankles held down by a partner or a heavy anchor.',
       'Keep your hips straight so your body makes one line from knees to shoulders.',
@@ -7469,7 +7469,7 @@ const List<Exercise> kExercises = [
     secondary: ['shoulders'],
     equipment: 'Cable',
     difficulty: 'Intermediate',
-    art: 'flat-bench-cable-fly',
+    art: 'flat-cable-fly',
     steps: [
       'Place a flat bench between two low pulleys and lie on it.',
       'Hold a handle in each hand with your arms open and palms facing up.',
