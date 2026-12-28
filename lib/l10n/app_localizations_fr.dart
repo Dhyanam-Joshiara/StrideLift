@@ -5541,6 +5541,310 @@ class AppLocalizationsFr extends AppLocalizations {
   String get barWeightHint => 'Utilisé par le calculateur de disques';
 
   @override
+  String barNoun(String kg) {
+    return '$kg bar';
+  }
+
+  @override
+  String barNounMachine(String kg) {
+    return '$kg machine';
+  }
+
+  @override
+  String barLinePlus(String bar, String each) {
+    return '$bar + $each each side';
+  }
+
+  @override
+  String barLineParts(String bar, String each, String plates) {
+    return '$bar + $each each side ($plates)';
+  }
+
+  @override
+  String barLineNear(String bar, String total) {
+    return '$bar + plates. Closest you can load: $total';
+  }
+
+  @override
+  String barLineOnly(String bar) {
+    return 'Only the $bar';
+  }
+
+  @override
+  String barLineUnder(String bar) {
+    return 'Less than the $bar. Only plates?';
+  }
+
+  @override
+  String get barLineNone => 'The bar is not counted';
+
+  @override
+  String barLineWith(String bar, String total) {
+    return 'With the $bar: $total';
+  }
+
+  @override
+  String barLineWithEach(String bar, String total, String each) {
+    return 'With the $bar: $total, $each each side';
+  }
+
+  @override
+  String barLineEnd(String bar, String plates) {
+    return 'About $bar of bar + $plates on the end';
+  }
+
+  @override
+  String barLineEndOnly(String bar) {
+    return 'Only the bar, about $bar';
+  }
+
+  @override
+  String barLineEndWith(String bar, String total) {
+    return 'With about $bar of bar: $total';
+  }
+
+  @override
+  String barUnitPlates(String unit) {
+    return '$unit plates';
+  }
+
+  @override
+  String barRulerPlates(String unit) {
+    return 'PLATES, BOTH SIDES ($unit)';
+  }
+
+  @override
+  String barRulerEnd(String unit) {
+    return 'PLATES ON THE BAR ($unit)';
+  }
+
+  @override
+  String get barTitle => 'Bar and plates';
+
+  @override
+  String get barTitleMachine => 'Machine and plates';
+
+  @override
+  String get barWhich => 'Which bar?';
+
+  @override
+  String get barWhichMachine => 'Weight of the empty machine';
+
+  @override
+  String get barOlympic => 'Olympic bar';
+
+  @override
+  String get barWomens => 'Women’s bar';
+
+  @override
+  String get barShort => 'Short bar';
+
+  @override
+  String get barCurl => 'EZ curl bar';
+
+  @override
+  String get barTrap => 'Trap bar';
+
+  @override
+  String get barOwn => 'Another weight';
+
+  @override
+  String get barOwnType => 'Type it';
+
+  @override
+  String get barUnsure => 'I am not sure';
+
+  @override
+  String get barUnsureUse => 'Use the usual one';
+
+  @override
+  String barUnsureOn(String kg) {
+    return 'The app counts $kg, the usual one. Often the weight is printed on the end of the bar. Or ask at your gym.';
+  }
+
+  @override
+  String get barUsual => 'These are usual weights. Bars differ, so check yours.';
+
+  @override
+  String barAbout(String kg) {
+    return 'about $kg';
+  }
+
+  @override
+  String get barSmithNote =>
+      'The bar of a Smith machine differs a lot from gym to gym. The app leaves it out until you set it. Ask at your gym.';
+
+  @override
+  String get barMachineNote => 'Set this only if you want the empty machine or sled to count.';
+
+  @override
+  String get barEndNote => 'One end stays on the floor, so about half of the bar counts.';
+
+  @override
+  String get barNotCounted => 'Not counted';
+
+  @override
+  String get barForAll => 'Use for all barbell exercises';
+
+  @override
+  String barForAllAt(String place) {
+    return 'At $place';
+  }
+
+  @override
+  String get barHow => 'How do you type the weight?';
+
+  @override
+  String get barHowNote =>
+      'This is for all exercises with a bar. Your history always shows the whole weight.';
+
+  @override
+  String get barWhole => 'I type the whole weight';
+
+  @override
+  String get barWholeInfo => 'Bar and plates together';
+
+  @override
+  String get barPlates => 'I type only the plates';
+
+  @override
+  String get barPlatesInfo => 'Both sides together. The app adds the bar.';
+
+  @override
+  String get barChanged => 'Your sets in this workout moved along';
+
+  @override
+  String barAsk(String kg, String bar) {
+    return '$kg is less than the bar alone ($bar). Did you count only the plates?';
+  }
+
+  @override
+  String get barAskYes => 'Yes, add the bar';
+
+  @override
+  String get barAskNo => 'No, my bar is lighter';
+
+  @override
+  String get barAskLater => 'Not now';
+
+  @override
+  String get barOldTitle => 'Add the bar to old sets';
+
+  @override
+  String get barOldBody =>
+      'Tick the exercises where you typed only the plates, both sides together. Goals and routine plans for them move along.';
+
+  @override
+  String barOldRow(int n, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n sets', one: '$n set');
+    return '$_temp0. $from becomes $to.';
+  }
+
+  @override
+  String barOldRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String barOldUntil(String date) {
+    return 'Only up to $date. After that you typed much more, so the bar seems to be in.';
+  }
+
+  @override
+  String get barOldAll => 'Take all sets';
+
+  @override
+  String barOldEarly(String date) {
+    return 'Only up to $date';
+  }
+
+  @override
+  String barOldHigh(int n, String from) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n sets', one: '$n set');
+    return '$_temp0, $from. None is below the bar, so it may be in already.';
+  }
+
+  @override
+  String barOldZero(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n sets', one: '$n set');
+    return '$_temp0 without a weight.';
+  }
+
+  @override
+  String barOldAdd(String kg) {
+    return 'Add $kg to these sets';
+  }
+
+  @override
+  String get barOldAddEach => 'Add the bar to these sets';
+
+  @override
+  String barOldDone(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Bar added to $n old sets',
+      one: 'Bar added to $n old set',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get barOldNext => 'From now on';
+
+  @override
+  String get barOldLink => 'Did old sets leave out the bar?';
+
+  @override
+  String get barOldLinkInfo => 'Add it to all of them at once';
+
+  @override
+  String get barOldUndo => 'Take the bar off old sets again';
+
+  @override
+  String barOldUndoInfo(int n, String date) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n sets', one: '$n set');
+    return '$_temp0, added $date';
+  }
+
+  @override
+  String get barOldBack => 'Your old numbers are back';
+
+  @override
+  String get barIncluded => 'Bar included';
+
+  @override
+  String get barIncludedAll => 'All weights include the bar';
+
+  @override
+  String get barLastIncluded => 'Last time, bar included';
+
+  @override
+  String barPlanWhole(String bar) {
+    return 'Whole weight, with the $bar';
+  }
+
+  @override
+  String barPlanPlates(String bar) {
+    return 'Only the plates, both sides together. The $bar is added.';
+  }
+
+  @override
+  String barPlanEnd(String bar) {
+    return 'Only the plates. About $bar of bar is added.';
+  }
+
+  @override
+  String barPlanEndWhole(String bar) {
+    return 'Whole weight, with about $bar of bar';
+  }
+
+  @override
+  String barPlatesCol(String unit) {
+    return 'PLATES ($unit)';
+  }
+
+  @override
   String get barWeightCustom => 'Personnalisé · touche pour réinitialiser';
 
   @override

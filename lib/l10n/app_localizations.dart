@@ -9323,8 +9323,458 @@ abstract class AppLocalizations {
   /// No description provided for @barWeightHint.
   ///
   /// In en, this message translates to:
-  /// **'Used by the plate calculator'**
+  /// **'Which bar it is, and how you type the weight'**
   String get barWeightHint;
+
+  /// No description provided for @barNoun.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} bar'**
+  String barNoun(String kg);
+
+  /// No description provided for @barNounMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} machine'**
+  String barNounMachine(String kg);
+
+  /// No description provided for @barLinePlus.
+  ///
+  /// In en, this message translates to:
+  /// **'{bar} + {each} each side'**
+  String barLinePlus(String bar, String each);
+
+  /// No description provided for @barLineParts.
+  ///
+  /// In en, this message translates to:
+  /// **'{bar} + {each} each side ({plates})'**
+  String barLineParts(String bar, String each, String plates);
+
+  /// No description provided for @barLineNear.
+  ///
+  /// In en, this message translates to:
+  /// **'{bar} + plates. Closest you can load: {total}'**
+  String barLineNear(String bar, String total);
+
+  /// No description provided for @barLineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the {bar}'**
+  String barLineOnly(String bar);
+
+  /// No description provided for @barLineUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than the {bar}. Only plates?'**
+  String barLineUnder(String bar);
+
+  /// No description provided for @barLineNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar is not counted'**
+  String get barLineNone;
+
+  /// No description provided for @barLineWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With the {bar}: {total}'**
+  String barLineWith(String bar, String total);
+
+  /// No description provided for @barLineWithEach.
+  ///
+  /// In en, this message translates to:
+  /// **'With the {bar}: {total}, {each} each side'**
+  String barLineWithEach(String bar, String total, String each);
+
+  /// No description provided for @barLineEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'About {bar} of bar + {plates} on the end'**
+  String barLineEnd(String bar, String plates);
+
+  /// No description provided for @barLineEndOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the bar, about {bar}'**
+  String barLineEndOnly(String bar);
+
+  /// No description provided for @barLineEndWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With about {bar} of bar: {total}'**
+  String barLineEndWith(String bar, String total);
+
+  /// No description provided for @barUnitPlates.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} plates'**
+  String barUnitPlates(String unit);
+
+  /// No description provided for @barRulerPlates.
+  ///
+  /// In en, this message translates to:
+  /// **'PLATES, BOTH SIDES ({unit})'**
+  String barRulerPlates(String unit);
+
+  /// No description provided for @barRulerEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'PLATES ON THE BAR ({unit})'**
+  String barRulerEnd(String unit);
+
+  /// No description provided for @barTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar and plates'**
+  String get barTitle;
+
+  /// No description provided for @barTitleMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine and plates'**
+  String get barTitleMachine;
+
+  /// No description provided for @barWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which bar?'**
+  String get barWhich;
+
+  /// No description provided for @barWhichMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight of the empty machine'**
+  String get barWhichMachine;
+
+  /// No description provided for @barOlympic.
+  ///
+  /// In en, this message translates to:
+  /// **'Olympic bar'**
+  String get barOlympic;
+
+  /// No description provided for @barWomens.
+  ///
+  /// In en, this message translates to:
+  /// **'Women’s bar'**
+  String get barWomens;
+
+  /// No description provided for @barShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short bar'**
+  String get barShort;
+
+  /// No description provided for @barCurl.
+  ///
+  /// In en, this message translates to:
+  /// **'EZ curl bar'**
+  String get barCurl;
+
+  /// No description provided for @barTrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Trap bar'**
+  String get barTrap;
+
+  /// No description provided for @barOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Another weight'**
+  String get barOwn;
+
+  /// No description provided for @barOwnType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it'**
+  String get barOwnType;
+
+  /// No description provided for @barUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'I am not sure'**
+  String get barUnsure;
+
+  /// No description provided for @barUnsureUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the usual one'**
+  String get barUnsureUse;
+
+  /// No description provided for @barUnsureOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The app counts {kg}, the usual one. Often the weight is printed on the end of the bar. Or ask at your gym.'**
+  String barUnsureOn(String kg);
+
+  /// No description provided for @barUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'These are usual weights. Bars differ, so check yours.'**
+  String get barUsual;
+
+  /// No description provided for @barAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'about {kg}'**
+  String barAbout(String kg);
+
+  /// No description provided for @barSmithNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar of a Smith machine differs a lot from gym to gym. The app leaves it out until you set it. Ask at your gym.'**
+  String get barSmithNote;
+
+  /// No description provided for @barMachineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this only if you want the empty machine or sled to count.'**
+  String get barMachineNote;
+
+  /// No description provided for @barEndNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One end stays on the floor, so about half of the bar counts.'**
+  String get barEndNote;
+
+  /// No description provided for @barNotCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted'**
+  String get barNotCounted;
+
+  /// No description provided for @barForAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for all barbell exercises'**
+  String get barForAll;
+
+  /// No description provided for @barForAllAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At {place}'**
+  String barForAllAt(String place);
+
+  /// No description provided for @barHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you type the weight?'**
+  String get barHow;
+
+  /// No description provided for @barHowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is for all exercises with a bar. Your history always shows the whole weight.'**
+  String get barHowNote;
+
+  /// No description provided for @barWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'I type the whole weight'**
+  String get barWhole;
+
+  /// No description provided for @barWholeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar and plates together'**
+  String get barWholeInfo;
+
+  /// No description provided for @barPlates.
+  ///
+  /// In en, this message translates to:
+  /// **'I type only the plates'**
+  String get barPlates;
+
+  /// No description provided for @barPlatesInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Both sides together. The app adds the bar.'**
+  String get barPlatesInfo;
+
+  /// No description provided for @barChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sets in this workout moved along'**
+  String get barChanged;
+
+  /// No description provided for @barAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} is less than the bar alone ({bar}). Did you count only the plates?'**
+  String barAsk(String kg, String bar);
+
+  /// No description provided for @barAskYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, add the bar'**
+  String get barAskYes;
+
+  /// No description provided for @barAskNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, my bar is lighter'**
+  String get barAskNo;
+
+  /// No description provided for @barAskLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get barAskLater;
+
+  /// No description provided for @barOldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the bar to old sets'**
+  String get barOldTitle;
+
+  /// No description provided for @barOldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the exercises where you typed only the plates, both sides together. Goals and routine plans for them move along.'**
+  String get barOldBody;
+
+  /// No description provided for @barOldRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} set} other{{n} sets}}. {from} becomes {to}.'**
+  String barOldRow(int n, String from, String to);
+
+  /// No description provided for @barOldRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String barOldRange(String from, String to);
+
+  /// No description provided for @barOldUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Only up to {date}. After that you typed much more, so the bar seems to be in.'**
+  String barOldUntil(String date);
+
+  /// No description provided for @barOldAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Take all sets'**
+  String get barOldAll;
+
+  /// No description provided for @barOldEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only up to {date}'**
+  String barOldEarly(String date);
+
+  /// No description provided for @barOldHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} set} other{{n} sets}}, {from}. None is below the bar, so it may be in already.'**
+  String barOldHigh(int n, String from);
+
+  /// No description provided for @barOldZero.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} set} other{{n} sets}} without a weight.'**
+  String barOldZero(int n);
+
+  /// No description provided for @barOldAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {kg} to these sets'**
+  String barOldAdd(String kg);
+
+  /// No description provided for @barOldAddEach.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the bar to these sets'**
+  String get barOldAddEach;
+
+  /// No description provided for @barOldDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{Bar added to {n} old set} other{Bar added to {n} old sets}}'**
+  String barOldDone(int n);
+
+  /// No description provided for @barOldNext.
+  ///
+  /// In en, this message translates to:
+  /// **'From now on'**
+  String get barOldNext;
+
+  /// No description provided for @barOldLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Did old sets leave out the bar?'**
+  String get barOldLink;
+
+  /// No description provided for @barOldLinkInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it to all of them at once'**
+  String get barOldLinkInfo;
+
+  /// No description provided for @barOldUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the bar off old sets again'**
+  String get barOldUndo;
+
+  /// No description provided for @barOldUndoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} set} other{{n} sets}}, added {date}'**
+  String barOldUndoInfo(int n, String date);
+
+  /// No description provided for @barOldBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Your old numbers are back'**
+  String get barOldBack;
+
+  /// No description provided for @barIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar included'**
+  String get barIncluded;
+
+  /// No description provided for @barIncludedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All weights include the bar'**
+  String get barIncludedAll;
+
+  /// No description provided for @barLastIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time, bar included'**
+  String get barLastIncluded;
+
+  /// No description provided for @barPlanWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole weight, with the {bar}'**
+  String barPlanWhole(String bar);
+
+  /// No description provided for @barPlanPlates.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the plates, both sides together. The {bar} is added.'**
+  String barPlanPlates(String bar);
+
+  /// No description provided for @barPlanEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the plates. About {bar} of bar is added.'**
+  String barPlanEnd(String bar);
+
+  /// No description provided for @barPlanEndWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole weight, with about {bar} of bar'**
+  String barPlanEndWhole(String bar);
+
+  /// No description provided for @barPlatesCol.
+  ///
+  /// In en, this message translates to:
+  /// **'PLATES ({unit})'**
+  String barPlatesCol(String unit);
 
   /// No description provided for @barWeightCustom.
   ///

@@ -21,6 +21,8 @@ import 'set_words.dart' show noteLine;
 bool coaches(SessionExercise ex) =>
     fit.barWeightNote(ex.id) != null || fit.session?.manual != true && fit.trained != 'regular' && fit.neverDone(ex.id);
 
+final lastTimeSaid = ValueNotifier<String?>(null);
+
 class WorkoutHints extends StatefulWidget {
   const WorkoutHints(
     this.exIdx, {
@@ -57,6 +59,17 @@ class WorkoutHints extends StatefulWidget {
 class _WorkoutHintsState extends State<WorkoutHints> {
   bool _all = false;
 
+  void _tell(String? id) {
+    if (lastTimeSaid.value == id) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => lastTimeSaid.value = mounted ? id : null);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => lastTimeSaid.value = null);
+    super.dispose();
+  }
+
   List<Widget> _rows(BuildContext context, SessionExercise ex) {
     final i = widget.exIdx;
     final id = ex.id;
@@ -70,6 +83,7 @@ class _WorkoutHintsState extends State<WorkoutHints> {
     final folded = !quiet && left.isEmpty && hint == null && WeightHintCard.folded(i);
     final beat = fit.beatFor(i);
     Widget card() => WeightHintCard(i, key: ValueKey('hint-$id'), slim: widget.slim || !weight);
+    _tell(weight && !pain && !widget.slim ? id : null);
     return [
       if (weight && pain) card(),
       if (!quiet && left.isNotEmpty && widget.onLeft != null)

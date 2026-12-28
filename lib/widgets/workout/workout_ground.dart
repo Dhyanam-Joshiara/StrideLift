@@ -519,14 +519,14 @@ class WorkoutClock extends StatelessWidget {
     }
     final st = ex.sets[j];
     final last = st.counts ? fit.previousFor(at, j) : null;
-    return BigClock(
+    return ValueListenableBuilder<String?>(valueListenable: lastTimeSaid, builder: (context, said, _) => BigClock(
       label: fit.sessionPaused ? sentenceCase(t.paused) : (list && !lookBig(context) ? name : t.lwYourTurn),
       time: setName(ex, j),
-      aside: last == null
+      aside: last == null || said == ex.id && !list
           ? null
           : _aside(saysBarIncluded(ex.id, last.weight) ? t.barLastIncluded : t.lastTimeNotes, setWords(ex.id, last, short: list || lookBig(context) || lookNarrow(context)),
               locked ? null : () => showExerciseHistorySheet(context, ex.id)),
-    );
+    ));
   }
 
   Widget _aside(String top, String text, VoidCallback? onTap) => Semantics(

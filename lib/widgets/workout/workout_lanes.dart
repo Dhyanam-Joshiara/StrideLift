@@ -372,7 +372,7 @@ class _SetEditor extends StatelessWidget {
     final ex = s.exercises[exIdx];
     final st = ex.sets[j];
     final word = st.done ? fit.recordWord(exIdx, j) : null;
-    final more = st.done ? null : fit.closeToRecord(exIdx, j);
+    final more = st.done || fit.hintFor(exIdx) != null ? null : fit.closeToRecord(exIdx, j);
     final prev = s.manual ? fit.previousFor(exIdx, j) : null;
     final note = st.note.trim();
     final bar = barLine(ex.id, st.weight);
