@@ -89,6 +89,7 @@ import '../services/librepods_hrm.dart';
 import '../services/file_share.dart';
 import '../services/server/server_link.dart';
 import '../widgets/server_card.dart';
+import '../widgets/fast_day_card.dart' show showFastDaysSheet;
 import 'about_screen.dart';
 
 const _kBugUrl = '$kRepoUrl/issues/new?labels=bug';
@@ -998,6 +999,14 @@ class SettingsScreen extends StatelessWidget {
                       child: _prefRow(gc, PhosphorIconsRegular.barcode, t.packSwitch,
                           TinySwitch(on: fit.packLookup), hint: t.packSwitchHint),
                     ),
+                  if (fit.fastDaysOffered)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => showFastDaysSheet(context),
+                      child: _prefRow(gc, PhosphorIconsRegular.calendarDots, t.fdTitle,
+                          Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textTertiary),
+                          hint: t.fdOpenHint),
+                    ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: fit.goCycle,
@@ -1315,6 +1324,7 @@ class SettingsScreen extends StatelessWidget {
         (t.gamificationSetting, PhosphorIconsRegular.medal),
         if (fit.gamification) (t.lvSwitch, PhosphorIconsRegular.steps),
         (t.nutritionBeta, PhosphorIconsRegular.forkKnife),
+        if (fit.fastDaysOffered) (t.fdTitle, PhosphorIconsRegular.calendarDots),
         (t.cycTitle, PhosphorIconsRegular.circleDashed),
         (t.gymPass, PhosphorIconsRegular.qrCode),
       ]),
