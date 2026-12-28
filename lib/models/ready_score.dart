@@ -19,7 +19,7 @@ const kReadyBands = {
 
 enum ReadyWork { workout, open, run, sport, rest }
 
-enum ReadyTip { train, same, goEasyOn, careful, comeBack, lightWeek, lighter, swap, runShort, runEasy, freeDay, walk, sick }
+enum ReadyTip { train, same, goEasyOn, careful, comeBack, lightWeek, lighter, swap, runShort, runEasy, freeDay, walk, sick, fasting }
 
 enum ReadyWhy {
   sick,
@@ -39,6 +39,7 @@ enum ReadyWhy {
   nearlyRested,
   calmLoad,
   fullLoad,
+  fasting,
 }
 
 class ReadyReason {
@@ -71,6 +72,7 @@ class ReadyInput {
     this.runJump = false,
     this.work = ReadyWork.open,
     this.lightWeek = false,
+    this.fasting = false,
   });
 
   final Readiness day;
@@ -91,6 +93,7 @@ class ReadyInput {
   final bool runJump;
   final ReadyWork work;
   final bool lightWeek;
+  final bool fasting;
 }
 
 class ReadyScore {
@@ -163,7 +166,7 @@ ReadyScore readyScore(ReadyInput x) {
     level = ReadyLevel.go;
   }
 
-  final ReadyTip tip;
+  ReadyTip tip;
   if (x.sickToday) {
     tip = ReadyTip.sick;
   } else if (level == ReadyLevel.rest) {
@@ -195,6 +198,7 @@ ReadyScore readyScore(ReadyInput x) {
   } else {
     tip = ReadyTip.train;
   }
+  if (x.fasting && tip == ReadyTip.train) tip = ReadyTip.fasting;
 
   final parts = {
     if (x.lastNight case final h?) ReadyPart.sleep: sleepPart(hours: h, usual: x.day.sleepNeed, quality: x.quality),
@@ -210,7 +214,10 @@ ReadyScore readyScore(ReadyInput x) {
     level: level,
     tip: tip,
     parts: parts,
-    reasons: _reasons(x, sore, back && training),
+    reasons: [
+      if (tip == ReadyTip.fasting) const ReadyReason(ReadyWhy.fasting),
+      ..._reasons(x, sore, back && training),
+    ].take(3).toList(),
     easyOn: sore,
     painAt: x.painAt ?? '',
   );

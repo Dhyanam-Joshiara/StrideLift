@@ -43,7 +43,7 @@ mixin PatternsState on GoalState, CareState {
         bool? ateProtein(DateTime day) {
           final goal = goalsFor(day).protein;
           final total = totalOn(day);
-          return goal <= 0 || entriesOn(day).length < 3 || !total.knows('p') ? null : total.protein >= goal;
+          return goal <= 0 || entriesOn(day).length < 3 || fastQuiet(day) || !total.knows('p') ? null : total.protein >= goal;
         }
 
         bool? moodAfter(MoodEntry m) {

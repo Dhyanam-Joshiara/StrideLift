@@ -37,6 +37,7 @@ import '../theme/ground_tone.dart';
 import '../widgets/entrance.dart';
 import '../widgets/charts.dart';
 import '../widgets/dialogs.dart';
+import '../widgets/fast_day_card.dart';
 import '../widgets/food_limits.dart';
 import '../widgets/fuel_line.dart';
 import '../widgets/glass.dart';

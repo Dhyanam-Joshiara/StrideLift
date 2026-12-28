@@ -575,7 +575,7 @@ class FoodPlan {
   }
 }
 
-enum PlanCheck { habits, early, needWeights, onTrack, less, more, logGap, atFloor, tooLow, reached }
+enum PlanCheck { habits, early, needWeights, onTrack, less, more, logGap, atFloor, tooLow, reached, fasting }
 
 class PlanReview {
   const PlanReview(this.kind, {this.kcal = 0, this.expected = 0, this.actual, this.logged, this.daysLeft = 0});
@@ -602,6 +602,7 @@ class PlanReview {
     double? actualWeekly,
     int? loggedKcal,
     int loggedDays = 0,
+    int fastDays = 0,
   }) {
     final expected = plan.weeklyKg;
     if (plan.habits) return const PlanReview(PlanCheck.habits);
@@ -631,6 +632,7 @@ class PlanReview {
     if (off < 0) {
       return PlanReview(PlanCheck.more, kcal: kcal + step, expected: expected, actual: actualWeekly, logged: logs);
     }
+    if (fastDays > 0) return PlanReview(PlanCheck.fasting, expected: expected, actual: actualWeekly, logged: logs);
     final (low, _) = now.kcalRange;
     if (kcal - step < low) {
       return PlanReview(PlanCheck.atFloor, expected: expected, actual: actualWeekly, logged: logs);

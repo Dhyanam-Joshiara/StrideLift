@@ -60,6 +60,7 @@ String readyTipText(ReadyScore r) {
     ReadyTip.freeDay => t.rdFree,
     ReadyTip.walk => t.rdWalk,
     ReadyTip.sick => t.rdSick,
+    ReadyTip.fasting => t.rdFast,
   };
 }
 
@@ -77,6 +78,7 @@ String readyShort(ReadyScore r) => switch (r.tip) {
       ReadyTip.freeDay => t.rdShortFree,
       ReadyTip.walk => t.rdShortWalk,
       ReadyTip.sick => t.rdShortSick,
+      ReadyTip.fasting => t.rdShortFast,
     };
 
 String _noDot(String s) => s.endsWith('.') ? s.substring(0, s.length - 1) : s;
@@ -133,6 +135,7 @@ String readyReasonText(ReadyReason r) => switch (r.why) {
       ReadyWhy.nearlyRested => t.rdWhyNearly,
       ReadyWhy.calmLoad => t.rdWhyCalm,
       ReadyWhy.fullLoad => t.rdWhyFull,
+      ReadyWhy.fasting => t.rdWhyFast,
     };
 
 String? readyAsk(ReadyScore r) {
@@ -180,7 +183,8 @@ ReadyAction? readyMove() {
 ReadyAction? readyAction(ReadyScore r) {
   final sport = fit.readyWork.work == ReadyWork.sport;
   return switch (r.tip) {
-    ReadyTip.lighter when !sport => (
+    ReadyTip.fasting when fit.readyWork.work == ReadyWork.run => (label: t.rdGoRun, icon: PhosphorIconsRegular.personSimpleRun, run: _run),
+    ReadyTip.lighter || ReadyTip.fasting when !sport => (
         label: t.rdGoLighter,
         icon: PhosphorIconsFill.play,
         run: (context) => fit.startLighter(() => _startPlanned(context))

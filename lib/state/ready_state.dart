@@ -79,6 +79,7 @@ mixin ReadyState on NextSetState, CycleState, EveningState {
       runJump: runJumpAhead != null || ranFarLately,
       work: plan.work,
       lightWeek: deloadWeek,
+      fasting: fastOn(today) != null,
     ));
   }
 }

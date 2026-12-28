@@ -92,7 +92,7 @@ mixin CareState on EnergyPlanState, WellnessState {
   }
 
   bool get waterSilent =>
-      ramadanOn || !nutritionBeta || !trackerOn(Tracker.water) || (fastStart != null && trackerOn(Tracker.fasting));
+      ramadanOn || !nutritionBeta || !trackerOn(Tracker.water) || (fastStart != null && trackerOn(Tracker.fasting) && fastOn(todayDate()) == null);
 
   DateTime? get lastDrinkToday {
     final today = todayDate();
@@ -245,7 +245,7 @@ mixin CareState on EnergyPlanState, WellnessState {
     final today = todayDate();
     return [
       for (var i = 1; i <= 28; i++)
-        if (shiftDays(today, -i) case final d when entriesOn(d).isNotEmpty)
+        if (shiftDays(today, -i) case final d when entriesOn(d).isNotEmpty && !fastQuiet(d))
           if ((totalOn(d), goalsFor(d)) case (final total, final goal) when total.knows('k'))
             FoodDay(d,
                 proteinKnown: total.knows('p'),
@@ -290,6 +290,7 @@ mixin CareState on EnergyPlanState, WellnessState {
       lifts: _insightLifts,
       weeks: _insightWeeks,
       logged: foodLoggedDays,
+      fasts: {for (var i = 1; i <= 14; i++) if (shiftDays(today, -i) case final d when fastOn(d) != null) d},
       foodRules: foodInsightsAllowed,
       calorieRules: showEnergy,
       proteinRule: trackerOn(Tracker.protein) && !kidney,

@@ -286,11 +286,12 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
   String reportNutritionCsv(RangeReport r) {
     final columns = {if (showEnergy) 'k': 'kcal', 'p': 'protein_g', 'c': 'carbs_g', 'f': 'fat_g', 'fi': 'fiber_g'};
     final gaps = _reportDates(r).any((d) => totalOn(d).missing.any(columns.containsKey));
-    final rows = StringBuffer('${['date', ...columns.values, 'water_ml', 'foods', if (gaps) 'at_least'].join(',')}\n');
+    final fasts = _reportDates(r).any((d) => fastOn(d) != null);
+    final rows = StringBuffer('${['date', ...columns.values, 'water_ml', 'foods', if (gaps) 'at_least', if (fasts) 'fasting_day'].join(',')}\n');
     for (final d in _reportDates(r)) {
       final list = entriesOn(d);
       final water = waterOn(d);
-      if (list.isEmpty && water == 0) continue;
+      if (list.isEmpty && water == 0 && fastOn(d) == null) continue;
       final m = totalOn(d);
       String n(double v) => v.toStringAsFixed(1).replaceFirst(RegExp(r'\.0$'), '');
       rows.writeln([
@@ -300,6 +301,7 @@ mixin ReportState on FitCore, ToolsState, LibraryState, SettingsState, TimelineS
         water,
         list.length,
         if (gaps) [for (final k in columns.keys) if (!m.knows(k)) columns[k]!].join(' '),
+        if (fasts) switch (fastOn(d)) { FastKind.meal => 'one_meal', FastKind.fruits => 'fruits', FastKind.vratMeal => 'one_fasting_meal', null => '' },
       ].join(','));
     }
     return rows.toString();

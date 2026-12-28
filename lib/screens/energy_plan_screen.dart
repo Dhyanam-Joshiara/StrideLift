@@ -221,6 +221,7 @@ class _Summary extends StatelessWidget {
       PlanCheck.more => t.epCheckMore(planEnergy(r.kcal)),
       PlanCheck.logGap => t.epCheckGap(planEnergy(r.logged ?? 0), planEnergy(fit.activeGoals.kcal)),
       PlanCheck.atFloor => t.epCheckFloor,
+      PlanCheck.fasting => t.epCheckFast,
       PlanCheck.tooLow => t.epCheckLow(planEnergy(r.kcal)),
       PlanCheck.reached => t.epCheckReached,
     };

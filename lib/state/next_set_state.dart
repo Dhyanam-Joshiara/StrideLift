@@ -113,7 +113,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
   double? _ateShare(DateTime day) {
     if (!nutritionGoalsSet || !showEnergy) return null;
     final goal = goalsFor(day).kcal;
-    if (goal <= 0 || entriesOn(day).length < 3) return null;
+    if (goal <= 0 || entriesOn(day).length < 3 || fastQuiet(day)) return null;
     final total = totalOn(day);
     if (!total.knows('k')) return null;
     final share = total.kcal / goal;

@@ -90,6 +90,7 @@ List<HelpTopic> helpTopics() {
     if (fit.nutritionBeta)
       HelpTopic('clean', t.helpCleanQ, t.helpCleanA(t.trackersTitle), go: () => fit.pushRoute('nutrition')),
     if (fit.nutritionBeta && fit.fastOffered) HelpTopic('fast', t.helpFastQ, t.helpFastA(t.fastAdjust), also: t.helpFastWords),
+    if (fit.fastDaysOffered) HelpTopic('fastDays', t.helpFdQ, t.helpFdA(t.fdAsk), go: () => fit.pushRoute('nutrition'), also: t.helpFdWords),
     HelpTopic('cover', t.helpCoverQ, t.helpCoverA, go: fit.goSettings),
     HelpTopic('coach', t.helpCoachQ, t.helpCoachA, go: fit.goHome),
     if (fit.showsLevel) HelpTopic('level', t.helpLevelQ, t.helpLevelA, go: fit.goSettings),

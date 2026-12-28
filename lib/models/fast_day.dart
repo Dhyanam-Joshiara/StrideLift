@@ -1,0 +1,166 @@
+import 'tithi.dart';
+
+enum FastKind {
+  meal('meal'),
+  fruits('fruit'),
+  vratMeal('vrat');
+
+  const FastKind(this.id);
+
+  final String id;
+
+  bool get vrat => this != FastKind.meal;
+
+  static FastKind? of(Object? id) => values.where((k) => k.id == id).firstOrNull;
+}
+
+enum FastWhy { chosen, weekly, ekadashi, span }
+
+class FastPlan {
+  const FastPlan(this.kind, this.why);
+
+  final FastKind kind;
+  final FastWhy why;
+}
+
+class FastSpan {
+  const FastSpan(this.id, this.from, this.to, this.kind);
+
+  final String id;
+  final DateTime from;
+  final DateTime to;
+  final FastKind kind;
+
+  bool holds(DateTime day) => !day.isBefore(from) && !day.isAfter(to);
+
+  Map<String, dynamic> toJson() => {'id': id, 'from': fastKey(from), 'to': fastKey(to), 'kind': kind.id};
+
+  static FastSpan? fromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final from = fastDate(raw['from']), to = fastDate(raw['to']), kind = FastKind.of(raw['kind']);
+    if (from == null || to == null || kind == null || to.isBefore(from)) return null;
+    return FastSpan('${raw['id']}', from, to, kind);
+  }
+}
+
+String fastKey(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+DateTime? fastDate(Object? raw) {
+  final d = raw is String ? DateTime.tryParse(raw) : null;
+  return d == null ? null : DateTime(d.year, d.month, d.day);
+}
+
+DateTime _by(DateTime d, int days) => DateTime(d.year, d.month, d.day + days);
+
+typedef EkadashiDate = ({DateTime worked, DateTime day});
+
+class FastDays {
+  static const longestSpan = 31;
+  static const mostDays = 1500;
+
+  final Map<String, FastKind?> days = {};
+  final Map<int, FastKind> weekly = {};
+  final Map<String, int> moved = {};
+  final List<FastSpan> spans = [];
+  final Set<String> fineFoods = {};
+  bool ekadashi = false;
+  FastKind? ekadashiKind;
+  FastKind? ekadashiLast;
+  bool later = false;
+  bool indiaDates = false;
+  bool remind = false;
+  bool told = false;
+
+  bool get repeats => ekadashi || weekly.isNotEmpty || spans.isNotEmpty;
+
+  bool answered(DateTime day) => days.containsKey(fastKey(day));
+
+  FastKind? chosen(DateTime day) => days[fastKey(day)];
+
+  SkyPlace placeOr(SkyPlace here) => indiaDates ? SkyPlace.india : here;
+
+  List<EkadashiDate> ekadashis(DateTime from, DateTime to, SkyPlace here) {
+    final place = placeOr(here);
+    return [
+      for (var y = from.year - 1; y <= to.year + 1; y++)
+        for (final worked in ekadashisIn(y, place: place, later: later))
+          if (_by(worked, moved[fastKey(worked)] ?? 0) case final day when !day.isBefore(from) && !day.isAfter(to))
+            (worked: worked, day: day),
+    ];
+  }
+
+  bool isEkadashi(DateTime day, SkyPlace here) => ekadashis(day, day, here).isNotEmpty;
+
+  FastPlan? planned(DateTime day, SkyPlace here) {
+    if (ekadashi && isEkadashi(day, here)) {
+      return FastPlan(ekadashiKind ?? ekadashiLast ?? FastKind.fruits, FastWhy.ekadashi);
+    }
+    for (final s in spans) {
+      if (s.holds(day)) return FastPlan(s.kind, FastWhy.span);
+    }
+    final kind = weekly[day.weekday];
+    return kind == null ? null : FastPlan(kind, FastWhy.weekly);
+  }
+
+  void move(DateTime worked, int by) {
+    final key = fastKey(worked);
+    final to = ((moved[key] ?? 0) + by).clamp(-1, 1);
+    to == 0 ? moved.remove(key) : moved[key] = to;
+  }
+
+  Map<String, dynamic> toJson() => {
+        if (days.isNotEmpty) 'days': {for (final e in days.entries) e.key: e.value?.id ?? 'no'},
+        if (weekly.isNotEmpty) 'week': {for (final e in weekly.entries) '${e.key}': e.value.id},
+        if (ekadashi) 'eka': true,
+        'ekaKind': ?ekadashiKind?.id,
+        'ekaLast': ?ekadashiLast?.id,
+        if (later) 'later': true,
+        if (indiaDates) 'india': true,
+        if (moved.isNotEmpty) 'moved': {...moved},
+        if (spans.isNotEmpty) 'spans': [for (final s in spans) s.toJson()],
+        if (remind) 'remind': true,
+        if (told) 'told': true,
+        if (fineFoods.isNotEmpty) 'okFoods': {for (final id in fineFoods) id: true},
+      };
+
+  void load(Object? raw) {
+    final j = raw is Map ? raw : const {};
+    Map map(String k) => j[k] is Map ? j[k] as Map : const {};
+    days
+      ..clear()
+      ..addAll({
+        for (final e in map('days').entries)
+          if (fastDate(e.key) case final d? when e.value == 'no' || FastKind.of(e.value) != null) fastKey(d): FastKind.of(e.value),
+      });
+    if (days.length > mostDays) {
+      final old = days.keys.toList()..sort();
+      old.take(days.length - mostDays).forEach(days.remove);
+    }
+    weekly
+      ..clear()
+      ..addAll({
+        for (final e in map('week').entries)
+          if (int.tryParse('${e.key}') case final w? when w >= 1 && w <= 7) w: ?FastKind.of(e.value),
+      });
+    ekadashi = j['eka'] == true;
+    ekadashiKind = FastKind.of(j['ekaKind']);
+    ekadashiLast = FastKind.of(j['ekaLast']);
+    later = j['later'] == true;
+    indiaDates = j['india'] == true;
+    moved
+      ..clear()
+      ..addAll({
+        for (final e in map('moved').entries)
+          if (fastDate(e.key) case final d? when e.value == 1 || e.value == -1) fastKey(d): e.value == 1 ? 1 : -1,
+      });
+    spans
+      ..clear()
+      ..addAll([for (final s in j['spans'] is List ? j['spans'] as List : const []) ?FastSpan.fromJson(s)])
+      ..sort((a, b) => a.from.compareTo(b.from));
+    remind = j['remind'] == true;
+    told = j['told'] == true;
+    fineFoods
+      ..clear()
+      ..addAll([for (final e in map('okFoods').entries) if (e.value == true) '${e.key}']);
+  }
+}

@@ -11,6 +11,7 @@ import '../screens/wellness_screen.dart' show showSleepSheet;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'fast_day_card.dart' show FastDayAsk;
 import 'home_week.dart' show SmallPill;
 import 'liquid_notch.dart';
 import 'log_sheet.dart';
@@ -33,7 +34,7 @@ Meal? mealNow(DateTime now) {
 }
 
 bool get _foodQuiet =>
-    !fit.nutritionBeta || (fit.planSafety?.has(HealthFact.eating) ?? false) || fit.ramadanOn || fit.fastStart != null;
+    !fit.nutritionBeta || (fit.planSafety?.has(HealthFact.eating) ?? false) || fit.ramadanOn || fit.fastStart != null || fit.fastQuiet(todayDate());
 
 List<NextThing> homeNext(DateTime now) {
   final today = dayOf(now);
@@ -110,7 +111,8 @@ class HomeNextCard extends StatelessWidget {
         for (final x in const [NextThing.food, NextThing.water])
           if (!open.contains(x)) x,
     ];
-    if (open.isEmpty && quiet.isEmpty) return const SizedBox.shrink();
+    final fast = FastDayAsk.shown;
+    if (open.isEmpty && quiet.isEmpty && !fast) return const SizedBox.shrink();
     final small = fit.sessions.isEmpty && !fit.readyKnown;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -119,15 +121,16 @@ class HomeNextCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Semantics(
           header: true,
-          child: Text(open.isEmpty ? t.hmAll : small ? t.hmSmall : t.hmNext,
+          child: Text(open.isEmpty && !fast ? t.hmAll : small ? t.hmSmall : t.hmNext,
               style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3)),
         ),
+        if (fast) const FastDayAsk(card: false),
         for (final (i, x) in open.indexed) ...[
-          if (i > 0) Divider(height: 1, thickness: 1, color: gc.border),
+          if (i > 0 || fast) Divider(height: 1, thickness: 1, color: gc.border),
           _open(context, gc, x, now),
         ],
         if (quiet.isNotEmpty) ...[
-          if (open.isNotEmpty) Divider(height: 1, thickness: 1, color: gc.border),
+          if (open.isNotEmpty || fast) Divider(height: 1, thickness: 1, color: gc.border),
           Wrap(spacing: 18, children: [for (final x in quiet) _quiet(context, gc, x)]),
         ],
       ]),

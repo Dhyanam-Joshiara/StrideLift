@@ -396,9 +396,9 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
     final eating = eatingCare;
     final kidney = planSafety?.has(HealthFact.kidney) ?? false;
     final heart = planSafety?.has(HealthFact.heart) ?? false;
-    final fed = [for (final d in past) if (entriesOn(d).length >= 2) d];
+    final fed = [for (final d in past) if (entriesOn(d).length >= 2 && !fastQuiet(d)) d];
     final shares = [for (final d in fed) _proteinShareOn(d)];
-    final fasts = ramadanOn || fastStart != null || this.fasts.any((f) => !dayOf(f.start).isBefore(shiftDays(today, -14)));
+    final fasts = _daysIn(shiftDays(today, -14), end).any(fastQuiet) || ramadanOn || fastStart != null || this.fasts.any((f) => !dayOf(f.start).isBefore(shiftDays(today, -14)));
     final mealIds = {for (final m in mealSlots) m.meal.id};
     final recentIds = <String, int>{};
     for (final d in past) {

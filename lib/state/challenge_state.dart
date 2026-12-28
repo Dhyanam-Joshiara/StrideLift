@@ -235,7 +235,7 @@ mixin ChallengeState on FitCore, SplitState, SettingsState, StatsState, StepsSta
       OwnMetric.steps => days.fold(0, (a, d) => a + stepsOnDay(d)),
       OwnMetric.water => days.fold(0, (a, d) => a + waterOn(d)),
       OwnMetric.sleep => days.where((d) => (sleepHoursOn(d) ?? 0) >= 7).length,
-      OwnMetric.food => days.where((d) => entriesOn(d).isNotEmpty).length,
+      OwnMetric.food => days.where((d) => entriesOn(d).isNotEmpty || fastOn(d) != null).length,
       OwnMetric.mood => days.where((d) => moodOn(d) != null).length,
       OwnMetric.habit => days.fold(0, (a, d) => a + (c.counts[_dayId(d)] ?? 0)),
     };

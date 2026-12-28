@@ -50,6 +50,7 @@ class MotivationSnapshot {
     this.sleptHours,
     Map<String, DateTime>? used,
     this.delivered,
+    this.fasting,
   })  : topics = topics ?? {...NudgeTopic.values},
         trained = trained ?? {},
         lastTrained = lastTrained ?? _latest(trained),
@@ -79,6 +80,7 @@ class MotivationSnapshot {
   final double? sleptHours;
   final Map<String, DateTime> used;
   final DateTime? delivered;
+  final bool Function(DateTime day)? fasting;
 }
 
 int dayNumber(DateTime d) => DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
@@ -164,7 +166,8 @@ List<Nudge> planNudges(MotivationSnapshot s) {
   bool recent(DateTime? day, DateTime d) => day != null && since(day, d) >= 0 && since(day, d) <= 7;
 
   Nudge? pick(DateTime d) {
-    final has = s.topics.contains;
+    final fasts = s.fasting?.call(d) ?? false;
+    bool has(NudgeTopic x) => s.topics.contains(x) && !(fasts && x == NudgeTopic.food);
     if (s.trained.contains(d)) {
       return has(NudgeTopic.wins) ? line(d, NudgeKind.didToday, kSituationNudges[NudgeKind.didToday]!, 'progress') : null;
     }
@@ -235,7 +238,7 @@ List<Nudge> planNudges(MotivationSnapshot s) {
 String dayLineFor(DateTime day) {
   final pool = [
     for (final topic in NudgeTopic.values)
-      if (topic != NudgeTopic.food || !fit.ramadanOn)
+      if (topic != NudgeTopic.food || !(fit.ramadanOn || fit.fastQuiet(day)))
         for (final l in kGeneralNudges[topic]!)
         if (l.body('').length <= kDayLineMax) l,
   ];
@@ -295,6 +298,7 @@ MotivationSnapshot snapshotOf(FitState f, DateTime now, {Map<String, DateTime>? 
     sleptHours: f.sleepHoursOn(today),
     used: used,
     delivered: delivered,
+    fasting: f.fastQuiet,
   );
 }
 

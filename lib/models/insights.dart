@@ -56,6 +56,7 @@ List<Insight> buildInsights({
   List<LiftDays> lifts = const [],
   List<int> weeks = const [],
   Set<DateTime> logged = const {},
+  Set<DateTime> fasts = const {},
   bool calorieRules = true,
   bool proteinRule = true,
   bool foodRules = true,
@@ -138,7 +139,8 @@ List<Insight> buildInsights({
   if (foodRules) {
     final recent = logged.where((d) => _ago(today, d) >= 1 && _ago(today, d) <= 14).length;
     final before = logged.any((d) => _ago(today, d) > 14);
-    if (before && recent < 10) add(Insight(InsightKind.logging, values: [recent]));
+    final fasting = fasts.where((d) => !logged.contains(d)).length;
+    if (before && recent + fasting < 10) add(Insight(InsightKind.logging, values: [recent]));
   }
 
   return out.length > limit ? out.sublist(0, limit) : out;

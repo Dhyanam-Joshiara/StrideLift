@@ -91,7 +91,15 @@ class _FastingCardState extends State<_FastingCard> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => !fit.fastDaysOffered
+      ? _timer(context)
+      : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _timer(context),
+          const SizedBox(height: 8),
+          FastDayRow(todayDate()),
+        ]);
+
+  Widget _timer(BuildContext context) {
     if (!fit.mayFast) return const _FastingRests();
     if (fit.ramadan) return _ramadan(context);
     final gc = context.gc;
@@ -531,6 +539,13 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
                     ),
                   ),
                 ),
+            ],
+            if (fit.fastDaysOffered) ...[
+              const SizedBox(height: 22),
+              OptionGroup([
+                OptionItem(t.fdTitle,
+                    icon: PhosphorIconsRegular.calendarDots, detail: t.fdOpenHint, onTap: () => showFastDaysSheet(context)),
+              ]),
             ],
             const SizedBox(height: 22),
             _ramadanSection(context),

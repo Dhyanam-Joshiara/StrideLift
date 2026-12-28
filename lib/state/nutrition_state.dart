@@ -79,6 +79,10 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
 
   bool get mayFast => foodRules.mayFast;
 
+  FastKind? fastOn(DateTime day) => null;
+
+  bool fastQuiet(DateTime day) => false;
+
   bool get fastOffered => !foodRules.minor;
 
   bool get trainsForMuscle;
@@ -374,11 +378,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
 
   double get nutritionWeightKg => _nutritionWeight;
 
-  ({int days, int kcal, int protein, int kcalMet, int proteinMet, int kcalDays, int proteinDays})? weekNutrition([DateTime? anyDay]) {
+  ({int days, int kcal, int protein, int kcalMet, int proteinMet, int kcalDays, int proteinDays, int fasts})? weekNutrition([DateTime? anyDay]) {
     final ref = anyDay ?? nutritionDay;
     final start = weekStartOf(ref);
     final today = todayDate();
-    var days = 0, kcalMet = 0, proteinMet = 0, kcalDays = 0, proteinDays = 0;
+    var days = 0, kcalMet = 0, proteinMet = 0, kcalDays = 0, proteinDays = 0, fasts = 0;
     var kcal = 0.0, protein = 0.0;
     for (var i = 0; i < 7; i++) {
       final d = shiftDays(start, i);
@@ -387,6 +391,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
       final goal = goalsFor(d);
       final budget = kcalBudgetOn(d);
       days++;
+      final fasting = fastOn(d) != null;
+      if (fasting) fasts++;
       if (total.knows('k')) {
         kcalDays++;
         kcal += total.kcal;
@@ -395,6 +401,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
         proteinDays++;
         protein += total.protein;
       }
+      if (fasting) continue;
       if (total.knows('k') && budget > 0 && (total.kcal - budget).abs() <= budget * 0.1) kcalMet++;
       if (goal.protein > 0 && total.protein >= goal.protein * 0.9) proteinMet++;
     }
@@ -407,6 +414,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
       proteinMet: proteinMet,
       kcalDays: kcalDays,
       proteinDays: proteinDays,
+      fasts: fasts,
     );
   }
 
