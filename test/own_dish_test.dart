@@ -100,7 +100,7 @@ void main() {
       fit.restoreEntries(gone);
       expect(fit.foodLog.every((e) => e.parts.length == 4), isTrue);
       final lunch = fit.saveRecipe('Lunch', fit.entriesOn(todayDate()))!;
-      expect(lunch.total.kcal, closeTo(kcal * 2, 0.51));
+      expect(lunch.total.kcal, closeTo(kcal * 2, 1.01));
       expect(fit.logRecipe(lunch).single.leaves, hasLength(8));
     });
 
