@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/day_sleep.dart';
 import '../models/well_times.dart';
 import '../models/wellness.dart';
 import '../state/fit_state.dart';
@@ -21,6 +22,7 @@ import '../widgets/look/ground.dart';
 import '../widgets/look/look_icon.dart';
 import '../widgets/look/look_kit.dart';
 import '../widgets/log_sheet.dart' show showMoodSheet;
+import '../widgets/nap_parts.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
 
@@ -73,7 +75,7 @@ class _WellnessScreenState extends State<WellnessScreen> {
     final value = asksSleep ? null : mood?.value;
     final tone = dayTone(value);
     final heading = AppTheme.f(18, weight: FontWeight.w700, color: gc.text);
-    final recent = fit.sleepLog.reversed.take(30).toList();
+    final recent = ({for (final e in fit.allSleeps) e.day}.toList()..sort((a, b) => b.compareTo(a))).take(30).toList();
     final glance = fit.sleepSummary;
     final small = lookNarrow(context) || lookBig(context);
     return RiseScope(
@@ -125,6 +127,7 @@ class _WellnessScreenState extends State<WellnessScreen> {
               Center(child: LinkButton(t.moodRemove, color: gc.textSecondary, onTap: () => removeMood(context, mood))),
             ],
             _lastNight(gc),
+            if (_slept || fit.napsOn(today).isNotEmpty) ...[const SizedBox(height: 10), DayNaps(today)],
           ],
           const SizedBox(height: 16),
           _WeekFaces(today: today),
@@ -137,7 +140,7 @@ class _WellnessScreenState extends State<WellnessScreen> {
               Text(t.wellLast14, style: heading),
               const SizedBox(height: 16),
               if (glance != null) ...[_Glance(glance), const SizedBox(height: 18)],
-              if (fit.sleepLog.isEmpty && fit.moods.isEmpty && fit.sleepHoursOn(today) == null)
+              if (recent.isEmpty && fit.moods.isEmpty && fit.sleepHoursOn(today) == null)
                 Text(t.wellEmpty, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45))
               else
                 const WellnessChart(),
@@ -149,7 +152,7 @@ class _WellnessScreenState extends State<WellnessScreen> {
             const SizedBox(height: 24),
             Text(t.wellRecent, style: heading),
             const SizedBox(height: 10),
-            _list([for (final e in recent) _night(context, gc, e)]),
+            _list([for (final d in recent) ..._nightRows(context, gc, d)]),
           ],
           if (fit.moods.isNotEmpty) ...[
             const SizedBox(height: 24),
@@ -201,15 +204,23 @@ class _WellnessScreenState extends State<WellnessScreen> {
     final sleep = fit.sleepOn(today);
     final hours = fit.sleepHoursOn(today);
     final rated = sleep?.quality;
+    final parts = sleepParts(fit.daySleepOn(today));
+    final said = sleep == null || (rated == null && sleep.tags.isEmpty)
+        ? t.wellSayHow
+        : [if (rated != null) sleepWord(rated), ...sleep.tags.map(sleepTagName)].join(' · ');
     return _row(
       gc,
       face: rated == null ? const LookIcon(LookIcons.bed, size: 34) : BigFace.disc(rated, size: 46),
-      title: hours == null ? t.wellSleepAsk : t.wellLastNight(hoursText(hours)),
+      title: hours == null
+          ? t.wellSleepAsk
+          : parts.isEmpty
+              ? t.wellLastNight(hoursText(hours))
+              : t.napToday(hoursText(hours)),
       line: hours == null
-          ? t.wellNoSleep
-          : sleep == null || (rated == null && sleep.tags.isEmpty)
-              ? t.wellSayHow
-              : [if (rated != null) sleepWord(rated), ...sleep.tags.map(sleepTagName)].join(' · '),
+          ? (parts.isEmpty ? t.wellNoSleep : parts)
+          : parts.isEmpty
+              ? said
+              : '$parts\n$said',
       onTap: () => showSleepSheet(context, entry: sleep),
     );
   }
@@ -238,6 +249,15 @@ class _WellnessScreenState extends State<WellnessScreen> {
           ),
         ),
       );
+
+  List<Widget> _nightRows(BuildContext context, GymColors gc, DateTime day) {
+    final main = fit.sleepOn(day);
+    final naps = sleepsBeside(day, main);
+    return [
+      if (main != null) _night(context, gc, main),
+      for (final (i, e) in naps.indexed) NapRow(e, dated: main == null && i == 0),
+    ];
+  }
 
   Widget _night(BuildContext context, GymColors gc, SleepEntry e) {
     String at(DateTime d) => TimeOfDay.fromDateTime(d).format(context);
@@ -556,9 +576,9 @@ class WellnessChart extends StatelessWidget {
     final gc = context.gc;
     final now = todayDate();
     final all = [for (var i = days - 1; i >= 0; i--) shiftDays(now, -i)];
-    final hours = [for (final d in all) fit.sleepHoursOn(d)];
+    final slept = [for (final d in all) fit.daySleepOn(d)];
     final goal = fit.sleepGoalMin / 60;
-    final top = math.max(goal + 1, hours.nonNulls.fold(0.0, math.max));
+    final top = slept.fold(goal + 1, (m, s) => math.max(m, ((s.nightMin ?? 0) + s.napMin) / 60));
     const height = 96.0;
     return LayoutBuilder(builder: (context, box) {
     final style = AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary);
@@ -574,12 +594,16 @@ class WellnessChart extends StatelessWidget {
       for (final (i, d) in all.indexed)
         Expanded(
           child: Builder(builder: (context) {
-            final h = hours[i];
+            final h = slept[i].hours;
+            final nap = slept[i].napMin / 60;
+            final night = (slept[i].nightMin ?? 0) / 60;
+            final color = h != null && h >= goal ? gc.sage : gc.info;
             final mood = fit.moodOn(d)?.value;
             return Semantics(
               label: [
                 t.shortDate(d),
                 if (h != null) hoursText(h),
+                if (nap > 0) sleepParts(slept[i]),
                 if (mood != null) moodWord(mood),
               ].join(', '),
               child: ExcludeSemantics(
@@ -588,14 +612,16 @@ class WellnessChart extends StatelessWidget {
                     height: height,
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 2),
-                        height: h == null ? 4 : math.max(6, height * h / top),
-                        decoration: BoxDecoration(
-                          color: h == null ? gc.bgRaised2 : (h >= goal ? gc.sage : gc.info),
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                      ),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        if (nap > 0) ...[
+                          _bar(math.max(6, height * nap / top - (h == null ? 0 : 2)), color.withValues(alpha: 0.45)),
+                          if (h != null) const SizedBox(height: 2),
+                        ],
+                        if (h != null)
+                          _bar(math.max(6, height * night / top - (nap > 0 ? 4 : 0)), color)
+                        else if (nap == 0)
+                          _bar(4, gc.bgRaised2),
+                      ]),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -621,6 +647,12 @@ class WellnessChart extends StatelessWidget {
     });
   }
 }
+
+Widget _bar(double height, Color color) => Container(
+      margin: const EdgeInsets.symmetric(horizontal: 2),
+      height: height,
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5)),
+    );
 
 class HeavyDaysCard extends StatelessWidget {
   const HeavyDaysCard({super.key});
@@ -663,7 +695,7 @@ void showSleepSheet(BuildContext context, {SleepEntry? entry, DateTime? day, int
       keep: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => SleepSheet(entry: entry, day: day, quality: quality),
+      builder: (_) => SleepSheet(entry: entry ?? fit.sleepOn(day ?? todayDate()), day: day, quality: quality),
     );
 
 class SleepSheet extends StatefulWidget {
@@ -703,12 +735,8 @@ class _SleepSheetState extends State<SleepSheet> {
     super.dispose();
   }
 
-  DateTime get _wakeAt => DateTime(_day.year, _day.month, _day.day, _wake.hour, _wake.minute);
-
-  DateTime get _bedAt {
-    final same = DateTime(_day.year, _day.month, _day.day, _bed.hour, _bed.minute);
-    return same.isBefore(_wakeAt) ? same : shiftDays(_day, -1).add(Duration(hours: _bed.hour, minutes: _bed.minute));
-  }
+  DateTime get _wakeAt => sleepClock(_day, _bed, _wake).wake;
+  DateTime get _bedAt => sleepClock(_day, _bed, _wake).bed;
 
   Future<void> _pick(bool bed) async {
     final picked = await showTimePicker(
@@ -717,40 +745,41 @@ class _SleepSheetState extends State<SleepSheet> {
     setState(() => bed ? _bed = picked : _wake = picked);
   }
 
-  void _save() {
+  Future<void> _save() async {
+    final (:bed, :wake) = sleepClock(_day, _bed, _wake);
+    final page = Navigator.of(context).context;
+    final before = fit.allSleeps;
+    final clash = fit.clashesWith(bed, wake, except: widget.entry);
+    if (clash.isNotEmpty && !await askJoinSleep(context, bed, wake, clash)) return;
+    if (!mounted || !page.mounted) return;
     final ok = fit.saveSleep(
-        bed: _bedAt, wake: _wakeAt, quality: _quality, note: _note.text, tags: [..._tags], replacing: widget.entry);
+        bed: bed, wake: wake, quality: _quality, note: _note.text, tags: [..._tags], replacing: widget.entry);
     if (!ok) {
       showNotchToast(context, t.wellSleepBad, icon: PhosphorIconsRegular.warningCircle, accent: context.gc.warn);
       return;
     }
     HapticFeedback.mediumImpact();
+    if (clash.isNotEmpty) {
+      final mine = fit.allSleeps.where((e) => e.timed && e.bed == bed && e.wake == wake).first;
+      joinAndTell(page, before, mine, clash);
+    }
     Navigator.of(context).pop();
   }
 
-  Widget _time(GymColors gc, IconData icon, String label, TimeOfDay value, VoidCallback onTap) => Expanded(
-        child: Semantics(
-          button: true,
-          child: Pressable(
-            scale: 0.97,
-            onTap: onTap,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(icon, size: 19, color: gc.accent),
-                const SizedBox(height: 10),
-                Text(label, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
-                const SizedBox(height: 2),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(value.format(context), style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text)),
-                ),
-              ]),
-            ),
-          ),
-        ),
-      );
+  Widget _sum(GymColors gc) {
+    final now = daySleep(
+        main: SleepEntry(id: '', bed: _bedAt, wake: _wakeAt),
+        others: sleepsBeside(_day, widget.entry),
+        phone: fit.phoneSleepOn(_day));
+    final parts = sleepParts(now);
+    return Column(children: [
+      Text(hoursText(now.hours!), textAlign: TextAlign.center, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text)),
+      if (parts.isNotEmpty) ...[
+        const SizedBox(height: 2),
+        Text(parts, textAlign: TextAlign.center, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textSecondary, height: 1.35)),
+      ],
+    ]);
+  }
 
   @override
   Widget build(BuildContext context) => KeepTyped(watch: [_note], read: () => _note.text, onSave: _save, child: _form(context));
@@ -762,16 +791,14 @@ class _SleepSheetState extends State<SleepSheet> {
       SheetTitle(entry == null ? t.wellLogSleep : t.wellEditSleep, subtitle: t.longDate(_day)),
       const SizedBox(height: 16),
       Row(children: [
-        _time(gc, PhosphorIconsRegular.moon, t.wellBed, _bed, () => _pick(true)),
+        Expanded(child: SleepTimeBox(icon: PhosphorIconsRegular.moon, label: t.wellBed, value: _bed, onTap: () => _pick(true))),
         const SizedBox(width: 10),
-        _time(gc, PhosphorIconsRegular.sun, t.wellWake, _wake, () => _pick(false)),
+        Expanded(child: SleepTimeBox(icon: PhosphorIconsRegular.sun, label: t.wellWake, value: _wake, onTap: () => _pick(false))),
       ]),
       const SizedBox(height: 14),
-      Center(
-        child: Text(hoursText(_wakeAt.difference(_bedAt).inMinutes / 60),
-            style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text)),
-      ),
+      ListenableBuilder(listenable: fit, builder: (context, _) => _sum(context.gc)),
       const SizedBox(height: 14),
+      if (entry != null || fit.sleepHoursOn(_day) != null) ...[DayNaps(_day, except: entry), const SizedBox(height: 18)],
       Text(t.wellQuality, style: AppTheme.f(17, weight: FontWeight.w700, color: gc.text)),
       const SizedBox(height: 8),
       DayAnswers(
@@ -794,6 +821,14 @@ class _SleepSheetState extends State<SleepSheet> {
       ),
       const SizedBox(height: 18),
       PrimaryButton(label: t.wellSave, onTap: _save),
+      if (entry == null && fit.sleepHoursOn(_day) == null)
+        Center(
+          child: LinkButton(t.napOnly, color: gc.textSecondary, onTap: () {
+            final page = Navigator.of(context).context;
+            Navigator.of(context).pop();
+            showNapSheet(page, _day);
+          }),
+        ),
       if (entry != null) ...[
         const SizedBox(height: 8),
         PrimaryButton(

@@ -155,7 +155,7 @@ class ProgressReports extends ChangeNotifier {
       fit.sessions.lastOrNull?.date,
       fit.foodLog.length,
       fit.bodyweight.length,
-      fit.sleepLog.length,
+      Object.hashAll([for (final e in fit.allSleeps) (e.id, e.minutes)]),
       fit.moods.length,
       mayShowWeight,
       mayShowFood,

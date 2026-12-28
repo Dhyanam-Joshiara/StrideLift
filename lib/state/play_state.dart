@@ -106,7 +106,7 @@ mixin PlayState on ChallengeState, CareState, SorenessAskState, NextSetState, Pa
   MissionWeek? _weekNow(DateTime today) => missionWeeks.values.where((w) => w.holds(today)).firstOrNull;
 
   bool get _hasAnyLog =>
-      sessions.isNotEmpty || foodLog.isNotEmpty || waterLog.isNotEmpty || sleepLog.isNotEmpty || moods.isNotEmpty || checkins.isNotEmpty;
+      sessions.isNotEmpty || foodLog.isNotEmpty || waterLog.isNotEmpty || sleepLog.isNotEmpty || napLog.isNotEmpty || moods.isNotEmpty || checkins.isNotEmpty;
 
   bool _refreshMissions(DateTime today) {
     if (!gamification) return false;
