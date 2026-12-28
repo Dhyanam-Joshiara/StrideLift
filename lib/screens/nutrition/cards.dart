@@ -118,7 +118,7 @@ class _HeroCard extends StatelessWidget {
           if (fit.showEnergy) const SizedBox(height: 20),
           Row(children: macros),
         ],
-        FastLowerNote(day),
+        FastDayNote(day),
         _GapNote(fit.entriesOn(day), keys: fit.gapsOn(day), center: true),
       ]),
     );

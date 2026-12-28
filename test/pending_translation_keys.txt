@@ -4133,3 +4133,5 @@ helpFdQ
 helpFdA
 helpFdWords
 fdPlateAfter
+fdEkaOn
+fdPlateAsk

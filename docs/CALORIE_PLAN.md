@@ -115,6 +115,7 @@ After 14 days, with at least four weigh-ins over ten days, the real change is co
 - 100 to 199 apart: a suggestion of 100 kcal. 200 or more: 150 kcal.
 - If at least seven days are logged and the average is more than 10 percent (and 150 kcal) off the target in the direction that explains the difference, the target stays. Days under half the target count as not fully logged.
 - A suggestion to eat less never goes under the limits above.
+- With a [fasting day](FASTING_DAYS.md) in that time the app never suggests less. Those days count with what was really logged.
 - Nothing changes without a tap. After "Change it" or "Not now" the app waits another 14 days.
 - When health answers or weight no longer allow a cut, the app offers the amount that keeps weight steady right away.
 

@@ -139,8 +139,7 @@ class FastDays {
     weekly
       ..clear()
       ..addAll({
-        for (final e in map('week').entries)
-          if (int.tryParse('${e.key}') case final w? when w >= 1 && w <= 7) w: ?FastKind.of(e.value),
+        for (var w = 1; w <= 7; w++) w: ?FastKind.of(map('week')['$w']),
       });
     ekadashi = j['eka'] == true;
     ekadashiKind = FastKind.of(j['ekaKind']);

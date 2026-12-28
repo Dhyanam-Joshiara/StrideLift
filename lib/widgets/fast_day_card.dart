@@ -15,7 +15,6 @@ import 'glass.dart';
 import 'home_week.dart' show SmallPill;
 import 'liquid_notch.dart';
 import 'look/look_icon.dart';
-import 'look/look_kit.dart';
 import 'quiet_button.dart';
 import 'ui_kit.dart';
 
@@ -36,7 +35,9 @@ IconData fastKindIcon(FastKind kind) => switch (kind) {
 String fastAskTitle(FastPlan plan) => plan.why == FastWhy.ekadashi ? t.fdEkaToday : t.fdAsk;
 
 (String, String)? fastPlateWords(DateTime day) => switch (fit.fastOn(day)) {
-      null => null,
+      null => fit.fastAskOn(day) == null || dayOf(day) != todayDate()
+          ? null
+          : (fastAskTitle(fit.fastAskOn(day)!), t.fdPlateAsk),
       FastKind.fruits => (t.fdDayFruits, t.fdPlateFruits),
       final kind => (fastDayName(kind), fit.entriesOn(day).isEmpty ? t.fdPlateMeal : t.fdPlateAfter),
     };
@@ -143,7 +144,7 @@ Future<void> showFastDaySheet(BuildContext context, DateTime date) async {
   HapticFeedback.lightImpact();
   fit.setFastDay(day, kind);
   if (kind != null) fit.toldFastDays();
-  if (kind != null && timer) fit.startFast(at: last);
+  if (timer && kind != null && kind != FastKind.fruits) fit.startFast(at: last);
   _tell(context, day, kind, undo);
 }
 
@@ -228,7 +229,7 @@ List<Widget> _settings(BuildContext context) {
       ]),
     head(t.fdEka),
     OptionGroup([
-      OptionItem(t.fdEka,
+      OptionItem(t.fdEkaOn,
           icon: PhosphorIconsRegular.moon,
           detail: t.fdEkaHint,
           trailing: TinySwitch(on: f.ekadashi),
@@ -365,7 +366,7 @@ class _EkadashiRow extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       child: Row(children: [
         step(-1, PhosphorIconsBold.caretLeft, t.fdEarlier(fastDayText(x.day))),
         Expanded(
@@ -417,9 +418,10 @@ class FastDayRow extends StatelessWidget {
 }
 
 class FastDayAsk extends StatelessWidget {
-  const FastDayAsk({super.key, this.card = true});
+  const FastDayAsk({super.key, this.card = true, this.gap = EdgeInsets.zero});
 
   final bool card;
+  final EdgeInsets gap;
 
   static bool get shown => fit.fastAskOn(todayDate()) != null;
 
@@ -450,6 +452,7 @@ class FastDayAsk extends StatelessWidget {
     ]);
     if (!card) return Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: body);
     return Container(
+      margin: gap,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
       child: body,
@@ -457,53 +460,30 @@ class FastDayAsk extends StatelessWidget {
   }
 }
 
-class FastDayCard extends StatelessWidget {
-  const FastDayCard({super.key, required this.day, this.gap = const EdgeInsets.only(bottom: 12)});
+class FastDayNote extends StatelessWidget {
+  const FastDayNote(this.day, {super.key});
 
   final DateTime day;
-  final EdgeInsets gap;
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-        listenable: fit,
-        builder: (context, _) {
-          final gc = context.gc;
-          final kind = fit.fastOn(day);
-          if (kind == null) {
-            return dayOf(day) == todayDate() && FastDayAsk.shown
-                ? Padding(padding: gap, child: const FastDayAsk())
-                : const SizedBox.shrink();
-          }
-          final words = Row(children: [
-            LookIcon(kind.vrat ? LookIcons.leaf : LookIcons.bowl, size: 28),
-            const SizedBox(width: 12),
-            Expanded(child: Text(fastDayName(kind), style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.3))),
-          ]);
-          final change = SmallPill(t.fdChange, onTap: () => showFastDaySheet(context, day));
-          return Padding(
-            padding: gap,
-            child: Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
-              child: lookBig(context)
-                  ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [words, const SizedBox(height: 10), change])
-                  : Row(children: [Expanded(child: words), const SizedBox(width: 10), change]),
-            ),
-          );
-        },
-      );
-}
-
-class FastLowerNote extends StatelessWidget {
-  const FastLowerNote(this.day, {super.key, this.gap = const EdgeInsets.only(top: 9)});
-
-  final DateTime day;
-  final EdgeInsets gap;
-
-  @override
-  Widget build(BuildContext context) => fit.fastOn(day) == null
-      ? const SizedBox.shrink()
-      : Padding(padding: gap, child: Text(t.fdLower, style: _soft(context)));
+  Widget build(BuildContext context) {
+    if (fit.fastOn(day) == null) return const SizedBox.shrink();
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => showFastDaySheet(context, day),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Row(children: [
+            Expanded(child: Text(t.fdLower, style: _soft(context))),
+            const SizedBox(width: 10),
+            Text(t.fdChange, style: AppTheme.f(14, weight: FontWeight.w700, color: context.gc.accent)),
+          ]),
+        ),
+      ),
+    );
+  }
 }
 
 String? fastWithout(DateTime from, DateTime to) {

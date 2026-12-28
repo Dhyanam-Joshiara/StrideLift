@@ -38,6 +38,7 @@ The number is the average of the parts that are known.
 | Lighter: "One set less for each exercise" | 2 tired points | 35 to 54 |
 | As usual: "with the weights of last time" | 1 tired point, one sore muscle, an injury, a note about pain, sick in the last days, 14 days without lifting, or a pregnancy answer | 55 to 74 |
 | Good day | Nothing of that | 75 to 100 |
+| Fasting day: "Go lighter today, eat first if you train hard" | You said yes to a [fasting day](FASTING_DAYS.md) and the advice would be "Good day" | Stays as it is |
 
 The tired points are the ones of the weight hints, from the same code. If the sum would fall outside the range, the number is moved to its edge, and the page behind the card says so.
 
@@ -50,7 +51,7 @@ The tired points are the ones of the weight hints, from the same code. If the su
 | Tip | Button |
 |---|---|
 | Good day, as usual, light week | Starts the planned workout, sport or run. Without a plan it starts the suggested one |
-| Lighter | Starts the same workout with one set less for each exercise that has 3 or more, one weight step down (or 2 reps less when the step is bigger than 15%). It counts as an easy workout, so your next targets do not drop. **Train as usual** brings everything back until the first set is done |
+| Lighter, fasting day | Starts the same workout with one set less for each exercise that has 3 or more, one weight step down (or 2 reps less when the step is bigger than 15%). It counts as an easy workout, so your next targets do not drop. **Train as usual** brings everything back until the first set is done |
 | Sore muscles for today | Opens the page to pick other muscles |
 | Hurt | Opens the start page, so you choose what does not hurt |
 | Rest or a free day | Starts a walk |
@@ -148,7 +149,7 @@ All weights, points, ranges and limits here are round numbers of our own, not fr
 | Greeting | Good morning from 4, Hello from 12, Good evening from 18 o'clock. With your first name if you gave one |
 | Race card | The number is your next workout: everything in your history counts (lifts, runs, sports, typed in and imported ones), plus one. After today's workout it is the number you just reached. On a free or sick day there is no number |
 | This week | Blue line: lifting. Yellow line: runs and other sports. "1 of 3" counts the plan, or what you did plus what is still to come if that is more. A tap on the card opens the month, a tap on a day opens the day, holding a day marks it as off |
-| Next today | At most two open things, picked by the time of day. Only what you logged in the last 14 days, or everything in your first week. No meals during a fast, in Ramadan or after an eating disorder answer. No water with a heart or kidney answer |
+| Next today | At most two open things, picked by the time of day. Only what you logged in the last 14 days, or everything in your first week. No meals during a fast, on a fasting day, in Ramadan or after an eating disorder answer. No water with a heart or kidney answer |
 | "Poha and chai again?" | A meal with exactly the same foods on at least two of the last 7 days. **Add** logs it, with Undo |
 
 The rules are in `lib/models/home_day.dart`, `lib/widgets/home_bib.dart`, `home_week.dart` and `home_next.dart`, the tests in `test/home_look_test.dart`.

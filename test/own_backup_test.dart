@@ -131,6 +131,7 @@ const everything = <String, Object?>{
   'evening': {'remind': true, 'at': 1200, 'done': '2026-05-02'},
   'goalDates': {'lift': false, 'race': false, 'rival': 'best', 'run': {'k': 5.0, 's': 1740}, 'offerOff': '2026-05-02T00:00:00.000'},
   'cycle': {'on': true, 'quiet': true, 'len': 29, 'per': 4, 'life': [{'d': '2026-03-01', 'v': 'copper'}], 'periods': [{'d': '2026-04-01', 'e': '2026-04-05'}], 'days': [{'d': '2026-04-01', 'f': 2, 's': ['cramps'], 'n': 'x'}]},
+  'fastDays': {'days': {'2026-05-04': 'meal', '2026-05-13': 'no'}, 'week': {'1': 'meal'}, 'eka': true, 'ekaKind': 'fruit', 'later': true, 'moved': {'2026-07-10': 1}, 'spans': [{'id': 's1', 'from': '2026-10-11', 'to': '2026-10-20', 'kind': 'vrat'}], 'told': true, 'okFoods': {'a:potato': true}},
   'play': {'bend': ['2026-05-03'], 'levels': false, 'home': false, 'hides': 2, 'gift': 40, 'told': 3, 'since': '2026-05-01'},
   'circuits': [{'id': 'c1', 'n': 'Core', 's': [{'e': 'EIeI8Vf', 'w': 30, 'r': 10}], 'rn': 3, 'rr': 60}],
 };
