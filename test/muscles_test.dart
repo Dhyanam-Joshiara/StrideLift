@@ -19,7 +19,7 @@ void main() {
     });
 
     test('se cambian en un ejercicio de la app, se guardan y se pueden restablecer', () {
-      final ex = fit.allExercises.firstWhere((e) => e.secondary.length == 1 && e.primary == 'chest');
+      final ex = fit.allExercises.firstWhere((e) => e.secondary.length == 1 && e.primary == 'chest' && !e.secondary.contains('shoulders'));
       final before = [...ex.secondary];
       fit.setSecondary(ex.id, [...before, 'shoulders']);
       expect(fit.exerciseById(ex.id)!.secondary, containsAll([...before, 'shoulders']));
