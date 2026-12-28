@@ -142,7 +142,7 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
       }), look: LookIcons.bowl, value: fit.showEnergy
           ? (food.isEmpty && food.knows('k')
               ? null
-              : '${gapText(groupedInt(fit.energyOf(food.kcal)), food.kcal, !food.knows('k'))} ${fit.energyUnit}')
+              : '${gapText(groupedInt(fit.dayEnergy(day)), food.kcal, !food.knows('k'))} ${fit.energyUnit}')
           : (fit.entriesOn(day).isEmpty ? null : t.foodLoggedCount(fit.entriesOn(day).length))),
       LogTile(PhosphorIconsRegular.drop, sentenceCase(t.waterLabel),
           inSheet ? open(waterSheet) : () => addOneGlass(context, day),

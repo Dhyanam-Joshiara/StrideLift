@@ -11830,6 +11830,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get fdEkaToday => 'Ekadashi today';
 
   @override
+  String get fdBothToday => 'Ekadashi today, and your own fasting day';
+
+  @override
   String get fdTomorrow => 'Tomorrow is a fasting day';
 
   @override

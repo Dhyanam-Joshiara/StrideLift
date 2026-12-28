@@ -302,7 +302,8 @@ void main() {
       expect(rice.grams, 100);
       final e = fit.logFood(rice, servings: 1.5);
       expect(e.totalGrams, 150);
-      expect(fit.totalOn(DateTime.now()).kcal, closeTo(rice.macros.kcal * 1.5, 0.01));
+      expect(e.total.kcal, closeTo(rice.macros.kcal * 1.5, 0.01));
+      expect(fit.totalOn(DateTime.now()).kcal, (rice.macros.kcal * 1.5).round());
       expect(fit.foodById(rice.id)?.macros.kcal, rice.macros.kcal);
       expect(e.name, 'Arroz blanco');
     });

@@ -127,7 +127,7 @@ void main() {
     final foods = fit.entriesOn(todayDate());
     expect([for (final e in foods) fit.energyOf(e.total.kcal)], [205, 98, 92]);
     expect(fit.energySum(foods), 395);
-    expect(fit.energyOf(fit.totalOn(todayDate()).kcal), 396);
+    expect(fit.energyOf(fit.totalOn(todayDate()).kcal), 395);
     expect(fit.energyOfFoods(foods), contains('395'));
   });
 

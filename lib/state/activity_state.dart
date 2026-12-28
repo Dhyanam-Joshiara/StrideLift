@@ -28,6 +28,11 @@ const Map<String, double> kSportMets = {
   'aerobics': 7.3,
 };
 
+const kNoDistance = {
+  'football', 'basketball', 'volleyball', 'tennis', 'padel', 'badminton', 'squash', 'table-tennis', 'handball', 'rugby', 'boxing',
+  'martial-arts', 'climbing', 'dance', 'yoga', 'surya-namaskar', 'cricket', 'kabaddi', 'kho-kho', 'pilates', 'aerobics',
+};
+
 const kRopeMet = 8.8;
 
 bool ropeOnly(LoggedSession s) => s.exercises.length == 1 && s.exercises.single.id == 'jump-rope';

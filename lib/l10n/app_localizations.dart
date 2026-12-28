@@ -20024,6 +20024,12 @@ abstract class AppLocalizations {
   /// **'Ekadashi today'**
   String get fdEkaToday;
 
+  /// No description provided for @fdBothToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Ekadashi today, and your own fasting day'**
+  String get fdBothToday;
+
   /// No description provided for @fdTomorrow.
   ///
   /// In en, this message translates to:

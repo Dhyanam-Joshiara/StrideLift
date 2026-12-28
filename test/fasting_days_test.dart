@@ -467,7 +467,7 @@ void main() {
       }
       eat(day, 'a:banana', Meal.dinner);
       fit.setFastDay(day, FastKind.fruits);
-      expect(fit.fastsIn(ago(5), ago(1)), (days: 1, kcal: usual));
+      expect(fit.fastsIn(ago(5), ago(1)), (days: 1, energy: usual));
       expect(fastWithout(ago(5), ago(1)), 'Without 1 fasting day: ${fit.energyText(usual)} a day');
       final r = fit.rangeReport(ago(5), ago(1));
       final text = '${[for (final b in reportBlocks(r, ReportKind.nutrition)) if (b is RepGroup) b.lines.join() else if (b is RepDay) b.subtitle]}';
@@ -684,7 +684,7 @@ void main() {
         await tester.dragUntilVisible(find.text(t.fdNotToday), find.byType(Scrollable).first, const Offset(0, -120));
         await tester.ensureVisible(find.text(t.fdYes));
         await tester.pump();
-        expect(find.text(t.fdEkaToday), findsOneWidget);
+        expect(find.text(t.fdBothToday), findsOneWidget);
         await tester.tap(find.text(t.fdYes), warnIfMissed: false);
         await settle(tester);
         expect(fit.fastOn(today), FastKind.meal);

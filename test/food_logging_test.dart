@@ -74,7 +74,7 @@ void main() {
       for (final k in kNumberKeys) {
         expect(e.total.valueOf(k), closeTo(want.valueOf(k), 0.001), reason: k);
       }
-      expect(fit.totalOn(todayDate()).kcal, closeTo(want.kcal, 0.001));
+      expect(fit.totalOn(todayDate()).kcal, closeTo(want.kcal, 0.51));
       expect(NutritionState.hcFoodRecord(e)['kcal'], closeTo(want.kcal, 0.01));
     });
 
@@ -440,6 +440,25 @@ void main() {
       await tap(tester, find.text('Banana'));
       await tap(tester, log);
       expect(fit.foodLog.single.name, 'Banana');
+      await close(tester);
+    });
+
+    testWidgets('Food and Home say the same number for the day', (tester) async {
+      fit.foodLog.addAll([
+        for (final (i, kcal) in [100.5, 200.5, 90.5].indexed)
+          FoodEntry(id: 'x$i', at: todayDate().add(Duration(hours: 9 + i)), meal: Meal.lunch, name: 'Food $i', per: Macros(kcal: kcal)),
+      ]);
+      expect(fit.dayEnergy(todayDate()), 393);
+      expect(fit.energyOf(fit.totalOn(todayDate()).kcal), 393);
+      fit.setUseKj(true);
+      expect(fit.energyOf(fit.totalOn(todayDate()).kcal), fit.dayEnergy(todayDate()));
+      fit.setUseKj(false);
+      await open(tester);
+      expect(find.textContaining('393'), findsWidgets);
+      expect(find.textContaining('392'), findsNothing);
+      fit.goHome();
+      await settle(tester);
+      expect(find.textContaining('392', skipOffstage: false), findsNothing);
       await close(tester);
     });
 

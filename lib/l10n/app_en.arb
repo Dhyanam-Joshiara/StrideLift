@@ -3954,6 +3954,7 @@
   "fdYesSaid": "Yes, {kind}",
   "@fdYesSaid": {"placeholders": {"kind": {"type": "String"}}},
   "fdEkaToday": "Ekadashi today",
+  "fdBothToday": "Ekadashi today, and your own fasting day",
   "fdTomorrow": "Tomorrow is a fasting day",
   "fdTomorrowEka": "Tomorrow is Ekadashi",
   "fdFirst": "On a fasting day the app does not ask about missing meals, and your other days keep their normal goal. Water is good all day.",

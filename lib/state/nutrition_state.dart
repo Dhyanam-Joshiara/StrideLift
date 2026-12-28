@@ -464,7 +464,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
     return [...?index[_dayKey(day)]];
   }
 
-  Macros totalOn(DateTime day) => entriesOn(day).fold(Macros.zero, (s, e) => s + e.total);
+  Macros totalOn(DateTime day) {
+    final foods = entriesOn(day);
+    final total = foods.fold(Macros.zero, (s, e) => s + e.total);
+    return total + Macros(kcal: kcalFromShown(energySum(foods).toDouble()) - total.kcal);
+  }
 
   ({double kcal, double protein}) leftAfter(Macros adding, {Macros replacing = Macros.zero}) {
     final day = nutritionDay;
@@ -1152,6 +1156,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   }
 
   int energySum(Iterable<FoodEntry> foods) => foods.fold(0, (s, e) => s + energyOf(e.total.kcal));
+
+  int dayEnergy(DateTime day) => energySum(entriesOn(day));
 
   String gramsOf(Macros m, String key) => gapText('${m.valueOf(key).round()}', m.valueOf(key), !m.knows(key));
 

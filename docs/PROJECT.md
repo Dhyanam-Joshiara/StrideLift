@@ -86,6 +86,20 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | E | One name for the upper back | Done |
 | F | "Fasting today": one meal on Mondays, one meal or fruits and fasting food on Ekadashi | Done, see [FASTING_DAYS.md](FASTING_DAYS.md) |
 
+**Two test users, 28 December 2026.** Vikram (gym, badminton, fasting on Mondays and Ekadashi) and Sunita (beginner, small phone, very large text, night shifts). The approved points worked for both. Fixed from their notes:
+
+- The search closed the keyboard after the first letter when food was on the plate or the text was very large
+- "Your usual lunch?" repeated a one-time change instead of the saved meal
+- The example sentence could be logged by accident
+- A kept plate showed grams instead of pieces after a restart
+- The first weight stayed at 20 kg after a lighter bar was picked
+- The day's calories could differ by 1 between Food, Home and reports. A day is now everywhere the sum of its rounded lines
+- "Best 40 kg" was an estimate and did not say so
+- Fasting days were hard to find for a new person: now also in Settings, with fasting foods offered in the food window
+- Badminton asked for a distance
+
+Taps: first typed meal 3, the same meal again 1 to 3, a saved meal with one roti less 4.
+
 ## Version 1.10.0: published
 
 Final commit of the code: `e29cc6ef`. 3,282 tests passed on 25 December 2026. The signed files are version codes 132 and 131. Published by the owner on 25 December 2026. Both files and `update.json` were downloaded again and checked: right key, right version, matching checksums.
@@ -270,6 +284,7 @@ Found, but not decided or not solved yet.
 | O58 | Limit | Ekadashi: 1 of 396 dates between 2025 and 2040 differs from a second program (November 2028, almost exactly at sunrise). Calendars of families can differ by a day, so dates can be moved | 1.11.0 |
 | O59 | Limit | The steps of the renamed exercises are new in English only. The hidden languages keep the old ones | 1.11.0 |
 | O60 | Limit | The watch always types the whole weight, bar included | 1.11.0 |
+| O61 | Limit | Saving foods as one meal can change the total by 1 kcal: every total is the sum of the rounded lines, and a meal is one line | 1.11.0 |
 | O50 | Change | After a wrong tap on "Pregnancy" the goal weight must be set again | 1.10.0 |
 | O51 | Change | The first tip covers much of a very small screen | 1.10.0 |
 | O54 | Not checked | Not repeated in the second check: a few low ones from Kabir, Dev and Priya. See the testers' notes | 1.10.0 |

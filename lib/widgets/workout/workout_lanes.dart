@@ -647,7 +647,7 @@ class _SetEditor extends StatelessWidget {
     void bump(int d) => fit.bumpSessionReps(exIdx, j, d);
     void save(int v) => fit.setSessionReps(exIdx, j, v);
     return switch (mode) {
-      'cardio' => [distance, time],
+      'cardio' => [if (!kNoDistance.contains(id) || (st.km ?? 0) > 0) distance, time],
       'time' => [time, if (!only) weight],
       _ => [
           if (fit.sidedRepsIn(ex)) ...[

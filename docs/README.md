@@ -8,6 +8,8 @@
 | [`FRIENDS_SETUP.md`](FRIENDS_SETUP.md) | Turning on friends, groups and chat with a free Firebase project |
 | [`BARCODES.md`](BARCODES.md) | Scanning food packs: what is sent, where the numbers come from |
 | [`CALORIE_PLAN.md`](CALORIE_PLAN.md) | How My plan works out calories, its safety limits and sources |
+| [`FOOD_LOGGING.md`](FOOD_LOGGING.md) | How food is added, and what happens when a saved meal is changed |
+| [`BAR_WEIGHT.md`](BAR_WEIGHT.md) | How the bar counts, usual bar weights, and old sets without the bar |
 | [`FASTING_DAYS.md`](FASTING_DAYS.md) | Fasting days, how Ekadashi is worked out, and what is safe |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
 | [`AUTO_PAUSE.md`](AUTO_PAUSE.md) | When a run pauses by itself, with the numbers |

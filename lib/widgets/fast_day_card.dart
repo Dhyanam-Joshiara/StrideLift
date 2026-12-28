@@ -436,7 +436,7 @@ class FastDayAsk extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(t.fdEkaToday, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.25)),
+            Text(plan.fixed == null ? t.fdEkaToday : t.fdBothToday, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.25)),
             Text(kind, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
           ]),
         ),
@@ -487,7 +487,7 @@ class FastDayNote extends StatelessWidget {
 String? fastWithout(DateTime from, DateTime to) {
   if (!fit.showEnergy) return null;
   final r = fit.fastsIn(from, to);
-  return r.days == 0 || r.kcal == null ? null : t.fdWithout(r.days, fit.energyText(r.kcal!));
+  return r.days == 0 || r.energy == null ? null : t.fdWithout(r.days, ltr('${r.energy} ${fit.energyUnit}'));
 }
 
 class FastFoodMark extends StatelessWidget {

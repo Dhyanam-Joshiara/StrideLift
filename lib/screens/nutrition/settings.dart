@@ -221,7 +221,7 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
           sentenceCase(t.kcalLabel),
           gc.accent,
           ValueLineChart(
-            values: [for (final d in days) open(d) || !fit.totalOn(d).knows('k') ? null : fit.energyOf(fit.totalOn(d).kcal).toDouble()],
+            values: [for (final d in days) open(d) || !fit.totalOn(d).knows('k') ? null : fit.dayEnergy(d).toDouble()],
             labels: labels,
             format: (v) => '${v.round()}',
             color: gc.accent,

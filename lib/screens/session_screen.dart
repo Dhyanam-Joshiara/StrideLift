@@ -707,7 +707,7 @@ class SessionScreen extends StatelessWidget {
                     Navigator.pop(sheet);
                     fit.setExerciseUnits(ex.id, fit.isLbFor(ex.id) ? 'kg' : 'lb');
                   }),
-                if (mode == 'cardio')
+                if (mode == 'cardio' && !kNoDistance.contains(ex.id))
                   OptionItem(t.exerciseUnitSwitch(fit.isMiFor(ex.id) ? 'km' : 'mi'),
                       icon: PhosphorIconsRegular.ruler, onTap: () {
                     Navigator.pop(sheet);

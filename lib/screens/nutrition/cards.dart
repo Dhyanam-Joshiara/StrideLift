@@ -11,8 +11,8 @@ class _HeroCard extends StatelessWidget {
     final goals = fit.goalsFor(day);
     final burned = fit.burnedOn(day);
     final budget = fit.kcalBudgetOn(day);
-    final left = fit.energyOf(budget) - fit.energyOf(total.kcal);
-    final eaten = gapText('${fit.energyOf(total.kcal)}', total.kcal, !total.knows('k'));
+    final left = fit.energyOf(budget) - fit.dayEnergy(day);
+    final eaten = gapText('${fit.dayEnergy(day)}', total.kcal, !total.knows('k'));
     final known = fit.showFoodGoals;
     Widget side(IconData icon, Color color, String value, String label) => Expanded(
           child: Column(children: [
@@ -2222,7 +2222,7 @@ class _WeekTile extends StatelessWidget {
                 for (final d in days)
                   d.isAfter(today) || fit.entriesOn(d).isEmpty || !fit.totalOn(d).knows('k')
                       ? null
-                      : fit.energyOf(fit.totalOn(d).kcal).toDouble(),
+                      : fit.dayEnergy(d).toDouble(),
               ],
               labels: [for (final d in days) t.weekdayInitial(d.weekday)],
               format: (v) => '${v.round()}',

@@ -1023,6 +1023,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
     return [
       if (_plate.isEmpty && fit.lineUses < 2)
         _LineOffer(onTap: _focus.requestFocus),
+      if (_plate.isEmpty && ideas.isNotEmpty) ...[_section(gc, t.plateFastFoods), _tiles(ideas)],
       if (meals.isNotEmpty) ...[
         _section(gc, t.savedMeals),
         for (final r in _all ? meals : meals.take(few)) _recipeRow(r),
@@ -1036,7 +1037,6 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
           ),
       ],
       if (often) ...[_section(gc, t.plateOften), _oftenGrid()],
-      if (_plate.isEmpty && ideas.isNotEmpty) ...[_section(gc, t.plateFastFoods), _tiles(ideas)],
       if (!often && meals.isEmpty && _plate.isEmpty && fit.lineUses > 1)
         Padding(
           padding: const EdgeInsets.only(top: 10),

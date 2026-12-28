@@ -200,21 +200,20 @@ mixin FastDayState on CareState {
     _fastDaysChanged();
   }
 
-  ({int days, int? kcal}) fastsIn(DateTime from, DateTime to) {
+  ({int days, int? energy}) fastsIn(DateTime from, DateTime to) {
     var fasts = 0, n = 0;
-    var sum = 0.0;
+    var sum = 0;
     for (var d = dayOf(from); !d.isAfter(to); d = shiftDays(d, 1)) {
       if (fastOn(d) != null) {
         if (!d.isAfter(todayDate())) fasts++;
         continue;
       }
       if (entriesOn(d).isEmpty) continue;
-      final total = totalOn(d);
-      if (!total.knows('k')) continue;
+      if (!totalOn(d).knows('k')) continue;
       n++;
-      sum += total.kcal;
+      sum += dayEnergy(d);
     }
-    return (days: fasts, kcal: n == 0 ? null : (sum / n).round());
+    return (days: fasts, energy: n == 0 ? null : (sum / n).round());
   }
 
   List<({DateTime at, FastPlan plan})> fastNotes(DateTime now) {
