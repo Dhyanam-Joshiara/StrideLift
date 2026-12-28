@@ -150,7 +150,7 @@ mixed-veg-soup | Mixed Vegetable Soup | मिक्स वेज सूप | bo
 khakhra | Khakhra | खाखरा | unit | 20 | 21 | flat:d9b06a:1 | whole-grain-wheat-flour:20 vegetable-oil:2.5 cumin:0.3 salt:0.4
 fafda | Fafda | फाफड़ा | unit | 12 | 128 | strips:e8b23a | chickpea-flour:100 vegetable-oil:30 ajwain:1 black-pepper:1 salt:2.5
 dahi-vada | Dahi Vada | दही वड़ा | unit | 130 | 130 | bowl:fbf8ee:d9a457,d9a457 | =medu-vada:40 plain-yogurt:70 sugar:3 tamarind:4 cumin:0.5 salt:0.6
-veg-chowmein | Veg Chowmein | वेज चाउमीन | bowl | 150 | 300 | snack:e8c060 | udon-noodles:60 cabbage:50 carrot:30 green-bell-pepper:25 onion:30 spring-onion:10 vegetable-oil:14 soy-sauce:12 salt:1.5
+veg-chowmein | Veg Chowmein | वेज चाउमीन | bowl | 220 | 300 | snack:e8c060 | udon-noodles:60 cabbage:50 carrot:30 green-bell-pepper:25 onion:30 spring-onion:10 vegetable-oil:14 soy-sauce:12 salt:1.5
 veg-spring-roll | Veg Spring Roll | वेज स्प्रिंग रोल | unit | 55 | 55 | dosa:d9a045:7fae47 | flour:18 cabbage:25 carrot:10 onion:6 spring-onion:4 vegetable-oil:7 soy-sauce:2 salt:0.4
 veg-manchurian-dry | Veg Manchurian (Dry) | ड्राई वेज मंचूरियन | bowl | 120 | 200 | balls:9a4a1c | cabbage:100 carrot:40 spring-onion:15 flour:20 cornstarch:20 vegetable-oil:24 soy-sauce:14 ketchup:20 garlic:6 ginger-root:5 salt:1
 veg-manchurian-gravy | Veg Manchurian Gravy | वेज मंचूरियन ग्रेवी | bowl | 150 | 380 | bowl:7c3a18:b5632a,b5632a | =veg-manchurian-dry:200 onion:20 cornstarch:10 soy-sauce:8 vegetable-oil:5

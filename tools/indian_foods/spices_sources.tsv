@@ -36,7 +36,7 @@ a:tandoori-masala	Tandoori Masala	Calculated from a typical recipe: cayenne-pepp
 a:all-purpose-masala	All Purpose Curry Masala	Calculated from a typical recipe: coriander-powder:38 cumin:15 cayenne-pepper:12 turmeric:8 salt:8 fennel-seeds:7 amchur:6 black-pepper:3 cinnamon:3 = 100 g
 a:pani-puri-masala	Pani Puri Masala	Calculated from a typical recipe: cumin:30 amchur:25 black-salt:22 fresh-mint:8 salt:5 black-pepper:5 cayenne-pepper:5 = 100 g
 a:tea-masala	Tea Masala	Calculated from a typical recipe: ground-ginger:40 green-cardamom:30 black-pepper:15 cinnamon:10 whole-cloves:5 = 100 g
-a:jaggery	Jaggery	IFCT 2017 I001 jaggery, cane, as quoted by nnwa.in and beyourowncoach.in; sodium not listed
+a:jaggery	Jaggery	IFCT 2017 I001 jaggery, cane, as quoted by nnwa.in and beyourowncoach.in; its carbohydrate is counted as sugar, because jaggery is boiled-down cane juice; sodium not listed
 a:rice-flour	Rice Flour	USDA SR28 20061 RICE FLR,WHITE,UNENR
 a:flattened-rice	Poha (Flattened Rice), uncooked	IFCT 2017 A011 rice flakes, as quoted by nnwa.in and nyus.in; sodium not listed
 a:mustard-oil	Mustard Oil	USDA SR28 04583 OIL,MUSTARD

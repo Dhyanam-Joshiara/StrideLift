@@ -60,7 +60,7 @@ SR = {
 OTHER = {
     'pmc-singhara': (347, 4.18, 81.25, 0.52, 0, 0, 0, 'Water chestnut flour, Table 1 of PMC5223262; energy from protein, carbohydrate and fat; dietary fibre, sugar and sodium not listed'),
     'pmc-samak': (339, 10.5, 72.3, 3.7, 12.6, 0, 0, 'Barnyard millet grain, PMC10497464: protein, fat and dietary fibre as stated, carbohydrate by difference from its moisture 8.7, ash about 4.8; sugar not listed'),
-    'ifct-jaggery': (354, 1.85, 84.87, 0.16, 0, 0, 0, 'IFCT 2017 I001 jaggery, cane, as quoted by nnwa.in and beyourowncoach.in; sodium not listed'),
+    'ifct-jaggery': (354, 1.85, 84.87, 0.16, 0, 84, 0, 'IFCT 2017 I001 jaggery, cane, as quoted by nnwa.in and beyourowncoach.in; its carbohydrate is counted as sugar, because jaggery is boiled-down cane juice; sodium not listed'),
     'ifct-poha': (354, 7.44, 80.21, 1.14, 3.46, 0, 0, 'IFCT 2017 A011 rice flakes, as quoted by nnwa.in and nyus.in; sodium not listed'),
     'ifct-chana-dal': (329, 21.55, 61.87, 5.31, 15.15, 0, 0, 'IFCT 2017 B001 Bengal gram dal, as quoted by organicmandya.com and nyus.in; sodium not listed'),
     'ifct-curry-leaves': (64, 7.41, 21.34, 1.06, 16.83, 0, 0, 'IFCT 2017 curry leaves, as quoted by nnwa.in and cowberry.com; sodium not listed'),
