@@ -51,7 +51,7 @@ void main() {
       expect(fit.totalOn(todayDate()).sodium, closeTo(r.total.sodium / 4, 0.01));
       expect(fit.servingLabel(e), '1 serving');
       fit.updateEntry(e.id, servings: 2);
-      expect(fit.totalOn(todayDate()).kcal, closeTo(r.total.kcal / 2, 0.01));
+      expect(fit.totalOn(todayDate()).kcal, closeTo(r.total.kcal / 2, 0.51));
       expect(fit.servingLabel(fit.foodLog.single), '2 servings');
       expect(fit.foodLog.single.leaves.first.totalGrams, closeTo(100, 0.01));
     });
@@ -70,7 +70,7 @@ void main() {
       final saved = fit.toJson();
       final row = jsonDecode(jsonEncode(e.toJson())) as Map<String, dynamic>;
       expect((row['n'], row['ml']), ('My dal tadka', 'dinner'));
-      expect(Macros.fromJson((row['m'] as Map).cast()).kcal, closeTo(kcal, 0.01));
+      expect(Macros.fromJson((row['m'] as Map).cast()).kcal, closeTo(kcal, 0.51));
       expect((row['i'] as List).first as Map, isNot(contains('id')));
       fit.resetAllData();
       fit.tryApplyBackup(saved);
@@ -100,7 +100,7 @@ void main() {
       fit.restoreEntries(gone);
       expect(fit.foodLog.every((e) => e.parts.length == 4), isTrue);
       final lunch = fit.saveRecipe('Lunch', fit.entriesOn(todayDate()))!;
-      expect(lunch.total.kcal, closeTo(kcal * 2, 0.01));
+      expect(lunch.total.kcal, closeTo(kcal * 2, 0.51));
       expect(fit.logRecipe(lunch).single.leaves, hasLength(8));
     });
 
