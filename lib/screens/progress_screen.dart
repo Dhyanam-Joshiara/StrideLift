@@ -62,6 +62,7 @@ import '../widgets/strength_level_card.dart';
 import '../widgets/tour_target.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
+import '../widgets/workout/bar_words.dart';
 import '../widgets/workout/set_words.dart' show setNoteText;
 import 'nutrition_screen.dart' show InsightCard;
 import 'session_photos.dart';
@@ -3205,7 +3206,8 @@ void showEditLoggedSheet(BuildContext context, LoggedSession s, LoggedExercise e
                   const SizedBox(height: 18),
                   Text(t.catalogName(e.id, e.name), style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
                   const SizedBox(height: 4),
-                  Text(t.editEntryHint, style: AppTheme.s(12, color: gc.textSecondary)),
+                  Text([t.editEntryHint, if (planBarLine(e.id) case final line?) '$line.'.replaceAll('..', '.')].join(' '),
+                      style: AppTheme.s(12, color: gc.textSecondary)),
                   const SizedBox(height: 16),
                   for (int i = 0; i < e.sets.length; i++) ...[
                     _editSetRow(gc, s, e, i, repsOnly),
@@ -3355,6 +3357,7 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
   final set = e.sets[i];
   final distance = fit.loggedDistance(e);
   final timed = !distance && fit.loggedTimed(e);
+  final plated = fit.showsPlates(e.id, set.weight);
   Widget cell(String label, String value, VoidCallback onDec, VoidCallback onInc,
           {double minWidth = 30, Future<void> Function(BuildContext)? edit}) =>
       Expanded(
@@ -3441,14 +3444,15 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
               if (v != null) fit.setLoggedReps(e, i, v.round());
             }),
           if (!repsOnly && (!timed || set.weight > 0))
-            cell(t.weightCol(fit.units.toUpperCase()), fmt((fit.toDisplayWeight(set.weight) * 100).round() / 100),
-                () => fit.bumpLoggedWeight(e, i, -1),
+            cell(plated ? t.barPlatesCol(fit.units.toUpperCase()) : t.weightCol(fit.units.toUpperCase()),
+                fmt((fit.toDisplayWeight(fit.typedKg(e.id, set.weight)) * 100).round() / 100),
+                () => plated ? fit.setLoggedWeight(e, i, fit.lessKg(e.id, set.weight)) : fit.bumpLoggedWeight(e, i, -1),
                 () => fit.bumpLoggedWeight(e, i, 1),
                 minWidth: 34, edit: (ctx) async {
-              final shown = (fit.toDisplayWeight(set.weight) * 100).round() / 100;
+              final shown = (fit.toDisplayWeight(fit.typedKg(e.id, set.weight)) * 100).round() / 100;
               final v = await askNumber(ctx,
-                  title: t.weightCol(fit.units.toUpperCase()), initial: fmt(shown), decimal: true);
-              if (v != null) fit.setLoggedWeightShown(e, i, v);
+                  title: plated ? t.barPlatesCol(fit.units.toUpperCase()) : t.weightCol(fit.units.toUpperCase()), initial: fmt(shown), decimal: true);
+              if (v != null) fit.setLoggedWeight(e, i, fit.wholeKg(e.id, fit.fromDisplayWeight(v), plates: plated));
             }),
         ],
         Semantics(
@@ -3494,12 +3498,15 @@ Widget _editSetRow(GymColors gc, LoggedSession s, LoggedExercise e, int i, bool 
               final v = await askNumber(ctx, title: t.repsCol, initial: '${set.parts[p].reps}', decimal: false);
               if (v != null) fit.setLoggedPart(e, i, p, reps: v.round());
             }),
-            cell(t.weightCol(fit.units.toUpperCase()), fit.weightValue(set.parts[p].weight),
-                () => fit.bumpLoggedPartWeight(e, i, p, -1), () => fit.bumpLoggedPartWeight(e, i, p, 1),
+            cell(plated ? t.barPlatesCol(fit.units.toUpperCase()) : t.weightCol(fit.units.toUpperCase()),
+                fit.weightValue(plated ? fit.typedKg(e.id, set.parts[p].weight) : set.parts[p].weight),
+                () => plated ? fit.setLoggedPart(e, i, p, kg: fit.lessKg(e.id, set.parts[p].weight)) : fit.bumpLoggedPartWeight(e, i, p, -1), () => fit.bumpLoggedPartWeight(e, i, p, 1),
                 minWidth: 34, edit: (ctx) async {
               final v = await askNumber(ctx,
-                  title: t.weightCol(fit.units.toUpperCase()), initial: fit.weightValue(set.parts[p].weight), decimal: true);
-              if (v != null) fit.setLoggedPart(e, i, p, kg: fit.fromDisplayWeight(v));
+                  title: plated ? t.barPlatesCol(fit.units.toUpperCase()) : t.weightCol(fit.units.toUpperCase()),
+                  initial: fit.weightValue(plated ? fit.typedKg(e.id, set.parts[p].weight) : set.parts[p].weight),
+                  decimal: true);
+              if (v != null) fit.setLoggedPart(e, i, p, kg: fit.wholeKg(e.id, fit.fromDisplayWeight(v), plates: plated));
             }),
             Semantics(
               button: true,

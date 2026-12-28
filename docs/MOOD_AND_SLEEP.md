@@ -1,6 +1,6 @@
 # Mood and sleep: what the app asks on each step
 
-You pick one of five faces. Each face then asks its own question, with its own answers. You can pick none, one or many. The rules are in `lib/models/wellness.dart`, the page parts in `lib/widgets/day_answers.dart`, the big face in `lib/widgets/day_head.dart`, the colours in `lib/theme/mood_scale.dart`, the tests in `test/lifestyle_mood_test.dart`.
+You pick one of five faces. Each face then asks its own question, with its own answers. You can pick none, one or many. The rules are in `lib/models/wellness.dart`, the page parts in `lib/widgets/day_answers.dart`, the big face in `lib/widgets/day_head.dart`, the colours in `lib/theme/mood_scale.dart`, the tests in `test/lifestyle_mood_test.dart`. Naps and their rule are [below](#naps-and-a-second-sleep).
 
 ## What the page asks first
 
@@ -42,6 +42,34 @@ Only under **More**: Snoring, Pain or unwell, Child was awake.
 Before a face is chosen for a night, the app asks "Anything about the night?" with the answers of step 3.
 
 **More** shows all other answers and lets you add your own word (up to 24 letters).
+
+## Naps and a second sleep
+
+After the night is logged, the sleep window and Sleep & mood have one button: **Add a nap**. 20 min, 30 min, 1 h and 1 h 30 are one tap. **Own time** takes both clocks, also for a second long sleep after a shift. If you only had a nap, the link is at the bottom of the empty sleep window. A tap on a nap changes or removes it, with Undo.
+
+The rule is in one file, `lib/models/day_sleep.dart`, with tests in `test/naps_test.dart`:
+
+1. A sleep belongs to the day you wake up.
+2. The **main sleep** is the longest one you logged as sleep. If two are equally long, the first. Under 3 hours, what you add is a nap and never the main sleep. What you logged with "How did you sleep?" is a sleep, however short.
+3. **Your sleep of the day is the main sleep plus everything else.** 4h 30m in the morning and 3h 30m in the evening are 8 hours.
+4. The same minute never counts twice. If new times overlap a sleep you logged, the app asks: change the times, or make it one sleep.
+5. **A nap alone is not a night.** The night then stays unknown, and unknown is not bad. The app does not say "slept 1 hour, go easy".
+
+| Uses the whole day | Uses only the main sleep |
+|---|---|
+| Hours you see, average, sleep missed, [ready score](READY.md), [weight hints](WEIGHT_HINTS.md), What works for you, missions, own challenge, reports, lifestyle comparisons | Usual bedtime and how regular it is, the bedtime reminder, the medals for nights, "How did you sleep?" and its answers |
+
+Why: your body gets the hours of the whole day, so advice about training looks at all of them. A bedtime or a medal for 30 nights is about nights. A nap at 3 pm would make a regular sleeper look irregular, and naps could be tapped in for a medal.
+
+If a second sleep is longer than the first, it becomes the main one. The first keeps its face and answers and is still in the list.
+
+In the 14 days a nap is the lighter part on top of the bar. In the list it is a small line below the night.
+
+**From your phone or watch (Health Connect).** Pieces less than an hour apart are one night, the time awake between them is not counted. The longest block of 3 hours or more is the night, the others are naps. If the longest is shorter than 3 hours, there was only a nap. What you typed always wins: a typed night replaces the night of the phone, a typed nap replaces its naps. A nap only the phone knows is added to a typed night if the times do not overlap. A second long sleep only the phone knows is not added to a typed night, because the typed times may just be a little off.
+
+**Older app versions** show the main sleep and leave out naps. 3 hours, 1 hour and the four nap lengths are our own round numbers.
+
+**"Day starts" still ends at 6 am.** Sleep does not need it: a sleep from 8 am to 2 pm already belongs to one day. We tried 10 am, and it broke things: workouts done at 7 am moved to the day before, also in the past (three weeks with 3, 3, 3 workouts became 1, 3, 3, 2, so a streak can break), and a reminder for 8 am came one day late.
 
 ## Changing the face
 
@@ -93,7 +121,7 @@ The disc against its card is 5.0 to 11.5 in dark. In light it is only 1.4 to 3.3
 
 ## Removing
 
-A mood can be removed on Sleep & mood and in the sheet of any day. A night can be deleted in its sheet. Both offer Undo.
+A mood can be removed on Sleep & mood and in the sheet of any day. A night or a nap can be deleted in its sheet. All offer Undo.
 
 ## Sources
 

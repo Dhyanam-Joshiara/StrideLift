@@ -417,10 +417,11 @@ void main() {
       expect(fit.fastFoodUnusual('a:roti'), isFalse);
     });
 
-    test('a mark from the food list wins', () {
-      vratMarks['a:carrot'] = false;
-      addTearDown(vratMarks.clear);
-      expect(fit.vratFitOf('a:carrot'), VratFit.unusual);
+    test('own foods by their words, own dishes by what is in them', () {
+      expect(vratFit('own', 'Paneer sandwich'), VratFit.unusual);
+      expect(vratFit('own', 'Banana shake'), VratFit.usual);
+      expect(vratFit('own', 'Grandma special'), VratFit.open);
+      expect(fit.vratFitOf('own', name: 'Hilsa', cat: FoodCat.fish), VratFit.unusual);
     });
   });
 

@@ -22,6 +22,8 @@ Shown at the top of Home until you have trained that day. When the advice is not
 
 The number is the average of the parts that are known.
 
+**Naps count.** The hours are your main sleep plus naps of that day. A nap without a night leaves sleep unknown. The rating is the one of the main sleep ([rule](MOOD_AND_SLEEP.md#naps-and-a-second-sleep)).
+
 **Your usual sleep** is the middle of your nights 3 to 30 days ago, as in the [weight hints](WEIGHT_HINTS.md). Until 5 nights are known it is 7 hours, and the app does not call that your usual. A person who always sleeps 5h 40m is not marked down for it.
 
 **A hard day** has lifting, a run, or a sport as hard as badminton or harder. Walks and yoga do not count.

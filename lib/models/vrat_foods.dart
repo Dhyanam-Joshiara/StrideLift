@@ -1,3 +1,6 @@
+import '../catalog/fasting_foods.dart';
+import 'nutrition.dart' show kDishPrefix, kLibraryPrefix;
+
 enum VratFit { usual, unusual, open }
 
 const kVratAlways = {
@@ -31,19 +34,12 @@ const kVratAvoided = {
   'beer', 'wine', 'rum', 'vodka', 'gin', 'whiskey', 'brandy',
 };
 
-const kVratUsualIds = <String>{'a:almond-flour', 'a:desiccated-coconut', 'a:almond-butter', 'a:peanut-butter', 'a:mixed-nuts'};
-
-const kVratUnusualIds = <String>{'a:trail-mix', 'a:soy-milk', 'a:oat-milk'};
-
-final Map<String, bool> vratMarks = {};
-
 final _words = RegExp(r'[^a-z]+');
 
 VratFit vratFit(String id, String name) {
-  final mark = vratMarks[id];
-  if (mark != null) return mark ? VratFit.usual : VratFit.unusual;
-  if (kVratUsualIds.contains(id)) return VratFit.usual;
-  if (kVratUnusualIds.contains(id)) return VratFit.unusual;
+  if (isFastingFood(id)) return VratFit.usual;
+  if (notOnFast(id)) return VratFit.unusual;
+  if (id.startsWith(kLibraryPrefix) || id.startsWith(kDishPrefix)) return VratFit.open;
   final words = name.toLowerCase().split(_words).toSet();
   if (words.any(kVratAlways.contains)) return VratFit.usual;
   if (words.any(kVratAvoided.contains)) return VratFit.unusual;

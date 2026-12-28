@@ -699,7 +699,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                                       ? 0
                                       : MediaQuery.viewPaddingOf(context).bottom) +
                                   (parked ? _pillSpace : 0)),
-                          child: GroundBackdrop(
+                          child: MediaQuery.removePadding(
+                            context: context,
+                            removeBottom: MediaQuery.viewInsetsOf(context).bottom == 0 && !_toTheEdge.contains(fit.route),
+                            child: GroundBackdrop(
                             own: fit.bgPattern == 'photo' || fit.bgPattern == 'grid',
                             child: DesktopScope(
                             wide: wide,
@@ -707,7 +710,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                               onNotification: _onScroll,
                               child: RepaintBoundary(child: _animatedScreen()),
                             ),
-                          )),
+                          ))),
                         ),
                       ),
                     ]),

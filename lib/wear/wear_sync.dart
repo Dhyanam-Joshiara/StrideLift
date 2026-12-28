@@ -87,6 +87,7 @@ Map<String, dynamic> slimForWatch(Map<String, dynamic> phone) {
     if (_phoneOnly.contains(e.key) || mediaGroups.contains(e.key) || _watchOwn.contains(e.key)) continue;
     out[e.key] = e.value;
   }
+  if (out['bars'] case final Map b) out['bars'] = {...b}..remove('fix');
   if (out['wellness'] case final Map w) out['wellness'] = _quietWellness(w);
   final profile = out['profile'];
   if (profile is Map) out['profile'] = {...profile}..remove('photo')..remove('banner');

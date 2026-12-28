@@ -7,7 +7,6 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../l10n/l10n.dart';
 import '../../models/live_session.dart';
 import '../../models/workout.dart';
-import '../../screens/tool_detail_screen.dart' show showPlateSheet;
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
@@ -19,6 +18,8 @@ import '../ruler_picker.dart';
 import '../set_kind.dart';
 import '../timer_panel.dart' show clockLabel;
 import '../ui_kit.dart' show Pressable, sentenceCase;
+import 'bar_sheet.dart';
+import 'bar_words.dart';
 import 'set_sheet.dart';
 import 'set_words.dart';
 
@@ -371,27 +372,24 @@ class _SetEditor extends StatelessWidget {
     final ex = s.exercises[exIdx];
     final st = ex.sets[j];
     final word = st.done ? fit.recordWord(exIdx, j) : null;
-    final more = st.done ? null : fit.closeToRecord(exIdx, j);
+    final more = st.done || fit.hintFor(exIdx) != null ? null : fit.closeToRecord(exIdx, j);
     final prev = s.manual ? fit.previousFor(exIdx, j) : null;
     final note = st.note.trim();
-    final exercise = fit.exerciseById(ex.id);
-    final plates = exercise == null || fit.modeOf(ex.id).isNotEmpty || fit.isRepsOnly(ex.id)
-        ? null
-        : fit.plateHint(exercise.equipment, st.weight, id: ex.id);
+    final bar = barLine(ex.id, st.weight);
     final effort = showsEffort(ex.id);
     final lines = <Widget>[
+      if (bar != null)
+        _line(gc, barIsMachine(ex.id) ? LookIcons.plate : LookIcons.barbell, bar,
+            said: '$bar. ${barIsMachine(ex.id) ? t.barTitleMachine : t.barTitle}',
+            onTap: () => showBarSheet(context, ex.id, kg: () => st.weight)),
       if (st.kind != SetKind.normal) _line(gc, null, setKindLabel(st.kind), color: setKindColor(gc, st.kind)),
       if (st.half && !st.done) _line(gc, LookIcons.swap, t.lwHalf),
       if (st.goal != null && !st.done) _line(gc, LookIcons.target, t.lwGoal(st.goal!)),
       if (word != null) _line(gc, LookIcons.medal, recordText(word, st.weakReps)),
       if (more != null) _line(gc, LookIcons.medal, t.recClose(more)),
       if (note.isNotEmpty) _line(gc, LookIcons.journal, note, onTap: () => showSetSheet(context, exIdx, j)),
-      if (plates != null)
-        _line(gc, LookIcons.plate, t.platesPerSide(plates),
-            said: '${t.platesPerSide(plates)}. ${t.toolTitle('plate')}',
-            onTap: () => showPlateSheet(context, fit.toDisplayWeight(st.weight), startBar: fit.barFor(ex.id, equipment: exercise!.equipment))),
       if (prev != null)
-        _line(gc, LookIcons.history, t.lwLast(setWords(ex.id, prev.main, short: true)),
+        _line(gc, LookIcons.history, '${t.lwLast(setWords(ex.id, prev.main, short: true))}${saysBarIncluded(ex.id, prev.weight) ? '. ${t.barIncluded}' : ''}',
             said: '${t.lwLast(setWords(ex.id, prev.main))}. ${t.usePrevious}', onTap: () {
           HapticFeedback.selectionClick();
           fit.copyPreviousSet(exIdx, j);
@@ -460,6 +458,7 @@ class _SetEditor extends StatelessWidget {
   Widget _part(BuildContext context, GymColors gc, SessionExercise ex, SessionSet st, int p) {
     final part = st.parts[p];
     final id = ex.id;
+    final plated = fit.showsPlates(id, part.weight);
     void remove() {
       final undo = fit.removePart(exIdx, j, p);
       if (undo == null) return;
@@ -507,21 +506,21 @@ class _SetEditor extends StatelessWidget {
           ),
           (
             _step(
-              fit.weightValueFor(id, part.weight),
-              fit.unitsFor(id),
+              fit.weightValueFor(id, fit.typedKg(id, part.weight)),
+              fit.showsPlates(id, part.weight) ? platesUnit(id) : fit.unitsFor(id),
               t.weightLabel.toLowerCase(),
-              () => fit.bumpPartWeight(exIdx, j, p, -1),
+              () => fit.setPart(exIdx, j, p, kg: fit.lessKg(id, part.weight)),
               () => fit.bumpPartWeight(exIdx, j, p, 1),
               () => _ruler(context,
-                  title: t.weightTitle(fit.unitsFor(id).toUpperCase()),
-                  value: fit.toShownFor(id, part.weight),
+                  title: plated ? platesTitle(id) : t.weightTitle(fit.unitsFor(id).toUpperCase()),
+                  value: fit.toShownFor(id, fit.typedKg(id, part.weight)),
                   max: fit.isLbFor(id) ? 1540 : 700,
                   step: fit.rulerStepFor(id),
                   majorEvery: 10,
                   unit: fit.unitsFor(id),
                   typedDecimals: true,
                   typeFirst: true, onSave: (v) {
-                final kg = fit.fromShownFor(id, v);
+                final kg = fit.wholeKg(id, fit.fromShownFor(id, v), plates: plated);
                 fit.setPart(exIdx, j, p, kg: kg);
                 final got = st.parts.elementAtOrNull(p)?.weight ?? kg;
                 if ((got - kg).abs() < 0.01 || !context.mounted) return;
@@ -558,6 +557,7 @@ class _SetEditor extends StatelessWidget {
     final id = ex.id;
     final mode = fit.modeOf(id);
     final cardio = mode == 'cardio';
+    final plated = fit.showsPlates(id, st.weight);
     (LaneStepper, String) reps(String title, String unit, int value, void Function(int) bump, void Function(int) save) => (
           _step(
             '$value',
@@ -572,15 +572,15 @@ class _SetEditor extends StatelessWidget {
         );
     final weight = (
       _step(
-        fit.weightValueFor(id, st.weight),
-        fit.unitsFor(id),
+        fit.weightValueFor(id, fit.typedKg(id, st.weight)),
+        plated ? platesUnit(id) : fit.unitsFor(id),
         t.weightLabel.toLowerCase(),
-        () => fit.bumpSessionWeight(exIdx, j, -1),
+        () => fit.setSessionWeight(exIdx, j, fit.lessKg(id, st.weight)),
         () => fit.bumpSessionWeight(exIdx, j, 1),
         () => _ruler(
           context,
-          title: t.weightTitle(fit.unitsFor(id).toUpperCase()),
-          value: fit.toShownFor(id, st.weight),
+          title: plated ? platesTitle(id) : t.weightTitle(fit.unitsFor(id).toUpperCase()),
+          value: fit.toShownFor(id, fit.typedKg(id, st.weight)),
           max: fit.isLbFor(id) ? 1540 : 700,
           step: fit.rulerStepFor(id),
           majorEvery: 10,
@@ -592,7 +592,7 @@ class _SetEditor extends StatelessWidget {
             RulerUnit('lb', max: 1540, step: fit.rulerStepIn(true), toBase: fit.lbToKg, fromBase: fit.kgToLb),
           ],
           onUnit: (u) => fit.setExerciseUnits(id, u),
-          onSave: (v) => fit.setSessionWeightShown(exIdx, j, v),
+          onSave: (v) => fit.setSessionWeight(exIdx, j, fit.wholeKg(id, fit.fromShownFor(id, v), plates: plated)),
         ),
       ),
       _roomy(ex),

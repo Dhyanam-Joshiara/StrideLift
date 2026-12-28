@@ -2,6 +2,7 @@ part of 'fit_state.dart';
 
 mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   final List<SleepEntry> sleepLog = [];
+  final List<SleepEntry> napLog = [];
   final List<MoodEntry> moods = [];
   int sleepGoalMin = 8 * 60;
   final List<String> ownSleepTags = [];
@@ -14,10 +15,7 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   void loadWellness(Map<String, dynamic>? j) {
     List<Map<String, dynamic>> rows(String key) =>
         [for (final e in (j?[key] is List ? j![key] as List : const [])) if (e is Map) e.cast<String, dynamic>()];
-    sleepLog
-      ..clear()
-      ..addAll(rows('sleep').map(SleepEntry.fromJson).nonNulls)
-      ..sort((a, b) => a.wake.compareTo(b.wake));
+    _fileSleeps([...rows('sleep').map(SleepEntry.fromJson).nonNulls, ...rows('naps').map(SleepEntry.fromJson).nonNulls]);
     moods
       ..clear()
       ..addAll(rows('mood').map(MoodEntry.fromJson).nonNulls)
@@ -38,6 +36,7 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
         if (ownMoodTags.isNotEmpty) 'moodTags': [...ownMoodTags],
         if (_heavyClosed != null) 'calm': HealthMetrics.dayKey(_heavyClosed!),
         if (sleepLog.isNotEmpty) 'sleep': [for (final e in sleepLog) e.toJson()],
+        if (napLog.isNotEmpty) 'naps': [for (final e in napLog) e.toJson()],
         if (moods.isNotEmpty) 'mood': [for (final e in moods) e.toJson()],
       };
 
@@ -49,8 +48,31 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   SleepEntry? sleepOn(DateTime day) =>
       sleepLog.where((e) => e.day == DateTime(day.year, day.month, day.day)).lastOrNull;
 
-  double? sleepHoursOn(DateTime day) =>
-      sleepOn(day)?.hours ?? healthByDay[HealthMetric.sleep]?[HealthMetrics.dayKey(day)]?.firstOrNull;
+  void _fileSleeps(Iterable<SleepEntry> all) {
+    final (:mains, :others) = settleSleeps(all.toList());
+    sleepLog
+      ..clear()
+      ..addAll(mains);
+    napLog
+      ..clear()
+      ..addAll(others);
+  }
+
+  List<SleepEntry> get allSleeps => [...sleepLog, ...napLog];
+
+  void putSleepsBack(List<SleepEntry> before) {
+    _fileSleeps(before);
+    _wellnessChanged();
+  }
+
+  List<SleepEntry> napsOn(DateTime day) {
+    final key = DateTime(day.year, day.month, day.day);
+    return [for (final e in napLog) if (e.day == key) e];
+  }
+
+  DaySleep daySleepOn(DateTime day) => daySleep(main: sleepOn(day), others: napsOn(day), phone: phoneSleepOn(day));
+
+  double? sleepHoursOn(DateTime day) => daySleepOn(day).hours;
 
   String addSleepTag(String name) {
     final tag = tagWord(name);
@@ -107,35 +129,82 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     return sleepGlance(hours: hours, beds: [for (final e in sleepLog) if (!e.day.isBefore(from) && !e.day.isAfter(today)) e.bed], goalMin: sleepGoalMin);
   }
 
+  List<SleepEntry> clashesWith(DateTime bed, DateTime wake, {SleepEntry? except}) =>
+      sleepClashes(allSleeps, bed, wake, except: except?.id);
+
+  SleepEntry addNap(DateTime day, int minutes, {SleepEntry? replacing}) {
+    final end = DateTime(day.year, day.month, day.day);
+    final nap = SleepEntry(id: replacing?.id ?? _sleepId, bed: end.subtract(Duration(minutes: minutes)), wake: end, nap: true, timed: false);
+    _fileSleeps([for (final e in allSleeps) if (e.id != nap.id) e, nap]);
+    _wellnessChanged();
+    return nap;
+  }
+
+  bool saveSecondSleep({required DateTime bed, required DateTime wake, SleepEntry? replacing}) {
+    final minutes = wake.difference(bed).inMinutes;
+    if (minutes <= 0 || minutes > 24 * 60) return false;
+    _fileSleeps([
+      for (final e in allSleeps) if (e.id != replacing?.id) e,
+      SleepEntry(
+          id: replacing?.id ?? _sleepId,
+          bed: bed,
+          wake: wake,
+          quality: replacing?.quality,
+          note: replacing?.note ?? '',
+          tags: replacing?.tags ?? const [],
+          nap: minutes < kLongSleepMin),
+    ]);
+    _wellnessChanged();
+    return true;
+  }
+
+  bool joinSleeps(SleepEntry keep, List<SleepEntry> parts) {
+    final whole = joinedSpan([for (final e in [keep, ...parts]) spanOf(e)]);
+    final minutes = whole.to.difference(whole.from).inMinutes;
+    if (minutes > 24 * 60) return false;
+    final gone = {keep.id, for (final e in parts) e.id};
+    _fileSleeps([
+      for (final e in allSleeps) if (!gone.contains(e.id)) e,
+      SleepEntry(
+          id: keep.id,
+          bed: whole.from,
+          wake: whole.to,
+          quality: keep.quality,
+          note: keep.note,
+          tags: keep.tags,
+          nap: keep.nap && minutes < kLongSleepMin),
+    ]);
+    _wellnessChanged();
+    return true;
+  }
+
+  String get _sleepId => 's${DateTime.now().microsecondsSinceEpoch}-${_wellnessSeq++}';
+
   bool saveSleep({required DateTime bed, required DateTime wake, int? quality, String note = '', List<String>? tags, SleepEntry? replacing}) {
     final minutes = wake.difference(bed).inMinutes;
     if (minutes <= 0 || minutes > 24 * 60) return false;
     final entry = SleepEntry(
-      id: replacing?.id ?? 's${DateTime.now().microsecondsSinceEpoch}-${_wellnessSeq++}',
+      id: replacing?.id ?? _sleepId,
       bed: bed,
       wake: wake,
       quality: quality,
       note: note.trim(),
       tags: tags ?? replacing?.tags ?? const [],
     );
-    sleepLog
-      ..removeWhere((e) => e.id == entry.id || e.day == entry.day)
-      ..add(entry)
-      ..sort((a, b) => a.wake.compareTo(b.wake));
+    final old = replacing == null ? sleepOn(entry.day) : null;
+    _fileSleeps([for (final e in allSleeps) if (e.id != entry.id && e.id != old?.id) e, entry]);
     _wellnessChanged();
     return true;
   }
 
   void deleteSleep(SleepEntry e) {
-    sleepLog.removeWhere((x) => x.id == e.id);
+    _fileSleeps([for (final x in allSleeps) if (x.id != e.id) x]);
     _wellnessChanged();
   }
 
   void restoreSleep(SleepEntry e) {
-    sleepLog
-      ..removeWhere((x) => x.id == e.id || x.day == e.day)
-      ..add(e)
-      ..sort((a, b) => a.wake.compareTo(b.wake));
+    final clash = {for (final x in e.timed ? clashesWith(e.bed, e.wake) : const <SleepEntry>[]) x.id};
+    _fileSleeps([for (final x in allSleeps) if (x.id != e.id && !clash.contains(x.id)) x, e]);
     _wellnessChanged();
   }
 

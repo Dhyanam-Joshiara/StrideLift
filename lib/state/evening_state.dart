@@ -13,7 +13,7 @@ mixin EveningState on SplitState, StatsState, StepsState, RunState, WellnessStat
   bool isEvening(DateTime now) => !now.isBefore(atClock(dayOf(now), kEveningHour, 0));
 
   bool eveningDue(DateTime now) =>
-      onboarded && isEvening(now) && _eveningClosed != dayOf(now) && (sessions.isNotEmpty || moods.isNotEmpty || sleepLog.isNotEmpty || foodLog.isNotEmpty || waterLog.isNotEmpty);
+      onboarded && isEvening(now) && _eveningClosed != dayOf(now) && (sessions.isNotEmpty || moods.isNotEmpty || sleepLog.isNotEmpty || napLog.isNotEmpty || foodLog.isNotEmpty || waterLog.isNotEmpty);
 
   bool get eveningOpen => _eveningClosed != todayDate();
 

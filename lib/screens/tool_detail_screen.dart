@@ -11,6 +11,7 @@ import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/weight_check.dart';
+import '../widgets/workout/bar_sheet.dart';
 import 'places_screen.dart';
 
 class ToolDetailScreen extends StatelessWidget {
@@ -455,53 +456,25 @@ class ToolDetailScreen extends StatelessWidget {
     ]);
   }
 
-  Widget _barWeightCard(BuildContext context, GymColors gc) {
-    final current = fit.plateBarDisplay;
-    final bars = fit.barOptions;
-    final own = !bars.contains(current);
-    Widget opt(String label, bool active, VoidCallback onTap, {bool edit = false}) {
-      final style = AppTheme.f(13, weight: FontWeight.w600, color: active ? gc.onEmber : gc.textSecondary);
-      return Expanded(
-        child: GestureDetector(
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.all(8),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: active ? gc.ember : gc.bgRaised2, borderRadius: BorderRadius.circular(10)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: style)),
-              if (edit) ...[
-                const SizedBox(width: 4),
-                Icon(PhosphorIconsBold.pencilSimple, size: 11, color: style.color),
-              ],
-            ]),
-          ),
+  Widget _barWeightCard(BuildContext context, GymColors gc) => SoftCard(
+        radius: 16,
+        borderColor: Colors.transparent,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(t.barWhich, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+            const SizedBox(height: 10),
+            BarChips(usualBarChips(
+                context: context,
+                lb: fit.isLb,
+                kg: fit.fromDisplayWeight(fit.plateBarDisplay),
+                onPick: (kg) => fit.setPlateBar(fit.toDisplayWeight(kg)))),
+            const SizedBox(height: 8),
+            Text(t.barUsual, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+          ],
         ),
       );
-    }
-
-    return SoftCard(
-      radius: 16,
-      borderColor: Colors.transparent,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(t.barWeight, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
-          const SizedBox(height: 10),
-          Row(children: [
-            for (final v in bars) ...[
-              opt('${fmt(v)} ${fit.units}', current == v, () => fit.setPlateBar(v)),
-              const SizedBox(width: 8),
-            ],
-            opt(own ? ltr('${fmt(current)} ${fit.units}') : t.custom, own,
-                () => _editNumber(context, title: t.barWeight, current: current, decimal: true, apply: fit.setPlateBar),
-                edit: own),
-          ]),
-        ],
-      ),
-    );
-  }
 
   Widget _plateSource(BuildContext context, GymColors gc) {
     final place = fit.activePlace;
@@ -551,7 +524,11 @@ class ToolDetailScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('${fmt(p.weight)} ${fit.units}', style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-                    Text(t.perSideCount(p.count), style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Text(t.perSideCount(p.count),
+                          textAlign: TextAlign.end, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                    ),
                   ],
                 ),
               ),
@@ -755,20 +732,10 @@ void showPlateSheet(BuildContext context, double displayTarget, {double? startBa
                   textAlign: TextAlign.center,
                   style: AppTheme.f(30, weight: FontWeight.w700, color: gc.ember)),
               const SizedBox(height: 18),
-              Text(t.barWeight,
-                  style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
+              Text(t.barWhich, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
               const SizedBox(height: 8),
-              _barRow(sheet, [
-                for (final option in fit.barOptions)
-                  _sheetBarChip(gc, ltr('${fmt(option)} ${fit.units}'), bar == option, () => setSheet(() => bar = option)),
-                _sheetBarChip(
-                    gc,
-                    fit.barOptions.contains(bar) ? t.custom : ltr('${fmt(bar)} ${fit.units}'),
-                    !fit.barOptions.contains(bar), () async {
-                  final v = await askNumber(sheet, title: t.barWeight, initial: fmt(bar), decimal: true);
-                  if (v != null && v >= 0) setSheet(() => bar = v);
-                }),
-              ]),
+              BarChips(usualBarChips(
+                  context: sheet, lb: fit.isLb, kg: fit.fromDisplayWeight(bar), onPick: (kg) => setSheet(() => bar = fit.shownTarget(fit.toDisplayWeight(kg))))),
               const SizedBox(height: 18),
               Text(t.perSide,
                   style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
@@ -806,34 +773,3 @@ void showPlateSheet(BuildContext context, double displayTarget, {double? startBa
     ),
   );
 }
-
-Widget _barRow(BuildContext context, List<Widget> chips) {
-  final each = MediaQuery.textScalerOf(context).scale(10) >= 13 ? 2 : chips.length;
-  return Column(children: [
-    for (var i = 0; i < chips.length; i += each) ...[
-      if (i > 0) const SizedBox(height: 8),
-      Row(children: [
-        for (final (k, chip) in chips.skip(i).take(each).indexed) ...[if (k > 0) const SizedBox(width: 8), chip],
-      ]),
-    ],
-  ]);
-}
-
-Widget _sheetBarChip(GymColors gc, String label, bool active, VoidCallback onTap) => Expanded(
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: active ? gc.ember : gc.bgRaised2,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.f(13, weight: FontWeight.w600, color: active ? gc.onEmber : gc.textSecondary)),
-        ),
-      ),
-    );

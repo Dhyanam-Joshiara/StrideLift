@@ -144,25 +144,16 @@ mixin FastDayState on CareState {
   }
 
   VratFit vratFitOf(String id, {String name = '', FoodCat? cat}) {
-    final marked = vratMarks[id];
-    if (marked != null) return marked ? VratFit.usual : VratFit.unusual;
-    final food = FoodLibrary.byId(id);
-    final parts = [
-      for (final d in FoodLibrary.dishes)
-        if ('$kDishPrefix${d.id}' == id)
-          for (final x in d.items) ('$kLibraryPrefix${x.$1}', ''),
-      for (final r in recipes)
-        if (r.id == id)
-          for (final e in r.items) (e.foodId, e.name),
-    ];
-    if (parts.isNotEmpty) {
-      final fits = [for (final (part, said) in parts) vratFitOf(part, name: said)];
+    if (id.startsWith(kLibraryPrefix) || id.startsWith(kDishPrefix)) return vratFit(id, name);
+    final own = recipes.where((r) => r.id == id).firstOrNull;
+    if (own != null && own.items.isNotEmpty) {
+      final fits = [for (final e in own.items) vratFitOf(e.foodId, name: e.name)];
       if (fits.contains(VratFit.unusual)) return VratFit.unusual;
       return fits.contains(VratFit.usual) ? VratFit.usual : VratFit.open;
     }
-    final fit = vratFit(id, food?.names['en'] ?? name);
+    final fit = vratFit(id, name);
     if (fit != VratFit.open) return fit;
-    return switch (cat ?? food?.cat) {
+    return switch (cat) {
       FoodCat.fruit || FoodCat.nut => VratFit.usual,
       FoodCat.meat || FoodCat.fish || FoodCat.egg || FoodCat.grain || FoodCat.bakery || FoodCat.legume => VratFit.unusual,
       _ => VratFit.open,

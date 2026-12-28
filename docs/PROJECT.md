@@ -69,6 +69,23 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
+## Version 1.11.0: being built
+
+28 December 2026. The owner used 1.10.0 on the phone. "The UI/UX and the design of the app is really good here. So we wont be changing much here", but everything should be easier. Exactly two test users check this version.
+
+| # | Request | Status |
+|---|---|---|
+| 1 | Food: too many plus signs. A saved meal must be changeable for one day | Being built: one add button, one list "On your plate" |
+| 2 | Exercise names and drawings must agree | Done. All 527 were looked at: 31 renamed, 20 main muscles corrected, 3 machines added, 19 drawings corrected. Tests keep names, steps and drawings together |
+| 3 | The weight of the bar is missing on barbell exercises | Done, see [BAR_WEIGHT.md](BAR_WEIGHT.md) |
+| 4 | The last block of a finished workout was hidden by the phone's buttons | Fixed. A test checks the bottom of 40 pages |
+| A | About 20 everyday foods | Done: 49, with fasting foods |
+| B | The workout page says "last time" only once | Done |
+| C | Naps and a second sleep in a day | Done |
+| D | App lock | Not wanted |
+| E | One name for the upper back | Done |
+| F | "Fasting today": one meal on Mondays, one meal or fruits and fasting food on Ekadashi | Being built |
+
 ## Version 1.10.0: published
 
 Final commit of the code: `e29cc6ef`. 3,282 tests passed on 25 December 2026. The signed files are version codes 132 and 131. Published by the owner on 25 December 2026. Both files and `update.json` were downloaded again and checked: right key, right version, matching checksums.
@@ -153,6 +170,10 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 28 Dec 2026 | A set's weight always means bar and plates. The app says so, and old numbers can be corrected with undo | The owner logged only the plates |
+| 28 Dec 2026 | Wrong drawing: the drawing is corrected. Wrong name: the exercise is renamed, and the old name still finds it | Old workouts keep their meaning |
+| 28 Dec 2026 | Ekadashi is calculated in the app from sun and moon, and every date can be moved by a day | Calendars differ, and the app works offline |
+| 28 Dec 2026 | No kind of fasting day that asks for no food or no water at all | Safety |
 | 25 Dec 2026 | Under 18: no calorie cut, no fasting, no goal weight, no supplement ideas. One rule file for all doors (`food_rules.dart`) | A tester of 16 could fast and set 800 kcal. The old doors existed in 1.9.0 too |
 | 25 Dec 2026 | Under 18 the Ramadan mode is off as well. To be confirmed by the owner | It belongs to fasting |
 | 25 Dec 2026 | A teenager can note what a doctor prescribed, without any suggestions | Iron or vitamin D must not be locked out |

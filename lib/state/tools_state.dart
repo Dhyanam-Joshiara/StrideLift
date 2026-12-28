@@ -177,13 +177,11 @@ mixin ToolsState on FitCore {
     return _round1(math.max(3, math.min(50, v)));
   }
 
-  List<double> get barOptions => isLb ? const [45, 35, 15] : const [20, 15, 10];
-
   List<double> get plateSizes =>
       isLb ? const [45, 35, 25, 10, 5, 2.5, 1.25] : const [25, 20, 15, 10, 5, 2.5, 2, 1.25, 1, 0.5];
 
-  List<double> get _plateSteps =>
-      isLb ? const [45, 35, 25, 10, 5, 2.5] : const [25, 20, 15, 10, 5, 2.5, 1.25];
+  static List<double> _plateSteps(bool lb) =>
+      lb ? const [45, 35, 25, 10, 5, 2.5] : const [25, 20, 15, 10, 5, 2.5, 1.25];
 
   List<({double weight, int count})> get plateBreakdown =>
       platesPerSide(closestTotal(toDisplayWeight(plateTarget), plateBarDisplay), plateBarDisplay);
@@ -196,74 +194,46 @@ mixin ToolsState on FitCore {
     return isLb ? 45 : 20;
   }
 
-  Map<double, int>? get plateStockDisplay {
+  Map<double, int>? get plateStockDisplay => _plateStock(isLb);
+
+  Map<double, int>? _plateStock(bool lb) {
     final stock = plateStockKg;
     if (stock == null) return null;
-    return {for (final e in stock.entries) _roundWeight(toDisplayWeight(e.key)): e.value};
+    return {for (final e in stock.entries) _roundWeight(lb ? kgToLb(e.key) : e.key): e.value};
   }
 
-  List<({double weight, int count})> platesPerSide(double displayTarget, double displayBar) {
-    final stock = plateStockDisplay;
+  List<({double weight, int count})> platesPerSide(double displayTarget, double displayBar, {bool? lb, int ends = 2}) {
+    final stock = _plateStock(lb ?? isLb);
     final steps = stock == null
-        ? _plateSteps
+        ? _plateSteps(lb ?? isLb)
         : (stock.keys.toList()..sort((a, b) => b.compareTo(a)));
-    double perSide = math.max(0, (displayTarget - displayBar) / 2);
+    double perSide = math.max(0, (displayTarget - displayBar) / ends);
     final out = <({double weight, int count})>[];
     for (final p in steps) {
       var count = (perSide / p + 1e-6).floor();
       if (stock != null) count = math.min(count, stock[p] ?? 0);
       if (count > 0) {
         out.add((weight: p, count: count));
-        perSide = _round1(perSide - count * p);
+        perSide = _round3(perSide - count * p);
       }
     }
     return out;
   }
 
-  double loadableTotal(double displayTarget, double displayBar) {
-    final parts = platesPerSide(displayTarget, displayBar);
-    return _round1(displayBar + parts.fold<double>(0, (a, p) => a + p.weight * p.count) * 2);
+  double loadableTotal(double displayTarget, double displayBar, {bool? lb, int ends = 2}) {
+    final parts = platesPerSide(displayTarget, displayBar, lb: lb, ends: ends);
+    return _roundWeight(displayBar + parts.fold<double>(0, (a, p) => a + p.weight * p.count) * ends);
   }
 
-  double closestTotal(double displayTarget, double displayBar) {
-    final low = loadableTotal(displayTarget, displayBar);
+  double closestTotal(double displayTarget, double displayBar, {bool? lb, int ends = 2}) {
+    final low = loadableTotal(displayTarget, displayBar, lb: lb, ends: ends);
     if (displayTarget <= displayBar) return low;
-    final steps = plateStockDisplay?.keys ?? _plateSteps;
-    return [for (final p in steps) loadableTotal(low + 2 * p, displayBar)]
+    final steps = _plateStock(lb ?? isLb)?.keys ?? _plateSteps(lb ?? isLb);
+    return [for (final p in steps) loadableTotal(low + ends * p, displayBar, lb: lb, ends: ends)]
         .fold(low, (best, v) => (v - displayTarget).abs() < (best - displayTarget).abs() - 0.001 ? v : best);
   }
 
   double shownTarget(double shown) => _roundWeight(shown);
-
-  bool hasOwnBar(String id) => exerciseBar.containsKey(id);
-
-  double barFor(String id, {String equipment = 'Barbell'}) {
-    final kg = exerciseBar[id];
-    if (kg != null) return _roundWeight(toDisplayWeight(kg));
-    return equipment == 'Barbell' ? defaultBar : 0;
-  }
-
-  void setExerciseBar(String id, double? displayKg) {
-    if (displayKg == null) {
-      exerciseBar.remove(id);
-    } else {
-      exerciseBar[id] = fromDisplayWeight(displayKg.clamp(0, isLb ? 1100 : 500).toDouble());
-    }
-    _persist();
-    notifyListeners();
-  }
-
-  String? plateHint(String equipment, double weightKg, {String id = ''}) {
-    if (equipment != 'Barbell' && !hasOwnBar(id)) return null;
-    final bar = barFor(id, equipment: equipment);
-    final target = _roundWeight(toDisplayWeight(weightKg));
-    if (target <= bar) return null;
-    final total = closestTotal(target, bar);
-    final parts = platesPerSide(total, bar);
-    if (parts.isEmpty) return null;
-    final plates = parts.map((p) => p.count == 1 ? fmt(p.weight) : '${fmt(p.weight)}×${p.count}').join(' · ');
-    return (total - target).abs() < 0.05 ? plates : '$plates (${fmt(total)} $units)';
-  }
 
   bool get customRamp =>
       warmupRamp.length != kWarmupRamp.length || [for (var i = 0; i < warmupRamp.length; i++) warmupRamp[i] != kWarmupRamp[i]].any((x) => x);

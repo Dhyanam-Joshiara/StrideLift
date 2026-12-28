@@ -244,6 +244,21 @@ class LiftSeen extends StatelessWidget {
   }
 }
 
+class BarIncluded extends StatelessWidget {
+  const BarIncluded(this.session, {super.key});
+
+  final LoggedSession session;
+
+  @override
+  Widget build(BuildContext context) => session.exercises.any((e) => e.bar != null)
+      ? Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Text(t.barIncludedAll,
+              textAlign: TextAlign.center, style: AppTheme.f(14, weight: FontWeight.w500, color: context.gc.textSecondary, height: 1.35)),
+        )
+      : const SizedBox.shrink();
+}
+
 class DoneCard extends StatelessWidget {
   const DoneCard(this.rows, {super.key});
 

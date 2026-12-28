@@ -964,6 +964,7 @@ class SessionScreen extends StatelessWidget {
           if (filed != null && fit.goalsReachedIn(filed).isNotEmpty) gap(ReachedGoals(filed)),
           folding(fit.summaryLevelUp == null ? null : _levelUpCard(context, gc, fit.summaryLevelUp!)),
           if (facts.isNotEmpty) gap(DoneCard(facts), 1),
+          if (filed != null && filed.exercises.any((e) => e.bar != null)) gap(BarIncluded(filed), 1),
           if (filed != null) gap(HardCard(filed)),
           if (filed != null && fit.isCardioSession(filed)) gap(SessionFeelCard(filed, effort: false)),
           if (fit.askCheckIn && filed != null) gap(CheckInCard(filed)),

@@ -15,10 +15,13 @@ import '../part_hints.dart';
 import '../ui_kit.dart' show Pressable;
 import '../weight_hint.dart';
 import '../workout_notes.dart';
+import 'bar_sheet.dart';
 import 'set_words.dart' show noteLine;
 
 bool coaches(SessionExercise ex) =>
     fit.barWeightNote(ex.id) != null || fit.session?.manual != true && fit.trained != 'regular' && fit.neverDone(ex.id);
+
+final lastTimeSaid = ValueNotifier<String?>(null);
 
 class WorkoutHints extends StatefulWidget {
   const WorkoutHints(
@@ -45,7 +48,7 @@ class WorkoutHints extends StatefulWidget {
   static bool speaking(int i) =>
       !fit.idleAsking &&
       (fit.leftoverAsk.isEmpty || fit.hintFor(i)?.kind == AdviceKind.pain) &&
-      (WeightHintCard.shows(i) || PartHint.offers);
+      (WeightHintCard.shows(i) || fit.oldBarAsk(i) != null || PartHint.offers);
 
   static bool pinned(SessionExercise ex) => WorkoutNoteStrip.offers(ex.id, slot: ex.routineSlot);
 
@@ -56,6 +59,17 @@ class WorkoutHints extends StatefulWidget {
 class _WorkoutHintsState extends State<WorkoutHints> {
   bool _all = false;
 
+  void _tell(String? id) {
+    if (lastTimeSaid.value == id) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => lastTimeSaid.value = mounted ? id : null);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => lastTimeSaid.value = null);
+    super.dispose();
+  }
+
   List<Widget> _rows(BuildContext context, SessionExercise ex) {
     final i = widget.exIdx;
     final id = ex.id;
@@ -64,10 +78,12 @@ class _WorkoutHintsState extends State<WorkoutHints> {
     final hint = fit.hintFor(i);
     final pain = hint?.kind == AdviceKind.pain;
     final quiet = fit.idleAsking || !widget.speaks;
+    final ask = !quiet && left.isEmpty && hint == null ? fit.oldBarAsk(i) : null;
     final weight = !quiet && (left.isEmpty || pain) && hint != null;
     final folded = !quiet && left.isEmpty && hint == null && WeightHintCard.folded(i);
     final beat = fit.beatFor(i);
     Widget card() => WeightHintCard(i, key: ValueKey('hint-$id'), slim: widget.slim || !weight);
+    _tell(weight && !pain && !widget.slim ? id : null);
     return [
       if (weight && pain) card(),
       if (!quiet && left.isNotEmpty && widget.onLeft != null)
@@ -76,8 +92,9 @@ class _WorkoutHintsState extends State<WorkoutHints> {
             text: t.leftSlim([for (final e in left) t.catalogName(e.id, e.name)].join(', ')),
             onTap: () => widget.onLeft!(left)),
       if (weight && !pain) card(),
-      if (!quiet && PartHint.offers) PartHint(slim: true, lines: widget.tight || lookNarrow(context) && lookBig(context) ? 3 : 6),
-      if (!weight && !folded && !fit.hintSpeaksFor(id) && fit.lastSummaryFor(id, nth) != null)
+      if (ask != null) OldBarAsk(id, ask, key: ValueKey('bar-$id'), whole: () => ex.sets.where((s) => !s.done).firstOrNull?.weight),
+      if (!quiet && ask == null && PartHint.offers) PartHint(slim: true, lines: widget.tight || lookNarrow(context) && lookBig(context) ? 3 : 6),
+      if (!weight && !folded && ask == null && !fit.lastUnderBar(id) && !fit.hintSpeaksFor(id) && fit.lastSummaryFor(id, nth) != null)
         if (fit.nextTargetLabel(id) case final next?)
           HintRow(
             icon: PhosphorIconsRegular.trendUp,
@@ -111,7 +128,7 @@ class _WorkoutHintsState extends State<WorkoutHints> {
       title: live ? t.howToDoIt : null,
       body: [
         if (words && live) t.firstTimeLight,
-        if (words && bar != null) t.barAlready(bar) else if (words && !fit.newToTheBar && def?.equipment == 'Barbell') t.firstTimeBar,
+        if (words && bar != null) t.barAlready(bar) else if (words && !fit.newToTheBar && fit.barSaid(id)) t.firstTimeBar,
       ].join(' '),
       onTap: def == null ? null : () => showExercisePreview(context, def, details: true),
     );

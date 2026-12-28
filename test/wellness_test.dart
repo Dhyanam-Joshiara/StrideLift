@@ -57,7 +57,7 @@ void main() {
   });
 
   test('sleep from Health Connect fills days that were not logged by hand', () {
-    fit.healthByDay[HealthMetric.sleep] = {HealthMetrics.dayKey(now): [6.5], HealthMetrics.dayKey(day(1)): [5]};
+    fit.healthByDay[HealthMetric.sleep] = {HealthMetrics.dayKey(now): [390], HealthMetrics.dayKey(day(1)): [300]};
     sleep(0, 8);
     expect(fit.sleepHoursOn(now), 8);
     expect(fit.sleepHoursOn(day(1)), 5);

@@ -61,7 +61,7 @@ So each date can be moved by one day with a tap. When in doubt, your own calenda
 
 With the two kinds of fasting food, usual foods come first in search and in "Often". Grains, dal, soya, onion, garlic, meat, fish and eggs come last and carry the words "Usually not on Ekadashi". Nothing is blocked. "Fine for me" takes the mark off that food for good.
 
-The list follows what many families in India do. Customs differ: some eat potato and some do not, some avoid certain vegetables or salt, some eat sama rice. The words are in one file, `lib/models/vrat_foods.dart`. `vratMarks` lets a mark in the food list win over the words.
+The foods of the app have a fixed list (`lib/catalog/fasting_foods.dart`, written by `tools/indian_foods/fasting.py`). Your own foods are recognised by their words (`lib/models/vrat_foods.dart`), your own dishes by what is in them. A food in neither list carries no mark. Customs differ: some families drink tea and eat paneer or samak rice, some do not.
 
 ## Safety
 

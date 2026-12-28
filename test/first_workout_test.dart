@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -99,7 +101,7 @@ void main() {
 
     test('nobody starts a loaded lift above the empty bar', () {
       for (final e in fit.allExercises.where((e) => fit.modeOf(e.id).isEmpty && !fit.isAssisted(e.id))) {
-        expect(fit.starterWeight(e.id), lessThanOrEqualTo(20), reason: e.name);
+        expect(fit.starterWeight(e.id), lessThanOrEqualTo(math.max(20, fit.countedBar(e.id))), reason: e.name);
       }
     });
 

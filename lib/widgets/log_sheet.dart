@@ -19,6 +19,7 @@ import 'home_bib.dart' show programmeToday, raceToday;
 import 'liquid_notch.dart';
 import 'look/look_icon.dart';
 import 'look/look_kit.dart';
+import 'nap_parts.dart' show napText;
 import 'nutrition_art.dart' show NutritionColors;
 import 'run_plan_parts.dart' show plannedRunName, raceName;
 import 'split_names.dart';
@@ -127,7 +128,8 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
 
   final food = fit.totalOn(day);
   final water = fit.waterOn(day);
-  final hours = fit.sleepHoursOn(day);
+  final slept = fit.daySleepOn(day);
+  final hours = slept.hours;
   final mood = fit.moodOn(day);
   final weights = fit.bodyweight.where((w) => dayOf(w.date) == day);
   final weight = weights.isNotEmpty ? weights.last : (isToday ? fit.latestBodyweight : null);
@@ -153,7 +155,7 @@ List<LogTile> logTiles(BuildContext context, DateTime day, {bool inSheet = false
     LogTile(PhosphorIconsRegular.moon, t.wellSleep,
         open(() => showSleepSheet(context, entry: fit.sleepOn(day), day: day)),
         look: LookIcons.bed,
-        value: hours == null ? null : hoursText(hours)),
+        value: hours != null ? hoursText(hours) : (slept.napOnly ? t.napShort(napText(slept.napMin)) : null)),
     LogTile(mood == null ? PhosphorIconsRegular.smiley : moodIcon(mood.value), t.wellMood,
         open(() => showMoodSheet(context, day)),
         look: mood == null ? LookIcons.mood : null,

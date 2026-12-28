@@ -25,6 +25,8 @@ import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
 import '../widgets/look/look_kit.dart' show lookBig, lookNarrow;
 import '../widgets/ui_kit.dart';
+import '../widgets/workout/bar_sheet.dart';
+import '../widgets/workout/bar_words.dart';
 import 'circuit_screen.dart' show pickCircuitExercise;
 import 'exercises_screen.dart';
 import 'ladder_sheet.dart';
@@ -988,10 +990,11 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                     ),
                   ],
                   const SizedBox(height: 16),
-                  _planHeader(gc, mode, repsOnly),
+                  if (planBarLine(ex.id) case final line?) _barNote(sheet, gc, ex.id, line),
+                  _planHeader(gc, ex.id, mode, repsOnly),
                   const SizedBox(height: 8),
                   for (var i = 0; i < plan.length; i++)
-                    _planRow(sheet, gc, plan, i, plan[i].kind == SetKind.warmup ? 0 : ++working, mode,
+                    _planRow(sheet, gc, ex.id, plan, i, plan[i].kind == SetKind.warmup ? 0 : ++working, mode,
                         repsOnly, edit, save),
                   const SizedBox(height: 8),
                   Row(children: [
@@ -1312,11 +1315,30 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     );
   }
 
-  Widget _planHeader(GymColors gc, String mode, bool repsOnly) {
+  Widget _barNote(BuildContext sheet, GymColors gc, String id, String line) => Semantics(
+        button: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => showBarSheet(sheet, id),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(children: [
+              Icon(PhosphorIconsRegular.barbell, size: 18, color: gc.textSecondary),
+              const SizedBox(width: 8),
+              Expanded(child: Text(line, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3))),
+              const SizedBox(width: 6),
+              Icon(PhosphorIconsRegular.caretRight, size: 13, color: gc.textTertiary),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _planHeader(GymColors gc, String id, String mode, bool repsOnly) {
+    final load = fit.typesPlates(id) ? t.barPlatesCol(fit.units.toUpperCase()) : t.weightCol(fit.units.toUpperCase());
     final labels = switch (mode) {
       'cardio' => [t.distanceCol(fit.distanceUnit.toUpperCase()), t.timeCol],
-      'time' => [t.timeCol, if (!repsOnly) t.weightCol(fit.units.toUpperCase())],
-      _ => [t.repsCol, if (!repsOnly) t.weightCol(fit.units.toUpperCase())],
+      'time' => [t.timeCol, if (!repsOnly) load],
+      _ => [t.repsCol, if (!repsOnly) load],
     };
     final style = AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4);
     return Row(children: [
@@ -1337,6 +1359,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   Widget _planRow(
     BuildContext sheet,
     GymColors gc,
+    String id,
     List<PlannedSet> plan,
     int i,
     int number,
@@ -1382,24 +1405,33 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       if (v != null) apply(v);
     }
 
+    final kg = p.weightKg;
+    final bar = fit.countedBar(id);
+    final plated = kg == null ? fit.typesPlates(id) : fit.showsPlates(id, kg);
+    void load(double kg) => edit(i, p.copyWith(weightKg: kg));
     final weight = cell(
-      p.weightKg == null ? auto : fit.weightValue(p.weightKg!),
+      kg == null ? auto : fit.weightValue(fit.typedKg(id, kg)),
       () {
-        final shown = p.weightKg == null ? 0.0 : fit.toDisplayWeight(p.weightKg!) - fit.weightStep;
-        edit(i, shown <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(shown)));
+        if (bar > 0 && kg != null && kg > bar + 0.01) return load(fit.lessKg(id, kg));
+        final shown = kg == null || plated ? 0.0 : fit.toDisplayWeight(kg) - fit.weightStep;
+        shown <= 0 ? edit(i, p.copyWith(autoWeight: true)) : load(fit.fromDisplayWeight(shown));
       },
       () {
-        final shown = p.weightKg == null ? fit.weightStep * 8 : fit.toDisplayWeight(p.weightKg!) + fit.weightStep;
-        edit(i, p.copyWith(weightKg: fit.fromDisplayWeight(shown)));
+        if (bar > 0) return load(kg == null ? bar : fit.moreKg(id, kg));
+        load(fit.fromDisplayWeight(kg == null ? fit.weightStep * 8 : fit.toDisplayWeight(kg) + fit.weightStep));
       },
       () => ask(
-          t.weightTitle(fit.units.toUpperCase()),
-          p.weightKg == null ? (fit.isLb ? 45 : 20) : fit.toDisplayWeight(p.weightKg!),
+          plated ? platesTitle(id, unit: fit.units) : t.weightTitle(fit.units.toUpperCase()),
+          plated
+              ? fit.toDisplayWeight(kg == null ? 0 : fit.typedKg(id, kg))
+              : kg == null
+                  ? (bar > 0 ? fit.toDisplayWeight(bar) : fit.isLb ? 45 : 20)
+                  : fit.toDisplayWeight(kg),
           fit.isLb ? 1540 : 700,
           fit.rulerStep,
           10,
           fit.units,
-          (v) => edit(i, v <= 0 ? p.copyWith(autoWeight: true) : p.copyWith(weightKg: fit.fromDisplayWeight(v))),
+          (v) => v <= 0 && !plated ? edit(i, p.copyWith(autoWeight: true)) : load(fit.wholeKg(id, fit.fromDisplayWeight(v), plates: plated)),
           typedDecimals: true),
     );
     void shiftReps(int by) {
