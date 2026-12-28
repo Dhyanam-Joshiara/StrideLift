@@ -7976,9 +7976,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get plateEmpty => 'Tap the plate, or type it below.';
-
-  @override
   String get plateFasting => 'You are fasting';
 
   @override
@@ -7988,6 +7985,188 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get plateMore => 'Add more';
+
+  @override
+  String get plateOn => 'On your plate';
+
+  @override
+  String plateOnSaid(String foods) {
+    return 'On your plate: $foods';
+  }
+
+  @override
+  String get plateClear => 'Clear';
+
+  @override
+  String get plateCleared => 'Plate cleared';
+
+  @override
+  String plateLogMeal(String meal) {
+    return 'Log $meal';
+  }
+
+  @override
+  String plateSaveMeal(String meal) {
+    return 'Save $meal';
+  }
+
+  @override
+  String plateWithEnergy(String what, String energy) {
+    return '$what, $energy';
+  }
+
+  @override
+  String get platePut => 'Put on the plate';
+
+  @override
+  String plateLess(String name) {
+    return 'Less $name';
+  }
+
+  @override
+  String plateMoreOf(String name) {
+    return 'More $name';
+  }
+
+  @override
+  String get plateWhole => 'Whole meal';
+
+  @override
+  String plateInside(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n foods inside',
+      one: '1 food inside',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plateSaveThis => 'Save this as a meal';
+
+  @override
+  String plateAllMeals(int n) {
+    return 'All $n saved meals';
+  }
+
+  @override
+  String get plateFewMeals => 'Show fewer';
+
+  @override
+  String get plateNotIn => 'Not in the list?';
+
+  @override
+  String get plateNotInHint => 'New food, only calories, a photo, another day';
+
+  @override
+  String get plateNotInHintBare => 'New food, a photo, another day';
+
+  @override
+  String get plateBrowse => 'Look through all foods';
+
+  @override
+  String get plateBrowseHint => 'Fruit, vegetables, dishes, your own foods';
+
+  @override
+  String get plateBrowseBack => 'Back to the plate';
+
+  @override
+  String get plateOnlyCalories => 'Only calories';
+
+  @override
+  String get plateOnlyCaloriesHint => 'For when you know the number, not the food';
+
+  @override
+  String get plateNewFoodHint => 'Type the numbers from the pack or the menu';
+
+  @override
+  String get plateMemoHint => 'Remember the meal without counting it';
+
+  @override
+  String plateDiffers(String name) {
+    return '$name is different from the saved one';
+  }
+
+  @override
+  String plateKeepTitle(String name) {
+    return 'You changed $name';
+  }
+
+  @override
+  String get plateToday => 'Just today';
+
+  @override
+  String get plateThisTime => 'Just this time';
+
+  @override
+  String get plateTodayHint => 'The saved meal stays as it is.';
+
+  @override
+  String get plateUpdate => 'Update the saved meal';
+
+  @override
+  String get plateUpdateHint => 'It comes like this next time.';
+
+  @override
+  String get plateCopyNew => 'Save as a new meal';
+
+  @override
+  String get plateCopyNewHint => 'You keep both.';
+
+  @override
+  String plateNamed(String name) {
+    return 'New meal: $name';
+  }
+
+  @override
+  String get plateKept => 'Your plate is kept. Not logged yet';
+
+  @override
+  String plateGoOn(String meal) {
+    return 'Go on with $meal';
+  }
+
+  @override
+  String plateGoOnHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n foods are waiting. They are not logged yet.',
+      one: '1 food is waiting. It is not logged yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plateChangeFirst => 'Change it first';
+
+  @override
+  String get plateTabEmpty => 'empty';
+
+  @override
+  String get plateHint => 'Tap the plate or the yellow button.';
+
+  @override
+  String plateEdit(String meal) {
+    return 'Change $meal';
+  }
+
+  @override
+  String plateEdited(String meal) {
+    return '$meal changed';
+  }
+
+  @override
+  String get plateEditDish => 'Change what was in it';
+
+  @override
+  String get savedMealEdit => 'Edit the saved meal';
+
+  @override
+  String savedMealOpen(String name) {
+    return 'Open $name';
+  }
 
   @override
   String plateAdd(String meal) {
@@ -8044,18 +8223,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get plateDayNumbers => 'Numbers of the day';
 
   @override
-  String get plateType => 'Type it: 2 roti, 1 dal';
-
-  @override
   String plateDay(String day) {
     return '$day. Choose a day';
   }
 
   @override
   String get plateMenu => 'More for this day';
-
-  @override
-  String get plateNew => 'New food, dish or quick add';
 
   @override
   String get plateCopyDay => 'Copy a meal from another day';
@@ -8065,9 +8238,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get plateOften => 'Often';
-
-  @override
-  String get plateTabAdd => 'add';
 
   @override
   String get fuelTitle => 'Fuel for your run';
@@ -8168,11 +8338,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String mealLineAddedTo(String meal, String day) {
-    return 'Added to $meal, $day. Anything else?';
-  }
-
-  @override
   String mealLineAddAll(String foods) {
     return 'Add all: $foods';
   }
@@ -8186,29 +8351,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mealLineRowHint => 'Check the list before it is saved';
 
   @override
-  String get mealLineTitle => 'Check and log';
-
-  @override
-  String get mealLineSubtitle => 'Nothing is saved until you tap Log.';
-
-  @override
   String mealLineLog(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: 'Log $count foods',
       one: 'Log 1 food',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String mealLineLogged(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count foods logged',
-      one: '1 food logged',
     );
     return '$_temp0';
   }
@@ -8248,9 +8396,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String mealLineProtein(String grams) {
     return '$grams g protein';
   }
-
-  @override
-  String get mealLineEmpty => 'Nothing left to log.';
 
   @override
   String get mealLineForget => 'Forget my food choices';
@@ -14597,9 +14742,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String packNoName(String code) {
     return 'Pack $code';
   }
-
-  @override
-  String get packAnother => 'Scan another';
 
   @override
   String get packWaitTitle => 'Scanned packs';

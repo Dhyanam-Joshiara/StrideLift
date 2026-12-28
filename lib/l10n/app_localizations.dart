@@ -13412,12 +13412,6 @@ abstract class AppLocalizations {
   /// **'What did you have for {meal}?'**
   String plateAsk(String meal);
 
-  /// No description provided for @plateEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the plate, or type it below.'**
-  String get plateEmpty;
-
   /// No description provided for @plateFasting.
   ///
   /// In en, this message translates to:
@@ -13435,6 +13429,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add more'**
   String get plateMore;
+
+  /// No description provided for @plateOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On your plate'**
+  String get plateOn;
+
+  /// No description provided for @plateOnSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'On your plate: {foods}'**
+  String plateOnSaid(String foods);
+
+  /// No description provided for @plateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get plateClear;
+
+  /// No description provided for @plateCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Plate cleared'**
+  String get plateCleared;
+
+  /// No description provided for @plateLogMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {meal}'**
+  String plateLogMeal(String meal);
+
+  /// No description provided for @plateSaveMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {meal}'**
+  String plateSaveMeal(String meal);
+
+  /// No description provided for @plateWithEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}, {energy}'**
+  String plateWithEnergy(String what, String energy);
+
+  /// No description provided for @platePut.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on the plate'**
+  String get platePut;
+
+  /// No description provided for @plateLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {name}'**
+  String plateLess(String name);
+
+  /// No description provided for @plateMoreOf.
+  ///
+  /// In en, this message translates to:
+  /// **'More {name}'**
+  String plateMoreOf(String name);
+
+  /// No description provided for @plateWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole meal'**
+  String get plateWhole;
+
+  /// No description provided for @plateInside.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 food inside} other{{n} foods inside}}'**
+  String plateInside(int n);
+
+  /// No description provided for @plateSaveThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this as a meal'**
+  String get plateSaveThis;
+
+  /// No description provided for @plateAllMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} saved meals'**
+  String plateAllMeals(int n);
+
+  /// No description provided for @plateFewMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get plateFewMeals;
+
+  /// No description provided for @plateNotIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list?'**
+  String get plateNotIn;
+
+  /// No description provided for @plateNotInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New food, only calories, a photo, another day'**
+  String get plateNotInHint;
+
+  /// No description provided for @plateNotInHintBare.
+  ///
+  /// In en, this message translates to:
+  /// **'New food, a photo, another day'**
+  String get plateNotInHintBare;
+
+  /// No description provided for @plateBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Look through all foods'**
+  String get plateBrowse;
+
+  /// No description provided for @plateBrowseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit, vegetables, dishes, your own foods'**
+  String get plateBrowseHint;
+
+  /// No description provided for @plateBrowseBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the plate'**
+  String get plateBrowseBack;
+
+  /// No description provided for @plateOnlyCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Only calories'**
+  String get plateOnlyCalories;
+
+  /// No description provided for @plateOnlyCaloriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For when you know the number, not the food'**
+  String get plateOnlyCaloriesHint;
+
+  /// No description provided for @plateNewFoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the numbers from the pack or the menu'**
+  String get plateNewFoodHint;
+
+  /// No description provided for @plateMemoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember the meal without counting it'**
+  String get plateMemoHint;
+
+  /// No description provided for @plateDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is different from the saved one'**
+  String plateDiffers(String name);
+
+  /// No description provided for @plateKeepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed {name}'**
+  String plateKeepTitle(String name);
+
+  /// No description provided for @plateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Just today'**
+  String get plateToday;
+
+  /// No description provided for @plateThisTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Just this time'**
+  String get plateThisTime;
+
+  /// No description provided for @plateTodayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved meal stays as it is.'**
+  String get plateTodayHint;
+
+  /// No description provided for @plateUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the saved meal'**
+  String get plateUpdate;
+
+  /// No description provided for @plateUpdateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes like this next time.'**
+  String get plateUpdateHint;
+
+  /// No description provided for @plateCopyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a new meal'**
+  String get plateCopyNew;
+
+  /// No description provided for @plateCopyNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep both.'**
+  String get plateCopyNewHint;
+
+  /// No description provided for @plateNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'New meal: {name}'**
+  String plateNamed(String name);
+
+  /// No description provided for @plateKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plate is kept. Not logged yet'**
+  String get plateKept;
+
+  /// No description provided for @plateGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on with {meal}'**
+  String plateGoOn(String meal);
+
+  /// No description provided for @plateGoOnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 food is waiting. It is not logged yet.} other{{n} foods are waiting. They are not logged yet.}}'**
+  String plateGoOnHint(int n);
+
+  /// No description provided for @plateChangeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it first'**
+  String get plateChangeFirst;
+
+  /// No description provided for @plateTabEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'empty'**
+  String get plateTabEmpty;
+
+  /// No description provided for @plateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the plate or the yellow button.'**
+  String get plateHint;
+
+  /// No description provided for @plateEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {meal}'**
+  String plateEdit(String meal);
+
+  /// No description provided for @plateEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} changed'**
+  String plateEdited(String meal);
+
+  /// No description provided for @plateEditDish.
+  ///
+  /// In en, this message translates to:
+  /// **'Change what was in it'**
+  String get plateEditDish;
+
+  /// No description provided for @savedMealEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the saved meal'**
+  String get savedMealEdit;
+
+  /// No description provided for @savedMealOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String savedMealOpen(String name);
 
   /// No description provided for @plateAdd.
   ///
@@ -13496,12 +13766,6 @@ abstract class AppLocalizations {
   /// **'Numbers of the day'**
   String get plateDayNumbers;
 
-  /// No description provided for @plateType.
-  ///
-  /// In en, this message translates to:
-  /// **'Type it: 2 roti, 1 dal'**
-  String get plateType;
-
   /// No description provided for @plateDay.
   ///
   /// In en, this message translates to:
@@ -13513,12 +13777,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More for this day'**
   String get plateMenu;
-
-  /// No description provided for @plateNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New food, dish or quick add'**
-  String get plateNew;
 
   /// No description provided for @plateCopyDay.
   ///
@@ -13537,12 +13795,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Often'**
   String get plateOften;
-
-  /// No description provided for @plateTabAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'add'**
-  String get plateTabAdd;
 
   /// No description provided for @fuelTitle.
   ///
@@ -13706,12 +13958,6 @@ abstract class AppLocalizations {
   /// **'Add to {meal}, {day}'**
   String mealLineAddTo(String meal, String day);
 
-  /// No description provided for @mealLineAddedTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Added to {meal}, {day}. Anything else?'**
-  String mealLineAddedTo(String meal, String day);
-
   /// No description provided for @mealLineAddAll.
   ///
   /// In en, this message translates to:
@@ -13730,29 +13976,11 @@ abstract class AppLocalizations {
   /// **'Check the list before it is saved'**
   String get mealLineRowHint;
 
-  /// No description provided for @mealLineTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Check and log'**
-  String get mealLineTitle;
-
-  /// No description provided for @mealLineSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing is saved until you tap Log.'**
-  String get mealLineSubtitle;
-
   /// No description provided for @mealLineLog.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Log 1 food} other{Log {count} foods}}'**
   String mealLineLog(int count);
-
-  /// No description provided for @mealLineLogged.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 food logged} other{{count} foods logged}}'**
-  String mealLineLogged(int count);
 
   /// No description provided for @mealLineUnsure.
   ///
@@ -13801,12 +14029,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{grams} g protein'**
   String mealLineProtein(String grams);
-
-  /// No description provided for @mealLineEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing left to log.'**
-  String get mealLineEmpty;
 
   /// No description provided for @mealLineForget.
   ///
@@ -24661,12 +24883,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pack {code}'**
   String packNoName(String code);
-
-  /// No description provided for @packAnother.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan another'**
-  String get packAnother;
 
   /// No description provided for @packWaitTitle.
   ///
