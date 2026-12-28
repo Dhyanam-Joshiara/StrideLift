@@ -134,7 +134,7 @@ void main() {
       final now = DateTime.now();
       for (final d in daysAgo) {
         fit.logActivity('outdoor-run',
-            end: DateTime(now.year, now.month, now.day - d, 0, 1), sec: minutes * 60, km: km);
+            end: DateTime(now.year, now.month, now.day - d, 0, minutes + 1), sec: minutes * 60, km: km);
       }
     }
 
