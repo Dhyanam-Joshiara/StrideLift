@@ -232,6 +232,7 @@ class LiftSeen extends StatelessWidget {
         ]),
         if (body != null && big) ...[const SizedBox(height: 10), Center(child: body)],
       ]),
+      sheetPadding: EdgeInsets.fromLTRB(lookSide(context), 18, lookSide(context), 24 + MediaQuery.viewPaddingOf(context).bottom),
       sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (s.hrAvg != null) ...[
           DoneCard([DoneLine(icon: PhosphorIconsRegular.heart, title: '${s.hrAvg} ${t.healthBpm}')]),
