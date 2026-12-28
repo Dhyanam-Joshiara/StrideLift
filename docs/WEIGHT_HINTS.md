@@ -71,6 +71,8 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 
 **A night is more than its hours.** A night you rated Bad or Awful is a bad night, and the card never calls such sleep fine. The [ready score](READY.md) on Home uses the same points, so the two never disagree. It follows the same rule for words: "Slept well" needs 7 hours or more, a rating of Okay or better, and no "Woke up often" or "Nightmares". Without a rating only the hours are said, for example "7h 50m of sleep".
 
+**Naps count** as part of the day's sleep. A nap without a night leaves the night unknown ([rule](MOOD_AND_SLEEP.md#naps-and-a-second-sleep)).
+
 **Your usual sleep** is the middle value of the nights 3 to 30 days ago, if at least 5 are known. Until then 7 hours is used, and the card says so.
 
 **Food** below 50 percent of the goal, or fewer than 3 entries, looks like a day that was not logged completely, so it is ignored. Food and body weight are never used for people who told My plan about an eating disorder, or who hid calories or weight.

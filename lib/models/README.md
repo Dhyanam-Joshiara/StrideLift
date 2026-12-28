@@ -32,7 +32,8 @@ Plain classes that describe one thing, usually with `toJson` and `fromJson`. No 
 |---|---|
 | `nutrition.dart` | Foods, portions, meals, macros, amino acids, recipes and goals |
 | `energy_plan.dart` | The calorie plan as pure logic: questions, safety rules, paces, macros. See [`docs/CALORIE_PLAN.md`](../../docs/CALORIE_PLAN.md) |
-| `wellness.dart` | One night of sleep and one mood entry |
+| `wellness.dart` | One sleep and one mood entry |
+| `day_sleep.dart` | Main sleep and naps of a day, and what counts for what ([rules](../../docs/MOOD_AND_SLEEP.md#naps-and-a-second-sleep)) |
 | `recovery.dart` | Sauna, cold, massage and other recovery sessions |
 | `measure.dart` | Body measurements |
 | `progress_shot.dart` | Progress photos |

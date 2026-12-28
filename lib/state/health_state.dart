@@ -8,6 +8,7 @@ mixin HealthState on FitCore, LibraryState {
   Set<HealthMetric> healthGranted = {};
   final Set<HealthMetric> healthFailed = {};
   final Map<HealthMetric, Map<String, List<double>>> healthByDay = {};
+  final Map<String, List<SleepSpan>> sleepSpans = {};
   Future<void>? _healthRunning;
   bool hcWeights = false;
   bool hcHeart = false;
@@ -356,7 +357,7 @@ mixin HealthState on FitCore, LibraryState {
       workouts: workouts.where((r) => r.length > 1 && r[1] - r[0] >= 180000).length,
       added: math.max(0, sessions.length - before),
       heartDays: HealthMetrics.byDay(HealthMetric.heartRate, heart).length,
-      sleepNights: HealthMetrics.byDay(HealthMetric.sleep, sleep).length,
+      sleepNights: HealthMetrics.sleepByDay(sleep).values.where((s) => phoneSleep(s).night.isNotEmpty).length,
       weighIns: weights.length,
     );
   }
@@ -431,6 +432,9 @@ mixin HealthState on FitCore, LibraryState {
     healthPinned
       ..clear()
       ..addAll([for (final k in (j?['pin'] as List?) ?? const []) ?byName[k]]);
+    sleepSpans
+      ..clear()
+      ..addAll(_spansFrom(j?['sl']));
     healthByDay.clear();
     ((j?['days'] as Map?) ?? const {}).forEach((k, v) {
       final m = byName[k];
@@ -439,10 +443,39 @@ mixin HealthState on FitCore, LibraryState {
     });
   }
 
+  static Map<String, List<SleepSpan>> _spansFrom(Object? raw) {
+    final out = <String, List<SleepSpan>>{};
+    if (raw is! Map) return out;
+    DateTime at(num m) => DateTime.fromMillisecondsSinceEpoch(m.toInt() * 60000);
+    raw.forEach((k, v) {
+      final nums = v is List ? v.whereType<num>().toList() : const <num>[];
+      final spans = [
+        for (var i = 0; i + 1 < nums.length; i += 2)
+          if (nums[i + 1] > 0) (from: at(nums[i]), to: at(nums[i] + nums[i + 1])),
+      ];
+      if (k is String && spans.isNotEmpty) out[k] = spans;
+    });
+    return out;
+  }
+
+  PhoneSleep phoneSleepOn(DateTime day) {
+    final key = HealthMetrics.dayKey(day);
+    if (sleepSpans[key] case final spans?) return phoneSleep(spans);
+    final minutes = healthByDay[HealthMetric.sleep]?[key]?.firstOrNull?.round() ?? 0;
+    if (minutes <= 0) return const PhoneSleep();
+    final wake = DateTime(day.year, day.month, day.day, 12);
+    return phoneSleep([(from: wake.subtract(Duration(minutes: minutes)), to: wake)]);
+  }
+
   Map<String, dynamic> healthJson() => {
         if (healthShown.isNotEmpty) 'on': [for (final m in _pickedMetrics) m.name],
         if (healthPinned.isNotEmpty) 'pin': [for (final m in healthPinned) m.name],
         if (healthByDay.isNotEmpty) 'days': {for (final e in healthByDay.entries) e.key.name: e.value},
+        if (sleepSpans.isNotEmpty)
+          'sl': {
+            for (final e in sleepSpans.entries)
+              e.key: [for (final s in e.value) ...[s.from.millisecondsSinceEpoch ~/ 60000, s.to.difference(s.from).inMinutes]],
+          },
         if (hcWeights) 'w': true,
         if (hcHeart) 'hr': true,
         if (hcWrite) 'wo': true,
@@ -511,6 +544,7 @@ mixin HealthState on FitCore, LibraryState {
       }
       dirty |= healthFailed.remove(m);
       final days = HealthMetrics.byDay(m, rows);
+      if (m == HealthMetric.sleep) dirty |= _takeSpans(HealthMetrics.sleepByDay(rows));
       if (_sameDays(healthByDay[m], days)) continue;
       healthByDay[m] = days;
       dirty = true;
@@ -518,6 +552,14 @@ mixin HealthState on FitCore, LibraryState {
     if (!dirty) return;
     _persist();
     notifyListeners();
+  }
+
+  bool _takeSpans(Map<String, List<SleepSpan>> spans) {
+    if (spans.length == sleepSpans.length && spans.entries.every((e) => listEquals(sleepSpans[e.key], e.value))) return false;
+    sleepSpans
+      ..clear()
+      ..addAll(spans);
+    return true;
   }
 
   static bool _sameDays(Map<String, List<double>>? a, Map<String, List<double>> b) {
@@ -543,6 +585,7 @@ mixin HealthState on FitCore, LibraryState {
     } else {
       healthShown.remove(m);
       healthByDay.remove(m);
+      if (m == HealthMetric.sleep) sleepSpans.clear();
     }
     _persist();
     notifyListeners();

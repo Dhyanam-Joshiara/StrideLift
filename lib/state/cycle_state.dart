@@ -167,7 +167,6 @@ mixin CycleState on CareState {
       cycleWaterWeight(cycle, [for (final b in bodyweight) (cycleDate(dayOf(b.date)), b.kg)], today: cycleToday);
 
   CyclePatterns? get cyclePatterns {
-    final slept = {for (final e in sleepLog) cycleDate(e.day): e.hours};
     final felt = {for (final e in moods) cycleDate(e.day): e.value};
     final lifts = <DateTime, int>{};
     final energy = <DateTime, List<int>>{};
@@ -178,8 +177,7 @@ mixin CycleState on CareState {
     }
     return CyclePatterns.of(cycle, {
       CycleMetric.energy: (d) => energy[d] == null ? null : energy[d]!.reduce((a, b) => a + b) / energy[d]!.length,
-      CycleMetric.sleep: (d) =>
-          slept[d] ?? healthByDay[HealthMetric.sleep]?[HealthMetrics.dayKey(DateTime(d.year, d.month, d.day))]?.firstOrNull,
+      CycleMetric.sleep: (d) => sleepHoursOn(DateTime(d.year, d.month, d.day)),
       CycleMetric.mood: (d) => felt[d],
       CycleMetric.workouts: (d) => lifts[d],
     });

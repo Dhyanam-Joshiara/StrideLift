@@ -450,6 +450,7 @@ void main() {
       await tapOn(find.text('Done').last);
 
       fit.setLifeNote(LifeKind.alcohol, ago(1), const LifeNote.yes(2));
+      fit.deleteSleep(fit.sleepOn(todayDate())!);
       showSleepSheet(tester.element(find.byType(LifestyleScreen)));
       await settle();
       expect(tester.widget<AnswerChip>(find.widgetWithText(AnswerChip, t.sleepTagAlcohol)).on, isTrue);

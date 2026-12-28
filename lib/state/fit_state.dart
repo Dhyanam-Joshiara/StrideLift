@@ -66,6 +66,7 @@ import '../models/run_plan.dart';
 import '../models/run_rival.dart';
 import '../models/split.dart';
 import '../models/usual_meal.dart';
+import '../models/day_sleep.dart';
 import '../models/wellness.dart';
 import '../models/workout.dart';
 import '../services/guide.dart';
@@ -954,7 +955,7 @@ class FitState extends FitCore
 
   bool get hasRecords => [
         sessions, routines, customExercises, notes, bodyweight, measures, shots, moments, foodLog, foods, waterLog,
-        supplements, recovery, sleepLog, moods, cycle.periods, for (final m in _life.values) [...m.keys],
+        supplements, recovery, sleepLog, napLog, moods, cycle.periods, for (final m in _life.values) [...m.keys],
       ].any((list) => list.isNotEmpty);
 
   void clearWorkouts() {

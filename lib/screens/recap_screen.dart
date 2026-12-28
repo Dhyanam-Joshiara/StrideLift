@@ -1374,7 +1374,7 @@ RecapExtras recapExtras(MonthRecap recap) {
 
   ({int avg, int best, DateTime bestDay, List<int> perNight})? sleep;
   if (fit.healthShown.contains(HealthMetric.sleep)) {
-    final nights = [for (final d in days) (fit.healthOnDay(HealthMetric.sleep, d)?.first ?? 0).round()];
+    final nights = [for (final d in days) ((fit.sleepHoursOn(d) ?? 0) * 60).round()];
     final slept = nights.where((n) => n > 0).toList();
     if (slept.length >= 3) {
       var best = 0;

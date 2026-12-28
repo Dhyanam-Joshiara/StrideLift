@@ -1,5 +1,6 @@
 
 import 'package:flutter/services.dart';
+import '../models/day_sleep.dart';
 import 'host.dart';
 
 enum HealthGroup { heart, vitals, sleep, activity }
@@ -190,8 +191,21 @@ class HealthMetrics {
     return [for (final m in merged) [m[1], (m[1] - m[0]) / 60000]];
   }
 
+  static Map<String, List<SleepSpan>> sleepByDay(List<List<double>> rows) {
+    DateTime at(double ms) => DateTime.fromMillisecondsSinceEpoch(ms.round());
+    final out = <String, List<SleepSpan>>{};
+    for (final block in sleepBlocks([
+      for (final r in mergeSleep(rows)) (from: at(r[0] - r[1] * 60000), to: at(r[0])),
+    ])) {
+      (out[dayKey(block.last.to)] ??= []).addAll(block);
+    }
+    return out;
+  }
+
   static Map<String, List<double>> byDay(HealthMetric metric, List<List<double>> rows) {
-    if (metric == HealthMetric.sleep) rows = mergeSleep(rows);
+    if (metric == HealthMetric.sleep) {
+      return {for (final e in sleepByDay(rows).entries) e.key: [coveredMinutes(e.value).toDouble()]};
+    }
     final sums = <String, List<double>>{};
     final counts = <String, int>{};
     for (final r in rows) {
