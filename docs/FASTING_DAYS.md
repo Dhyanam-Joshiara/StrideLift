@@ -21,7 +21,13 @@ There is no kind for eating nothing or drinking no water. The app does not track
 - **Ekadashi:** one switch, with a fixed kind or "Ask me each time". "Ask me" starts with what you chose the last time.
 - **Several days:** first and last day, for example Navratri, at most 31 days.
 
-On a planned day the app only asks: Home and Food show "Ekadashi today" or "Fasting today?" with Yes, Change and Not today. Until you say yes it is a normal day in every report. The questions about missing meals wait all the same. After two logged meals the app stops asking. If two plans meet, Ekadashi comes first, then the several days, then the weekday.
+**A day with a fixed kind counts by itself.** Every Monday, Ekadashi with a kind you chose, or several days: from the start of the day it is a fasting day, and nobody asks. Food says "Fasting day, one meal" with "Change" for another kind or "Not a fasting day", with Undo. Home says nothing extra.
+
+**Only "Ask me each time" asks.** Then Home and Food show "Ekadashi today" with Yes, Change and Not today. Until you answer, the day does not count, but nobody asks about missing meals. After two logged meals the question goes away. If it is also one of your fixed days, the app asks once, starting with the kind of that day. Without an answer the fixed day counts as always.
+
+**The past stays as it was.** A plan counts from the day you switch it on, never backwards. Switching it off or changing it does not touch earlier days. If you logged breakfast, lunch and dinner on such a day, the app sees a normal day and does not count it. With the two kinds of fasting food, only meals with food that is usually left out count for that. A day you answered yourself always stays what you said.
+
+If two plans meet, Ekadashi comes first, then the several days, then the weekday.
 
 "Remind me the evening before" is off until you switch it on. It is one quiet note at 7 in the evening, and none for a day you already answered.
 
@@ -68,7 +74,7 @@ The foods of the app have a fixed list (`lib/catalog/fasting_foods.dart`, writte
 - Not offered under 18, after an eating disorder answer, or in pregnancy and breastfeeding. Without a known age the app asks for the birthday first.
 - With diabetes, high blood pressure or regular medicines in My plan, the app asks "Have you asked your doctor?" and needs a clear yes before the first day and before a plan.
 - The first explanation says once: if you feel dizzy, weak or ill, stop and eat.
-- In Ramadan mode the fasting days rest.
+- In Ramadan mode the fasting days rest. While any of these rules hold, planned days do not count.
 - The app never praises several fasting days in a row.
 
 These are careful choices of this app, the same as for the [fasting timer](CALORIE_PLAN.md#safety). They are not medical advice.

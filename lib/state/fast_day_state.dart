@@ -28,13 +28,25 @@ mixin FastDayState on CareState {
 
   bool _ramadanOver(DateTime day) => ramadanOn && !day.isBefore(ramadanFrom ?? todayDate());
 
+  bool _ateNormally(DateTime day, FastKind kind) => {
+        for (final e in entriesOn(day))
+          if (_mainMeals.contains(e.meal))
+            if (kind == FastKind.meal || vratFitOf(e.foodId, name: e.name) == VratFit.unusual) e.meal,
+      }.length >= _mainMeals.length;
+
+  static const _mainMeals = {Meal.breakfast, Meal.lunch, Meal.dinner};
+
   @override
   FastKind? fastOn(DateTime day) {
-    if (fastDays.days.isEmpty) return null;
+    if (fastDays.days.isEmpty && fastDays.kept.isEmpty && !fastDays.repeats) return null;
     final key = dayOf(day);
-    final kind = fastDays.chosen(key);
-    if (kind == null || !nutritionBeta || _ramadanOver(key)) return null;
-    return key.isBefore(todayDate()) || _fastDaysCount ? kind : null;
+    if (!nutritionBeta || _ramadanOver(key)) return null;
+    final past = key.isBefore(todayDate());
+    if (!past && !_fastDaysCount) return null;
+    if (fastDays.answered(key)) return fastDays.chosen(key);
+    if (!past && fastAskOn(key) != null) return null;
+    final kind = fastDays.itself(key, fastPlace);
+    return kind == null || _ateNormally(key, kind) ? null : kind;
   }
 
   FastPlan? fastPlanOn(DateTime day) {
@@ -47,7 +59,7 @@ mixin FastDayState on CareState {
     final key = dayOf(day);
     if (!fastDays.repeats || fastDays.answered(key)) return null;
     final plan = fastPlanOn(key);
-    return plan == null || {for (final e in entriesOn(key)) e.meal}.length >= 2 ? null : plan;
+    return plan == null || !plan.ask || {for (final e in entriesOn(key)) e.meal}.length >= 2 ? null : plan;
   }
 
   @override
@@ -60,10 +72,21 @@ mixin FastDayState on CareState {
     notifyListeners();
   }
 
+  bool _settleFasts() =>
+      fastDays.settle(todayDate(), fastPlace, counts: (d) => _fastDaysCount && !_ramadanOver(d));
+
+  void _fastRule(VoidCallback change) {
+    _settleFasts();
+    change();
+    _settleFasts();
+    if (!fastDays.repeats) fastDays.till = null;
+    _fastDaysChanged();
+  }
+
   void setFastDay(DateTime day, FastKind? kind) {
     final key = dayOf(day);
     if (kind != null && !_fastDaysCount && !key.isBefore(todayDate())) return;
-    if (kind == null && fastPlanOn(key) == null) {
+    if (kind == null && fastPlanOn(key) == null && !fastDays.kept.containsKey(fastKey(key))) {
       fastDays.days.remove(fastKey(key));
     } else {
       fastDays.days[fastKey(key)] = kind;
@@ -89,33 +112,27 @@ mixin FastDayState on CareState {
   }
 
   void setFastWeekday(int weekday, FastKind? kind) {
-    kind == null ? fastDays.weekly.remove(weekday) : fastDays.weekly[weekday] = kind;
-    _fastDaysChanged();
+    _fastRule(() => kind == null ? fastDays.weekly.remove(weekday) : fastDays.weekly[weekday] = kind);
   }
 
   void setEkadashi(bool on) {
-    fastDays.ekadashi = on;
-    _fastDaysChanged();
+    _fastRule(() => fastDays.ekadashi = on);
   }
 
   void setEkadashiKind(FastKind? kind) {
-    fastDays.ekadashiKind = kind;
-    _fastDaysChanged();
+    _fastRule(() => fastDays.ekadashiKind = kind);
   }
 
   void setEkadashiLater(bool on) {
-    fastDays.later = on;
-    _fastDaysChanged();
+    _fastRule(() => fastDays.later = on);
   }
 
   void setEkadashiIndia(bool on) {
-    fastDays.indiaDates = on;
-    _fastDaysChanged();
+    _fastRule(() => fastDays.indiaDates = on);
   }
 
   void moveEkadashi(DateTime worked, int by) {
-    fastDays.move(worked, by);
-    _fastDaysChanged();
+    _fastRule(() => fastDays.move(worked, by));
   }
 
   List<EkadashiDate> comingEkadashis([int count = 4]) {
@@ -126,15 +143,13 @@ mixin FastDayState on CareState {
   void addFastSpan(DateTime from, DateTime to, FastKind kind) {
     final a = dayOf(from.isBefore(to) ? from : to), b = dayOf(from.isBefore(to) ? to : from);
     final last = shiftDays(a, FastDays.longestSpan - 1);
-    fastDays.spans
+    _fastRule(() => fastDays.spans
       ..add(FastSpan(_newId('s'), a, b.isAfter(last) ? last : b, kind))
-      ..sort((x, y) => x.from.compareTo(y.from));
-    _fastDaysChanged();
+      ..sort((x, y) => x.from.compareTo(y.from)));
   }
 
   void removeFastSpan(FastSpan span) {
-    fastDays.spans.removeWhere((s) => s.id == span.id);
-    _fastDaysChanged();
+    _fastRule(() => fastDays.spans.removeWhere((s) => s.id == span.id));
   }
 
   void setFastRemind(bool on) {
@@ -219,13 +234,14 @@ mixin FastDayState on CareState {
         (
           at: n.at,
           title: n.plan.why == FastWhy.ekadashi ? t.fdTomorrowEka : t.fdTomorrow,
-          body: n.plan.why == FastWhy.ekadashi && fastDays.ekadashiKind == null ? '' : fastKindName(n.plan.kind),
+          body: n.plan.ask ? '' : fastKindName(n.plan.kind),
         ),
     ]);
   }
 
   @override
   void syncWellReminders({bool force = false}) {
+    if (!_loading && _settleFasts()) _persist();
     super.syncWellReminders(force: force);
     syncFastNotes(force: force);
   }

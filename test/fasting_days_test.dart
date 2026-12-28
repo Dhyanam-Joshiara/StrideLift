@@ -70,6 +70,17 @@ void main() {
   final today = todayDate();
   DateTime ago(int n) => shiftDays(today, -n);
 
+  const ekaPlace = SkyPlace('Test', 28.6, 77.2, 330);
+
+  void ekadashiOn(List<DateTime> days) {
+    for (var y = today.year - 2; y <= today.year + 2; y++) {
+      seedEkadashis(y, ekaPlace, [for (final d in days) if (d.year == y) d]);
+    }
+    fit.fastPlaceForTests = ekaPlace;
+  }
+
+  void rulesSince(DateTime day) => fit.fastDays.till = shiftDays(day, -1);
+
   void eat(DateTime day, String id, Meal meal, {double grams = 300}) {
     fit.setNutritionDay(day);
     fit.logFood(FoodLibrary.byId(id)!.item('en'), servings: grams / 100, meal: meal);
@@ -228,10 +239,13 @@ void main() {
   });
 
   group('the app asks and does not decide', () {
-    setUp(() => fit.setFastWeekday(today.weekday, FastKind.meal));
+    setUp(() {
+      ekadashiOn([today]);
+      fit.setEkadashi(true);
+    });
 
-    test('planned, then yes, not today and undo', () {
-      expect(fit.fastAskOn(today)!.kind, FastKind.meal);
+    test('ask me each time: planned, then yes, not today and undo', () {
+      expect(fit.fastAskOn(today)!.kind, FastKind.fruits);
       expect(fit.fastOn(today), isNull);
       final undo = fit.fastDayUndo(today);
       fit.setFastDay(today, FastKind.meal);
@@ -278,6 +292,138 @@ void main() {
       expect(fit.fastDaysOffered, isTrue);
       fit.setPlanSafety(const PlanSafety({HealthFact.diabetes}));
       expect(fit.fastDayNeedsDoctor, isTrue);
+    });
+  });
+
+  group('a day with a fixed kind counts by itself', () {
+    final weekday = today.weekday;
+
+    test('from the start of the day, without a question', () {
+      fit.setFastWeekday(weekday, FastKind.meal);
+      expect(fit.fastOn(today), FastKind.meal);
+      expect(fit.fastAskOn(today), isNull);
+      expect(fit.fastOn(shiftDays(today, 7)), FastKind.meal);
+      expect(fastPlateWords(today)!.$1, t.fdDayMeal);
+      fit.setFastDay(today, FastKind.vratMeal);
+      expect(fit.fastOn(today), FastKind.vratMeal);
+      final undo = fit.fastDayUndo(today);
+      fit.setFastDay(today, null);
+      expect(fit.fastOn(today), isNull);
+      undo();
+      expect(fit.fastOn(today), FastKind.vratMeal);
+    });
+
+    test('Ekadashi with a kind and several days too', () {
+      ekadashiOn([today]);
+      fit.setEkadashiKind(FastKind.fruits);
+      fit.setEkadashi(true);
+      expect(fit.fastOn(today), FastKind.fruits);
+      expect(fit.fastAskOn(today), isNull);
+      fit.setEkadashi(false);
+      expect(fit.fastOn(today), isNull);
+      fit.addFastSpan(today, shiftDays(today, 3), FastKind.vratMeal);
+      expect([for (var i = 0; i < 5; i++) fit.fastOn(shiftDays(today, i))], [for (var i = 0; i < 4; i++) FastKind.vratMeal, null]);
+    });
+
+    test('a weekday that is also Ekadashi with ask: one question with the kind of the weekday', () {
+      ekadashiOn([today, ago(7)]);
+      fit
+        ..setFastWeekday(weekday, FastKind.meal)
+        ..setEkadashi(true);
+      fit.fastDays.ekadashiLast = FastKind.fruits;
+      expect(fit.fastAskOn(today)!.kind, FastKind.meal);
+      expect(fit.fastOn(today), isNull);
+      rulesSince(ago(10));
+      expect(fit.fastOn(ago(7)), FastKind.meal, reason: 'the weekday still holds when nobody answered');
+    });
+
+    test('ask without an answer never counts', () {
+      ekadashiOn([ago(3)]);
+      fit.setEkadashi(true);
+      rulesSince(ago(10));
+      fit.setFastRemind(true);
+      expect(fit.fastOn(ago(3)), isNull);
+      expect(fit.fastDays.kept, isEmpty);
+    });
+
+    test('never backwards, and past days that nobody touched count', () {
+      fit.setFastWeekday(weekday, FastKind.meal);
+      expect(fit.fastOn(ago(7)), isNull);
+      rulesSince(ago(15));
+      expect(fit.fastOn(ago(7)), FastKind.meal);
+      expect(fit.fastOn(ago(14)), FastKind.meal);
+      expect(fit.fastOn(ago(21)), isNull);
+      fit.setFastRemind(true);
+      expect(fit.fastDays.kept, {fastKey(ago(7)): FastKind.meal, fastKey(ago(14)): FastKind.meal});
+      expect(fit.fastDays.till, ago(1));
+      expect(fit.fastOn(ago(7)), FastKind.meal);
+    });
+
+    test('changing or switching off a rule leaves the past alone, switching on again as well', () {
+      fit.setFastWeekday(weekday, FastKind.meal);
+      rulesSince(ago(8));
+      fit.setFastWeekday(weekday, FastKind.fruits);
+      expect((fit.fastOn(ago(7)), fit.fastOn(today)), (FastKind.meal, FastKind.fruits));
+      fit.setFastWeekday(weekday, null);
+      expect((fit.fastOn(ago(7)), fit.fastOn(today)), (FastKind.meal, null));
+      expect(fit.fastDays.till, isNull);
+      fit.setFastWeekday(ago(2).weekday, FastKind.meal);
+      expect(fit.fastOn(ago(2)), isNull);
+      fit.setFastDay(ago(7), null);
+      expect(fit.fastOn(ago(7)), isNull);
+    });
+
+    test('moving a date or a later calendar leaves past Ekadashis alone', () {
+      ekadashiOn([ago(5)]);
+      fit
+        ..setEkadashiKind(FastKind.fruits)
+        ..setEkadashi(true);
+      rulesSince(ago(10));
+      fit.moveEkadashi(ago(5), 1);
+      expect((fit.fastOn(ago(5)), fit.fastOn(ago(4))), (FastKind.fruits, null));
+    });
+
+    test('three normal main meals: not a fasting day in averages, unless the person said so', () {
+      fit.setFastWeekday(weekday, FastKind.meal);
+      rulesSince(ago(8));
+      eatNormal(ago(7));
+      expect(fit.fastOn(ago(7)), isNull);
+      expect(fit.fastsIn(ago(8), ago(6)).days, 0);
+      fit.setFastDay(ago(7), FastKind.meal);
+      expect(fit.fastOn(ago(7)), FastKind.meal);
+      fit.addFastSpan(today, today, FastKind.fruits);
+      for (final m in [Meal.breakfast, Meal.lunch, Meal.dinner]) {
+        eat(today, 'a:banana', m);
+      }
+      expect(fit.fastOn(today), FastKind.fruits, reason: 'three times fruit is fasting food');
+      eatNormal(today);
+      expect(fit.fastOn(today), isNull);
+    });
+
+    test('rules rest under 18, with eating care and in pregnancy, and those days never count later', () {
+      fit.setFastWeekday(weekday, FastKind.meal);
+      for (final fact in [HealthFact.eating, HealthFact.pregnant]) {
+        fit.setPlanSafety(PlanSafety({fact}));
+        expect((fit.fastOn(today), fit.fastQuiet(today)), (null, false));
+      }
+      rulesSince(ago(8));
+      fit.setFastRemind(true);
+      expect(fit.fastDays.kept, isEmpty);
+      fit.setPlanSafety(const PlanSafety({}));
+      expect((fit.fastOn(ago(7)), fit.fastOn(today)), (null, FastKind.meal));
+      fit.profile.age = 16;
+      expect(fit.fastOn(today), isNull);
+    });
+
+    test('kept days survive saving, resetting clears them', () {
+      fit.setFastWeekday(weekday, FastKind.meal);
+      rulesSince(ago(8));
+      fit.setFastRemind(true);
+      final saved = jsonDecode(jsonEncode(fit.toJson())) as Map<String, dynamic>;
+      fit.resetAllData();
+      expect(fit.fastOn(ago(7)), isNull);
+      fit.tryApplyBackup(saved);
+      expect((fit.fastOn(ago(7)), fit.fastOn(today)), (FastKind.meal, FastKind.meal));
     });
   });
 
@@ -529,14 +675,16 @@ void main() {
       });
 
       testWidgets('Home asks quietly once, $size', (tester) async {
+        ekadashiOn([today]);
         fit.setFastWeekday(today.weekday, FastKind.meal);
+        fit.setEkadashi(true);
         await open(tester, size, text);
         fit.goHome();
         await settle(tester);
         await tester.dragUntilVisible(find.text(t.fdNotToday), find.byType(Scrollable).first, const Offset(0, -120));
         await tester.ensureVisible(find.text(t.fdYes));
         await tester.pump();
-        expect(find.text(t.fdAsk), findsOneWidget);
+        expect(find.text(t.fdEkaToday), findsOneWidget);
         await tester.tap(find.text(t.fdYes), warnIfMissed: false);
         await settle(tester);
         expect(fit.fastOn(today), FastKind.meal);
@@ -563,6 +711,17 @@ void main() {
         await done(tester);
       });
     }
+
+    testWidgets('a fixed day does not ask on Home', (tester) async {
+      fit.setFastWeekday(today.weekday, FastKind.meal);
+      await open(tester, const Size(393, 2400), 1);
+      fit.goHome();
+      await settle(tester);
+      expect(find.byType(HomeNextCard), findsOneWidget);
+      expect(find.text(t.fdNotToday), findsNothing);
+      expect(find.text(t.fdEkaToday), findsNothing);
+      await done(tester);
+    });
 
     testWidgets('the Fasting card on Food has the row and the timer still runs', (tester) async {
       fit.setTracker(Tracker.fasting, true);

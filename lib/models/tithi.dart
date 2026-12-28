@@ -210,6 +210,12 @@ DateTime ekadashiDayOf(Eleventh x, SkyPlace place, {bool later = false}) {
 
 final _years = <(int, String, int, bool), List<DateTime>>{};
 
+void seedEkadashis(int year, SkyPlace place, List<DateTime> days) {
+  for (final later in [false, true]) {
+    _years[(year, place.name, place.offset, later)] = days;
+  }
+}
+
 List<DateTime> ekadashisIn(int year, {SkyPlace place = SkyPlace.india, bool later = false}) =>
     _years[(year, place.name, place.offset, later)] ??= [
       for (final x in elevenths(DateTime.utc(year - 1, 12, 27), DateTime.utc(year + 1, 1, 3)))

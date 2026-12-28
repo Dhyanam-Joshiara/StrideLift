@@ -32,12 +32,10 @@ IconData fastKindIcon(FastKind kind) => switch (kind) {
       FastKind.vratMeal => PhosphorIconsRegular.leaf,
     };
 
-String fastAskTitle(FastPlan plan) => plan.why == FastWhy.ekadashi ? t.fdEkaToday : t.fdAsk;
-
 (String, String)? fastPlateWords(DateTime day) => switch (fit.fastOn(day)) {
       null => fit.fastAskOn(day) == null || dayOf(day) != todayDate()
           ? null
-          : (fastAskTitle(fit.fastAskOn(day)!), t.fdPlateAsk),
+          : (t.fdEkaToday, t.fdPlateAsk),
       FastKind.fruits => (t.fdDayFruits, t.fdPlateFruits),
       final kind => (fastDayName(kind), fit.entriesOn(day).isEmpty ? t.fdPlateMeal : t.fdPlateAfter),
     };
@@ -91,7 +89,7 @@ Future<void> showFastDaySheet(BuildContext context, DateTime date) async {
     final plan = fit.fastAskOn(day);
     return [
       SheetTitle(today ? t.fdAsk : t.fdAskDay,
-          subtitle: plan?.why == FastWhy.ekadashi || (fit.fastDays.ekadashi && fit.ekadashiOn(day))
+          subtitle: plan != null || (fit.fastDays.ekadashi && fit.ekadashiOn(day))
               ? '${fastDayText(day)} · ${t.fdEka}'
               : today
                   ? null
@@ -391,7 +389,7 @@ OptionItem fastDayOption(BuildContext context, DateTime date, {VoidCallback? clo
     detail: now != null
         ? t.fdChange
         : plan != null
-            ? [if (plan.why == FastWhy.ekadashi) t.fdEka, fastKindName(plan.kind)].join(' · ')
+            ? '${t.fdEka} · ${fastKindName(plan.kind)}'
             : t.fdOpenHint,
     selected: now != null,
     onTap: () {
@@ -438,7 +436,7 @@ class FastDayAsk extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(fastAskTitle(plan), style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.25)),
+            Text(t.fdEkaToday, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text, height: 1.25)),
             Text(kind, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
           ]),
         ),
