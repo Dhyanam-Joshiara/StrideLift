@@ -236,11 +236,11 @@ void main() {
       late BuildContext host;
       await open(tester, size, (c) {
         host = c;
-        showRecipeSheet(c, saveDal(), Meal.lunch);
+        showPlateSheet(c, Meal.lunch, recipe: saveDal());
       });
       expect(tester.takeException(), isNull);
       expect(find.text('1 serving').hitTestable(), findsOneWidget);
-      await tester.tap(find.widgetWithText(PrimaryButton, t.logFood));
+      await tester.tap(find.textContaining(RegExp('^Log lunch')));
       await tester.pump(const Duration(milliseconds: 800));
       expect(fit.foodLog.single.servings, 1);
       showEntrySheet(host, fit.foodLog.single);

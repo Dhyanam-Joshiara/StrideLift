@@ -730,7 +730,7 @@ Widget _sheetSlivers(BuildContext context, List<Widget> slivers, {double heightF
             shrinkWrap: heightFactor <= 0,
             slivers: [
               const SliverToBoxAdapter(child: Column(children: [SheetHandle(), SizedBox(height: 16)])),
-              for (final s in slivers) s is SliverGrid || s is SliverList ? s : SliverToBoxAdapter(child: s),
+              for (final s in slivers) s is SliverGrid || s is SliverList || s is PinnedHeaderSliver ? s : SliverToBoxAdapter(child: s),
             ],
           ),
         ),

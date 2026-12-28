@@ -347,20 +347,25 @@ void main() {
         final seen = <String>{};
         for (final open in [
           find.bySemanticsLabel(t.plateMenu),
-          find.bySemanticsLabel(t.plateNew),
           find.bySemanticsLabel(t.mealOptions),
           find.bySemanticsLabel(t.nutritionGoals),
-          find.bySemanticsLabel(t.memoTitle),
-          find.bySemanticsLabel(t.quickAdd),
+          find.bySemanticsLabel(t.plateEdit('lunch')),
         ]) {
           await tap(tester, open);
           expect(find.byType(BottomSheet), findsOneWidget);
           seen.addAll(words(tester));
           await back(tester);
         }
+        await tap(tester, find.text(t.plateMore));
+        expect(find.bySemanticsLabel(t.scanRow), findsWidgets);
+        await tester.scrollUntilVisible(find.text(t.plateNotIn), 200, scrollable: find.descendant(of: find.byType(CustomScrollView).last, matching: find.byType(Scrollable)).first);
+        await tap(tester, find.text(t.plateNotIn));
+        seen.addAll(words(tester));
+        await back(tester);
+        await back(tester);
         seen.addAll(words(tester));
         for (final want in [
-          t.nutritionCopyDay, t.trackersTitle, t.quickAdd, t.memoTitle, t.plateCopyDay, t.newFood, t.dishNew, t.saveAsMeal,
+          t.nutritionCopyDay, t.trackersTitle, t.plateOnlyCalories, t.plateBrowse, t.memoTitle, t.plateCopyDay, t.newFood, t.dishNew, t.saveAsMeal,
           t.mealClear, t.epTitle, t.favouritesOnly, t.savedMeals, sentenceCase(t.waterLabel), t.prepTitle, t.mealPlansTitle, t.shopTitle,
           t.trackersDetail,
         ]) {

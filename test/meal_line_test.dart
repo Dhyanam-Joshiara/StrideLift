@@ -154,7 +154,14 @@ Future<void> tapOn(WidgetTester tester, Finder finder) async {
   await settle(tester);
 }
 
-Finder inSheet(Finder f) => find.descendant(of: find.byType(SheetScroll).last, matching: f);
+Finder inPlate(Finder f) => find.descendant(of: find.byType(CustomScrollView).last, matching: f);
+
+Future<void> logIt(WidgetTester tester) => tapOn(tester, find.textContaining(RegExp('^Log ')));
+
+Future<void> reopen(WidgetTester tester, [Meal meal = Meal.lunch]) async {
+  showAddFoodSheet(tester.element(find.byType(Scaffold).first), meal);
+  await settle(tester);
+}
 
 Future<void> close(WidgetTester tester) async {
   await tester.pumpWidget(const SizedBox());
@@ -321,17 +328,15 @@ void main() {
       expect(find.text('Add all: 2 Roti (Chapati), 1 katori Plain Dal, Dahi (Curd)'), findsOneWidget);
       expect(find.textContaining('Nothing found'), findsNothing);
       await tapOn(tester, find.textContaining('Add all'));
-      expect(find.text('Check and log'), findsOneWidget);
+      expect(find.text(t.plateOn), findsOneWidget);
       expect(find.text('2 pieces'), findsOneWidget);
       expect(fit.foodLog, isEmpty);
-      await tapOn(tester, find.text('Log 3 foods'));
+      await logIt(tester);
       expect(fit.foodLog.map((e) => e.foodId), ['a:roti', 'a:plain-dal', 'a:dahi']);
       expect(fit.foodLog.first.totalGrams, 80);
       expect(fit.foodLog.every((e) => e.meal == Meal.lunch), isTrue);
-      expect(find.text(t.foodAdded), findsOneWidget);
       await tapOn(tester, find.text(t.undo));
       expect(fit.foodLog, isEmpty);
-      expect(find.text(t.foodAdded), findsNothing);
       await close(tester);
     });
 
@@ -353,10 +358,10 @@ void main() {
       await open(tester);
       await typeLine(tester, '2 roti, 1 dal');
       await tapOn(tester, find.textContaining('Add all'));
-      await tapOn(tester, find.text('Change').last);
+      await tapOn(tester, find.textContaining('98 kcal'));
       await tapOn(tester, find.text('Dal Tadka'));
       expect(fit.lineChoices, isEmpty);
-      await tapOn(tester, find.text('Log 2 foods'));
+      await logIt(tester);
       expect(fit.foodLog.last.foodId, 'a:dal-tadka');
       expect(fit.lineChoices, {'dal': 'a:dal-tadka'});
       expect(fit.lineBook().match('daal').ids.first, 'a:dal-tadka');
@@ -376,7 +381,7 @@ void main() {
       await tapOn(tester, find.textContaining('Add all'));
       expect(find.text('Not found: zzqq ffgg'), findsOneWidget);
       expect(find.text(t.mealLineLeftOut(1)), findsOneWidget);
-      await tapOn(tester, find.text('Log 1 food'));
+      await logIt(tester);
       expect(fit.foodLog.single.foodId, 'a:roti');
       await close(tester);
     });
@@ -387,8 +392,7 @@ void main() {
       await tapOn(tester, find.textContaining('Add all'));
       expect(find.text('Not found: chowmein'), findsOneWidget);
       expect(find.text('Not found: spring roll'), findsOneWidget);
-      Navigator.of(tester.element(find.text('Check and log'))).pop();
-      await settle(tester);
+      expect(find.textContaining(RegExp('^Log lunch')), findsNothing);
       await typeLine(tester, 'canteen thali');
       expect(find.textContaining('Add: Veg thali'), findsOneWidget);
       await close(tester);
@@ -411,8 +415,8 @@ void main() {
       await tester.enterText(find.byType(TextField).last, 'banana');
       await settle(tester);
       await tapOn(tester, find.text('Banana').first);
-      expect(find.text('Log 2 foods'), findsOneWidget);
-      await tapOn(tester, find.text('Log 2 foods'));
+      expect(find.text(t.mealLineLeftOut(1)), findsNothing);
+      await logIt(tester);
       expect(fit.foodLog.map((e) => e.foodId), ['a:roti', 'a:banana']);
       expect(fit.lineChoices, {'zzqq': 'a:banana'});
       await close(tester);
@@ -422,13 +426,13 @@ void main() {
       await open(tester);
       await typeLine(tester, 'breakfast: 2 idli, chai');
       await tapOn(tester, find.textContaining('Add all'));
-      await tapOn(tester, find.bySemanticsLabel(t.increase));
+      await tapOn(tester, find.bySemanticsLabel(t.plateMoreOf('Idli')));
       expect(find.text('2.5 pieces'), findsOneWidget);
-      await tapOn(tester, find.text(t.mealBreakfast));
-      await tapOn(tester, find.text(t.mealDinner));
-      await tapOn(tester, find.text(t.nutritionToday).last);
+      await tapOn(tester, inPlate(find.text(t.mealBreakfast)));
+      await tapOn(tester, find.text(t.mealDinner).last);
+      await tapOn(tester, inPlate(find.text(t.nutritionToday)));
       await tapOn(tester, find.text(t.nutritionYesterday).last);
-      await tapOn(tester, find.text('Log 2 foods'));
+      await logIt(tester);
       expect(fit.foodLog.every((e) => e.meal == Meal.dinner), isTrue);
       expect(dayOf(fit.foodLog.first.at), shiftDays(todayDate(), -1));
       expect(fit.foodLog.first.servings * fit.foodLog.first.grams, 100);
@@ -455,7 +459,7 @@ void main() {
       await open(tester);
       await typeLine(tester, '2 mum thali, curd');
       await tapOn(tester, find.textContaining('Add all'));
-      await tapOn(tester, find.text('Log 2 foods'));
+      await logIt(tester);
       expect(fit.foodLog.first.foodId, dish.id);
       expect(fit.foodLog.first.servings, 2);
       expect(fit.foodLog.first.isDish, isTrue);
@@ -480,11 +484,13 @@ void main() {
       await tapOn(tester, offer);
       expect(find.textContaining('Add all'), findsOneWidget);
       await tapOn(tester, find.textContaining('Add all'));
-      await tapOn(tester, find.text('Log 3 foods'));
+      await logIt(tester);
+      await reopen(tester);
       expect(offer, findsOneWidget);
       await typeLine(tester, '2 idli, chai');
       await tapOn(tester, find.textContaining('Add all'));
-      await tapOn(tester, find.text('Log 2 foods'));
+      await logIt(tester);
+      await reopen(tester);
       expect(offer, findsNothing);
       final saved = fit.toJson();
       fit.resetAllData();
@@ -493,39 +499,44 @@ void main() {
       await close(tester);
     });
 
-    testWidgets('after another day and meal the page says where it went and stays there', (tester) async {
+    testWidgets('after another day and meal the page goes there and stays there', (tester) async {
       await open(tester);
       await typeLine(tester, '2 idli, chai');
       await tapOn(tester, find.textContaining('Add all'));
-      await tapOn(tester, find.text(t.mealLunch));
-      await tapOn(tester, find.text(t.mealDinner));
-      await tapOn(tester, find.text(t.nutritionToday).last);
+      await tapOn(tester, inPlate(find.text(t.mealLunch)));
+      await tapOn(tester, find.text(t.mealDinner).last);
+      await tapOn(tester, inPlate(find.text(t.nutritionToday)));
       await tapOn(tester, find.text(t.nutritionYesterday).last);
-      await tapOn(tester, find.text('Log 2 foods'));
-      expect(find.text('Added to dinner, yesterday. Anything else?'), findsOneWidget);
+      await logIt(tester);
+      expect((fit.nutritionDay, fit.openMeal), (shiftDays(todayDate(), -1), Meal.dinner));
+      await reopen(tester, Meal.dinner);
       expect(find.text('Add to dinner, yesterday'), findsOneWidget);
       await typeLine(tester, '2 roti, curd');
       await tapOn(tester, find.textContaining('Add all'));
-      await tapOn(tester, find.text('Log 2 foods'));
+      await logIt(tester);
       expect(fit.foodLog.every((e) => e.meal == Meal.dinner), isTrue);
       expect(fit.foodLog.every((e) => dayOf(e.at) == shiftDays(todayDate(), -1)), isTrue);
       await close(tester);
     });
 
-    testWidgets('changes stay when going back, and undo forgets what was learned', (tester) async {
+    testWidgets('changes stay when the window is closed, and undo forgets what was learned', (tester) async {
       await open(tester);
       await typeLine(tester, '2 roti, 1 dal');
       await tapOn(tester, find.textContaining('Add all'));
-      await tapOn(tester, find.bySemanticsLabel(t.increase));
-      await tapOn(tester, inSheet(find.text('Change')).last);
+      await tapOn(tester, find.bySemanticsLabel(t.plateMoreOf('Roti (Chapati)')));
+      await tapOn(tester, find.textContaining('98 kcal'));
       await tapOn(tester, find.text('Dal Tadka'));
-      Navigator.of(tester.element(find.text('Check and log'))).pop();
+      Navigator.of(tester.element(find.text(t.plateOn))).pop();
       await settle(tester);
-      await tapOn(tester, find.textContaining('Add all'));
+      expect(fit.foodLog, isEmpty);
+      await reopen(tester);
       expect(find.text('2.5 pieces'), findsOneWidget);
-      expect(find.text('Dal Tadka'), findsOneWidget);
-      await tapOn(tester, find.text('Log 2 foods'));
+      expect(find.textContaining('Dal Tadka'), findsOneWidget);
+      await logIt(tester);
       expect(fit.lineChoices, {'dal': 'a:dal-tadka'});
+      for (var i = 0; i < 20 && find.text(t.undo).evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
       await tapOn(tester, find.text(t.undo));
       expect(fit.foodLog, isEmpty);
       expect(fit.lineChoices, isEmpty);
@@ -563,10 +574,10 @@ void main() {
         expect(tester.takeException(), isNull);
         await tapOn(tester, find.textContaining('Add all'));
         expect(tester.takeException(), isNull);
-        await tapOn(tester, find.descendant(of: find.byType(SheetScroll).last, matching: find.text('Change')));
+        await tapOn(tester, find.textContaining('Roti (Chapati)'));
         expect(tester.takeException(), isNull);
-        expect(find.text(t.newFood), findsNWidgets(2), reason: 'the other matches are open');
-        await tapOn(tester, find.text('Log 8 foods'));
+        await tapOn(tester, find.textContaining('Roti (Chapati)'));
+        await logIt(tester);
         expect(tester.takeException(), isNull);
         expect(fit.foodLog.length, 8);
         await close(tester);

@@ -191,7 +191,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
     }
     expect(find.text(t.newFood), findsWidgets);
-    expect(find.widgetWithText(TextField, 'Zzqqx stew'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Zzqqx stew'), findsWidgets);
+    expect(tester.widget<TextField>(find.byType(TextField).last).controller!.text, isEmpty);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 10));
   });

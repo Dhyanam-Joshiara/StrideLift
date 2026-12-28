@@ -57,7 +57,6 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   late DateTime _day = fit.nutritionDay;
   late final List<FoodEntry> _was = widget.edit ? fit.mealFoods(_day, _meal) : const [];
   late MealPlate _plate = widget.edit ? fit.plateFrom(_was, logged: true) : fit.draftOf(_day, _meal) ?? MealPlate();
-  late final bool _resumed = !widget.edit && !_plate.isEmpty;
   bool _touched = false;
   final _unfolded = <PlateBlock, bool>{};
   bool _browse = false;
@@ -71,6 +70,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   @override
   void initState() {
     super.initState();
+    final resumed = !widget.edit && !_plate.isEmpty;
     if (!FoodLibrary.ready) {
       FoodLibrary.load().then((_) {
         if (mounted) setState(() {});
@@ -85,7 +85,9 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
     }
     if (food != null) _add(_loose(food), quiet: true);
     if (recipe != null) _add(fit.plateDish(recipe, _meal), quiet: true);
-    if (_resumed && (food != null || recipe != null || widget.foods.isNotEmpty)) _keep();
+    if (resumed && (food != null || recipe != null || widget.foods.isNotEmpty)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _keep());
+    }
     if (widget.code.isNotEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => _openCode(widget.code));
     if (!widget.edit && _plate.isEmpty && widget.code.isEmpty && fit.activeRecipes.isEmpty && fit.oftenEaten(most: 1).isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -892,7 +894,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
       if (!fit.eatingCare) t.mealLineProtein(fit.gramsOf(total, 'p')),
     ].where((x) => x.isNotEmpty).join(' · ');
     return [
-      const SizedBox(height: 16),
+      const SizedBox(height: 8),
       Row(children: [
         Expanded(
           child: Semantics(
@@ -1079,10 +1081,15 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
       context,
       [
         SheetTitle(_title),
-        const SizedBox(height: 14),
-        _searchBar(gc, q),
+        const SizedBox(height: 6),
+        PinnedHeaderSliver(
+          child: ColoredBox(
+            color: sheetDecoration(gc).color ?? gc.bgRaised,
+            child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: _searchBar(gc, q)),
+          ),
+        ),
         if (looking) ...[
-          if (line != null) ...[const SizedBox(height: 14), _LineRow(line: line, onTap: () => _putLine(q))],
+          if (line != null) ...[const SizedBox(height: 6), _LineRow(line: line, onTap: () => _putLine(q))],
           if (q.isEmpty) ...[
             Align(
               alignment: AlignmentDirectional.centerStart,

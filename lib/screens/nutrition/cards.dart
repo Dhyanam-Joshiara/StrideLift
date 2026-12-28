@@ -2103,7 +2103,7 @@ class _ChartCard extends StatelessWidget {
           ]),
           const SizedBox(height: 10),
           Builder(builder: (context) {
-            final big = lookBig(context);
+            final big = lookBig(context) || lookNarrow(context);
             final main = Text.rich(TextSpan(children: [
               TextSpan(text: value, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1)),
               if (unit.isNotEmpty)
