@@ -491,6 +491,21 @@ void main() {
     });
   }
 
+  test('the first time, the empty bar follows the bar that is picked', () {
+    List<double> now() => [for (final st in fit.session!.exercises.first.sets) st.weight];
+    fit.startWithExercise(squat);
+    expect(now(), everyElement(20));
+    final undo = fit.changeBar(() => fit.setBarKg(squat, 10))!;
+    expect(now(), everyElement(10));
+    undo();
+    expect(now(), everyElement(20));
+    fit.setBarKg(squat, null);
+    fit.session!.exercises.first.sets.first.weight = 40;
+    expect(fit.changeBar(() => fit.setBarKg(squat, 10)), isNull, reason: 'a typed weight stays');
+    expect(now().first, 40);
+    fit.discardSession();
+  });
+
   testWidgets('no, my bar is lighter opens the window, not now is quiet', (tester) async {
     log(4, {incline: [(10, 10)], bench: [(10, 10)]});
     await page(tester, const Size(393, 852), 1);

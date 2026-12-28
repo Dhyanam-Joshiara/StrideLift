@@ -13802,6 +13802,12 @@ abstract class AppLocalizations {
   /// **'Often'**
   String get plateOften;
 
+  /// No description provided for @plateFastFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruits and fasting food'**
+  String get plateFastFoods;
+
   /// No description provided for @fuelTitle.
   ///
   /// In en, this message translates to:
@@ -20267,13 +20273,13 @@ abstract class AppLocalizations {
   /// No description provided for @rdFast.
   ///
   /// In en, this message translates to:
-  /// **'Go lighter today, eat first if you train hard'**
+  /// **'Go lighter today, and train close to your meal'**
   String get rdFast;
 
   /// No description provided for @rdShortFast.
   ///
   /// In en, this message translates to:
-  /// **'Go lighter today, eat first if you train hard'**
+  /// **'Go lighter today, and train close to your meal'**
   String get rdShortFast;
 
   /// No description provided for @rdWhyFast.

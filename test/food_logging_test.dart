@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/energy_plan.dart';
+import 'package:gymmane/models/fast_day.dart';
 import 'package:gymmane/models/meal_line.dart';
 import 'package:gymmane/models/meal_plate.dart';
 import 'package:gymmane/models/nutrition.dart';
@@ -420,6 +421,25 @@ void main() {
       await tap(tester, find.textContaining(t.mealLineExample));
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
       expect(tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus, isTrue);
+      await close(tester);
+    });
+
+    testWidgets('fasting foods are offered on a fasting day, also to a new person', (tester) async {
+      await open(tester);
+      await tap(tester, door);
+      expect(find.text(t.plateFastFoods), findsNothing);
+      await leave(tester);
+      for (final kind in [FastKind.fruits, FastKind.vratMeal]) {
+        fit.setFastDay(todayDate(), kind);
+        expect(fit.fastFoodIdeas(todayDate()), hasLength(6), reason: kind.name);
+      }
+      expect(fit.fastFoodIdeas(shiftDays(todayDate(), 1)), isEmpty);
+      await settle(tester);
+      await tap(tester, door);
+      expect(find.text(t.plateFastFoods), findsOneWidget);
+      await tap(tester, find.text('Banana'));
+      await tap(tester, log);
+      expect(fit.foodLog.single.name, 'Banana');
       await close(tester);
     });
 

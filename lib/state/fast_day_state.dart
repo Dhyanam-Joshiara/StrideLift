@@ -183,6 +183,15 @@ mixin FastDayState on CareState {
   List<FoodItem> fastFoodsFirst(List<FoodItem> foods, {DateTime? day}) =>
       _vratOn(day ?? nutritionDay) == null ? foods : vratFirst(foods, (f) => vratFitOf(f.id, name: f.name, cat: f.cat));
 
+  List<FoodItem> fastFoodIdeas(DateTime day) => _vratOn(day) == null
+      ? const []
+      : [
+          for (final id in _vratOn(day) == FastKind.fruits
+              ? const ['banana', 'apple', 'papaya', 'makhana-roasted', 'coconut-water', 'sabudana-khichdi']
+              : const ['sabudana-khichdi', 'samak-khichdi', 'kuttu-roti', 'makhana-roasted', 'banana', 'apple'])
+            ?FoodLibrary.byId('a:$id')?.item(appLanguage),
+        ];
+
   bool fastFoodUnusual(String id, {String name = '', FoodCat? cat, DateTime? day}) =>
       _vratOn(day ?? nutritionDay) != null && !fastDays.fineFoods.contains(id) && vratFitOf(id, name: name, cat: cat) == VratFit.unusual;
 

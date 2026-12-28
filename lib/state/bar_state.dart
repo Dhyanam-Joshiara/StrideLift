@@ -188,11 +188,22 @@ mixin BarCountState on BarState, StatsState, PlacesState, AwardsState, RoutinesS
     notifyListeners();
   }
 
+  bool _untouchedBar(int at, SessionExercise e) =>
+      e.sets.isNotEmpty &&
+      previousFor(at, 0) == null &&
+      e.sets.every((st) => !st.done && (st.weight - countedBar(e.id)).abs() < 0.01);
+
   VoidCallback? changeBar(VoidCallback change) {
     final s = session;
     final open = s == null || s.complete ? const <SessionExercise>[] : [for (final e in s.exercises) if (typesPlates(e.id)) e];
     final was = [for (final e in open) barKgOf(e.id)];
-    final before = _keepSets(open);
+    final bare = [
+      if (s != null && !s.complete)
+        for (final (i, e) in s.exercises.indexed)
+          if (!typesPlates(e.id) && countedBar(e.id) > 0 && _untouchedBar(i, e)) e,
+    ];
+    final bareWas = [for (final e in bare) countedBar(e.id)];
+    final before = _keepSets([...open, ...bare]);
     change();
     var moved = false;
     for (final (i, e) in open.indexed) {
@@ -202,6 +213,14 @@ mixin BarCountState on BarState, StatsState, PlacesState, AwardsState, RoutinesS
         if (st.weight < was[i] - 0.01) continue;
         moved = true;
         _shiftSet(st, by);
+      }
+    }
+    for (final (i, e) in bare.indexed) {
+      final now = countedBar(e.id);
+      if (now <= 0 || now == bareWas[i]) continue;
+      moved = true;
+      for (final st in e.sets) {
+        _shiftSet(st, now - bareWas[i]);
       }
     }
     if (!moved) return null;

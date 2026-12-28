@@ -8349,6 +8349,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plateOften => 'Often';
 
   @override
+  String get plateFastFoods => 'Fruits and fasting food';
+
+  @override
   String get fuelTitle => 'Fuel for your run';
 
   @override
@@ -12164,10 +12167,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Customs differ from family to family. If you eat this on fasting days, tell the app once.';
 
   @override
-  String get rdFast => 'Go lighter today, eat first if you train hard';
+  String get rdFast => 'Go lighter today, and train close to your meal';
 
   @override
-  String get rdShortFast => 'Go lighter today, eat first if you train hard';
+  String get rdShortFast => 'Go lighter today, and train close to your meal';
 
   @override
   String get rdWhyFast => 'Fasting day';

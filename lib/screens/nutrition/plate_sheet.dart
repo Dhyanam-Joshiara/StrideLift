@@ -992,6 +992,12 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
     bool odd((FoodItem?, Recipe?) x) =>
         fit.fastFoodUnusual(x.$1?.id ?? x.$2?.id ?? '', name: x.$1?.name ?? x.$2?.name ?? '', cat: x.$1?.cat, day: _day);
     final often = [for (final x in all) if (!odd(x)) x, for (final x in all) if (odd(x)) x];
+    return _tileGrid(often);
+  }
+
+  Widget _tiles(List<FoodItem> foods) => _tileGrid([for (final f in foods) (f, null)]);
+
+  Widget _tileGrid(List<(FoodItem?, Recipe?)> often) {
     return SliverGrid.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
@@ -1012,6 +1018,8 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
     final meals = fit.savedMealsByUse;
     final often = fit.oftenEaten(most: 1).isNotEmpty;
     final few = meals.length <= 4 ? 4 : 3;
+    final known = {for (final (f, _) in fit.oftenEaten()) f?.id};
+    final ideas = [for (final f in fit.fastFoodIdeas(_day)) if (!known.contains(f.id)) f];
     return [
       if (_plate.isEmpty && fit.lineUses < 2)
         _LineOffer(onTap: _focus.requestFocus),
@@ -1028,6 +1036,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
           ),
       ],
       if (often) ...[_section(gc, t.plateOften), _oftenGrid()],
+      if (_plate.isEmpty && ideas.isNotEmpty) ...[_section(gc, t.plateFastFoods), _tiles(ideas)],
       if (!often && meals.isEmpty && _plate.isEmpty && fit.lineUses > 1)
         Padding(
           padding: const EdgeInsets.only(top: 10),
