@@ -75,7 +75,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 | # | Request | Status |
 |---|---|---|
-| 1 | Food: too many plus signs. A saved meal must be changeable for one day | Being built: one add button, one list "On your plate" |
+| 1 | Food: too many plus signs. A saved meal must be changeable for one day | Done: one add button, one list "On your plate", see [FOOD_LOGGING.md](FOOD_LOGGING.md) |
 | 2 | Exercise names and drawings must agree | Done. All 527 were looked at: 31 renamed, 20 main muscles corrected, 3 machines added, 19 drawings corrected. Tests keep names, steps and drawings together |
 | 3 | The weight of the bar is missing on barbell exercises | Done, see [BAR_WEIGHT.md](BAR_WEIGHT.md) |
 | 4 | The last block of a finished workout was hidden by the phone's buttons | Fixed. A test checks the bottom of 40 pages |
@@ -84,7 +84,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | C | Naps and a second sleep in a day | Done |
 | D | App lock | Not wanted |
 | E | One name for the upper back | Done |
-| F | "Fasting today": one meal on Mondays, one meal or fruits and fasting food on Ekadashi | Being built |
+| F | "Fasting today": one meal on Mondays, one meal or fruits and fasting food on Ekadashi | Done, see [FASTING_DAYS.md](FASTING_DAYS.md) |
 
 ## Version 1.10.0: published
 
@@ -173,6 +173,10 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 | 28 Dec 2026 | A set's weight always means bar and plates. The app says so, and old numbers can be corrected with undo | The owner logged only the plates |
 | 28 Dec 2026 | Wrong drawing: the drawing is corrected. Wrong name: the exercise is renamed, and the old name still finds it | Old workouts keep their meaning |
 | 28 Dec 2026 | Ekadashi is calculated in the app from sun and moon, and every date can be moved by a day | Calendars differ, and the app works offline |
+| 28 Dec 2026 | A fixed fasting day, like every Monday, counts by itself. Only "Ask me each time" asks | The person has said it once |
+| 28 Dec 2026 | "Day starts at" stays at 6 am at most | A later start moved morning workouts to the day before, also in past weeks |
+| 28 Dec 2026 | Main sleep is the longest one. Under 3 hours it is a nap | One simple rule for shift workers and everybody else |
+| 28 Dec 2026 | The bar of a Smith machine is not counted until the person sets it | These bars differ a lot |
 | 28 Dec 2026 | No kind of fasting day that asks for no food or no water at all | Safety |
 | 25 Dec 2026 | Under 18: no calorie cut, no fasting, no goal weight, no supplement ideas. One rule file for all doors (`food_rules.dart`) | A tester of 16 could fast and set 800 kcal. The old doors existed in 1.9.0 too |
 | 25 Dec 2026 | Under 18 the Ramadan mode is off as well. To be confirmed by the owner | It belongs to fasting |
@@ -260,7 +264,12 @@ Found, but not decided or not solved yet.
 | O46 | Limit | Sled push, sled pull, burpee broad jump, sandbag lunge and wall ball have no drawing yet, only words and an icon | 1.10.0 |
 | O47 | Check | The pages of World Triathlon and the Hyrox rule books could not be opened. The triathlon distances come from search results | 1.10.0 |
 | O48 | Check | On a real phone: 1.10.0 was only tried in a browser and in tests. Camera, GPS, voice, notifications, dialler, watch and the screen reader need a real look | 1.10.0 |
-| O49 | Change | Naps and a second sleep a day cannot be logged. "The day starts at" stops at 6 am | 1.10.0 |
+| O55 | Check | On a real phone: the note the evening before a fasting day, sleep from Health Connect with naps | 1.11.0 |
+| O56 | Limit | Weights of bars are usual values, not measured. People who typed the plates of one side only still get a number that is too low | 1.11.0 |
+| O57 | Limit | Values of the 49 new foods come from typical home recipes. Sources for singhara and samak are thin | 1.11.0 |
+| O58 | Limit | Ekadashi: 1 of 396 dates between 2025 and 2040 differs from a second program (November 2028, almost exactly at sunrise). Calendars of families can differ by a day, so dates can be moved | 1.11.0 |
+| O59 | Limit | The steps of the renamed exercises are new in English only. The hidden languages keep the old ones | 1.11.0 |
+| O60 | Limit | The watch always types the whole weight, bar included | 1.11.0 |
 | O50 | Change | After a wrong tap on "Pregnancy" the goal weight must be set again | 1.10.0 |
 | O51 | Change | The first tip covers much of a very small screen | 1.10.0 |
 | O54 | Not checked | Not repeated in the second check: a few low ones from Kabir, Dev and Priya. See the testers' notes | 1.10.0 |
@@ -270,7 +279,6 @@ Found, but not decided or not solved yet.
 | O43 | Check | On a real phone: opening the dialler with a help number, the reminders for recovery and period, the voice against the last run | 1.10.0 |
 | O44 | Change | "Normal" is cut off in the recovery settings with the largest text. Choosing only "Lower back" gives a workout with one exercise | 1.10.0 |
 | O35 | Limit | Older app versions show 0 for values that 1.9.0 marks as not known | 1.9.0 |
-| O34 | Decision | Everyday foods still missing: aloo tikki, veg sandwich, veg burger, cornflakes, daliya, soup, khakhra, fafda, dahi vada, chole kulche, chowmein, spring roll, manchurian, makhana, dry fruits, rasmalai, mango, banana and strawberry shake, badam milk, lemon tea. Add them? | 1.9.0 |
 | O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
 | O29 | Decision | Open Food Facts likes apps to give a contact email and fill in a short form about their use. Today the app sends only its name, version and public web address | 1.9.0 |
 | O30 | Limit | Android now asks for the camera permission before the first food, run or progress photo too, because the app has a camera screen of its own | 1.9.0 |

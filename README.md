@@ -29,11 +29,12 @@ Screenshots show made-up sample data.
 ## What it does for you
 
 ### Train
-- 500+ exercises with moving drawings, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
+- 530 exercises with moving drawings, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
 - **New to training?** Answer one question and get five easy moves with no equipment
 - Workouts that fit 20, 40 or 60 minutes
 - Routines, or a week plan: push pull legs, upper lower, full body, two muscles a day or your own mix
 - A live workout with a rest timer, your numbers from last time and personal records
+- **[The bar counts too](docs/BAR_WEIGHT.md):** every barbell set shows the bar and the plates on each side
 - **What to lift next:** a suggestion from your last workouts, sleep, energy and rest, [with the reason](docs/WEIGHT_HINTS.md)
 - **Three exercises for the same part?** The app says so and offers another part
 - Lower the weight in the middle of a set
@@ -52,16 +53,17 @@ Screenshots show made-up sample data.
 - Export a file that Strava accepts
 
 ### Eat
-- Search more than 700 foods, with Indian dishes, masalas and other kitchen basics. Count pieces or katoris and log a whole thali in one go
+- **[One button, one plate](docs/FOOD_LOGGING.md):** search more than 800 foods, pick a saved meal and change any amount just for today
 - Search understands daal, sabji and small typing mistakes
 - **Type or say the whole meal:** "2 roti, 1 katori dal, curd", [check the list](docs/ONE_LINE_MEALS.md) and log it
 - [Scan the barcode](docs/BARCODES.md) of packed food
 - **My plan** asks a few questions and suggests daily calories, protein, carbs, fat, fiber and water for losing fat, building muscle, gaining weight or staying healthy. It has [safety limits](docs/CALORIE_PLAN.md)
-- Water, supplements, saved meals, recipes and a shopping list
+- **[Fasting days](docs/FASTING_DAYS.md):** one meal, or fruits and fasting food, every week or on Ekadashi. The dates are worked out on your phone
+- Water, supplements, recipes and a shopping list
 
 ### Rest
 - **[Ready score](docs/READY.md)** each morning, with its reasons and one tip
-- [Sleep and mood](docs/MOOD_AND_SLEEP.md): five faces, and each one asks something that fits
+- [Sleep, naps and mood](docs/MOOD_AND_SLEEP.md): five faces, and each one asks something that fits
 - [How do your legs feel?](docs/RECOVERY.md) One and two days after a workout, your answer sets the recovery chart
 - [Period log](docs/CYCLE.md) with phases, calendar and your own patterns. Off until you switch it on
 - [Lifestyle notes](docs/LIFESTYLE.md) for adults, private and without judging
