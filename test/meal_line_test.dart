@@ -481,7 +481,8 @@ void main() {
       final offer = find.text('Or type the whole meal: 2 roti, 1 katori dal, curd');
       expect(offer, findsOneWidget);
       await tapOn(tester, offer);
-      expect(find.textContaining('Add all'), findsOneWidget);
+      expect(find.textContaining('Add all'), findsNothing, reason: 'an example is not food that was eaten');
+      await typeLine(tester, '2 roti, 1 katori dal, curd');
       await tapOn(tester, find.textContaining('Add all'));
       await logIt(tester);
       await reopen(tester);
