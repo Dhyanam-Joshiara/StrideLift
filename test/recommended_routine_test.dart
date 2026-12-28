@@ -11,9 +11,9 @@ const _mainPath = {
   'warm-up': ["Yuri's Shoulder Band Warmup", 'Wrist Prep', 'Squat Sky Reaches', 'Deadbugs', 'Arch Hang',
     'Parallel Bar Support Hold', 'Bodyweight Squat', 'Push-up'],
   'pull-up': ['Scapular Pulls', 'Arch Hang', 'Pull-up Negatives', 'Pull-up', 'Weighted Pull-up'],
-  'squat': ['Assisted Squat', 'Bodyweight Squat', 'Split Squats', 'Bulgarian Split Squat', 'Beginner Shrimp Squat',
+  'squat': ['Assisted Squat', 'Bodyweight Squat', 'Split Squat', 'Bulgarian Split Squat', 'Beginner Shrimp Squat',
     'Intermediate Shrimp Squat', 'Advanced Shrimp Squat', 'Weighted Shrimp Squat'],
-  'dip': ['Parallel Bar Support Hold', 'Negative Dip', 'Chest Dip', 'Weighted Tricep Dips'],
+  'dip': ['Parallel Bar Support Hold', 'Negative Dip', 'Chest Dip', 'Weighted Triceps Dip'],
   'hinge': ['Bodyweight Romanian Deadlift', 'Bodyweight Single-Leg Deadlift', 'Banded Nordic Curl Negative',
     'Banded Nordic Curl', 'Nordic Curl'],
   'row': ['Vertical Row', 'Incline Row', 'Horizontal Row', 'Wide Row', 'Weighted Inverted Row'],
@@ -49,7 +49,7 @@ void main() {
     expect(find('Scapular Pulls')?.name, 'Scapular Pull-up');
     expect(find('Pull-up Negatives')?.name, 'Negative Pull-up');
     expect(find('Deadbugs')?.name, 'Dead Bug');
-    expect(find('Horizontal Row')?.name, 'Bench Pull-ups');
+    expect(find('Horizontal Row')?.name, 'Inverted Row');
     expect(find('Nordic Curl')?.id, 'nordic-curl');
   });
 

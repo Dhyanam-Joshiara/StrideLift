@@ -39,6 +39,7 @@ It never goes up by more than one step, and it never goes up without a reason.
 
 ## The next weight
 
+- On barbell exercises every weight is the whole weight with the bar, and nothing below the bar is suggested. If your last weights are below the bar, the app first asks whether you counted only the plates ([how](BAR_WEIGHT.md)).
 - One step is your own weight step in Settings, or the next pair of dumbbells or the next plate on the machine if you listed them. On assisted machines a step is less help.
 - The reps come from the Epley sum: `weight × (1 + reps / 30)`. For 12.5 kg × 12 that gives 17.5, so 15 kg should go about 5 times.
 - If fewer than **3 reps** are expected, the app asks for more reps first and does not suggest the weight.
@@ -70,6 +71,8 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 - **2 or more:** one step lighter. If one step is more than 15 percent, the weight stays and each set gets 2 reps fewer.
 
 **A night is more than its hours.** A night you rated Bad or Awful is a bad night, and the card never calls such sleep fine. The [ready score](READY.md) on Home uses the same points, so the two never disagree. It follows the same rule for words: "Slept well" needs 7 hours or more, a rating of Okay or better, and no "Woke up often" or "Nightmares". Without a rating only the hours are said, for example "7h 50m of sleep".
+
+**Naps count** as part of the day's sleep. A nap without a night leaves the night unknown ([rule](MOOD_AND_SLEEP.md#naps-and-a-second-sleep)).
 
 **Your usual sleep** is the middle value of the nights 3 to 30 days ago, if at least 5 are known. Until then 7 hours is used, and the card says so.
 

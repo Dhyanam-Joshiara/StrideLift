@@ -133,7 +133,7 @@ void main() {
         'Quick Feet',
         'Side Plank Hip Adduction',
         'Basic Toe Touch',
-        'Kettlebell High Pull',
+        'Barbell High Pull',
         'Cable Internal Rotation',
         'Kettlebell Halo',
       ]));

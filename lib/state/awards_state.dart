@@ -335,11 +335,11 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
       }, foodLog.length);
 
   ({int logged, int rested}) get _nights {
-    final health = healthByDay[HealthMetric.sleep] ?? const <String, List<double>>{};
+    final health = {...?healthByDay[HealthMetric.sleep]?.keys};
     return _remember('awardNights', () {
       final per = <String, double>{
-        for (final e in health.entries)
-          if (e.value.isNotEmpty) e.key: e.value.first,
+        for (final day in health)
+          if (phoneSleepOn(DateTime.parse(day)) case final p when p.night.isNotEmpty) day: p.nightMin / 60,
         for (final e in sleepLog) HealthMetrics.dayKey(e.day): e.hours,
       };
       return (logged: per.length, rested: per.values.where((h) => h >= 7).length);
@@ -616,7 +616,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
     final logs = (
       foodLog.length,
       waterLog.length,
-      sleepLog.length,
+      sleepLog.length + napLog.length,
       moods.length,
       recovery.length,
       bodyweight.length,
@@ -709,6 +709,7 @@ mixin AwardsState on FitCore, SplitState, StatsState, SettingsState, RecoverySta
       foodLog.isNotEmpty ||
       waterLog.isNotEmpty ||
       sleepLog.isNotEmpty ||
+      napLog.isNotEmpty ||
       moods.isNotEmpty ||
       recovery.isNotEmpty ||
       measures.isNotEmpty ||

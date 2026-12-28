@@ -44,8 +44,7 @@ geometry is untouched.
 Every exercise in the catalogue names the illustration it uses in its `art:`
 field, and the files under `assets/art/` are named after the Workout Guide
 exercise they come from, so any frame can be traced back to its original.
-Several exercises share one illustration when they are the same movement done
-with different equipment.
+Exercises share an illustration only when the movement and the equipment are the same.
 
 **Taken straight from Everkinetic.** 88 illustrations that Workout Guide does
 not use come directly from the Everkinetic `dist/svg/` drawings: each
@@ -67,6 +66,15 @@ are unchanged.
 Pose, camera, equipment and the three frames follow the original; the person was redrawn by
 hand, and the body stands still between the frames. Plates, bar and bench lines come from the
 original where possible. They stay under CC BY-SA 4.0. The sources are in `tools/art/`.
+
+**Adapted for the right equipment.** 19 drawings are adaptations made for StrideLift in December
+2026, because the drawing used before showed other equipment than the exercise: seven kettlebell
+drawings start from the dumbbell drawing of the same movement and `kettlebell-russian-twist` from
+the plate one, `nordic-curl` lost its band, `donkey-calf-raise-bodyweight` its plate,
+`smith-shoulder-press`, `dumbbell-incline-row`, `barbell-seated-calf-raise`,
+`assisted-dip-kneeling`, `dumbbell-close-grip-press`, `flat-dumbbell-fly`, `flat-cable-fly`,
+`smith-bulgarian-split-squat` and `barbell-bulgarian-split-squat` were put together from the
+drawings of related exercises above, with new equipment lines. They stay under CC BY-SA 4.0.
 
 ## Indian foods
 

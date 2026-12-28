@@ -70,7 +70,7 @@ void main() {
     expect(search('planche'), contains('Full Planche'));
     expect(search('crow pose'), contains('Frog Stand'));
     expect(search('human flag'), contains('Human Flag Hold'));
-    expect(search('weighted dip'), contains('Weighted Tricep Dips'));
+    expect(search('weighted dip'), contains('Weighted Triceps Dip'));
     expect(search('back lever'), isNot(contains('Dead Hang')));
   });
 

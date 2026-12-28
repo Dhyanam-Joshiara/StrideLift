@@ -75,10 +75,11 @@ If nothing fits, the line says **Not found** with "Search" and "New food". It is
 **Amounts.**
 
 - One packet of instant noodles is 70 g.
+- A katori of roasted makhana is 15 g, of mixed dry fruits 100 g, of potato chips 30 g.
 - A number with no unit counts natural portions (pieces, katoris, cups). From 20 upwards it is read as grams (`paneer 200`).
 - A unit that is not the food's own is turned into grams: katori or bowl 150 g, cup 150 g, glass 250 g, plate 225 g, tbsp or spoon 15 g, tsp 5 g, handful 30 g, scoop 30 g, pinch 0.5 g.
 - A peg is 30 ml, a large (or big) peg 60 ml, as on the Lifestyle page. `rum 2 peg` is 60 ml of rum and asks "Is this right?", because the size was not said.
-- One plate is 3 idli, 4 puri, 6 pani puri or momos, 2 medu vada or samosa, 4 dhokla, or one and a half katori.
+- One plate is 3 idli, 4 puri, 6 pani puri or momos, 2 medu vada or samosa, 4 dhokla, 2 aloo tikki, dahi vada, spring rolls or rasmalai, 3 sabudana vada, 4 kuttu puri, 5 fafda, or one and a half katori.
 - Single nuts have a weight: almond 1.2 g, cashew 1.5 g, walnut 4 g, peanut 0.6 g, pistachio 0.7 g.
 - No amount: the amount you logged most often for this food among the last 10 times. If you never logged it, one usual portion.
 - Guessed amounts are marked "Is this right?" too.
@@ -102,4 +103,4 @@ When you pick a different food for some words and then log, those words choose t
 - "half fry" and "half boiled" are not read as half.
 - Gluten, brand names and cooking oil you did not type are not added.
 - The keyboard's key says Search, so it cannot type a new line. Pasted lines work.
-- "sabzi", "salad", "chutney" or "halwa" alone pick a common one and ask you to check.
+- "daliya", "soup", "sabzi", "salad", "chutney" or "halwa" alone pick a common one and ask you to check.

@@ -116,8 +116,8 @@ void main() {
       at(const {kPullUpBar});
       final plan = kProgramTemplates.firstWhere((p) => p.id == 'home');
       final names = {for (final w in fit.templateWorkouts(plan)) for (final m in w.moves) m.$1.name};
-      expect(names, containsAll(['Pull-up', 'Chin-up', 'Split Squats']));
-      expect(names, isNot(contains('Triceps Dip')));
+      expect(names, containsAll(['Pull-up', 'Chin-up', 'Split Squat']));
+      expect(names, isNot(contains('Bench Dip')));
       expect(fit.gearMissing(fit.exerciseById('RrLske5')!), kBench);
     });
 

@@ -123,7 +123,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     final e = exerciseById(id);
     if (e == null || isRepsOnly(id)) return 0;
     final move = movementOf(e);
-    final bar = fromDisplayWeight(barFor(id));
+    final bar = barKgOf(id);
     final shown = starterLoad(
       movement: move.id,
       compound: move.compound,

@@ -68,7 +68,8 @@ bool manyHeavyDays(List<MoodEntry> moods, DateTime today) {
 bool badNight(int? quality) => quality != null && quality <= 2;
 
 class SleepEntry {
-  const SleepEntry({required this.id, required this.bed, required this.wake, this.quality, this.note = '', this.tags = const []});
+  const SleepEntry(
+      {required this.id, required this.bed, required this.wake, this.quality, this.note = '', this.tags = const [], this.nap = false, this.timed = true});
 
   final String id;
   final DateTime bed;
@@ -76,6 +77,8 @@ class SleepEntry {
   final int? quality;
   final String note;
   final List<String> tags;
+  final bool nap;
+  final bool timed;
 
   int get minutes => wake.difference(bed).inMinutes;
   double get hours => minutes / 60;
@@ -91,6 +94,8 @@ class SleepEntry {
         if (quality != null) 'q': quality,
         if (note.isNotEmpty) 'n': note,
         if (tags.isNotEmpty) 't': tags,
+        if (nap) 'p': true,
+        if (!timed) 'u': true,
       };
 
   static SleepEntry? fromJson(Map<String, dynamic> j) {
@@ -106,6 +111,8 @@ class SleepEntry {
       quality: (j['q'] as num?)?.toInt().clamp(1, 5),
       note: j['n'] is String ? j['n'] as String : '',
       tags: [...(j['t'] is List ? j['t'] as List : const []).whereType<String>()],
+      nap: j['p'] == true,
+      timed: j['u'] != true,
     );
   }
 }

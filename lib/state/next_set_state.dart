@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionState, EnergyPlanState, TrainingState, WorkoutState {
+mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionState, EnergyPlanState, TrainingState, WorkoutState, BarCountState {
   int _liftsIn(Iterable<String> ids) => ids.where(countsForMuscles).length;
 
   List<PastLift> _pastOf(String id) {
@@ -41,9 +41,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     final body = profile.weightKg > 0 ? profile.weightKg : 75.0;
     double load(double kg) => assisted ? math.max(1.0, body - kg) : loadOf(id, kg, DateTime.now());
     double barred(double from, double kg) {
-      if (exerciseById(id)?.equipment != 'Barbell' || assisted) return kg;
-      final bar = fromDisplayWeight(barFor(id));
-      return from >= bar - 0.001 && kg < bar ? bar : kg;
+      return assisted ? kg : overBar(id, from, kg);
     }
 
     double up(double kg) => assisted && kg <= 0 ? kg : _round3(_bumped(id, kg, assisted ? -1 : 1));
@@ -120,6 +118,14 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     return share < 0.5 ? null : share;
   }
 
+  bool lastUnderBar(String id) => lastSetsFor(id).any((s) => s.counts && s.weight > 0 && underBar(id, s.weight));
+
+  double? oldBarAsk(int exIdx) {
+    final e = session?.exercises.elementAtOrNull(exIdx);
+    if (e == null || session!.complete || painLately(e.id)) return null;
+    return askOldBar(e.id);
+  }
+
   bool _ownWay(String id) => progressRules[id]?.kind == ProgressKind.manual || progressStep[id] == 0;
 
   bool _hintable(int exIdx) {
@@ -128,7 +134,8 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     if (s == null || e == null || !weightHints || s.manual || s.complete || s.deload) return false;
     if (modeOf(e.id).isNotEmpty || s.hintsDone.contains(e.id) || nthInSession(e) > 0) return false;
     if (e.sets.any((st) => st.done) || !e.sets.any((st) => st.counts)) return false;
-    return !_ownWay(e.id) && lastSetsFor(e.id).any((l) => l.counts && l.reps > 0);
+    if (_ownWay(e.id) || !lastSetsFor(e.id).any((l) => l.counts && l.reps > 0)) return false;
+    return !lastUnderBar(e.id) || painLately(e.id);
   }
 
   bool get asksEnergy {
@@ -221,7 +228,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     final s = session;
     final e = s?.exercises.elementAtOrNull(exIdx);
     if (s == null || e == null) return false;
-    if (s.deload || _painNow(e)) return true;
+    if (s.deload || _painNow(e) || lastUnderBar(e.id)) return true;
     final ready = readinessFor(e.primary, energyNow: s.energy);
     if (ready.holdsBack) return true;
     if (hasProgress(e.id)) return ready.tiring.isNotEmpty || (_daysSinceLift ?? 0) >= kBreakDays;

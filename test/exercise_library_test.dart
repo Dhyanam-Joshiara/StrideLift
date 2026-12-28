@@ -96,7 +96,7 @@ void main() {
     test('gemelos en plural, por músculo y con palabras desordenadas', () {
       expect(search('Calf raises'), contains('Bodyweight Standing Calf Raise'));
       expect(search('calves'), contains('Donkey Calf Raise'));
-      expect(search('machine calf raise'), contains('Lever Standing Calf Raise'));
+      expect(search('machine calf raise'), contains('Machine Standing Calf Raise'));
       expect(search('seated calf raises'), contains('Dumbbell Seated One Leg Calf Raise'));
       expect(search('calf ra'), contains('Smith Calf Raise'));
     });

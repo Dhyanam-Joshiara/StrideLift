@@ -395,7 +395,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       ];
     }
     final first = base.isEmpty ? SessionSet(10, 0, false) : base.first;
-    final warmWeight = fromDisplayWeight(_roundTo(toDisplayWeight(first.weight * 0.5), plateStep));
+    final warmWeight = overBar(id, first.weight, fromDisplayWeight(_roundTo(toDisplayWeight(first.weight * 0.5), plateStep)));
     final out = <SessionSet>[];
     var w = 0;
     final hold = nextHoldSeconds(id, nth);
@@ -427,7 +427,12 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   @override
   List<SessionSet> _openingSets(String id, {int? count, List<PlannedSet>? planned, int nth = 0}) =>
-      _withSides(id, _openingSetsRaw(id, count: count, planned: planned, nth: nth));
+      _withBar(id, _withSides(id, _openingSetsRaw(id, count: count, planned: planned, nth: nth)));
+
+  List<SessionSet> _withBar(String id, List<SessionSet> sets) {
+    if (typesPlates(id) && _typedPlates(id, sets)) _countBar(id, sets);
+    return sets;
+  }
 
   List<SessionSet> _openingSetsRaw(String id, {int? count, List<PlannedSet>? planned, int nth = 0}) {
     if (planned != null && planned.isNotEmpty) return _fromPlan(id, planned, nth);
@@ -667,11 +672,11 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final light = w == 3;
     final sets = [
       for (var i = 0; i < 3; i++)
-        SessionSet(kWaveReps[w][i], _waveRound(id, st.tm * kWavePct[w][i] / 100), false,
+        SessionSet(kWaveReps[w][i], overBar(id, st.tm, _waveRound(id, st.tm * kWavePct[w][i] / 100)), false,
             goal: light || i < 2 ? null : '${kWaveReps[w][i]}+'),
       if (!light)
         for (var i = 0; i < progressRule(id).extra; i++)
-          SessionSet(kWaveReps[w][0], _waveRound(id, st.tm * kWavePct[w][0] / 100), false),
+          SessionSet(kWaveReps[w][0], overBar(id, st.tm, _waveRound(id, st.tm * kWavePct[w][0] / 100)), false),
     ];
     return (sets: sets, weightKg: sets[2].weight, reps: sets[2].reps, move: NextMove.wave);
   }
@@ -683,7 +688,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final aim = top * (100 - pct) / 100;
     if (stackFor(id) != null) return floorToStack(id, aim);
     final grid = weightStep;
-    return _round3(fromDisplayWeight(math.max(0.0, (toDisplayWeight(aim) / grid).round() * grid)));
+    return overBar(id, top, _round3(fromDisplayWeight(math.max(0.0, (toDisplayWeight(aim) / grid).round() * grid))));
   }
 
   List<SessionSet> schemeSets(String id, double top, int reps, int count) {
@@ -763,7 +768,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final shown = toDisplayWeight(from);
     var next = (shown * (100 - progressRule(id).deloadPct) / 100 / grid).round() * grid;
     if (next >= shown) next = shown - grid;
-    return _round3(fromDisplayWeight(math.max(0.0, next)));
+    return overBar(id, from, _round3(fromDisplayWeight(math.max(0.0, next))));
   }
 
   ({List<SessionSet> sets, double weightKg, int reps, NextMove move})? _nextPlan(String id, [int nth = 0]) {
@@ -1008,7 +1013,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   void _tellBar(WorkoutSession s) {
     if (barTold || !newToTheBar) return;
     final first = s.exercises
-        .where((e) => exerciseById(e.id)?.equipment == 'Barbell' && !isAssisted(e.id) && exerciseHistory(e.id).isEmpty)
+        .where((e) => barSaid(e.id) && exerciseHistory(e.id).isEmpty)
         .firstOrNull;
     if (first == null) return;
     s.barNote = first.id;
@@ -1016,7 +1021,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   String? barWeightNote(String id) => session?.barNote == id
-      ? ltr('${weightValueFor(id, fromDisplayWeight(barFor(id)))} ${unitsFor(id)}')
+      ? ltr('${weightValueFor(id, barKgOf(id))} ${unitsFor(id)}')
       : null;
 
   void _sayNext() {
@@ -1037,7 +1042,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       if (modeOf(e.id).isNotEmpty || isRepsOnly(e.id)) continue;
       for (final st in e.sets) {
         if (st.kind == SetKind.warmup || st.weight <= 0) continue;
-        st.weight = fromDisplayWeight(_roundTo(toDisplayWeight(st.weight * 0.9), plateStep));
+        st.weight = overBar(e.id, st.weight, fromDisplayWeight(_roundTo(toDisplayWeight(st.weight * 0.9), plateStep)));
       }
     }
   }
@@ -1652,6 +1657,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       st.reps = prev.reps;
     }
     st.weight = prev.weight;
+    if (typesPlates(s.exercises[exIdx].id) && underBar(s.exercises[exIdx].id, st.weight)) st.weight = _round3(st.weight + barKgOf(s.exercises[exIdx].id));
     _fitParts(s.exercises[exIdx].id, st);
     if (prev.sec != null) st.sec = prev.sec;
     if (prev.km != null) st.km = prev.km;
@@ -2645,9 +2651,21 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     setSessionWeight(exIdx, setIdx, _bumped(id, session!.exercises[exIdx].sets[setIdx].weight, dir));
   }
 
+  double lessKg(String id, double kg) {
+    final to = _bumped(id, kg, -1);
+    return showsPlates(id, kg) ? math.max(barKgOf(id), to) : to;
+  }
+
+  double moreKg(String id, double kg) => _bumped(id, kg, 1);
+
   double _bumped(String id, double kg, int dir) {
     if (stackFor(id) != null) return snapToStack(id, kg, dir: dir);
     final step = weightStepFor(id);
+    final bar = countedBar(id);
+    if (bar > 0 && kg >= bar - 0.01 && (dir > 0 || kg > bar + 0.01)) {
+      final under = toShownFor(id, bar);
+      return fromShownFor(id, under + math.max(0, _roundTo(toShownFor(id, kg) - under, step) + dir * step));
+    }
     return fromShownFor(id, math.max(0, _roundTo(toShownFor(id, kg), step) + dir * step));
   }
 
@@ -2664,7 +2682,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
           spec.$2,
           id != null && stackFor(id) != null
               ? snapToStack(id, target * spec.$1 / 100)
-              : fromDisplayWeight(_roundTo(toDisplayWeight(target * spec.$1 / 100), plateStep)),
+              : overBar(id ?? '', target, fromDisplayWeight(_roundTo(toDisplayWeight(target * spec.$1 / 100), plateStep))),
           false,
           kind: SetKind.warmup,
         ),
@@ -2882,7 +2900,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final started = from.sets.any((st) => st.done);
     final count = left > 0 ? left : null;
     final next = SessionExercise(to.id, to.name, to.primary,
-        started ? _withSides(toId, _workingOpeners(toId, count: count)) : _openingSets(toId, count: count),
+        started ? _withBar(toId, _withSides(toId, _workingOpeners(toId, count: count))) : _openingSets(toId, count: count),
         linkedNext: from.linkedNext,
         jumpNext: from.jumpNext,
         swappedFrom: from.swappedFrom ?? from.id,
@@ -2988,7 +3006,9 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       for (final e in s.exercises) {
         final doneSets = e.sets.where((st) => st.done).map((st) => st.logged).toList();
         if (doneSets.isNotEmpty) {
-          logged.add(LoggedExercise(e.id, e.name, e.primary, doneSets, incline: lastIncline(e.id)));
+          final bar = countedBar(e.id);
+          logged.add(LoggedExercise(e.id, e.name, e.primary, doneSets,
+              incline: lastIncline(e.id), bar: e.bare || bar <= 0 || doneSets.any((x) => x.weight < bar - kBarSlack) ? null : bar));
         }
       }
       final entry = LoggedSession(s.loggedAt ?? last?.add(const Duration(seconds: _afterLast)) ?? DateTime.now(), s.summaryDuration ?? 0, logged, routineId: s.routineId, name: s.name, deload: s.deload);
@@ -3717,7 +3737,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
               e.sets
                   .map((x) => SessionSet(x.sided ? x.left! : x.reps, x.weight, true,
                       kind: x.kind, rpe: x.rpe, sec: x.sec, km: x.km, note: x.note, repsR: x.right, parts: x.parts))
-                  .toList()))
+                  .toList(),
+              bare: e.bar == null))
           .toList();
     _restTimer?.cancel();
     _elapsedBefore = ls.durationSec;

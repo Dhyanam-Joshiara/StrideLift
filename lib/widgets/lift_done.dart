@@ -232,6 +232,7 @@ class LiftSeen extends StatelessWidget {
         ]),
         if (body != null && big) ...[const SizedBox(height: 10), Center(child: body)],
       ]),
+      sheetPadding: EdgeInsets.fromLTRB(lookSide(context), 18, lookSide(context), 24 + MediaQuery.viewPaddingOf(context).bottom),
       sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (s.hrAvg != null) ...[
           DoneCard([DoneLine(icon: PhosphorIconsRegular.heart, title: '${s.hrAvg} ${t.healthBpm}')]),
@@ -241,6 +242,21 @@ class LiftSeen extends StatelessWidget {
       ]),
     );
   }
+}
+
+class BarIncluded extends StatelessWidget {
+  const BarIncluded(this.session, {super.key});
+
+  final LoggedSession session;
+
+  @override
+  Widget build(BuildContext context) => session.exercises.any((e) => e.bar != null)
+      ? Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Text(t.barIncludedAll,
+              textAlign: TextAlign.center, style: AppTheme.f(14, weight: FontWeight.w500, color: context.gc.textSecondary, height: 1.35)),
+        )
+      : const SizedBox.shrink();
 }
 
 class DoneCard extends StatelessWidget {

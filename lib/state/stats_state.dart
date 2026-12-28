@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState, SettingsState, TimelineState {
+mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState, BarState, SettingsState, TimelineState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
     final pool = kExercises.where((e) => e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e));
@@ -438,19 +438,18 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
       return (reps: few, weight: aim < kg - 0.001 ? aim : math.min(kg, snapToStack(id, kg, dir: -1)));
     }
     final used = _usedLighter(id, kg);
-    if (used != null) return (reps: few, weight: used);
+    if (used != null) return (reps: few, weight: _heavierThanBar(id, kg) ? overBar(id, kg, used) : used);
     final step = weightStepFor(id);
     final shown = toShownFor(id, kg);
     var next = _roundTo(shown * 0.8, step);
     if (next > shown - step + 0.001) next = _roundTo(shown, step) - step;
     if (next <= 0 && shown > 0.5) next = math.max(0.5, math.min(_roundTo(shown * 0.8, 0.5), _roundTo(shown, 0.5) - 0.5));
     if (next >= shown) next = 0;
-    if (exerciseById(id)?.equipment == 'Barbell') {
-      final bar = toShownFor(id, fromDisplayWeight(barFor(id)));
-      if (shown > bar + 0.001 && next < bar) next = bar;
-    }
-    return (reps: few, weight: _round3(fromShownFor(id, math.max(0, next))));
+    final to = _round3(fromShownFor(id, math.max(0, next)));
+    return (reps: few, weight: _heavierThanBar(id, kg) ? overBar(id, kg, to) : to);
   }
+
+  bool _heavierThanBar(String id, double kg) => kg > countedBar(id) + 0.01;
 
   double? _usedLighter(String id, double kg) {
     double? best;

@@ -387,10 +387,10 @@ void main() {
 
     testWidgets('a line with nothing known still shows every part', (tester) async {
       await open(tester);
-      await typeLine(tester, 'half plate chowmein and 2 spring roll');
+      await typeLine(tester, 'half plate sizzler and 2 modak');
       await tapOn(tester, find.textContaining('Add all'));
-      expect(find.text('Not found: chowmein'), findsOneWidget);
-      expect(find.text('Not found: spring roll'), findsOneWidget);
+      expect(find.text('Not found: sizzler'), findsOneWidget);
+      expect(find.text('Not found: modak'), findsOneWidget);
       expect(find.textContaining(RegExp('^Log lunch')), findsNothing);
       await typeLine(tester, 'canteen thali');
       expect(find.textContaining('Add: Veg thali'), findsOneWidget);
