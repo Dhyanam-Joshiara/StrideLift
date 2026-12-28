@@ -9,6 +9,7 @@ import 'package:gymmane/services/guide.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const bar = 48.0;
@@ -48,6 +49,26 @@ void main() {
     fit.pendingAwards.clear();
   });
   tearDown(() => fit.resetAllData());
+
+  testWidgets('room for the buttons of the phone is kept once, not twice', (tester) async {
+    tester.view
+      ..physicalSize = const Size(393, 852)
+      ..devicePixelRatio = 1
+      ..padding = const FakeViewPadding(top: 28, bottom: bar)
+      ..viewPadding = const FakeViewPadding(top: 28, bottom: bar);
+    addTearDown(tester.view.reset);
+    fit.saveMood(4);
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pump(const Duration(seconds: 1));
+    fit.goWellness();
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    final done = tester.getRect(find.byType(GoButton).last);
+    expect(852 - bar - done.bottom, inInclusiveRange(8, 24));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 6));
+  });
 
   for (final (w, h) in const [(393.0, 852.0), (320.0, 640.0)]) {
     for (final route in routes) {
