@@ -18,6 +18,7 @@ import '../services/media_store.dart';
 import '../services/progress_reports.dart';
 import '../widgets/progress_report_view.dart';
 import '../state/fit_state.dart';
+import '../widgets/fast_day_card.dart' show FastDayRow;
 import '../widgets/food_limits.dart';
 import '../widgets/weight_check.dart';
 import '../widgets/detailed_muscle_breakdown.dart';
@@ -2677,6 +2678,7 @@ class _DaySheet extends StatelessWidget {
               ],
               TileGrid(logTiles(context, date, inSheet: true), color: gc.bgRaised2),
             ],
+            FastDayRow(date, gap: const EdgeInsets.only(top: 14)),
             if (s == null) ...[
               const SizedBox(height: 10),
               Center(

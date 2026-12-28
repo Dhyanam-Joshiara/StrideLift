@@ -19892,6 +19892,414 @@ abstract class AppLocalizations {
   /// **'Intermittent fasting'**
   String get fastTracker;
 
+  /// No description provided for @fdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting days'**
+  String get fdTitle;
+
+  /// No description provided for @fdOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week, on Ekadashi or for several days'**
+  String get fdOpenHint;
+
+  /// No description provided for @fdAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting today?'**
+  String get fdAsk;
+
+  /// No description provided for @fdAskDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting day?'**
+  String get fdAskDay;
+
+  /// No description provided for @fdMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'One meal'**
+  String get fdMeal;
+
+  /// No description provided for @fdAddMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your meal'**
+  String get fdAddMeal;
+
+  /// No description provided for @fdFruits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruits and fasting food'**
+  String get fdFruits;
+
+  /// No description provided for @fdVrat.
+  ///
+  /// In en, this message translates to:
+  /// **'One meal of fasting food'**
+  String get fdVrat;
+
+  /// No description provided for @fdMealHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat once, until you are full'**
+  String get fdMealHint;
+
+  /// No description provided for @fdFruitsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit, milk, nuts, sabudana, makhana, through the day'**
+  String get fdFruitsHint;
+
+  /// No description provided for @fdVratHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One full meal without grains and dal'**
+  String get fdVratHint;
+
+  /// No description provided for @fdDayMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting day, one meal'**
+  String get fdDayMeal;
+
+  /// No description provided for @fdDayFruits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting day, fruits and fasting food'**
+  String get fdDayFruits;
+
+  /// No description provided for @fdDayVrat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting day, one meal of fasting food'**
+  String get fdDayVrat;
+
+  /// No description provided for @fdNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a fasting day'**
+  String get fdNone;
+
+  /// No description provided for @fdNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Not today'**
+  String get fdNotToday;
+
+  /// No description provided for @fdChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get fdChange;
+
+  /// No description provided for @fdYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get fdYes;
+
+  /// No description provided for @fdYesSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, {kind}'**
+  String fdYesSaid(String kind);
+
+  /// No description provided for @fdEkaToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Ekadashi today'**
+  String get fdEkaToday;
+
+  /// No description provided for @fdTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow is a fasting day'**
+  String get fdTomorrow;
+
+  /// No description provided for @fdTomorrowEka.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow is Ekadashi'**
+  String get fdTomorrowEka;
+
+  /// No description provided for @fdFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'On a fasting day the app does not ask about missing meals, and your other days keep their normal goal. Water is good all day.'**
+  String get fdFirst;
+
+  /// No description provided for @fdSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'If you feel dizzy, weak or ill, stop and eat.'**
+  String get fdSafe;
+
+  /// No description provided for @fdDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'With diabetes, high blood pressure or regular medicines, ask your doctor first.'**
+  String get fdDoctor;
+
+  /// No description provided for @fdDoctorAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Because of an answer you gave: fasting can change your blood sugar or blood pressure, and how medicines work. Please ask your doctor first.'**
+  String get fdDoctorAsk;
+
+  /// No description provided for @fdTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the fasting timer too'**
+  String get fdTimer;
+
+  /// No description provided for @fdTimerFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From your last meal, {time}'**
+  String fdTimerFrom(String time);
+
+  /// No description provided for @fdPlateMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your meal when you eat. Water is good all day.'**
+  String get fdPlateMeal;
+
+  /// No description provided for @fdPlateFruits.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you eat. Water is good all day.'**
+  String get fdPlateFruits;
+
+  /// No description provided for @fdEkaOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast on Ekadashi'**
+  String get fdEkaOn;
+
+  /// No description provided for @fdPlateAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer below, or log as always.'**
+  String get fdPlateAsk;
+
+  /// No description provided for @fdPlateAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal is logged. Water is good all day.'**
+  String get fdPlateAfter;
+
+  /// No description provided for @fdLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Today may be lower, that is fine.'**
+  String get fdLower;
+
+  /// No description provided for @fdWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Without 1 fasting day: {energy} a day} other{Without {n} fasting days: {energy} a day}}'**
+  String fdWithout(int n, String energy);
+
+  /// No description provided for @fdCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting days'**
+  String get fdCount;
+
+  /// No description provided for @fdWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week on'**
+  String get fdWeekly;
+
+  /// No description provided for @fdWeeklyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the days you fast every week'**
+  String get fdWeeklyNone;
+
+  /// No description provided for @fdEka.
+  ///
+  /// In en, this message translates to:
+  /// **'Ekadashi'**
+  String get fdEka;
+
+  /// No description provided for @fdEkaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'About twice a month. The dates are worked out on your phone.'**
+  String get fdEkaHint;
+
+  /// No description provided for @fdEkaKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What you do'**
+  String get fdEkaKind;
+
+  /// No description provided for @fdEkaAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me each time'**
+  String get fdEkaAsk;
+
+  /// No description provided for @fdEkaLater.
+  ///
+  /// In en, this message translates to:
+  /// **'My calendar is often one day later'**
+  String get fdEkaLater;
+
+  /// No description provided for @fdEkaLaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Many Vaishnava calendars, like ISKCON'**
+  String get fdEkaLaterHint;
+
+  /// No description provided for @fdEkaIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the dates for India'**
+  String get fdEkaIndia;
+
+  /// No description provided for @fdEkaIndiaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: worked out for where you are'**
+  String get fdEkaIndiaHint;
+
+  /// No description provided for @fdEkaMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar says another day? Move the date.'**
+  String get fdEkaMove;
+
+  /// No description provided for @fdEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: one day earlier'**
+  String fdEarlier(String date);
+
+  /// No description provided for @fdLater.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: one day later'**
+  String fdLater(String date);
+
+  /// No description provided for @fdMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved by you'**
+  String get fdMoved;
+
+  /// No description provided for @fdSpans.
+  ///
+  /// In en, this message translates to:
+  /// **'Several days'**
+  String get fdSpans;
+
+  /// No description provided for @fdSpanAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dates, for example Navratri'**
+  String get fdSpanAdd;
+
+  /// No description provided for @fdSpanPick.
+  ///
+  /// In en, this message translates to:
+  /// **'First and last day'**
+  String get fdSpanPick;
+
+  /// No description provided for @fdRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me the evening before'**
+  String get fdRemind;
+
+  /// No description provided for @fdRemindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One quiet note at 7 in the evening'**
+  String get fdRemindHint;
+
+  /// No description provided for @fdNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These days count by themselves. You can change any day on Food or in the calendar.'**
+  String get fdNote;
+
+  /// No description provided for @fdNotEka.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually not on Ekadashi'**
+  String get fdNotEka;
+
+  /// No description provided for @fdNotFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually not on a fasting day'**
+  String get fdNotFast;
+
+  /// No description provided for @fdFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine for me'**
+  String get fdFine;
+
+  /// No description provided for @fdFineSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'The app will not mark this food again'**
+  String get fdFineSaid;
+
+  /// No description provided for @fdFineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Customs differ from family to family. If you eat this on fasting days, tell the app once.'**
+  String get fdFineBody;
+
+  /// No description provided for @rdFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Go lighter today, eat first if you train hard'**
+  String get rdFast;
+
+  /// No description provided for @rdShortFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Go lighter today, eat first if you train hard'**
+  String get rdShortFast;
+
+  /// No description provided for @rdWhyFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting day'**
+  String get rdWhyFast;
+
+  /// No description provided for @epCheckFast.
+  ///
+  /// In en, this message translates to:
+  /// **'You had fasting days in this time. They change your weight and your average, so your numbers stay as they are.'**
+  String get epCheckFast;
+
+  /// No description provided for @helpFdQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I set a fasting day, like Monday or Ekadashi?'**
+  String get helpFdQ;
+
+  /// No description provided for @helpFdA.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Food, tap the three dots and choose “{row}”. There you can also set every week, Ekadashi and several days.'**
+  String helpFdA(String row);
+
+  /// No description provided for @helpFdWords.
+  ///
+  /// In en, this message translates to:
+  /// **'vrat upvas ekadashi navratri fast fasting monday somvar'**
+  String get helpFdWords;
+
   /// No description provided for @fastTitle.
   ///
   /// In en, this message translates to:

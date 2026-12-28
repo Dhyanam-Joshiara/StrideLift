@@ -395,13 +395,13 @@ abstract class _FoodFinder<T extends StatefulWidget> extends State<T> {
     final browsing = q.isNotEmpty || _cat != null || _dishes || grouped;
     final recipes = _cat != null || grouped ? const <Recipe>[] : fit.searchRecipes(q);
     final dishes = _cat != null || grouped || (q.isEmpty && !_dishes) ? const <Recipe>[] : fit.searchDishes(q);
-    final mine = _dishes ? const <FoodItem>[] : fit.searchFoods(q, cat: _cat, group: _group);
-    final found = _dishes || grouped ? const <FoodItem>[] : _library(q);
+    final mine = _dishes ? const <FoodItem>[] : fit.fastFoodsFirst(fit.searchFoods(q, cat: _cat, group: _group));
+    final found = _dishes || grouped ? const <FoodItem>[] : fit.fastFoodsFirst(_library(q));
     final style = _style;
     final library = [for (final f in found) if (f.suits(style)) f];
     final off = [for (final f in found) if (!f.suits(style)) f];
     final offDishes = {for (final d in FoodLibrary.dishes) if (!dishSuits(d, style)) '$kDishPrefix${d.id}'};
-    final recents = browsing || !recent ? const <FoodItem>[] : fit.recentLibraryFoods;
+    final recents = browsing || !recent ? const <FoodItem>[] : fit.fastFoodsFirst(fit.recentLibraryFoods);
     final foodsFirst = q.isNotEmpty && library.isNotEmpty;
     final fitDishes = [for (final r in dishes) if (!offDishes.contains(r.id)) r];
     final dishRows = [

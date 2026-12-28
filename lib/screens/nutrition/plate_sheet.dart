@@ -699,7 +699,9 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
         gc,
         leading: inside ? null : _foodPicture(gc, f.entry),
         name: _foodName(f.entry),
-        sub: _kcal([f.entry]),
+        sub: [_kcal([f.entry]), if (fit.fastFoodUnusual(f.entry.foodId, name: f.entry.name, day: _day)) FastFoodMark.text(_day)]
+            .where((x) => x.isNotEmpty)
+            .join(' · '),
         amount: _plateAmount(f),
         step: (up) => _step(b, f, up),
         type: () => _tune(b, f),
@@ -983,7 +985,10 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   }
 
   Widget _oftenGrid() {
-    final often = fit.oftenEaten();
+    final all = fit.oftenEaten();
+    bool odd((FoodItem?, Recipe?) x) =>
+        fit.fastFoodUnusual(x.$1?.id ?? x.$2?.id ?? '', name: x.$1?.name ?? x.$2?.name ?? '', cat: x.$1?.cat, day: _day);
+    final often = [for (final x in all) if (!odd(x)) x, for (final x in all) if (odd(x)) x];
     return SliverGrid.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,

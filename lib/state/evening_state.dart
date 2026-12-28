@@ -60,14 +60,14 @@ mixin EveningState on SplitState, StatsState, StepsState, RunState, WellnessStat
           proteinReached: foodInsightsAllowed && trackerOn(Tracker.protein) && goalsFor(today).protein > 0 && totalOn(today).protein >= goalsFor(today).protein,
           waterReached: _drinksHere && waterOn(today) >= activeGoals.waterMl,
           sleptWell: (night?.praised ?? false) && night!.hours >= 7 ? night.hours : null,
-          meals: kind ? 0 : {for (final e in entriesOn(today)) e.meal}.length,
+          meals: kind || fastOn(today) != null ? 0 : {for (final e in entriesOn(today)) e.meal}.length,
           freeDay: dayOffOn(today) == 'rest' || (dayPick?.isRest ?? false) || restingToday,
         ));
       }, (todayDate(), stepsOn ? stepsToday : 0));
 
   bool get _drinksHere => nutritionBeta && trackerOn(Tracker.water) && activeGoals.waterMl > 0;
 
-  bool get eveningWater => _drinksHere && !(fastStart != null && trackerOn(Tracker.fasting));
+  bool get eveningWater => _drinksHere && !(fastStart != null && trackerOn(Tracker.fasting) && fastOn(todayDate()) == null);
 
   LoggedSession? get eveningWorkout {
     final done = _sessionsOnDay(todayDate());
@@ -75,7 +75,7 @@ mixin EveningState on SplitState, StatsState, StepsState, RunState, WellnessStat
   }
 
   Meal? missingMeal(DateTime now) {
-    if (!nutritionBeta || (planSafety?.has(HealthFact.eating) ?? false) || fastStart != null) return null;
+    if (!nutritionBeta || (planSafety?.has(HealthFact.eating) ?? false) || fastStart != null || fastQuiet(now)) return null;
     final today = dayOf(now);
     final days = [for (var i = 1; i <= 14; i++) entriesOn(shiftDays(today, -i))];
     final had = {for (final e in entriesOn(today)) e.meal};

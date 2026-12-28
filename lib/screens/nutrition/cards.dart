@@ -118,6 +118,7 @@ class _HeroCard extends StatelessWidget {
           if (fit.showEnergy) const SizedBox(height: 20),
           Row(children: macros),
         ],
+        FastDayNote(day),
         _GapNote(fit.entriesOn(day), keys: fit.gapsOn(day), center: true),
       ]),
     );
@@ -2210,7 +2211,8 @@ class _WeekTile extends StatelessWidget {
       unit: w == null ? '' : t.perDayUnit(fit.energyUnit),
       lines: w == null ? [t.weekNoData] : [
               if (w.proteinDays > 0) t.weekProteinAvg(w.protein),
-              if (fit.showFoodGoals && w.kcalDays > 0) t.weekDaysOnTarget(w.kcalMet, w.kcalDays),
+              if (fit.showFoodGoals && w.kcalDays > 0) t.weekDaysOnTarget(w.kcalMet, math.max(w.kcalMet, w.kcalDays - w.fasts)),
+              ?fastWithout(days.first, days.last),
               if (_weekGaps(w.days, w.kcalDays, w.proteinDays) case final names when names.isNotEmpty) t.gapAverage(names),
             ],
       chart: w == null

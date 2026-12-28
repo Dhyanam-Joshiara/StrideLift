@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/fast_day.dart';
 import 'package:gymmane/models/backup_rules.dart';
 import 'package:gymmane/models/note.dart';
 import 'package:gymmane/models/workout.dart';
@@ -67,7 +68,7 @@ class FakePhone {
   List<String> get photos => [for (final n in files.keys) if (n.startsWith(kPhotoPrefix)) n]..sort();
 }
 
-const everything = <String, Object?>{
+final everything = <String, Object?>{
   'profile': {
     'name': 'Asha', 'sex': 'female', 'age': 34, 'born': 1992, 'bday': '1992-04-05', 'h': 163.0, 'w': 61.5, 'act': 1.7,
     'goal': 5, 'photo': 'AAAA', 'handle': 'asha', 'badge': 'gold', 'banner': 'BBBB', 'since': '2024-02-03T00:00:00.000',
@@ -132,6 +133,7 @@ const everything = <String, Object?>{
   'evening': {'remind': true, 'at': 1200, 'done': '2026-05-02'},
   'goalDates': {'lift': false, 'race': false, 'rival': 'best', 'run': {'k': 5.0, 's': 1740}, 'offerOff': '2026-05-02T00:00:00.000'},
   'cycle': {'on': true, 'quiet': true, 'len': 29, 'per': 4, 'life': [{'d': '2026-03-01', 'v': 'copper'}], 'periods': [{'d': '2026-04-01', 'e': '2026-04-05'}], 'days': [{'d': '2026-04-01', 'f': 2, 's': ['cramps'], 'n': 'x'}]},
+  'fastDays': {'days': {'2026-05-04': 'meal', '2026-05-13': 'no'}, 'kept': {'2026-04-27': 'meal'}, 'till': fastKey(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day - 1)), 'week': {'1': 'meal'}, 'eka': true, 'ekaKind': 'fruit', 'later': true, 'moved': {'2026-07-10': 1}, 'spans': [{'id': 's1', 'from': '2026-10-11', 'to': '2026-10-20', 'kind': 'vrat'}], 'told': true, 'okFoods': {'a:potato': true}},
   'play': {'bend': ['2026-05-03'], 'levels': false, 'home': false, 'hides': 2, 'gift': 40, 'told': 3, 'since': '2026-05-01'},
   'circuits': [{'id': 'c1', 'n': 'Core', 's': [{'e': 'EIeI8Vf', 'w': 30, 'r': 10}], 'rn': 3, 'rr': 60}],
 };

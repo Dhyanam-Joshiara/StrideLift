@@ -6,6 +6,7 @@ import '../models/workout.dart';
 import '../services/health_metrics.dart';
 import '../models/profile.dart';
 import '../state/fit_state.dart';
+import '../widgets/fast_day_card.dart' show fastWithout;
 import '../widgets/health_cards.dart';
 import '../widgets/ui_kit.dart';
 
@@ -42,6 +43,7 @@ List<ReportBlock> reportBlocks(RangeReport r, ReportKind kind, {DateTime? now}) 
       b
         ..add(RepSection(t.reportFood(f.days)))
         ..add(RepPairs(_foodAverages(f)))
+        ..addAll(_fastLines(r))
         ..addAll(_gapLines(f));
     }
     return b;
@@ -193,6 +195,10 @@ List<ReportBlock> _gapLines(ReportFood f, {bool table = false}) {
         ];
 }
 
+List<ReportBlock> _fastLines(RangeReport r) => [
+      if (fastWithout(r.from, r.to) case final line?) RepGroup('', lines: [line]),
+    ];
+
 List<(String, String)> _foodAverages(ReportFood f) => [
       if (fit.showEnergy) (sentenceCase(t.kcalLabel), f.unknown.contains('k') ? '?' : fit.energyText(f.kcal)),
       (sentenceCase(t.macroProtein), _mean(f, 'p', f.protein)),
@@ -213,14 +219,15 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
   for (final d in days) {
     final total = fit.totalOn(d);
     final budget = fit.kcalBudgetOn(d);
-    if (total.knows('k')) {
+    final fasting = fit.fastOn(d) != null;
+    if (total.knows('k') && !fasting) {
       kcalDays++;
       if (budget > 0 && (total.kcal - budget).abs() <= budget * 0.1) onTarget++;
     }
     final goal = fit.goalsFor(d).protein;
-    final met = goal > 0 && total.protein >= goal;
+    final met = !fasting && goal > 0 && total.protein >= goal;
     if (met) protein++;
-    if (met || total.knows('p')) proteinDays++;
+    if (met || (!fasting && total.knows('p'))) proteinDays++;
     if (total.knows('fi')) {
       fiberDays++;
       fiber += total.fiber;
@@ -245,7 +252,9 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
       ],
       if (fiber > 0) (t.fiberLabel, '${(fiber / fiberDays).round()} g'),
       if (f.waterMl > 0) (sentenceCase(t.waterLabel), fit.waterLabel(f.waterMl)),
+      if (fit.fastsIn(r.from, r.to).days case final n when n > 0) (t.fdCount, '$n'),
     ]),
+    ..._fastLines(r),
     ..._gapLines(f, table: true),
     RepSection(t.reportDailyTotals),
     RepTable(
@@ -392,6 +401,7 @@ String _foodLine(DateTime d) {
   final budget = fit.kcalBudgetOn(d);
   final water = fit.waterOn(d);
   return [
+    if (fit.fastOn(d) case final kind?) fastDayName(kind),
     if (fit.showEnergy)
       budget > 0
           ? '${gapText('${fit.energyOf(m.kcal)}', m.kcal, !m.knows('k'))} / ${fit.energyOf(budget)} ${fit.energyUnit}'

@@ -11762,6 +11762,232 @@ class AppLocalizationsPt extends AppLocalizations {
   String get fastTracker => 'Jejum intermitente';
 
   @override
+  String get fdTitle => 'Fasting days';
+
+  @override
+  String get fdOpenHint => 'Every week, on Ekadashi or for several days';
+
+  @override
+  String get fdAsk => 'Fasting today?';
+
+  @override
+  String get fdAskDay => 'Fasting day?';
+
+  @override
+  String get fdMeal => 'One meal';
+
+  @override
+  String get fdAddMeal => 'Add your meal';
+
+  @override
+  String get fdFruits => 'Fruits and fasting food';
+
+  @override
+  String get fdVrat => 'One meal of fasting food';
+
+  @override
+  String get fdMealHint => 'Eat once, until you are full';
+
+  @override
+  String get fdFruitsHint => 'Fruit, milk, nuts, sabudana, makhana, through the day';
+
+  @override
+  String get fdVratHint => 'One full meal without grains and dal';
+
+  @override
+  String get fdDayMeal => 'Fasting day, one meal';
+
+  @override
+  String get fdDayFruits => 'Fasting day, fruits and fasting food';
+
+  @override
+  String get fdDayVrat => 'Fasting day, one meal of fasting food';
+
+  @override
+  String get fdNone => 'Not a fasting day';
+
+  @override
+  String get fdNotToday => 'Not today';
+
+  @override
+  String get fdChange => 'Change';
+
+  @override
+  String get fdYes => 'Yes';
+
+  @override
+  String fdYesSaid(String kind) {
+    return 'Yes, $kind';
+  }
+
+  @override
+  String get fdEkaToday => 'Ekadashi today';
+
+  @override
+  String get fdTomorrow => 'Tomorrow is a fasting day';
+
+  @override
+  String get fdTomorrowEka => 'Tomorrow is Ekadashi';
+
+  @override
+  String get fdFirst =>
+      'On a fasting day the app does not ask about missing meals, and your other days keep their normal goal. Water is good all day.';
+
+  @override
+  String get fdSafe => 'If you feel dizzy, weak or ill, stop and eat.';
+
+  @override
+  String get fdDoctor => 'With diabetes, high blood pressure or regular medicines, ask your doctor first.';
+
+  @override
+  String get fdDoctorAsk =>
+      'Because of an answer you gave: fasting can change your blood sugar or blood pressure, and how medicines work. Please ask your doctor first.';
+
+  @override
+  String get fdTimer => 'Run the fasting timer too';
+
+  @override
+  String fdTimerFrom(String time) {
+    return 'From your last meal, $time';
+  }
+
+  @override
+  String get fdPlateMeal => 'Add your meal when you eat. Water is good all day.';
+
+  @override
+  String get fdPlateFruits => 'Add what you eat. Water is good all day.';
+
+  @override
+  String get fdEkaOn => 'Fast on Ekadashi';
+
+  @override
+  String get fdPlateAsk => 'Answer below, or log as always.';
+
+  @override
+  String get fdPlateAfter => 'Your meal is logged. Water is good all day.';
+
+  @override
+  String get fdLower => 'Today may be lower, that is fine.';
+
+  @override
+  String fdWithout(int n, String energy) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Without $n fasting days: $energy a day',
+      one: 'Without 1 fasting day: $energy a day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fdCount => 'Fasting days';
+
+  @override
+  String get fdWeekly => 'Every week on';
+
+  @override
+  String get fdWeeklyNone => 'Tap the days you fast every week';
+
+  @override
+  String get fdEka => 'Ekadashi';
+
+  @override
+  String get fdEkaHint => 'About twice a month. The dates are worked out on your phone.';
+
+  @override
+  String get fdEkaKind => 'What you do';
+
+  @override
+  String get fdEkaAsk => 'Ask me each time';
+
+  @override
+  String get fdEkaLater => 'My calendar is often one day later';
+
+  @override
+  String get fdEkaLaterHint => 'Many Vaishnava calendars, like ISKCON';
+
+  @override
+  String get fdEkaIndia => 'Use the dates for India';
+
+  @override
+  String get fdEkaIndiaHint => 'Off: worked out for where you are';
+
+  @override
+  String get fdEkaMove => 'Your calendar says another day? Move the date.';
+
+  @override
+  String fdEarlier(String date) {
+    return '$date: one day earlier';
+  }
+
+  @override
+  String fdLater(String date) {
+    return '$date: one day later';
+  }
+
+  @override
+  String get fdMoved => 'Moved by you';
+
+  @override
+  String get fdSpans => 'Several days';
+
+  @override
+  String get fdSpanAdd => 'Add dates, for example Navratri';
+
+  @override
+  String get fdSpanPick => 'First and last day';
+
+  @override
+  String get fdRemind => 'Remind me the evening before';
+
+  @override
+  String get fdRemindHint => 'One quiet note at 7 in the evening';
+
+  @override
+  String get fdNote => 'These days count by themselves. You can change any day on Food or in the calendar.';
+
+  @override
+  String get fdNotEka => 'Usually not on Ekadashi';
+
+  @override
+  String get fdNotFast => 'Usually not on a fasting day';
+
+  @override
+  String get fdFine => 'Fine for me';
+
+  @override
+  String get fdFineSaid => 'The app will not mark this food again';
+
+  @override
+  String get fdFineBody =>
+      'Customs differ from family to family. If you eat this on fasting days, tell the app once.';
+
+  @override
+  String get rdFast => 'Go lighter today, eat first if you train hard';
+
+  @override
+  String get rdShortFast => 'Go lighter today, eat first if you train hard';
+
+  @override
+  String get rdWhyFast => 'Fasting day';
+
+  @override
+  String get epCheckFast =>
+      'You had fasting days in this time. They change your weight and your average, so your numbers stay as they are.';
+
+  @override
+  String get helpFdQ => 'How do I set a fasting day, like Monday or Ekadashi?';
+
+  @override
+  String helpFdA(String row) {
+    return 'Open Food, tap the three dots and choose “$row”. There you can also set every week, Ekadashi and several days.';
+  }
+
+  @override
+  String get helpFdWords => 'vrat upvas ekadashi navratri fast fasting monday somvar';
+
+  @override
   String fastTitle(int fast, int eat) {
     return 'Jejum $fast:$eat';
   }

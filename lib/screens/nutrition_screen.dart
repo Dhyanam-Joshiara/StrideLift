@@ -26,6 +26,7 @@ import 'package:share_plus/share_plus.dart';
 import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/nutrition.dart';
+import '../models/fast_day.dart';
 import '../services/food_library.dart';
 import '../services/meal_ai.dart';
 import '../services/report_content.dart' show dayHasMore, dayMarkdown;
@@ -61,6 +62,7 @@ import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
 import '../widgets/weight_check.dart' show looksRight;
 import '../widgets/when_row.dart';
+import '../widgets/fast_day_card.dart';
 import '../services/file_share.dart';
 import '../services/health_steps.dart';
 import '../services/pack_lookup.dart';
@@ -370,6 +372,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
     final fast = on(Tracker.fasting) && fit.fastOffered && fit.nutritionOnToday;
     final near = <Widget>[
       if (LimitNotes.texts().isNotEmpty) const LimitNotes(),
+      if (fit.nutritionOnToday && FastDayAsk.shown) const FastDayAsk(gap: EdgeInsets.only(bottom: 12)),
       TourTarget('food-log', child: order ? _FuelNext(day: fuel) : _PlateAction()),
       SizedBox(height: order || fit.plateIdea(fit.openMeal) == null ? 12 : 4),
       TourTarget('food-meals', child: _MealButtons(picked: order ? null : fit.openMeal)),

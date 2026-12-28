@@ -159,6 +159,7 @@ Future<void> _showDayMenu(BuildContext context) => _sheet<void>(
           SheetTitle(_dayName(fit.nutritionDay)),
           const SizedBox(height: 14),
           OptionGroup([
+            if (fit.fastDaysOffered) fastDayOption(context, fit.nutritionDay, close: () => Navigator.of(sheet).pop()),
             OptionItem(t.nutritionCopyDay, icon: PhosphorIconsRegular.copy, onTap: () {
               Navigator.of(sheet).pop();
               _copyDay(context);
@@ -218,6 +219,7 @@ class _PlateTop extends StatelessWidget {
     final memo = fit.memoOn(fit.nutritionDay, meal);
     final idea = fit.plateIdea(meal);
     final name = mealName(meal);
+    final fast = fastPlateWords(fit.nutritionDay);
     final tight = lookNarrow(context) && lookBig(context);
     final most = tight ? 4 : 6;
     final photo = foods.isEmpty ? _memoImage(memo?.photo ?? '', 200) : null;
@@ -229,6 +231,8 @@ class _PlateTop extends StatelessWidget {
           )
         : memo != null
             ? (name, memo.photo.isEmpty ? memo.note : t.memoLogged, '')
+            : fast != null
+                ? (fast.$1, fast.$2, '')
             : idea != null
                 ? (
                     idea.plan == null ? t.plateUsual(mealInSentence(meal)) : t.plateFromPlan(name),
@@ -596,7 +600,11 @@ class _PlateAction extends StatelessWidget {
     if (idea == null) {
       final some = fit.mealFoods(fit.nutritionDay, meal).isNotEmpty;
       return GoButton(
-        label: some ? t.plateMore : t.addToMeal(mealInSentence(meal)),
+        label: some
+            ? t.plateMore
+            : fit.fastOn(fit.nutritionDay) == FastKind.meal && fit.entriesOn(fit.nutritionDay).isEmpty
+                ? t.fdAddMeal
+                : t.addToMeal(mealInSentence(meal)),
         said: t.addToMeal(mealInSentence(meal)),
         height: 54,
         onTap: () => showPlateSheet(context, meal),
@@ -872,6 +880,7 @@ class _DayBar extends StatelessWidget {
             ),
           ),
         ),
+        FastDayNote(day),
         if (!fit.eatingCare) _GapNote(fit.entriesOn(day), keys: fit.gapsOn(day)),
       ]),
     );

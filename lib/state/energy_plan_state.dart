@@ -432,7 +432,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
     final totals = <double>[];
     for (var d = dayOf(from); d.isBefore(today); d = shiftDays(d, 1)) {
       final total = totalOn(d);
-      if (total.kcal >= least && total.knows('k')) totals.add(total.kcal);
+      if ((total.kcal >= least || (fastOn(d) != null && total.kcal > 0)) && total.knows('k')) totals.add(total.kcal);
     }
     return totals.isEmpty ? null : (kcal: (totals.reduce((a, b) => a + b) / totals.length).round(), days: totals.length);
   }
@@ -455,6 +455,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
       actualWeekly: plan.habits ? null : weightPaceSince(from, points: 4, days: 10)?.kgPerWeek,
       loggedKcal: food?.kcal,
       loggedDays: food?.days ?? 0,
+      fastDays: [for (var d = dayOf(from); d.isBefore(todayDate()); d = shiftDays(d, 1)) if (fastOn(d) != null) d].length,
     );
   }
 

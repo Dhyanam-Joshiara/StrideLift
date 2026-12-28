@@ -34,6 +34,7 @@ mixin PlateState on SplitState, StatsState, RunState, NutritionState, EnergyPlan
   bool _plateFree(Meal meal) =>
       !fastingNow &&
       !plateWaiting(meal) &&
+      !fastQuiet(nutritionDay) &&
       !_plateClosed(nutritionDay, meal) &&
       !entriesOn(nutritionDay).any((e) => e.meal == meal) &&
       memoOn(nutritionDay, meal) == null;
@@ -116,7 +117,7 @@ mixin PlateState on SplitState, StatsState, RunState, NutritionState, EnergyPlan
   }
 
   FuelDay? fuelToday(DateTime now) {
-    if (!nutritionOnToday || fastingNow || fuelRun == null) return null;
+    if (!nutritionOnToday || fastingNow || fastQuiet(nutritionDay) || fuelRun == null) return null;
     final run = fuelRunMinute;
     if (run == null) return null;
     _plateRoll();

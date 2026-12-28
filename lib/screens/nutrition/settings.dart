@@ -251,10 +251,14 @@ Future<void> showWeekSheet(BuildContext context) => _sheet<void>(context, (conte
             if (fit.showEnergy) ToolRow(label: t.weekAvgEnergy, control: _value(gc, w.kcalDays == 0 ? t.notKnown : _energy(w.kcal))),
             ToolRow(label: t.weekAvgProtein, control: _value(gc, w.proteinDays == 0 ? t.notKnown : '${w.protein} g')),
             if (fit.showFoodGoals) ...[
-              if (fit.showEnergy) ToolRow(label: t.weekEnergyOnTarget, control: _value(gc, '${w.kcalMet}/${w.kcalDays}')),
-              ToolRow(label: t.weekProteinOnTarget, control: _value(gc, '${w.proteinMet}/${math.max(w.proteinMet, w.proteinDays)}')),
+              if (fit.showEnergy) ToolRow(label: t.weekEnergyOnTarget, control: _value(gc, '${w.kcalMet}/${math.max(w.kcalMet, w.kcalDays - w.fasts)}')),
+              ToolRow(label: t.weekProteinOnTarget, control: _value(gc, '${w.proteinMet}/${math.max(w.proteinMet, w.proteinDays - w.fasts)}')),
             ],
           ]),
+        if (fastWithout(days.first, days.last) case final line?) ...[
+          const SizedBox(height: 10),
+          Text(line, textAlign: TextAlign.center, style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+        ],
         if (w != null && (w.proteinDays < w.days || (fit.showEnergy && w.kcalDays < w.days))) ...[
           const SizedBox(height: 10),
           Text(

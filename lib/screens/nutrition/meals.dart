@@ -9,10 +9,10 @@ class _FoodShelf extends StatelessWidget {
   Widget build(BuildContext context) {
     final seen = <String>{};
     final dishes = fit.recentDishes;
-    final foods = [
+    final foods = fit.fastFoodsFirst([
       for (final f in [...fit.foodsByUse.take(8), ...fit.recentLibraryFoods])
         if (seen.add(f.id)) f,
-    ];
+    ]);
     return SizedBox(
       height: 90 + MediaQuery.textScalerOf(context).scale(12.5) * 2.5,
       child: ListView.separated(
