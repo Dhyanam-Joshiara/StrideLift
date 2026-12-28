@@ -31,7 +31,7 @@ The rules are in `lib/models/muscle_parts.dart`, the tests in `test/muscle_parts
 | Incline press, decline push-up | upper chest | middle chest, front shoulder, outer triceps |
 | Dip, decline press | lower chest | middle chest, front shoulder, outer triceps |
 | Overhead press | front shoulder | side shoulder, outer triceps |
-| Lateral raise, upright row | side shoulder | upright row: top of the back |
+| Lateral raise, upright row | side shoulder | upright row: upper back |
 | Reverse fly, rear raise | back shoulder | middle back |
 | Face pull, band pull-apart | middle back and back shoulder | |
 | Pulldown, pull-up | sides of the back | middle back, biceps |
@@ -42,7 +42,7 @@ The rules are in `lib/models/muscle_parts.dart`, the tests in `test/muscle_parts
 | Lying triceps extension | outer part | long part |
 | Squat, leg press, lunge | front of the thigh | glutes |
 | Romanian deadlift, good morning | back of the thigh | glutes, lower back |
-| Deadlift | glutes | lower back, front and back of the thigh, top of the back |
+| Deadlift | glutes | lower back, front and back of the thigh, upper back |
 | Hip thrust | glutes | back of the thigh |
 | Standing calf raise | calf | lower calf |
 | Seated calf raise | lower calf | |
@@ -151,7 +151,7 @@ If the app does not know the part, the whole muscle is coloured, as before.
 | | | Side of the shoulder | Lateral deltoid | yes |
 | | | Back of the shoulder | Posterior deltoid | yes |
 | | | | Rotator cuff: supraspinatus, infraspinatus, teres minor, subscapularis | underneath |
-| Back | 4 | Top of the back | Upper trapezius | yes |
+| Back | 4 | Upper back | Upper trapezius | yes |
 | | | Middle of the back | Middle and lower trapezius, rhomboids | yes, the rhomboids lie under the trapezius |
 | | | Sides of the back | Latissimus dorsi, teres major | yes |
 | | | Lower back | Erector spinae | yes |

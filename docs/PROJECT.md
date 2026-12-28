@@ -69,6 +69,23 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
+## Version 1.11.0: being built
+
+28 December 2026. The owner used 1.10.0 on the phone. "The UI/UX and the design of the app is really good here. So we wont be changing much here", but everything should be easier. Exactly two test users check this version.
+
+| # | Request | Status |
+|---|---|---|
+| 1 | Food: too many plus signs. A saved meal must be changeable for one day | Being built: one add button, one list "On your plate" |
+| 2 | Exercise names and drawings must agree | Names, steps and muscles done. All 527 were looked at: 30 renamed, 20 main muscles corrected, 3 machines added. Drawings being corrected |
+| 3 | The weight of the bar is missing on barbell exercises | Being built |
+| 4 | The last block of a finished workout was hidden by the phone's buttons | Fixed. A test checks the bottom of 40 pages |
+| A | About 20 everyday foods | Being built |
+| B | The workout page says "last time" only once | After number 3 |
+| C | Naps and a second sleep in a day | Being built |
+| D | App lock | Not wanted |
+| E | One name for the upper back | Done |
+| F | "Fasting today": one meal on Mondays, one meal or fruits and fasting food on Ekadashi | Being built |
+
 ## Version 1.10.0: published
 
 Final commit of the code: `e29cc6ef`. 3,282 tests passed on 25 December 2026. The signed files are version codes 132 and 131. Published by the owner on 25 December 2026. Both files and `update.json` were downloaded again and checked: right key, right version, matching checksums.
@@ -153,6 +170,10 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 | Date | Decision | Why |
 |---|---|---|
+| 28 Dec 2026 | A set's weight always means bar and plates. The app says so, and old numbers can be corrected with undo | The owner logged only the plates |
+| 28 Dec 2026 | Wrong drawing: the drawing is corrected. Wrong name: the exercise is renamed, and the old name still finds it | Old workouts keep their meaning |
+| 28 Dec 2026 | Ekadashi is calculated in the app from sun and moon, and every date can be moved by a day | Calendars differ, and the app works offline |
+| 28 Dec 2026 | No kind of fasting day that asks for no food or no water at all | Safety |
 | 25 Dec 2026 | Under 18: no calorie cut, no fasting, no goal weight, no supplement ideas. One rule file for all doors (`food_rules.dart`) | A tester of 16 could fast and set 800 kcal. The old doors existed in 1.9.0 too |
 | 25 Dec 2026 | Under 18 the Ramadan mode is off as well. To be confirmed by the owner | It belongs to fasting |
 | 25 Dec 2026 | A teenager can note what a doctor prescribed, without any suggestions | Iron or vitamin D must not be locked out |
@@ -235,7 +256,6 @@ Found, but not decided or not solved yet.
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
 | O39 | Decision | Three exercise drawings with a woman are done (lateral raise, squat, incline bench press) and look as good as the originals. 470 still show a man. Draw the 50 most used next? | 1.10.0 |
-| O40 | Change | The same part is called "Top of the back" in one place and "Upper back" in another | 1.10.0 |
 | O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
 | O46 | Limit | Sled push, sled pull, burpee broad jump, sandbag lunge and wall ball have no drawing yet, only words and an icon | 1.10.0 |
 | O47 | Check | The pages of World Triathlon and the Hyrox rule books could not be opened. The triathlon distances come from search results | 1.10.0 |
@@ -264,7 +284,6 @@ Found, but not decided or not solved yet.
 | O18 | Change | The watch adds ready-made plans without the question about barbells. The watch was never tested | 1.8.0 |
 | O19 | Change | Long exercise and routine names still end in "..." in some narrow cards | 1.8.0 |
 | O20 | Change | The small home-screen widget and the watch tile show 0 percent or a goal of 4 when no weekly goal is set | 1.8.0 |
-| O14 | Change | Rack Pull is listed under the front of the thigh and Step-down under the calf. Both look wrong | 1.8.0 |
 | O11 | Limit | The studies behind the weight hints were read as summaries only. The full texts could not be opened | 1.8.0 |
 | O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |

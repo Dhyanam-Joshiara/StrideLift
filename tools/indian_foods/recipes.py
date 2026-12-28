@@ -138,6 +138,48 @@ jalebi | Jalebi | जलेबी | unit | 30 | 210 | jalebi:ee8a1c | flour:65 p
 besan-ladoo | Besan Ladoo | बेसन लड्डू | unit | 35 | 210 | balls:e2a53a | chickpea-flour:90 ghee:46 sugar:72
 kaju-katli | Kaju Katli | काजू कतली | unit | 15 | 180 | squares:f4ead2 | cashew:105 sugar:68
 barfi | Milk Barfi | मिल्क बर्फी | unit | 30 | 210 | squares:fbf1dc:9fb35a | whole-milk:750 sugar:58 ghee:6
+aloo-tikki | Aloo Tikki | आलू टिक्की | unit | 60 | 60 | pakora:c98a2c | potato:58 cornstarch:4 vegetable-oil:6 green-chili:1 cilantro:1 salt:0.8
+veg-sandwich | Veg Sandwich | वेज सैंडविच | unit | 185 | 185 | sandwich:f2d9a0:4d9a3c | white-bread:56 butter:8 potato:40 cucumber:35 tomato:30 onion:10 =mint-chutney:8 salt:0.6
+grilled-cheese-sandwich | Grilled Cheese Sandwich | ग्रिल्ड चीज़ सैंडविच | unit | 100 | 100 | sandwich:d99a45:f6c83c | white-bread:56 thin-sliced-cheese:40 butter:10
+veg-burger | Veg Burger | वेज बर्गर | unit | 195 | 195 | bun:c98a2c | hamburger-bun:55 =aloo-tikki:70 tomato:25 onion:15 lettuce:10 mayonnaise:12 ketchup:10
+daliya-sweet | Daliya with Milk (Sweet) | मीठा दलिया | bowl | 200 | 320 | bowl:e8cf9a:c9963f | bulgur:40 whole-milk:250 sugar:15
+daliya-veg | Vegetable Daliya (Salted) | नमकीन दलिया | bowl | 200 | 350 | bowl:d6a94c:5a9a3c,e8862e | bulgur:50 onion:30 carrot:25 pea:20 tomato:30 ghee:7 salt:2.5
+tomato-soup | Tomato Soup | टमाटर सूप | bowl | 200 | 300 | bowl:d8492a:fbe9cf | tomato:250 onion:20 carrot:20 butter:7 sugar:6 cornstarch:4 salt:2.5
+sweet-corn-soup | Sweet Corn Soup | स्वीट कॉर्न सूप | bowl | 200 | 400 | bowl:efdc8a:e8c14a | corn:70 carrot:20 green-bean:15 spring-onion:10 cornstarch:12 vegetable-oil:3 sugar:4 salt:3
+mixed-veg-soup | Mixed Vegetable Soup | मिक्स वेज सूप | bowl | 200 | 400 | bowl:d99a4c:5a9a3c | carrot:40 cabbage:30 green-bean:25 pea:25 tomato:50 onion:20 cornstarch:5 butter:5 salt:3
+khakhra | Khakhra | खाखरा | unit | 20 | 21 | flat:d9b06a:1 | whole-grain-wheat-flour:20 vegetable-oil:2.5 cumin:0.3 salt:0.4
+fafda | Fafda | फाफड़ा | unit | 12 | 128 | strips:e8b23a | chickpea-flour:100 vegetable-oil:30 ajwain:1 black-pepper:1 salt:2.5
+dahi-vada | Dahi Vada | दही वड़ा | unit | 130 | 130 | bowl:fbf8ee:d9a457,d9a457 | =medu-vada:40 plain-yogurt:70 sugar:3 tamarind:4 cumin:0.5 salt:0.6
+veg-chowmein | Veg Chowmein | वेज चाउमीन | bowl | 220 | 300 | snack:e8c060 | udon-noodles:60 cabbage:50 carrot:30 green-bell-pepper:25 onion:30 spring-onion:10 vegetable-oil:14 soy-sauce:12 salt:1.5
+veg-spring-roll | Veg Spring Roll | वेज स्प्रिंग रोल | unit | 55 | 55 | dosa:d9a045:7fae47 | flour:18 cabbage:25 carrot:10 onion:6 spring-onion:4 vegetable-oil:7 soy-sauce:2 salt:0.4
+veg-manchurian-dry | Veg Manchurian (Dry) | ड्राई वेज मंचूरियन | bowl | 120 | 200 | balls:9a4a1c | cabbage:100 carrot:40 spring-onion:15 flour:20 cornstarch:20 vegetable-oil:24 soy-sauce:14 ketchup:20 garlic:6 ginger-root:5 salt:1
+veg-manchurian-gravy | Veg Manchurian Gravy | वेज मंचूरियन ग्रेवी | bowl | 150 | 380 | bowl:7c3a18:b5632a,b5632a | =veg-manchurian-dry:200 onion:20 cornstarch:10 soy-sauce:8 vegetable-oil:5
+makhana-roasted | Roasted Makhana | भुना मखाना | handful | 10 | 100 | bowl:cbbd9c:fbf7ec,fbf7ec | +makhana:100 ghee:8 salt:1
+mixed-dry-fruits | Mixed Dry Fruits | मिक्स ड्राई फ्रूट्स | handful | 30 | 100 | snack:b9793f:m | almonds:30 cashew:25 raisins:25 walnuts:10 pistachio:10
+rasmalai | Rasmalai | रसमलाई | unit | 80 | 80 | bowl:f5e3a0:fffaf0,fffaf0 | =paneer:22 whole-milk:90 sugar:11 pistachio:1
+mango-shake | Mango Shake | मैंगो शेक | glass | 250 | 260 | glass:f9a825 | mango:100 whole-milk:150 sugar:10
+banana-shake | Banana Shake | बनाना शेक | glass | 250 | 280 | glass:f3df9a | banana:100 whole-milk:170 sugar:10
+strawberry-shake | Strawberry Shake | स्ट्रॉबेरी शेक | glass | 250 | 278 | glass:f29cae | strawberry:100 whole-milk:160 sugar:18
+badam-milk | Badam Milk | बादाम दूध | glass | 200 | 245 | glass:f4dc8c | whole-milk:230 almonds:10 sugar:15 green-cardamom:0.3
+lemon-tea | Lemon Tea | लेमन टी | cup | 150 | 160 | cup:c87a2a | black-tea:150 sugar:8 lemon-juice:6
+sabudana-vada | Sabudana Vada | साबूदाना वड़ा | unit | 60 | 60 | pakora:e8c77a | +sago:20 potato:25 peanuts:8 vegetable-oil:8 cumin:0.5 green-chili:1 pink-himalayan-salt:0.7
+sabudana-kheer | Sabudana Kheer | साबूदाना खीर | bowl | 150 | 400 | bowl:fbf6e8:ffffff,d9a457 | +sago:25 whole-milk:400 sugar:35
+kuttu-roti | Kuttu Roti | कुट्टू की रोटी | unit | 60 | 60 | flat:8a6a4a:1 | kuttu-atta:35 potato:15 ghee:4 pink-himalayan-salt:0.5
+kuttu-puri | Kuttu Puri | कुट्टू की पूरी | unit | 28 | 28 | puff:8f6440 | kuttu-atta:16 potato:7 vegetable-oil:6 pink-himalayan-salt:0.3
+kuttu-cheela | Kuttu Cheela | कुट्टू का चीला | unit | 80 | 80 | flat:9c764e:3 | kuttu-atta:30 plain-yogurt:20 vegetable-oil:5 pink-himalayan-salt:0.6
+singhara-roti | Singhara Roti | सिंघाड़े की रोटी | unit | 60 | 65 | flat:b99a70:1 | singhara-atta:35 potato:20 ghee:5 pink-himalayan-salt:0.5
+singhara-halwa | Singhara Halwa | सिंघाड़े का हलवा | bowl | 100 | 300 | bowl:8a4f2a:f4ead0,9fb35a | singhara-atta:60 sugar:60 ghee:35
+rajgira-roti | Rajgira Roti | राजगिरा रोटी | unit | 60 | 60 | flat:c9a266:1 | rajgira:35 potato:20 ghee:4 pink-himalayan-salt:0.5
+rajgira-laddu | Rajgira Laddu | राजगिरा लड्डू | unit | 25 | 27 | balls:d9b878 | rajgira:15 jaggery:12 ghee:1
+samak-rice | Samak Rice (Vrat ke Chawal) | समा के चावल | bowl | 150 | 300 | rice:f4ecd6 | samak:100
+samak-khichdi | Samak Khichdi | समा की खिचड़ी | bowl | 200 | 330 | rice:ead9a8:5a9a3c,9c5a24 | samak:60 potato:60 peanuts:15 ghee:10 pink-himalayan-salt:2
+vrat-aloo | Vrat ke Aloo (Jeera Aloo) | व्रत के आलू | bowl | 150 | 240 | bowl:e2b04a:f2d488,f2d488 | potato:250 ghee:12 cumin:2 green-chili:4 cilantro:4 pink-himalayan-salt:3
+fruit-chaat | Fruit Chaat | फ्रूट चाट | bowl | 150 | 236 | salad:f2b84a:k | apple:60 banana:60 american-type-grape:30 pomegranate:30 orange:50 lemon-juice:5 pink-himalayan-salt:0.5
+fruit-bowl | Fruit Bowl | फ्रूट बाउल | bowl | 200 | 200 | salad:f2d27a:k | apple:50 banana:40 papaya:50 american-type-grape:30 pomegranate:30
+makhana-kheer | Makhana Kheer | मखाना खीर | bowl | 120 | 400 | bowl:fbf0d2:fffaf0,d9a457 | +makhana:25 whole-milk:500 sugar:35 almonds:8 green-cardamom:0.5
+lauki-halwa | Lauki Halwa | लौकी का हलवा | bowl | 100 | 260 | bowl:b9cf6a:f4ead0,d9a457 | bottle-gourd:300 whole-milk:150 sugar:45 ghee:20 almonds:6
+peanut-chikki | Peanut Chikki | मूंगफली चिक्की | unit | 20 | 100 | squares:b9772f:e0b070 | peanuts:55 jaggery:45 ghee:2
+curd-sugar | Curd with Sugar (Dahi Cheeni) | दही चीनी | bowl | 150 | 158 | bowl:fefcf2:f4ead0 | plain-yogurt:150 sugar:8
 """
 
 EXTRA = {
@@ -147,6 +189,8 @@ EXTRA = {
     'urad': (341, 25.2, 59.0, 1.6, 18.3, 0.0, 38, 0.1, 0.1, 1.1),
     'soya': (327, 51.5, 33.9, 1.2, 17.5, 16.4, 3, 0.1, 0.2, 0.5),
     'sago': (358, 0.2, 88.7, 0.0, 0.9, 3.4, 1, 0.0, 0.0, 0.0),
+    # Popped makhana (fox nut), Gopalan et al. 1987 as quoted in PMC3551101; fibre, sugar and sodium not listed
+    'makhana': (347, 9.7, 76.9, 0.1, None, None, 0, 0.0, 0.0, 0.0),
 }
 
 WHEY = {'p': 0.8, 'an': 0.8, 'c': 0.08, 'su': 0.08, 'f': 0.93, 'sa': 0.93, 'mu': 0.93, 'po': 0.93, 'na': 0.4}

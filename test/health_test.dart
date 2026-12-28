@@ -260,7 +260,7 @@ void main() {
       expect(HealthState.healthSegmentKind('Seated Dumbbell Curl'), 'armCurl');
       expect(HealthState.healthSegmentKind('Bulgarian Split Squat'), 'lunge');
       expect(HealthState.healthSegmentKind('Wide-Grip Lat Pulldown'), 'latPullDown');
-      expect(HealthState.healthSegmentKind('Rope Tricep Pushdown'), 'doubleArmTricepsExtension');
+      expect(HealthState.healthSegmentKind('Rope Triceps Pushdown'), 'doubleArmTricepsExtension');
       expect(HealthState.healthSegmentKind('Barbell Overhead Press'), 'barbellShoulderPress');
       expect(HealthState.healthSegmentKind('Hamstring Stretch'), 'unknown');
     });
