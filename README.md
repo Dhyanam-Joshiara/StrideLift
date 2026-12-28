@@ -22,7 +22,7 @@ StrideLift is a free app for people who lift, run or do both. It keeps workouts,
 
 | Food | Races | Mood | Progress |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/food.webp" width="190" alt="Lunch on a thali with the usual meal as a suggestion"> | <img src="docs/screenshots/races.webp" width="190" alt="A training programme as a line to race day"> | <img src="docs/screenshots/mood.webp" width="190" alt="One big face and questions that fit it"> | <img src="docs/screenshots/progress.webp" width="190" alt="5 km times as a rising line with a goal"> |
+| <img src="docs/screenshots/food.webp" width="190" alt="Lunch on a thali, with one yellow button to add more"> | <img src="docs/screenshots/races.webp" width="190" alt="A training programme as a line to race day"> | <img src="docs/screenshots/mood.webp" width="190" alt="One big face and questions that fit it"> | <img src="docs/screenshots/progress.webp" width="190" alt="5 km times as a rising line with a goal"> |
 
 Screenshots show made-up sample data.
 
