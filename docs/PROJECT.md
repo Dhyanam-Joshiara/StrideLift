@@ -235,7 +235,6 @@ Found, but not decided or not solved yet.
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
 | O39 | Decision | Three exercise drawings with a woman are done (lateral raise, squat, incline bench press) and look as good as the originals. 470 still show a man. Draw the 50 most used next? | 1.10.0 |
-| O40 | Change | The same part is called "Top of the back" in one place and "Upper back" in another | 1.10.0 |
 | O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
 | O46 | Limit | Sled push, sled pull, burpee broad jump, sandbag lunge and wall ball have no drawing yet, only words and an icon | 1.10.0 |
 | O47 | Check | The pages of World Triathlon and the Hyrox rule books could not be opened. The triathlon distances come from search results | 1.10.0 |
@@ -264,7 +263,6 @@ Found, but not decided or not solved yet.
 | O18 | Change | The watch adds ready-made plans without the question about barbells. The watch was never tested | 1.8.0 |
 | O19 | Change | Long exercise and routine names still end in "..." in some narrow cards | 1.8.0 |
 | O20 | Change | The small home-screen widget and the watch tile show 0 percent or a goal of 4 when no weekly goal is set | 1.8.0 |
-| O14 | Change | Rack Pull is listed under the front of the thigh and Step-down under the calf. Both look wrong | 1.8.0 |
 | O11 | Limit | The studies behind the weight hints were read as summaries only. The full texts could not be opened | 1.8.0 |
 | O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |
