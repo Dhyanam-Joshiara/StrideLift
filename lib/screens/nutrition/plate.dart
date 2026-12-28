@@ -619,6 +619,7 @@ class _PlateAction extends StatelessWidget {
       ),
       Wrap(alignment: WrapAlignment.spaceBetween, children: [
         LinkButton(t.plateChangeFirst, size: 14, onTap: () => showPlateSheet(context, meal, foods: idea.foods)),
+        LinkButton(t.plateElse, size: 14, onTap: () => showPlateSheet(context, meal)),
         LinkButton(t.plateNotToday, size: 14, color: gc.textSecondary, onTap: () {
           HapticFeedback.selectionClick();
           fit.closeUsual(meal);

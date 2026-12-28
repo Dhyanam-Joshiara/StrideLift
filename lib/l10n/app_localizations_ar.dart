@@ -7930,6 +7930,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get plateNotToday => 'Not today';
 
   @override
+  String get plateElse => 'Something else';
+
+  @override
   String plateAsk(String meal) {
     return 'What did you have for $meal?';
   }
@@ -18053,6 +18056,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String sleepAdded(String time) {
+    return 'Sleep of $time added';
+  }
+
+  @override
   String get napSaved => 'Saved';
 
   @override
@@ -18185,7 +18193,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String insStallBody(int n, String best) {
-    return 'No new best in $n sessions. Best $best.';
+    return 'No new best in $n sessions. Best single lift, by estimate: $best.';
   }
 
   @override

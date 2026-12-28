@@ -133,7 +133,7 @@ class _LineRow extends StatelessWidget {
 class _LineOffer extends StatelessWidget {
   const _LineOffer({required this.onTap});
 
-  final ValueChanged<String> onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -142,10 +142,7 @@ class _LineOffer extends StatelessWidget {
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onTap(t.mealLineExample);
-        },
+        onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 44),
           child: Padding(

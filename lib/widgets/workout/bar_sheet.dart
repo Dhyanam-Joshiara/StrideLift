@@ -474,7 +474,11 @@ class _OldBarSheetState extends State<_OldBarSheet> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final bars = {for (final l in _lifts) if (_ticked.contains(l.id)) kgWord(l.id, l.bar)};
-    return AppSheet(close: true, children: [
+    return AppSheet(
+        close: true,
+        footer: PrimaryButton(
+            label: bars.length == 1 ? t.barOldAdd(bars.first) : t.barOldAddEach, onTap: _ticked.isEmpty ? null : _add),
+        children: [
       SheetTitle(t.barOldTitle, subtitle: t.barOldBody),
       const SizedBox(height: 14),
       for (final (i, l) in _lifts.indexed) ...[if (i > 0) const SizedBox(height: 8), _row(gc, l)],
@@ -488,9 +492,6 @@ class _OldBarSheetState extends State<_OldBarSheet> {
           fit.setPlatesOnly(plates);
         }),
       ),
-      const SizedBox(height: 18),
-      PrimaryButton(
-          label: bars.length == 1 ? t.barOldAdd(bars.first) : t.barOldAddEach, onTap: _ticked.isEmpty ? null : _add),
     ]);
   }
 

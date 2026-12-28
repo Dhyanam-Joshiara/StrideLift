@@ -154,6 +154,7 @@ class WorkoutLanes extends StatelessWidget {
       if (word != null) recordText(word, st.weakReps),
       if (st.half && !st.done) t.lwHalf,
       if (st.kind != SetKind.normal) setKindLabel(st.kind),
+      if (saysBarIncluded(ex.id, st.logged.main.weight)) t.barIncluded,
       if (st.goal != null && !st.done) t.lwGoal(st.goal!),
       if (st.parts.isNotEmpty) t.setThen(fit.lighterLine(st.parts, id: ex.id)),
       if (st.rpe != null && !fit.logRpe) fit.effortTag(st.rpe!).trim(),

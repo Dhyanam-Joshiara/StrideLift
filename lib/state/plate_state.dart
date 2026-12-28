@@ -53,7 +53,24 @@ mixin PlateState on SplitState, StatsState, RunState, NutritionState, EnergyPlan
   UsualMeal? usualFor(Meal meal) {
     final day = nutritionDay;
     if (day.isAfter(todayDate()) || eatingCare || !_plateFree(meal)) return null;
-    return usualMeal([for (var i = 1; i <= kUsualDays; i++) mealFoods(shiftDays(day, -i), meal)]);
+    final before = [for (var i = 1; i <= kUsualDays; i++) mealFoods(shiftDays(day, -i), meal)];
+    final usual = usualMeal(before);
+    return usual == null ? null : UsualMeal(asSaved(usual.foods, before), times: usual.times, daysAgo: usual.daysAgo);
+  }
+
+  List<FoodEntry> asSaved(List<FoodEntry> foods, List<List<FoodEntry>> before) {
+    bool same(FoodEntry a, FoodEntry b) => PlateBlock.sameFoods(a.parts, b.parts, 1);
+    return [
+      for (final e in foods)
+        if (recipes.where((r) => r.id == e.foodId && r.items.isNotEmpty).firstOrNull case final r?)
+          if (dishEntry(r, servings: e.servings, meal: e.meal) case final saved
+              when !same(saved, e) && before.expand((d) => d).where((o) => o.foodId == e.foodId && same(o, e)).length < 2)
+            saved
+          else
+            e
+        else
+          e,
+    ];
   }
 
   String _plateId(DateTime day, Meal meal) => '${NutritionState._dk(day)}|${meal.id}';

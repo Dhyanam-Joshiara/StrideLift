@@ -76,7 +76,7 @@ List<FoodEntry> usualFor(Meal meal, DateTime today) {
     for (var i = 1; i <= 7; i++) [for (final e in fit.entriesOn(shiftDays(today, -i))) if (e.meal == meal) e],
   ];
   final at = usualMealDay([for (final d in days) {for (final e in d) e.name.trim().toLowerCase()}]);
-  return at == null ? const [] : days[at];
+  return at == null ? const [] : fit.asSaved(days[at], days);
 }
 
 String foodNames(List<FoodEntry> foods) {

@@ -73,7 +73,10 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
     final resumed = !widget.edit && !_plate.isEmpty;
     if (!FoodLibrary.ready) {
       FoodLibrary.load().then((_) {
-        if (mounted) setState(() {});
+        if (!mounted) return;
+        setState(() {
+          if (resumed && !_touched && widget.foods.isEmpty) _plate = fit.draftOf(_day, _meal) ?? _plate;
+        });
       });
     }
     final food = widget.food, recipe = widget.recipe;
@@ -1000,7 +1003,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
       itemBuilder: (context, i) {
         final (food, dish) = often[i];
         if (dish != null) return _DishTile(dish: dish, onTap: () => _openRecipe(dish));
-        return _FoodTile(food: food!, fits: food.suits(_style), onTap: () => _open(food), onLongPress: () => _open(food, more: true));
+        return _FoodTile(food: food!, adds: _loose(food).foods.single, fits: food.suits(_style), onTap: () => _open(food), onLongPress: () => _open(food, more: true));
       },
     );
   }
@@ -1011,12 +1014,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
     final few = meals.length <= 4 ? 4 : 3;
     return [
       if (_plate.isEmpty && fit.lineUses < 2)
-        _LineOffer(
-          onTap: (example) => setState(() {
-            _query.text = example;
-            _query.selection = TextSelection.collapsed(offset: example.length);
-          }),
-        ),
+        _LineOffer(onTap: _focus.requestFocus),
       if (meals.isNotEmpty) ...[
         _section(gc, t.savedMeals),
         for (final r in _all ? meals : meals.take(few)) _recipeRow(r),

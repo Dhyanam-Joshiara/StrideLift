@@ -4278,3 +4278,5 @@ tipFastDayBody
 tipNapTitle
 tipNapBody
 fdAddMeal
+plateElse
+sleepAdded

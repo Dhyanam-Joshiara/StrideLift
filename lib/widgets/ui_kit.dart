@@ -27,8 +27,9 @@ ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
     );
 
 class AppSheet extends StatelessWidget {
-  const AppSheet({super.key, required this.children, this.maxHeight = 0.88, this.bottom = 28, this.scroll = true, this.close = false});
+  const AppSheet({super.key, required this.children, this.maxHeight = 0.88, this.bottom = 28, this.scroll = true, this.close = false, this.footer});
 
+  final Widget? footer;
   final bool close;
 
   final List<Widget> children;
@@ -59,6 +60,13 @@ class AppSheet extends StatelessWidget {
         ]),
         const SizedBox(height: 6),
         Flexible(child: column),
+      ]);
+    }
+    if (footer != null) {
+      column = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Flexible(child: column),
+        const SizedBox(height: 12),
+        footer!,
       ]);
     }
     return Padding(

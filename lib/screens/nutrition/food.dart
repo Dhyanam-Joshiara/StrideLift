@@ -594,6 +594,7 @@ class _SearchInput extends StatelessWidget {
           const SizedBox(width: 10),
         ],
         Expanded(
+          key: const ValueKey('search-text'),
           child: TextField(
             controller: controller,
             focusNode: focus,
@@ -643,7 +644,9 @@ double _tileShape(BuildContext context) =>
     0.66 / (1 + math.max(0, MediaQuery.textScalerOf(context).scale(10) / 10 - 1) * 0.6);
 
 class _FoodTile extends StatelessWidget {
-  const _FoodTile({required this.food, required this.onTap, this.onLongPress, this.fits = true});
+  const _FoodTile({required this.food, required this.onTap, this.onLongPress, this.fits = true, this.adds});
+
+  final PlateFood? adds;
 
   final bool fits;
 
@@ -687,7 +690,10 @@ class _FoodTile extends StatelessWidget {
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            [
+            adds != null && !f.missing.contains('k') ? [
+              if (fit.showEnergy) '${f.approx ? '≈ ' : ''}${fit.energyOfFoods([adds!.entry])}',
+              _plateAmount(adds!),
+            ].join(' · ') : [
               if (fit.showEnergy && f.missing.contains('k')) t.notKnown else if (fit.showEnergy) '${f.approx ? '≈ ' : ''}${_energy(one ? f.macros.kcal * f.portionGrams / f.grams : f.macros.kcal)}',
               if (one) portionName(f.portion!) else if (f.isLibrary || (f.code.isNotEmpty && f.grams == 100)) '100 ${_unitOf(f.liquid)}',
             ].join(' · '),

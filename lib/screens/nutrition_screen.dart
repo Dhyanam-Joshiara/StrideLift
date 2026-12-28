@@ -704,12 +704,11 @@ Widget _sheetFrame(BuildContext context, List<Widget> children, {double heightFa
   );
 }
 
-Widget _footed(EdgeInsets pad, Widget? footer, Widget body) => footer == null
-    ? body
-    : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Flexible(child: body),
-        Padding(padding: EdgeInsets.fromLTRB(pad.left, 12, pad.right, 0), child: footer),
-      ]);
+Widget _footed(EdgeInsets pad, Widget? footer, Widget body) =>
+    Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Flexible(child: body),
+      if (footer != null) Padding(padding: EdgeInsets.fromLTRB(pad.left, 12, pad.right, 0), child: footer),
+    ]);
 
 Widget _sheetSlivers(BuildContext context, List<Widget> slivers, {double heightFactor = 0, Widget? footer, ScrollController? controller}) {
   final gc = context.gc;

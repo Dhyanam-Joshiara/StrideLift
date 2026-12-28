@@ -13406,6 +13406,12 @@ abstract class AppLocalizations {
   /// **'Not today'**
   String get plateNotToday;
 
+  /// No description provided for @plateElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get plateElse;
+
   /// No description provided for @plateAsk.
   ///
   /// In en, this message translates to:
@@ -30512,6 +30518,12 @@ abstract class AppLocalizations {
   /// **'Nap of {time} added'**
   String napAdded(String time);
 
+  /// No description provided for @sleepAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep of {time} added'**
+  String sleepAdded(String time);
+
   /// No description provided for @napSaved.
   ///
   /// In en, this message translates to:
@@ -30725,7 +30737,7 @@ abstract class AppLocalizations {
   /// No description provided for @insStallBody.
   ///
   /// In en, this message translates to:
-  /// **'No new best in {n} sessions. Best {best}.'**
+  /// **'No new best in {n} sessions. Best single lift, by estimate: {best}.'**
   String insStallBody(int n, String best);
 
   /// No description provided for @insStallNext.

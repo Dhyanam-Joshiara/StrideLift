@@ -49,7 +49,7 @@ double stepOf(LineAmount a, {required bool up, bool fine = false, double unit = 
     return up ? math.min(100, a.count.floorToDouble() + 1) : a.count.ceilToDouble() - 1;
   }
   final grain = fine && a.count + by * 0.25 < 1.1 ? 0.25 : 0.5;
-  final next = ((a.count + by * grain) / grain).round() * grain;
+  final next = up ? ((a.count / grain + 0.001).floor() + 1) * grain : ((a.count / grain - 0.001).ceil() - 1) * grain;
   return next < grain ? (a.count < grain ? a.count : grain) : (next > 100 ? 100 : next);
 }
 

@@ -137,16 +137,21 @@ void main() {
       expect(fit.recipes.single.id, r.id);
     });
 
-    test('a changed meal still counts as the usual meal and comes back as eaten last', () {
+    test('a meal changed just once is offered as saved, changed twice as eaten', () {
       final r = lunch();
-      for (final (days, roti) in [(2, 2.0), (1, 1.0)]) {
+      void eat(int days, double roti) {
         final b = fit.plateDish(r, Meal.lunch);
         b.foods.first.setCount(roti);
         fit.logPlate(MealPlate([b]), shiftDays(todayDate(), -days));
       }
-      final usual = fit.usualFor(Meal.lunch)!;
-      expect(usual.times, 2);
-      expect(usual.foods.single.leaves.first.totalGrams, closeTo(40, 0.001));
+
+      double offered() => fit.usualFor(Meal.lunch)!.foods.single.leaves.first.totalGrams;
+      eat(2, 2);
+      eat(1, 1);
+      expect(fit.usualFor(Meal.lunch)!.times, 2);
+      expect(offered(), closeTo(80, 0.001));
+      eat(3, 1);
+      expect(offered(), closeTo(40, 0.001));
     });
 
     test('meal prep in a saved meal: only what was eaten leaves the pot', () {
@@ -224,6 +229,9 @@ void main() {
 
   group('amounts', () {
     test('pieces one by one, katoris in halves, grams in steps that fit', () {
+      expect(stepOf(const LineAmount.count(0.75), up: true), 1);
+      expect(stepOf(const LineAmount.count(0.75), up: false), 0.5);
+      expect(stepOf(const LineAmount.count(1.25), up: false), 1);
       expect(stepOf(const LineAmount.count(2), up: true), 2.5);
       expect(stepOf(const LineAmount.count(1), up: false), 0.5);
       expect(stepOf(const LineAmount.count(0.5), up: false), 0.5);
@@ -382,6 +390,48 @@ void main() {
       await tap(tester, log);
       expect(taps, 4);
       expect(fit.foodLog.single.name, 'Banana');
+      await close(tester);
+    });
+
+    for (final (size, text) in [(const Size(393, 852), 1.0), (const Size(320, 640), 1.5)]) {
+      testWidgets('the search keeps the keyboard with food on the plate, ${size.width.round()} at $text', (tester) async {
+        lunch();
+        await open(tester, size: size, text: text);
+        await tap(tester, door);
+        await tap(tester, inside('My lunch'));
+        await see(tester, find.byType(TextField));
+        await tester.showKeyboard(find.byType(TextField));
+        await settle(tester);
+        final field = tester.state(find.byType(EditableText));
+        for (final typed in ['b', 'ba', 'ban', 'ba', '']) {
+          tester.testTextInput.enterText(typed);
+          await settle(tester);
+          expect(tester.state(find.byType(EditableText)), same(field), reason: typed);
+          expect(tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus, isTrue, reason: typed);
+          expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, typed);
+        }
+        await close(tester);
+      });
+    }
+
+    testWidgets('the example is only an example', (tester) async {
+      await open(tester);
+      await tap(tester, door);
+      await tap(tester, find.textContaining(t.mealLineExample));
+      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
+      expect(tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus, isTrue);
+      await close(tester);
+    });
+
+    testWidgets('something else than the usual meal is one tap away', (tester) async {
+      final r = lunch();
+      for (final days in [1, 2]) {
+        fit.logPlate(MealPlate([fit.plateDish(r, Meal.lunch)]), shiftDays(todayDate(), -days));
+      }
+      await open(tester);
+      await tap(tester, find.text(t.plateElse));
+      expect(find.byType(TextField), findsOneWidget);
+      expect(fit.foodLog, hasLength(2));
       await close(tester);
     });
 

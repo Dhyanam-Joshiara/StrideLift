@@ -50,6 +50,8 @@ void joinAndTell(BuildContext page, List<SleepEntry> before, SleepEntry keep, Li
   _undoable(page, t.napJoined(sleepTimes(whole)), before);
 }
 
+String _added(int minutes) => (minutes < 180 ? t.napAdded : t.sleepAdded)(napText(minutes));
+
 void addNapAndTell(BuildContext page, DateTime day, int minutes, {SleepEntry? replacing}) {
   final before = fit.allSleeps;
   HapticFeedback.mediumImpact();
@@ -286,7 +288,7 @@ class _NapSheetState extends State<NapSheet> {
     HapticFeedback.mediumImpact();
     if (clash.isEmpty) {
       fit.saveSecondSleep(bed: at.bed, wake: at.wake, replacing: widget.entry);
-      _undoable(page, widget.entry == null ? t.napAdded(napText(at.wake.difference(at.bed).inMinutes)) : t.napSaved, before);
+      _undoable(page, widget.entry == null ? _added(at.wake.difference(at.bed).inMinutes) : t.napSaved, before);
     } else {
       final keep = clash.where((e) => !e.nap).firstOrNull ?? clash.first;
       final here = SleepEntry(id: widget.entry?.id ?? '', bed: at.bed, wake: at.wake);

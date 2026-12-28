@@ -7942,6 +7942,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get plateNotToday => 'Not today';
 
   @override
+  String get plateElse => 'Something else';
+
+  @override
   String plateAsk(String meal) {
     return 'What did you have for $meal?';
   }
@@ -17963,6 +17966,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String napAdded(String time) {
     return 'Nap of $time added';
+  }
+
+  @override
+  String sleepAdded(String time) {
+    return 'Sleep of $time added';
   }
 
   @override
