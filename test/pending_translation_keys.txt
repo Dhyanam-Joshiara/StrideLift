@@ -4202,3 +4202,11 @@ napClashChange
 napJoined
 napTooLong
 napTwice
+tipMealWayTitle
+tipMealWayBody
+tipBarTitle
+tipBarBody
+tipFastDayTitle
+tipFastDayBody
+tipNapTitle
+tipNapBody

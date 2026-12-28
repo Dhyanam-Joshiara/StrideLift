@@ -24228,7 +24228,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tipFoodTitle => 'Log food by name';
 
   @override
-  String get tipFoodBody => 'Type what you ate to search by name. Many Indian foods are built in.';
+  String get tipFoodBody =>
+      'Tap the yellow button and type what you ate, one food or the whole meal: 2 roti, 1 dal.';
 
   @override
   String get tipProgressTitle => 'Look back any time';
@@ -24410,7 +24411,34 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tipScanTitle => 'Scan a pack';
 
   @override
-  String get tipScanBody => 'Tap the barcode button next to the food search and hold the bars in the frame.';
+  String get tipScanBody =>
+      'Tap the yellow button on Food, then the barcode next to the search, and hold the bars in the frame.';
+
+  @override
+  String get tipMealWayTitle => 'Your meal, your way';
+
+  @override
+  String get tipMealWayBody =>
+      'Tap a saved meal and change any amount. It counts just for today, unless you say more.';
+
+  @override
+  String get tipBarTitle => 'The bar counts too';
+
+  @override
+  String get tipBarBody => 'Tap the line under your set to choose your bar, or type only the plates.';
+
+  @override
+  String get tipFastDayTitle => 'Fasting on Mondays or Ekadashi?';
+
+  @override
+  String get tipFastDayBody =>
+      'Set it once under Food, three dots, Fasting today. Then nobody asks about missing meals.';
+
+  @override
+  String get tipNapTitle => 'Napped today?';
+
+  @override
+  String get tipNapBody => 'Open Sleep & mood and tap Add a nap. It counts toward your hours.';
 
   @override
   String get tipRacesTitle => 'Train for a race';

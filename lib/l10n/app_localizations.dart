@@ -40751,7 +40751,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipFoodBody.
   ///
   /// In en, this message translates to:
-  /// **'Type what you ate to search by name. Many Indian foods are built in.'**
+  /// **'Tap the yellow button and type what you ate, one food or the whole meal: 2 roti, 1 dal.'**
   String get tipFoodBody;
 
   /// No description provided for @tipProgressTitle.
@@ -41099,8 +41099,56 @@ abstract class AppLocalizations {
   /// No description provided for @tipScanBody.
   ///
   /// In en, this message translates to:
-  /// **'Tap the barcode button next to the food search and hold the bars in the frame.'**
+  /// **'Tap the yellow button on Food, then the barcode next to the search, and hold the bars in the frame.'**
   String get tipScanBody;
+
+  /// No description provided for @tipMealWayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal, your way'**
+  String get tipMealWayTitle;
+
+  /// No description provided for @tipMealWayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a saved meal and change any amount. It counts just for today, unless you say more.'**
+  String get tipMealWayBody;
+
+  /// No description provided for @tipBarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar counts too'**
+  String get tipBarTitle;
+
+  /// No description provided for @tipBarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the line under your set to choose your bar, or type only the plates.'**
+  String get tipBarBody;
+
+  /// No description provided for @tipFastDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting on Mondays or Ekadashi?'**
+  String get tipFastDayTitle;
+
+  /// No description provided for @tipFastDayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it once under Food, three dots, Fasting today. Then nobody asks about missing meals.'**
+  String get tipFastDayBody;
+
+  /// No description provided for @tipNapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Napped today?'**
+  String get tipNapTitle;
+
+  /// No description provided for @tipNapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Sleep & mood and tap Add a nap. It counts toward your hours.'**
+  String get tipNapBody;
 
   /// No description provided for @tipRacesTitle.
   ///

@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.11.0
+
+Same look, fewer taps. Food, barbells and fasting days work the way you do.
+
+**Food**
+
+1. **One yellow button to add food.** It opens one window: search, type the whole meal, scan, your saved meals. Everything lands in one list, "On your plate", where every amount can be changed. [How it works](FOOD_LOGGING.md)
+2. **Saved meals with freedom.** One roti less today? Change it and log it "Just today". Or update the saved meal, or keep both. Nothing is overwritten silently any more.
+3. A logged meal can be opened again and changed line by line. Closed too early? Your plate is kept.
+4. **Fasting today:** one meal, or fruits and fasting food, for today, every week or on Ekadashi. The dates are worked out on your phone. The app then stops asking about missing meals, and reports also show your average without fasting days. [How it works](FASTING_DAYS.md)
+5. **49 more foods:** aloo tikki, sandwiches, daliya, soups, chowmein, shakes, and fasting foods such as kuttu, singhara, rajgira, samak and makhana.
+
+**Workouts**
+
+6. **The bar counts too.** Every barbell set shows the bar and the plates on each side. Choose your bar, and type the whole weight or only the plates. Old sets without the bar can be corrected at once, with undo. [How it works](BAR_WEIGHT.md)
+7. **Names and drawings agree.** All 527 exercises were looked at: 31 have a better name, 20 a corrected main muscle, 19 a corrected drawing. Old names still find them, and your old workouts stay.
+8. New: seated calf raise, chest-supported T-bar row and seated dip on the machine.
+9. The workout page says "last time" only once.
+
+**And**
+
+10. **Naps** and a second sleep in a day count toward your hours.
+11. Sleep from Health Connect shows the right hours.
+12. The last lines of a finished workout are no longer hidden behind the buttons of the phone.
+
 ## 1.10.0
 
 A new look, made for people who lift and run, and an app that asks before it assumes.
