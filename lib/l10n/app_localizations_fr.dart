@@ -17613,6 +17613,102 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wellSleep => 'Sleep';
 
   @override
+  String get napAdd => 'Add a nap';
+
+  @override
+  String get napOwn => 'Own time';
+
+  @override
+  String get napOnly => 'Only a nap? Add it here';
+
+  @override
+  String get napWord => 'Nap';
+
+  @override
+  String get napSecond => 'Second sleep';
+
+  @override
+  String napShort(String time) {
+    return 'Nap $time';
+  }
+
+  @override
+  String get napTitle => 'Nap or second sleep';
+
+  @override
+  String get napEdit => 'Edit nap';
+
+  @override
+  String get napEditSecond => 'Edit second sleep';
+
+  @override
+  String get napHint => 'Under 3 hours is a nap. Longer counts as a second sleep.';
+
+  @override
+  String get napTwice => 'Slept twice? Pick Own time and set both clocks.';
+
+  @override
+  String napAdded(String time) {
+    return 'Nap of $time added';
+  }
+
+  @override
+  String get napSaved => 'Saved';
+
+  @override
+  String get napRemoved => 'Nap removed';
+
+  @override
+  String get napSecondRemoved => 'Second sleep removed';
+
+  @override
+  String get napPhone => 'From your phone';
+
+  @override
+  String napSum(String night, String naps) {
+    return 'Sleep $night + nap $naps';
+  }
+
+  @override
+  String napSumMore(String night, String naps) {
+    return 'Sleep $night + $naps more';
+  }
+
+  @override
+  String napNoNight(String naps) {
+    return '$naps of nap. Your night is not logged yet.';
+  }
+
+  @override
+  String napToday(String hours) {
+    return 'You slept $hours';
+  }
+
+  @override
+  String get napClashTitle => 'These times overlap';
+
+  @override
+  String napClashBody(String times) {
+    return 'You already logged $times. The same time is never counted twice.';
+  }
+
+  @override
+  String napClashJoin(String times) {
+    return 'One sleep, $times';
+  }
+
+  @override
+  String get napClashChange => 'Change the times';
+
+  @override
+  String napJoined(String times) {
+    return 'One sleep now, $times';
+  }
+
+  @override
+  String get napTooLong => 'Together that is more than 24 hours. Please check the times.';
+
+  @override
   String get wellMood => 'Mood';
 
   @override
@@ -17829,7 +17925,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glanceHowBody =>
-      'Average and missed sleep use the last 7 days that have sleep. Missed is what was under your goal, added up. Usual bedtime is the average time you went to bed, so nights around midnight count correctly. How regular looks at the night furthest from it: within 30 minutes is very regular, within 75 is fairly regular. Bedtime and regularity need 3 nights.';
+      'Average and missed sleep use the last 7 days that have sleep. Naps count in both, but a nap alone is not a night. Missed is what was under your goal, added up. Usual bedtime is the average time you went to bed for your longest sleep, so nights around midnight count correctly. How regular looks at the night furthest from it: within 30 minutes is very regular, within 75 is fairly regular. Bedtime and regularity need 3 nights.';
 
   @override
   String get sleepTagWoke => 'Woke up often';

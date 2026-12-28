@@ -29816,6 +29816,162 @@ abstract class AppLocalizations {
   /// **'Sleep'**
   String get wellSleep;
 
+  /// No description provided for @napAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a nap'**
+  String get napAdd;
+
+  /// No description provided for @napOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Own time'**
+  String get napOwn;
+
+  /// No description provided for @napOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a nap? Add it here'**
+  String get napOnly;
+
+  /// No description provided for @napWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Nap'**
+  String get napWord;
+
+  /// No description provided for @napSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Second sleep'**
+  String get napSecond;
+
+  /// No description provided for @napShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Nap {time}'**
+  String napShort(String time);
+
+  /// No description provided for @napTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nap or second sleep'**
+  String get napTitle;
+
+  /// No description provided for @napEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit nap'**
+  String get napEdit;
+
+  /// No description provided for @napEditSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit second sleep'**
+  String get napEditSecond;
+
+  /// No description provided for @napHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 3 hours is a nap. Longer counts as a second sleep.'**
+  String get napHint;
+
+  /// No description provided for @napTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept twice? Pick Own time and set both clocks.'**
+  String get napTwice;
+
+  /// No description provided for @napAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Nap of {time} added'**
+  String napAdded(String time);
+
+  /// No description provided for @napSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get napSaved;
+
+  /// No description provided for @napRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nap removed'**
+  String get napRemoved;
+
+  /// No description provided for @napSecondRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Second sleep removed'**
+  String get napSecondRemoved;
+
+  /// No description provided for @napPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'From your phone'**
+  String get napPhone;
+
+  /// No description provided for @napSum.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep {night} + nap {naps}'**
+  String napSum(String night, String naps);
+
+  /// No description provided for @napSumMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep {night} + {naps} more'**
+  String napSumMore(String night, String naps);
+
+  /// No description provided for @napNoNight.
+  ///
+  /// In en, this message translates to:
+  /// **'{naps} of nap. Your night is not logged yet.'**
+  String napNoNight(String naps);
+
+  /// No description provided for @napToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You slept {hours}'**
+  String napToday(String hours);
+
+  /// No description provided for @napClashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'These times overlap'**
+  String get napClashTitle;
+
+  /// No description provided for @napClashBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You already logged {times}. The same time is never counted twice.'**
+  String napClashBody(String times);
+
+  /// No description provided for @napClashJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'One sleep, {times}'**
+  String napClashJoin(String times);
+
+  /// No description provided for @napClashChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the times'**
+  String get napClashChange;
+
+  /// No description provided for @napJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'One sleep now, {times}'**
+  String napJoined(String times);
+
+  /// No description provided for @napTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Together that is more than 24 hours. Please check the times.'**
+  String get napTooLong;
+
   /// No description provided for @wellMood.
   ///
   /// In en, this message translates to:
@@ -30185,7 +30341,7 @@ abstract class AppLocalizations {
   /// No description provided for @glanceHowBody.
   ///
   /// In en, this message translates to:
-  /// **'Average and missed sleep use the last 7 days that have sleep. Missed is what was under your goal, added up. Usual bedtime is the average time you went to bed, so nights around midnight count correctly. How regular looks at the night furthest from it: within 30 minutes is very regular, within 75 is fairly regular. Bedtime and regularity need 3 nights.'**
+  /// **'Average and missed sleep use the last 7 days that have sleep. Naps count in both, but a nap alone is not a night. Missed is what was under your goal, added up. Usual bedtime is the average time you went to bed for your longest sleep, so nights around midnight count correctly. How regular looks at the night furthest from it: within 30 minutes is very regular, within 75 is fairly regular. Bedtime and regularity need 3 nights.'**
   String get glanceHowBody;
 
   /// No description provided for @sleepTagWoke.
