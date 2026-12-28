@@ -100,8 +100,6 @@ const _flavours = {..._drinkFlavours, 'butter', 'cheese', 'garlic'};
 
 const _leading = {'ghee', 'atta', 'egg'};
 
-const _lookalikes = ['badam milk', 'badam doodh'];
-
 const _spicedTea = {'adrak', 'ginger', 'elaichi', 'cardamom', 'tulsi', 'masala', 'cinnamon'};
 
 const _drinks = {
@@ -117,7 +115,7 @@ const _without = {'without', 'bina'};
 
 const _plurals = {
   'samose': 'samosa', 'parathe': 'paratha', 'parathay': 'paratha', 'paranthe': 'paratha', 'rotiyan': 'roti', //
-  'rotiya': 'roti', 'idliyan': 'idli', 'pooriyan': 'puri',
+  'kulche': 'kulcha', 'rotiya': 'roti', 'idliyan': 'idli', 'pooriyan': 'puri',
 };
 
 const _says = {
@@ -157,7 +155,8 @@ const _generic = {
   'pav': ['a:dinner-roll', 'a:hamburger-bun'],
   'black coffee': ['a:espresso', 'a:filter-coffee'],
   'whole egg': ['a:boiled-egg', 'a:egg'],
-  'dahi vada': <String>[],
+  'daliya': ['a:daliya-sweet', 'a:daliya-veg'],
+  'soup': ['a:tomato-soup', 'a:mixed-veg-soup', 'a:sweet-corn-soup'],
   'gobi sabzi': ['a:aloo-gobi', 'a:cauliflower'],
   'bhindi sabzi': ['a:bhindi-masala', 'a:okra'],
   'baingan sabzi': ['a:baingan-bharta', 'a:eggplant'],
@@ -229,6 +228,8 @@ const _staples = {
 };
 
 const kPacketGrams = {'a:ramen-noodles': 70.0};
+
+const _bowlGrams = {'a:makhana-roasted': 15.0, 'a:mixed-dry-fruits': 100.0, 'a:potato-chips': 30.0};
 
 const kMealWords = {
   'breakfast': Meal.breakfast, 'brekkie': Meal.breakfast, 'nashta': Meal.breakfast, 'nashte': Meal.breakfast, //
@@ -883,7 +884,6 @@ class LineBook {
     final id = found.ids.firstOrNull;
     final key = lineKey(text);
     if (id == null || !found.sure) return found;
-    if (_lookalikes.any(foldText(text).contains) && learned[key] != id) return LineMatch(found.ids);
     final listed = learned[key] == id || _plainGeneric.contains(key) || _meant.containsKey(key);
     return listed || _explains(id, key) ? found : LineMatch(found.ids);
   }
@@ -1189,7 +1189,9 @@ const _pieces = {
   'roasted-pistachios': 0.7, 'hazelnut': 1.4, 'pecan': 3.0,
 };
 
-const _platePieces = {'idli': 3, 'puri': 4, 'pani-puri': 6, 'momos-veg': 6, 'momos-chicken': 6, 'medu-vada': 2, 'samosa': 2, 'dhokla': 4};
+const _platePieces = {'idli': 3, 'puri': 4, 'pani-puri': 6, 'momos-veg': 6, 'momos-chicken': 6, 'medu-vada': 2, 'samosa': 2, 'dhokla': 4, //
+  'aloo-tikki': 2, 'dahi-vada': 2, 'veg-spring-roll': 2, 'fafda': 5, 'sabudana-vada': 3, 'kuttu-puri': 4, 'rasmalai': 2,
+};
 
 double _usualGrams(FoodItem f) => switch (f.cat) {
       FoodCat.spice => 2,
@@ -1257,6 +1259,9 @@ LineAmount foodAmount(FoodItem f, LineItem item, {({double count, bool grams})? 
     if (one > 0) return counted(many, rough: packet || (kind != PortionKind.unit && kind != PortionKind.slice && f.isLibrary));
     if (_pieces[slug] case final g?) return counted(many, as: PortionKind.unit, each: g, rough: packet);
     return weight(many * _usualGrams(f), rough: true);
+  }
+  if (unit == LineUnit.bowl) {
+    if (_bowlGrams[f.id] case final g?) return counted(many, as: PortionKind.bowl, each: g);
   }
   if (unit == LineUnit.plate) {
     if (_platePieces[slug] case final pieces? when one > 0) return counted(many * pieces);

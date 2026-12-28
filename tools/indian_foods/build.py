@@ -24,16 +24,19 @@ def num(text):
 
 def compose(dish, base, done):
     total = dict.fromkeys(KEYS, 0.0)
+    unknown = set()
     for name, grams in dish['items']:
         if name[0] == '+':
             _, p, c, f, fi, su, na, sa, mu, po = EXTRA[name[1:]]
             source = dict(p=p, c=c, f=f, fi=fi, su=su, na=na, sa=sa, mu=mu, po=po, an=0)
         else:
             source = done[name[1:]] if name[0] == '=' else base[name]
+        unknown |= {k for k in KEYS if source[k] is None} | source.get('unknown', set())
         for k in KEYS:
-            total[k] += source[k] * grams / 100 * (WHEY.get(k, 1) if dish['slug'] == 'paneer' else 1)
+            total[k] += (source[k] or 0) * grams / 100 * (WHEY.get(k, 1) if dish['slug'] == 'paneer' else 1)
     per = {k: v * 100 / dish['cooked'] for k, v in total.items()}
     per['k'] = 4 * per['p'] + 4 * max(0, per['c'] - per['fi']) + 2 * per['fi'] + 9 * per['f']
+    per['unknown'] = unknown
     return per
 
 
@@ -61,7 +64,7 @@ def main():
         row.update(id='a:' + d['slug'], en=d['name'], hi=d['hindi'], kind=d['kind'], g=f"{d['grams']:g}", cat='indian',
                    ax='1', ml='1' if d['kind'] in DRINKS else '')
         for k in KEYS + ['k']:
-            row[k] = f'{round(per[k], 0 if k in ("k", "na") else 1):g}'
+            row[k] = '' if k in per['unknown'] else f'{round(per[k], 0 if k in ("k", "na") else 1):g}'
         rows.append(row)
     TSV.write_text('\n'.join(['\t'.join(head)] + ['\t'.join(r.get(h, '') for h in head) for r in rows]) + '\n',
                    encoding='utf8')

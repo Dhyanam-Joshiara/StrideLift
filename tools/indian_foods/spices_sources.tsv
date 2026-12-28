@@ -1,4 +1,11 @@
 id	name	source
+a:cornflakes	Cornflakes	USDA SR28 08020 CEREALS RTE,KELLOGG'S CORN FLAKES
+a:kuttu-atta	Kuttu Atta (Buckwheat Flour)	USDA SR28 20011 BUCKWHEAT FLR,WHOLE-GROAT
+a:rajgira	Rajgira (Amaranth), uncooked	USDA SR28 20001 AMARANTH,UNCKD
+a:singhara-atta	Singhara Atta (Water Chestnut Flour)	Water chestnut flour, Table 1 of PMC5223262; energy from protein, carbohydrate and fat; dietary fibre, sugar and sodium not listed
+a:samak	Samak (Barnyard Millet), uncooked	Barnyard millet grain, PMC10497464: protein, fat and dietary fibre as stated, carbohydrate by difference from its moisture 8.7, ash about 4.8; sugar not listed
+a:boiled-sweet-potato	Shakarkandi (Boiled Sweet Potato)	USDA SR28 11510 SWEET POTATO,CKD,BLD,WO/ SKN
+a:potato-chips	Potato Chips (Salted)	USDA SR28 19411 POTATO CHIPS,PLAIN,SALTED
 a:green-chili	Green Chili	USDA SR28 11670 PEPPERS,HOT CHILI,GRN,RAW
 a:curry-leaves	Curry Leaves	IFCT 2017 curry leaves, as quoted by nnwa.in and cowberry.com; sodium not listed
 a:ginger-garlic-paste	Ginger Garlic Paste	Calculated from a typical recipe: ginger-root:50 garlic:50 = 100 g
