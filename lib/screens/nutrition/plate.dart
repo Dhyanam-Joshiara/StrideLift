@@ -237,7 +237,7 @@ class _PlateTop extends StatelessWidget {
                   )
                 : fit.fastingNow
                     ? (t.plateFasting, t.plateFastingLine(t.clockTime(fit.fastStart!)), '')
-                    : (_due(meal) ? t.plateAsk(mealInSentence(meal)) : name, _due(meal) ? t.plateEmpty : t.nothingLogged, '');
+                    : (_due(meal) ? t.plateAsk(mealInSentence(meal)) : name, _due(meal) ? t.plateHint : t.nothingLogged, '');
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _groundTitle(context, title, line: line, amount: amount),
       const SizedBox(height: 11),
@@ -299,25 +299,13 @@ class _PlateTop extends StatelessWidget {
       size: narrow && big ? 176 : narrow || big ? 210 : 244,
       onFood: (f) {
         final e = entries[f.id]!;
-        foods.isEmpty ? _openPale(context, e, meal) : showEntrySheet(context, e);
+        foods.isEmpty ? showPlateSheet(context, meal, foods: idea!.foods) : showEntrySheet(context, e);
       },
-      onAdd: () => showAddFoodSheet(context, meal),
+      onAdd: plate.isEmpty ? () => showPlateSheet(context, meal) : null,
       addSaid: t.addToMeal(mealInSentence(meal)),
       moreSaid: t.plateRest,
       onMore: () => _showMealFoods(context, meal),
     );
-  }
-
-  static void _openPale(BuildContext context, FoodEntry e, Meal meal) {
-    final food = fit.currentFood(e.foodId);
-    final dish = fit.recipes.where((r) => r.id == e.foodId).firstOrNull;
-    if (dish != null) {
-      showRecipeSheet(context, dish, meal);
-    } else if (food != null) {
-      showLogFoodSheet(context, food, meal);
-    } else {
-      showAddFoodSheet(context, meal, focus: true);
-    }
   }
 }
 
@@ -452,7 +440,7 @@ class _FuelNext extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stop = day.coming;
-    if (stop == null) return const SizedBox.shrink();
+    if (stop == null) return _PlateAction();
     final time = _minuteText(stop.minute);
     final kicker = t.fuelNext(time);
     switch (stop.kind) {
@@ -465,7 +453,7 @@ class _FuelNext extends StatelessWidget {
           title: t.fuelSnackTitle,
           body: t.fuelSnackBody,
           go: banana == null ? null : (t.fuelSnackAdd, () => _addBanana(context, banana)),
-          other: (t.fuelElse, () => showAddFoodSheet(context, _snackMeal, focus: true)),
+          other: (t.fuelElse, () => showPlateSheet(context, _snackMeal)),
           onClose: () {
             fit.closeSnack();
             showNotchToast(context, t.fuelSnackGone,
@@ -481,6 +469,7 @@ class _FuelNext extends StatelessWidget {
           title: run == null ? t.fuelRunWord : _runName(run),
           body: run?.race != null ? raceDayLine() : (run?.run == null ? '' : plannedRunDetail(run!.run!)),
           go: (t.fuelGo, fit.goRun),
+          other: (t.addToMeal(mealInSentence(fit.defaultMeal)), () => showPlateSheet(context, fit.defaultMeal)),
         );
       case FuelKind.meal:
         final meal = Meal(stop.meal);
@@ -496,9 +485,9 @@ class _FuelNext extends StatelessWidget {
                   : t.plateFromPlan(mealName(meal)),
           body: idea == null ? t.nothingLogged : t.plateNotYet(_plateNames(idea.foods)),
           go: idea == null
-              ? (t.fuelMealAdd(mealInSentence(meal)), () => showAddFoodSheet(context, meal, focus: true))
+              ? (t.fuelMealAdd(mealInSentence(meal)), () => showPlateSheet(context, meal))
               : (idea.plan == null ? t.fuelSame : t.plateLogPlan, () => _logIdea(context, idea, meal)),
-          other: idea == null ? null : (t.fuelElse, () => showAddFoodSheet(context, meal, focus: true)),
+          other: idea == null ? null : (t.plateChangeFirst, () => showPlateSheet(context, meal, foods: idea.foods)),
         );
     }
   }
@@ -594,6 +583,15 @@ class _PlateAction extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final meal = fit.openMeal;
+    Widget hint(String text) => Text(text, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3));
+    final waiting = fit.draftOf(fit.nutritionDay, meal);
+    if (waiting != null) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        GoButton(label: t.plateGoOn(mealInSentence(meal)), height: 54, onTap: () => showPlateSheet(context, meal)),
+        const SizedBox(height: 6),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: hint(t.plateGoOnHint(waiting.count))),
+      ]);
+    }
     final idea = fit.plateIdea(meal);
     if (idea == null) {
       final some = fit.mealFoods(fit.nutritionDay, meal).isNotEmpty;
@@ -601,105 +599,25 @@ class _PlateAction extends StatelessWidget {
         label: some ? t.plateMore : t.addToMeal(mealInSentence(meal)),
         said: t.addToMeal(mealInSentence(meal)),
         height: 54,
-        onTap: () => showAddFoodSheet(context, meal, focus: !some),
+        onTap: () => showPlateSheet(context, meal),
       );
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       GoButton(label: idea.plan == null ? t.plateSame : t.plateLogPlan, height: 54, onTap: () => _logIdea(context, idea, meal)),
-      Row(children: [
-        const SizedBox(width: 4),
-        Expanded(
-          child: Text(idea.plan == null ? t.plateWhy(idea.times) : t.fromPlan(idea.plan!.name),
-              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
-        ),
-        LinkButton(t.plateNotToday, size: 14, onTap: () {
+      const SizedBox(height: 6),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: hint(idea.plan == null ? t.plateWhy(idea.times) : t.fromPlan(idea.plan!.name)),
+      ),
+      Wrap(alignment: WrapAlignment.spaceBetween, children: [
+        LinkButton(t.plateChangeFirst, size: 14, onTap: () => showPlateSheet(context, meal, foods: idea.foods)),
+        LinkButton(t.plateNotToday, size: 14, color: gc.textSecondary, onTap: () {
           HapticFeedback.selectionClick();
           fit.closeUsual(meal);
         }),
       ]),
     ]);
   }
-}
-
-class _TypeRow extends StatelessWidget {
-  const _TypeRow();
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    Widget round(String label, IconData icon, VoidCallback onTap) => Semantics(
-          button: true,
-          label: label,
-          child: Pressable(
-            onTap: onTap,
-            child: Container(
-              width: 54,
-              height: 54,
-              decoration: BoxDecoration(color: gc.bgRaised, shape: BoxShape.circle),
-              child: Icon(icon, size: 24, color: gc.text),
-            ),
-          ),
-        );
-    return Row(children: [
-      Expanded(
-        child: Semantics(
-          button: true,
-          label: t.searchFoodsPrompt,
-          hint: t.plateType,
-          excludeSemantics: true,
-          onTap: () => showAddFoodSheet(context, fit.openMeal, focus: true),
-          child: Pressable(
-            onTap: () => showAddFoodSheet(context, fit.openMeal, focus: true),
-            scale: 0.98,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 54),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(27)),
-              child: Row(children: [
-                Icon(PhosphorIconsRegular.pencilSimpleLine, size: 22, color: gc.accent),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(lookNarrow(context) || lookBig(context) ? t.searchFoodsPrompt : t.plateType,
-                      maxLines: 2,
-                      style: AppTheme.f(15, weight: FontWeight.w600, color: gc.textSecondary, height: 1.2)),
-                ),
-              ]),
-            ),
-          ),
-        ),
-      ),
-      const SizedBox(width: 6),
-      round(t.scanRow, PhosphorIconsRegular.barcode, () => scanAndLog(context)),
-      const SizedBox(width: 6),
-      round(t.plateNew, PhosphorIconsBold.plus, () => _showNewMenu(context)),
-    ]);
-  }
-}
-
-Future<void> _showNewMenu(BuildContext context) {
-  final meal = fit.openMeal;
-  return _sheet<void>(context, (sheet) {
-    void go(VoidCallback act) {
-      Navigator.of(sheet).pop();
-      act();
-    }
-
-    return _sheetFrame(sheet, [
-      SheetTitle(t.addToMeal(mealInSentence(meal)), subtitle: _dayName(fit.nutritionDay)),
-      const SizedBox(height: 14),
-      OptionGroup([
-        OptionItem(t.quickAdd,
-            icon: PhosphorIconsRegular.lightning, onTap: () => go(() => showQuickAddSheet(context, meal))),
-        OptionItem(t.memoTitle, icon: PhosphorIconsRegular.camera, onTap: () => go(() => showMemoSheet(context, meal))),
-        OptionItem(t.plateCopyDay,
-            icon: PhosphorIconsRegular.copy,
-            onTap: () => go(() => showMealMenu(context, meal, fit.mealFoods(fit.nutritionDay, meal)))),
-        OptionItem(t.newFood, icon: PhosphorIconsRegular.plus, onTap: () => go(() => showFoodEditor(context))),
-        OptionItem(t.dishNew,
-            icon: PhosphorIconsRegular.cookingPot, detail: t.dishNewHint, onTap: () => go(() => showDishEditor(context, meal: meal))),
-      ]),
-    ]);
-  });
 }
 
 class _MealButtons extends StatefulWidget {
@@ -749,7 +667,7 @@ class _MealButtonsState extends State<_MealButtons> {
     _reveal(widget.picked);
     String under(Meal m) {
       final foods = fit.mealFoods(day, m);
-      if (foods.isEmpty) return fit.memoOn(day, m) == null ? t.plateTabAdd : t.memoLogged;
+      if (foods.isEmpty) return fit.memoOn(day, m) == null ? t.plateTabEmpty : t.memoLogged;
       if (!fit.plateNumbers) return t.recipeItems(foods.length);
       final total = foods.fold(Macros.zero, (a, e) => a + e.total);
       return gapText('${fit.energySum(foods)}', total.kcal, !total.knows('k'));
@@ -789,7 +707,7 @@ class _MealButtonsState extends State<_MealButtons> {
 
   Widget _button(GymColors gc, Meal m, String under, TextStyle title, TextStyle small) {
     final on = m == widget.picked;
-    final empty = under == t.plateTabAdd;
+    final empty = under == t.plateTabEmpty;
     return Semantics(
       button: true,
       selected: on,
@@ -861,8 +779,14 @@ class _MealRows extends StatelessWidget {
                   FitText(macros, style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
               ]),
             ),
-            action(t.memoTitle, PhosphorIconsRegular.camera, () => showMemoSheet(context, meal)),
-            action(t.quickAdd, PhosphorIconsRegular.lightning, () => showQuickAddSheet(context, meal)),
+            if (foods.isNotEmpty)
+              Semantics(
+                label: t.plateEdit(mealInSentence(meal)),
+                button: true,
+                excludeSemantics: true,
+                onTap: () => showPlateSheet(context, meal, edit: true),
+                child: LinkButton(t.mealLineChange, size: 14, onTap: () => showPlateSheet(context, meal, edit: true)),
+              ),
             action(t.mealOptions, PhosphorIconsBold.dotsThree, () => showMealMenu(context, meal, foods)),
           ]),
           if (memo != null) Padding(padding: const EdgeInsets.fromLTRB(4, 0, 4, 6), child: _MemoRow(memo)),

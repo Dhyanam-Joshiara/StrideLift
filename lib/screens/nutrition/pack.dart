@@ -223,52 +223,12 @@ Future<FoodItem?> packFor(BuildContext context, String code) async {
   return _sheet<FoodItem>(context, (_) => _PackSearch(code));
 }
 
-Future<bool> openPack(BuildContext context, String code, Meal meal,
-    {ValueChanged<FoodEntry>? onPick, FoodLogged? onLogged, bool cooking = false}) async {
-  final food = await packFor(context, code);
-  if (food == null || !context.mounted) return false;
-  final done = await showLogFoodSheet(context, food, meal, onPick: onPick, onLogged: onLogged, cooking: cooking);
-  return done == true;
-}
-
 Future<void> scanAndLog(BuildContext context, {Meal? meal}) async {
-  final to = meal ?? fit.openMeal;
-  while (true) {
-    if (!context.mounted) return;
-    final code = await scanCode(context);
-    if (code == null || !context.mounted) return;
-    (FoodEntry, String)? added;
-    await openPack(context, code, to, onLogged: (e, amount) => added = (e, amount));
-    final now = added;
-    if (now == null || !context.mounted) return;
-    HapticFeedback.lightImpact();
-    final again = await _sheet<bool>(context, (_) => _PackAdded(entry: now.$1, amount: now.$2));
-    if (again != true) return;
-  }
+  final code = await scanCode(context);
+  if (code != null && context.mounted) await openPack(context, code, meal ?? fit.openMeal);
 }
 
-class _PackAdded extends StatelessWidget {
-  const _PackAdded({required this.entry, required this.amount});
-
-  final FoodEntry entry;
-  final String amount;
-
-  @override
-  Widget build(BuildContext context) => _sheetFrame(context, [
-        _packMark(context.gc, PhosphorIconsRegular.checkCircle),
-        const SizedBox(height: 14),
-        SheetTitle(t.loggedToast(mealInSentence(entry.meal)), subtitle: '${entry.name}\n$amount'),
-        const SizedBox(height: 20),
-        PrimaryButton(label: t.done, onTap: () => Navigator.of(context).pop(false)),
-        const SizedBox(height: 10),
-        GhostButton(
-            label: t.packAnother, icon: PhosphorIconsRegular.barcode, onTap: () => Navigator.of(context).pop(true)),
-        LinkButton(t.undo, color: context.gc.textSecondary, onTap: () {
-          fit.removeEntry(entry.id);
-          Navigator.of(context).pop(false);
-        }),
-      ]);
-}
+Future<void> openPack(BuildContext context, String code, Meal meal) => showPlateSheet(context, meal, code: code);
 
 class _PackSearch extends StatefulWidget {
   const _PackSearch(this.code);

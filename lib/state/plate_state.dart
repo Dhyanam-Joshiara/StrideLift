@@ -23,6 +23,8 @@ mixin PlateState on SplitState, StatsState, RunState, NutritionState, EnergyPlan
 
   SplitDay workPlannedOn(DateTime day);
 
+  bool plateWaiting(Meal meal);
+
   bool get plateNumbers => showEnergy && !eatingCare;
 
   bool get fastingNow => fasting && nutritionBeta && trackerOn(Tracker.fasting) && nutritionOnToday;
@@ -31,6 +33,7 @@ mixin PlateState on SplitState, StatsState, RunState, NutritionState, EnergyPlan
 
   bool _plateFree(Meal meal) =>
       !fastingNow &&
+      !plateWaiting(meal) &&
       !_plateClosed(nutritionDay, meal) &&
       !entriesOn(nutritionDay).any((e) => e.meal == meal) &&
       memoOn(nutritionDay, meal) == null;

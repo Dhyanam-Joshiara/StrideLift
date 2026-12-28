@@ -138,7 +138,7 @@ class HomeNextCard extends StatelessWidget {
     final today = dayOf(now);
     void food(Meal meal) {
       fit.setNutritionDay(today);
-      showAddFoodSheet(context, meal, focus: true);
+      showAddFoodSheet(context, meal);
     }
 
     switch (x) {

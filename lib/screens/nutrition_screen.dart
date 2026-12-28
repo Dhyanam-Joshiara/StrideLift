@@ -16,6 +16,7 @@ import '../models/barcode.dart';
 import '../models/food_pack.dart';
 import '../models/insights.dart';
 import '../models/meal_line.dart';
+import '../models/meal_plate.dart';
 import '../models/run_fuel.dart';
 import '../models/seasoning.dart';
 import '../models/shopping.dart';
@@ -69,6 +70,7 @@ import 'progress_screen.dart' show showBodyweightSheet;
 
 part 'nutrition/cards.dart';
 part 'nutrition/plate.dart';
+part 'nutrition/plate_sheet.dart';
 part 'nutrition/prep.dart';
 part 'nutrition/settings.dart';
 part 'nutrition/meals.dart';
@@ -307,8 +309,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
         (0, stack([
           if (on(Tracker.calories) || on(Tracker.protein) || on(Tracker.carbs) || on(Tracker.fat)) _HeroCard(),
           if (noticed.isNotEmpty) InsightCard(noticed),
-          _SearchBar(),
-          if (on(Tracker.foods)) _FoodShelf(),
+          if (on(Tracker.foods) && _FoodShelf.wanted) _FoodShelf(),
         ])),
         if (on(Tracker.week) && fit.showEnergy) (0, _WeekTile()),
         for (final c in cards) (1, c),
@@ -369,10 +370,8 @@ class _NutritionScreenState extends State<NutritionScreen> {
     final fast = on(Tracker.fasting) && fit.fastOffered && fit.nutritionOnToday;
     final near = <Widget>[
       if (LimitNotes.texts().isNotEmpty) const LimitNotes(),
-      if (order) _FuelNext(day: fuel) else _PlateAction(),
+      TourTarget('food-log', child: order ? _FuelNext(day: fuel) : _PlateAction()),
       SizedBox(height: order || fit.plateIdea(fit.openMeal) == null ? 12 : 4),
-      const TourTarget('food-log', child: _TypeRow()),
-      const SizedBox(height: 12),
       TourTarget('food-meals', child: _MealButtons(picked: order ? null : fit.openMeal)),
       if (!order) _MealRows(meal: fit.openMeal),
       const SizedBox(height: 12),
@@ -383,10 +382,12 @@ class _NutritionScreenState extends State<NutritionScreen> {
     final far = <Widget>[
       if (todayPlan != null) ...[const SizedBox(height: 12), _TodayPlanCard(plan: todayPlan)],
       if (on(Tracker.foods)) ...[
-        const SizedBox(height: 24),
-        _Heading(t.plateOften),
-        const SizedBox(height: 12),
-        _FoodShelf(),
+        if (_FoodShelf.wanted) ...[
+          const SizedBox(height: 24),
+          _Heading(t.plateOften),
+          const SizedBox(height: 12),
+          _FoodShelf(),
+        ],
         const SizedBox(height: 6),
         _Folders(),
       ],

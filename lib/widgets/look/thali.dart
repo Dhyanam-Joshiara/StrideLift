@@ -117,7 +117,7 @@ class Thali extends StatelessWidget {
           for (var i = 0; i < side.length; i++)
             at(ThaliSpot(i == 0 ? 148 : -148, 78, 62), _food(side[i], plate.length + i, still), key: ValueKey(side[i].id)),
           if (onAdd != null)
-            at(plate.isEmpty ? const ThaliSpot(0, 0, 84) : kThaliAdd, _add(), key: const ValueKey('add')),
+            at(plate.isEmpty ? const ThaliSpot(0, 0, 220) : kThaliAdd, _add(plate.isEmpty), key: const ValueKey('add')),
           if (more > 0)
             Positioned(
               left: middle.dx + 80 * k,
@@ -179,7 +179,7 @@ class Thali extends StatelessWidget {
     );
   }
 
-  Widget _add() => Semantics(
+  Widget _add(bool empty) => Semantics(
         button: true,
         label: addSaid,
         excludeSemantics: true,
@@ -187,10 +187,21 @@ class Thali extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onAdd,
-          child: CustomPaint(
-            painter: const _DashPainter(Color(0xFF4A5870), 3, 1.5),
-            child: const Center(child: Icon(PhosphorIconsBold.plus, size: 24, color: kInk)),
-          ),
+          child: empty
+              ? Center(
+                  child: FractionallySizedBox(
+                    widthFactor: 84 / 220,
+                    heightFactor: 84 / 220,
+                    child: CustomPaint(
+                      painter: const _DashPainter(Color(0xFF4A5870), 3, 1.5),
+                      child: const Center(child: LookIcon(LookIcons.bowl, size: 34, color: kInk, accent: kBibDeep)),
+                    ),
+                  ),
+                )
+              : CustomPaint(
+                  painter: const _DashPainter(Color(0xFF4A5870), 3, 1.5),
+                  child: const Center(child: Icon(PhosphorIconsBold.plus, size: 24, color: kInk)),
+                ),
         ),
       );
 }

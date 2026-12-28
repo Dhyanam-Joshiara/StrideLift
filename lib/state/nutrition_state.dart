@@ -689,15 +689,20 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
     );
   }
 
+  FoodEntry? quickEntry(String name, Macros macros, {Meal? meal}) =>
+      macros.isEmpty && (showEnergy || name.trim().isEmpty)
+          ? null
+          : FoodEntry(
+              id: _newId('e'),
+              at: _stampFor(nutritionDay),
+              meal: meal ?? defaultMeal,
+              name: name.trim(),
+              per: macros,
+            );
+
   FoodEntry? logQuick(String name, Macros macros, {Meal? meal}) {
-    if (macros.isEmpty && (showEnergy || name.trim().isEmpty)) return null;
-    final e = FoodEntry(
-      id: _newId('e'),
-      at: _stampFor(nutritionDay),
-      meal: meal ?? defaultMeal,
-      name: name.trim(),
-      per: macros,
-    );
+    final e = quickEntry(name, macros, meal: meal);
+    if (e == null) return null;
     foodLog.add(e);
     _persist();
     notifyListeners();

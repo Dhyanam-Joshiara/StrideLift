@@ -17,31 +17,6 @@ mixin MealLineState on FitCore, NutritionState {
           if (s.name.isNotEmpty) s.name: s.meal,
       };
 
-  void learnLineChoice(String words, String id) {
-    if (words.isEmpty || id.isEmpty) return;
-    lineChoices.remove(words);
-    lineChoices[words] = id;
-    while (lineChoices.length > kLineChoices) {
-      lineChoices.remove(lineChoices.keys.first);
-    }
-    _persist();
-    notifyListeners();
-  }
-
-  void takeBackLine(Map<String, String?> before) {
-    for (final e in before.entries) {
-      final old = e.value;
-      if (old == null) {
-        lineChoices.remove(e.key);
-      } else {
-        lineChoices[e.key] = old;
-      }
-    }
-    if (lineUses > 0) lineUses--;
-    _persist();
-    notifyListeners();
-  }
-
   void forgetLineChoices() {
     lineChoices.clear();
     _persist();
@@ -68,18 +43,5 @@ mixin MealLineState on FitCore, NutritionState {
       }
     }
     return best;
-  }
-
-  List<FoodEntry> logLine(List<FoodEntry> items, DateTime day) {
-    final at = _stampFor(day);
-    final added = [for (final e in items) e.copyWith(id: _newId('e'), at: at)];
-    if (added.isEmpty) return added;
-    foodLog.addAll(added);
-    added.forEach(_takeFrom);
-    lineUses++;
-    _foodByDay = null;
-    _persist();
-    notifyListeners();
-    return added;
   }
 }

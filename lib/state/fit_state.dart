@@ -35,6 +35,7 @@ import '../models/missions.dart';
 import '../models/next_set_advice.dart';
 import '../models/note.dart';
 import '../models/meal_line.dart';
+import '../models/meal_plate.dart';
 import '../models/nutrition.dart';
 import '../models/seasoning.dart';
 import '../models/insights.dart';
@@ -118,6 +119,7 @@ part 'home_extra_state.dart';
 part 'library_state.dart';
 part 'lifestyle_state.dart';
 part 'meal_line_state.dart';
+part 'meal_plate_state.dart';
 part 'measures_state.dart';
 part 'moments_state.dart';
 part 'motivation_state.dart';
@@ -150,7 +152,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState {
+    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState, MealPlateState {
   FitState() {
     setLoad = loadOf;
   }
@@ -1021,6 +1023,7 @@ class FitState extends FitCore
     loadCycle(null);
     loadEvening(null);
     loadPlate(null);
+    clearDrafts();
     syncEveningReminder();
     loadPlay(null);
     runPlan = null;
