@@ -4066,7 +4066,6 @@ rcBaseFirst
 birthYearOnly
 notWithYou
 fdTitle
-fdOpen
 fdOpenHint
 fdAsk
 fdAskDay
@@ -4102,7 +4101,6 @@ fdWeekly
 fdWeeklyNone
 fdEka
 fdEkaHint
-fdEkaNext
 fdEkaKind
 fdEkaAsk
 fdEkaLater
@@ -4124,7 +4122,6 @@ fdNotFast
 fdFine
 fdFineSaid
 fdFineBody
-fdRest
 rdFast
 rdShortFast
 rdWhyFast
