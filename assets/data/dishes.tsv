@@ -28,6 +28,7 @@ ham-sandwich	Serrano ham baguette	Bocadillo de jamón	baguette:100 serrano-ham:4
 ham-cheese-toastie	Ham and cheese toastie	Sándwich mixto	white-bread:60 sandwich-meat:30 thin-sliced-cheese:20 butter:5
 dal-chawal	Dal chawal	Dal con arroz	steamed-rice:200 dal-tadka:200
 rajma-chawal	Rajma chawal	Rajma con arroz	steamed-rice:200 rajma:200
+chole-kulche	Chole kulche	Chole con kulcha	kulcha:160 chole:150
 chole-bhature	Chole bhature	Chole con bhatura	bhatura:180 chole:200
 roti-sabzi	Roti and sabzi	Roti con verduras	roti:80 aloo-gobi:150
 roti-dal	Roti and dal	Roti con dal	roti:80 dal-tadka:150

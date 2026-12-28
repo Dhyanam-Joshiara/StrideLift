@@ -258,6 +258,16 @@ const draw = {
     const line = (x, y) => `<path d="M${x - 22} ${y}q11 ${-16 + rnd() * 10} 22 0t22 ${rnd() * 8}" transform="rotate(${rnd() * 180} ${x} ${y})" stroke="${rnd() > 0.5 ? '#' + col : dark(col, 0.16)}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
     return katori(c(160, 164, 112, dark(col, 0.32)) + scatter(130, 98, line) + (mixed ? scatter(15, 88, (x, y) => c(x, y, 11, '#c98a52', 'stroke="#7d4a22" stroke-width="3"')) + scatter(13, 88, (x, y) => c(x, y, 9, '#7fa045', 'stroke="#4c6a22" stroke-width="3"')) : ''));
   },
+  sandwich(col, fill) {
+    const one = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-112 62L0-72L112 62Z" transform="translate(4 24)" fill="${dark(col, 0.35)}" stroke="${dark(col, 0.35)}" stroke-width="18" stroke-linejoin="round"/><path d="M-112 62L0-72L112 62Z" transform="translate(0 12)" fill="#${fill}" stroke="#${fill}" stroke-width="18" stroke-linejoin="round"/><path d="M-112 62L0-72L112 62Z" fill="#${col}" stroke="${dark(col, 0.2)}" stroke-width="14" stroke-linejoin="round"/><path d="M-70 42L0-42L70 42Z" fill="${light(col, 0.3)}"/></g>`;
+    return one(140, 108, -10) + one(178, 214, 12);
+  },
+  strips(col) {
+    return [[76, -16], [128, 6], [182, -6], [236, 14]].map(([x, r]) => `<g transform="rotate(${r} ${x} 160)"><rect x="${x - 21}" y="40" width="46" height="250" rx="20" fill="${dark(col, 0.35)}"/><rect x="${x - 24}" y="30" width="46" height="250" rx="20" fill="#${col}" stroke="${dark(col, 0.2)}" stroke-width="3"/>` + [...Array(14)].map(() => c(x - 14 + rnd() * 28, 48 + rnd() * 212, 2 + rnd() * 3, dark(col, 0.4), 'opacity=".55"')).join('') + `</g>`).join('');
+  },
+  chips(col) {
+    return [[108, 112, -30], [214, 106, 20], [224, 208, 60], [100, 212, 15], [162, 164, -12]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="3" cy="9" rx="66" ry="50" fill="${dark(col, 0.35)}"/><ellipse rx="66" ry="50" fill="#${col}" stroke="${dark(col, 0.15)}" stroke-width="4"/><path d="M-36-10Q0-34 38-6" stroke="${light(col, 0.5)}" stroke-width="9" fill="none" stroke-linecap="round"/></g>`).join('');
+  },
   rusk(col) {
     return [[132, 132, -12], [186, 200, 9]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-108" y="-52" width="222" height="122" rx="34" fill="${dark(col, 0.42)}"/><rect x="-111" y="-62" width="222" height="122" rx="34" fill="${dark(col, 0.18)}"/><rect x="-97" y="-49" width="194" height="96" rx="24" fill="#${col}"/>` +
       [...Array(26)].map(() => `<ellipse cx="${-82 + rnd() * 164}" cy="${-38 + rnd() * 74}" rx="${3 + rnd() * 5}" ry="${2 + rnd() * 3}" fill="${dark(col, 0.28)}" opacity=".6"/>`).join('') + `</g>`).join('');
