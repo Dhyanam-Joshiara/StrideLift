@@ -486,8 +486,6 @@ class _Heading extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(22)),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(PhosphorIconsBold.plus, size: 12, color: gc.text),
-                  const SizedBox(width: 5),
                   Text(action!, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
                 ]),
               ),

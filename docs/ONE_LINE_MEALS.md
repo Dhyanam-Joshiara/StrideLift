@@ -1,6 +1,6 @@
 # Type a meal in one line
 
-Type what you ate in the food search, for example `2 roti, 1 katori dal, curd`. Under the search box it says "Or type the whole meal: ..." (tap it to try; it goes away after you used it twice). A row appears on top: "Add all: ...". Tap it, check the list, then tap "Log". Nothing is saved before that tap. Everything happens on the phone: no internet and no AI.
+Tap the yellow button on the Food page and type what you ate, for example `2 roti, 1 katori dal, curd`. Under the search box it says "Or type the whole meal: ..." (tap it to try; it goes away after you used it twice). A row appears on top: "Add all: ...". Tap it, or the Search key of the keyboard, and every food becomes a line under "On your plate". Check it, then tap "Log lunch". Nothing is logged before that tap. How the plate works: [FOOD_LOGGING.md](FOOD_LOGGING.md). Everything happens on the phone: no internet and no AI.
 
 ## When the row appears
 
@@ -64,13 +64,13 @@ Spoken text from the keyboard's microphone has no commas. It still works, becaus
 3. a food or dish in the app with exactly that name (other spellings and plurals count),
 4. the closest result of the normal food search, marked **"Is this right?"**.
 
-If nothing fits, the row says **Not found** with "Search" and "New food". It is left out of the log, never guessed.
+If nothing fits, the line says **Not found** with "Search" and "New food". It is left out of the log, never guessed. A line with a small arrow has other choices: tap its name to see them.
 
 **Small words and other names.** A typed word must be a whole word of the food's name, its beginning (at most two letters short), a known spelling, or one typing mistake with the same first letter. A normal food word is never "corrected" into another one.
 
 **Vegetables.** `bhindi`, `gobi`, `baingan`, `cabbage`, beans, `matar` mean the cooked dish (Bhindi Masala, Aloo Gobi and so on). Vegetables usually eaten raw (tomato, cucumber, onion, carrot, lettuce and the like, also broccoli and corn) stay plain, and so does anything you call raw, boiled, steamed or roasted. There are home-style sabzis (moderate oil) for lauki, karela, methi, palak, tinda, turai, capsicum, pumpkin, arbi and more. A vegetable with no dish says "Not found" next to roti, rice or paratha.
 
-**Dry or cooked.** A weight of oats, rice, pasta, dal, poha or quinoa up to 80 g is read as dry, above that as cooked. It says "Is this right?" and the other one is the first choice under "Change". "raw", "dry" or "cooked" in the text settles it. A katori or bowl is always cooked.
+**Dry or cooked.** A weight of oats, rice, pasta, dal, poha or quinoa up to 80 g is read as dry, above that as cooked. It says "Is this right?" and the other one is the first choice when you tap the name. "raw", "dry" or "cooked" in the text settles it. A katori or bowl is always cooked.
 
 **Amounts.**
 
@@ -85,7 +85,9 @@ If nothing fits, the row says **Not found** with "Search" and "New food". It is 
 
 ## Going back and undo
 
-Amounts and choices you changed stay when you go back and open the list again, as long as the text is the same. "Undo" removes the foods and also forgets what was learned from them. After logging to another day or meal, the page stays on that day and meal and says so.
+What is on the plate stays there when you close the window: the yellow button then says "Go on with lunch". "Undo" after logging removes the foods and also forgets what was learned from them. After logging to another day or meal, the page shows that day and meal.
+
+A line can name meals (`breakfast: 2 idli, lunch: dal`). Each meal then gets its own part of the plate, and one tap logs both.
 
 ## Learning
 

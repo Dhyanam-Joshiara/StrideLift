@@ -223,11 +223,14 @@ void main() {
   });
 
   group('amounts', () {
-    test('pieces and katoris in halves, grams in steps that fit', () {
+    test('pieces one by one, katoris in halves, grams in steps that fit', () {
       expect(stepOf(const LineAmount.count(2), up: true), 2.5);
       expect(stepOf(const LineAmount.count(1), up: false), 0.5);
       expect(stepOf(const LineAmount.count(0.5), up: false), 0.5);
       expect(stepOf(const LineAmount.count(0.5), up: true, fine: true), 0.75);
+      LineAmount pieces(double n) => LineAmount.count(n, kind: PortionKind.unit, each: 40);
+      expect([for (final n in [0.5, 1.0, 1.5, 2.0]) stepOf(pieces(n), up: true)], [1, 2, 2, 3]);
+      expect([for (final n in [0.5, 1.0, 1.5, 2.0, 2.5]) stepOf(pieces(n), up: false)], [0.5, 0.5, 1, 1, 2]);
       expect(stepOf(const LineAmount.grams(5), up: true), 6);
       expect(stepOf(const LineAmount.grams(100), up: true), 110);
       expect(stepOf(const LineAmount.grams(100), up: false), 90);
@@ -323,12 +326,10 @@ void main() {
         }
         final page = find.byType(NutritionScreen);
         Finder plus(IconData i) => find.descendant(of: page, matching: find.byIcon(i));
-        final meals = tester.getRect(find.text(t.mealBreakfast).first);
         for (final i in [PhosphorIconsBold.plus, PhosphorIconsRegular.plus]) {
-          for (final e in plus(i).evaluate()) {
-            expect(tester.getRect(find.byWidget(e.widget)).top, greaterThan(meals.bottom + 60), reason: 'only water and new plans, further down');
-          }
+          expect(plus(i), findsNothing, reason: 'also further down, the page is built whole');
         }
+        expect(find.text(t.mealPlansTitle), findsOneWidget);
         expect(find.text(t.plateTabEmpty), findsNWidgets(some ? 3 : 4));
         await tester.tap(door);
         await settle(tester);
@@ -365,10 +366,9 @@ void main() {
       await tap(tester, door);
       await tap(tester, inside('My lunch'));
       await tap(tester, find.bySemanticsLabel(t.plateLess('Roti (Chapati)')));
-      await tap(tester, find.bySemanticsLabel(t.plateLess('Roti (Chapati)')));
       expect(find.text(t.plateToday), findsOneWidget);
       await tap(tester, log);
-      expect(taps, 5);
+      expect(taps, 4);
       expect(fit.foodLog.single.leaves.first.totalGrams, closeTo(40, 0.001));
       expect(snap(), saved, reason: 'the saved meal is never changed silently');
       await undo(tester);
@@ -475,7 +475,7 @@ void main() {
       await tap(tester, find.text(t.plateChangeFirst));
       await tap(tester, find.bySemanticsLabel(t.plateMoreOf('Roti (Chapati)')));
       await tap(tester, log);
-      expect(fit.mealFoods(todayDate(), Meal.lunch).single.totalGrams, closeTo(100, 0.001));
+      expect(fit.mealFoods(todayDate(), Meal.lunch).single.totalGrams, closeTo(120, 0.001));
       await close(tester);
     });
 
@@ -491,7 +491,7 @@ void main() {
       await tap(tester, find.text(t.keepWriting));
       await tap(tester, find.textContaining(RegExp('^Save lunch')));
       expect(fit.foodLog.single.id, id);
-      expect(fit.foodLog.single.leaves.first.totalGrams, closeTo(100, 0.001));
+      expect(fit.foodLog.single.leaves.first.totalGrams, closeTo(120, 0.001));
       expect(fit.recipes.single.items.first.totalGrams, closeTo(80, 0.001));
       await undo(tester);
       expect(fit.foodLog.single.leaves.first.totalGrams, closeTo(80, 0.001));
@@ -541,6 +541,9 @@ void main() {
       await tap(tester, find.text(t.plateBrowse));
       expect(find.text(catName(FoodCat.fruit)), findsOneWidget);
       expect(find.text(t.plateBrowseBack), findsOneWidget);
+      await leave(tester);
+      expect(find.text(t.plateBrowseBack), findsNothing);
+      expect(find.text(t.addToMeal('lunch')), findsOneWidget, reason: 'back leaves the list first, then the window');
       await close(tester);
     });
 

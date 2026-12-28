@@ -7,7 +7,6 @@ import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/screens/nutrition_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gymmane/models/meal_line.dart';
 import 'package:gymmane/models/nutrition.dart';
@@ -427,7 +426,7 @@ void main() {
       await typeLine(tester, 'breakfast: 2 idli, chai');
       await tapOn(tester, find.textContaining('Add all'));
       await tapOn(tester, find.bySemanticsLabel(t.plateMoreOf('Idli')));
-      expect(find.text('2.5 pieces'), findsOneWidget);
+      expect(find.text('3 pieces'), findsOneWidget);
       await tapOn(tester, inPlate(find.text(t.mealBreakfast)));
       await tapOn(tester, find.text(t.mealDinner).last);
       await tapOn(tester, inPlate(find.text(t.nutritionToday)));
@@ -435,7 +434,7 @@ void main() {
       await logIt(tester);
       expect(fit.foodLog.every((e) => e.meal == Meal.dinner), isTrue);
       expect(dayOf(fit.foodLog.first.at), shiftDays(todayDate(), -1));
-      expect(fit.foodLog.first.servings * fit.foodLog.first.grams, 100);
+      expect(fit.foodLog.first.servings * fit.foodLog.first.grams, 120);
       await close(tester);
     });
 
@@ -530,7 +529,7 @@ void main() {
       await settle(tester);
       expect(fit.foodLog, isEmpty);
       await reopen(tester);
-      expect(find.text('2.5 pieces'), findsOneWidget);
+      expect(find.text('3 pieces'), findsOneWidget);
       expect(find.textContaining('Dal Tadka'), findsOneWidget);
       await logIt(tester);
       expect(fit.lineChoices, {'dal': 'a:dal-tadka'});

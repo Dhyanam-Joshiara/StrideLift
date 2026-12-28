@@ -98,8 +98,9 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
 
   void _keep() {
     if (widget.edit || _done) return;
-    widget.watch.kept = _plate;
-    fit.keepDraft(_day, _meal, _plate);
+    final some = _plate.ready.isNotEmpty;
+    widget.watch.kept = some ? _plate : null;
+    fit.keepDraft(_day, _meal, some ? _plate : null);
   }
 
   void _change(VoidCallback act) {
@@ -1083,8 +1084,8 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
         SheetTitle(_title),
         const SizedBox(height: 6),
         PinnedHeaderSliver(
-          child: ColoredBox(
-            color: sheetDecoration(gc).color ?? gc.bgRaised,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: gc.bgRaised, boxShadow: [BoxShadow(color: gc.bgRaised, spreadRadius: 1)]),
             child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: _searchBar(gc, q)),
           ),
         ),
@@ -1111,9 +1112,10 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
       ],
     );
     return PopScope(
-      canPop: _done || !widget.edit || !_touched,
+      canPop: _done || !looking && (!widget.edit || !_touched),
       onPopInvokedWithResult: (gone, _) {
-        if (!gone) _ask();
+        if (gone) return;
+        looking ? setState(_shut) : _ask();
       },
       child: sheet,
     );

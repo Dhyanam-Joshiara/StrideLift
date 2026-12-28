@@ -8,12 +8,12 @@ The plate shows one meal: the meal for this time of day, or the one you tap belo
 |---|---|
 | Food in full colour | You logged it. Tap a food to change or remove it |
 | Pale food with a dashed circle | A suggestion. Nothing is logged yet |
-| Empty | Nothing logged and no habit. Tap it to add |
+| Empty | Nothing logged and no habit. Tap it: the same as the yellow button |
 | Your photo | You saved a photo for this meal instead of foods |
 
 A single dish with several foods, such as a thali, is laid out with its foods. Next to other foods it is a small plate of its own. If the dish has a photo of yours, that is used.
 
-Up to six foods lie on the plate and two drinks stand beside it. The rest is behind "+3". The dashed circle with the plus adds a food.
+Up to six foods lie on the plate and two drinks stand beside it. The rest is behind "+3". Foods are added with the yellow button.
 
 ## Your usual meal
 
@@ -24,7 +24,7 @@ The app suggests a meal only when it is your own habit:
 3. The meal must be there on at least **2 of the 7 days**. The most frequent one wins, then the newest.
 4. It shows the newest of these meals exactly as you logged it, with its amounts. It never mixes two meals.
 
-"Yes, same again" logs it, with Undo. "Not today" empties the plate for that meal and day. The line below says on how many days you had it.
+"Yes, same again" logs it, with Undo. "Change it first" opens it as a list, so you can change amounts, remove or add before you log. "Not today" empties the plate for that meal and day. The line below says on how many days you had it.
 
 If your meal plan has something for this meal, the plate shows that instead, and says so.
 
@@ -65,10 +65,10 @@ It is not shown when you ate or usually eat in the 2.5 hours before, when it wou
 | Other days | "Today" on top opens the week. Swiping sideways on the green part also changes the day |
 | Daily goals, My plan | Target button on top |
 | Copy the day as text, Customize, What we noticed | Three dots on top |
-| Type a meal, search | Typing box |
-| Scan | Barcode button |
-| Quick add, photo and note, copy a meal from another day, new food, new dish | Plus button |
-| Foods of the meal, save as meal, move, clear | List below the meals and its three dots |
+| Add anything: type, search, scan, saved meals | The yellow button. See [FOOD_LOGGING.md](FOOD_LOGGING.md) |
+| Only calories, photo and note, copy a meal from another day, new food, new dish, all foods by kind | The same window, "Not in the list?" |
+| Change what you logged, line by line | "Change" above the foods of the meal |
+| Save as meal, move, clear | The three dots next to it |
 | Eaten, burned, goal | Tap the day bar |
 | Favourites, saved meals, water, shake, supplements, fasting, prep, plans, shopping list, details | Below, in the old order. A running fast comes up to the day bar |
 

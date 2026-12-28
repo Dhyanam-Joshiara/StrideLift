@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'meal_line.dart';
 import 'nutrition.dart';
 import 'seasoning.dart';
@@ -42,6 +44,9 @@ double stepOf(LineAmount a, {required bool up, bool fine = false, double unit = 
         : (at < 10.5 ? sizes[0] : at < 50.5 ? sizes[1] : at < 300.5 ? sizes[2] : sizes[3]);
     final next = ((now + by * step) / step).round() * step;
     return (next < sizes[0] ? sizes[0] : next) * unit;
+  }
+  if (const {PortionKind.unit, PortionKind.slice}.contains(a.kind) && a.count >= (up ? 0.5 : 1.01)) {
+    return up ? math.min(100, a.count.floorToDouble() + 1) : a.count.ceilToDouble() - 1;
   }
   final grain = fine && a.count + by * 0.25 < 1.1 ? 0.25 : 0.5;
   final next = ((a.count + by * grain) / grain).round() * grain;

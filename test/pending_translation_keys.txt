@@ -2553,10 +2553,7 @@ mealLineHint
 mealLineAddAll
 mealLineAdd
 mealLineRowHint
-mealLineTitle
-mealLineSubtitle
 mealLineLog
-mealLineLogged
 mealLineUnsure
 mealLineChange
 mealLineNotFound
@@ -2565,7 +2562,6 @@ mealLineLeftOut
 mealLineDay
 mealLinePickDay
 mealLineProtein
-mealLineEmpty
 mealLineForget
 mealLineForgetHint
 mealLineForgot
@@ -2626,7 +2622,6 @@ packHalf
 packWhole
 packTimes
 packNoName
-packAnother
 packWaitTitle
 packWaiting
 packWaitFound
@@ -2642,7 +2637,6 @@ tipPauseTitle
 tipPauseBody
 mealLineExample
 mealLineAddTo
-mealLineAddedTo
 gapNote
 gapTitle
 gapHint
@@ -3508,7 +3502,6 @@ plateSame
 plateLogPlan
 plateNotToday
 plateAsk
-plateEmpty
 plateFasting
 plateFastingLine
 plateMore
@@ -3522,14 +3515,11 @@ plateEaten
 plateOf
 plateGrams
 plateDayNumbers
-plateType
 plateDay
 plateMenu
-plateNew
 plateCopyDay
 plateCustom
 plateOften
-plateTabAdd
 fuelTitle
 fuelTitleCare
 fuelRunAt
@@ -4069,18 +4059,15 @@ plateOn
 plateOnSaid
 plateClear
 plateCleared
-plateSearchHint
 plateLogMeal
 plateSaveMeal
 plateWithEnergy
 platePut
 plateLess
 plateMoreOf
-plateHowMuch
 plateWhole
 plateInside
 plateSaveThis
-plateAllNumbers
 plateAllMeals
 plateFewMeals
 plateNotIn
@@ -4103,7 +4090,6 @@ plateUpdateHint
 plateCopyNew
 plateCopyNewHint
 plateNamed
-plateUpdated
 plateKept
 plateGoOn
 plateGoOnHint

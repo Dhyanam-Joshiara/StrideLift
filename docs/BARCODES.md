@@ -1,6 +1,6 @@
 # Scanning food packs
 
-Tap the barcode button next to the food search, hold the barcode of a packet inside the frame, and the food page opens with the numbers of that pack. This page says what happens behind it, what is sent, and why numbers can be wrong.
+Tap the yellow button on the Food page, then the barcode button next to the search. Hold the barcode of a packet inside the frame, and the numbers of that pack open. Choose how much and tap "Put on the plate". A pack you logged before goes on the plate at once, with your usual amount. This page says what happens behind it, what is sent, and why numbers can be wrong.
 
 ## Where the button is
 

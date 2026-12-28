@@ -65,7 +65,7 @@ class _PlansSection extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(color: gc.accent.withValues(alpha: 0.14), shape: BoxShape.circle),
-                child: Icon(PhosphorIconsBold.plus, size: 18, color: gc.accent),
+                child: Icon(PhosphorIconsRegular.calendarBlank, size: 19, color: gc.accent),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -190,7 +190,7 @@ class _PlanWeek extends StatelessWidget {
                       ),
                       child: Center(
                         child: plan == null
-                            ? Icon(PhosphorIconsBold.plus, size: 11, color: gc.textTertiary)
+                            ? Icon(PhosphorIconsBold.minus, size: 11, color: gc.textTertiary)
                             : photo == null
                                 ? Icon(PhosphorIconsFill.forkKnife, size: 13, color: gc.textSecondary)
                                 : FoodSticker(photo: photo.$1, name: photo.$2, size: 26, tilt: false, shadow: false),

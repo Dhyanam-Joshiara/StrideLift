@@ -1184,8 +1184,6 @@ class _SupplementsCardState extends State<_SupplementsCard> {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Row(children: [
-              Icon(PhosphorIconsBold.plus, size: 13, color: gc.accent),
-              const SizedBox(width: 6),
               Expanded(child: Text(t.addSupplement, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.accent))),
               if (due.isNotEmpty && done == 0 && !lookBig(context))
                 Text(t.suppRowHint, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
