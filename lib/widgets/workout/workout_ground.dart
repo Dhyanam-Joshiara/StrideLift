@@ -25,6 +25,7 @@ import '../ruler_picker.dart';
 import '../timer_panel.dart' show clockLabel;
 import '../ui_kit.dart' show Pressable, sentenceCase;
 import '../workout_notes.dart';
+import 'bar_words.dart';
 import 'set_words.dart';
 import 'workout_hints.dart';
 
@@ -523,7 +524,7 @@ class WorkoutClock extends StatelessWidget {
       time: setName(ex, j),
       aside: last == null
           ? null
-          : _aside(t.lastTimeNotes, setWords(ex.id, last, short: list || lookBig(context) || lookNarrow(context)),
+          : _aside(saysBarIncluded(ex.id, last.weight) ? t.barLastIncluded : t.lastTimeNotes, setWords(ex.id, last, short: list || lookBig(context) || lookNarrow(context)),
               locked ? null : () => showExerciseHistorySheet(context, ex.id)),
     );
   }

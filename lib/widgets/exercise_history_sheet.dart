@@ -61,6 +61,8 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
         _ => t.daysAll,
       };
 
+  late final bool _barIn = fit.liftsBar(_id) && _history.isNotEmpty && (fit.oldBarLift(_id)?.low ?? 0) == 0;
+
   bool get _plain => fit.isRepsOnly(_id) || _relative;
 
   String _value(double v) => _plain ? '${v.round()}' : fit.weightValueFor(_id, v);
@@ -91,7 +93,7 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
             const SizedBox(height: 18),
             Text(ex == null ? '' : exerciseName(ex), style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
             const SizedBox(height: 4),
-            Text('${titleCase(t.history)} · ${t.sessionCount(_history.length)}',
+            Text(['${titleCase(t.history)} · ${t.sessionCount(_history.length)}', if (_barIn) t.barIncluded].join(' · '),
                 style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
             if (_record != null) ...[
               const SizedBox(height: 16),

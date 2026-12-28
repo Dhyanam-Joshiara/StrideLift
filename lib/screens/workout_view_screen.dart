@@ -100,6 +100,7 @@ class _WorkoutViewScreenState extends State<WorkoutViewScreen> {
               const SizedBox(height: 12),
               Rise(index: math.min(i + 2, 6), child: _ExerciseCard(session: s, exercise: e, records: records)),
             ],
+            if (s.exercises.any((e) => e.bar != null)) ...[const SizedBox(height: 10), BarIncluded(s)],
           ],
         ),
       );

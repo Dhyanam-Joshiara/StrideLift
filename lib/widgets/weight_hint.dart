@@ -15,6 +15,7 @@ import 'glass.dart';
 import 'liquid_notch.dart';
 import 'look/look_icon.dart';
 import 'ui_kit.dart';
+import 'workout/bar_words.dart';
 
 String hintWeight(String id, double kg) {
   if (fit.isAssisted(id)) return t.hintHelp(ltr('${fit.weightValueFor(id, kg)} ${fit.unitsFor(id)}'));
@@ -158,7 +159,7 @@ class WeightHintCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (!pain) ...[
-              Text(t.hintLast(hintLastText(id)),
+              Text([t.hintLast(hintLastText(id)), if (saysBarIncluded(id, advice.base)) '${t.barIncluded}.'].join(' '),
                   style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
               const SizedBox(height: 3),
             ],

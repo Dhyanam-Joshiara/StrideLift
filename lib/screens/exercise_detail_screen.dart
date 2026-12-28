@@ -38,6 +38,8 @@ import '../widgets/look/look_kit.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/zoom_view.dart';
 import '../widgets/weight_stack_sheet.dart';
+import '../widgets/workout/bar_sheet.dart';
+import '../widgets/workout/bar_words.dart';
 import 'exercises_screen.dart' show showCreateExerciseSheet;
 
 class ExerciseDetailScreen extends StatefulWidget {
@@ -748,7 +750,9 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final soft = AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35);
     Widget chart(TrendChart c) => GestureDetector(
         behavior: HitTestBehavior.opaque, onTap: () => showExerciseHistorySheet(context, ex.id), child: c);
+    final top = pr.kind == PrKind.weight ? fit.bestSet(ex.id)?.set.weight : null;
     final rows = [
+      if (top != null && barIsIn(ex.id, top)) Text(t.barIncludedAll, style: soft),
       if (guess) Text('${t.exOneRep}: ${t.bestLiftWhat}', style: soft),
       if (ratio != null) Text(t.bodyweightRatio(fmt(ratio)), style: soft),
       if (guess && work != null && days > 1)
@@ -799,7 +803,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       ],
       if (mode == 'cardio') _keepCountingRow(gc, ex.id),
       _restRow(gc, ex.id),
-      if (ex.equipment == 'Barbell' || ex.equipment == 'Machine') _barRow(gc, ex),
+      if (mode.isEmpty && !repsOnly && (ex.equipment == 'Barbell' || ex.equipment == 'Machine')) _barRow(context, gc, ex),
       if ((ex.equipment == 'Machine' || ex.equipment == 'Cable') && mode.isEmpty && !repsOnly)
         _stackRow(context, gc, ex.id),
       _switchRow(
@@ -1793,46 +1797,33 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     );
   }
 
-  Widget _barRow(GymColors gc, Exercise ex) {
+  Widget _barRow(BuildContext context, GymColors gc, Exercise ex) {
     final own = fit.hasOwnBar(ex.id);
-    final bar = fit.barFor(ex.id, equipment: ex.equipment);
-    final step = fit.weightStep;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        children: [
-          _rowIcon(gc, PhosphorIconsRegular.barbell, own),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+    final bar = fit.barKgOf(ex.id);
+    void open() => showBarSheet(context, ex.id);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: open,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(children: [
+            _rowIcon(gc, PhosphorIconsRegular.barbell, own),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(titleCase(t.barWeightExercise), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
                 const SizedBox(height: 3),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: own ? () => fit.setExerciseBar(ex.id, null) : null,
-                  child: Text(own ? t.barWeightCustom : t.barWeightHint,
-                      style: AppTheme.f(11.5, weight: FontWeight.w500, color: own ? gc.accent : gc.textSecondary)),
-                ),
-              ],
+                Text(t.barWeightHint, style: AppTheme.f(11.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+              ]),
             ),
-          ),
-          const SizedBox(width: 12),
-          StepperControl(
-            value: ltr('${fmt(bar)} ${fit.units}'),
-            minWidth: 56,
-            btnSize: 30,
-            gap: 3,
-            fontSize: 14,
-            btnRadius: 10,
-            onDec: () => fit.setExerciseBar(ex.id, bar - step),
-            onInc: () => fit.setExerciseBar(ex.id, bar + step),
-            onEdit: () async {
-              final v = await askNumber(context, title: t.barWeightExercise, initial: fmt(bar), decimal: true);
-              if (v != null) fit.setExerciseBar(ex.id, v);
-            },
-          ),
-        ],
+            const SizedBox(width: 12),
+            Text(bar > 0 ? kgWord(ex.id, bar) : t.barNotCounted,
+                style: AppTheme.f(14, weight: FontWeight.w700, color: own ? gc.accent : gc.text)),
+            const SizedBox(width: 6),
+            Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+          ]),
+        ),
       ),
     );
   }

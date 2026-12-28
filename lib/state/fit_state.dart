@@ -27,6 +27,7 @@ import '../models/live_session.dart';
 import '../models/challenge.dart';
 import '../models/muscle_parts.dart';
 import '../models/week_streak.dart';
+import '../models/bar_weight.dart';
 import '../models/circuit.dart';
 import '../models/cycle.dart';
 import '../models/day_clock.dart';
@@ -103,6 +104,7 @@ export '../models/day_clock.dart';
 part 'activity_state.dart';
 part 'auto_pause_state.dart';
 part 'awards_state.dart';
+part 'bar_state.dart';
 part 'care_state.dart';
 part 'challenge_state.dart';
 part 'circuit_state.dart';
@@ -150,7 +152,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState {
+    with SorenessState, SplitState, ToolsState, LibraryState, BarState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, BarCountState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState {
   FitState() {
     setLoad = loadOf;
   }
@@ -427,6 +429,7 @@ class FitState extends FitCore
       ..addAll(((data['exSecondary'] as Map?) ?? const {})
           .map((k, v) => MapEntry(k as String, (v as List).whereType<String>().toList())));
     plateBar = (data['plateBar'] as num?)?.toDouble();
+    loadBars(data['bars']);
     _builtInExercises = null;
     bgDim = (data['bgDim'] as num?)?.toDouble() ?? 0.55;
     showFocus = data['showFocus'] as bool? ?? true;
@@ -840,6 +843,7 @@ class FitState extends FitCore
         'barKg': exerciseBar,
         if (weightStacks.isNotEmpty) 'stacks': weightStacks,
         if (plateBar != null) 'plateBar': plateBar,
+        'bars': ?barsJson(),
         'marks': videoMarks.map((k, v) => MapEntry(k, v.map((i, ms) => MapEntry('$i', ms)))),
         'exMode': modeOverride,
         'exSecondary': secondaryOverride,
@@ -949,7 +953,7 @@ class FitState extends FitCore
         s.route,
         s.run,
         s.deload,
-        for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
+        for (final e in s.exercises) ...[e, e.incline, e.kcal, e.bar, e.sets.length, ...e.sets],
       ];
 
   bool get hasRecords => [
@@ -967,6 +971,7 @@ class FitState extends FitCore
     levelStay.clear();
     levelSeen.clear();
     levelShown.clear();
+    forgetOldBars();
     strengthExerciseId = null;
     _memo.clear();
     persistNow();
@@ -1096,6 +1101,7 @@ class FitState extends FitCore
     routeColor = null;
     videoMarks.clear();
     exerciseBar.clear();
+    loadBars(null);
     weightStacks.clear();
     plateBar = null;
     modeOverride.clear();
