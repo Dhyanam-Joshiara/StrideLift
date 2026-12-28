@@ -18,17 +18,17 @@ String barWord(String id) {
 String platesWord(BarLoad load, String join) =>
     ltr([for (final p in load.parts) for (var i = 0; i < p.count; i++) fmt(p.weight)].join(join));
 
-String? barLine(String id, double kg) {
+String? barLine(String id, double kg, {bool whole = false}) {
   if (!fit.showsBar(id)) return null;
   if (fit.countedBar(id) <= 0) return t.barLineNone;
   final load = fit.barLoad(id, kg);
   if (load == null) return t.barLineUnder(barWord(id));
   final bar = _shown(id, load.bar);
-  if (fit.typesPlates(id)) {
+  if (!whole && fit.typesPlates(id)) {
     if (load.oneEnd) return t.barLineEndWith(bar, kgWord(id, kg));
     return load.plates <= 0
         ? t.barLineWith(barWord(id), kgWord(id, kg))
-        : t.barLineWithEach(barWord(id), kgWord(id, kg), _shown(id, load.each));
+        : t.barLineWithEach(barWord(id), kgWord(id, kg), fmt(load.each));
   }
   if (load.plates <= 0) return load.oneEnd ? t.barLineEndOnly(bar) : t.barLineOnly(barWord(id));
   if (load.oneEnd) return t.barLineEnd(bar, _shown(id, load.plates));

@@ -394,6 +394,8 @@ mixin BarCountState on BarState, StatsState, PlacesState, AwardsState, RoutinesS
     return (at: DateTime.parse(f['at'] as String), sets: (f['s'] as List).fold(0, (n, x) => n + ((x as List)[4] as List).length));
   }
 
+  bool oldBarFixed(String id) => _barFixes.lastOrNull != null && (_barFixes.last['s'] as List).any((x) => (x as List)[1] == id);
+
   void undoOldBars() {
     final f = _barFixes.isEmpty ? null : _barFixes.removeLast();
     if (f == null) return;

@@ -2000,7 +2000,11 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               child: Text(t.exerciseTypeLabel,
                   style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
             ),
-            Text(_modeName(mode), style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(_modeName(mode),
+                  textAlign: TextAlign.end, style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
+            ),
             const SizedBox(width: 6),
             Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
           ],

@@ -524,7 +524,11 @@ class ToolDetailScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('${fmt(p.weight)} ${fit.units}', style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
-                    Text(t.perSideCount(p.count), style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Text(t.perSideCount(p.count),
+                          textAlign: TextAlign.end, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                    ),
                   ],
                 ),
               ),

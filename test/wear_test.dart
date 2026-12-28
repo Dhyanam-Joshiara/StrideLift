@@ -82,7 +82,7 @@ Future<void> _openSession(WidgetTester tester) async {
 
 const _onWatch = {
   'ai', 'alarmAskedAt', 'alarmStyle', 'archived', 'assisted', 'assistedOff', 'autoAdvance', 'autoHold', //
-  'autoProgress', 'awards', 'awardsSeen', 'barKg', 'bg', 'bgDim', 'blur', 'bodyKnown', 'bodyOff', 'bodyOn',
+  'autoProgress', 'awards', 'awardsSeen', 'barKg', 'bars', 'bg', 'bgDim', 'blur', 'bodyKnown', 'bodyOff', 'bodyOn',
   'bodyShare', 'bodyweight', 'calm', 'care', 'challenges', 'changeRest', 'checkIn', 'checkins', 'circuits',
   'collapsedGroups', 'countdown', 'custom', 'customGear', 'dark', 'dayCutoff', 'daysOff', 'deload', 'deloadFrom',
   'demo', 'demoLoop', 'eachSide', 'eachSideOff', 'effort', 'energyPlan', 'exDist', 'exMode', 'exPins', 'exRest',

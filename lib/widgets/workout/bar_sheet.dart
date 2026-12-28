@@ -177,7 +177,7 @@ class _BarSheetState extends State<_BarSheet> {
     final kg = widget.kg?.call();
     final load = kg == null ? null : fit.barLoad(_id, kg);
     final old = fit.oldBarLift(_id);
-    final undo = fit.oldBarUndo;
+    final undo = fit.oldBarFixed(_id) ? fit.oldBarUndo : null;
     final soft = AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35);
     final note = switch (kind) {
       BarKind.none => t.barMachineNote,
@@ -296,7 +296,7 @@ class BarTotal extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final load = this.load;
-    final line = barLine(id, kg);
+    final line = barLine(id, kg, whole: true);
     return Column(children: [
       if (load != null) ...[
         Text(kgWord(id, load.bar == 0 ? kg : fit.fromShownFor(id, load.bar + load.plates)),
@@ -304,12 +304,9 @@ class BarTotal extends StatelessWidget {
         const SizedBox(height: 10),
         BarPicture(load),
         const SizedBox(height: 8),
-        if (load.parts.isNotEmpty)
-          Text(load.oneEnd ? t.barOnEnd(platesWord(load, ' + ')) : t.barEachSide(platesWord(load, ' + ')),
-              textAlign: TextAlign.center, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, height: 1.3)),
       ],
       if (line != null)
-        Text(line, textAlign: TextAlign.center, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+        Text(line, textAlign: TextAlign.center, style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text, height: 1.35)),
     ]);
   }
 }

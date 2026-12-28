@@ -39,6 +39,7 @@ It never goes up by more than one step, and it never goes up without a reason.
 
 ## The next weight
 
+- On barbell exercises every weight is the whole weight with the bar, and nothing below the bar is suggested. If your last weights are below the bar, the app first asks whether you counted only the plates ([how](BAR_WEIGHT.md)).
 - One step is your own weight step in Settings, or the next pair of dumbbells or the next plate on the machine if you listed them. On assisted machines a step is less help.
 - The reps come from the Epley sum: `weight × (1 + reps / 30)`. For 12.5 kg × 12 that gives 17.5, so 15 kg should go about 5 times.
 - If fewer than **3 reps** are expected, the app asks for more reps first and does not suggest the weight.

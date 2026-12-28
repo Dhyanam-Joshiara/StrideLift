@@ -4109,8 +4109,6 @@ barWhole
 barWholeInfo
 barPlates
 barPlatesInfo
-barEachSide
-barOnEnd
 barChanged
 barAsk
 barAskYes

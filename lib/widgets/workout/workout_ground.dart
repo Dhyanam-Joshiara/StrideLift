@@ -540,7 +540,7 @@ class WorkoutClock extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 44),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, mainAxisAlignment: MainAxisAlignment.end, children: [
-              Text(top, style: AppTheme.f(14, weight: FontWeight.w600, color: _tone.soft, height: 1.3)),
+              Text(top, textAlign: TextAlign.end, style: AppTheme.f(14, weight: FontWeight.w600, color: _tone.soft, height: 1.3)),
               Text(text,
                   textAlign: TextAlign.end, style: AppTheme.f(16, weight: FontWeight.w700, color: Colors.white, height: 1.25)),
             ]),
