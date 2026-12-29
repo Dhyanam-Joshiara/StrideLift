@@ -258,7 +258,7 @@ void main() {
     }
 
     Future<void> tap(WidgetTester tester, Finder f) async {
-      await tester.ensureVisible(f.first);
+      await Scrollable.ensureVisible(tester.element(f.first), alignment: 0.5);
       await tester.pump();
       await tester.tap(f.first);
       await settle(tester);
