@@ -26,6 +26,7 @@ import '../timer_panel.dart' show clockLabel;
 import '../ui_kit.dart' show Pressable, sentenceCase;
 import '../workout_notes.dart';
 import 'bar_words.dart';
+import 'flow_parts.dart';
 import 'set_words.dart';
 import 'workout_hints.dart';
 
@@ -272,14 +273,11 @@ class WorkoutStrip extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 44),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-            if (n > 0)
-              Row(children: [
-                for (var i = 0; i < n; i++) ...[
-                  if (i > 0) SizedBox(width: n > 12 ? 2 : 6),
-                  Expanded(child: _piece(context, s.exercises[i], i == s.currentIndex)),
-                ],
-              ]),
-            const SizedBox(height: 10),
+            if (fit.flowShows)
+              FlowTrack(at: FlowPart.work, work: _pieces(context, s))
+            else if (n > 0)
+              _pieces(context, s),
+            SizedBox(height: fit.flowShows ? 4 : 10),
             Row(children: [
               if (line == null && fit.inSuperset) ...[
                 const Icon(PhosphorIconsBold.link, size: 13, color: kBib),
@@ -293,6 +291,16 @@ class WorkoutStrip extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _pieces(BuildContext context, WorkoutSession s) {
+    final n = s.exercises.length;
+    return Row(children: [
+      for (var i = 0; i < n; i++) ...[
+        if (i > 0) SizedBox(width: n > 12 ? 2 : (fit.flowShows ? 3 : 6)),
+        Expanded(child: _piece(context, s.exercises[i], i == s.currentIndex)),
+      ],
+    ]);
   }
 
   Widget _piece(BuildContext context, SessionExercise ex, bool here) {

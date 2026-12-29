@@ -27,6 +27,7 @@ void main() {
     await Store.instance.init();
     fit
       ..resetAllData()
+      ..warmUpOn = false
       ..onboarded = true
       ..startCountdown = false;
     setAppLanguage('en');
@@ -35,6 +36,7 @@ void main() {
   tearDown(() {
     if (fit.session != null) fit.discardSession();
     fit.resetAllData();
+    fit.warmUpOn = false;
   });
 
   void start() {
@@ -198,6 +200,7 @@ void main() {
     expect(saved['machines'], hasLength(1));
     expect((saved['sessions'] as List).single['ex'][0]['mc'], m);
     fit.resetAllData();
+    fit.warmUpOn = false;
     expect((fit.machines.length, fit.usualPulleys.length), (0, 0));
     expect(fit.importJson(jsonEncode(saved)), isTrue);
     expect((fit.machines.single.name, fit.machines.single.pulleys, fit.usualPulleys[pushdown]), ('Tower', 1, 0));

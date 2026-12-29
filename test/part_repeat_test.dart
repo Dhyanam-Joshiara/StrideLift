@@ -79,6 +79,7 @@ void main() {
 
   void clean() {
     fit.resetAllData();
+    fit.warmUpOn = false;
     fit
       ..onboarded = true
       ..trained = 'regular'
@@ -270,6 +271,7 @@ void main() {
         expect(fit.partHints, isTrue);
       }
       fit.resetAllData();
+      fit.warmUpOn = false;
       expect(fit.partsJson(), isNull);
     });
   });

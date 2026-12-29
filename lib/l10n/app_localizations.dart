@@ -7820,12 +7820,6 @@ abstract class AppLocalizations {
   /// **'Energy?'**
   String get slimEnergy;
 
-  /// No description provided for @slimWarm.
-  ///
-  /// In en, this message translates to:
-  /// **'Warm up'**
-  String get slimWarm;
-
   /// No description provided for @slimAdded.
   ///
   /// In en, this message translates to:
@@ -39404,6 +39398,204 @@ abstract class AppLocalizations {
   /// **'Planned this week'**
   String get wkPlanned;
 
+  /// No description provided for @flowWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout'**
+  String get flowWork;
+
+  /// No description provided for @flowMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {i} of {n}'**
+  String flowMove(int i, int n);
+
+  /// No description provided for @flowStretch.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch {i} of {n}'**
+  String flowStretch(int i, int n);
+
+  /// No description provided for @flowNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get flowNow;
+
+  /// No description provided for @flowSecs.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s'**
+  String flowSecs(int n);
+
+  /// No description provided for @flowEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s each side'**
+  String flowEach(int n);
+
+  /// No description provided for @flowSkipWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip warm-up'**
+  String get flowSkipWarm;
+
+  /// No description provided for @flowSkipCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip cool-down'**
+  String get flowSkipCool;
+
+  /// No description provided for @flowNextMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Next move'**
+  String get flowNextMove;
+
+  /// No description provided for @flowNextStretch.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stretch'**
+  String get flowNextStretch;
+
+  /// No description provided for @flowStartSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Start set 1'**
+  String get flowStartSet;
+
+  /// No description provided for @flowStartSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the workout'**
+  String get flowStartSets;
+
+  /// No description provided for @flowWarmToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up done, {n} min'**
+  String flowWarmToast(int n);
+
+  /// No description provided for @flowLastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That was the last set'**
+  String get flowLastTitle;
+
+  /// No description provided for @flowLastKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {i} of {n}, done'**
+  String flowLastKicker(int i, int n);
+
+  /// No description provided for @flowFinishNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish now'**
+  String get flowFinishNow;
+
+  /// No description provided for @flowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more'**
+  String flowMore(int n);
+
+  /// No description provided for @flowMovesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 move} other{{n} moves}}, {m} min'**
+  String flowMovesDone(int n, int m);
+
+  /// No description provided for @flowStretchesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 stretch} other{{n} stretches}}, {m} min'**
+  String flowStretchesDone(int n, int m);
+
+  /// No description provided for @flowLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} seconds left'**
+  String flowLeft(int n);
+
+  /// No description provided for @flowPartSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {i} of 3, {part}'**
+  String flowPartSaid(int i, String part);
+
+  /// No description provided for @flowAskWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out the warm-up from now on?'**
+  String get flowAskWarm;
+
+  /// No description provided for @flowAskCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out the cool-down from now on?'**
+  String get flowAskCool;
+
+  /// No description provided for @flowAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can turn it on again in Settings or in the workout menu.'**
+  String get flowAskHint;
+
+  /// No description provided for @flowLeaveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it out'**
+  String get flowLeaveOut;
+
+  /// No description provided for @flowKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get flowKeep;
+
+  /// No description provided for @flowWarmSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up in the workout'**
+  String get flowWarmSetting;
+
+  /// No description provided for @flowWarmSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start opens with a few warm-up moves'**
+  String get flowWarmSettingHint;
+
+  /// No description provided for @flowCoolSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool-down in the workout'**
+  String get flowCoolSetting;
+
+  /// No description provided for @flowCoolSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After your last set, a few stretches'**
+  String get flowCoolSettingHint;
+
+  /// No description provided for @flowHelpQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are the warm-up and cool-down?'**
+  String get flowHelpQ;
+
+  /// No description provided for @flowHelpA.
+  ///
+  /// In en, this message translates to:
+  /// **'They are part of the workout: Start opens the warm-up, and after your last set the button leads to the cool-down. Skip either one, or turn it off in Settings or in the workout menu.'**
+  String get flowHelpA;
+
+  /// No description provided for @flowTipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Both are part of the workout now: warm-up after Start, cool-down after your last set.'**
+  String get flowTipBody;
+
   /// No description provided for @mobWarm.
   ///
   /// In en, this message translates to:
@@ -41635,12 +41827,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Warm up and cool down'**
   String get tipWarmTitle;
-
-  /// No description provided for @tipWarmBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The buttons on today\'s card guide you through both, step by step.'**
-  String get tipWarmBody;
 
   /// No description provided for @tipFriendsTitle.
   ///

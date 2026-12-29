@@ -165,7 +165,7 @@ class HomeBib extends StatelessWidget {
         done: true,
         onTap: own == null ? null : () => fit.openWorkout(own),
         links: [
-          if (cool > 0)
+          if (cool > 0 && !logs.any((s) => s.cool != null))
             BibLink(t.hmCoolMin(cool), () => showMobilitySheet(context, did, warm: false), look: LookIcons.yogaMat),
           if (moveTo != null)
             BibLink(t.heroMove(planTitle, t.weekdayShort(moveTo.weekday)), () {
@@ -287,7 +287,7 @@ class HomeBib extends StatelessWidget {
           : [
               if (fit.totalSessions == 0 && !sportOnly)
                 BibLink(t.hmWalkRun, fit.goRun, look: LookIcons.run)
-              else if (warm > 0)
+              else if (warm > 0 && (sportOnly || !fit.warmUpOn || fit.sessions.isEmpty))
                 BibLink(t.hmWarmMin(warm), () => showMobilitySheet(context, work, warm: true), look: LookIcons.streak),
               BibLink(t.pickChange, () => showDayPickSheet(context)),
               BibLink(t.homeMore, menu),

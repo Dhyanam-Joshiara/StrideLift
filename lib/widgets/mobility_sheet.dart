@@ -41,46 +41,6 @@ void showMobilitySheet(BuildContext context, SplitDay work, {required bool warm}
       builder: (_) => MobilitySheet(work: work, warm: warm),
     );
 
-class MobilityRow extends StatelessWidget {
-  const MobilityRow(this.work, {super.key, required this.warm, this.color});
-
-  final SplitDay work;
-  final bool warm;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final gc = context.gc;
-    final moves = movesFor(work, warm: warm);
-    if (moves.isEmpty) return const SizedBox.shrink();
-    return Semantics(
-      button: true,
-      child: Pressable(
-        scale: 0.98,
-        onTap: () => showMobilitySheet(context, work, warm: warm),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 12, 8),
-          decoration: BoxDecoration(color: color ?? gc.bgRaised, borderRadius: BorderRadius.circular(20)),
-          child: Row(children: [
-            Icon(mobilityIcon(warm), size: 22, color: gc.accent),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(warm ? t.mobWarm : t.mobCool,
-                  style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
-            ),
-            const SizedBox(width: 8),
-            Text(t.mobMinutes(_minutesOf(moves)),
-                style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textSecondary)),
-            const SizedBox(width: 6),
-            Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
 IconData mobilityIcon(bool warm) => warm ? PhosphorIconsRegular.fire : PhosphorIconsRegular.personSimpleTaiChi;
 
 class MobilitySheet extends StatefulWidget {

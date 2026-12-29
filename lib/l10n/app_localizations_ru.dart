@@ -4680,9 +4680,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get slimEnergy => 'Energy?';
 
   @override
-  String get slimWarm => 'Warm up';
-
-  @override
   String get slimAdded => '1 added';
 
   @override
@@ -23790,6 +23787,131 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wkPlanned => 'Planned this week';
 
   @override
+  String get flowWork => 'Workout';
+
+  @override
+  String flowMove(int i, int n) {
+    return 'Move $i of $n';
+  }
+
+  @override
+  String flowStretch(int i, int n) {
+    return 'Stretch $i of $n';
+  }
+
+  @override
+  String get flowNow => 'now';
+
+  @override
+  String flowSecs(int n) {
+    return '$n s';
+  }
+
+  @override
+  String flowEach(int n) {
+    return '$n s each side';
+  }
+
+  @override
+  String get flowSkipWarm => 'Skip warm-up';
+
+  @override
+  String get flowSkipCool => 'Skip cool-down';
+
+  @override
+  String get flowNextMove => 'Next move';
+
+  @override
+  String get flowNextStretch => 'Next stretch';
+
+  @override
+  String get flowStartSet => 'Start set 1';
+
+  @override
+  String get flowStartSets => 'Start the workout';
+
+  @override
+  String flowWarmToast(int n) {
+    return 'Warm-up done, $n min';
+  }
+
+  @override
+  String get flowLastTitle => 'That was the last set';
+
+  @override
+  String flowLastKicker(int i, int n) {
+    return 'Exercise $i of $n, done';
+  }
+
+  @override
+  String get flowFinishNow => 'Finish now';
+
+  @override
+  String flowMore(int n) {
+    return '$n more';
+  }
+
+  @override
+  String flowMovesDone(int n, int m) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n moves', one: '1 move');
+    return '$_temp0, $m min';
+  }
+
+  @override
+  String flowStretchesDone(int n, int m) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n stretches', one: '1 stretch');
+    return '$_temp0, $m min';
+  }
+
+  @override
+  String flowLeft(int n) {
+    return '$n seconds left';
+  }
+
+  @override
+  String flowPartSaid(int i, String part) {
+    return 'Part $i of 3, $part';
+  }
+
+  @override
+  String get flowAskWarm => 'Leave out the warm-up from now on?';
+
+  @override
+  String get flowAskCool => 'Leave out the cool-down from now on?';
+
+  @override
+  String get flowAskHint => 'You can turn it on again in Settings or in the workout menu.';
+
+  @override
+  String get flowLeaveOut => 'Leave it out';
+
+  @override
+  String get flowKeep => 'Keep it';
+
+  @override
+  String get flowWarmSetting => 'Warm-up in the workout';
+
+  @override
+  String get flowWarmSettingHint => 'Start opens with a few warm-up moves';
+
+  @override
+  String get flowCoolSetting => 'Cool-down in the workout';
+
+  @override
+  String get flowCoolSettingHint => 'After your last set, a few stretches';
+
+  @override
+  String get flowHelpQ => 'Where are the warm-up and cool-down?';
+
+  @override
+  String get flowHelpA =>
+      'They are part of the workout: Start opens the warm-up, and after your last set the button leads to the cool-down. Skip either one, or turn it off in Settings or in the workout menu.';
+
+  @override
+  String get flowTipBody =>
+      'Both are part of the workout now: warm-up after Start, cool-down after your last set.';
+
+  @override
   String get mobWarm => 'Warm up';
 
   @override
@@ -25207,9 +25329,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tipWarmTitle => 'Warm up and cool down';
-
-  @override
-  String get tipWarmBody => 'The buttons on today\'s card guide you through both, step by step.';
 
   @override
   String get tipFriendsTitle => 'Train with friends';

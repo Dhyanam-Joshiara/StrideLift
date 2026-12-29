@@ -28,6 +28,7 @@ const Set<String> _watchOwn = {
 
 const Set<String> _phoneOnly = {
   'mapOn', 'mapServer',
+  'flow',
   detailedMusclesKey,
   'notes',
   'exNotes',

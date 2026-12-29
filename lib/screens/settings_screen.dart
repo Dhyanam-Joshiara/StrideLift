@@ -562,6 +562,18 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
+                    onTap: () => fit.setWarmUp(!fit.warmUpOn),
+                    child: _prefRow(gc, PhosphorIconsRegular.fire, t.flowWarmSetting,
+                        TinySwitch(on: fit.warmUpOn), hint: t.flowWarmSettingHint),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => fit.setCoolDown(!fit.coolDownOn),
+                    child: _prefRow(gc, PhosphorIconsRegular.personSimpleTaiChi, t.flowCoolSetting,
+                        TinySwitch(on: fit.coolDownOn), hint: t.flowCoolSettingHint),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: fit.toggleSetHints,
                     child: _prefRow(gc, PhosphorIconsRegular.trophy, t.setHintsSetting,
                         TinySwitch(on: fit.setHints), hint: t.setHintsHint),
@@ -1296,6 +1308,8 @@ class SettingsScreen extends StatelessWidget {
         if (QuickTiles.available) (t.qsRow, PhosphorIconsRegular.squaresFour),
         (t.autoAdvance, PhosphorIconsRegular.skipForward),
         (t.autoHold, PhosphorIconsRegular.hourglassMedium),
+        (t.flowWarmSetting, PhosphorIconsRegular.fire),
+        (t.flowCoolSetting, PhosphorIconsRegular.personSimpleTaiChi),
         (t.setHintsSetting, PhosphorIconsRegular.trophy),
         (t.weightHintsSetting, PhosphorIconsRegular.lightbulb),
         (t.beatSetting, PhosphorIconsRegular.arrowUp),

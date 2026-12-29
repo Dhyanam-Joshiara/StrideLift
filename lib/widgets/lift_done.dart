@@ -17,6 +17,7 @@ import 'look/ground.dart';
 import 'look/look_icon.dart';
 import 'look/look_kit.dart';
 import 'medal.dart';
+import 'workout/flow_parts.dart';
 import 'ui_kit.dart';
 
 const _tone = GroundTone.tartan;
@@ -238,6 +239,7 @@ class LiftSeen extends StatelessWidget {
           DoneCard([DoneLine(icon: PhosphorIconsRegular.heart, title: '${s.hrAvg} ${t.healthBpm}')]),
           const SizedBox(height: 12),
         ],
+        if (FlowResult.shows(s)) ...[FlowResult(s), const SizedBox(height: 12)],
         ...children,
       ]),
     );

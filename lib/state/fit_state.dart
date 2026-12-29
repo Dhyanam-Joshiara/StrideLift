@@ -37,6 +37,7 @@ import '../models/missions.dart';
 import '../models/next_set_advice.dart';
 import '../models/note.dart';
 import '../models/meal_line.dart';
+import '../models/mobility.dart';
 import '../models/meal_plate.dart';
 import '../models/nutrition.dart';
 import '../models/seasoning.dart';
@@ -106,6 +107,7 @@ import '../services/evening_reminder.dart';
 import '../services/supplement_reminder.dart';
 import '../services/train_reminder.dart';
 import '../services/voice_coach.dart';
+import '../services/watch_link.dart';
 import '../services/workout_import.dart';
 import '../screens/log_sport_sheet.dart' show kLoggableSports;
 
@@ -123,6 +125,7 @@ part 'energy_plan_state.dart';
 part 'cycle_state.dart';
 part 'evening_state.dart';
 part 'fast_day_state.dart';
+part 'flow_state.dart';
 part 'fit_core.dart';
 part 'goal_state.dart';
 part 'gym_pass_state.dart';
@@ -165,7 +168,7 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, MachineState, BarState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, BarCountState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState, MealPlateState, FastDayState {
+    with SorenessState, SplitState, ToolsState, LibraryState, MachineState, BarState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, BarCountState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState, MealPlateState, FastDayState, FlowState {
   FitState() {
     setLoad = loadOf;
     machineShare = shareOfMachine;
@@ -319,6 +322,7 @@ class FitState extends FitCore
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
       loadMotivation(data['motivation']);
       loadTraining(data['training']);
+      loadFlow(data['flow']);
       loadGoals(data['goalDates']);
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadWellness((data['wellness'] as Map?)?.cast<String, dynamic>());
@@ -572,7 +576,7 @@ class FitState extends FitCore
 
   bool get trackingWorkout => isSessionActive && session?.manual == false;
 
-  bool get screenStaysOn => (keepScreenOn && trackingWorkout) || recoveryLive != null;
+  bool get screenStaysOn => (keepScreenOn && trackingWorkout) || (trackingWorkout && flowRun != null && !sessionPaused) || recoveryLive != null;
 
   void _restoreLiveSession(Map<String, dynamic> data) {
     final live = data['live'] as Map?;
@@ -871,6 +875,7 @@ class FitState extends FitCore
         'trainSmart': smartReminder,
         'motivation': motivationJson(),
         'training': trainingJson(),
+        'flow': flowJson(),
         if (trainAgainMin > 0) 'trainAgain': trainAgainMin,
         'alarmAskedAt': alarmAskedAt,
         'onboarded': onboarded,
@@ -976,6 +981,8 @@ class FitState extends FitCore
         s.route,
         s.run,
         s.deload,
+        s.warm,
+        s.cool,
         for (final e in s.exercises) ...[e, e.incline, e.kcal, e.bar, e.sets.length, ...e.sets],
       ];
 
@@ -1014,6 +1021,7 @@ class FitState extends FitCore
 
   void resetAllData() {
     _loadAutoPause(const {});
+    loadFlow(null);
     _saveDebounce?.cancel();
     _sessionTimer?.cancel();
     _restTimer?.cancel();
@@ -1320,6 +1328,7 @@ class FitState extends FitCore
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
     if (map.containsKey('motivation')) loadMotivation(map['motivation']);
     if (map.containsKey('training')) loadTraining(map['training']);
+    if (map.containsKey('flow')) loadFlow(map['flow']);
     loadGoals(map['goalDates']);
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadWellness((map['wellness'] as Map?)?.cast<String, dynamic>());

@@ -32,6 +32,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
     fit.resetAllData();
+    fit.warmUpOn = false;
     fit.onboarded = true;
     fit.gamification = false;
     fit.setLanguage('en');
@@ -138,6 +139,7 @@ void main() {
       expect(fit.sessionPicks, contains('qXTaZnJ'));
       final saved = fit.toJson();
       fit.resetAllData();
+      fit.warmUpOn = false;
       expect(fit.planMinutes, 40);
       fit.tryApplyBackup(saved);
       expect(fit.planMinutes, 20);

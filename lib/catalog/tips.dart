@@ -305,7 +305,7 @@ final List<Tip> kTips = [
       topic: TipTopic.train,
       icon: PhosphorIconsRegular.thermometerSimple,
       title: () => t.tipWarmTitle,
-      body: () => t.tipWarmBody,
+      body: () => t.flowTipBody,
       route: 'home'),
   Tip('plan',
       since: '1.6.0',

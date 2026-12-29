@@ -9,13 +9,12 @@ import '../widgets/body_map.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-import '../catalog/exercise_catalog.dart' show kStretchIds;
 import '../l10n/l10n.dart';
 import '../models/next_set_advice.dart' show AdviceKind;
 import '../models/ready_score.dart' show ReadyTip;
-import '../models/split.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
+import '../models/mobility.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -45,6 +44,7 @@ import '../widgets/lift_done.dart';
 import '../widgets/look/ground.dart';
 import '../widgets/look/look_icon.dart';
 import '../widgets/look/look_kit.dart';
+import '../widgets/workout/flow_parts.dart';
 import '../widgets/workout/set_words.dart';
 import '../widgets/workout/workout_ground.dart';
 import '../widgets/workout/workout_hints.dart';
@@ -93,6 +93,9 @@ class SessionScreen extends StatelessWidget {
   Widget _liveScreen(BuildContext context, GymColors gc) {
     final s = fit.session!;
     final locked = fit.sessionLocked && !s.manual;
+    final run = fit.flowRun;
+    final end = fit.flowAtEnd;
+    if (run == null) _warmToast(context, gc);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: ColoredBox(
@@ -109,7 +112,11 @@ class SessionScreen extends StatelessWidget {
           Expanded(
             child: NotificationListener<ScrollNotification>(
               onNotification: (_) => true,
-              child: _CardScroll(
+              child: run != null
+                  ? _movePage(context, locked)
+                  : end
+                      ? _endPage(context, gc, locked)
+                      : _CardScroll(
                 key: ValueKey(fit.listLayout ? 'list' : 'cards'),
                 index: fit.listLayout ? 0 : s.currentIndex,
                 fresh: _fresh(s),
@@ -126,11 +133,66 @@ class SessionScreen extends StatelessWidget {
               ),
             ),
           ),
-          _actionBar(context, gc, s, locked),
+          if (run != null)
+            ticking(() => _moveBar(run, locked))
+          else if (end)
+            FlowBar(
+              label: t.hmCoolMin(fit.flowMinutes(warm: false)),
+              link: t.flowFinishNow,
+              onLink: locked ? () {} : fit.finishSession,
+              onTap: locked ? () {} : fit.startCoolDown,
+            )
+          else
+            _actionBar(context, gc, s, locked),
         ]),
       ),
     );
   }
+
+  void _warmToast(BuildContext context, GymColors gc) {
+    final minutes = fit.takeWarmToast();
+    if (minutes == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (context.mounted) showNotchToast(context, t.flowWarmToast(minutes), icon: PhosphorIconsBold.check, accent: gc.sage);
+    });
+  }
+
+  Widget _movePage(BuildContext context, bool locked) => Ground(
+        key: const ValueKey('flow-move'),
+        tone: GroundTone.tartan,
+        inset: false,
+        sheetPadding: const EdgeInsets.only(top: 12, bottom: 24),
+        top: ticking(() {
+          final run = fit.flowRun;
+          return run == null ? const SizedBox.shrink() : FlowStage(run);
+        }),
+        sheet: ticking(() {
+          final run = fit.flowRun;
+          return run == null ? const SizedBox.shrink() : _guard(locked, _side(context, FlowMoves(run)));
+        }),
+      );
+
+  Widget _moveBar(MobilityRun run, bool locked) => FlowBar(
+        label: run.last
+            ? (run.warm ? (fit.sessionSetCount.done == 0 ? t.flowStartSet : t.flowStartSets) : t.finishShort)
+            : (run.warm ? t.flowNextMove : t.flowNextStretch),
+        link: run.warm ? t.flowSkipWarm : t.flowSkipCool,
+        onLink: locked ? () {} : fit.skipFlow,
+        onTap: locked ? () {} : fit.nextMove,
+      );
+
+  Widget _endPage(BuildContext context, GymColors gc, bool locked) => Ground(
+        key: const ValueKey('flow-end'),
+        tone: GroundTone.tartan,
+        inset: false,
+        sheetPadding: const EdgeInsets.only(top: 12, bottom: 24),
+        top: const FlowEndHead(),
+        sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (fit.idleAsking) ...[_side(context, _idleCard(gc)), const SizedBox(height: 12)],
+          _guard(locked, _side(context, const FlowEndList())),
+          _guard(locked, _side(context, FlowAddSet(onAddExercise: () => showAddToSessionSheet(context)))),
+        ]),
+      );
 
   Widget _cardTop(BuildContext context, WorkoutSession s, bool locked, GlobalKey clock) {
     final ex = fit.currentExercise;
@@ -169,9 +231,10 @@ class SessionScreen extends StatelessWidget {
 
   Widget _side(BuildContext context, Widget child) => Padding(padding: EdgeInsets.symmetric(horizontal: lookSide(context)), child: child);
 
-  List<Widget> _firstRows(BuildContext context, GymColors gc, WorkoutSession s, bool warm, bool locked) {
-    final cells = locked ? const <Widget>[] : _topCells(context, s, warm);
+  List<Widget> _firstRows(BuildContext context, GymColors gc, WorkoutSession s, bool locked) {
+    final cells = locked ? const <Widget>[] : _topCells(context, s);
     return [
+      if (!locked && s.flow && fit.warmAskDue) ...[_side(context, const FlowAskCard(warm: true)), const SizedBox(height: 12)],
       if (fit.idleAsking) ...[_side(context, _idleCard(gc)), SizedBox(height: 12)],
       if (s.deload) ...[_guard(locked, _side(context, _deloadNote(gc))), const SizedBox(height: 12)],
       if (restNote(s) case final note?) ...[_side(context, _calmNote(gc, note, short: lookBig(context) || workoutTiny(context))), const SizedBox(height: 12)],
@@ -186,8 +249,10 @@ class SessionScreen extends StatelessWidget {
     final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
     final tiny = workoutTiny(context);
     final wide = MediaQuery.sizeOf(context).width >= 380 && !lookBig(context);
-    final cells = !locked && _topCells(context, s, warm).isNotEmpty;
+    final cells = !locked && _topCells(context, s).isNotEmpty;
+    final track = fit.flowShows && !tiny ? 6 * math.min(scale, 1.2) : 0.0;
     final free = room -
+        track -
         (s.manual ? 200 : 262) * scale -
         (wide ? 118 : 170) * scale -
         math.min(2, math.max(0, ex.sets.length - 1)) * 52 * scale -
@@ -197,7 +262,7 @@ class SessionScreen extends StatelessWidget {
         (s.deload || restNote(s) != null ? 76 : 0);
     final begun = ex.sets.any((x) => x.done);
     final below = (tiny || room < 560) && begun && fit.hintFor(at)?.kind != AdviceKind.pain;
-    final fits = ((room - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
+    final fits = ((room - track - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
     final hints = locked
         ? null
         : WorkoutHints(
@@ -210,7 +275,7 @@ class SessionScreen extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(lookSide(context), below ? 12 : 0, lookSide(context), below ? 0 : 12),
           );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      ..._firstRows(context, gc, s, warm, locked),
+      ..._firstRows(context, gc, s, locked),
       if (!below) ?hints,
       if (!locked) _stopwatch(context, ex),
       if (!locked && MachineLines.shows(at)) _side(context, MachineLines(at)),
@@ -298,7 +363,7 @@ class SessionScreen extends StatelessWidget {
   Widget _listSheet(BuildContext context, GymColors gc, WorkoutSession s, bool warm, double room, bool locked) {
     final coached = s.exercises.where((e) => fit.barWeightNote(e.id) != null).firstOrNull ?? s.exercises.where(coaches).firstOrNull;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      ..._firstRows(context, gc, s, warm, locked),
+      ..._firstRows(context, gc, s, locked),
       for (var i = 0; i < s.exercises.length; i++) ...[
         _listExercise(context, gc, s, i, locked, coach: identical(s.exercises[i], coached)),
         SizedBox(height: s.exercises[i].linkedNext && i < s.exercises.length - 1 ? 8 : 26),
@@ -488,6 +553,7 @@ class SessionScreen extends StatelessWidget {
       return button(!st.counts ? t.lwWarmDone : (side ? t.lwSideDone(n) : t.lwSetDone(n)), () => fit.toggleSetAt(exIdx, pending));
     }
     if (fit.pendingAfter(exIdx) != null) return button(sentenceCase(t.nextExercise), fit.goNextPending);
+    if (fit.coolOffered) return _guard(locked, button(t.hmCoolMin(fit.flowMinutes(warm: false)), fit.startCoolDown));
     return finish();
   }
 
@@ -506,14 +572,6 @@ class SessionScreen extends StatelessWidget {
   }
 
   static bool _fresh(WorkoutSession s) => !s.manual && !s.exercises.any((e) => e.sets.any((x) => x.done));
-
-  static SplitDay _work(WorkoutSession s) => SplitDay(
-        muscles: {for (final e in s.exercises) if (fit.countsForMuscles(e.id)) e.primary}.toList(),
-        sports: {
-          for (final e in s.exercises)
-            if (!fit.countsForMuscles(e.id) && !kStretchIds.contains(e.id)) e.id
-        }.toList(),
-      );
 
   void _leftSheet(BuildContext context, List<SessionExercise> left) => showAppSheet<void>(
         context: context,
@@ -534,15 +592,10 @@ class SessionScreen extends StatelessWidget {
         },
       );
 
-  List<Widget> _topCells(BuildContext context, WorkoutSession s, bool warm) {
-    final work = _work(s);
+  List<Widget> _topCells(BuildContext context, WorkoutSession s) {
     final asks = fit.asksEnergyAt(_hintSpot(s));
     final brought = !fit.idleAsking && fit.leftoverAsk.isEmpty && fit.broughtPart != null;
-    final warms = warm && !fit.warmedUp && movesFor(work, warm: true).isNotEmpty;
-    if (warms && !asks && !brought) return [Expanded(child: MobilityRow(work, warm: true))];
     final cells = [
-      if (warms)
-        SlimRow(cell: true, icon: mobilityIcon(true), text: t.slimWarm, onTap: () => showMobilitySheet(context, work, warm: true)),
       if (asks)
         SlimRow(
             cell: true,
@@ -839,6 +892,14 @@ class SessionScreen extends StatelessWidget {
               OptionGroup([
                 if (!finishInHead(context))
                   OptionItem(t.lwFinish, icon: PhosphorIconsRegular.flagCheckered, onTap: () => go(() => askFinishWorkout(context))),
+                if (s.flow) ...[
+                  OptionItem(t.lwWarm,
+                      icon: PhosphorIconsRegular.fire, selected: fit.warmUpOn, onTap: () => go(() => fit.setWarmUp(!fit.warmUpOn))),
+                  OptionItem(t.intCool,
+                      icon: PhosphorIconsRegular.personSimpleTaiChi,
+                      selected: fit.coolDownOn,
+                      onTap: () => go(() => fit.setCoolDown(!fit.coolDownOn))),
+                ],
                 if (!s.manual)
                   OptionItem(t.lockWorkout, icon: PhosphorIconsRegular.fingerprint, onTap: () => go(() => _setLock(true))),
                 OptionItem(titleCase(t.workoutOverview),
@@ -927,7 +988,7 @@ class SessionScreen extends StatelessWidget {
       if (records.isNotEmpty) RecordRow(records),
     ];
     final work = filed == null || manual ? null : fit.workOf([filed]);
-    final cool = work != null && movesFor(work, warm: false).isNotEmpty;
+    final cool = work != null && filed?.cool == null && movesFor(work, warm: false).isNotEmpty;
     final photos = filed != null && fit.momentsOf(filed).isNotEmpty;
     Widget gap(Widget child, [int index = 2]) => Padding(padding: const EdgeInsets.only(bottom: 12), child: Rise(index: index, child: child));
     Widget folding(Widget? child) => AnimatedSize(
@@ -951,7 +1012,9 @@ class SessionScreen extends StatelessWidget {
             onPhoto: sets > 0 && fit.sessions.isNotEmpty ? () => showStickerEditor(context, filed ?? fit.sessions.last, prs: prs) : null,
           ),
         ),
-        top: _countUp(
+        top: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (filed != null && FlowResult.shows(filed)) ...[const FlowTrack(at: FlowPart.done), const SizedBox(height: 14)],
+          _countUp(
           vol,
           (v) => LiftDoneHead(
             number: filed == null ? null : workoutNumber(filed),
@@ -967,11 +1030,14 @@ class SessionScreen extends StatelessWidget {
             ],
           ),
         ),
+        ]),
         sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           folding(fit.forgotEndAt == null ? null : _forgotCard(gc, fit.forgotEndAt!)),
           if (fit.session?.autoEnded == true) gap(_autoEndedNote(gc, fit.session!.lastDoneAt ?? filed?.date ?? DateTime.now())),
           if (filed != null && fit.goalsReachedIn(filed).isNotEmpty) gap(ReachedGoals(filed)),
           folding(fit.summaryLevelUp == null ? null : _levelUpCard(context, gc, fit.summaryLevelUp!)),
+          if (filed != null && FlowResult.shows(filed)) gap(FlowResult(filed), 1),
+          if (fit.coolAskDue && fit.session?.flow == true) gap(const FlowAskCard(warm: false), 1),
           if (facts.isNotEmpty) gap(DoneCard(facts), 1),
           if (filed != null && filed.exercises.any((e) => e.bar != null)) gap(BarIncluded(filed), 1),
           if (filed != null) gap(HardCard(filed)),
