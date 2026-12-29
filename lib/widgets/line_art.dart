@@ -153,21 +153,21 @@ class LineArt {
   }
 
   ({int frame, bool effort, double arrow}) at(double t) {
-    final n = frames.length, all = 2 * (n + _hold);
+    final n = frames.length, hold = n * _hold, all = 2 * (n + hold);
     if (round) return (frame: ((t % 1) * n).floor().clamp(0, n - 1), effort: true, arrow: 0);
     final x = (t % 1) * all;
-    final (int frame, bool second, double part) = x < _hold
+    final (int frame, bool second, double part) = x < hold
         ? (0, false, 0)
-        : x < _hold + n
-            ? ((x - _hold).floor(), false, (x - _hold) / n)
-            : x < 2 * _hold + n
+        : x < hold + n
+            ? ((x - hold).floor(), false, (x - hold) / n)
+            : x < 2 * hold + n
                 ? (n - 1, true, 0)
-                : (n - 1 - (x - 2 * _hold - n).floor(), true, (x - 2 * _hold - n) / n);
+                : (n - 1 - (x - 2 * hold - n).floor(), true, (x - 2 * hold - n) / n);
     final effort = second != forward && part > 0;
     return (frame: frame.clamp(0, n - 1), effort: effort, arrow: effort ? math.min(1, math.min(part, 1 - part) * 7) : 0);
   }
 
-  static const _hold = 7;
+  static const _hold = 0.28;
 
   void paint(Canvas canvas, Size size, {required Color ink, required Color work, double? t, double pad = 0.05}) {
     if (size.isEmpty || bounds.isEmpty) return;

@@ -77,9 +77,11 @@ def frame(fig,pose,props,cam,work,least=26):
     wires=[q[1] for q in pr if isinstance(q[0],str)]; pr=[q for q in pr if not isinstance(q[0],str)]
     for q in pr:
         v,f,sm=q[:3]; lb=q[3] if len(q)>3 else k; k+=1; Vs.append(v);Fs.append(f+off);off+=len(v);Ls.append(np.full(len(f),lb));S.append(np.full(len(f),sm))
-    b=cast(cam,np.vstack(Vs),np.vstack(Fs),np.concatenate(Ls),np.concatenate(S)); on=b['hit']&(b['tri']<len(Fb)); A=Ab[Fb[np.where(on,b['tri'],0)]]; A=A[:,:,0]*(1-b['u']-b['v'])[...,None]+A[:,:,1]*b['u'][...,None]+A[:,:,2]*b['v'][...,None]; b['L']=np.where(on,fig.labels(A),b['L'])
-    b['rest']=A[...,:3]; b['headw']=A[...,6+fig.cn.index('head')]; b['on']=on
-    sc=1000/cam.H; E=clean(edges(b),least); E=cv2.morphologyEx(E.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))>0; L=[l for l in join(trace(skeletonize(E))) if len(l)>=11]
+    full=cam; q_=cam.px(np.vstack(Vs+[np.asarray(w,float) for w in wires])); lo=np.clip(np.floor(q_.min(0)).astype(int)-8,0,[cam.W-40,cam.H-40]); hi=np.clip(np.ceil(q_.max(0)).astype(int)+8,lo+40,[cam.W,cam.H]); cam=cam.window(lo[0],lo[1],hi[0],hi[1])
+    b=cast(cam,np.vstack(Vs),np.vstack(Fs),np.concatenate(Ls),np.concatenate(S)); on=b['hit']&(b['tri']<len(Fb)); f_=Fb[b['tri'][on]]; u_,v_=b['u'][on][:,None],b['v'][on][:,None]; A=Ab[f_[:,0]]*(1-u_-v_)+Ab[f_[:,1]]*u_+Ab[f_[:,2]]*v_; b['L'][on]=fig.labels(A)
+    b['rest']=np.zeros(on.shape+(3,)); b['rest'][on]=A[:,:3]; b['headw']=np.zeros(on.shape); b['headw'][on]=A[:,6+fig.cn.index('head')]; b['on']=on
+    sc=1000/full.H; org=np.array([cam.x0-full.x0,cam.y0-full.y0],float)*sc
+    E=clean(edges(b),least); E=cv2.morphologyEx(E.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))>0; L=[l for l in join(trace(skeletonize(E))) if len(l)>=11]
     gear=b['hit']&~on; gear=cv2.dilate(gear.astype(np.uint8),np.ones((3,3)))>0; bodyp=cv2.dilate(on.astype(np.uint8),np.ones((3,3)))>0
     def isgear(l): i=l.round().astype(int); return (gear[i[:,1],i[:,0]]&~bodyp[i[:,1],i[:,0]]).mean()>.6
     main=[rdp(straight(l) if isgear(l) else smooth(l,4.6),.35)*sc for l in L]; thin=[]
@@ -100,10 +102,10 @@ def frame(fig,pose,props,cam,work,least=26):
                 run=[]
     fill=[]
     if work:
-        m=(on&fig.region(A,work)).astype(np.float32); m=cv2.GaussianBlur(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((7,7))),(0,0),2.5)*on; c,_=cv2.findContours((m>.5).astype(np.uint8),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
+        m=np.zeros(on.shape,np.float32); m[on]=fig.region(A,work); m=cv2.GaussianBlur(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((7,7))),(0,0),2.5)*on; c,_=cv2.findContours((m>.5).astype(np.uint8),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
         for q in c:
             if cv2.contourArea(q)>120: l=q[:,0].astype(float); l=np.vstack([l,l[:1]]); fill.append(rdp(smooth(l,2.5),.6)*sc)
-    return main,thin,fill
+    return [q+org for q in main],[q+org for q in thin],[q+org for q in fill]
 def curve(l,n=6,corner=.62):
     """round line through the points, sharp only at real corners"""
     l=np.asarray(l,float)

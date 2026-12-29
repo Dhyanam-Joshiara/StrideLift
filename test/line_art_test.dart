@@ -21,9 +21,9 @@ void main() {
     for (final s in kLineArt) {
       for (final f in ['m', 'f']) {
         final art = LineArt.parse(await rootBundle.load('assets/lines/$s.$f.bin'));
-        expect(art.frames, hasLength(art.round ? 36 : 25), reason: '$s $f');
+        expect(art.frames.length, art.round ? inInclusiveRange(36, 72) : inInclusiveRange(25, 61), reason: '$s $f');
         expect(art.bounds.width > 150 && art.bounds.height > 200, isTrue, reason: '$s $f ${art.bounds}');
-        expect(art.frames.where((x) => !x.muscle.getBounds().isEmpty).length, greaterThan(12), reason: '$s $f');
+        expect(art.frames.where((x) => !x.muscle.getBounds().isEmpty).length, greaterThan(art.frames.length ~/ 2), reason: '$s $f');
         for (final (i, x) in art.frames.indexed.skip(1)) {
           final a = art.frames[i - 1].outline.getBounds(), b = x.outline.getBounds();
           expect((a.center - b.center).distance, lessThan(60), reason: '$s $f jumps at $i');
@@ -46,8 +46,8 @@ void main() {
         last = now.frame;
         seen.add(last);
       }
-      expect(seen, hasLength(25));
-      expect(art.stillFrame, inInclusiveRange(0, 24));
+      expect(seen, hasLength(art.frames.length));
+      expect(art.stillFrame, inInclusiveRange(0, art.frames.length - 1));
     }
   });
 

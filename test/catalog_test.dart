@@ -3,13 +3,14 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
 import 'package:gymmane/models/exercise.dart';
+import 'package:gymmane/widgets/line_art.dart';
 import 'package:path_drawing/path_drawing.dart';
 
 void main() {
   test('every exercise points at art that exists and can be drawn', () {
     final broken = <String>[];
     for (final e in kExercises) {
-      if (e.art.isEmpty) continue;
+      if (e.art.isEmpty || kLineArt.contains(e.art)) continue;
       final file = File('assets/art/${e.art}.txt');
       if (!file.existsSync()) {
         broken.add('${e.name}: falta assets/art/${e.art}.txt');
@@ -45,7 +46,8 @@ void main() {
         .where((n) => !n.endsWith('.f'))
         .toSet();
     expect(onDisk.difference(referenced), isEmpty);
-    expect(referenced.difference(onDisk), isEmpty);
+    expect(referenced.difference(onDisk).difference(kLineArt), isEmpty);
+    expect(onDisk.intersection(kLineArt), isEmpty, reason: 'replaced drawings are not shipped');
   });
 
   test('ids and names are unique', () {
