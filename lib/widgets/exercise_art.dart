@@ -1,10 +1,8 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:path_drawing/path_drawing.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart' show kSportIcons;
@@ -38,12 +36,10 @@ IconData? sportIcon(String id) => switch (kSportIcons[id]) {
     };
 
 class ExerciseArtData {
-  const ExerciseArtData(this.frames, this.bounds, [this.lines]);
-  final List<Path> frames;
-  final Rect bounds;
-  final LineArt? lines;
+  const ExerciseArtData(this.lines);
+  final LineArt lines;
 
-  bool get moves => lines != null || frames.length > 1;
+  Rect get bounds => lines.bounds;
 
   void paintStill(Canvas canvas, Size size, Color color, {Color? work}) => _ArtPainter(this, color, work ?? color.withValues(alpha: 0.35), null).paint(canvas, size);
 }
@@ -54,41 +50,21 @@ const _cacheLimit = 32;
 final _cache = <String, ExerciseArtData>{};
 final _pending = <String, Future<ExerciseArtData>>{};
 
-Future<ExerciseArtData> loadExerciseArt(String slug, {bool still = false}) {
-  final key = still ? '$slug#still' : slug;
-  final hit = _cache.remove(key) ?? (still ? _cache[slug] : null);
+Future<ExerciseArtData> loadExerciseArt(String slug) {
+  final hit = _cache.remove(slug);
   if (hit != null) {
-    _cache[key] = hit;
+    _cache[slug] = hit;
     return SynchronousFuture(hit);
   }
-  return _pending.putIfAbsent(key, () async {
+  return _pending.putIfAbsent(slug, () async {
     try {
-      if (slug.contains('@')) {
-        final lines = LineArt.parse(await rootBundle.load('assets/lines/${slug.replaceFirst('@', '.')}.bin'));
-        final data = ExerciseArtData(const [], lines.bounds, lines);
-        _cache[slug] = data;
-        if (_cache.length > _cacheLimit) _cache.remove(_cache.keys.first);
-        return data;
-      }
-      final raw = await rootBundle.loadString('assets/art/$slug.txt');
-      final lines = [
-        for (final d in raw.split('\n'))
-          if (d.trim().isNotEmpty) d.trim(),
-      ];
-      final frames = [
-        for (final d in still ? lines.take(1) : lines) parseSvgPathData(d)..fillType = PathFillType.evenOdd,
-      ];
-      if (frames.isEmpty) throw StateError('sin frames');
-      var bounds = frames.first.getBounds();
-      for (final f in frames.skip(1)) {
-        bounds = bounds.expandToInclude(f.getBounds());
-      }
-      final data = ExerciseArtData(frames, bounds);
-      _cache[key] = data;
+      if (!slug.contains('@')) throw StateError('no drawing');
+      final data = ExerciseArtData(LineArt.parse(await rootBundle.load('assets/lines/${slug.replaceFirst('@', '.')}.bin')));
+      _cache[slug] = data;
       if (_cache.length > _cacheLimit) _cache.remove(_cache.keys.first);
       return data;
     } finally {
-      _pending.remove(key);
+      _pending.remove(slug);
     }
   });
 }
@@ -140,8 +116,7 @@ class ExerciseArt extends StatefulWidget {
 }
 
 class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStateMixin {
-  static const _cycle = Duration(milliseconds: 1560);
-  static const _lineCycle = Duration(milliseconds: 2560);
+  static const _cycle = Duration(milliseconds: 2560);
 
   AnimationController? _c;
   ExerciseArtData? _art;
@@ -166,7 +141,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       _fetch();
     }
     if (old.live != widget.live) {
-      if (widget.live && !(_art?.moves ?? false)) {
+      if (widget.live && _art == null) {
         _fetch();
       } else {
         _sync();
@@ -178,7 +153,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
     if (widget.slug.isEmpty) return;
     final slug = widget.slug;
     try {
-      final data = await loadExerciseArt(slug, still: !widget.live);
+      final data = await loadExerciseArt(slug);
       if (!mounted || slug != widget.slug) return;
       setState(() {
         _art = data;
@@ -190,9 +165,9 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
   }
 
   void _sync() {
-    if (widget.live && (_art?.moves ?? false)) {
+    if (widget.live && _art != null) {
       final c = _c ??= AnimationController(vsync: this);
-      c.duration = _art!.lines != null ? _lineCycle : _cycle;
+      c.duration = _cycle;
       if (!c.isAnimating && (widget.loops == null || c.value == 0)) c.repeat(count: widget.loops);
     } else {
       _c?.stop();
@@ -214,7 +189,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       child = _fallback(gc, widget.height);
     } else if (art == null) {
       child = Shimmer(radius: widget.radius);
-    } else if (widget.live && art.moves && _c != null) {
+    } else if (widget.live && _c != null) {
       final c = _c!;
       child = RepaintBoundary(
         child: CustomPaint(
@@ -266,42 +241,7 @@ class _ArtPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (art.lines case final lines?) return lines.paint(canvas, size, ink: color, work: work, t: anim?.value);
-    final b = art.bounds;
-    if (b.isEmpty || size.isEmpty) return;
-    final pad = size.shortestSide * 0.07;
-    final scale = math.min((size.width - pad * 2) / b.width, (size.height - pad * 2) / b.height);
-    if (scale <= 0) return;
-
-    canvas.save();
-    canvas.translate(size.width / 2, size.height / 2);
-    canvas.scale(scale);
-    canvas.translate(-b.center.dx, -b.center.dy);
-
-    final t = anim?.value ?? 0;
-    final n = art.frames.length;
-    if (n < 2) {
-      _draw(canvas, art.frames.first, 1);
-      canvas.restore();
-      return;
-    }
-    final steps = (n - 1) * 2;
-    final pos = t * steps;
-    final step = pos.floor() % steps;
-    final f = pos - pos.floor();
-    final ascending = step < n - 1;
-    final from = ascending ? step : steps - step;
-    final to = ascending ? from + 1 : from - 1;
-    final blend = f < 0.72 ? 0.0 : Curves.easeInOut.transform(((f - 0.72) / 0.28).clamp(0.0, 1.0));
-
-    _draw(canvas, art.frames[from], 1 - blend);
-    if (blend > 0) _draw(canvas, art.frames[to], blend);
-    canvas.restore();
-  }
-
-  void _draw(Canvas canvas, Path path, double opacity) {
-    if (opacity <= 0.01) return;
-    canvas.drawPath(path, Paint()..color = color.withValues(alpha: opacity));
+    art.lines.paint(canvas, size, ink: color, work: work, t: anim?.value);
   }
 
   @override

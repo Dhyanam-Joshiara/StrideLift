@@ -1,5 +1,6 @@
 """review.py module out n1,n2,... : per exercise man at start, middle with arrow, end, woman at middle"""
 import sys,importlib; mod,out=sys.argv[1:3]; importlib.import_module(mod); from moves import *; from moves import ALL; import lines
+import cams; cams.apply()
 G=__import__('json').load(open('group_%s.json'%mod[2:])); N=[]
 for r in G:
     a=r['art'] or r['id']

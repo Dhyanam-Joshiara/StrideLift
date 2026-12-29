@@ -2,12 +2,12 @@
 import numpy as np
 from draw import Cam
 def ease(x): return x*x*x*(x*(6*x-15)+10)
-def plan(e,m=.018,step=2.2):
-    cyc=getattr(e,'cyclic',False); n=36 if cyc else 25; T=[i/n if cyc else ease(i/(n-1)) for i in range(n)]; V=[]
-    for t in T: e.p=e.pose(t); V.append(e.f.r.pose(e.p).copy())
+def plan(e,m=.018,step=2.2,gear=False):
+    cyc=getattr(e,'cyclic',False); n=36 if cyc else 25; T=[i/n if cyc else ease(i/(n-1)) for i in range(n)]; V=[]; B=[]
+    for t in T: e.p=e.pose(t); b_=e.f.r.pose(e.p).copy(); V.append(b_); B.append(np.vstack([b_]+[q[0] for q in (e.props(e.f) if gear else []) if not isinstance(q[0],str) and q[0][:,1].min()>e.floor+1.6]))
     y,p,c,h,W,H=e.cam; c=np.array(c,float); a=W/H; cut=False
     for _ in range(4):
-        cam=Cam(y,p,tuple(c),h,W,H); Q=[cam.px(v)/H for v in V]; lo=np.min([q.min(0) for q in Q],0); hi=np.max([q.max(0) for q in Q],0); S=np.array([a,1.])
+        cam=Cam(y,p,tuple(c),h,W,H); Q=[cam.px(v)/H for v in V]; Z=[cam.px(v)/H for v in B] if gear else Q; lo=np.min([q.min(0) for q in Z],0); hi=np.max([q.max(0) for q in Z],0); S=np.array([a,1.])
         over=np.maximum(np.maximum(m-lo,hi-(S-m)),0)
         if over.max()<=1e-3: break
         if _==0 and max(-lo.min(),(hi-S).max())<-.004: break

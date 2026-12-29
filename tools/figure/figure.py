@@ -57,9 +57,11 @@ class Figure:
                     if q=='triceps': out|=(ua>.5)&(f<.22)&(h>.2+.3*np.clip(.3+f,0,1))&(h<.92)
                     elif q=='biceps': out|=(ua>.5)&(f>.25)&(h>.32)&(h<.93)
                     else: out|=(w['sh'+d[1]]>.45)&(h>-.24)&(h<.42-.25*np.abs(f)**2)&(ax>1.15*k)&(n@nrm(np.array([sg,.55,.1]))>.08)
-            elif q=='chest': out|=(n[...,2]>.12)&(y<sy+.38*k-.1*ax)&(y>sy-1.28*k+.26*np.clip(ax-.7,0,9)**2+.1*np.exp(-(ax/.18)**2))&(ax<1.7*k)&(c[...,2]>.3)&(w['trunk']>.5)
-            elif q in('upchest','lowchest'):
-                base=(n[...,2]>.05)&(y<sy+.42*k-.1*ax)&(y>sy-1.28*k+.26*np.clip(ax-.7,0,9)**2+.1*np.exp(-(ax/.18)**2))&(ax<1.7*k)&(c[...,2]>.3)&(w['trunk']>.5); cut_=sy-.38*k+.16*ax; out|=base&((y>cut_) if q=='upchest' else (y<cut_))
+            elif q in('chest','upchest','lowchest'):
+                if s.sex=='male': low=sy-1.28*k+.26*np.clip(ax-.7,0,9)**2+.1*np.exp(-(ax/.18)**2); face=.12 if q=='chest' else .05
+                else: low=sy-1.74+.55*np.clip(np.abs(ax-.62)-.18,0,9)**2+.3*np.exp(-(ax/.2)**2); face=-.12
+                base=(n[...,2]>face)&(y<sy+(.38 if q=='chest' else .42)*k-.1*ax)&(y>low)&(ax<1.7*k)&(c[...,2]>.3)&(w['trunk']>.5); cut_=sy-(.56 if s.sex=='male' else .72)+.12*ax
+                out|=base if q=='chest' else base&((y>cut_) if q=='upchest' else (y<cut_))
             elif q=='abs': out|=(n[...,2]>.35)&(y<sy-1.45*k)&(y>s.wy-.15)&(ax<.82*k)&(w['trunk']+w['back']<1.99)&(w['arm']<.2)
             elif q=='obliques': out|=(y<sy-1.7*k)&(y>s.wy-.05)&(ax>.78*k)&(n[...,2]>-.55)&(w['arm']<.2)
             elif q=='erectors': out|=(n[...,2]<-.3)&(y<sy-1.7*k)&(y>s.wy-.5)&(ax<.72*k)&(ax>.07)&(w['arm']<.2)

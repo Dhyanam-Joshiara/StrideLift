@@ -38,7 +38,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | File | What it does |
 |---|---|
 | `body_map.dart` | The tappable body, muscle heat and recovery maps. |
-| `exercise_art.dart` | Draws and animates an exercise from `assets/art`. |
+| `exercise_art.dart` | Draws and animates an exercise from `assets/lines`. |
 | `exercise_media.dart`, `exercise_preview.dart`, `exercise_history_sheet.dart` | Own photos and videos, quick preview, past sets. |
 | `detailed_targets.dart`, `detailed_muscle_breakdown.dart` | Finer muscle regions. |
 | `zoom_view.dart` | Full-screen pictures with pinch and double-tap zoom. |

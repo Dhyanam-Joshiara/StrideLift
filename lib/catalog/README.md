@@ -24,7 +24,7 @@ Weekly splits are in `lib/models/split.dart`. A split says *which muscles*, a pr
 ## Adding an exercise
 
 1. Add an `Exercise(...)` to `exercise_catalog.dart` with a new id that was never used.
-2. Point `art:` at a file in `assets/art/`. Add the drawing if it does not exist, with a licence that allows it, and credit it in [`CREDITS.md`](../../CREDITS.md).
+2. Draw it with [`tools/figure`](../../tools/figure/README.md), a man and a woman. Point `art:` at the name of the drawing in `assets/lines/`.
 3. Run `flutter test test/catalog_test.dart`. It checks that drawings exist and that none is left unused.
 
 ## Adding a medal

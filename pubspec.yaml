@@ -60,7 +60,6 @@ flutter:
 
   assets:
     - assets/img/
-    - assets/art/
     - assets/lines/
     - assets/audio/
     - assets/badges/

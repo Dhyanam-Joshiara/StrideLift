@@ -40,7 +40,7 @@ void main() {
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))) {
       if (f.path.endsWith('exercise_art.dart')) continue;
       final code = f.readAsStringSync();
-      if (code.contains('assets/art/')) loose.add(f.path);
+      if (code.contains('assets/lines/')) loose.add(f.path);
       for (final m in RegExp(r'\b(?:ExerciseArt|loadExerciseArt)\([^;]{0,60}').allMatches(code)) {
         if (!m.group(0)!.contains('artFor(')) loose.add('${f.path}: ${m.group(0)}');
       }

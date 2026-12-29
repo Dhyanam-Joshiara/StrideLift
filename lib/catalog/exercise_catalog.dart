@@ -5709,7 +5709,7 @@ const List<Exercise> kExercises = [
     secondary: ['triceps', 'quads'],
     equipment: 'Kettlebell',
     difficulty: 'Intermediate',
-    art: 'kettlebell-one-arm-military-press',
+    art: 'kettlebell-push-press',
     steps: [
       'Rack the kettlebell at shoulder height with your feet under your hips.',
       'Dip slightly at the knees, keeping your torso vertical.',
@@ -5725,7 +5725,7 @@ const List<Exercise> kExercises = [
     secondary: ['shoulders', 'glutes'],
     equipment: 'Barbell',
     difficulty: 'Advanced',
-    art: 'upright-row',
+    art: 'kettlebell-high-pull',
     steps: [
       'Stand with your feet hip-width apart, the bar in front of your thighs, hands a little wider than your shoulders.',
       'Push your hips back a little and let the bar slide down your thighs with a straight back.',
@@ -6427,7 +6427,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'hamstrings', 'calves'],
     equipment: 'Other',
     difficulty: 'Beginner',
-    art: '',
+    art: 'outdoor-cycling',
     steps: [
       'Set the saddle so your knee stays slightly bent at the bottom of each pedal stroke.',
       'Start in an easy gear for the first few minutes.',
@@ -6471,7 +6471,7 @@ const List<Exercise> kExercises = [
     secondary: ['shoulders', 'chest', 'triceps'],
     equipment: 'Other',
     difficulty: 'Intermediate',
-    art: '',
+    art: 'swim',
     steps: [
       'Warm up with a few easy lengths.',
       'Keep your body long and flat, with your head in line with your spine.',
@@ -6877,7 +6877,7 @@ const List<Exercise> kExercises = [
     secondary: ['trapezius', 'back'],
     equipment: 'Band',
     difficulty: 'Beginner',
-    art: 'band-pull-apart',
+    art: 'yuris-shoulder-band-warmup',
     steps: [
       'Hold a light band overhead with your arms straight and your hands wider than your shoulders.',
       'Pull the band apart and take your arms back and down behind you until they reach your hips.',
@@ -7373,7 +7373,7 @@ const List<Exercise> kExercises = [
     secondary: ['biceps', 'trapezius'],
     equipment: 'Bodyweight',
     difficulty: 'Intermediate',
-    art: 'inverted-row',
+    art: 'wide-row',
     steps: [
       'Set a bar at about waist height and lie underneath it.',
       'Take an overhand grip much wider than your shoulders.',
@@ -8359,7 +8359,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'calves', 'abdomen'],
     equipment: 'Machine',
     difficulty: 'Intermediate',
-    art: '',
+    art: 'sled-push',
     steps: [
       'Load the sled and stand behind it with both hands on the posts.',
       'Lean in with straight or slightly bent arms and a firm belly.',
@@ -8375,7 +8375,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'hamstrings', 'biceps', 'forearm'],
     equipment: 'Machine',
     difficulty: 'Intermediate',
-    art: '',
+    art: 'sled-pull',
     steps: [
       'Stand facing the sled with the rope in both hands.',
       'Sit back a little with bent knees and a flat back.',
@@ -8391,7 +8391,7 @@ const List<Exercise> kExercises = [
     secondary: ['chest', 'glutes', 'triceps', 'abdomen'],
     equipment: 'Bodyweight',
     difficulty: 'Intermediate',
-    art: '',
+    art: 'burpee-broad-jump',
     steps: [
       'Put your hands on the floor and step or jump your feet back.',
       'Lower your chest to the floor, then push yourself up.',
@@ -8407,7 +8407,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'hamstrings', 'trapezius', 'abdomen'],
     equipment: 'Weighted',
     difficulty: 'Intermediate',
-    art: '',
+    art: 'sandbag-lunge',
     steps: [
       'Lay the sandbag across your upper back and hold it with both hands.',
       'Step forward and lower until your back knee is close to the floor.',
@@ -8423,7 +8423,7 @@ const List<Exercise> kExercises = [
     secondary: ['shoulders', 'glutes', 'triceps'],
     equipment: 'Weighted',
     difficulty: 'Intermediate',
-    art: '',
+    art: 'wall-ball',
     steps: [
       'Stand about an arm away from the wall with the ball at your chest.',
       'Squat down with your heels on the floor and your chest up.',
@@ -8535,7 +8535,7 @@ const List<Exercise> kExercises = [
     secondary: ['shoulders'],
     equipment: 'Cable',
     difficulty: 'Beginner',
-    art: '',
+    art: 'seated-cable-fly',
     steps: [
       'Put a bench with a back between two pulleys set at chest height.',
       'Sit with your back against the pad and hold one handle in each hand.',
@@ -8567,7 +8567,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'lowerback'],
     equipment: 'Cable',
     difficulty: 'Beginner',
-    art: 'cable-pull-through',
+    art: 'cable-romanian-deadlift',
     steps: [
       'Set one pulley at the bottom and hold the rope or bar in front of your thighs.',
       'Stand facing the pulley with soft knees.',
@@ -8727,7 +8727,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Bodyweight',
     difficulty: 'Beginner',
-    art: '',
+    art: 'sit-up',
     steps: [
       'Lie on your back with your knees bent and your feet flat.',
       'Put your hands across your chest or beside your head.',
@@ -8742,7 +8742,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Machine',
     difficulty: 'Beginner',
-    art: '',
+    art: 'machine-crunch',
     steps: [
       'Set the seat so the pads or handles sit at your chest or shoulders.',
       'Hold the handles and keep your feet in place.',
@@ -8757,7 +8757,7 @@ const List<Exercise> kExercises = [
     secondary: ['hamstrings'],
     equipment: 'Machine',
     difficulty: 'Beginner',
-    art: '',
+    art: 'machine-hip-thrust',
     steps: [
       'Sit with your upper back on the pad and the belt or bar across your hips.',
       'Put your feet flat, a little wider than your hips.',
@@ -8772,7 +8772,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Barbell',
     difficulty: 'Beginner',
-    art: '',
+    art: 'barbell-front-raise',
     steps: [
       'Stand tall and hold a barbell in front of your thighs, palms facing you.',
       'Keep your arms almost straight.',
@@ -8787,7 +8787,7 @@ const List<Exercise> kExercises = [
     secondary: ['triceps', 'shoulders'],
     equipment: 'Barbell',
     difficulty: 'Intermediate',
-    art: '',
+    art: 'barbell-floor-press',
     steps: [
       'Lie on the floor with your knees bent and the barbell above your chest.',
       'Hold the bar a little wider than your shoulders.',
@@ -8802,7 +8802,7 @@ const List<Exercise> kExercises = [
     secondary: [],
     equipment: 'Dumbbell',
     difficulty: 'Beginner',
-    art: '',
+    art: 'dumbbell-wrist-curl',
     steps: [
       'Sit and rest your forearms on your thighs, palms up.',
       'Hold one dumbbell in each hand just past your knees.',
@@ -8817,7 +8817,7 @@ const List<Exercise> kExercises = [
     secondary: ['trapezius', 'abdomen'],
     equipment: 'Dumbbell',
     difficulty: 'Beginner',
-    art: '',
+    art: 'dumbbell-farmer-carry',
     steps: [
       'Pick up one heavy dumbbell in each hand.',
       'Stand tall with your shoulders back and down.',
@@ -8832,7 +8832,7 @@ const List<Exercise> kExercises = [
     secondary: ['glutes', 'calves'],
     equipment: 'Bodyweight',
     difficulty: 'Intermediate',
-    art: '',
+    art: 'box-jump',
     steps: [
       'Stand a small step away from a solid box.',
       'Dip your hips and swing your arms back.',

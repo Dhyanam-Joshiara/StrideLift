@@ -4,7 +4,7 @@ Files shipped inside the app. A folder must be listed in `pubspec.yaml` to be in
 
 | Folder | Content | Source and licence |
 |---|---|---|
-| `art/` | 473 exercise drawings, as text files with one path per frame | Workout Guide, Everkinetic and Open Exercise Art, CC BY-SA 4.0 |
+| `lines/` | 525 exercise drawings, each with a man and a woman, 25 to 72 pictures per movement | Made for StrideLift with `tools/figure`, body model from MakeHuman (CC0) |
 | `data/` | `foods.tsv` (foods) and `dishes.tsv` (ready meals) | GymMane, plus our Indian foods |
 | `food/` | A 320 px picture per food, named after its id | GymMane, plus 112 drawings made by `tools/indian_foods` |
 | `icon/` | The app icon and its colour variants | StrideLift |

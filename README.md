@@ -186,7 +186,7 @@ Bug reports and small fixes are welcome. Open an issue before anything big. Read
 
 ## Thanks
 
-[GymMane](https://github.com/InlitX/GymMane) is the base of the app. Exercise drawings come from [Workout Guide](https://github.com/bryllim/workout-guide), [Everkinetic](https://github.com/everkinetic/data) and [Open Exercise Art](https://github.com/AlexMollard/Open-Exercise-Art). The method for Indian recipes comes from [health-app](https://github.com/shivamjaiswal011/health-app). Ideas, not code, came from [openathlete](https://github.com/openathleteorg/openathlete), [Leafit](https://github.com/So1uv/Leafit), [openGym](https://github.com/DuarteSantos8/openGym) and [Plate](https://github.com/acara-app/plate). Full details: [CREDITS.md](CREDITS.md) and [docs/RESEARCH.md](docs/RESEARCH.md).
+[GymMane](https://github.com/InlitX/GymMane) is the base of the app. The exercise drawings are our own, based on the free body model of [MakeHuman](https://github.com/makehumancommunity/makehuman). The method for Indian recipes comes from [health-app](https://github.com/shivamjaiswal011/health-app). Ideas, not code, came from [openathlete](https://github.com/openathleteorg/openathlete), [Leafit](https://github.com/So1uv/Leafit), [openGym](https://github.com/DuarteSantos8/openGym) and [Plate](https://github.com/acara-app/plate). Full details: [CREDITS.md](CREDITS.md) and [docs/RESEARCH.md](docs/RESEARCH.md).
 
 ## Licence
 
