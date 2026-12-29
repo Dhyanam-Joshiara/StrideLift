@@ -340,7 +340,7 @@ List<RoutePoint> _decode(String s, bool time, bool ele) {
       result |= (c & 0x1f) << shift;
       shift += 5;
     } while (c >= 0x20);
-    return (result & 1) != 0 ? ~(result >> 1) : result >> 1;
+    return (result & 1) != 0 ? -(result >> 1) - 1 : result >> 1;
   }
 
   final out = <RoutePoint>[];

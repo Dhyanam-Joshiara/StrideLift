@@ -718,7 +718,7 @@ class _Reader {
 
   int _signed() {
     final n = number();
-    return (n >> 1) ^ -(n & 1);
+    return n.isOdd ? -((n + 1) ~/ 2) : n ~/ 2;
   }
 
   List<Offset> line() {
