@@ -44,7 +44,12 @@ void _tap() {}
 const _week = 'MTWTFSS';
 
 WeekLineDay _day(int i, {DayStop lift = DayStop.none, DayStop run = DayStop.none}) =>
-    WeekLineDay(_week[i], said: 'Day ${i + 1}', lift: lift, run: run);
+    WeekLineDay(_week[i], said: 'Day ${i + 1}', stops: [WeekStop(lift), WeekStop(run)]);
+
+WeekLineDay _one(int i, DayStop stop) => WeekLineDay(_week[i], said: 'Day ${i + 1}', stops: [WeekStop(stop)]);
+
+const _gymLine = WeekLine('gym', look: LookIcons.barbell, gym: true);
+const _runLine = WeekLine('run', look: LookIcons.shoe);
 
 BibCard _bib({int? number = 38, String title = 'Chest and arms', bool quiet = false}) => BibCard(
       number: number,
@@ -137,7 +142,8 @@ final Map<String, WidgetBuilder> lookGallery = {
   'week': (context) => _apart([
         WeekLines(
           title: 'This week',
-          summary: '1 of 3 lifts, 1 of 3 runs',
+          lines: const [_gymLine, _runLine],
+          summary: '1 of 3 gym, 1 of 3 runs',
           today: 3,
           todayWord: 'Today',
           onDay: (_) {},
@@ -156,23 +162,24 @@ final Map<String, WidgetBuilder> lookGallery = {
           title: 'Only lifting',
           today: 5,
           todayWord: 'Today',
-          showRun: false,
+          lines: const [_gymLine],
           days: [
             for (var i = 0; i < 7; i++)
-              _day(i, lift: i.isEven ? DayStop.none : (i < 5 ? DayStop.done : DayStop.planned)),
+              _one(i, i.isEven ? DayStop.none : (i < 5 ? DayStop.done : DayStop.planned)),
           ],
         ),
         WeekLines(
           title: 'Only running',
           reached: 6,
-          showLift: false,
-          days: [for (var i = 0; i < 7; i++) _day(i, run: i.isEven ? DayStop.done : DayStop.none)],
+          lines: const [_runLine],
+          days: [for (var i = 0; i < 7; i++) _one(i, i.isEven ? DayStop.done : DayStop.none)],
         ),
         WeekLines(
           title: 'This week',
           summary: 'No plan yet',
           today: 3,
           todayWord: 'Today',
+          lines: const [_gymLine, _runLine],
           empty: true,
           foot: const Text('Your days appear here as stops.'),
           days: [for (var i = 0; i < 7; i++) _day(i)],

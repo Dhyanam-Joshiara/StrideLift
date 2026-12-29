@@ -4305,3 +4305,11 @@ usualFrom
 usualStartEmpty
 usualEmpty
 usualBefore
+hmGymOf
+hmGymDone
+hmNamedOf
+hmNamedCount
+hmOtherKind
+hmNamedDone
+hmNamedPlan
+hmNamedMissed

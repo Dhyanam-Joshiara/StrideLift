@@ -166,12 +166,12 @@ void main() {
       expect((homeWeek().empty, homeWeek().summary), (true, t.hmNoPlan));
       fit.sessions.add(lift(ago(0)));
       var w = homeWeek();
-      expect((w.empty, w.lift, w.run, w.summary), (false, true, false, '1 lift'));
-      expect(w.days[w.today].lift, DayStop.done);
+      expect((w.empty, w.lines.map((l) => l.id).join(), w.summary), (false, 'gym', '1 gym'));
+      expect(w.days[w.today].at(0).stop, DayStop.done);
       fit.sessions.clear();
       fit.logActivity('outdoor-run', end: ago(0), sec: 1800, km: 5);
       w = homeWeek();
-      expect((w.lift, w.run, w.summary), (false, true, '1 run'));
+      expect((w.lines.map((l) => l.id).join(), w.summary), ('run', '1 run'));
     });
 
     test('a sport, a planned day and a day off are said in words', () {
@@ -183,12 +183,12 @@ void main() {
       fit.setSplitDay(todayDate().weekday, const SplitDay(muscles: ['chest'], sports: ['yoga']));
       fit.setSplitDay(shiftDays(todayDate(), 2).weekday, const SplitDay(muscles: ['back']));
       var w = homeWeek();
-      expect(w.days.first.said, allOf(contains(t.hmLiftPlan), contains(t.hmSportPlan)));
-      expect(w.summary, '0 of 2 lifts, 0 of 1 day of sport');
+      expect(w.days.first.said, allOf(contains(t.hmLiftPlan), contains(t.hmNamedPlan('Yoga'))));
+      expect(w.summary, '0 of 2 gym, 0 of 1 yoga');
       fit.setDayOff(todayDate(), 'sick');
       w = homeWeek();
       expect(w.days.first.said, contains(t.dayOffSick));
-      expect((w.days.first.lift, w.summary), (DayStop.none, '0 of 1 lift'));
+      expect((w.days.first.at(0).stop, w.summary), (DayStop.none, '0 of 1 gym'));
     });
 
     test('a workout on another day than planned never makes the week look finished', () {
@@ -198,7 +198,7 @@ void main() {
         fit.setSplitDay(shiftDays(todayDate(), i).weekday, i == 3 ? const SplitDay(muscles: ['back']) : SplitDay.rest);
       }
       fit.sessions.add(lift(ago(0)));
-      expect(homeWeek().summary, '1 of 2 lifts');
+      expect(homeWeek().summary, '1 of 2 gym');
     });
   });
 
