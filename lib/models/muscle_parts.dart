@@ -149,6 +149,8 @@ const _usual = <String, MusclePart>{
   'obliques': MusclePart.absSide,
 };
 
+const _press = {MusclePart.shoulderFront: 0.5, MusclePart.tricepsOuter: 0.5};
+
 const _byId = <String, PartShares>{
   'cable-internal-rotation': {},
   'scapular-push-up': {},
@@ -171,9 +173,13 @@ const _byId = <String, PartShares>{
   'plank-shoulder-tap': {MusclePart.absFront: 1, MusclePart.absSide: 0.5},
   'bicycle-crunch': {MusclePart.absFront: 1, MusclePart.absSide: 0.5},
   'cross-body-crunch': {MusclePart.absSide: 1, MusclePart.absFront: 0.5},
+  'cable-high-to-low-fly': {MusclePart.chestLower: 1, MusclePart.chestMiddle: 0.5},
+  'cable-low-to-high-fly': {MusclePart.chestUpper: 1, MusclePart.chestMiddle: 0.5},
+  'cable-high-to-low-press': {MusclePart.chestLower: 1, MusclePart.chestMiddle: 0.5, ..._press},
+  'cable-low-to-high-press': {MusclePart.chestUpper: 1, MusclePart.chestMiddle: 0.5, ..._press},
+  'cable-y-raise': {MusclePart.shoulderSide: 1, MusclePart.shoulderBack: 0.5, MusclePart.backMiddle: 0.5},
+  'cable-external-rotation': {},
 };
-
-const _press = {MusclePart.shoulderFront: 0.5, MusclePart.tricepsOuter: 0.5};
 
 const _byMove = <String, PartShares>{
   'incline-press': {MusclePart.chestUpper: 1, MusclePart.chestMiddle: 0.5, ..._press},

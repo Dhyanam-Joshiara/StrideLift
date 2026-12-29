@@ -76,6 +76,17 @@ the plate one, `nordic-curl` lost its band, `donkey-calf-raise-bodyweight` its p
 `smith-bulgarian-split-squat` and `barbell-bulgarian-split-squat` were put together from the
 drawings of related exercises above, with new equipment lines. They stay under CC BY-SA 4.0.
 
+16 more were put together the same way for the cable exercises added in December 2026. The body
+and the pulley towers of `cable-lateral-raise` and `cable-rear-delt-fly` with newly drawn arms and
+cables make `cable-high-to-low-fly`, `cable-low-to-high-fly`, `cable-chest-press`,
+`cable-high-to-low-press`, `cable-low-to-high-press`, `single-arm-cable-fly`, `cable-y-raise`,
+`cable-shoulder-press`, `high-cable-curl` and `cable-cross-body-triceps-extension`.
+`half-kneeling-cable-pulldown` joins that body with the kneeling legs of
+`half-kneeling-pallof-press`. `cable-squat`, `cable-side-bend`, `cable-triceps-kickback`,
+`cable-lift` and `cable-external-rotation` are `dumbbell-sumo-squat`, `dumbbell-side-bend`,
+`tricep-kickback`, `cable-woodchop` and `cable-internal-rotation` with the weight, cable or pulley
+changed. They stay under CC BY-SA 4.0.
+
 ## Indian foods
 
 The method of working out dishes from recipes, and the starting point for about 25 of the

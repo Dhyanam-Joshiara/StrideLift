@@ -197,7 +197,7 @@ The shapes come from small scripts in `tools/body/`. The tests in `test/body_are
 - Front raises were read as exercises for the back of the shoulder, because "front raise" ends in "t raise".
 - "Explosive High Pull-up" was read as an upright row, "Side Plank Hip Dip" as a dip, and "Dragon Flag" as a side plank.
 - These exercises had no part or a wrong one and now have a fixed rule: Bench Pull-ups, Bodyweight Tricep Extension, Scapula Dips, Scapular Pull-up, Weighted Arm Circles, Step-down, Barbell Push Press, Kettlebell Clean and Press, Bird Dog, Plank Shoulder Tap, Bicycle Crunch, Cross-Body Crunch, Side Plank Hip Adduction, Barbell One Arm Snatch, Kettlebell Halo, Seal Jack, Quick Feet.
-- Scapular Push-up, Cable Internal Rotation and Basic Toe Touch count for no part here, because none of the parts above fits them.
+- Scapular Push-up, Cable Internal Rotation, Cable External Rotation and Basic Toe Touch count for no part here, because none of the parts above fits them.
 
 These corrections come from how the exercise is done and from the muscle list already in the app, not from a study of each exercise.
 
