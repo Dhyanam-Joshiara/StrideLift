@@ -9,6 +9,8 @@ It is only a suggestion. Your numbers change when you tap **Use this**, and **Un
 
 The rules are in `lib/models/next_set_advice.dart`. What goes into them is collected in `lib/state/next_set_state.dart`.
 
+If you train the same exercise on [different machines](MACHINES.md), a hint looks only at sets done on the machine you are on now. A machine you have never used gets no hint.
+
 ## The seven answers
 
 | Answer | When |

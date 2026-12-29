@@ -24,6 +24,8 @@ final Set<String> pairedDumbbells = {};
 
 double Function(String id, double weight, DateTime day)? setLoad;
 
+double Function(String id, String? machine)? machineShare;
+
 typedef SetPart = ({int reps, double weight});
 
 const kMostParts = 6;
@@ -144,7 +146,7 @@ enum PrKind {
 typedef PersonalRecord = ({String id, String name, PrKind kind, double best, double oneRm});
 
 class LoggedExercise {
-  LoggedExercise(this.id, this.name, this.primary, this.sets, {this.incline, this.kcal, this.bar});
+  LoggedExercise(this.id, this.name, this.primary, this.sets, {this.incline, this.kcal, this.bar, this.machine});
   final String id;
   final String name;
   final String primary;
@@ -152,6 +154,7 @@ class LoggedExercise {
   double? incline;
   int? kcal;
   double? bar;
+  String? machine;
   DateTime? on;
 
   List<LoggedSet> get workingSets => sets.where((s) => s.counts).toList();
@@ -164,10 +167,11 @@ class LoggedExercise {
     final load = setLoad;
     final day = on ?? DateTime.now();
     final paired = pairedDumbbells.contains(id);
+    final share = machineShare?.call(id, machine) ?? 1;
     return workingSets.expand((x) => x.pieces).fold(0.0, (s, x) {
       final reps = x.sided ? x.left! + x.right! : x.reps;
       if (reps <= 0) return s;
-      final kg = load == null ? x.weight : load(id, x.weight, day);
+      final kg = load == null ? x.weight : load(id, x.weight * share, day);
       return s + reps * kg * (!x.sided && paired ? 2 : 1);
     });
   }
@@ -191,6 +195,7 @@ class LoggedExercise {
         if (incline != null) 'g': incline,
         if (kcal != null) 'kc': kcal,
         if (bar != null) 'bar': bar,
+        if (machine != null) 'mc': machine,
       };
   factory LoggedExercise.fromJson(Map<String, dynamic> j) => LoggedExercise(
         j['id'] as String,
@@ -200,6 +205,7 @@ class LoggedExercise {
         incline: (j['g'] as num?)?.toDouble(),
         kcal: (j['kc'] as num?)?.toInt(),
         bar: j['bar'] is num ? (j['bar'] as num).toDouble() : null,
+        machine: j['mc'] is String && (j['mc'] as String).isNotEmpty ? j['mc'] as String : null,
       );
 }
 

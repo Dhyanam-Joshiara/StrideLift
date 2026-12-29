@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../widgets/machine_sheet.dart';
 import '../widgets/beat_line.dart';
 import '../widgets/goal_cards.dart';
 import '../widgets/race_sheet.dart';
@@ -192,6 +193,7 @@ class SessionScreen extends StatelessWidget {
         math.min(2, math.max(0, ex.sets.length - 1)) * 52 * scale -
         62 -
         (cells ? 60 : 0) -
+        (MachineLines.shows(at) ? 48 : 0) -
         (s.deload || restNote(s) != null ? 76 : 0);
     final begun = ex.sets.any((x) => x.done);
     final below = (tiny || room < 560) && begun && fit.hintFor(at)?.kind != AdviceKind.pain;
@@ -211,6 +213,7 @@ class SessionScreen extends StatelessWidget {
       ..._firstRows(context, gc, s, warm, locked),
       if (!below) ?hints,
       if (!locked) _stopwatch(context, ex),
+      if (!locked && MachineLines.shows(at)) _side(context, MachineLines(at)),
       _ExerciseStage(
         index: at,
         child: WorkoutLanes(at, locked: locked, circles: s.manual, fits: fits.clamp(1, 5), key: ValueKey('lanes-${identityHashCode(ex)}')),
@@ -389,6 +392,7 @@ class SessionScreen extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(lookSide(context), 0, lookSide(context), 6),
           child: BeatLine(i, beat, short: true),
         ),
+      if (!locked && MachineLines.shows(i)) _side(context, MachineLines(i)),
       WorkoutLanes(i, locked: locked, circles: true),
       _guard(locked, _side(context, _links(context, ex, i))),
     ]);
@@ -671,7 +675,12 @@ class SessionScreen extends StatelessWidget {
                     Navigator.pop(sheet);
                     showSwapExerciseSheet(context, i);
                   }),
-                if (fit.lastSummaryFor(ex.id) != null)
+                if (fit.usesMachines(ex.id))
+                  OptionItem(t.machineMenu, icon: PhosphorIconsRegular.barbell, detail: fit.machineName(ex.machine), onTap: () {
+                    Navigator.pop(sheet);
+                    showSessionMachineSheet(context, i);
+                  }),
+                if (fit.allHistory(ex.id).isNotEmpty)
                   OptionItem(sentenceCase(t.history), icon: PhosphorIconsRegular.clockCounterClockwise, onTap: () {
                     Navigator.pop(sheet);
                     showExerciseHistorySheet(context, ex.id);

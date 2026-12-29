@@ -89,14 +89,14 @@ const _onWatch = {
   'exSecondary', 'exUnits', 'favorites', 'festive', 'figure', 'fine', 'gamify', 'goals', 'groupNames', 'heatLabels',
   'heatRange', 'heatTone', 'hideShots', 'holdStep', 'homeLayout', 'homeOrder', 'hz', 'keepCounting', 'language',
   'lastPass', 'layout', 'lengthUnits', 'levelHints', 'levelSeen', 'levelShown', 'levelStay', 'librePodsHrm',
-  'lowEndAsked', 'mTune', 'marks', 'miniBody', 'miniRest', 'motivation', 'multiPlan', 'muscleGoal', 'muscleGoals',
+  'lowEndAsked', 'mTune', 'machines', 'marks', 'miniBody', 'miniRest', 'motivation', 'multiPlan', 'muscleGoal', 'muscleGoals',
   'nfc', 'noSuggest', 'noteFolders', 'onboarded', 'pairOn', 'parts', 'partyDay', 'pass', 'passes', 'photoEvery',
   'place', 'places', 'planExtras', 'planId', 'planMoves', 'plateBar', 'profile', 'progress', 'quickPass', 'recovery',
   'recoverySpeed', 'repHold', 'repsOnly', 'repsOnlyOff', 'rest', 'restGlow', 'rotation', 'rotationIds',
   'rotationNext', 'rotationRest', 'routeColor', 'routeStyle', 'routes', 'routines', 'rpe', 'runPlan', 'running',
   'savedPlans', 'sessions', 'showFocus', 'showRecs', 'showRoutineRow', 'showWeek', 'sideRest', 'soreness', 'split', 'stacks',
   'stepKg', 'stepLb', 'strapId', 'strapName', 'streakGoal', 'textSize', 'theme', 'toastSound', 'trainAgain',
-  'trainAt', 'trainSmart', 'training', 'typeNum', 'units', 'voice', 'voiceLang', 'wGlass', 'wOpacity', 'warmup',
+  'trainAt', 'trainSmart', 'training', 'typeNum', 'units', 'usualPulleys', 'voice', 'voiceLang', 'wGlass', 'wOpacity', 'warmup',
   'warmupRamp', 'wearHeart', 'weekStart', 'weeklyPlan', 'wellness',
 };
 

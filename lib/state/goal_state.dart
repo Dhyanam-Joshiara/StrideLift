@@ -124,7 +124,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
         }
 
         List<DayValue> read(bool all) => [
-              for (final h in progressHistory(id).reversed)
+              for (final h in usualProgress(id).reversed)
                 if ([
                   for (final s in h.ex.workingSets)
                     for (final p in s.pieces)
@@ -340,7 +340,7 @@ mixin GoalState on FitCore, StatsState, RunState, WellnessState, NutritionState,
     if (!goalFits(id)) return null;
     final from = shiftDays(todayDate(), -42);
     final sets = [
-      for (final h in progressHistory(id))
+      for (final h in usualProgress(id))
         if (!dayOf(h.date).isBefore(from))
           for (final s in h.ex.workingSets) ...s.pieces.where((p) => p.reps > 0),
     ];

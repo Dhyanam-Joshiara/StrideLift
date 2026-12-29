@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState, BarState, SettingsState, TimelineState {
+mixin StatsState on MachineState, FitCore, SorenessState, SplitState, ToolsState, LibraryState, BarState, SettingsState, TimelineState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
     final pool = kExercises.where((e) => e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e));
@@ -359,20 +359,22 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     final out = Set<LoggedSet>.identity();
     for (final s in ordered) {
       for (final e in s.exercises) {
+        final key = '${e.id} ${e.machine ?? ''}';
         for (final st in e.workingSets) {
-          if (_beats(e.id, st, best[e.id])) out.add(st);
-          best[e.id] = _raise(e.id, st, best[e.id]);
+          if (_beats(e.id, st, best[key])) out.add(st);
+          best[key] = _raise(e.id, st, best[key]);
         }
       }
     }
     return out;
   }
 
-  _Best? _bestBefore(String id) => _remember(('bestBefore', id), () {
+  _Best? _bestBefore(String id) => _remember(('bestBefore', id, machineNow(id)), () {
         _Best? best;
+        final mc = machineNow(id);
         for (final s in sessions) {
           for (final e in s.exercises) {
-            if (e.id != id) continue;
+            if (e.id != id || (e.machine ?? '') != mc) continue;
             for (final st in e.workingSets) {
               best = _raise(id, st, best);
             }
@@ -393,9 +395,10 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
         final top = topSetOf(e);
         if (top == null) continue;
         final score = _setScore(e.id, top);
-        final before = best[e.id];
+        final key = '${e.id} ${e.machine ?? ''}';
+        final before = best[key];
         if (before != null && score > before + 1e-9) n++;
-        if (before == null || score > before) best[e.id] = score;
+        if (before == null || score > before) best[key] = score;
       }
       if (n > 0) out[s] = n;
     }
@@ -453,7 +456,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
 
   double? _usedLighter(String id, double kg) {
     double? best;
-    for (final h in exerciseHistory(id).take(20)) {
+    for (final h in machineHistory(id, machineNow(id)).take(20)) {
       for (final x in h.ex.workingSets.expand((s) => s.pieces)) {
         final w = x.weight;
         if (w < kg * 0.65 || w > kg * 0.92) continue;
@@ -1091,6 +1094,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     final names = <String, String>{};
     for (final s in sessions) {
       for (final e in s.exercises) {
+        if (!baseEntry(e)) continue;
         (sets[e.id] ??= []).addAll(e.workingSets);
         names[e.id] = e.name;
       }
@@ -1202,7 +1206,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
         for (final s in ordered) {
           for (final e in s.exercises) {
             final kind = kinds[e.id];
-            if (kind == null) continue;
+            if (kind == null || !baseEntry(e)) continue;
             var top = 0.0;
             for (final x in e.workingSets) {
               top = math.max(top, kind == PrKind.weight ? liftScore(e.id, x) : kind.score(x));
@@ -1225,7 +1229,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     for (final s in sessions) {
       for (final e in s.exercises) {
         final kind = kinds[e.id];
-        if (kind == null) continue;
+        if (kind == null || !baseEntry(e)) continue;
         for (final st in e.workingSets) {
           final score = kind == PrKind.weight ? liftScore(e.id, st) : kind.score(st);
           if (score > (bestScore[e.id] ?? 0)) {
@@ -1675,8 +1679,14 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     return ids.take(3).toList();
   }
 
-  List<({DateTime date, LoggedExercise ex})> exerciseHistory(String id) =>
+  @override
+  List<({DateTime date, LoggedExercise ex})> allHistory(String id) =>
       List.of(_remember('history', _historyIndex)[id] ?? const []);
+
+  @override
+  String baseMachine(String id) => _remember(('baseMachine', id), () => super.baseMachine(id));
+
+  List<({DateTime date, LoggedExercise ex})> exerciseHistory(String id) => machineHistory(id, baseMachine(id));
 
   Map<String, List<({DateTime date, LoggedExercise ex})>> _historyIndex() {
     final out = <String, List<({DateTime date, LoggedExercise ex})>>{};
@@ -1699,8 +1709,8 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
   Set<LoggedExercise> get _lightExercises => _remember('lightEx', () => Set<LoggedExercise>.identity()
     ..addAll([for (final s in sessions) if (s.deload) ...s.exercises]));
 
-  List<({DateTime date, LoggedExercise ex})> _sidedHistory(String id) {
-    final h = exerciseHistory(id);
+  List<({DateTime date, LoggedExercise ex})> _sidedHistory(String id, [String? machine]) {
+    final h = machineHistory(id, machine ?? machineNow(id));
     final want = pickSided ?? sessionSided(id);
     if (want == null) return h;
     final same = [for (final e in h) if (e.ex.sets.any((s) => s.sided) == want) e];
@@ -1710,6 +1720,11 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
   List<({DateTime date, LoggedExercise ex})> progressHistory(String id) {
     final light = _lightExercises;
     return [for (final h in _sidedHistory(id)) if (!light.contains(h.ex)) h];
+  }
+
+  List<({DateTime date, LoggedExercise ex})> usualProgress(String id) {
+    final light = _lightExercises;
+    return [for (final h in _sidedHistory(id, baseMachine(id))) if (!light.contains(h.ex)) h];
   }
 
   List<LoggedSet> lastSetsFor(String id, [int nth = 0]) {
@@ -2176,7 +2191,7 @@ mixin StatsState on FitCore, SorenessState, SplitState, ToolsState, LibraryState
     final names = <String, String>{};
     for (final s in sessions) {
       for (final e in s.exercises) {
-        if (e.topWeight <= 0) continue;
+        if (e.topWeight <= 0 || !baseEntry(e)) continue;
         count[e.id] = (count[e.id] ?? 0) + 1;
         names[e.id] = e.name;
       }

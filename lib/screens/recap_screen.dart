@@ -1452,7 +1452,7 @@ RecapExtras recapExtras(MonthRecap recap) {
       ? <String>[]
       : [
           for (final id in recap.exerciseIds)
-            if (fit.exerciseById(id) != null && fit.exerciseHistory(id).every((h) => !h.date.isBefore(from))) id,
+            if (fit.exerciseById(id) != null && fit.allHistory(id).every((h) => !h.date.isBefore(from))) id,
         ];
 
   final sorted = recap.days.toList()..sort();

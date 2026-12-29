@@ -10,6 +10,7 @@ import '../services/route_import.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/machine_sheet.dart';
 import '../widgets/goal_cards.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
@@ -255,6 +256,7 @@ class _ExerciseCard extends StatelessWidget {
             Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
           ]),
         ),
+        if (MachineTag.shows(e.id, e)) MachineTag(e.id, e),
         if (kcal != null) ...[
           const SizedBox(height: 2),
           Text('${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',

@@ -48,6 +48,7 @@ import '../models/well_times.dart';
 import '../services/map_tiles.dart';
 import '../services/well_reminders.dart';
 import '../models/patterns.dart';
+import '../models/machine.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/pain_words.dart';
@@ -128,6 +129,7 @@ part 'gym_pass_state.dart';
 part 'health_state.dart';
 part 'home_extra_state.dart';
 part 'library_state.dart';
+part 'machine_state.dart';
 part 'lifestyle_state.dart';
 part 'meal_line_state.dart';
 part 'meal_plate_state.dart';
@@ -163,9 +165,10 @@ part 'wellness_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with SorenessState, SplitState, ToolsState, LibraryState, BarState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, BarCountState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState, MealPlateState, FastDayState {
+    with SorenessState, SplitState, ToolsState, LibraryState, MachineState, BarState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StreakState, StepsState, RecoveryState, HealthState, RunState, ActivityState, WellnessState, LifestyleState, CircuitState, PackState, NutritionState, EnergyPlanState, ReportState, AwardsState, RoutinesState, MusclePartsState, TrainingState, WorkoutState, BarCountState, PartHintState, MotivationState, ChallengeState, CareState, SorenessAskState, NextSetState, GoalState, MealLineState, AutoPauseState, CycleState, EveningState, ReadyState, PlayState, HomeExtraState, PatternsState, ProgressLineState, RaceState, PlateState, MealPlateState, FastDayState {
   FitState() {
     setLoad = loadOf;
+    machineShare = shareOfMachine;
   }
 
   final Map<SoundGroup, String> notifSoundNames = {};
@@ -262,6 +265,7 @@ class FitState extends FitCore
         ..addAll(((data['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
       _loadNotes(data);
       _loadPlaces(data);
+      _loadMachines(data);
       _loadGymPasses(data);
       checkins
         ..clear()
@@ -875,6 +879,8 @@ class FitState extends FitCore
         if (noteFolders.isNotEmpty) 'noteFolders': noteFolders.map((f) => f.toJson()).toList(),
         'places': places.map((p) => p.toJson()).toList(),
         'place': activePlaceId,
+        if (machines.isNotEmpty) 'machines': [for (final m in machines) m.toJson()],
+        if (usualPulleys.isNotEmpty) 'usualPulleys': Map.of(usualPulleys),
         if (gymPasses.isNotEmpty) 'passes': gymPasses.map((p) => p.toJson()).toList(),
         if (lastPassId.isNotEmpty) 'lastPass': lastPassId,
         if (quickPassId.isNotEmpty) 'quickPass': quickPassId,
@@ -1127,6 +1133,8 @@ class FitState extends FitCore
     exerciseBar.clear();
     loadBars(null);
     weightStacks.clear();
+    machines.clear();
+    usualPulleys.clear();
     plateBar = null;
     modeOverride.clear();
     secondaryOverride.clear();
@@ -1266,6 +1274,7 @@ class FitState extends FitCore
       ..clear()
       ..addAll(((map['favorites'] as Map?) ?? {}).map((k, v) => MapEntry(k as String, v as bool)));
     _loadPlaces(map);
+    _loadMachines(map);
     _loadGymPasses(map, restored: restoredPasses);
     _loadNotes(map);
     if (restoredNoteMedia != null) _remapNoteMedia(restoredNoteMedia);

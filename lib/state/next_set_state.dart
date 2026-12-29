@@ -52,6 +52,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
         final to = assisted ? snapToStack(id, aim) : floorToStack(id, aim);
         return (assisted ? to > kg : to < kg) ? to : down(kg);
       }
+      if (_onSteps(id, kg, aim) case final to?) return (assisted ? to > kg + 0.001 : to < kg - 0.001) ? to : down(kg);
       final step = weightStepFor(id);
       final to = barred(kg, _round3(fromShownFor(id, _roundTo(toShownFor(id, aim), step))));
       return (assisted ? to > kg + 0.001 : to < kg - 0.001) ? to : down(kg);
@@ -162,7 +163,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
 
   @override
   bool painLately(String id) {
-    final h = exerciseHistory(id);
+    final h = allHistory(id);
     if (h.isNotEmpty && h.first.ex.sets.any((s) => mentionsPain(s.note))) return true;
     final since = h.isEmpty ? shiftDays(todayDate(), -7) : dayOf(h.first.date);
     return notesFor(id).any((n) => !dayOf(n.date).isBefore(since) && (n.kind == NoteKind.pain || (n.kind != NoteKind.plan && mentionsPain(n.text))));
@@ -187,10 +188,10 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     final s = session!;
     final e = s.exercises[exIdx];
     if (modeOf(e.id).isNotEmpty) return null;
-    final past = _remember(('pastLifts', e.id), () => _pastOf(e.id), (todayDate(), sidedRepsIn(e), painLately(e.id)));
+    final past = _remember(('pastLifts', e.id), () => _pastOf(e.id), (todayDate(), sidedRepsIn(e), painLately(e.id), machineNow(e.id)));
     if (past.isEmpty) return null;
     final ready = readinessFor(e.primary, energyNow: s.energy);
-    if (hasProgress(e.id) && !past.first.pain) {
+    if (progressing(e.id) && !past.first.pain) {
       final move = nextTarget(e.id)?.move;
       if (move == null || move == NextMove.deload || move == NextMove.addSet) return null;
       return easeRule(
@@ -231,7 +232,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
     if (s.deload || _painNow(e) || lastUnderBar(e.id)) return true;
     final ready = readinessFor(e.primary, energyNow: s.energy);
     if (ready.holdsBack) return true;
-    if (hasProgress(e.id)) return ready.tiring.isNotEmpty || (_daysSinceLift ?? 0) >= kBreakDays;
+    if (progressing(e.id)) return ready.tiring.isNotEmpty || (_daysSinceLift ?? 0) >= kBreakDays;
     return !(_adviceFor(exIdx)?.asksMore ?? true);
   }
 

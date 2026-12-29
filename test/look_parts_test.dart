@@ -143,14 +143,19 @@ void main() {
   group('WeekLines', () {
     List<WeekLineDay> days({DayStop lift = DayStop.none, DayStop run = DayStop.none}) => [
           for (var i = 0; i < 7; i++)
-            WeekLineDay('MTWTFSS'[i], said: 'Day $i', lift: i == 2 ? lift : DayStop.none, run: i == 2 ? run : DayStop.none),
+            WeekLineDay('MTWTFSS'[i], said: 'Day $i', stops: [
+              WeekStop(i == 2 ? lift : DayStop.none),
+              WeekStop(i == 2 ? run : DayStop.none),
+            ]),
         ];
+    const gym = WeekLine('gym', look: LookIcons.barbell, gym: true);
+    const run = WeekLine('run', look: LookIcons.shoe);
 
     testWidgets('every day can be tapped and heard, the title too', (tester) async {
       final semantics = tester.ensureSemantics();
       final tapped = <int>[];
       var title = 0;
-      await show(tester, Center(child: WeekLines(title: 'This week', days: days(), today: 3, todayWord: 'Today', onDay: tapped.add, onTitle: () => title++)));
+      await show(tester, Center(child: WeekLines(title: 'This week', lines: const [gym, run], days: days(), today: 3, todayWord: 'Today', onDay: tapped.add, onTitle: () => title++)));
       for (var i = 0; i < 7; i++) {
         await tester.tap(find.bySemanticsLabel('Day $i'));
       }
@@ -161,15 +166,17 @@ void main() {
       semantics.dispose();
     });
 
-    testWidgets('one line needs less room than two', (tester) async {
-      Future<double> tall({bool lift = true, bool run = true}) async {
-        await show(tester, Center(child: WeekLines(title: 'This week', days: days(lift: DayStop.done, run: DayStop.done), showLift: lift, showRun: run)));
+    testWidgets('each more line needs the same room again', (tester) async {
+      Future<double> tall(List<WeekLine> lines) async {
+        await show(tester, Center(child: WeekLines(title: 'This week', lines: lines, days: days(lift: DayStop.done, run: DayStop.done))));
         return tester.getSize(find.byType(WeekLines)).height;
       }
 
-      final both = await tall();
-      expect(await tall(run: false), both - 40);
-      expect(await tall(lift: false), both - 40);
+      const more = WeekLine('more', more: true);
+      final both = await tall([gym, run]);
+      expect(await tall([gym]), both - 40);
+      expect(await tall([gym, run, more]), both + 40);
+      expect(await tall([gym, run, run, more]), both + 80);
       expect(both, inInclusiveRange(145, 170));
     });
   });

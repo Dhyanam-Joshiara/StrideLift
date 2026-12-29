@@ -35,7 +35,8 @@ void main() {
     fit.setSplitDay(shiftDays(todayDate(), -1).weekday, const SplitDay(muscles: ['chest'], sports: ['outdoor-run']));
     final w = homeWeek();
     final day = w.days[w.today - 1];
-    expect((day.lift, day.run, day.both), (DayStop.missed, DayStop.missed, false));
+    expect([for (final l in w.lines) l.id], ['gym', 'run']);
+    expect((day.at(0).stop, day.at(1).stop, day.joined), (DayStop.missed, DayStop.missed, false));
     expect(day.said, contains(t.hmLiftMissed));
     expect(day.said, contains(t.hmRunMissed));
   });
