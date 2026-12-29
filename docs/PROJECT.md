@@ -75,14 +75,14 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 | # | Request | Cause found | Status |
 |---|---|---|---|
-| 1 | No map behind the path of a run or ride | The app never had a map, it only draws the path | Needs a decision: a map loads pictures from the internet |
-| 2 | "This week": one line for each kind of workout | All sports share one line | Proposal, waiting for the owner |
+| 1 | No map behind the path of a run or ride | The app never had a map, it only draws the path | Approved: OpenStreetMap, the app asks once before it loads a map |
+| 2 | "This week": one line for each kind of workout | All sports share one line | Approved: the gym and each sport of the week get a line, at most four |
 | 3 | Cable exercises are missing, for example the high to low chest press | Only 3 cable exercises for the chest | Being built |
-| 4 | Another cable machine shows other weights for the same exercise | The app keeps one history for each exercise | Proposal, waiting for the owner |
-| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | Proposal: a trial with a few exercises first |
+| 4 | Another cable machine shows other weights for the same exercise | The app keeps one history for each exercise | Approved: named machines, each with its own weights and records, and the pulleys that count |
+| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | Approved: keep the minimal line look, make it smooth and clear, man and woman. Five trial drawings first |
 | 6 | Sleep from Samsung Health no longer arrives by itself | Not certain yet. If nothing arrives the app does not say so | Being built: the app says what is missing |
 | 7 | Suggested exercises were not the usual ones | A planned muscle day is always filled with suggestions | Being built: usual workout first, suggestions by a button |
-| 8 | Warm-up, workout and cool-down should flow | They are three separate places | Proposal, waiting for the owner |
+| 8 | Warm-up, workout and cool-down should flow | They are three separate places | Approved: one start, then all three in a row. Pictures first |
 | 9 | Warn when two exercises train the same part | The warning came only at three | Being built: from two |
 
 ## Version 1.11.0: published 28 December 2026
