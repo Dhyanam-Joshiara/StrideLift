@@ -2,7 +2,66 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
-const kLineArt = {'rope-tricep-pushdown'};
+const kLineArt = {
+  'barbell-row',
+  'bench-dip',
+  'bench-press',
+  'bicep-curl',
+  'cable-chest-press',
+  'cable-curl',
+  'cable-fly',
+  'cable-high-to-low-fly',
+  'cable-high-to-low-press',
+  'cable-low-to-high-fly',
+  'calf-raise',
+  'chest-dip',
+  'chin-up',
+  'close-grip-bench-press',
+  'crunch',
+  'deadlift',
+  'dumbbell-bench-press',
+  'dumbbell-bent-over-row',
+  'dumbbell-shrug',
+  'ez-bar-curl',
+  'face-pull',
+  'flat-dumbbell-fly',
+  'front-raise',
+  'front-squat',
+  'glute-bridge',
+  'goblet-squat',
+  'hammer-curl',
+  'hanging-leg-raise',
+  'hip-thrust',
+  'incline-bench-press',
+  'incline-dumbbell-curl',
+  'incline-dumbbell-press',
+  'lat-pulldown',
+  'lateral-raise',
+  'leg-curl',
+  'leg-extension',
+  'leg-press',
+  'machine-chest-press',
+  'one-arm-dumbbell-row',
+  'overhead-press',
+  'overhead-tricep-extension',
+  'pec-deck',
+  'plank',
+  'preacher-curl',
+  'pull-up',
+  'push-up',
+  'rear-delt-fly',
+  'romanian-deadlift',
+  'rope-tricep-pushdown',
+  'russian-twist',
+  'seated-dumbbell-press',
+  'seated-row',
+  'skull-crusher',
+  'split-squat',
+  'squat',
+  'straight-arm-pulldown',
+  'tricep-pushdown',
+  'walking-lunge',
+};
 
 class LineFrame {
   const LineFrame(this.outline, this.detail, this.muscle);
@@ -13,7 +72,7 @@ class LineFrame {
 }
 
 class LineArt {
-  LineArt._(this.width, this.frames, this.arrows, this.bounds, {required this.forward});
+  LineArt._(this.width, this.frames, this.arrows, this.bounds, {required this.forward, required this.round});
 
   static const height = 1000.0;
   static const _arrowHead = 19.0;
@@ -23,6 +82,7 @@ class LineArt {
   final List<Path> arrows;
   final Rect bounds;
   final bool forward;
+  final bool round;
 
   int get stillFrame => forward ? (frames.length * 0.3).round() : frames.length - 1;
 
@@ -31,7 +91,7 @@ class LineArt {
     if (r.byte() != 0x4C || r.byte() != 0x31) throw const FormatException('line art');
     final width = (r.byte() | r.byte() << 8).toDouble();
     final count = r.byte();
-    final forward = r.byte() & 1 == 1;
+    final flags = r.byte(), forward = flags & 1 == 1, round = flags & 2 == 2;
     final arrows = [for (var i = r.byte(); i > 0; i--) _arrow(r.line())];
     final frames = [
       for (var i = 0; i < count; i++)
@@ -45,7 +105,7 @@ class LineArt {
     for (final a in arrows) {
       bounds = bounds.expandToInclude(a.getBounds());
     }
-    return LineArt._(width, frames, arrows, bounds.intersect(Rect.fromLTWH(0, 0, width, height)), forward: forward);
+    return LineArt._(width, frames, arrows, bounds.intersect(Rect.fromLTWH(0, 0, width, height)), forward: forward, round: round);
   }
 
   static Path _lines(_Reader r) {
@@ -94,6 +154,7 @@ class LineArt {
 
   ({int frame, bool effort, double arrow}) at(double t) {
     final n = frames.length, all = 2 * (n + _hold);
+    if (round) return (frame: ((t % 1) * n).floor().clamp(0, n - 1), effort: true, arrow: 0);
     final x = (t % 1) * all;
     final (int frame, bool second, double part) = x < _hold
         ? (0, false, 0)

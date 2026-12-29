@@ -79,10 +79,10 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | 2 | "This week": one line for each kind of workout | All sports share one line | Done: one line for the gym and one for each sport, at most four |
 | 3 | Cable exercises are missing, for example the high to low chest press | Only 3 cable exercises for the chest | Done: 26 exercises added |
 | 4 | Another cable machine shows other weights for the same exercise | The app keeps one history for each exercise | Done, see [MACHINES.md](MACHINES.md). Only wheels that move with the weights count |
-| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | The owner likes the trial. 57 exercises with a man and a woman are being computed, older drawings get one line width and steady feet |
+| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | 58 exercises have the new drawings, with a man and a woman. The owner wants all of them: 470 more are being drawn. 174 older drawings got one line width and steady feet |
 | 6 | Sleep from Samsung Health no longer arrives by itself | Not certain yet. If nothing arrives the app does not say so | Fixed: Home asked for a night the phone already had, and saving it replaced the phone. The app now says where a night came from or what is missing |
 | 7 | Suggested exercises were not the usual ones | A planned muscle day is always filled with suggestions | Done, see [USUAL_WORKOUT.md](USUAL_WORKOUT.md) |
-| 8 | Warm-up, workout and cool-down should flow | They are three separate places | Pictures sent, waiting for the owner |
+| 8 | Warm-up, workout and cool-down should flow | They are three separate places | Approved by the owner from the five pictures, being built |
 | 9 | Warn when two exercises train the same part | The warning came only at three | Done, see [MUSCLE_PARTS.md](MUSCLE_PARTS.md) |
 
 ## Version 1.11.0: published 28 December 2026

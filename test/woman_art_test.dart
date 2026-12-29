@@ -35,40 +35,6 @@ void main() {
     fit.setLanguage('en');
   });
 
-  test('the list of drawings with a woman matches the files, each beside its original', () {
-    final files = Directory('assets/art')
-        .listSync()
-        .map((f) => f.uri.pathSegments.last)
-        .where((n) => n.endsWith('.f.txt'))
-        .map((n) => n.substring(0, n.length - 6))
-        .toSet();
-    expect(files, kWomanArt);
-    for (final slug in kWomanArt) {
-      expect(File('assets/art/$slug.txt').existsSync(), isTrue, reason: slug);
-    }
-  });
-
-  test('every drawing loads with the same number of frames as the original', () async {
-    for (final slug in kWomanArt) {
-      final man = await loadExerciseArt(slug);
-      final woman = await loadExerciseArt(artFor(slug, 'female'));
-      expect(woman.frames.length, man.frames.length, reason: slug);
-      expect(woman.bounds, isNot(man.bounds), reason: slug);
-      expect(const Rect.fromLTRB(0, 0, 512, 512).expandToInclude(woman.bounds), const Rect.fromLTRB(0, 0, 512, 512),
-          reason: slug);
-      for (final f in woman.frames) {
-        expect(f.getBounds().height, greaterThan(200), reason: slug);
-      }
-    }
-  });
-
-  test('without a drawing of a woman, and for everyone else, the original is used', () {
-    expect(artFor('squat', 'female'), 'squat.f');
-    expect(artFor('squat', 'male'), 'squat');
-    expect(artFor('ab-wheel', 'female'), 'ab-wheel');
-    expect(artFor('', 'female'), '');
-  });
-
   test('all drawings in the app go through the choice', () {
     final loose = <String>[];
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))) {
@@ -89,16 +55,16 @@ void main() {
       home: ListenableBuilder(listenable: fit, builder: (_, _) => ExerciseMedia(ex: ex, live: true, loops: 1)),
     ));
     await _settle(tester);
-    expect(_shown(tester), {'squat'});
+    expect(_shown(tester), {'squat@m'});
     fit.updateProfile(sex: 'female');
     await _settle(tester);
-    expect(_shown(tester), {'squat.f'});
+    expect(_shown(tester), {'squat@f'});
     fit.setBodyFigure('male');
     await _settle(tester);
-    expect(_shown(tester), {'squat'});
+    expect(_shown(tester), {'squat@m'});
     fit.setBodyFigure('female');
     await _settle(tester);
-    expect(_shown(tester), {'squat.f'});
+    expect(_shown(tester), {'squat@f'});
     expect(tester.takeException(), isNull);
   });
 
@@ -115,13 +81,13 @@ void main() {
       await tester.pumpWidget(const GymManeApp());
       fit.setExSearch('full squat');
       await _settle(tester);
-      expect(_shown(tester), contains('squat.f'));
-      expect(_shown(tester), isNot(contains('squat')));
+      expect(_shown(tester), contains('squat@f'));
+      expect(_shown(tester), isNot(contains('squat@m')));
       fit.openExercise(squat);
       await _settle(tester);
       await tester.tap(find.text(t.howToDoIt));
       await _settle(tester);
-      expect(_shown(tester), contains('squat.f'));
+      expect(_shown(tester), contains('squat@f'));
       await tester.binding.handlePopRoute();
       await _settle(tester);
       final id = fit.createRoutine('Hers');
@@ -130,8 +96,8 @@ void main() {
       }
       fit.startRoutine(fit.routines.single);
       await _settle(tester);
-      if (size.width >= 360) expect(_shown(tester), contains('squat.f'), reason: 'the smallest phone with large text has no drawing');
-      expect(_shown(tester).intersection(kWomanArt), isEmpty);
+      if (size.width >= 360) expect(_shown(tester), contains('squat@f'), reason: 'the smallest phone with large text has no drawing');
+      expect(_shown(tester).where((s) => s.endsWith('@m')), isEmpty);
       expect(tester.takeException(), isNull);
       fit.saveAndExit();
       await _settle(tester);

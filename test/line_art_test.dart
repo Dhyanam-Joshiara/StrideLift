@@ -21,7 +21,7 @@ void main() {
     for (final s in kLineArt) {
       for (final f in ['m', 'f']) {
         final art = LineArt.parse(await rootBundle.load('assets/lines/$s.$f.bin'));
-        expect(art.frames, hasLength(25), reason: '$s $f');
+        expect(art.frames, hasLength(art.round ? 36 : 25), reason: '$s $f');
         expect(art.bounds.width > 150 && art.bounds.height > 200, isTrue, reason: '$s $f ${art.bounds}');
         expect(art.frames.where((x) => !x.muscle.getBounds().isEmpty).length, greaterThan(12), reason: '$s $f');
         for (final (i, x) in art.frames.indexed.skip(1)) {
@@ -35,6 +35,7 @@ void main() {
   test('one repetition goes there and back without a jump', () async {
     for (final s in kLineArt) {
       final art = LineArt.parse(await rootBundle.load('assets/lines/$s.m.bin'));
+      if (art.round) continue;
       var last = art.at(0).frame;
       final seen = <int>{};
       for (var i = 0; i <= 1000; i++) {

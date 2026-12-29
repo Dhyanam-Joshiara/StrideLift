@@ -48,13 +48,7 @@ class ExerciseArtData {
   void paintStill(Canvas canvas, Size size, Color color, {Color? work}) => _ArtPainter(this, color, work ?? color.withValues(alpha: 0.35), null).paint(canvas, size);
 }
 
-const kWomanArt = {'incline-bench-press', 'lateral-raise', 'squat'};
-
-String artFor(String slug, String figure) => kLineArt.contains(slug)
-    ? '$slug@${figure == 'female' ? 'f' : 'm'}'
-    : figure == 'female' && kWomanArt.contains(slug)
-        ? '$slug.f'
-        : slug;
+String artFor(String slug, String figure) => kLineArt.contains(slug) ? '$slug@${figure == 'female' ? 'f' : 'm'}' : slug;
 
 const _cacheLimit = 32;
 final _cache = <String, ExerciseArtData>{};

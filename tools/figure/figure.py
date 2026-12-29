@@ -69,6 +69,11 @@ class Figure:
             elif q=='forearms':
                 for d,sg in(('.L',1),('.R',-1)):
                     E_,W_=j['lowerarm01'+d],j['wrist'+d]; h=((c-E_)@nrm(W_-E_))/np.linalg.norm(W_-E_); out|=(w['fa'+d[1]]>.5)&(h>.05)&(h<.8)
+            elif q=='adductors': out|=(w['leg']>.45)&(n[...,0]*np.sign(c[...,0])<-.25)&(y<hip-.55)&(y>kn+1.0)
+            elif q=='abductors': out|=(n[...,0]*np.sign(c[...,0])>.45)&(y<hip+.95)&(y>hip-1.5)&(w['hipw']>.6)
+            elif q=='hipflexors': out|=(n[...,2]>.15)&(y<hip+.75)&(y>hip-1.0)&(ax>.35)&(w['hipw']>.55)
+            elif q=='tibialis': out|=(n[...,2]>.1)&(y<kn-.55)&(y>kn-3.2)
+            elif q=='neck': out|=(w['head']<.95)&(y>sy+.95*k)&(y<j['head'][1]+.1)&(ax<.75)
             elif q=='quads': out|=(w['leg']>.45)&(n[...,2]>.02)&(y<hip-.15-.55*ramp(-ax,-1.0,-.2))&(y>kn+.42)
             elif q=='hams': out|=(w['leg']>.5)&(n[...,2]<-.12)&(y<hip-1.05)&(y>kn+.3)
             elif q=='glutes': out|=(n[...,2]<-.05)&(y<hip+.8-.35*ramp(ax,.9,1.6))&(y>hip-.95)&(w['hipw']>.6)&(ax>.07)

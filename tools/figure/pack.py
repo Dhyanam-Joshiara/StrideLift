@@ -11,7 +11,7 @@ def line(o,l):
     q=np.round(np.asarray(l)*4).astype(int); k=np.r_[True,np.any(np.diff(q,axis=0)!=0,axis=1)]; q=q[k]; vi(o,len(q)); px=py=0
     for x,y in q: vi(o,zz(int(x-px))&0xffffffff); vi(o,zz(int(y-py))&0xffffffff); px,py=x,y
 def pack(d,arrows=True):
-    o=bytearray(b'L1'); w=int(round(d['w'])); o+=bytes([w&255,w>>8,len(d['frames']),1 if d['up'] else 0]); A=[a for a in d['arrow'] if np.abs(a).max()<3000] if arrows else []; o.append(len(A))
+    o=bytearray(b'L1'); w=int(round(d['w'])); o+=bytes([w&255,w>>8,len(d['frames']),(1 if d['up'] else 0)|(2 if d.get('cyclic') else 0)]); A=[a for a in d['arrow'] if np.abs(a).max()<3000] if arrows else []; o.append(len(A))
     for a in A: line(o,a)
     for f in d['frames']:
         for g in f:
@@ -22,5 +22,5 @@ if __name__=='__main__':
     out='/home/user/Gym/assets/lines/'; os.makedirs(out,exist_ok=True); T=0
     for p in sorted(glob.glob('lf/*.pkl')):
         n,s=os.path.basename(p)[:-4].rsplit('.',1)
-        if n in MAP: b=pack(pickle.load(open(p,'rb'))); T+=len(b); open(out+MAP[n]+'.'+s[0]+'.bin','wb').write(b)
+        n=MAP.get(n,n); b=pack(pickle.load(open(p,'rb'))); T+=len(b); open(out+n+'.'+s[0]+'.bin','wb').write(b)
     print(len(glob.glob(out+'*')),'files',T//1024,'KB')
