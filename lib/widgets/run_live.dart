@@ -457,7 +457,10 @@ class _RunLiveState extends State<RunLive> {
   static const _tone = GroundTone.bib;
 
   late final _board = RunBoard(widget.run);
-  late bool _route = Store.instance.note(RunLive.viewNote) == 'route';
+  late bool _route = switch (Store.instance.note(RunLive.viewNote)) {
+    null || '' => fit.mapOn == true,
+    final view => view == 'route',
+  };
   bool _locked = false;
 
   RunTracker get run => widget.run;

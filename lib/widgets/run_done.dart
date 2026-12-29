@@ -197,7 +197,7 @@ class _RunDoneState extends State<RunDone> {
   static const _few = 5;
 
   late final bool _fresh = identical(RunDone.fresh, widget.session);
-  bool _route = false;
+  bool _route = fit.mapOn == true;
   bool _all = false;
 
   LoggedSession get s => widget.session;
