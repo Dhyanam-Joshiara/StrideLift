@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../models/map_math.dart';
 import '../models/route_track.dart';
 import '../models/workout.dart';
 import '../services/run_tracker.dart' show RunActivity;
@@ -13,6 +14,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'color_pick_sheet.dart';
 import 'exercise_history_sheet.dart';
+import 'route_map.dart';
 import 'ui_kit.dart';
 
 const kRouteColors = [
@@ -763,7 +765,23 @@ class RouteHeroCard extends StatelessWidget {
         Stack(children: [
           ListenableBuilder(
             listenable: fit,
-            builder: (context, _) => RouteArt(track: track, style: fit.routeStyle, color: routeLineColor(context.gc), top: 26),
+            builder: (context, _) {
+              final art = RouteArt(track: track, style: fit.routeStyle, color: routeLineColor(context.gc), top: 26);
+              if (fit.mapOn != true) return art;
+              final lines = [[for (final p in track.points) mercator(p.lat, p.lon)]];
+              return Stack(children: [
+                Visibility(visible: false, maintainSize: true, maintainAnimation: true, maintainState: true, child: art),
+                Positioned.fill(
+                  child: RouteMap(
+                    lines: lines,
+                    color: routeLineColor(context.gc),
+                    under: art,
+                    inset: const EdgeInsets.only(top: 26),
+                    onTap: () => openLargeMap(context, lines: () => lines, color: routeLineColor),
+                  ),
+                ),
+              ]);
+            },
           ),
           PositionedDirectional(
             top: 12,
@@ -776,6 +794,12 @@ class RouteHeroCard extends StatelessWidget {
             ),
           ),
         ]),
+        ListenableBuilder(
+          listenable: fit,
+          builder: (context, _) => fit.mapOn != null
+              ? const SizedBox()
+              : const Padding(padding: EdgeInsets.fromLTRB(20, 8, 20, 16), child: MapAsk()),
+        ),
         if (!bare) Pressable(
           scale: 0.98,
           onTap: history == null ? null : () => showExerciseHistorySheet(context, history.id),
@@ -971,6 +995,28 @@ Future<void> showRouteLookSheet(BuildContext context, RouteTrack track) {
             const SizedBox(height: 16),
             SheetTitle(t.routeLook),
             const SizedBox(height: 16),
+            Semantics(
+              toggled: fit.mapOn == true,
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => fit.setMapOn(fit.mapOn != true),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(t.mapSetting, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+                        Text(t.mapSettingHint, style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
+                      ]),
+                    ),
+                    const SizedBox(width: 12),
+                    TinySwitch(on: fit.mapOn == true),
+                  ]),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
             Row(children: [
               for (final (i, label) in [t.routeLookNormal, t.routeLook3d, t.routeLookLed].indexed) ...[
                 if (i > 0) const SizedBox(width: 10),

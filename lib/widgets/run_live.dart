@@ -28,6 +28,7 @@ import 'look/line_track.dart';
 import 'look/look_icon.dart';
 import 'look/look_kit.dart';
 import 'rival_bar.dart';
+import 'route_map.dart';
 import 'route_view.dart' show routeClock, routeLineColor;
 import 'run_plan_parts.dart';
 import 'ui_kit.dart';
@@ -807,30 +808,54 @@ class _RunLiveState extends State<RunLive> {
     );
   }
 
+  List<List<Offset>> _lines() {
+    final all = run.samples;
+    final step = math.max(1, all.length ~/ 1500);
+    return mapLines([
+      for (var i = 0; i < all.length; i += step) (all[i].lat, all[i].lon, all[i].seg),
+      if (all.isNotEmpty) (all.last.lat, all.last.lon, all.last.seg),
+    ]);
+  }
+
   Widget _map(BuildContext context) {
     final gc = context.gc;
     return Semantics(
       image: true,
+      container: true,
       label: t.rlRoute,
       child: RepaintBoundary(
         child: Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
           child: ListenableBuilder(
-            listenable: run,
-            builder: (context, _) => run.samples.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Text(t.rlRouteEmpty,
-                          textAlign: TextAlign.center,
-                          style: AppTheme.f(15, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
-                    ),
-                  )
-                : CustomPaint(
-                    painter: LiveRoutePainter(run.samples, count: run.samples.length, color: routeLineColor(gc), head: kBib),
-                    child: const SizedBox.expand(),
+            listenable: Listenable.merge([run, fit]),
+            builder: (context, _) {
+              if (fit.mapOn == null) {
+                return const SingleChildScrollView(padding: EdgeInsets.all(16), child: MapAsk());
+              }
+              if (run.samples.isEmpty) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Text(t.rlRouteEmpty,
+                        textAlign: TextAlign.center,
+                        style: AppTheme.f(15, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
                   ),
+                );
+              }
+              final line = CustomPaint(
+                painter: LiveRoutePainter(run.samples, count: run.samples.length, color: routeLineColor(gc), head: kBib),
+                child: const SizedBox.expand(),
+              );
+              if (fit.mapOn != true) return line;
+              return RouteMap(
+                lines: _lines(),
+                color: routeLineColor(gc),
+                head: kBib,
+                under: line,
+                onTap: () => openLargeMap(context, lines: _lines, color: routeLineColor, head: kBib, changes: run),
+              );
+            },
           ),
         ),
       ),

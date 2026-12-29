@@ -45,6 +45,7 @@ import '../models/shopping.dart';
 import '../models/soreness.dart';
 import '../models/starter_load.dart';
 import '../models/well_times.dart';
+import '../services/map_tiles.dart';
 import '../services/well_reminders.dart';
 import '../models/patterns.dart';
 import '../models/place.dart';
@@ -492,6 +493,8 @@ class FitState extends FitCore
     typeNumbers = data['typeNum'] as bool? ?? false;
     aiOn = data['ai'] as bool? ?? true;
     routesOn = data['routes'] as bool? ?? true;
+    mapOn = data['mapOn'] as bool?;
+    mapServer = data['mapServer'] as String? ?? '';
     widgetGlass = data['wGlass'] as bool? ?? false;
     widgetOpacity = ((data['wOpacity'] as num?) ?? 35).toInt().clamp(0, 100);
     muscleTune = data['mTune'] as bool? ?? true;
@@ -817,6 +820,8 @@ class FitState extends FitCore
         if (typeNumbers) 'typeNum': true,
         if (!aiOn) 'ai': false,
         if (!routesOn) 'routes': false,
+        if (mapOn != null) 'mapOn': mapOn,
+        if (mapServer.isNotEmpty) 'mapServer': mapServer,
         if (widgetGlass) 'wGlass': true,
         if (widgetOpacity != 35) 'wOpacity': widgetOpacity,
         if (!muscleTune) 'mTune': false,
@@ -1115,6 +1120,9 @@ class FitState extends FitCore
     recoverySpeed = 1;
     routeStyle = 0;
     routeColor = null;
+    mapOn = null;
+    mapServer = '';
+    unawaited(MapTiles.instance.clear());
     videoMarks.clear();
     exerciseBar.clear();
     loadBars(null);

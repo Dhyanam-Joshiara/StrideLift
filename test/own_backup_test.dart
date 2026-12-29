@@ -88,7 +88,7 @@ final everything = <String, Object?>{
   'demoLoop': 'once', 'layout': 'list', 'heatRange': 'year', 'alarmStyle': 'vibrate', 'noSuggest': ['EIeI8Vf'],
   'archived': ['3d7wHyd'], 'levelStay': ['a'], 'levelSeen': {'a': 2}, 'levelShown': {'a': [1, 2]},
   'goals': {'EIeI8Vf': {'t': 100.0, 'd': 1800000000000}}, 'muscleGoal': 15, 'recoverySpeed': 2, 'routeStyle': 1,
-  'routeColor': 4280000000, 'muscleGoals': {'chest': 18}, 'barKg': {'EIeI8Vf': 15.0},
+  'routeColor': 4280000000, 'mapOn': true, 'mapServer': 'https://tiles.example/{z}/{x}/{y}.png', 'muscleGoals': {'chest': 18}, 'barKg': {'EIeI8Vf': 15.0},
   'stacks': {'EIeI8Vf': [5.0, 10.0]}, 'plateBar': 10.0, 'bars': {'plates': true, 'asked': ['EIeI8Vf'], 'quiet': '2026-05-01T00:00:00.000'},
   'marks': {'EIeI8Vf': {'1': 1200}}, 'exMode': {'3d7wHyd': 'time'},
   'exSecondary': {'EIeI8Vf': ['triceps']}, 'trainAt': 1100, 'trainSmart': true,
