@@ -143,6 +143,16 @@ void main() {
     expect(fit.summaryPrs, 0);
   });
 
+  test('an exercise done before is not a first time only because the machine is new', () {
+    fit.sessions.add(did(3, [13.75, 13.75]));
+    start();
+    fit.setSessionMachine(0, fit.addMachine('Machine 1', equipment: 'Cable'), keep: true);
+    fit.tapSet(0, 0);
+    fit.finishSession();
+    expect(fit.summaryFirstTime, isFalse);
+    expect(fit.summaryVsLast, isNull);
+  });
+
   test('volume counts the felt weight only when the wheels are known', () {
     final m = fit.addMachine('Tower', equipment: 'Cable', pulleys: 1);
     fit.sessions.addAll([did(6, [10]), did(3, [20], machine: m)]);

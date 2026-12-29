@@ -223,6 +223,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get usualEmpty => 'Nothing picked yet. Search, or tap an exercise below.';
 
   @override
+  String get usualPicked => 'Your picks';
+
+  @override
   String get usualBefore => 'You did these before';
 
   @override

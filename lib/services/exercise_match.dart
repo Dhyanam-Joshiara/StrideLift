@@ -96,7 +96,10 @@ ExerciseFilter exerciseSearch(String query) {
 
   final wrongWay = key.contains('high low') ? 'low high' : (key.contains('low high') ? 'high low' : null);
 
-  bool strict(Exercise e) {
+  final gear = [for (final g in const ['cable', 'barbell', 'dumbbell', 'kettlebell', 'band']) if (words.contains(_stem(g))) g];
+  bool otherGear(Exercise e) => gear.any((g) => !e.equipment.toLowerCase().contains(g) && !_keyOf(e.name).contains(g));
+
+  bool named(Exercise e, {required bool loose}) {
     if (wrongWay != null && _keyOf(e.name).contains(wrongWay)) return false;
     if (muscles.contains(e.primary)) return true;
     final label = exerciseName(e);
@@ -105,13 +108,17 @@ ExerciseFilter exerciseSearch(String query) {
     if (key.isEmpty) return false;
     if (_keyOf(e.name).contains(key) || _keyOf(label).contains(key)) return true;
     if (e.aliases.any((a) => _keyOf(a).contains(key))) return true;
-    if (kExerciseAliases[e.name]?.any((a) => _keyOf(a).contains(key)) ?? false) return true;
+    final extra = loose || !otherGear(e) ? kExerciseAliases[e.name] : null;
+    if (extra?.any((a) => _keyOf(a).contains(key)) ?? false) return true;
     if (words.isEmpty) return false;
     return _hasWords(words, e.name) ||
         _hasWords(words, label) ||
         e.aliases.any((a) => _hasWords(words, a)) ||
-        (kExerciseAliases[e.name]?.any((a) => _hasWords(words, a)) ?? false);
+        (extra?.any((a) => _hasWords(words, a)) ?? false);
   }
+
+  bool exact(Exercise e) => named(e, loose: false);
+  final strict = gear.isEmpty || kExercises.any(exact) ? exact : (Exercise e) => named(e, loose: true);
 
   if (words.every((w) => w.length < 4) || kExercises.any(strict)) return strict;
   final typed = [for (final w in key.split(' ')) if (w.isNotEmpty) w];

@@ -81,6 +81,7 @@
   "@usualFrom": {"placeholders": {"n": {"type": "int"}, "muscles": {"type": "String"}}},
   "usualStartEmpty": "Start empty",
   "usualEmpty": "Nothing picked yet. Search, or tap an exercise below.",
+  "usualPicked": "Your picks",
   "usualBefore": "You did these before",
   "lwWarmDone": "Warm-up done",
   "lwWarm": "Warm-up",

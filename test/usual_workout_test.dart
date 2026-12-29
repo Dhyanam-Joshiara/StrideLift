@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/exercise.dart';
 import 'package:gymmane/models/muscle_parts.dart';
 import 'package:gymmane/models/usual_workout.dart';
 import 'package:gymmane/models/workout.dart';
@@ -288,6 +289,34 @@ void main() {
       }
       expect(bad, isEmpty);
     });
+  });
+
+  testWidgets('started empty, the chosen exercises stand on top', (tester) async {
+    tester.view
+      ..physicalSize = const Size(393, 1400)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    history();
+    fit
+      ..startMuscles(day)
+      ..choosePicks('empty');
+    await tester.pumpWidget(const GymManeApp());
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(t.usualEmpty), findsOneWidget);
+    expect(find.text(t.usualPicked), findsNothing);
+    fit
+      ..togglePick(pushdown)
+      ..togglePick(bench);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(t.usualEmpty), findsNothing);
+    final top = tester.getTopLeft(find.text(t.usualPicked)).dy;
+    final first = tester.getTopLeft(find.text(exerciseName(fit.exerciseById(pushdown)!)).first).dy;
+    final second = tester.getTopLeft(find.text(exerciseName(fit.exerciseById(bench)!)).first).dy;
+    expect(top < first && first < second, isTrue);
+    expect(find.text(exerciseName(fit.exerciseById(bench)!)), findsOneWidget);
+    fit.closeTrain();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 8));
   });
 
   for (final (size, scale) in const [(Size(393, 852), 1.0), (Size(320, 640), 1.6)]) {

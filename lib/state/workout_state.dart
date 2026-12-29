@@ -3691,7 +3691,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         break;
       }
     }
-    summaryFirstTime = previous == null;
+    final done = {for (final e in entry.exercises) e.id};
+    summaryFirstTime = previous == null && !sessions.any((s) => !identical(s, entry) && s.exercises.any((e) => done.contains(e.id)));
     summaryVsLast = previous == null ? null : _vsLastPct(entry, previous);
   }
 

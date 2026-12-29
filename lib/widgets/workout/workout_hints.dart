@@ -123,11 +123,12 @@ class _WorkoutHintsState extends State<WorkoutHints> {
     final def = fit.exerciseById(id);
     final bar = fit.barWeightNote(id);
     final live = fit.session?.manual != true;
+    final fresh = !fit.didBefore(id);
     return HintRow(
       icon: PhosphorIconsRegular.personSimpleTaiChi,
       title: live ? t.howToDoIt : null,
       body: [
-        if (words && live) t.firstTimeLight,
+        if (words && live && fresh) t.firstTimeLight,
         if (words && bar != null) t.barAlready(bar) else if (words && !fit.newToTheBar && fit.barSaid(id)) t.firstTimeBar,
       ].join(' '),
       onTap: def == null ? null : () => showExercisePreview(context, def, details: true),

@@ -311,8 +311,11 @@ class _TrainScreenState extends State<TrainScreen> {
     bool geared(Exercise e) => gear == null || e.equipment == gear;
     final exercises = here.where(geared).toList();
     bool side(Exercise e) => !targets.contains(e.primary) && e.secondary.any(targets.contains);
+    final chosen = planning && !searching && fit.pickMode == 'empty'
+        ? [for (final id in fit.sessionPicks) ?fit.exerciseById(id)]
+        : const <Exercise>[];
     final seeded = searching ? const <Exercise>[] : (mine ? all : exercises).where((e) => fit.pickSeed.contains(e.id)).toList();
-    final rest = searching ? exercises : exercises.where((e) => !fit.pickSeed.contains(e.id)).toList();
+    final rest = searching ? exercises : exercises.where((e) => !fit.pickSeed.contains(e.id) && !chosen.contains(e)).toList();
     final plain = rest.where((e) => !side(e)).toList();
     final before = planning && !searching ? fit.doneFirst(plain).where((e) => fit.didBefore(e.id)).toList() : const <Exercise>[];
     final others = plain.where((e) => !before.contains(e)).toList();
@@ -354,6 +357,14 @@ class _TrainScreenState extends State<TrainScreen> {
         ],
         _searchRow(context, gc),
         const SizedBox(height: 12),
+        if (chosen.isNotEmpty) ...[
+          _sectionLabel(gc, t.usualPicked),
+          for (final ex in chosen) ...[
+            _pickRow(context, gc, ex),
+            const SizedBox(height: 10),
+          ],
+          const SizedBox(height: 6),
+        ],
         if (mine && !searching) ...[
           for (final ex in seeded) ...[
             _pickRow(context, gc, ex, swap: true),
@@ -418,7 +429,7 @@ class _TrainScreenState extends State<TrainScreen> {
     final mode = fit.pickMode;
     final line = switch (mode) {
       'usual' when usual != null => t.usualFrom(usual.days, _muscleWords()),
-      'empty' => t.usualEmpty,
+      'empty' when fit.sessionPicks.isEmpty => t.usualEmpty,
       _ => null,
     };
     return [

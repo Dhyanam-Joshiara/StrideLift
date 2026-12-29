@@ -518,6 +518,12 @@ abstract class AppLocalizations {
   /// **'Nothing picked yet. Search, or tap an exercise below.'**
   String get usualEmpty;
 
+  /// No description provided for @usualPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your picks'**
+  String get usualPicked;
+
   /// No description provided for @usualBefore.
   ///
   /// In en, this message translates to:

@@ -17,6 +17,7 @@ import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/start_countdown.dart';
 import 'package:gymmane/widgets/workout/flow_parts.dart';
+import 'package:gymmane/widgets/workout/workout_hints.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const bench = 'EIeI8Vf';
@@ -241,6 +242,7 @@ void main() {
       expect(go(t.lwSetDone(1)), findsOneWidget);
       expect(fit.warmSkips, i);
       expect(find.byType(FlowAskCard), i < 3 ? findsNothing : findsOneWidget);
+      expect(find.byType(WorkoutHints), i < 3 ? findsOneWidget : findsNothing);
       if (i < 3) {
         fit.saveAndExit();
         await settle(tester);

@@ -231,10 +231,13 @@ class SessionScreen extends StatelessWidget {
 
   Widget _side(BuildContext context, Widget child) => Padding(padding: EdgeInsets.symmetric(horizontal: lookSide(context)), child: child);
 
+  bool _asksWarm(WorkoutSession s, bool locked) => !locked && s.flow && fit.warmAskDue;
+
   List<Widget> _firstRows(BuildContext context, GymColors gc, WorkoutSession s, bool locked) {
-    final cells = locked ? const <Widget>[] : _topCells(context, s);
+    final asking = _asksWarm(s, locked);
+    final cells = locked || asking ? const <Widget>[] : _topCells(context, s);
     return [
-      if (!locked && s.flow && fit.warmAskDue) ...[_side(context, const FlowAskCard(warm: true)), const SizedBox(height: 12)],
+      if (asking) ...[_side(context, const FlowAskCard(warm: true)), const SizedBox(height: 12)],
       if (fit.idleAsking) ...[_side(context, _idleCard(gc)), SizedBox(height: 12)],
       if (s.deload) ...[_guard(locked, _side(context, _deloadNote(gc))), const SizedBox(height: 12)],
       if (restNote(s) case final note?) ...[_side(context, _calmNote(gc, note, short: lookBig(context) || workoutTiny(context))), const SizedBox(height: 12)],
@@ -249,7 +252,8 @@ class SessionScreen extends StatelessWidget {
     final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
     final tiny = workoutTiny(context);
     final wide = MediaQuery.sizeOf(context).width >= 380 && !lookBig(context);
-    final cells = !locked && _topCells(context, s).isNotEmpty;
+    final asking = _asksWarm(s, locked);
+    final cells = !locked && !asking && _topCells(context, s).isNotEmpty;
     final track = fit.flowShows && !tiny ? 6 * math.min(scale, 1.2) : 0.0;
     final free = room -
         track -
@@ -263,7 +267,7 @@ class SessionScreen extends StatelessWidget {
     final begun = ex.sets.any((x) => x.done);
     final below = (tiny || room < 560) && begun && fit.hintFor(at)?.kind != AdviceKind.pain;
     final fits = ((room - track - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
-    final hints = locked
+    final hints = locked || asking
         ? null
         : WorkoutHints(
             at,
