@@ -393,6 +393,7 @@ void main() {
     final w = Walker();
     await w.start();
     w.go(1400, 360);
+    fit.setMapOn(false);
     await open(tester, w);
     await tester.tap(find.bySemanticsLabel(t.runFinish));
     await settle(tester);

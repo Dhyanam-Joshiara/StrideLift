@@ -70,6 +70,7 @@ import '../widgets/health_cards.dart';
 import '../widgets/home_cards_panel.dart';
 import '../widgets/import_card.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/map_server_sheet.dart';
 import '../widgets/photo_source_sheet.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/report_sheet.dart';
@@ -608,6 +609,19 @@ class SettingsScreen extends StatelessWidget {
                     onTap: () => showAutoPauseSheet(context, runActivityName),
                     child: _prefRow(gc, PhosphorIconsRegular.pauseCircle, t.apTitle,
                         Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary), hint: _autoPauseSummary()),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => fit.setMapOn(fit.mapOn != true),
+                    child: _prefRow(gc, PhosphorIconsRegular.mapTrifold, t.mapSetting, TinySwitch(on: fit.mapOn == true),
+                        hint: t.mapSettingHint),
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showMapServerSheet(context),
+                    child: _prefRow(gc, PhosphorIconsRegular.globe, t.mapServer,
+                        Icon(PhosphorIconsRegular.caretRight, size: 15, color: gc.textTertiary),
+                        hint: fit.mapServer.isEmpty ? 'tile.openstreetmap.org' : Uri.tryParse(fit.mapServer)?.host),
                   ),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -1289,6 +1303,8 @@ class SettingsScreen extends StatelessWidget {
         (t.partSetting, PhosphorIconsRegular.target),
         (t.idleSetting, PhosphorIconsRegular.clockCountdown),
         (t.apTitle, PhosphorIconsRegular.pauseCircle),
+        (t.mapSetting, PhosphorIconsRegular.mapTrifold),
+        (t.mapServer, PhosphorIconsRegular.globe),
         (t.countdownSetting, PhosphorIconsRegular.timer),
         (t.keepScreenOn, PhosphorIconsRegular.sun),
         if (HeartStrap.available) (t.hrStrapSetting, PhosphorIconsRegular.heartbeat),

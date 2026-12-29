@@ -147,6 +147,22 @@ mixin SettingsState on FitCore, ToolsState, LibraryState, BarState {
   bool typeNumbers = false;
   bool aiOn = true;
   bool routesOn = true;
+  bool? mapOn;
+  String mapServer = '';
+
+  void setMapOn(bool on) {
+    if (mapOn == on) return;
+    mapOn = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void setMapServer(String url) {
+    mapServer = url.trim() == kOsmTileUrl ? '' : url.trim();
+    _persist();
+    notifyListeners();
+  }
+
   bool widgetGlass = false;
   int widgetOpacity = 35;
 
