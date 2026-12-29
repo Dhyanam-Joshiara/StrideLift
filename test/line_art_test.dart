@@ -58,10 +58,15 @@ void main() {
     expect(bend.top, greaterThan(-0.6));
   });
 
-  test('men and women get their own drawing, older ones stay', () {
+  test('men and women get their own drawing', () {
     final s = kLineArt.first;
     expect(artFor(s, 'male'), '$s@m');
     expect(artFor(s, 'female'), '$s@f');
-    expect(artFor('ab-wheel', 'female'), 'ab-wheel');
+    expect(artFor('not-drawn-yet', 'female'), 'not-drawn-yet');
+  });
+
+  test('every exercise has a new drawing, only ball sports and the like keep an icon', () {
+    final bare = [for (final e in kExercises) if (!kLineArt.contains(e.art) && !kSportIcons.containsKey(e.id)) e.name];
+    expect(bare, isEmpty);
   });
 }

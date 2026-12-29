@@ -25,7 +25,7 @@ def pack(d,arrows=True):
             for l in g: line(o,l)
     return bytes(o)
 if __name__=='__main__':
-    out='/home/user/Gym/assets/lines/'; os.makedirs(out,exist_ok=True); T=0
+    out=os.environ.get('GYM','/home/user/Gym')+'/assets/lines/'; os.makedirs(out,exist_ok=True); T=0
     for p in sorted(glob.glob('lf/*.pkl')):
         n,s=os.path.basename(p)[:-4].rsplit('.',1)
         n=MAP.get(n,n); b=pack(pickle.load(open(p,'rb'))); T+=len(b); open(out+n+'.'+s[0]+'.bin','wb').write(b)
