@@ -121,9 +121,9 @@ class WallHold(Hand):
     cam=(74,6,(0,2.1,1.2),22.8,820,720); arrow=None
     def pose(s,t):
         k=s.k; u=sm(t,0,.66); wz=-1.75*k; s.wz=wz; A=(s.ua+s.fa)*.997
-        th=ang(96,180,u); hz=ang(4.6*k,-.45*k,u)   # hands walk to the wall
-        p=s.stand_on(th=th,wz=hz,sz=ang(.35,0,u),spine=breathe(t)*.8,neck=ang(-12,-30,u))
-        H=(s.hipw(p,'.L')+s.hipw(p,'.R'))/2; L=(s.leg+s.shin)*.995; dz=np.clip((wz+.7-H[2])/L,-1,1); ld=np.array([0,np.sqrt(1-dz*dz),dz])
+        th=ang(100,180,u); phi=np.radians(ang(14,86.5,u)); L=(s.leg+s.shin)*.995; kw=dict(th=th,sz=ang(.35,0,u),spine=breathe(t)*.8,neck=ang(-12,-30,u))   # hands walk to the wall, feet walk up
+        q0=s.stand_on(wz=0.,**kw); H0=(s.hipw(q0,'.L')+s.hipw(q0,'.R'))/2; p=s.stand_on(wz=wz+.7+.75*np.sin(np.pi*u)+L*np.cos(phi)-H0[2],**kw)
+        H=(s.hipw(p,'.L')+s.hipw(p,'.R'))/2; dz=-np.cos(phi); ld=np.array([0,np.sin(phi),dz])
         for d,q in SIDES: s.leg2(p,d,ld,ld,toe=[0,dz,-ld[1]],pole=[0,dz,-ld[1]]); p['footR'+d]=p['footR'+d]@rot(X,20)
         return p
     def props(s,f): return floor_line(s.floor,s.wz,7.0*s.k)+[box([0,s.floor+8.7,s.wz-.2],[5.2,17.4,.35])]
