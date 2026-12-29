@@ -485,7 +485,7 @@ void main() {
         await tester.tap(find.text('20 min'));
         await tester.pump(const Duration(milliseconds: 400));
         expect(fit.trainMinutes, lessThan(n));
-        expect(find.textContaining('≈ ${fit.trainMinutes} ', findRichText: true), findsOneWidget);
+        expect(find.textContaining('≈\u00a0${fit.trainMinutes}\u00a0', findRichText: true), findsOneWidget);
         final first = fit.pickSeed.first;
         final swap = find.bySemanticsLabel(t.planSwap(t.catalogName(first, fit.exerciseById(first)!.name)));
         await tester.ensureVisible(swap);
