@@ -25784,6 +25784,96 @@ abstract class AppLocalizations {
   /// **'{n, plural, =1{1 route} other{{n} routes}} this month · {distance}'**
   String routesHomeDetail(int n, String distance);
 
+  /// No description provided for @mapAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a street map?'**
+  String get mapAskTitle;
+
+  /// No description provided for @mapAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Map pictures come from OpenStreetMap. Its server can see roughly which area you look at. Your run itself is never sent.'**
+  String get mapAskBody;
+
+  /// No description provided for @mapAskYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the map'**
+  String get mapAskYes;
+
+  /// No description provided for @mapAskNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Only my line'**
+  String get mapAskNo;
+
+  /// No description provided for @mapSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Street map behind your route'**
+  String get mapSetting;
+
+  /// No description provided for @mapSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures from OpenStreetMap. Its server sees roughly which area you look at. Your run is never sent.'**
+  String get mapSettingHint;
+
+  /// No description provided for @mapServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Map server'**
+  String get mapServer;
+
+  /// No description provided for @mapServerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where map pictures come from. Change it only if you have your own tile server. The address needs https.'**
+  String get mapServerHint;
+
+  /// No description provided for @mapServerBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Use an https address with z, x and y in curly brackets.'**
+  String get mapServerBad;
+
+  /// No description provided for @mapServerSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this server'**
+  String get mapServerSave;
+
+  /// No description provided for @mapServerReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to OpenStreetMap'**
+  String get mapServerReset;
+
+  /// No description provided for @mapOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the map'**
+  String get mapOpen;
+
+  /// No description provided for @mapZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomIn;
+
+  /// No description provided for @mapZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOut;
+
+  /// No description provided for @mapWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole route'**
+  String get mapWhole;
+
   /// No description provided for @routeBestsCaps.
   ///
   /// In en, this message translates to:

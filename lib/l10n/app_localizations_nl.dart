@@ -15241,6 +15241,54 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get mapAskTitle => 'Show a street map?';
+
+  @override
+  String get mapAskBody =>
+      'Map pictures come from OpenStreetMap. Its server can see roughly which area you look at. Your run itself is never sent.';
+
+  @override
+  String get mapAskYes => 'Show the map';
+
+  @override
+  String get mapAskNo => 'Only my line';
+
+  @override
+  String get mapSetting => 'Street map behind your route';
+
+  @override
+  String get mapSettingHint =>
+      'Pictures from OpenStreetMap. Its server sees roughly which area you look at. Your run is never sent.';
+
+  @override
+  String get mapServer => 'Map server';
+
+  @override
+  String get mapServerHint =>
+      'Where map pictures come from. Change it only if you have your own tile server. The address needs https.';
+
+  @override
+  String get mapServerBad => 'Use an https address with z, x and y in curly brackets.';
+
+  @override
+  String get mapServerSave => 'Use this server';
+
+  @override
+  String get mapServerReset => 'Back to OpenStreetMap';
+
+  @override
+  String get mapOpen => 'Open the map';
+
+  @override
+  String get mapZoomIn => 'Zoom in';
+
+  @override
+  String get mapZoomOut => 'Zoom out';
+
+  @override
+  String get mapWhole => 'Show the whole route';
+
+  @override
   String get routeBestsCaps => 'BESTS';
 
   @override
