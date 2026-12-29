@@ -135,6 +135,7 @@ void main() {
         'Basic Toe Touch',
         'Barbell High Pull',
         'Cable Internal Rotation',
+        'Cable External Rotation',
         'Kettlebell Halo',
       ]));
     });

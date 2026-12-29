@@ -71,6 +71,11 @@ bool _hasWords(List<String> query, String name) {
 
 String _fold(String raw) => nameTokens(raw).join(' ');
 
+final Map<String, String> _aliasInOrder = {
+  for (final entry in kExerciseAliases.entries)
+    for (final alias in entry.value) searchKey(alias): entry.key,
+};
+
 final Map<String, String> _aliasIndex = {
   for (final entry in kExerciseAliases.entries)
     for (final alias in entry.value) sortedKey(alias): entry.key,
@@ -89,7 +94,10 @@ ExerciseFilter exerciseSearch(String query) {
       if (folded.length > 2 && (_fold(muscleLabel(m)).startsWith(folded) || _fold(m).startsWith(folded))) m,
   };
 
+  final wrongWay = key.contains('high low') ? 'low high' : (key.contains('low high') ? 'high low' : null);
+
   bool strict(Exercise e) {
+    if (wrongWay != null && _keyOf(e.name).contains(wrongWay)) return false;
     if (muscles.contains(e.primary)) return true;
     final label = exerciseName(e);
     if (e.name.toLowerCase().contains(plain) || label.toLowerCase().contains(plain)) return true;
@@ -210,7 +218,7 @@ Exercise? _matchExact(String name, Iterable<Exercise> pool) {
     if (e.aliases.any((a) => _keyOf(a) == key)) return e;
   }
 
-  final alias = _aliasIndex[sortedKey(name)];
+  final alias = _aliasInOrder[key] ?? _aliasIndex[sortedKey(name)];
   if (alias != null) {
     final wanted = searchKey(alias);
     for (final e in pool) {
