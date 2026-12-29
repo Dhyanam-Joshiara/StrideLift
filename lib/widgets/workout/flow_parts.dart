@@ -74,6 +74,7 @@ class FlowTrack extends StatelessWidget {
   }
 
   Widget _bar(double fill) => Container(
+        width: double.infinity,
         height: 7,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(color: _tone.deep, borderRadius: BorderRadius.circular(4)),
@@ -105,8 +106,8 @@ class FlowStage extends StatelessWidget {
     final paused = fit.sessionPaused;
     final screen = MediaQuery.sizeOf(context);
     final tiny = workoutTiny(context);
-    final art = tiny ? 112.0 : (screen.height * 0.25).clamp(130.0, 230.0).toDouble();
-    final wide = math.min(art * 0.9, screen.width * (lookBig(context) ? 0.4 : 0.5));
+    final art = tiny ? 112.0 : (screen.height * 0.27).clamp(130.0, 250.0).toDouble();
+    final wide = math.min(art * 1.05, screen.width * (lookBig(context) ? 0.4 : 0.55));
     final side = run.move.sides ? (run.secondSide ? t.mobSideTwo : t.mobSideOne) : null;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       FlowTrack(at: run.warm ? FlowPart.warm : FlowPart.cool, share: (run.at + 1 - run.left / run.move.seconds) / run.moves.length),
