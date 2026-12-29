@@ -69,7 +69,26 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.11.0: being built
+## Version 1.12.0: being built
+
+29 December 2026. The owner trained with the app and sent nine points.
+
+| # | Request | Cause found | Status |
+|---|---|---|---|
+| 1 | No map behind the path of a run or ride | The app never had a map, it only draws the path | Needs a decision: a map loads pictures from the internet |
+| 2 | "This week": one line for each kind of workout | All sports share one line | Proposal, waiting for the owner |
+| 3 | Cable exercises are missing, for example the high to low chest press | Only 3 cable exercises for the chest | Being built |
+| 4 | Another cable machine shows other weights for the same exercise | The app keeps one history for each exercise | Proposal, waiting for the owner |
+| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | Proposal: a trial with a few exercises first |
+| 6 | Sleep from Samsung Health no longer arrives by itself | Not certain yet. If nothing arrives the app does not say so | Being built: the app says what is missing |
+| 7 | Suggested exercises were not the usual ones | A planned muscle day is always filled with suggestions | Being built: usual workout first, suggestions by a button |
+| 8 | Warm-up, workout and cool-down should flow | They are three separate places | Proposal, waiting for the owner |
+| 9 | Warn when two exercises train the same part | The warning came only at three | Being built: from two |
+
+## Version 1.11.0: published 28 December 2026
+
+Published files checked: version 142, right signing key, update file.
+
 
 28 December 2026. The owner used 1.10.0 on the phone. "The UI/UX and the design of the app is really good here. So we wont be changing much here", but everything should be easier. Exactly two test users check this version.
 
