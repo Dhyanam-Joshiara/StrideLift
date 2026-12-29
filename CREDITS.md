@@ -69,7 +69,7 @@ original where possible. They stay under CC BY-SA 4.0. The sources are in `tools
 
 **Steadier pictures.** For version 1.12.0, 174 drawings were adapted by StrideLift with a script
 (`tools/figure/oldfix.py`): all pictures of one exercise got the same line width, the feet stay in the
-same place, and 15 of them lost a middle picture whose lines were far too thick or that was almost
+same place, and 13 of them lost a middle picture whose lines were far too thick or that was almost
 empty. Poses and equipment are unchanged. They stay under CC BY-SA 4.0.
 
 **New drawings.** The files in `assets/lines/` are not based on the drawings above. StrideLift computes
