@@ -1,0 +1,26 @@
+"""lf/*.pkl -> assets/lines/<slug>.<m|f>.bin
+header: 'L1', width u16, frames u8, flags u8 (1: effort goes from first to last frame), arrows u8
+then arrow lines, then for each frame three groups (outline, thin, fill): count varint, each line: points varint, first point and steps as zigzag varints in quarter units"""
+import pickle,sys,os,numpy as np,glob
+MAP={'bench':'bench-press','close-bench':'close-grip-bench-press','db-bench':'dumbbell-bench-press','db-incline':'incline-dumbbell-press','db-fly':'flat-dumbbell-fly','incline-bench':'incline-bench-press','high-to-low-fly':'cable-high-to-low-fly','low-to-high-fly':'cable-low-to-high-fly','crossover':'cable-fly','high-to-low-press':'cable-high-to-low-press','cable-press':'cable-chest-press','push-up':'push-up','chest-dip':'chest-dip','pec-deck':'pec-deck','chest-press-machine':'machine-chest-press','barbell-curl':'ez-bar-curl','db-curl':'bicep-curl','hammer-curl':'hammer-curl','cable-curl':'cable-curl','incline-curl':'incline-dumbbell-curl','preacher-curl':'preacher-curl','bar-pushdown':'tricep-pushdown','rope-pushdown':'rope-tricep-pushdown','overhead-rope':'overhead-tricep-extension','skull-crusher':'skull-crusher','bench-dip':'bench-dip','barbell-row':'barbell-row','db-row':'one-arm-dumbbell-row','db-row-two':'dumbbell-bent-over-row','cable-row':'seated-row','pull-up':'pull-up','chin-up':'chin-up','straight-arm-pulldown':'straight-arm-pulldown','face-pull':'face-pull','overhead-press':'overhead-press','db-shoulder-press':'seated-dumbbell-press','lateral-raise':'lateral-raise','front-raise':'front-raise','rear-raise':'rear-delt-fly','shrug':'dumbbell-shrug','squat':'squat','front-squat':'front-squat','goblet-squat':'goblet-squat','romanian-deadlift':'romanian-deadlift','deadlift':'deadlift','lunge':'walking-lunge','bulgarian-squat':'split-squat','leg-press':'leg-press','leg-extension':'leg-extension','leg-curl':'leg-curl','hip-thrust':'hip-thrust','glute-bridge':'glute-bridge','calf-raise':'calf-raise','plank':'plank','crunch':'crunch','hanging-leg-raise':'hanging-leg-raise','russian-twist':'russian-twist','lat-pulldown':'lat-pulldown'}
+def vi(o,n):
+    while n>127: o.append(n&127|128); n>>=7
+    o.append(n)
+zz=lambda n:(n<<1)^(n>>31)
+def line(o,l):
+    q=np.round(np.asarray(l)*4).astype(int); k=np.r_[True,np.any(np.diff(q,axis=0)!=0,axis=1)]; q=q[k]; vi(o,len(q)); px=py=0
+    for x,y in q: vi(o,zz(int(x-px))&0xffffffff); vi(o,zz(int(y-py))&0xffffffff); px,py=x,y
+def pack(d,arrows=True):
+    o=bytearray(b'L1'); w=int(round(d['w'])); o+=bytes([w&255,w>>8,len(d['frames']),1 if d['up'] else 0]); A=[a for a in d['arrow'] if np.abs(a).max()<3000] if arrows else []; o.append(len(A))
+    for a in A: line(o,a)
+    for f in d['frames']:
+        for g in f:
+            g=[l for l in g if len(l)>1]; vi(o,len(g))
+            for l in g: line(o,l)
+    return bytes(o)
+if __name__=='__main__':
+    out='/home/user/Gym/assets/lines/'; os.makedirs(out,exist_ok=True); T=0
+    for p in sorted(glob.glob('lf/*.pkl')):
+        n,s=os.path.basename(p)[:-4].rsplit('.',1)
+        if n in MAP: b=pack(pickle.load(open(p,'rb'))); T+=len(b); open(out+MAP[n]+'.'+s[0]+'.bin','wb').write(b)
+    print(len(glob.glob(out+'*')),'files',T//1024,'KB')

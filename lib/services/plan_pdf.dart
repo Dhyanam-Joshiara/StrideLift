@@ -520,11 +520,9 @@ class _PlanDoc {
   void _drawArt(Canvas c, ExerciseArtData art, Rect box) {
     final b = art.bounds;
     if (b.width <= 0 || b.height <= 0) return;
-    final k = math.min(box.width / b.width, box.height / b.height);
     c.save();
-    c.translate(box.center.dx - b.center.dx * k, box.center.dy - b.center.dy * k);
-    c.scale(k);
-    c.drawPath(art.frames.first, Paint()..color = _ink);
+    c.translate(box.left, box.top);
+    art.paintStill(c, box.size, _ink);
     c.restore();
   }
 

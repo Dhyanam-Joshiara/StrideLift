@@ -18,20 +18,20 @@ class Pushdown(Ex):
             E=np.array([q*1.78*k,s.sh[1]-s.ua*.955,s.sh[2]+.62]); f=np.array([-q*(.52-.42*t)*.62,-np.cos(th),np.sin(th)]); W=E+nrm(f)*s.fa; p['hand'+d]=W; p['elbow'+d]=np.array([q*.12,-.2,-1]); p['grip'+d]=(nrm(f+np.array([0,-.12*t,0])),np.array([-q,0,.12]))
         return p
     def props(s,f):
-        a,b=f.r.info['palm.L'],f.r.info['palm.R']; m=(a+b)/2; knot=m+np.array([0,1.45-.25*s.t,.18]); top=np.array([0,12.4,2.7]); o=[cyl(knot,top,.05,10),ball(knot,.2)]
+        a,b=f.r.info['palm.L'],f.r.info['palm.R']; m=(a+b)/2; knot=m+np.array([0,1.45-.25*s.t,.18]); top=np.array([0,12.4,2.7]); o=[('wire',[knot,top]),ball(knot,.2)]
         for q,c in((1,a),(-1,b)): o+= [tube([knot,mix(knot,c,.55)+np.array([q*.12,0,.02]),c+np.array([0,.45,0]),c+np.array([0,-.62,0])],.14),ball(c+np.array([0,-.72,0]),.24)]
         return o
 class HighLow(Ex):
-    work=('chest',); cam=(24,7,(0,1.2,.4),20.8,860,720); arrow=(('palm.L','palm.R'),(0,74),1)
+    work=('chest',); cam=(16,7,(0,1.0,.6),21.4,900,720); arrow=(('palm.L','palm.R'),(0,74),1)
     def pose(s,t):
         p={'rootR':rot(X,12),'neck':-6,'curl':80,'spine':4}; p['root']=s.root+np.array([0,-.35,.1]); s.stand(p,.95,0,8,zl=(1.7,-1.6)); p['clav']=(ang(4,-3,t),ang(-8,16,t)); k=s.k; s.t=t; sh=np.array([0,s.sh[1]-.45,.95])
         for d,q in(('.L',1),('.R',-1)):
-            a=np.radians(ang(78,-4,t)); e=np.radians(ang(14,-50,t)); r=(s.ua+s.fa)*.93; dr=np.array([q*np.sin(a)*np.cos(e),np.sin(e),np.cos(a)*np.cos(e)]); W=np.array([q*s.sh[0]*ang(1,.62,t),sh[1],sh[2]])+dr*r; p['hand'+d]=W; p['elbow'+d]=np.array([q*1.,.35+.2*t,-.75]); p['grip'+d]=(nrm(dr+np.array([-q*.12,-.1,.1])),nrm(np.array([-q*ang(.25,1,t),-.25,ang(1,.05,t)])))
+            a=np.radians(ang(16,-107,t)); e=np.radians(ang(14,40,t)); r=(s.ua+s.fa)*.95; dr=np.array([q*np.cos(a)*np.cos(e),np.sin(a)*np.cos(e),np.sin(e)]); W=np.array([q*s.sh[0]*.98,sh[1],sh[2]-.2])+dr*r; p['hand'+d]=W; p['elbow'+d]=np.array([q*.9,.55*(1-t)+.1,-.6]); inw=nrm(np.array([q*np.sin(a),-np.cos(a),.0])); p['grip'+d]=(nrm(dr+inw*.12),inw)
         return p
     def props(s,f):
         o=[]
         for d,q in(('.L',1),('.R',-1)):
-            c=f.r.info['palm'+d]; w=f.r.info['wrist'+d]; pul=np.array([q*8.9,9.3,-1.3]); u=nrm(pul-c); ring=c+u*.95; fd,pn=s.p['grip'+d]; ax=nrm(np.cross(fd,pn)); o+=[cyl(c-ax*.62,c+ax*.62,.16),tube([c-ax*.6,c-ax*.45+u*.55,ring],.055,8),tube([c+ax*.6,c+ax*.45+u*.55,ring],.055,8),cyl(ring,pul,.05,10)]
+            c=f.r.info['palm'+d]; w=f.r.info['wrist'+d]; pul=np.array([q*8.9,9.3,-1.3]); u=nrm(pul-c); ring=c+u*.95; fd,pn=s.p['grip'+d]; ax=nrm(np.cross(fd,pn)); o+=[cyl(c-ax*.62,c+ax*.62,.16),('wire',[c-ax*.6,ring]),('wire',[c+ax*.6,ring]),('wire',[ring,pul])]
             o+=[box([q*9.35,.6,-1.3],[.7,18.2,.7]),cyl(pul+np.array([0,.0,-.16]),pul+np.array([0,0,.16]),.55,28),box([q*9.35,s.floor+.2,-1.3],[2.0,.4,4.2])]
         return o
 def plate(c,ax,r,th): c=np.asarray(c,float); return [cyl(c-ax*th/2,c+ax*th/2,r,44)]
@@ -70,7 +70,7 @@ class Pulldown(Ex):
         return p
     def props(s,f):
         b=s.bar; k=s.k; fl=s.floor; L=4.7*k; kn=(f.r.info['knee.L']+f.r.info['knee.R'])/2; py=kn[1]+1.15*k
-        return [tube([b+[-L-.7,-.75,0],b+[-L,-.12,0],b+[-2,0,0],b+[2,0,0],b+[L,-.12,0],b+[L+.7,-.75,0]],.15),cyl(b,b+[0,.8,0],.11),cyl(b+[0,.8,0],[0,13.5,b[2]*.6+.5],.05,10),box([0,s.seat-1.05,-1.0],[2.7,.55,3.0]),box([0,(s.seat-1.3+fl)/2,-1.0],[.6,s.seat-1.3-fl,.6]),cyl(np.array([-2.5,py,kn[2]-1.2]),np.array([2.5,py,kn[2]-1.2]),.5,28),box([0,(py+fl)/2-.2,kn[2]+1.1],[.6,py-fl,.6]),box([0,fl+.2,.9],[1.0,.4,7.5])]
+        return [tube([b+[-L-.7,-.75,0],b+[-L,-.12,0],b+[-2,0,0],b+[2,0,0],b+[L,-.12,0],b+[L+.7,-.75,0]],.15),cyl(b,b+[0,.8,0],.11),('wire',[b+[0,.8,0],[0,13.5,b[2]*.6+.5]]),box([0,s.seat-1.05,-1.0],[2.7,.55,3.0]),box([0,(s.seat-1.3+fl)/2,-1.0],[.6,s.seat-1.3-fl,.6]),cyl(np.array([-2.5,py,kn[2]-1.2]),np.array([2.5,py,kn[2]-1.2]),.5,28),box([0,(py+fl)/2-.2,kn[2]+1.1],[.6,py-fl,.6]),box([0,fl+.2,.9],[1.0,.4,7.5])]
 ALL={'rope-pushdown':Pushdown,'high-to-low-fly':HighLow,'squat':Squat,'incline-bench':Incline,'lat-pulldown':Pulldown}
 _f={}
 def fig(sex):
@@ -83,10 +83,10 @@ def path(name,sex,scale=1.):
     e=ALL[name](fig(sex)); y,p,c,h,W,H=e.cam; cam=Cam(y,p,c,h,int(W*scale),int(H*scale)); ks,off,d=e.arrow; out={k:[] for k in ks}
     for t in np.linspace(0,1,13):
         e.p=e.pose(t); e.f.r.pose(e.p)
-        for k in ks: out[k].append(cam.px((e.bar if k=='bar' else e.r.info[k])[None])[0])
+        for k in ks: out[k].append(cam.px((e.bar if k=='bar' else e.head if k=='head' else e.p['root'] if k=='hip' else e.r.info[k])[None])[0])
     res=[]
     for k in ks:
-        P=np.array(out[k])+np.array(off)*scale; P=P if d else P[::-1]; L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; u=np.linspace(.12,.88,30)*L[-1]; res.append(np.stack([np.interp(u,L,P[:,0]),np.interp(u,L,P[:,1])],1))
+        P=np.array(out[k])+np.array(off)*scale; P=P if d else P[::-1]; n_=np.linalg.norm(P[-1]-P[0]); P=P if n_>70*scale else P.mean(0)+(P-P.mean(0))*(70*scale/max(n_,1)); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; u=np.linspace(.12,.88,30)*L[-1]; res.append(np.stack([np.interp(u,L,P[:,0]),np.interp(u,L,P[:,1])],1))
     return res
 def arrow(im,paths,alpha,scale=1.,col=(255,200,50)):
     if alpha<=.01: return im

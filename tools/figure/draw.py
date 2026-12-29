@@ -21,14 +21,18 @@ def cast(cam,V,F,lab,smooth):
     z[~hit]=1e3; tt=np.where(hit,t,0); N=vnorm(V,F); fn=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-12
     n=N[F[tt,0]]*(1-u-v)[...,None]+N[F[tt,1]]*u[...,None]+N[F[tt,2]]*v[...,None]; n=np.where(smooth[tt][...,None],n,fn[tt]); n/=np.linalg.norm(n,axis=-1,keepdims=True)+1e-12
     P=o.reshape(H,W,3)+d.reshape(H,W,3)*z[...,None]; L=np.where(hit,lab[tt],-1); return dict(z=z,n=n,P=P,L=L,hit=hit,tri=t,u=u,v=v,sm=smooth[tt]&hit)
-def edges(b,gap=.16,crease=.62,quiet=()):
+def edges(b,gap=.16,crease=.62,quiet=(),jump=.5):
     P,n,L,hit=b['P'],b['n'],b['L'],b['hit']; E=np.zeros(L.shape,bool)
     for dy,dx in((0,1),(1,0)):
         A=(slice(0,L.shape[0]-dy),slice(0,L.shape[1]-dx)); B=(slice(dy,None),slice(dx,None))
         la,lb=L[A],L[B]; e=la!=lb
         for q in quiet:
             e&=~(np.isin(la,list(q))&np.isin(lb,list(q)))
-        both=hit[A]&hit[B]; dp=P[B]-P[A]; r1=np.abs((dp*n[A]).sum(-1)); r2=np.abs((dp*n[B]).sum(-1)); e|=both&(np.minimum(r1,r2)>gap)
+        both=hit[A]&hit[B]
+        if 'rest' in b:
+            body=b['on'][A]&b['on'][B]; far=np.linalg.norm(b['rest'][A]-b['rest'][B],axis=-1)>jump; calm=body&(b['headw'][A]>.8)&(b['headw'][B]>.8); e|=body&far&~calm
+        else: calm=False
+        dp=P[B]-P[A]; r1=np.abs((dp*n[A]).sum(-1)); r2=np.abs((dp*n[B]).sum(-1)); e|=both&~calm&(np.minimum(r1,r2)>gap)
         e|=both&~b['sm'][A]&~b['sm'][B]&((n[A]*n[B]).sum(-1)<crease)
         near=np.where(b['z'][A]<=b['z'][B],0,1); E[A]|=e&(near==0); E[B]|=e&(near==1)
     return E

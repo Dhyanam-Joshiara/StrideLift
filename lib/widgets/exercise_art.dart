@@ -9,6 +9,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart' show kSportIcons;
 import '../theme/app_colors.dart';
+import 'line_art.dart';
 import 'shimmer.dart';
 
 IconData? sportIcon(String id) => switch (kSportIcons[id]) {
@@ -37,14 +38,23 @@ IconData? sportIcon(String id) => switch (kSportIcons[id]) {
     };
 
 class ExerciseArtData {
-  const ExerciseArtData(this.frames, this.bounds);
+  const ExerciseArtData(this.frames, this.bounds, [this.lines]);
   final List<Path> frames;
   final Rect bounds;
+  final LineArt? lines;
+
+  bool get moves => lines != null || frames.length > 1;
+
+  void paintStill(Canvas canvas, Size size, Color color, {Color? work}) => _ArtPainter(this, color, work ?? color.withValues(alpha: 0.35), null).paint(canvas, size);
 }
 
 const kWomanArt = {'incline-bench-press', 'lateral-raise', 'squat'};
 
-String artFor(String slug, String figure) => figure == 'female' && kWomanArt.contains(slug) ? '$slug.f' : slug;
+String artFor(String slug, String figure) => kLineArt.contains(slug)
+    ? '$slug@${figure == 'female' ? 'f' : 'm'}'
+    : figure == 'female' && kWomanArt.contains(slug)
+        ? '$slug.f'
+        : slug;
 
 const _cacheLimit = 32;
 final _cache = <String, ExerciseArtData>{};
@@ -59,6 +69,13 @@ Future<ExerciseArtData> loadExerciseArt(String slug, {bool still = false}) {
   }
   return _pending.putIfAbsent(key, () async {
     try {
+      if (slug.contains('@')) {
+        final lines = LineArt.parse(await rootBundle.load('assets/lines/${slug.replaceFirst('@', '.')}.bin'));
+        final data = ExerciseArtData(const [], lines.bounds, lines);
+        _cache[slug] = data;
+        if (_cache.length > _cacheLimit) _cache.remove(_cache.keys.first);
+        return data;
+      }
       final raw = await rootBundle.loadString('assets/art/$slug.txt');
       final lines = [
         for (final d in raw.split('\n'))
@@ -83,17 +100,17 @@ Future<ExerciseArtData> loadExerciseArt(String slug, {bool still = false}) {
 }
 
 const _stillLimit = 160;
-final _stills = <(ExerciseArtData, int, int, Color), ui.Image>{};
+final _stills = <(ExerciseArtData, int, int, Color, Color), ui.Image>{};
 
-ui.Image _still(ExerciseArtData art, Size size, double dpr, Color color) {
+ui.Image _still(ExerciseArtData art, Size size, double dpr, Color color, Color work) {
   final w = (size.width * dpr).round();
   final h = (size.height * dpr).round();
-  final key = (art, w, h, color);
+  final key = (art, w, h, color, work);
   final hit = _stills.remove(key);
   if (hit != null) return _stills[key] = hit;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)..scale(dpr);
-  _ArtPainter(art, color, null).paint(canvas, size);
+  _ArtPainter(art, color, work, null).paint(canvas, size);
   final picture = recorder.endRecording();
   final image = picture.toImageSync(w, h);
   picture.dispose();
@@ -130,6 +147,7 @@ class ExerciseArt extends StatefulWidget {
 
 class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStateMixin {
   static const _cycle = Duration(milliseconds: 1560);
+  static const _lineCycle = Duration(milliseconds: 2560);
 
   AnimationController? _c;
   ExerciseArtData? _art;
@@ -154,7 +172,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       _fetch();
     }
     if (old.live != widget.live) {
-      if (widget.live && (_art?.frames.length ?? 0) < 2) {
+      if (widget.live && !(_art?.moves ?? false)) {
         _fetch();
       } else {
         _sync();
@@ -178,8 +196,9 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
   }
 
   void _sync() {
-    if (widget.live && (_art?.frames.length ?? 0) > 1) {
-      final c = _c ??= AnimationController(vsync: this, duration: _cycle);
+    if (widget.live && (_art?.moves ?? false)) {
+      final c = _c ??= AnimationController(vsync: this);
+      c.duration = _art!.lines != null ? _lineCycle : _cycle;
       if (!c.isAnimating && (widget.loops == null || c.value == 0)) c.repeat(count: widget.loops);
     } else {
       _c?.stop();
@@ -201,11 +220,11 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       child = _fallback(gc, widget.height);
     } else if (art == null) {
       child = Shimmer(radius: widget.radius);
-    } else if (widget.live && art.frames.length > 1 && _c != null) {
+    } else if (widget.live && art.moves && _c != null) {
       final c = _c!;
       child = RepaintBoundary(
         child: CustomPaint(
-          painter: _ArtPainter(art, widget.ink ?? gc.text, c),
+          painter: _ArtPainter(art, widget.ink ?? gc.text, _work(gc), c),
           size: Size.infinite,
         ),
       );
@@ -214,7 +233,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
         final size = box.biggest;
         if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
         return RawImage(
-          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), widget.ink ?? gc.text).clone(),
+          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), widget.ink ?? gc.text, _work(gc)).clone(),
           width: size.width,
           height: size.height,
         );
@@ -234,6 +253,8 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
     );
   }
 
+  Color _work(GymColors gc) => widget.ink == null ? gc.brass : const Color(0xFFFFC933);
+
   Widget _fallback(GymColors gc, double height) => Center(
         child: Icon(widget.icon ?? PhosphorIconsRegular.barbell,
             size: height * (widget.icon == null ? 0.32 : 0.4),
@@ -242,14 +263,16 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
 }
 
 class _ArtPainter extends CustomPainter {
-  _ArtPainter(this.art, this.color, this.anim) : super(repaint: anim);
+  _ArtPainter(this.art, this.color, this.work, this.anim) : super(repaint: anim);
 
   final ExerciseArtData art;
   final Color color;
+  final Color work;
   final Animation<double>? anim;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (art.lines case final lines?) return lines.paint(canvas, size, ink: color, work: work, t: anim?.value);
     final b = art.bounds;
     if (b.isEmpty || size.isEmpty) return;
     final pad = size.shortestSide * 0.07;
@@ -289,5 +312,5 @@ class _ArtPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ArtPainter old) =>
-      old.art != art || old.color != color || old.anim != anim;
+      old.art != art || old.color != color || old.work != work || old.anim != anim;
 }

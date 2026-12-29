@@ -20,7 +20,7 @@ class Figure:
         ear=(np.abs(V[:,0])>.62)&(head>.9); V=smooth_verts(V,F,used*ear,40)
         foot=both('foot')+both('toe'); V=smooth_verts(V,F,used*ramp(foot,.5,.9)*ramp(V[:,2],.3,1.2),26)
         N=vnorm(V,F); Y0=V.copy(); ay=j['foot.L'][1]; hip=j['upperleg01.L'][1]; knee=j['lowerleg01.L'][1]; wy=hip+(1.12 if sex=='male' else 1.25)
-        leg=both('uleg')+w('root')+w('s5')+w('s4'); arms=both('uarm')+both('farm')+both('ftw')+both('hand')
+        leg=both('uleg')+w('root')+w('s5')+w('s4'); arms=both('uarm')+both('farm')+both('ftw')+both('hand')+sum(both('f%d-%d'%(i_,k_)) for i_ in range(1,6) for k_ in(1,2,3))
         s.wy=wy
         hem=knee+(hip-knee)*(.36 if sex=='male' else 0)
         if sex=='male':
@@ -34,7 +34,7 @@ class Figure:
             hc=j['head']; line=s.hairline(Y0,hc); hv=ramp(Y0[:,1]-line,-.05,.12)*(head>.6); V+=N*(hv*.09)[:,None]
         s.V=V; r.V=V
         W=lambda *k:sum(M[:,ix[x]] for x in k); u=nrm
-        cols=dict(arm=arms,head=head,trunk=W('s1','s2','s3','clav.L','clav.R','uarm.L','uarm.R'),leg=W('uleg.L','uleg.R'),hipw=W('root','uleg.L','uleg.R','s5'),back=W('s1','s2','s3','s4','clav.L','clav.R'),uaL=W('uarm.L'),uaR=W('uarm.R'),shL=W('uarm.L','clav.L'),shR=W('uarm.R','clav.R'))
+        cols=dict(arm=arms,head=head,trunk=W('s1','s2','s3','clav.L','clav.R','uarm.L','uarm.R'),leg=W('uleg.L','uleg.R'),hipw=W('root','uleg.L','uleg.R','s5'),back=W('s1','s2','s3','s4','clav.L','clav.R'),uaL=W('uarm.L'),uaR=W('uarm.R'),faL=W('farm.L','ftw.L'),faR=W('farm.R','ftw.R'),shL=W('uarm.L','clav.L'),shR=W('uarm.R','clav.R'))
         s.cn=list(cols); s.A=np.c_[Y0,N,np.stack([cols[k] for k in s.cn],1)]; s.marks=[]
     def hairline(s,P,hc):
         z=-(P[...,2]-hc[2]); return hc[1]+1.0-.95*ramp(z,-.75,.35)-.35*ramp(z,.3,1.0)
@@ -58,6 +58,17 @@ class Figure:
                     elif q=='biceps': out|=(ua>.5)&(f>.25)&(h>.32)&(h<.93)
                     else: out|=(w['sh'+d[1]]>.45)&(h>-.24)&(h<.42-.25*np.abs(f)**2)&(ax>1.15*k)&(n@nrm(np.array([sg,.55,.1]))>.08)
             elif q=='chest': out|=(n[...,2]>.12)&(y<sy+.38*k-.1*ax)&(y>sy-1.28*k+.26*np.clip(ax-.7,0,9)**2+.1*np.exp(-(ax/.18)**2))&(ax<1.7*k)&(c[...,2]>.3)&(w['trunk']>.5)
+            elif q in('upchest','lowchest'):
+                base=(n[...,2]>.05)&(y<sy+.42*k-.1*ax)&(y>sy-1.28*k+.26*np.clip(ax-.7,0,9)**2+.1*np.exp(-(ax/.18)**2))&(ax<1.7*k)&(c[...,2]>.3)&(w['trunk']>.5); cut_=sy-.38*k+.16*ax; out|=base&((y>cut_) if q=='upchest' else (y<cut_))
+            elif q=='abs': out|=(n[...,2]>.35)&(y<sy-1.45*k)&(y>s.wy-.15)&(ax<.82*k)&(w['trunk']+w['back']<1.99)&(w['arm']<.2)
+            elif q=='obliques': out|=(y<sy-1.7*k)&(y>s.wy-.05)&(ax>.78*k)&(n[...,2]>-.55)&(w['arm']<.2)
+            elif q=='erectors': out|=(n[...,2]<-.3)&(y<sy-1.7*k)&(y>s.wy-.5)&(ax<.72*k)&(ax>.07)&(w['arm']<.2)
+            elif q=='traps': out|=(n[...,2]<.55)&(y>sy-1.5*k+1.0*ramp(ax,.2,1.25))&(y<sy+1.75*k-1.05*ramp(ax,.25,1.35))&(ax<1.45*k)&(c[...,2]<j['spine01'][2]+.75)&(w['head']<.4)
+            elif q=='rear': out|=((w['shL']>.45)|(w['shR']>.45))&(n[...,2]<-.12)&(y>sy-1.0*k)&(y<sy+.75)&(ax>1.25*k)&(ax<2.75*k)
+            elif q=='calves': out|=(n[...,2]<.1)&(y<kn-.45)&(y>kn-2.5)
+            elif q=='forearms':
+                for d,sg in(('.L',1),('.R',-1)):
+                    E_,W_=j['lowerarm01'+d],j['wrist'+d]; h=((c-E_)@nrm(W_-E_))/np.linalg.norm(W_-E_); out|=(w['fa'+d[1]]>.5)&(h>.05)&(h<.8)
             elif q=='quads': out|=(w['leg']>.45)&(n[...,2]>.02)&(y<hip-.15-.55*ramp(-ax,-1.0,-.2))&(y>kn+.42)
             elif q=='hams': out|=(w['leg']>.5)&(n[...,2]<-.12)&(y<hip-1.05)&(y>kn+.3)
             elif q=='glutes': out|=(n[...,2]<-.05)&(y<hip+.8-.35*ramp(ax,.9,1.6))&(y>hip-.95)&(w['hipw']>.6)&(ax>.07)
