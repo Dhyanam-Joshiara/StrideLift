@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.12.0
+
+Made after a week in the gym: fewer buttons, clearer drawings, your own numbers on every machine.
+
+**Workouts**
+
+1. **One start, then everything follows.** Warm-up, workout and cool-down on the same page, one after the other. Each part can be skipped with one tap. [How it works](WORKOUT_FLOW.md)
+2. **New exercise drawings.** A man or a woman shows the whole movement smoothly, the working muscle has a colour and an arrow shows the direction. The lines are sharp at any size. Older drawings stand still now and keep one line width.
+3. **Your usual workout first.** A chest and triceps day opens with the exercises you usually do. "Suggested" is one tap away, and you can start empty. [How it works](USUAL_WORKOUT.md)
+4. **Other machine, other weights.** Give a machine a name and it keeps its own weights and records. The app asks when a weight looks like another machine, and explains which pulleys count. [How it works](MACHINES.md)
+5. **26 more exercises,** most of them on the cable: high to low chest press, low to high fly, cable squat and more.
+6. **Same part twice?** The app now says so from two exercises on, if another part of that muscle got nothing.
+7. Plus and minus keep a machine's own numbers, such as 13.75 kg.
+
+**Runs, rides and your week**
+
+8. **A street map** behind your runs, walks, hikes and rides, from OpenStreetMap. The app asks once before it loads a map. Pictures you share still show only your line. [How it works](MAPS.md)
+9. **This week** has a line for the gym and one for each sport.
+
+**Sleep**
+
+10. Home no longer asks about a night your phone already knows, and saving how you slept keeps the phone's times.
+11. If no night arrives from Health Connect, the app says why and has a button that helps.
+
 ## 1.11.0
 
 Same look, fewer taps. Food, barbells and fasting days work the way you do.

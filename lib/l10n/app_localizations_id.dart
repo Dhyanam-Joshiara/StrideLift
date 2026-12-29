@@ -24895,6 +24895,38 @@ class AppLocalizationsId extends AppLocalizations {
   String get tipNapBody => 'Open Sleep & mood and tap Add a nap. It counts toward your hours.';
 
   @override
+  String get tipFlowTitle => 'One start, then all in a row';
+
+  @override
+  String get tipFlowBody =>
+      'Start leads you through warm-up, workout and cool-down. Skip any part with one tap.';
+
+  @override
+  String get tipDrawTitle => 'New exercise drawings';
+
+  @override
+  String get tipDrawBody => 'A man or a woman shows each move smoothly, with the working muscle in colour.';
+
+  @override
+  String get tipUsualTitle => 'Your usual workout is ready';
+
+  @override
+  String get tipUsualBody =>
+      'Start a muscle day and your own exercises are there. Tap Suggested for new ideas.';
+
+  @override
+  String get tipMachineTitle => 'Other cable machine?';
+
+  @override
+  String get tipMachineBody => 'Give it a name under How to, swap. Each machine keeps its own weights.';
+
+  @override
+  String get tipMapTitle => 'See your streets';
+
+  @override
+  String get tipMapBody => 'Your runs and rides can show a street map behind your line.';
+
+  @override
   String get tipRacesTitle => 'Train for a race';
 
   @override

@@ -4357,3 +4357,13 @@ machineRecords
 machineRecordsHint
 machineMenu
 machineOn
+tipFlowTitle
+tipFlowBody
+tipDrawTitle
+tipDrawBody
+tipUsualTitle
+tipUsualBody
+tipMachineTitle
+tipMachineBody
+tipMapTitle
+tipMapBody

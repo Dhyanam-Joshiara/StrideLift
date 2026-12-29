@@ -41930,6 +41930,66 @@ abstract class AppLocalizations {
   /// **'Open Sleep & mood and tap Add a nap. It counts toward your hours.'**
   String get tipNapBody;
 
+  /// No description provided for @tipFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One start, then all in a row'**
+  String get tipFlowTitle;
+
+  /// No description provided for @tipFlowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start leads you through warm-up, workout and cool-down. Skip any part with one tap.'**
+  String get tipFlowBody;
+
+  /// No description provided for @tipDrawTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New exercise drawings'**
+  String get tipDrawTitle;
+
+  /// No description provided for @tipDrawBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A man or a woman shows each move smoothly, with the working muscle in colour.'**
+  String get tipDrawBody;
+
+  /// No description provided for @tipUsualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual workout is ready'**
+  String get tipUsualTitle;
+
+  /// No description provided for @tipUsualBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a muscle day and your own exercises are there. Tap Suggested for new ideas.'**
+  String get tipUsualBody;
+
+  /// No description provided for @tipMachineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Other cable machine?'**
+  String get tipMachineTitle;
+
+  /// No description provided for @tipMachineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name under How to, swap. Each machine keeps its own weights.'**
+  String get tipMachineBody;
+
+  /// No description provided for @tipMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See your streets'**
+  String get tipMapTitle;
+
+  /// No description provided for @tipMapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your runs and rides can show a street map behind your line.'**
+  String get tipMapBody;
+
   /// No description provided for @tipRacesTitle.
   ///
   /// In en, this message translates to:
