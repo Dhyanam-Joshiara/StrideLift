@@ -34334,6 +34334,12 @@ abstract class AppLocalizations {
   /// **'Train as last time'**
   String get rdShortSame;
 
+  /// No description provided for @rdShortNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Train, but take it easy'**
+  String get rdShortNew;
+
   /// No description provided for @rdShortEasyOn.
   ///
   /// In en, this message translates to:
@@ -34897,6 +34903,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take it easy today: {work}'**
   String rdSameSport(String work);
+
+  /// No description provided for @rdNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Train, but take it easy: {work}'**
+  String rdNew(String work);
 
   /// No description provided for @rdEasyOn.
   ///

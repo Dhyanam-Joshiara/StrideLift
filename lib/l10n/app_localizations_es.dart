@@ -20222,6 +20222,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rdShortSame => 'Train as last time';
 
   @override
+  String get rdShortNew => 'Train, but take it easy';
+
+  @override
   String rdShortEasyOn(String muscles) {
     return 'Go easy on $muscles';
   }
@@ -20636,6 +20639,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String rdSameSport(String work) {
     return 'Take it easy today: $work';
+  }
+
+  @override
+  String rdNew(String work) {
+    return 'Train, but take it easy: $work';
   }
 
   @override

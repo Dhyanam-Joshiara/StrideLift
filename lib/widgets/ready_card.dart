@@ -44,6 +44,7 @@ String readyTipText(ReadyScore r) {
         : open
         ? t.rdTrainOpen(_workName())
         : t.rdTrain(_workName()),
+    ReadyTip.same when fit.sessions.isEmpty && plan != ReadyWork.sport => t.rdNew(_workName()),
     ReadyTip.same => plan == ReadyWork.sport
         ? t.rdSameSport(_workName())
         : open
@@ -66,7 +67,7 @@ String readyTipText(ReadyScore r) {
 
 String readyShort(ReadyScore r) => switch (r.tip) {
       ReadyTip.train => fit.readyWork.work == ReadyWork.run ? t.rdShortRun : t.rdShortTrain,
-      ReadyTip.same => t.rdShortSame,
+      ReadyTip.same => fit.sessions.isEmpty ? t.rdShortNew : t.rdShortSame,
       ReadyTip.goEasyOn => t.rdShortEasyOn(readyMuscles(r.easyOn)),
       ReadyTip.careful => t.rdShortCareful,
       ReadyTip.comeBack => t.rdShortBack,

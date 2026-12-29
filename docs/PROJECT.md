@@ -85,6 +85,18 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | 8 | Warm-up, workout and cool-down should flow | They were three separate places | Done as in the five approved pictures, see [WORKOUT_FLOW.md](WORKOUT_FLOW.md) |
 | 9 | Warn when two exercises train the same part | The warning came only at three | Done, see [MUSCLE_PARTS.md](MUSCLE_PARTS.md) |
 
+**Two test users, 29 December 2026.** Aarav (gym five times a week, badminton, runs) and Neha (first weeks in the gym, woman's figure, small phone with very large text). Closing the app in the middle never lost anything, the usual workout came back exactly, machine weights and records were right. Fixed from their notes:
+
+- Six drawings: Standing Cable Chest Press, Rope and Cable Triceps Pushdown, Scapular Push-up, Hanging Leg Raise, Bird Dog. With 22 one-arm exercises only the working arm is coloured
+- "First time you did this workout" appeared only because the machine was new
+- After "Start empty" the chosen exercises stand on top
+- A search for "cable" no longer brings barbell exercises first
+- The question about leaving out the warm-up no longer pushes the first set off the screen
+- Beginners no longer read "Train as last time" before their first workout
+- The countdown, Home and the small bar name the warm-up move while it runs
+
+Found by us while looking: in the browser version all drawings were torn apart, because browsers calculate negative numbers differently. Tests on a phone or computer cannot see that.
+
 ## Version 1.11.0: published 28 December 2026
 
 Published files checked: version 142, right signing key, update file.
@@ -331,6 +343,9 @@ Found, but not decided or not solved yet.
 | O11 | Limit | The studies behind the weight hints were read as summaries only. The full texts could not be opened | 1.8.0 |
 | O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |
+| O69 | Limit | On a very small phone with the largest text the set page shows no drawing and no three-part track, so that the set itself fits | 1.12.0 |
+| O70 | Change | Words a beginner may not know in Settings, Training: RPE and RIR, deload week, rest-pause | 1.12.0 |
+| O71 | Decision | The app grew by about 16 MB with the new drawings. The 3D medals (13 MB) and food pictures (11 MB) could be made smaller | 1.12.0 |
 
 ## Ideas waiting for a decision
 

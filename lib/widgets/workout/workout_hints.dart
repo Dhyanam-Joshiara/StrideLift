@@ -214,7 +214,7 @@ class HintRow extends StatelessWidget {
                 if (body.isNotEmpty) ...[
                   if (head != null) const SizedBox(height: 2),
                   Text(body,
-                      maxLines: lookNarrow(context) && lookBig(context) ? 3 : null,
+                      maxLines: lookNarrow(context) && lookBig(context) ? 5 : null,
                       overflow: lookNarrow(context) && lookBig(context) ? TextOverflow.ellipsis : null,
                       style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
                 ],

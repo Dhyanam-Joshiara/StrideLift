@@ -189,7 +189,7 @@ class _TrainScreenState extends State<TrainScreen> {
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const PartPlanLine(padding: EdgeInsets.only(bottom: 10)),
       GoButton(
-        label: n == 0 ? sentenceCase(t.pickAnExercise) : '${sentenceCase(t.startCount(n))} · ${t.pdfMinutes(fit.trainMinutes)}',
+        label: n == 0 ? sentenceCase(t.pickAnExercise) : '${sentenceCase(t.startCount(n))} · ${t.pdfMinutes(fit.trainMinutes).replaceAll(' ', '\u00a0')}',
         height: 58,
         onTap: n == 0 ? null : fit.startSession,
       ),

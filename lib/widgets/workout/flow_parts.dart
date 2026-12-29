@@ -92,6 +92,11 @@ String flowMoveName(MobilityMove m) {
   return ex == null ? m.id : exerciseName(ex);
 }
 
+String nowDoing() {
+  final run = fit.flowRun, ex = fit.currentExercise;
+  return run != null ? flowMoveName(run.move) : (ex == null ? '' : t.catalogName(ex.id, ex.name));
+}
+
 class FlowStage extends StatelessWidget {
   const FlowStage(this.run, {super.key});
 

@@ -103,6 +103,7 @@ import '../widgets/look/look_icon.dart';
 import '../widgets/start_countdown.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/svg_icon.dart';
+import '../widgets/workout/flow_parts.dart' show nowDoing;
 import 'desktop.dart';
 
 class AppShell extends StatefulWidget {
@@ -1131,7 +1132,6 @@ class _ParkedPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final ex = fit.currentExercise;
     return Pressable(
       onTap: fit.stepBackIntoSession,
       scale: 0.97,
@@ -1165,7 +1165,7 @@ class _ParkedPill extends StatelessWidget {
                       },
                     ),
                     const SizedBox(height: 2),
-                    Text(ex == null ? '' : t.catalogName(ex.id, ex.name),
+                    Text(nowDoing(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text)),

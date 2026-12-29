@@ -26,6 +26,7 @@ import 'ready_card.dart' show readyAction, readyMove;
 import 'run_plan_parts.dart';
 import 'split_names.dart';
 import 'ui_kit.dart';
+import 'workout/flow_parts.dart' show nowDoing;
 
 GoalRace? get raceToday => switch (fit.raceCard) {
       final r? when r.date == todayDate() => r,
@@ -57,7 +58,6 @@ class HomeBib extends StatelessWidget {
   Widget _live() {
     final s = fit.session;
     final routine = fit.routines.where((r) => r.id == s?.routineId).firstOrNull;
-    final ex = fit.currentExercise;
     final name = s?.name?.trim() ?? '';
     return BibCard(
       number: s?.manual ?? false ? null : nextWorkoutNumber,
@@ -67,7 +67,7 @@ class HomeBib extends StatelessWidget {
           : routine != null
               ? fit.routineTitle(routine)
               : t.hmLive,
-      detail: ex == null ? '' : t.catalogName(ex.id, ex.name),
+      detail: nowDoing(),
       action: t.hmBack,
       onAction: fit.stepBackIntoSession,
     );

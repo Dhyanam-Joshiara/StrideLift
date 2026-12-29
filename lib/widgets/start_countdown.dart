@@ -8,7 +8,7 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import 'workout/flow_parts.dart' show flowMoveName;
+import 'workout/flow_parts.dart' show nowDoing;
 
 class StartCountdown extends StatefulWidget {
   const StartCountdown({super.key, required this.until});
@@ -77,8 +77,8 @@ class _StartCountdownState extends State<StartCountdown> with TickerProviderStat
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final first = fit.currentExercise, run = fit.flowRun;
-    final name = run != null ? flowMoveName(run.move) : (first == null ? null : t.catalogName(first.id, first.name));
+    final run = fit.flowRun;
+    final name = nowDoing();
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _finish,
@@ -127,7 +127,7 @@ class _StartCountdownState extends State<StartCountdown> with TickerProviderStat
                           child: Text(run.warm ? t.lwWarm : t.intCool,
                               style: AppTheme.f(15, weight: FontWeight.w600, color: gc.textSecondary)),
                         ),
-                      if (name != null)
+                      if (name.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 32),
                           child: Text(name,
