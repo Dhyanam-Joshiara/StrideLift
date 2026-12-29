@@ -418,7 +418,8 @@ void main() {
       await start(tester);
       fit.goHome();
       await settle(tester);
-      final tile = find.text(sentenceCase(t.waterLabel));
+      final pill = find.text('+${fit.waterLabel(250)}');
+      final tile = pill.evaluate().isEmpty ? find.text(sentenceCase(t.waterLabel)) : pill;
       await tap(tester, tile);
       expect(fit.waterOn(todayDate()), 250);
       expect(find.text(t.undo), findsOneWidget);
