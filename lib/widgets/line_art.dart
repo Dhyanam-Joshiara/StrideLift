@@ -651,7 +651,7 @@ class LineArt {
     if (k <= 0) return;
     final now = t == null ? (frame: stillFrame, effort: true, arrow: 0.0) : at(t);
     final f = frames[now.frame];
-    final px = (k * 4).clamp(1.15, 3.2);
+    final px = (k * 4).clamp(size.shortestSide < 90 ? 0.8 : 1.15, 3.2);
     Paint line(Color c, double w) => Paint()
       ..color = c
       ..style = PaintingStyle.stroke

@@ -15,6 +15,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/look/look_kit.dart';
+import 'package:gymmane/widgets/start_countdown.dart';
 import 'package:gymmane/widgets/workout/flow_parts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -134,6 +135,20 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     await settle(tester);
   }
+
+  testWidgets('the countdown names what comes first', (tester) async {
+    history();
+    fit.startCountdown = true;
+    start();
+    await open(tester);
+    expect(fit.countdownUntil, isNotNull);
+    expect(find.text(t.lwWarm), findsWidgets);
+    expect(
+        find.descendant(of: find.byType(StartCountdown), matching: find.text(flowMoveName(fit.flowRun!.move))), findsOneWidget);
+    expect(find.descendant(of: find.byType(StartCountdown), matching: find.text(fit.exerciseById(bench)!.name)), findsNothing);
+    fit.startCountdown = false;
+    await close(tester);
+  });
 
   testWidgets('one start, warm-up, sets, cool-down and one result', (tester) async {
     history();
