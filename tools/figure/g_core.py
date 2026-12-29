@@ -3,6 +3,9 @@ from kit_gc import *
 def plate_(c,ax,r=1.25,th=.34): ax=nrm(ax); return [cyl(np.asarray(c)-ax*th/2,np.asarray(c)+ax*th/2,r,36),cyl(np.asarray(c)-ax*(th/2+.06),np.asarray(c)+ax*(th/2+.06),r*.22,20)]
 
 # ---------- lying on the back: head to the right of the picture
+def soft_(a):
+    """0 to 1 and back with a gentle start and a short stop at the end"""
+    x=min(1.,max(0.,a)*1.18); return x*x*(3-2*x)
 class Sup(Kit):
     work=('abs',); cam=(68,27,(0,-5.4,0),14.0,1120,720); arrow=None
     def base(s,p,a=0,y=None):
@@ -74,7 +77,7 @@ class HeelTap(Sup):
 class DeadBug(Sup):
     cyclic=True; cam=(64,28,(0,-4.0,0),15.6,1080,720)
     def pose(s,t):
-        p={'neck':6}; s.base(p); a=np.sin(2*np.pi*t); ua_=max(0,a)**.7; ub=max(0,-a)**.7
+        p={'neck':6}; s.base(p); a=np.sin(2*np.pi*t); ua_=soft_(a); ub=soft_(-a)
         for d,q in SIDES:
             u=ua_ if q>0 else ub  # left leg with right arm
             s.legs(p,d,ang(90,13,u),ang(90,4,u))
@@ -175,10 +178,10 @@ class BirdDog(Kit):
     def pose(s,t):
         p={}; o=fours(s,p); a=np.sin(2*np.pi*t)
         for d,q in SIDES:
-            u=max(0,q*a)**.6  # left leg
+            u=soft_(q*a)  # left leg
             if u>0:
                 td=nrm(mix([q*.03,-1,0],[0,.04,-1],u)); sd=nrm(mix([0,-.03,-1],[0,.03,-1],u)); s.leg2(p,d,td,sd,toe=[0,-1,0]); p['footR'+d]=rot(X,ang(160,100,u))
-            v=max(0,-q*a)**.6  # opposite arm
+            v=soft_(-q*a)  # opposite arm
             if v>0:
                 S=o[d]; W0=p['hand'+d]; W1=S+nrm(np.array([q*.02,.06,1]))*(s.ua+s.fa)*.985; W=mix(W0,W1,v)+Y*np.sin(np.pi*v)*.3; fd=nrm(mix(Z,[0,.02,1],v)); pn=nrm(mix(-Y,[-q,0,0],v)); s.reach(p,d,W,mix(nrm([q*.3,0,-1]),nrm([q*.3,-1,-.5]),v),fd,pn)
         return p
@@ -204,7 +207,7 @@ class ShoulderTap(Kit,PushUp):
         for d,q in SIDES: p['foot'+d]=p['foot'+d]+X*q*.65*k
         o=s.probe(p)
         for d,q in SIDES:
-            u=max(0,q*a)**.55
+            u=soft_(q*a)
             if u<=0: continue
             T=o['.R' if d=='.L' else '.L']; W0=p['hand'+d].copy(); W1=T+np.array([q*1.0*k,-.35,.95*k]); W=mix(W0,W1,u)+Z*np.sin(np.pi*u)*.5
             fd0,pn0=p['grip'+d]; s.reach(p,d,W,mix(nrm(p['elbow'+d]),nrm([q*1,-.5,-.3]),u),nrm(mix(fd0,[-q,.35,-.2],u)),nrm(mix(pn0,[0,0,-1],u)))

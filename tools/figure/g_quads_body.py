@@ -1,6 +1,7 @@
 from props import *
 from g_quads_barbell import look_, hang, dbs, seatbench, foot_on_ball, SplitBase
 # ---------- helpers
+def turn_(a,b,u): return float(np.tan(ang(np.arctan(a),np.arctan(b),u)))  # the arm turns at an even speed
 def reach(s,p,drop=-.04,inw=.06,sides=('.L','.R')):
     """arms straight out in front for balance"""
     R=p.get('rootR',np.eye(3)); rt=p.get('root',s.root); p.setdefault('clav',(0,6))
@@ -28,7 +29,7 @@ class AirSquat(Ex):
         k=s.k; p['rootR']=rot(X,ang(2,s.lean,t)); p['neck']=ang(0,-24,t); s.stand(p,s.w,0,s.out)
         hz=ang(0,-s.back*k,t); top=np.sqrt(max(1,((s.leg+s.shin)*.985)**2-(s.w-s.hip[0])**2)); hy=s.ank+ang(top,s.shin*s.deep,t); p['root']=rootat(s,hy,hz)
     def pose(s,t):
-        p={}; s.legs(p,t); reach(s,p,ang(-4.5,-.02,min(1,t*1.6))); return p
+        p={}; s.legs(p,t); reach(s,p,turn_(-4.5,-.02,min(1,t*1.2))); return p
     def props(s,f): return []
 class Narrow(AirSquat): w=.55; out=3; cam=(36,10,(0,-.4,.8),20.0,860,720); arrow=(('hip',),(-250,10),0); lean=44
 class Deep(AirSquat):
@@ -125,7 +126,7 @@ class Pistol(Ex):
         a=np.radians(ang(a0,a1,min(1,t*1.3))); H=p['root']+np.array([-s.hip[0],-(s.root[1]-s.hip[1]),0]); L=(s.leg+s.shin)*.992
         p['foot.R']=H+np.array([-.25,-np.cos(a)*L,np.sin(a)*L]); p['footR.R']=rot(X,-np.degrees(a)*.7); p['knee.R']=np.array([0,np.sin(a),np.cos(a)])
     def pose(s,t):
-        p={}; s.stance(p,t); s.freeleg(p,t); reach(s,p,ang(-3.0,.14,min(1,t*1.5))); return p
+        p={}; s.stance(p,t); s.freeleg(p,t); reach(s,p,turn_(-3.0,.14,min(1,t*1.2))); return p
     def props(s,f): return []
 class Eccentric(Pistol):
     arrow=(('hip',),(-200,0),1)

@@ -431,12 +431,18 @@ class Burpee(Seq):
     def frames(s):
         m=Moves(s,0); return [(0,m.stand()),(.04,m.stand()),(.12,m.squat()),(.18,m.hop()),(.26,m.plank()),(.36,m.plank(low=True)),(.46,m.plank()),(.53,m.hop()),(.60,m.squat()),(.68,m.crouch()),(.76,m.jump()),(.86,m.crouch(f=.78)),(.95,m.stand()),(1,m.stand())]
 class BroadJump(Seq):
-    work=('quads','chest','glutes'); cam=(82,8,(0,2.0,.4),25.0,1280,720); ts=(.12,.36,.68,.78,.9)
+    work=('quads','chest','glutes'); cam=(82,8,(0,.9,-2.2),21.5,1080,720); ts=(.12,.36,.68,.78,.9)
     def frames(s):
         k=s.k; m=Moves(s,-3.2*k); J=6.4*k
         mid_=m.jump(J/2,1.7); mid_[8]=22; mid_[11:14]+=V(0,-2.0,2.6)*k; mid_[20:23]=nrm(V(0,.5,1)); mid_[17:20]=V(.2,.2,1); mid_[6]-=.6*k
         cr=m.crouch(0,.62); cr[11:14]+=V(0,-2.5,-6.0)*k; cr[8]=45; cr[20:23]=nrm(V(0,-.7,-.7))
         return [(0,m.stand()),(.03,m.stand()),(.12,m.squat()),(.18,m.hop()),(.26,m.plank()),(.36,m.plank(low=True)),(.45,m.plank()),(.52,m.hop()),(.60,m.squat()),(.68,cr),(.78,mid_),(.88,m.crouch(J,.7)),(.97,m.stand(J)),(1,m.stand(J))]
+    def pose(s,t):
+        p=super().pose(t); J=6.4*s.k; x=min(1.,max(0.,(t-.69)/.19)); s.go=J*x*x*(3-2*x)
+        for q in [q for q in p if q=='root' or q in('hand.L','hand.R','foot.L','foot.R')]: p[q]=np.asarray(p[q],float)-V(0,0,s.go)
+        return p
+    def props(s,f):
+        import g_mobility_cardio as g; return list(super().props(f))+g.dashes(s,s.go,x=1.9*s.k,z0=-7.,z1=7.,gap=3.2*s.k)
 class BoxJump(Ex):
     work=('quads','glutes','calves'); cyclic=True; arrow=None; cam=(74,8,(0,1.6,2.0),24.4,860,720); ts=(.12,.27,.4,.55,.78)
     def pose(s,t):

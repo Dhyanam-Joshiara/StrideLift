@@ -419,9 +419,10 @@ class StairClimber(M):
         s.t=t; return p
     def props(s,f):
         fl=s.floor; k=s.k; o=[]; off=(2*s.t)%1; lo=fl+.45
-        for n in range(-1,4):
+        for n in range(-1,5):
             c=s.P1+s.step*(n-off); top=c[1]-.82; z=c[2]+.55
-            if top<lo+.25 or n-off>2.4: continue
+            if n-off>1.9: top=lo+(top-lo)*smo((2.95-(n-off))/1.05)  # a new step rises from the floor
+            if top<lo+.25: continue
             o+=[box([0,(top+lo)/2,z],[4.4,top-lo,s.step[2]])]
         for q in(1,-1):
             x=q*2.55*k; o+=[tb([x,s.ry-.35,-1.6*k],[x,s.ry+.45,3.2*k],.18),tb([x,s.ry+.45,3.2*k],[x,lo,4.3*k],.24)]
