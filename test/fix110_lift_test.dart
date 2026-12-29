@@ -60,6 +60,7 @@ Future<void> openApp(WidgetTester tester, {double w = 393, double h = 852, doubl
 
 Future<void> closeApp(WidgetTester tester) async {
   fit.resetAllData();
+  fit.warmUpOn = false;
   await tester.pumpWidget(const SizedBox());
   await tester.pump(const Duration(seconds: 20));
 }
@@ -72,6 +73,7 @@ void main() {
     await Store.instance.init();
     fit
       ..resetAllData()
+      ..warmUpOn = false
       ..onboarded = true
       ..setUnits('kg');
     setAppLanguage('en');

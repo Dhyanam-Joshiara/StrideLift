@@ -349,5 +349,6 @@ mixin RaceState on RunState, NextSetState, ReadyState {
     final ids = raceStrengthIds(session);
     final n = (session.parts.where((p) => p.work == RaceWork.strength).firstOrNull?.minutes ?? 30) < 30 ? 2 : 3;
     _beginSession([for (final id in ids) exerciseById(id)!], plan: {for (final id in ids) id: n});
+    dropFlow();
   }
 }

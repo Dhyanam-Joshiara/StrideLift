@@ -39,6 +39,7 @@ void main() {
     await Store.instance.init();
     ProgressReminder.instance.enabled = false;
     fit.resetAllData();
+    fit.warmUpOn = false;
     fit
       ..onboarded = true
       ..startCountdown = false

@@ -39,10 +39,18 @@ class LiveWorkout {
     final paused = fit.sessionPaused;
     final restEnd = paused ? null : s.restEndsAt;
     final resting = restEnd != null && s.restRemaining != null;
+    final run = s.run;
+    final move = run == null ? null : fit.exerciseById(run.move.id);
 
-    final name = ex == null ? 'StrideLift' : t.catalogName(ex.id, ex.name);
+    final name = run != null && move != null
+        ? t.catalogName(move.id, move.name)
+        : ex == null
+            ? 'StrideLift'
+            : t.catalogName(ex.id, ex.name);
     String detail;
-    if (paused) {
+    if (run != null && !paused) {
+      detail = '${run.warm ? t.lwWarm : t.intCool} · ${run.warm ? t.flowMove(run.at + 1, run.moves.length) : t.flowStretch(run.at + 1, run.moves.length)}';
+    } else if (paused) {
       detail = titleCase(t.paused);
     } else if (ex == null) {
       detail = '';
@@ -74,7 +82,9 @@ class LiveWorkout {
           if (paused)
             ('resume', '▶  ${t.liveResume}')
           else ...[
-            if (resting) ...[
+            if (run != null)
+              ('flownext', '${run.warm ? t.flowNextMove : t.flowNextStretch}  ›')
+            else if (resting) ...[
               ('add', '+15 s'),
               ('skip', '${t.liveSkipRest}  ›'),
             ] else if (pendingIdx >= 0)
@@ -88,7 +98,7 @@ class LiveWorkout {
 
     final key = [
       name, detail, index, total, resting ? restEnd.millisecondsSinceEpoch : 0, paused, position,
-      actions.length, finished.join(), _flashes, paused ? fit.sessionElapsed : 0,
+      actions.length, finished.join(), _flashes, paused ? fit.sessionElapsed : 0, run == null ? '' : '${run.warm} ${run.at}',
     ].join('|');
     if (!_live.changed(key)) return;
 
@@ -167,7 +177,10 @@ class LiveWorkout {
     final s = fit.session;
     if (s == null || s.complete) return;
     switch (id) {
+      case 'flownext':
+        fit.nextMove();
       case 'done':
+        if (s.run != null) return;
         final ex = fit.currentExercise;
         final pending = ex?.sets.indexWhere((st) => !st.done) ?? -1;
         if (pending >= 0) fit.toggleSet(s.currentIndex, pending);

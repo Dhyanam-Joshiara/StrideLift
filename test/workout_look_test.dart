@@ -39,6 +39,7 @@ void main() {
     await Store.instance.init();
     ProgressReminder.instance.enabled = false;
     fit.resetAllData();
+    fit.warmUpOn = false;
     fit
       ..onboarded = true
       ..startCountdown = false
@@ -147,6 +148,7 @@ void main() {
     });
 
     testWidgets('names warm-ups, sides and the end', (tester) async {
+      fit.coolDownOn = false;
       did(3, {bench: three(8, 60)});
       fit.autoAdvance = false;
       start([bench]);

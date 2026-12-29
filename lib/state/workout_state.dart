@@ -1166,10 +1166,19 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     }
     _tellBar(s);
     route = 'session';
+    onSessionBegun(s);
     persistNow();
     notifyListeners();
     if (countdownUntil == null) _sayNext();
   }
+
+  void onSessionBegun(WorkoutSession s) {}
+
+  void flowTick() {}
+
+  bool get coolOffered => false;
+
+  void showWorkoutEnd() {}
 
   void _tellBar(WorkoutSession s) {
     if (barTold || !newToTheBar) return;
@@ -1186,7 +1195,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       : null;
 
   void _sayNext() {
-    if (!voiceCoach || session == null || session!.manual || sessionPaused) return;
+    if (!voiceCoach || session == null || session!.manual || sessionPaused || session!.run != null) return;
     final next = voiceNext();
     if (next != null) VoiceCoach.say(next, voiceLocale);
   }
@@ -1309,6 +1318,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     _sessionTimer?.cancel();
     _runningSince = from ?? DateTime.now();
     _sessionTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      flowTick();
       clock.value++;
       _idleTick();
     });
@@ -2057,7 +2067,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       final live = session;
       if (live == null || live.complete || live.exercises.any((e) => e.hasUndone)) return;
       if (route != 'session') return;
-      finishSession();
+      coolOffered ? showWorkoutEnd() : finishSession();
     });
   }
 
@@ -3028,7 +3038,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       ..add(id);
     logDay = null;
     startSession();
+    dropFlow();
   }
+
+  void dropFlow() {}
 
   void addExerciseToSession(String id) {
     final s = session;
@@ -3204,7 +3217,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         ? _elapsedBefore
         : last == null
             ? sessionElapsed
-            : s.lastDoneElapsed! + _afterLast;
+            : s.lastDoneElapsed! + _tail(s);
     s.complete = true;
     s.clearRest();
     sessionLocked = false;
@@ -3219,7 +3232,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
               machine: e.machine.isEmpty ? null : e.machine, incline: lastIncline(e.id), bar: e.bare || bar <= 0 || doneSets.any((x) => x.weight < bar - kBarSlack) ? null : bar));
         }
       }
-      final entry = LoggedSession(s.loggedAt ?? last?.add(const Duration(seconds: _afterLast)) ?? DateTime.now(), s.summaryDuration ?? 0, logged, routineId: s.routineId, name: s.name, deload: s.deload);
+      final entry = LoggedSession(s.loggedAt ?? last?.add(Duration(seconds: _tail(s))) ?? DateTime.now(), s.summaryDuration ?? 0, logged, routineId: s.routineId, name: s.name, deload: s.deload, warm: s.warmDone, cool: s.coolDone);
       final rated = _checkInBefore;
       if (rated != null) {
         entry.sleep = rated.sleep;
@@ -3938,6 +3951,9 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       ..manual = _dayKey(ls.date) != todayDate()
       ..routineId = ls.routineId
       ..name = ls.name
+      ..flow = ls.warm != null || ls.cool != null
+      ..warmDone = ls.warm
+      ..coolDone = ls.cool
       ..exercises = ls.exercises
           .map((e) => SessionExercise(
               e.id,
@@ -3963,6 +3979,8 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   static const _afterLast = 60;
+
+  static int _tail(WorkoutSession s) => math.max(_afterLast, s.coolDone?.seconds ?? 0);
   static const forgotGap = 30 * 60;
 
   DateTime? get forgotEndAt {
@@ -3980,9 +3998,9 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final filed = _filed;
     final mark = s?.lastDoneElapsed;
     if (s == null || filed == null || mark == null || forgotEndAt == null) return;
-    final trimmed = mark + _afterLast;
+    final trimmed = mark + _tail(s);
     final was = filed.date;
-    final end = forgotEndAt!.add(const Duration(seconds: _afterLast));
+    final end = forgotEndAt!.add(Duration(seconds: _tail(s)));
     s.summaryDuration = trimmed;
     healthForget(filed);
     filed.date = end;

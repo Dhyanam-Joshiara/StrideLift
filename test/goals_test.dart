@@ -73,6 +73,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
     fit.resetAllData();
+    fit.warmUpOn = false;
     fit
       ..onboarded = true
       ..gamification = false
@@ -211,6 +212,7 @@ void main() {
       final raw = jsonDecode(jsonEncode(fit.toJson())) as Map<String, dynamic>;
       (raw['goals'] as Map)['old'] = {'t': 80};
       fit.resetAllData();
+      fit.warmUpOn = false;
       expect((fit.exerciseGoals.isEmpty, fit.runAim, fit.beatRun, fit.rivalPick), (true, null, true, 'last'));
       fit.applyBackup(raw);
       expect((fit.exerciseGoals[bench]!.target, fit.exerciseGoals[bench]!.reps), (60, 5));

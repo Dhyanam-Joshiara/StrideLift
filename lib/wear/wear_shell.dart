@@ -117,7 +117,7 @@ class _WearShellState extends State<WearShell> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  bool get _canDim => fit.isSessionActive && fit.keepScreenOn && !fit.sessionPaused;
+  bool get _canDim => fit.isSessionActive && fit.keepScreenOn && !fit.sessionPaused && fit.flowRun == null;
 
   void _onFit() {
     if (fit.restDoneTick != _restTick) {

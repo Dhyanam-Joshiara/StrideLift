@@ -94,3 +94,57 @@ List<MobilityMove> mobilityFor(
       MobilityMove(id, _sided.contains(id) ? _holdSec * 2 : (warm ? _warmSec : _holdSec), sides: _sided.contains(id)),
   ];
 }
+
+class FlowPartDone {
+  const FlowPartDone(this.moves, this.seconds);
+
+  final int moves;
+  final int seconds;
+
+  int get minutes => seconds <= 60 ? 1 : (seconds / 60).ceil();
+
+  List<int> toJson() => [moves, seconds];
+
+  static FlowPartDone? fromJson(Object? j) => j is List && j.length == 2 && j[0] is num && j[1] is num
+      ? FlowPartDone((j[0] as num).toInt().clamp(0, 99), (j[1] as num).toInt().clamp(0, 24 * 3600))
+      : null;
+}
+
+class MobilityRun {
+  MobilityRun(this.warm, this.moves, {this.at = 0, int? left, this.spent = 0}) : left = left ?? moves.first.seconds;
+
+  final bool warm;
+  final List<MobilityMove> moves;
+  int at;
+  int left;
+  int spent;
+
+  MobilityMove get move => moves[at];
+
+  bool get secondSide => move.sides && left <= move.seconds ~/ 2;
+
+  bool get last => at == moves.length - 1;
+
+  Map<String, dynamic> toJson() => {
+        'w': warm,
+        'm': [for (final m in moves) [m.id, m.seconds, if (m.sides) true]],
+        'i': at,
+        'l': left,
+        's': spent,
+      };
+
+  static MobilityRun? fromJson(Object? j) {
+    if (j is! Map || j['m'] is! List) return null;
+    final moves = [
+      for (final m in j['m'] as List)
+        if (m is List && m.length >= 2 && m[0] is String && m[1] is num)
+          MobilityMove(m[0] as String, (m[1] as num).toInt().clamp(1, 600), sides: m.length > 2 && m[2] == true),
+    ];
+    if (moves.isEmpty) return null;
+    final at = ((j['i'] as num?)?.toInt() ?? 0).clamp(0, moves.length - 1);
+    return MobilityRun(j['w'] == true, moves,
+        at: at,
+        left: ((j['l'] as num?)?.toInt() ?? moves[at].seconds).clamp(1, moves[at].seconds),
+        spent: (j['s'] as num?)?.toInt() ?? 0);
+  }
+}

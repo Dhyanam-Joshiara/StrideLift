@@ -19,6 +19,7 @@ void main() {
     ProgressReminder.instance.enabled = false;
     fit
       ..resetAllData()
+      ..warmUpOn = false
       ..onboarded = true
       ..setUnits('kg');
     setAppLanguage('en');

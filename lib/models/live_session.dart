@@ -1,3 +1,4 @@
+import 'mobility.dart';
 import 'workout.dart';
 
 class SessionSet {
@@ -139,6 +140,10 @@ class WorkoutSession {
   bool partsNo = false;
   String? barNote;
   final Set<String> hintsDone = {};
+  bool flow = false;
+  bool atEnd = false;
+  MobilityRun? run;
+  FlowPartDone? warmDone, coolDone;
   final Set<String> hintsUsed = {};
 
   int? get restRemaining {
@@ -181,6 +186,11 @@ class WorkoutSession {
         if (energy != null) 'en': energy,
         if (energySkipped) 'es': true,
         if (partsNo) 'pn': true,
+        if (flow) 'fl': true,
+        if (atEnd) 'ae': true,
+        if (run != null) 'mr': run!.toJson(),
+        if (warmDone != null) 'wu': warmDone!.toJson(),
+        if (coolDone != null) 'cd': coolDone!.toJson(),
         if (barNote != null) 'bn': barNote,
         if (hintsDone.isNotEmpty) 'hd': hintsDone.toList(),
         if (hintsUsed.isNotEmpty) 'hu': hintsUsed.toList(),
@@ -212,6 +222,11 @@ class WorkoutSession {
     ..energy = (j['en'] as num?)?.toInt().clamp(1, 5)
     ..energySkipped = j['es'] == true
     ..partsNo = j['pn'] == true
+    ..flow = j['fl'] == true
+    ..atEnd = j['ae'] == true
+    ..run = MobilityRun.fromJson(j['mr'])
+    ..warmDone = FlowPartDone.fromJson(j['wu'])
+    ..coolDone = FlowPartDone.fromJson(j['cd'])
     ..barNote = j['bn'] as String?
     ..hintsDone.addAll(((j['hd'] as List?) ?? const []).whereType<String>())
     ..hintsUsed.addAll(((j['hu'] as List?) ?? const []).whereType<String>());
