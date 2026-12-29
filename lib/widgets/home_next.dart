@@ -48,13 +48,13 @@ List<NextThing> homeNext(DateTime now) {
     open: {
       if (!_foodQuiet && meal != null && !fit.entriesOn(today).any((e) => e.meal == meal)) NextThing.food,
       if (!fit.waterSilent && fit.waterReminderOffered && goal > 0 && fit.waterOn(today) < goal) NextThing.water,
-      if (fit.sleepOn(today) == null) NextThing.sleep,
+      if (fit.sleepHoursOn(today) == null) NextThing.sleep,
       if (fit.moodOn(today) == null && !evening) NextThing.mood,
     },
     used: {
       if (fit.entriesOn(today).isNotEmpty || recent.any((d) => fit.entriesOn(d).isNotEmpty)) NextThing.food,
       if (fit.waterOn(today) > 0 || recent.any((d) => fit.waterOn(d) > 0)) NextThing.water,
-      if (recent.any((d) => fit.sleepOn(d) != null)) NextThing.sleep,
+      if (recent.any((d) => fit.sleepHoursOn(d) != null)) NextThing.sleep,
       if (recent.any((d) => fit.moodOn(d) != null)) NextThing.mood,
     },
   );

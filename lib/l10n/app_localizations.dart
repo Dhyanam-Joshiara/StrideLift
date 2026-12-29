@@ -41659,6 +41659,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What did you train?'**
   String get startMusclesPast;
+
+  /// No description provided for @sleepHcGot.
+  ///
+  /// In en, this message translates to:
+  /// **'Last night came from Health Connect, {from} to {to}.'**
+  String sleepHcGot(String from, String to);
+
+  /// No description provided for @sleepHcGotDay.
+  ///
+  /// In en, this message translates to:
+  /// **'From Health Connect, {from} to {to}.'**
+  String sleepHcGotDay(String from, String to);
+
+  /// No description provided for @sleepHcTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'You typed this night. Health Connect says {from} to {to}.'**
+  String sleepHcTyped(String from, String to);
+
+  /// No description provided for @sleepHcUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these times'**
+  String get sleepHcUse;
+
+  /// No description provided for @sleepHcNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Last night is not in Health Connect yet.'**
+  String get sleepHcNotYet;
+
+  /// No description provided for @sleepHcSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing from Health Connect since {date}.'**
+  String sleepHcSince(String date);
+
+  /// No description provided for @sleepHcNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect has shared no sleep yet.'**
+  String get sleepHcNothing;
+
+  /// No description provided for @sleepHcShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect has only {time} of short sleep for today, not a night.'**
+  String sleepHcShort(String time);
+
+  /// No description provided for @sleepHcNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'StrideLift is not allowed to read your sleep from Health Connect.'**
+  String get sleepHcNotAllowed;
+
+  /// No description provided for @sleepHcAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow sleep'**
+  String get sleepHcAllow;
+
+  /// No description provided for @sleepHcOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep from Health Connect is switched off.'**
+  String get sleepHcOff;
+
+  /// No description provided for @sleepHcOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on'**
+  String get sleepHcOn;
+
+  /// No description provided for @sleepHcFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect could not be read.'**
+  String get sleepHcFailed;
+
+  /// No description provided for @sleepHcCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get sleepHcCheck;
+
+  /// No description provided for @sleepHcChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get sleepHcChecking;
+
+  /// No description provided for @sleepHcSamsung.
+  ///
+  /// In en, this message translates to:
+  /// **'In Samsung Health: Settings, Health Connect, allow Sleep. Open Samsung Health once in the morning so that it syncs your watch.'**
+  String get sleepHcSamsung;
+
+  /// No description provided for @sleepHcOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app that records your sleep once, then check again.'**
+  String get sleepHcOther;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

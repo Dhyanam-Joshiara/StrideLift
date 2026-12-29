@@ -125,8 +125,10 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
   SleepGlance? get sleepSummary {
     final today = todayDate();
     final hours = [for (var i = 0; i < 7; i++) ?sleepHoursOn(shiftDays(today, -i))];
-    final from = shiftDays(today, -6);
-    return sleepGlance(hours: hours, beds: [for (final e in sleepLog) if (!e.day.isBefore(from) && !e.day.isAfter(today)) e.bed], goalMin: sleepGoalMin);
+    return sleepGlance(hours: hours, beds: [
+      for (var i = 6; i >= 0; i--)
+        ?(sleepOn(shiftDays(today, -i))?.bed ?? phoneNightTimes(shiftDays(today, -i))?.from),
+    ], goalMin: sleepGoalMin);
   }
 
   List<SleepEntry> clashesWith(DateTime bed, DateTime wake, {SleepEntry? except}) =>

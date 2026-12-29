@@ -84,6 +84,7 @@ import '../services/device_kind.dart';
 import '../services/exercise_match.dart';
 import '../services/food_library.dart';
 import '../services/health_metrics.dart';
+import '../services/host.dart';
 import '../services/health_steps.dart';
 import '../services/idle_check.dart';
 import '../services/local_store.dart';
@@ -1052,6 +1053,8 @@ class FitState extends FitCore
     loadHealth(null);
     circuits.clear();
     healthGranted = {};
+    healthChecked = false;
+    stopNightWatch();
     awards.clear();
     awardsSeen.clear();
     pendingAwards.clear();
@@ -1314,7 +1317,10 @@ class FitState extends FitCore
     loadSplit(map['split']);
     loadParts(map['parts']);
     loadSoreness(map['soreness']);
+    final shownHere = {...healthShown};
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
+    healthShown.addAll(shownHere);
+    if (healthShown.contains(HealthMetric.sleep)) sleepSwitchedOff = false;
     loadCircuits(map['circuits'] as List?);
     loadChallenges(map['challenges']);
     _seedCalculatorsFromProfile();
@@ -1328,6 +1334,7 @@ class FitState extends FitCore
     _refreshWidgets();
     refreshAwards(silent: true);
     notifyListeners();
+    refreshHealth();
   }
 
   void _loadAwards(Map<String, dynamic> map) {

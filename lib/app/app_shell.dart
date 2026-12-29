@@ -184,7 +184,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     }
     HealthSteps.listen(_showStepsInfo);
     fit.refreshSteps();
-    fit.refreshHealth();
+    fit.refreshHealthOnOpen();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       _resumeRecovery();
       final text = await IncomingShare.take();
@@ -603,6 +603,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         state == AppLifecycleState.detached) {
       fit.persistNow();
     }
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) fit.stopNightWatch();
     if (state == AppLifecycleState.paused) {
       Motivation.instance.sync();
       AutoBackup.instance.onLeave();
@@ -622,7 +623,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
       fit.syncRest();
       fit.refreshWidgets();
       fit.refreshSteps();
-      fit.refreshHealth();
+      fit.refreshHealthOnOpen();
       Motivation.instance.sync();
     }
   }

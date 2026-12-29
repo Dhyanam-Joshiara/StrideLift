@@ -25084,4 +25084,66 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get startMusclesPast => 'What did you train?';
+
+  @override
+  String sleepHcGot(String from, String to) {
+    return 'Last night came from Health Connect, $from to $to.';
+  }
+
+  @override
+  String sleepHcGotDay(String from, String to) {
+    return 'From Health Connect, $from to $to.';
+  }
+
+  @override
+  String sleepHcTyped(String from, String to) {
+    return 'You typed this night. Health Connect says $from to $to.';
+  }
+
+  @override
+  String get sleepHcUse => 'Use these times';
+
+  @override
+  String get sleepHcNotYet => 'Last night is not in Health Connect yet.';
+
+  @override
+  String sleepHcSince(String date) {
+    return 'Nothing from Health Connect since $date.';
+  }
+
+  @override
+  String get sleepHcNothing => 'Health Connect has shared no sleep yet.';
+
+  @override
+  String sleepHcShort(String time) {
+    return 'Health Connect has only $time of short sleep for today, not a night.';
+  }
+
+  @override
+  String get sleepHcNotAllowed => 'StrideLift is not allowed to read your sleep from Health Connect.';
+
+  @override
+  String get sleepHcAllow => 'Allow sleep';
+
+  @override
+  String get sleepHcOff => 'Sleep from Health Connect is switched off.';
+
+  @override
+  String get sleepHcOn => 'Switch on';
+
+  @override
+  String get sleepHcFailed => 'Health Connect could not be read.';
+
+  @override
+  String get sleepHcCheck => 'Check again';
+
+  @override
+  String get sleepHcChecking => 'Checking…';
+
+  @override
+  String get sleepHcSamsung =>
+      'In Samsung Health: Settings, Health Connect, allow Sleep. Open Samsung Health once in the morning so that it syncs your watch.';
+
+  @override
+  String get sleepHcOther => 'Open the app that records your sleep once, then check again.';
 }

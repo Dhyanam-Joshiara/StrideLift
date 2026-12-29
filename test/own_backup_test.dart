@@ -127,7 +127,7 @@ final everything = <String, Object?>{
   'lifestyle': {'on': ['alcohol'], 'log': {'alcohol': {'2026-05-01': 1.5, '2026-05-02': 0}, 'weed': {'2026-05-01': true}}, 'aims': {'cigarettes': ['most', 5]}, 'home': false},
   'care': {'water': true, 'bed': true, 'bedAt': 1320, 'okKg': 60.0},
   'split': {'id': 'custom', 'w': {'2': {'m': ['chest']}}}, 'runPlan': {'id': 'plan', 'p': [[0, 300, 0, 0]], 'walk': true},
-  'running': {'shoes': [{'id': 's1', 'n': 'Blue', 'u': ['road'], 'm': true}]}, 'health': {'w': true, 'hr': true},
+  'running': {'shoes': [{'id': 's1', 'n': 'Blue', 'u': ['road'], 'm': true}]}, 'health': {'w': true, 'hr': true, 'slOff': true},
   'reportsOff': ['monthly'], 'parts': {'share': true, 'off': true},
   'soreness': {'a': [{'m': 'chest', 'at': '2026-05-02T09:00:00.000', 'v': 'sore', 'k': 1.2}], 'remind': true},
   'evening': {'remind': true, 'at': 1200, 'done': '2026-05-02'},

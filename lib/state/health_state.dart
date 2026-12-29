@@ -1,5 +1,7 @@
 part of 'fit_state.dart';
 
+enum SleepFeed { got, shortOnly, waiting, nothing, notAllowed, off, failed }
+
 mixin HealthState on FitCore, LibraryState {
   static const healthDays = 30;
 
@@ -10,6 +12,12 @@ mixin HealthState on FitCore, LibraryState {
   final Map<HealthMetric, Map<String, List<double>>> healthByDay = {};
   final Map<String, List<SleepSpan>> sleepSpans = {};
   Future<void>? _healthRunning;
+  bool _healthAgain = false;
+  bool healthChecked = false;
+  bool sleepSwitchedOff = false;
+  Timer? _nightTimer;
+  int _nightWatch = 0;
+  static const nightRetries = [Duration(seconds: 20), Duration(minutes: 1), Duration(minutes: 3)];
   bool hcWeights = false;
   bool hcHeart = false;
   bool hcWrite = false;
@@ -435,6 +443,7 @@ mixin HealthState on FitCore, LibraryState {
     sleepSpans
       ..clear()
       ..addAll(_spansFrom(j?['sl']));
+    sleepSwitchedOff = j?['slOff'] == true;
     healthByDay.clear();
     ((j?['days'] as Map?) ?? const {}).forEach((k, v) {
       final m = byName[k];
@@ -476,6 +485,7 @@ mixin HealthState on FitCore, LibraryState {
             for (final e in sleepSpans.entries)
               e.key: [for (final s in e.value) ...[s.from.millisecondsSinceEpoch ~/ 60000, s.to.difference(s.from).inMinutes]],
           },
+        if (sleepSwitchedOff) 'slOff': true,
         if (hcWeights) 'w': true,
         if (hcHeart) 'hr': true,
         if (hcWrite) 'wo': true,
@@ -521,23 +531,94 @@ mixin HealthState on FitCore, LibraryState {
   List<double?> healthSeries(HealthMetric m, int n) =>
       [for (final d in healthLastDays(n)) healthOnDay(m, d)?.first];
 
-  Future<void> refreshHealth() => _healthRunning ??= () async {
+  Future<void> refreshHealth() {
+    if (_healthRunning case final running?) {
+      _healthAgain = true;
+      return running;
+    }
+    return _healthRunning = () async {
+      do {
+        _healthAgain = false;
         await _syncHealth();
         await syncHealthExtras();
-      }()
-          .whenComplete(() => _healthRunning = null);
+      } while (_healthAgain);
+    }()
+        .whenComplete(() => _healthRunning = null);
+  }
+
+  Future<void> refreshHealthOnOpen() async {
+    stopNightWatch();
+    final watch = _nightWatch;
+    await refreshHealth();
+    _watchNight(watch, 0);
+  }
+
+  void stopNightWatch() {
+    _nightWatch++;
+    _nightTimer?.cancel();
+    _nightTimer = null;
+  }
+
+  void _watchNight(int watch, int tries) {
+    if (watch != _nightWatch || tries >= nightRetries.length) return;
+    if (!healthShown.contains(HealthMetric.sleep) || !healthGranted.contains(HealthMetric.sleep)) return;
+    if (phoneSleepOn(todayDate()).night.isNotEmpty) return;
+    _nightTimer = Timer(nightRetries[tries], () async {
+      await refreshHealth();
+      _watchNight(watch, tries + 1);
+    });
+  }
+
+  SleepFeed? get sleepFeed {
+    if (!onMobile) return null;
+    final phone = phoneSleepOn(todayDate());
+    if (phoneNightTimes(todayDate()) != null) return SleepFeed.got;
+    final allowed = healthGranted.contains(HealthMetric.sleep);
+    if (!healthShown.contains(HealthMetric.sleep)) return allowed && !sleepSwitchedOff ? SleepFeed.off : null;
+    if (!healthChecked) return null;
+    if (!allowed) return SleepFeed.notAllowed;
+    if (healthFailed.contains(HealthMetric.sleep)) return SleepFeed.failed;
+    if (phone.night.isEmpty && phone.naps.isNotEmpty) return SleepFeed.shortOnly;
+    return sleepSpans.isEmpty ? SleepFeed.nothing : SleepFeed.waiting;
+  }
+
+  SleepSpan? phoneNightTimes(DateTime day) {
+    final spans = sleepSpans[HealthMetrics.dayKey(day)];
+    if (spans == null) return null;
+    final night = phoneSleep(spans).night;
+    return night.isEmpty ? null : joinedSpan(night);
+  }
+
+  DateTime? get lastPhoneNight {
+    final days = [for (final k in sleepSpans.keys) DateTime.parse(k)]..sort();
+    return days.reversed.where((d) => phoneNightTimes(d) != null).firstOrNull;
+  }
+
+  Future<bool> allowSleep() async {
+    await HealthMetrics.request([HealthMetric.sleep]);
+    healthGranted = await HealthMetrics.granted();
+    final ok = healthGranted.contains(HealthMetric.sleep);
+    if (ok) await setHealthMetric(HealthMetric.sleep, true);
+    notifyListeners();
+    return ok;
+  }
 
   Future<void> _syncHealth() async {
-    if (healthShown.isEmpty) return;
     final granted = await HealthMetrics.granted();
-    var dirty = !setEquals(granted, healthGranted);
+    var dirty = !setEquals(granted, healthGranted) || !healthChecked;
     healthGranted = granted;
+    healthChecked = true;
+    if (healthShown.isEmpty) {
+      if (dirty && granted.isNotEmpty) notifyListeners();
+      return;
+    }
     final now = DateTime.now();
     final from = DateTime(now.year, now.month, now.day - healthDays + 1);
     final to = DateTime(now.year, now.month, now.day + 1);
     for (final m in _pickedMetrics) {
       if (!granted.contains(m)) continue;
       final rows = await HealthMetrics.read(m, from, to);
+      if (!healthShown.contains(m)) continue;
       if (rows == null) {
         dirty |= healthFailed.add(m);
         continue;
@@ -582,7 +663,9 @@ mixin HealthState on FitCore, LibraryState {
     }
     if (on) {
       healthShown.add(m);
+      if (m == HealthMetric.sleep) sleepSwitchedOff = false;
     } else {
+      if (m == HealthMetric.sleep) sleepSwitchedOff = true;
       healthShown.remove(m);
       healthByDay.remove(m);
       if (m == HealthMetric.sleep) sleepSpans.clear();
