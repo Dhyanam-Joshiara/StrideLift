@@ -100,21 +100,24 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     _forgetPicks();
     pickSeed.clear();
     sessionPicks.clear();
+    usual = usualWorkoutFor(selectedMuscles, day: logDay);
     if (first && logDay == null) {
       _firstWorkout();
+    } else if (usual != null && !preferSuggested) {
+      _seatUsual();
     } else {
       _suggest();
     }
     notifyListeners();
   }
 
-  bool get askTrained => trainStep == 'review' && timedPlan && logDay == null && asksTrained;
+  bool get askTrained => _musclePlan && logDay == null && asksTrained;
 
   void answerTrained(String answer) {
     if (!TrainingState.trainedAnswers.contains(answer)) return;
     trained = answer;
     _persist();
-    if (timedPlan) _review(first: firstWorkoutDue);
+    if (_musclePlan) _review(first: firstWorkoutDue);
     notifyListeners();
   }
 
@@ -184,7 +187,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final extras = allExercises.where((e) => sessionPicks.contains(e.id) && !baseIds.contains(e.id));
     final all = [...base, ...extras];
     return [
-      if (pickPlans.isEmpty) ...all.where((e) => pickSeed.contains(e.id)) else for (final id in pickSeed) ?exerciseById(id),
+      if (pickPlans.isEmpty && usualSets.isEmpty) ...all.where((e) => pickSeed.contains(e.id)) else for (final id in pickSeed) ?exerciseById(id),
       ...all.where((e) => !pickSeed.contains(e.id)),
     ];
   }
@@ -202,7 +205,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   List<Exercise> trainSearchResults(String query) {
     if (query.trim().isEmpty) return const [];
-    return allExercises.where((e) => !isArchived(e.id)).where(exerciseSearch(query)).take(40).toList();
+    return doneFirst(allExercises.where((e) => !isArchived(e.id)).where(exerciseSearch(query))).take(40).toList();
   }
 
   static const _pickTarget = 6;
@@ -210,9 +213,61 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   void _suggest({Set<String>? shuffleAway}) {
     final own = sessionPicks.where((id) => !pickSeed.contains(id)).toList();
     final ids = buildPicks(selectedMuscles, getFilteredExercises(selectedMuscles), day: logDay, shuffleAway: shuffleAway);
+    pickMode = 'suggested';
     _seat(ids);
     sessionPicks.addAll(own);
   }
+
+  void _seatUsual() {
+    final own = [for (final id in sessionPicks) if (!pickSeed.contains(id)) id];
+    pickPlans.clear();
+    usualSets
+      ..clear()
+      ..addAll(usual!.sets);
+    tiredMuscles = const [];
+    allTired = false;
+    final next = [
+      if (logDay == null)
+        for (final n in nextPartsFor(selectedMuscles))
+          if (exerciseById(n.id) case final e?)
+            if (!usualSets.containsKey(e.id) && fitsHere(e) && !isArchived(e.id)) e,
+    ].firstOrNull;
+    if (next != null) pickPlans[next.id] = _starterFor(next);
+    pickMode = 'usual';
+    _seat([...usualSets.keys, ?next?.id]);
+    sessionPicks.addAll(own);
+  }
+
+  void choosePicks(String mode) {
+    if (!_musclePlan || mode == pickMode) return;
+    if (mode == 'empty') {
+      _forgetPicksKeepUsual();
+      pickMode = 'empty';
+      pickSeed.clear();
+      sessionPicks.clear();
+      notifyListeners();
+      return;
+    }
+    if (mode == 'usual' && usual == null) return;
+    preferSuggested = mode == 'suggested';
+    _persist();
+    final own = [for (final id in sessionPicks) if (!pickSeed.contains(id)) id];
+    _forgetPicksKeepUsual();
+    pickSeed.clear();
+    sessionPicks
+      ..clear()
+      ..addAll(own);
+    mode == 'usual' ? _seatUsual() : _suggest();
+    notifyListeners();
+  }
+
+  void _forgetPicksKeepUsual() {
+    final had = usual;
+    _forgetPicks();
+    usual = had;
+  }
+
+  bool get _musclePlan => trainKind == null && trainStep == 'review' && selectedMuscles.isNotEmpty;
 
   void _seat(List<String> ids) {
     pickSeed
@@ -223,7 +278,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       ..addAll(ids);
   }
 
-  bool get timedPlan => trainKind == null && trainStep == 'review' && selectedMuscles.isNotEmpty;
+  bool get timedPlan => _musclePlan && pickMode == 'suggested';
 
   void setPlanMinutes(int minutes) {
     if (!TrainingState.planChoices.contains(minutes) || minutes == planMinutes) return;
@@ -248,8 +303,14 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   bool swapPick(String id) {
     final seeds = pickSeed.toList();
     final at = seeds.indexOf(id);
+    final sets = usualSets[id];
+    if (sets != null) pickPlans[id] = (sets: sets, reps: 0, sec: null, rest: restFor(id));
     final to = _swapFor(id, seeds, sessionPicks, getFilteredExercises(selectedMuscles));
+    if (sets != null) pickPlans.remove(id);
     if (to == null) return false;
+    if (usualSets.remove(id) != null && lastSetsFor(to.id).any((l) => l.counts)) {
+      usualSets[to.id] = pickPlans.remove(to.id)!.sets;
+    }
     final picked = [for (final x in sessionPicks) if (x != id) x, to.id];
     seeds[at] = to.id;
     pickSeed
@@ -287,7 +348,11 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     if (kind != null) return startKindWorkout(kind);
     pickSeed.clear();
     sessionPicks.clear();
-    _suggest();
+    if (usual != null && !preferSuggested && kind == null) {
+      _seatUsual();
+    } else {
+      _suggest();
+    }
     notifyListeners();
   }
 
@@ -377,12 +442,16 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   void startSession() {
-    final seeded = pickPlans.isEmpty ? const <String>{} : {for (final id in pickSeed) if (sessionPicks.contains(id)) id};
+    final planned = pickPlans.isNotEmpty || usualSets.isNotEmpty;
+    final seeded = planned ? {for (final id in pickSeed) if (sessionPicks.contains(id)) id} : const <String>{};
     final exs = [
       for (final id in seeded) ?exerciseById(id),
-      ...allExercises.where((e) => sessionPicks.contains(e.id) && !seeded.contains(e.id)),
+      if (pickMode == 'suggested')
+        ...allExercises.where((e) => sessionPicks.contains(e.id) && !seeded.contains(e.id))
+      else
+        for (final id in sessionPicks) if (!seeded.contains(id)) ?exerciseById(id),
     ];
-    if (exs.isNotEmpty) _beginSession(exs, suggested: pickPlans.isNotEmpty, on: logDay);
+    if (exs.isNotEmpty) _beginSession(exs, suggested: planned, on: logDay);
   }
 
   List<SessionSet> _fromPlan(String id, List<PlannedSet> planned, [int nth = 0]) {
@@ -2919,11 +2988,23 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     notifyListeners();
   }
 
+  List<Exercise> doneForSession() {
+    final s = session;
+    if (s == null) return const [];
+    final muscles = {for (final e in s.exercises) e.primary};
+    final mine = [
+      for (final e in allExercises)
+        if (muscles.contains(e.primary) && didBefore(e.id) && !inSession(e.id) && !isArchived(e.id) && fitsHere(e)) e,
+    ];
+    return doneFirst(mine).take(8).toList();
+  }
+
   List<Exercise> sessionSuggestions() {
     final inSession = session?.exercises.map((e) => e.id).toSet() ?? <String>{};
-    final ids = <String>[];
+    final done = doneForSession();
+    final ids = <String>[for (final e in done) e.id];
     for (final e in allExercises) {
-      if (favorites[e.id] == true && !inSession.contains(e.id)) ids.add(e.id);
+      if (favorites[e.id] == true && !inSession.contains(e.id) && !ids.contains(e.id)) ids.add(e.id);
     }
     for (final s in sessions.reversed) {
       for (final e in s.exercises) {

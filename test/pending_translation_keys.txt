@@ -4282,3 +4282,9 @@ plateElse
 sleepAdded
 plateFastFoods
 fdBothToday
+usualMine
+usualSuggested
+usualFrom
+usualStartEmpty
+usualEmpty
+usualBefore

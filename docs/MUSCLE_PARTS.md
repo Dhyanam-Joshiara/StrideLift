@@ -67,6 +67,25 @@ You get one or two exercises that fit. **Swap** replaces one you have not starte
 
 The same line stands above the start button when you pick exercises yourself, and above the list in the routine editor. Your own routines are never changed without a tap.
 
+## Two exercises for the same part
+
+The second exercise of the day with the same main part gets an answer too, but only when another part of the **same muscle** has had nothing at all:
+
+> Two exercises for the upper chest today. The lower chest had none yet.
+
+All of this must be true:
+
+1. Two exercises of the day have this main part.
+2. Another part of the same muscle has not had a single set, not even as a helper. For the chest this also looks at the lower chest, which is otherwise only counted.
+3. That part had no exercise of its own in the last 7 days. In the routine editor: no other routine of the same plan has one.
+
+So a flat press with an incline press is quiet, two rows are quiet (the sides of the back helped), and two presses with a triceps pushdown never speak about another muscle. Neighbouring muscles still need three exercises.
+
+- **Swap**, **Add, keep all** and **Not now** work as above. It stands above the start button before the workout, in the routine editor, and during the workout once you open or add the second exercise.
+- **Not now** hides this part's two-exercise line for 28 days (in a routine: for that routine for good). The three-exercise rule is not affected by these 28 days.
+- It is quiet when tips are off or paused, in the first three workouts of someone who never trained, and it is never shown after the workout.
+- The workouts the app builds itself do not set it off. This is tested.
+
 ## When a part is missing with fewer exercises
 
 All of this must be true:

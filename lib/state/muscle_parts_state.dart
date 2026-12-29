@@ -9,6 +9,7 @@ mixin MusclePartsState on FitCore, StatsState {
   static const quietAfter = 3;
   static const quietDays = 14;
   static const againDays = 2;
+  static const pairQuietDays = 28;
 
   bool shareByMuscle = false;
   bool partHints = true;
@@ -17,6 +18,7 @@ mixin MusclePartsState on FitCore, StatsState {
   DateTime? _hushDay;
   final Set<MusclePart> _hushed = {};
   final Set<String> _planHush = {};
+  final Map<MusclePart, DateTime> _pairNo = {};
   final List<NextPart> nextParts = [];
   final Map<String, PartShares> _shares = {};
 
@@ -35,6 +37,7 @@ mixin MusclePartsState on FitCore, StatsState {
     _hushDay = null;
     _hushed.clear();
     _planHush.clear();
+    _pairNo.clear();
     _persist();
     notifyListeners();
   }
@@ -46,6 +49,7 @@ mixin MusclePartsState on FitCore, StatsState {
 
   void _partRefused(PartOffer? offer) {
     _hushRepeat(offer);
+    if (offer?.repeat case final r? when r.count < kPartRepeats) _pairNo[r.part] = shiftDays(todayDate(), pairQuietDays);
     if (!partsQuiet) _partNo++;
     if (!partsQuiet && _partNo < quietAfter) return;
     _partNo = 0;
@@ -60,6 +64,9 @@ mixin MusclePartsState on FitCore, StatsState {
     _hushDay = today;
     _hushed.add(r.part);
   }
+
+  bool _pairQuiet(PartRepeat r) =>
+      r.count < kPartRepeats && (partsQuiet || (_pairNo[r.part]?.isAfter(todayDate()) ?? false));
 
   bool _repeatQuiet(PartRepeat r) {
     if (!partHints || (_hushDay == todayDate() && _hushed.contains(r.part))) return true;
@@ -159,6 +166,8 @@ mixin MusclePartsState on FitCore, StatsState {
         'hushed': [for (final p in _hushed) p.name],
       },
       if (_planHush.isNotEmpty) 'plans': _planHush.toList(),
+      if (_pairNo.isNotEmpty)
+        'two': {for (final e in _pairNo.entries) e.key.name: e.value.toIso8601String().substring(0, 10)},
       if (nextParts.isNotEmpty)
         'next': [
           for (final n in nextParts) {'id': n.id, 'p': n.part.name, 'at': n.at.toIso8601String().substring(0, 10)},
@@ -180,6 +189,14 @@ mixin MusclePartsState on FitCore, StatsState {
     _planHush
       ..clear()
       ..addAll([if (map['plans'] case final List l) ...l.whereType<String>()]);
+    _pairNo.clear();
+    if (map['two'] case final Map two) {
+      for (final MapEntry(:key, :value) in two.entries) {
+        final part = MusclePart.byName(key);
+        final until = DateTime.tryParse('$value');
+        if (part != null && until != null) _pairNo[part] = until;
+      }
+    }
     nextParts.clear();
     if (map['next'] case final List list) {
       for (final n in list.whereType<Map>()) {
@@ -300,7 +317,13 @@ mixin PartHintState on MusclePartsState, PlacesState, TrainingState, WorkoutStat
   bool _planned(String id) => [for (var d = 1; d <= 7; d++) d].any((d) => plannedOn(d, id));
 
   PartOffer? _repeatOffer(List<PartWork> work,
-      {required Iterable<String> here, required int? Function(PartRepeat) swapAt, Routine? routine, bool general = false, int left = 60}) {
+      {required Iterable<String> here,
+      required int? Function(PartRepeat) swapAt,
+      Routine? routine,
+      bool general = false,
+      bool pairs = true,
+      bool Function(PartRepeat)? pairNow,
+      int left = 60}) {
     final before = general ? null : _partsBefore;
     final repeats = partRepeats(
       work,
@@ -308,9 +331,11 @@ mixin PartHintState on MusclePartsState, PlacesState, TrainingState, WorkoutStat
       mainLately: before == null ? const {} : before.last.keys.toSet(),
       otherDay: _splitElsewhere,
       elsewhere: (p) => _otherRoutineHas(p, routine),
+      pairs: pairs && !firstWorkoutDue,
     );
     for (final r in repeats) {
       if (!r.ids.any(here.contains) || (general ? partsQuiet || _planHush.contains('${routine?.id}|${r.part.name}') : _repeatQuiet(r))) continue;
+      if (!general && _pairQuiet(r) || r.count < kPartRepeats && pairNow != null && !pairNow(r)) continue;
       final picks = partChoices(r.missing, skip: {...here}, beside: here);
       if (picks.isEmpty) continue;
       final sets = left >= 6 ? 3 : 2;
@@ -330,12 +355,14 @@ mixin PartHintState on MusclePartsState, PlacesState, TrainingState, WorkoutStat
   int _partMinutes(Exercise e, int sets) =>
       math.max(1, (exerciseSeconds(e.id, _openingSets(e.id, count: sets), restFor(e.id)) / 60).round());
 
-  PartOffer? _sessionRepeat({bool swaps = true}) {
+  PartOffer? _sessionRepeat({bool swaps = true, bool pairs = true, bool Function(PartRepeat)? pairNow}) {
     final s = session!;
     return _repeatOffer(
       [..._filedToday(except: s.complete ? filedSession : null), ..._workNow(planned: !s.complete)],
       here: [for (final e in s.exercises) e.id],
       routine: sessionRoutine,
+      pairs: pairs,
+      pairNow: pairNow,
       left: s.complete ? 60 : _minutesLeft,
       swapAt: (r) {
         if (!swaps) return null;
@@ -350,7 +377,7 @@ mixin PartHintState on MusclePartsState, PlacesState, TrainingState, WorkoutStat
     if (!_previewing) return null;
     final picks = sessionPicks.toList();
     return _repeatOffer(
-      [..._filedToday(), for (final id in picks) ?partWork(id, pickPlans[id]?.sets ?? 3)],
+      [..._filedToday(), for (final id in picks) ?partWork(id, usualSets[id] ?? pickPlans[id]?.sets ?? 3)],
       here: picks,
       swapAt: (r) => picks.lastIndexWhere((id) => mainPart(partWork(id, 1)?.shares ?? const {}) == r.part),
     );
@@ -363,6 +390,7 @@ mixin PartHintState on MusclePartsState, PlacesState, TrainingState, WorkoutStat
       here: [for (final s in slots) s.ex.id],
       routine: r,
       general: true,
+      pairNow: (x) => !_otherRoutineHas(x.missing, r),
       swapAt: (x) => slots.lastIndexWhere((s) => mainPart(partWork(s.ex.id, 1)?.shares ?? const {}) == x.part),
     );
   }
@@ -371,9 +399,12 @@ mixin PartHintState on MusclePartsState, PlacesState, TrainingState, WorkoutStat
     final picks = sessionPicks.toList();
     final from = add ? null : picks.elementAtOrNull(offer.swapAt ?? 9999);
     final had = from == null ? null : pickPlans.remove(from);
-    if (pickPlans.isNotEmpty || had != null) {
+    final kept = from == null ? null : usualSets.remove(from);
+    if (kept != null && lastSetsFor(e.id).any((l) => l.counts)) {
+      usualSets[e.id] = kept;
+    } else if (pickPlans.isNotEmpty || had != null || kept != null) {
       final plan = _starterFor(e);
-      pickPlans[e.id] = (sets: had?.sets ?? plan.sets, reps: plan.reps, sec: plan.sec, rest: plan.rest);
+      pickPlans[e.id] = (sets: had?.sets ?? kept ?? plan.sets, reps: plan.reps, sec: plan.sec, rest: plan.rest);
     }
     List<String> put(Iterable<String> list) =>
         from == null || !list.contains(from) ? [...list, e.id] : [for (final id in list) id == from ? e.id : id];
@@ -424,7 +455,9 @@ mixin PartHintState on MusclePartsState, PlacesState, TrainingState, WorkoutStat
   PartOffer? get partOffer {
     final s = session;
     if (!_partsOpen || s!.complete || s.exercises.isEmpty || sessionLocked || idleAsking || leftoverAsk.isNotEmpty) return null;
-    if (_sessionRepeat() case final offer?) return offer;
+    final open = s.exercises.elementAtOrNull(s.currentIndex);
+    bool second(PartRepeat r) => open != null && open.hasUndone && r.ids.skip(1).contains(open.id);
+    if (_sessionRepeat(pairNow: second) case final offer?) return offer;
     if (!_partsSpeak || broughtPart != null) return null;
     final here = s.currentIndex.clamp(0, s.exercises.length - 1);
     final started = s.exercises.any((e) => e.sets.any((x) => x.done));
@@ -482,7 +515,7 @@ mixin PartHintState on MusclePartsState, PlacesState, TrainingState, WorkoutStat
     final s = session;
     if (!_partsOpen || !s!.complete || filedSession == null) return null;
     if (summaryLevelUp != null || sessionExtras.isNotEmpty || forgotEndAt != null) return null;
-    final offer = (_partsSpeak ? _offer(planned: false, except: filedSession) : null) ?? _sessionRepeat(swaps: false);
+    final offer = (_partsSpeak ? _offer(planned: false, except: filedSession) : null) ?? _sessionRepeat(swaps: false, pairs: false);
     if (offer == null || nextParts.any((n) => n.part == offer.gap.missing)) return null;
     return offer;
   }

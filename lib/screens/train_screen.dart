@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -7,6 +8,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
+import '../models/split.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -16,6 +18,7 @@ import '../widgets/exercise_preview.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/part_hints.dart';
+import '../widgets/split_names.dart';
 import '../theme/ground_tone.dart';
 import '../widgets/lift_done.dart' show WorkedBody;
 import '../widgets/look/ground.dart';
@@ -35,6 +38,7 @@ class _TrainScreenState extends State<TrainScreen> {
   String _q = '';
   String? _gear;
   String? _muscle;
+  final FocusNode _searchFocus = FocusNode();
 
   void _clearSearch() {
     _searchCtrl.clear();
@@ -44,6 +48,7 @@ class _TrainScreenState extends State<TrainScreen> {
   @override
   void dispose() {
     _searchCtrl.dispose();
+    _searchFocus.dispose();
     super.dispose();
   }
 
@@ -288,6 +293,8 @@ class _TrainScreenState extends State<TrainScreen> {
 
   Widget _review(BuildContext context, GymColors gc) {
     final searching = _q.trim().isNotEmpty;
+    final planning = fit.trainKind == null && fit.selectedMuscles.isNotEmpty;
+    final mine = planning && fit.pickMode == 'usual';
 
     final all = searching ? fit.trainSearchResults(_q) : fit.reviewExercises();
     final focus = searching || fit.trainKind != null ? const <String>[] : fit.selectedMuscles;
@@ -295,77 +302,97 @@ class _TrainScreenState extends State<TrainScreen> {
     final musclesHere = focus.length > 1 ? [for (final m in focus) if (all.any((e) => hits(e, m))) m] : const <String>[];
     final muscle = musclesHere.contains(_muscle) ? _muscle : null;
     final targets = muscle == null ? focus : [muscle];
-    final mine = muscle == null ? all : all.where((e) => hits(e, muscle)).toList();
+    final here = muscle == null ? all : all.where((e) => hits(e, muscle)).toList();
     final gearHere = <String>[
       for (final e in kFilterEquipment)
-        if (mine.any((x) => x.equipment == e)) e,
+        if (here.any((x) => x.equipment == e)) e,
     ];
     final gear = gearHere.contains(_gear) ? _gear : null;
-    final exercises = gear == null ? mine : mine.where((e) => e.equipment == gear).toList();
+    bool geared(Exercise e) => gear == null || e.equipment == gear;
+    final exercises = here.where(geared).toList();
     bool side(Exercise e) => !targets.contains(e.primary) && e.secondary.any(targets.contains);
-    final seeded = searching ? const <Exercise>[] : exercises.where((e) => fit.pickSeed.contains(e.id)).toList();
+    final seeded = searching ? const <Exercise>[] : (mine ? all : exercises).where((e) => fit.pickSeed.contains(e.id)).toList();
     final rest = searching ? exercises : exercises.where((e) => !fit.pickSeed.contains(e.id)).toList();
-    final others = rest.where((e) => !side(e)).toList();
-    final secondary = rest.where(side).toList();
+    final plain = rest.where((e) => !side(e)).toList();
+    final before = planning && !searching ? fit.doneFirst(plain).where((e) => fit.didBefore(e.id)).toList() : const <Exercise>[];
+    final others = plain.where((e) => !before.contains(e)).toList();
+    final secondary = planning && !searching ? fit.doneFirst(rest.where(side)) : rest.where(side).toList();
+    final filters = <Widget>[
+      if (musclesHere.length > 1) ...[
+        SingleChildScrollView(
+          key: const PageStorageKey('h-train_screen-muscles'),
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(children: [
+            for (final m in musclesHere)
+              _gearChip(gc, t.muscle(m), muscle == m, () => _muscle = muscle == m ? null : m),
+          ]),
+        ),
+        const SizedBox(height: 8),
+      ],
+      if (gearHere.length > 1) ...[
+        SingleChildScrollView(
+          key: const PageStorageKey('h-train_screen-232'),
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(children: [
+            _gearChip(gc, t.allExercisesShort, gear == null, () => _gear = null),
+            for (final e in gearHere) _gearChip(gc, t.equipment(e), gear == e, () => _gear = e),
+          ]),
+        ),
+        const SizedBox(height: 14),
+      ] else if (musclesHere.length > 1)
+        const SizedBox(height: 6),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (planning) ..._choice(gc),
         if (fit.timedPlan) ...[
           _timeRow(gc),
           const SizedBox(height: 12),
         ],
         _searchRow(context, gc),
         const SizedBox(height: 12),
-        if (musclesHere.length > 1) ...[
-          SingleChildScrollView(
-            key: const PageStorageKey('h-train_screen-muscles'),
-            scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
-            child: Row(children: [
-              for (final m in musclesHere)
-                _gearChip(gc, t.muscle(m), muscle == m, () => _muscle = muscle == m ? null : m),
-            ]),
-          ),
-          const SizedBox(height: 8),
-        ],
-        if (gearHere.length > 1) ...[
-          SingleChildScrollView(
-            key: const PageStorageKey('h-train_screen-232'),
-            scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
-            child: Row(children: [
-              _gearChip(gc, t.allExercisesShort, gear == null, () => _gear = null),
-              for (final e in gearHere) _gearChip(gc, t.equipment(e), gear == e, () => _gear = e),
-            ]),
-          ),
-          const SizedBox(height: 14),
-        ] else if (musclesHere.length > 1)
+        if (mine && !searching) ...[
+          for (final ex in seeded) ...[
+            _pickRow(context, gc, ex, swap: true),
+            const SizedBox(height: 10),
+          ],
           const SizedBox(height: 6),
-        if (!searching && all.isNotEmpty && (fit.trainKind != null || fit.selectedMuscles.isNotEmpty)) ...[
+        ],
+        ...filters,
+        if (!searching && all.isNotEmpty && (fit.trainKind != null || fit.timedPlan)) ...[
           Text(t.pickedHint(all.length),
               style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
           const SizedBox(height: 12),
         ],
-        if (exercises.isEmpty)
+        if (exercises.isEmpty && !(mine && seeded.isNotEmpty && !searching))
           _emptyReview(context, gc, searching)
         else ...[
-          if (seeded.isNotEmpty) ...[
+          if (seeded.isNotEmpty && !mine) ...[
             if (fit.timedPlan) _suggestedHeader(gc) else _sectionLabel(gc, t.suggestedPicks),
             for (final ex in seeded) ...[
               _pickRow(context, gc, ex, swap: fit.timedPlan),
               const SizedBox(height: 10),
             ],
-            if (others.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              _sectionLabel(gc, t.moreOptions),
-            ],
+            if (before.isNotEmpty || others.isNotEmpty) const SizedBox(height: 10),
           ],
+          if (before.isNotEmpty) ...[
+            _sectionLabel(gc, t.usualBefore),
+            for (final ex in before) ...[
+              _pickRow(context, gc, ex),
+              const SizedBox(height: 10),
+            ],
+            if (others.isNotEmpty) const SizedBox(height: 10),
+          ],
+          if (others.isNotEmpty && (before.isNotEmpty || (seeded.isNotEmpty && !mine) || mine)) _sectionLabel(gc, t.moreOptions),
           for (final ex in others) ...[
             _pickRow(context, gc, ex),
             const SizedBox(height: 10),
           ],
           if (secondary.isNotEmpty) ...[
-            if (seeded.isNotEmpty || others.isNotEmpty) const SizedBox(height: 10),
+            if (seeded.isNotEmpty || before.isNotEmpty || others.isNotEmpty) const SizedBox(height: 10),
             _sectionLabel(gc, t.alsoWorksMuscles(targets.map(t.muscle).join(', '))),
             for (final ex in secondary) ...[
               _pickRow(context, gc, ex),
@@ -375,6 +402,50 @@ class _TrainScreenState extends State<TrainScreen> {
         ],
       ],
     );
+  }
+
+  String _muscleWords() {
+    final muscles = fit.selectedMuscles;
+    for (final e in kMuscleSets.entries) {
+      if (e.value.length > 2 && setEquals(e.value.toSet(), muscles.toSet())) return muscleSetName(e.key).toLowerCase();
+    }
+    final names = [for (final m in muscles) t.muscle(m).toLowerCase()];
+    return names.length < 2 ? names.join() : t.partAnd(names.take(names.length - 1).join(', '), names.last);
+  }
+
+  List<Widget> _choice(GymColors gc) {
+    final usual = fit.usual;
+    final mode = fit.pickMode;
+    final line = switch (mode) {
+      'usual' when usual != null => t.usualFrom(usual.days, _muscleWords()),
+      'empty' => t.usualEmpty,
+      _ => null,
+    };
+    return [
+      if (usual != null) ...[
+        SegToggle([
+          SegOption(t.usualMine, mode == 'usual', () => fit.choosePicks('usual')),
+          SegOption(t.usualSuggested, mode == 'suggested', () => fit.choosePicks('suggested')),
+        ], vPad: 13),
+        const SizedBox(height: 4),
+      ],
+      Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, children: [
+        if (line != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Text(line, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+          ),
+        if (mode != 'empty')
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: LinkButton(t.usualStartEmpty, size: 13, onTap: () {
+              fit.choosePicks('empty');
+              _searchFocus.requestFocus();
+            }),
+          ),
+      ]),
+      const SizedBox(height: 8),
+    ];
   }
 
   Widget _timeRow(GymColors gc) => Column(
@@ -511,6 +582,7 @@ class _TrainScreenState extends State<TrainScreen> {
               Expanded(
                 child: TextField(
                   controller: _searchCtrl,
+                  focusNode: _searchFocus,
                   onChanged: (v) => setState(() => _q = v),
                   style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text),
                   cursorColor: gc.accent,

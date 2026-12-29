@@ -200,7 +200,9 @@ void main() {
     ];
 
     List<PartWork> pick(List<String> muscles, int minutes) {
-      fit.planMinutes = minutes;
+      fit
+        ..preferSuggested = true
+        ..planMinutes = minutes;
       fit.selectedMuscles
         ..clear()
         ..addAll(muscles);

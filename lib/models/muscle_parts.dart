@@ -61,6 +61,7 @@ const double kPartDone = 1.5;
 const double kPartWeek = 2;
 const int kPartDays = 7;
 const int kPartRepeats = 3;
+const int kPartPair = 2;
 
 const _target = <String, MusclePart>{
   'muscle:pectoralis-major': MusclePart.chestMiddle,
@@ -405,20 +406,24 @@ List<PartRepeat> partRepeats(
   Set<MusclePart> mainLately = const {},
   bool Function(MusclePart part)? elsewhere,
   bool Function(MusclePart part)? otherDay,
+  bool pairs = false,
 }) {
   final hits = mainHits(today);
   final now = partSets(today);
   final mains = {for (final w in today) if (w.sets > 0) ...mainParts(w.shares)};
-  final often = [for (final e in hits.entries) if (e.value.length >= kPartRepeats) e]
+  final often = [for (final e in hits.entries) if (e.value.length >= (pairs ? kPartPair : kPartRepeats)) e]
     ..sort((a, b) => b.value.length.compareTo(a.value.length));
   final out = <PartRepeat>[];
   for (final MapEntry(key: part, value: ids) in often) {
     final found = <({MusclePart part, PartNeed need, int rank})>[];
+    final two = ids.length < kPartRepeats;
     for (final p in part.group.parts) {
-      if (!p.needed || p == part || (otherDay?.call(p) ?? false)) continue;
+      if (!(p.needed || two && p == MusclePart.chestLower) || p == part || (otherDay?.call(p) ?? false)) continue;
       final own = p.muscle == part.muscle;
       final sets = now[p] ?? 0;
-      if (sets < kPartDone) {
+      if (two) {
+        if (own && sets == 0 && !mainLately.contains(p)) found.add((part: p, need: PartNeed.none, rank: p.needed ? 0 : 1));
+      } else if (sets < kPartDone) {
         if (!own && (sets + (week[p] ?? 0) >= kPartWeek || (elsewhere?.call(p) ?? false))) continue;
         found.add((part: p, need: sets > 0 ? PartNeed.little : PartNeed.none, rank: own ? 0 : 2));
       } else if (own && !mains.contains(p) && !mainLately.contains(p)) {
