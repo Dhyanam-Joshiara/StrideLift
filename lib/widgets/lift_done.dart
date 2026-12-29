@@ -315,7 +315,12 @@ class RecordRow extends StatelessWidget {
   final List<(LoggedExercise, LoggedSet)> records;
 
   static String words((LoggedExercise, LoggedSet) r) =>
-      '${t.catalogName(r.$1.id, r.$1.name)}, ${fit.loggedSetLabel(fit.bestPiece(r.$1.id, r.$2), id: r.$1.id, unit: true)}';
+      '${t.catalogName(r.$1.id, r.$1.name)}, ${amount(r)}';
+
+  static String amount((LoggedExercise, LoggedSet) r) {
+    final said = fit.loggedSetLabel(fit.bestPiece(r.$1.id, r.$2), id: r.$1.id, unit: true);
+    return r.$1.machine == null ? said : t.machineOn(said, fit.machineName(r.$1.machine));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -368,7 +373,7 @@ void _showRecords(BuildContext context, List<(LoggedExercise, LoggedSet)> record
           for (final r in records)
             OptionItem(t.catalogName(r.$1.id, r.$1.name),
                 icon: PhosphorIconsRegular.medal,
-                detail: fit.loggedSetLabel(fit.bestPiece(r.$1.id, r.$2), id: r.$1.id, unit: true), onTap: () {
+                detail: RecordRow.amount(r), onTap: () {
               final ex = fit.exerciseById(r.$1.id);
               if (ex != null) showExercisePreview(sheet, ex);
             }),

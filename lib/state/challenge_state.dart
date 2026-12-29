@@ -49,7 +49,7 @@ mixin ChallengeState on FitCore, SplitState, SettingsState, StatsState, StepsSta
     for (final s in [...sessions]..sort((a, b) => a.date.compareTo(b.date))) {
       for (final e in s.exercises) {
         final kind = kinds[e.id];
-        if (kind == null) continue;
+        if (kind == null || !baseEntry(e)) continue;
         var top = 0.0;
         for (final x in e.workingSets) {
           top = math.max(top, kind == PrKind.weight ? liftScore(e.id, x) : kind.score(x));

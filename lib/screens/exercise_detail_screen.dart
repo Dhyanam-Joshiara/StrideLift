@@ -18,6 +18,7 @@ import '../widgets/detailed_targets.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_history_sheet.dart';
+import '../widgets/machine_sheet.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/form_video.dart';
 import '../widgets/ruler_picker.dart';
@@ -75,7 +76,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final guess = pr != null && pr.kind == PrKind.weight && !fit.isAssisted(ex.id);
     final oneRm = fit.oneRmSeries(ex.id);
     final bestReps = fit.bestRepsSeries(ex.id);
-    final history = fit.exerciseHistory(ex.id);
+    final history = fit.allHistory(ex.id);
     final hasMedia = fit.hasCustomMedia(ex.id);
     final mode = fit.modeOf(ex.id);
     final custom = fit.isCustom(ex.id);
@@ -449,7 +450,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   Widget _phonePage(BuildContext context, GymColors gc, Exercise ex,
       {required bool archived, required bool custom, required bool fav, required List<Widget> tail, required List<Widget> historyPart}) {
     const tone = GroundTone.tartan;
-    final history = fit.exerciseHistory(ex.id);
+    final history = fit.allHistory(ex.id);
     final photo = fit.hasCustomMedia(ex.id);
     final big = lookBig(context);
     Widget gap(Widget child) => Padding(padding: const EdgeInsets.only(bottom: 12), child: child);
@@ -707,7 +708,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   List<Widget> _numbers(BuildContext context, GymColors gc, Exercise ex, int days) {
     final pr = fit.exerciseRecord(ex.id);
-    if (pr == null) return const [];
+    final elsewhere = [if (MachineRecords.others(ex.id).isNotEmpty) MachineRecords(ex)];
+    if (pr == null) return elsewhere;
     final guess = pr.kind == PrKind.weight && !fit.isAssisted(ex.id);
     final set = pr.kind == PrKind.weight ? fit.bestSet(ex.id) : null;
     final kind = pr.kind == PrKind.weight && fit.isAssisted(ex.id) ? PrKind.reps : pr.kind;
@@ -735,6 +737,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             for (final (i, tile) in tiles.indexed) ...[if (i > 0) const SizedBox(width: 10), Expanded(child: tile)],
           ]),
         ),
+      ...elsewhere,
     ];
   }
 
@@ -1107,6 +1110,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
+                  if (MachineTag.shows(e.id, e)) MachineTag(e.id, e),
                 ],
               ),
             ),
@@ -1135,6 +1139,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 const SizedBox(height: 3),
                 Text(_setsLine(e),
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
+                if (MachineTag.shows(e.id, e)) MachineTag(e.id, e),
               ],
             ),
           ),

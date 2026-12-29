@@ -98,6 +98,7 @@ final everything = <String, Object?>{
   'notes': [{'id': 'n1', 'x': '', 'd': '2026-05-01T00:00:00.000', 'k': 0, 't': 'Hello', 'c': '2026-05-01T10:00:00.000'}],
   'noteFolders': [{'id': 'f1', 'n': 'Gym', 'k': 2}],
   'places': [{'id': 'p1', 'n': 'Home', 'e': ['Dumbbell'], 'p': {'5.0': 2}, 'b': 10.0}], 'place': 'p1',
+  'machines': [{'id': 'm1', 'n': 'Tall tower', 'e': 'Cable', 'pl': 'p1', 'pu': 1}], 'usualPulleys': {'EIeI8Vf': 0},
   'passes': [{'id': 'g1', 'n': 'My gym', 'c': '12345', 'm': '77'}], 'lastPass': 'g1', 'quickPass': 'g1',
   'checkins': ['2026-05-01'], 'daysOff': {'2026-05-02': 'ill'},
   'routines': [{'id': 'r1', 'n': 'Push', 'ex': ['EIeI8Vf']}], 'weeklyPlan': {'1': 'r1'}, 'planExtras': {'2': ['r1']},

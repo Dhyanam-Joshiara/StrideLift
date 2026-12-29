@@ -13,6 +13,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'charts.dart';
 import 'glass.dart';
+import 'machine_sheet.dart';
 import 'ui_kit.dart';
 import 'workout/set_words.dart' show setNoteText;
 
@@ -39,10 +40,10 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
   static const _ranges = [30, 90, 365, 0];
 
   String get _id => widget.exerciseId;
-  late final _history = fit.exerciseHistory(_id);
-  late final bool _charted = fit.modeOf(_id).isEmpty && fit.exerciseTrend(_id).length > 1;
-  late final _ladder = fit.repRecords(_id);
-  late final _record = fit.exerciseRecord(_id);
+  List<({DateTime date, LoggedExercise ex})> get _history => fit.allHistory(_id);
+  bool get _charted => fit.modeOf(_id).isEmpty && fit.exerciseTrend(_id).length > 1;
+  List<({int reps, double kg, DateTime date})> get _ladder => fit.repRecords(_id);
+  PersonalRecord? get _record => fit.exerciseRecord(_id);
   late int _range = _pickRange();
   bool _relative = false;
   int _shown = _page;
@@ -76,7 +77,9 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
       .join(' · ');
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: fit, builder: (context, _) => _view(context));
+
+  Widget _view(BuildContext context) {
     final gc = context.gc;
     final ex = fit.exerciseById(_id);
     final rows = _history.take(_shown).toList();
@@ -97,7 +100,11 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                 style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
             if (_record != null) ...[
               const SizedBox(height: 16),
-              _records(gc, _record),
+              _records(gc, _record!),
+            ],
+            if (ex != null && MachineRecords.others(_id).isNotEmpty) ...[
+              const SizedBox(height: 12),
+              MachineRecords(ex),
             ],
             if (_charted) ...[
               const SizedBox(height: 18),
@@ -129,6 +136,7 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(_summary(rows[i].ex.sets),
                               style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+                          if (MachineTag.shows(_id, rows[i].ex)) MachineTag(_id, rows[i].ex),
                           for (var k = 0; k < rows[i].ex.sets.length; k++)
                             if (rows[i].ex.sets[k].note.isNotEmpty) ...[
                               const SizedBox(height: 3),

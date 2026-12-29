@@ -64,7 +64,7 @@ class SessionSet {
 
 class SessionExercise {
   SessionExercise(this.id, this.name, this.primary, this.sets,
-      {this.linkedNext = false, this.jumpNext = false, this.swappedFrom, this.slot, this.rest, this.bare = false});
+      {this.linkedNext = false, this.jumpNext = false, this.swappedFrom, this.slot, this.rest, this.bare = false, this.machine = ''});
   final String id;
   final String name;
   final String primary;
@@ -75,6 +75,7 @@ class SessionExercise {
   String? slot;
   final int? rest;
   bool bare;
+  String machine;
 
   String get routineSlot => slot ?? swappedFrom ?? id;
 
@@ -91,6 +92,7 @@ class SessionExercise {
         if (slot != null) 'sl': slot,
         if (rest != null) 'rh': rest,
         if (bare) 'nb': true,
+        if (machine.isNotEmpty) 'mc': machine,
       };
   factory SessionExercise.fromJson(Map<String, dynamic> j) => SessionExercise(
         j['id'] as String,
@@ -103,6 +105,7 @@ class SessionExercise {
         slot: j['sl'] as String?,
         rest: (j['rh'] as num?)?.toInt().clamp(0, 3600),
         bare: j['nb'] == true,
+        machine: j['mc'] is String ? j['mc'] as String : '',
       );
 }
 

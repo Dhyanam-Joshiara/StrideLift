@@ -246,13 +246,13 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   }
 
   bool _lately(String id) {
-    final h = exerciseHistory(id);
+    final h = allHistory(id);
     return h.isNotEmpty && daysBetween(dayOf(h.first.date), todayDate()) <= 2;
   }
 
   int _pickRank(Exercise e) {
     if (favorites[e.id] == true) return 0;
-    if (exerciseHistory(e.id).isNotEmpty) return 1;
+    if (allHistory(e.id).isNotEmpty) return 1;
     final staple = kStaples.indexOf(e.id);
     if (staple >= 0) return 2 + staple;
     return e.difficulty == 'Advanced' || kindOf(e) != 'strength' ? 9001 : 9000;
@@ -314,7 +314,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     return fits.reduce((a, b) => rank(b) < rank(a) ? b : a);
   }
 
-  bool _heavyBar(Exercise e) => e.equipment == 'Barbell' && favorites[e.id] != true && exerciseHistory(e.id).isEmpty;
+  bool _heavyBar(Exercise e) => e.equipment == 'Barbell' && favorites[e.id] != true && allHistory(e.id).isEmpty;
 
   List<Exercise> _withoutBar(List<Exercise> pool) {
     if (!newToTheBar) return pool;
@@ -347,7 +347,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     );
   }
 
-  DateTime? _doneLast(String id) => exerciseHistory(id).firstOrNull?.date;
+  DateTime? _doneLast(String id) => allHistory(id).firstOrNull?.date;
 
   List<Exercise> doneFirst(Iterable<Exercise> list) {
     final done = [for (final e in list) if (_doneLast(e.id) != null) e]
@@ -515,7 +515,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     if (!_beats(id, st, best)) return null;
     if ((st.km ?? 0) > 0) return RecordWord.farthest;
     final all = [
-      for (final x in [for (final h in exerciseHistory(id)) ...h.ex.workingSets, ...earlier.where((x) => x.counts)]) ...x.pieces,
+      for (final x in [for (final h in machineHistory(id, machineNow(id))) ...h.ex.workingSets, ...earlier.where((x) => x.counts)]) ...x.pieces,
     ];
     if (isAssisted(id)) {
       final least = all.where((x) => x.reps > 0).fold(double.infinity, (m, x) => math.min(m, x.weight));
@@ -540,7 +540,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
       if (x.counts) best = _raise(id, x, best);
     }
     if (st.weight > best.weight + 1e-9 || _beats(id, st, best)) return null;
-    final known = [for (final h in exerciseHistory(id)) ...h.ex.workingSets, ...earlier]
+    final known = [for (final h in machineHistory(id, machineNow(id))) ...h.ex.workingSets, ...earlier]
         .any((x) => x.counts && (x.weight - st.weight).abs() < 1e-6);
     if (!known) return null;
     for (var more = 1; more <= 2; more++) {

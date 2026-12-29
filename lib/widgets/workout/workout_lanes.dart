@@ -386,7 +386,9 @@ class _SetEditor extends StatelessWidget {
       if (st.kind != SetKind.normal) _line(gc, null, setKindLabel(st.kind), color: setKindColor(gc, st.kind)),
       if (st.half && !st.done) _line(gc, LookIcons.swap, t.lwHalf),
       if (st.goal != null && !st.done) _line(gc, LookIcons.target, t.lwGoal(st.goal!)),
-      if (word != null) _line(gc, LookIcons.medal, recordText(word, st.weakReps)),
+      if (word != null)
+        _line(gc, LookIcons.medal,
+            ex.machine.isEmpty ? recordText(word, st.weakReps) : t.machineOn(recordText(word, st.weakReps), fit.machineName(ex.machine))),
       if (more != null) _line(gc, LookIcons.medal, t.recClose(more)),
       if (note.isNotEmpty) _line(gc, LookIcons.journal, note, onTap: () => showSetSheet(context, exIdx, j)),
       if (prev != null)

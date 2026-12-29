@@ -176,8 +176,13 @@ abstract class FitCore extends ChangeNotifier {
 
   final Map<String, double> exerciseBar = {};
   final Map<String, List<double>> weightStacks = {};
+  final List<Machine> machines = [];
+  final Map<String, int> usualPulleys = {};
+
+  bool ownMachineNow(String id) => false;
 
   List<double>? stackFor(String id) {
+    if (ownMachineNow(id)) return null;
     final s = weightStacks[id];
     return s == null || s.isEmpty ? dumbbellStockFor(id) : s;
   }
