@@ -37760,6 +37760,228 @@ abstract class AppLocalizations {
   /// **'sport planned'**
   String get hmSportPlan;
 
+  /// No description provided for @hmGymOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {plan} gym'**
+  String hmGymOf(int done, int plan);
+
+  /// No description provided for @hmGymDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} gym'**
+  String hmGymDone(int done);
+
+  /// No description provided for @hmNamedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {plan} {name}'**
+  String hmNamedOf(int done, int plan, String name);
+
+  /// No description provided for @hmNamedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} {name}'**
+  String hmNamedCount(int done, String name);
+
+  /// No description provided for @hmOtherKind.
+  ///
+  /// In en, this message translates to:
+  /// **'other'**
+  String get hmOtherKind;
+
+  /// No description provided for @hmNamedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} done'**
+  String hmNamedDone(String name);
+
+  /// No description provided for @hmNamedPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} planned'**
+  String hmNamedPlan(String name);
+
+  /// No description provided for @hmNamedMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'planned {name} not done'**
+  String hmNamedMissed(String name);
+
+  /// No description provided for @machineUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual machine'**
+  String get machineUsual;
+
+  /// No description provided for @machineNumbered.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine {n}'**
+  String machineNumbered(int n);
+
+  /// No description provided for @machineNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used yet'**
+  String get machineNew;
+
+  /// No description provided for @machineEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String machineEdit(String name);
+
+  /// No description provided for @machineWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which machine?'**
+  String get machineWhich;
+
+  /// No description provided for @machineWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Each machine keeps its own weights and records.'**
+  String get machineWhy;
+
+  /// No description provided for @machineAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a machine'**
+  String get machineAdd;
+
+  /// No description provided for @machineNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the machine'**
+  String get machineNameLabel;
+
+  /// No description provided for @machineNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tall tower by the mirror'**
+  String get machineNameHint;
+
+  /// No description provided for @machinePulleyAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Does a wheel move with the weights when you pull?'**
+  String get machinePulleyAsk;
+
+  /// No description provided for @machinePulleyHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Count only the wheels that travel up and down with the weights, because wheels that stay in place only turn the rope.'**
+  String get machinePulleyHow;
+
+  /// No description provided for @machineUsualAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'And on your usual machine?'**
+  String get machineUsualAsk;
+
+  /// No description provided for @pulleyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None moves'**
+  String get pulleyNone;
+
+  /// No description provided for @pulleyOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One moves'**
+  String get pulleyOne;
+
+  /// No description provided for @pulleyTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Two move'**
+  String get pulleyTwo;
+
+  /// No description provided for @pulleyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know'**
+  String get pulleyUnknown;
+
+  /// No description provided for @machineEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {weight} here, an estimate from the wheels.'**
+  String machineEstimate(String weight);
+
+  /// No description provided for @machineUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Add and use'**
+  String get machineUse;
+
+  /// No description provided for @machineRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove machine'**
+  String get machineRemove;
+
+  /// No description provided for @machineRemoveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Its sets stay apart, under its name.'**
+  String get machineRemoveHint;
+
+  /// No description provided for @machineRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine removed'**
+  String get machineRemoved;
+
+  /// No description provided for @machineLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine: {name}'**
+  String machineLine(String name);
+
+  /// No description provided for @machineChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get machineChange;
+
+  /// No description provided for @machineAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Another machine today?'**
+  String get machineAnother;
+
+  /// No description provided for @machineNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Same machine'**
+  String get machineNotNow;
+
+  /// No description provided for @machineRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Other machines'**
+  String get machineRecords;
+
+  /// No description provided for @machineRecordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records and graphs above are from: {name}.'**
+  String machineRecordsHint(String name);
+
+  /// No description provided for @machineMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine'**
+  String get machineMenu;
+
+  /// No description provided for @machineOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} on {name}'**
+  String machineOn(String what, String name);
+
   /// No description provided for @hmNext.
   ///
   /// In en, this message translates to:

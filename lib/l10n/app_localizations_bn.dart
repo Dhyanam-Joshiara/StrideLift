@@ -22379,6 +22379,144 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hmSportPlan => 'sport planned';
 
   @override
+  String hmGymOf(int done, int plan) {
+    return '$done of $plan gym';
+  }
+
+  @override
+  String hmGymDone(int done) {
+    return '$done gym';
+  }
+
+  @override
+  String hmNamedOf(int done, int plan, String name) {
+    return '$done of $plan $name';
+  }
+
+  @override
+  String hmNamedCount(int done, String name) {
+    return '$done $name';
+  }
+
+  @override
+  String get hmOtherKind => 'other';
+
+  @override
+  String hmNamedDone(String name) {
+    return '$name done';
+  }
+
+  @override
+  String hmNamedPlan(String name) {
+    return '$name planned';
+  }
+
+  @override
+  String hmNamedMissed(String name) {
+    return 'planned $name not done';
+  }
+
+  @override
+  String get machineUsual => 'Usual machine';
+
+  @override
+  String machineNumbered(int n) {
+    return 'Machine $n';
+  }
+
+  @override
+  String get machineNew => 'Not used yet';
+
+  @override
+  String machineEdit(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get machineWhich => 'Which machine?';
+
+  @override
+  String get machineWhy => 'Each machine keeps its own weights and records.';
+
+  @override
+  String get machineAdd => 'Add a machine';
+
+  @override
+  String get machineNameLabel => 'Name of the machine';
+
+  @override
+  String get machineNameHint => 'Tall tower by the mirror';
+
+  @override
+  String get machinePulleyAsk => 'Does a wheel move with the weights when you pull?';
+
+  @override
+  String get machinePulleyHow =>
+      'Count only the wheels that travel up and down with the weights, because wheels that stay in place only turn the rope.';
+
+  @override
+  String get machineUsualAsk => 'And on your usual machine?';
+
+  @override
+  String get pulleyNone => 'None moves';
+
+  @override
+  String get pulleyOne => 'One moves';
+
+  @override
+  String get pulleyTwo => 'Two move';
+
+  @override
+  String get pulleyUnknown => 'I don\'t know';
+
+  @override
+  String machineEstimate(String weight) {
+    return 'About $weight here, an estimate from the wheels.';
+  }
+
+  @override
+  String get machineUse => 'Add and use';
+
+  @override
+  String get machineRemove => 'Remove machine';
+
+  @override
+  String get machineRemoveHint => 'Its sets stay apart, under its name.';
+
+  @override
+  String get machineRemoved => 'Machine removed';
+
+  @override
+  String machineLine(String name) {
+    return 'Machine: $name';
+  }
+
+  @override
+  String get machineChange => 'Change';
+
+  @override
+  String get machineAnother => 'Another machine today?';
+
+  @override
+  String get machineNotNow => 'Same machine';
+
+  @override
+  String get machineRecords => 'Other machines';
+
+  @override
+  String machineRecordsHint(String name) {
+    return 'Your records and graphs above are from: $name.';
+  }
+
+  @override
+  String get machineMenu => 'Machine';
+
+  @override
+  String machineOn(String what, String name) {
+    return '$what on $name';
+  }
+
+  @override
   String get hmNext => 'Next today';
 
   @override
