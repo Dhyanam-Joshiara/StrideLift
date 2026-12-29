@@ -75,15 +75,15 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 | # | Request | Cause found | Status |
 |---|---|---|---|
-| 1 | No map behind the path of a run or ride | The app never had a map, it only draws the path | Approved: OpenStreetMap, the app asks once before it loads a map |
-| 2 | "This week": one line for each kind of workout | All sports share one line | Approved: the gym and each sport of the week get a line, at most four |
-| 3 | Cable exercises are missing, for example the high to low chest press | Only 3 cable exercises for the chest | Being built |
-| 4 | Another cable machine shows other weights for the same exercise | The app keeps one history for each exercise | Approved: named machines, each with its own weights and records, and the pulleys that count |
-| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | Approved: keep the minimal line look, make it smooth and clear, man and woman. Five trial drawings first |
-| 6 | Sleep from Samsung Health no longer arrives by itself | Not certain yet. If nothing arrives the app does not say so | Being built: the app says what is missing |
-| 7 | Suggested exercises were not the usual ones | A planned muscle day is always filled with suggestions | Being built: usual workout first, suggestions by a button |
-| 8 | Warm-up, workout and cool-down should flow | They are three separate places | Approved: one start, then all three in a row. Pictures first |
-| 9 | Warn when two exercises train the same part | The warning came only at three | Being built: from two |
+| 1 | No map behind the path of a run or ride | The app never had a map, it only draws the path | Done, see [MAPS.md](MAPS.md). OpenStreetMap, asked once |
+| 2 | "This week": one line for each kind of workout | All sports share one line | Done: one line for the gym and one for each sport, at most four |
+| 3 | Cable exercises are missing, for example the high to low chest press | Only 3 cable exercises for the chest | Done: 26 exercises added |
+| 4 | Another cable machine shows other weights for the same exercise | The app keeps one history for each exercise | Done, see [MACHINES.md](MACHINES.md). Only wheels that move with the weights count |
+| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | The owner likes the trial. 57 exercises with a man and a woman are being computed, older drawings get one line width and steady feet |
+| 6 | Sleep from Samsung Health no longer arrives by itself | Not certain yet. If nothing arrives the app does not say so | Fixed: Home asked for a night the phone already had, and saving it replaced the phone. The app now says where a night came from or what is missing |
+| 7 | Suggested exercises were not the usual ones | A planned muscle day is always filled with suggestions | Done, see [USUAL_WORKOUT.md](USUAL_WORKOUT.md) |
+| 8 | Warm-up, workout and cool-down should flow | They are three separate places | Pictures sent, waiting for the owner |
+| 9 | Warn when two exercises train the same part | The warning came only at three | Done, see [MUSCLE_PARTS.md](MUSCLE_PARTS.md) |
 
 ## Version 1.11.0: published 28 December 2026
 
