@@ -48,11 +48,13 @@ class Figure:
             under=ab&(y>sy-.62)&(ax>out)&(y<sy+1.4); L[under]=SKIN
             L[(w['head']>.6)&(y>s.hairline(P,j['head']))]=HAIR
         return L
+    only=None  # '.L' or '.R': colour the muscles of this arm only
     def region(s,A,names):
         c=A[...,:3]; n=nrm(A[...,3:6]); w={k:A[...,6+i] for i,k in enumerate(s.cn)}; j=s.r.j; out=np.zeros(c.shape[:-1],bool); ax=np.abs(c[...,0]); y=c[...,1]; sy=j['upperarm01.L'][1]; k=1 if s.sex=='male' else .84; hip=j['upperleg01.L'][1]; kn=j['lowerleg01.L'][1]
         for q in names:
             if q in('triceps','biceps','delts'):
                 for d,sg in(('.L',1),('.R',-1)):
+                    if s.only and d!=s.only: continue
                     S,B,C=j['upperarm01'+d],j['lowerarm01'+d],j['wrist'+d]; a=nrm(B-S); f=nrm((C-B)-np.dot(C-B,a)*a); h=((c-S)@a)/np.linalg.norm(B-S); f=n@f; ua=w['ua'+d[1]]
                     if q=='triceps': out|=(ua>.5)&(f<.22)&(h>.2+.3*np.clip(.3+f,0,1))&(h<.92)
                     elif q=='biceps': out|=(ua>.5)&(f>.25)&(h>.32)&(h<.93)
@@ -66,10 +68,11 @@ class Figure:
             elif q=='obliques': out|=(y<sy-1.7*k)&(y>s.wy-.05)&(ax>.78*k)&(n[...,2]>-.55)&(w['arm']<.2)
             elif q=='erectors': out|=(n[...,2]<-.3)&(y<sy-1.7*k)&(y>s.wy-.5)&(ax<.72*k)&(ax>.07)&(w['arm']<.2)
             elif q=='traps': out|=(n[...,2]<.55)&(y>sy-1.5*k+1.0*ramp(ax,.2,1.25))&(y<sy+1.75*k-1.05*ramp(ax,.25,1.35))&(ax<1.45*k)&(c[...,2]<j['spine01'][2]+.75)&(w['head']<.4)
-            elif q=='rear': out|=((w['shL']>.45)|(w['shR']>.45))&(n[...,2]<-.12)&(y>sy-1.0*k)&(y<sy+.75)&(ax>1.25*k)&(ax<2.75*k)
+            elif q=='rear': out|=(((w['shL']>.45)&(s.only!='.R'))|((w['shR']>.45)&(s.only!='.L')))&(n[...,2]<-.12)&(y>sy-1.0*k)&(y<sy+.75)&(ax>1.25*k)&(ax<2.75*k)
             elif q=='calves': out|=(n[...,2]<.1)&(y<kn-.45)&(y>kn-2.5)
             elif q=='forearms':
                 for d,sg in(('.L',1),('.R',-1)):
+                    if s.only and d!=s.only: continue
                     E_,W_=j['lowerarm01'+d],j['wrist'+d]; h=((c-E_)@nrm(W_-E_))/np.linalg.norm(W_-E_); out|=(w['fa'+d[1]]>.5)&(h>.05)&(h<.8)
             elif q=='adductors': out|=(w['leg']>.45)&(n[...,0]*np.sign(c[...,0])<-.25)&(y<hip-.55)&(y>kn+1.0)
             elif q=='abductors': out|=(n[...,0]*np.sign(c[...,0])>.45)&(y<hip+.95)&(y>hip-1.5)&(w['hipw']>.6)

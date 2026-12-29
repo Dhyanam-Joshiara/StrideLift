@@ -11,7 +11,7 @@ elif len(sys.argv)>3: N=sys.argv[3].split(',')
 cells=[]
 for n in N:
     for sx,t in(('male',0),('male',.55),('male',1),('female',.75)):
-        e=ALL[n](fig(sx)); y,p,c,h,W,H=e.cam; e.p=e.pose(t); fr=lines.frame(e.f,e.p,e.props,Cam(y,p,c,h,int(W*.6),int(H*.6)),e.work,least=12); im=lines.paint(fr,int(W*.31),int(H*.31),w=5)
+        e=ALL[n](fig(sx)); e.f.only=cams.SIDE.get(n); y,p,c,h,W,H=e.cam; e.p=e.pose(t); fr=lines.frame(e.f,e.p,e.props,Cam(y,p,c,h,int(W*.6),int(H*.6)),e.work,least=12); im=lines.paint(fr,int(W*.31),int(H*.31),w=5)
         if t==.55 and getattr(e,'arrow',None) and not getattr(e,'cyclic',False): im=arrow(im,path(n,sx,.31),1,.4)
         s=min(232/im.shape[1],1); im=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); o=np.zeros((224,234,3),np.uint8); o[:]=(26,36,56); y0=(224-im.shape[0])//2; x0=(234-im.shape[1])//2; o[y0:y0+im.shape[0],x0:x0+im.shape[1]]=im; o[:,-1]=(50,66,95); cells.append(o)
     cv2.putText(cells[-4],nm.get(n,n)[:34],(4,13),cv2.FONT_HERSHEY_SIMPLEX,.4,(120,255,180),1,cv2.LINE_AA)

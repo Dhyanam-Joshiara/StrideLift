@@ -1,6 +1,6 @@
 """refill.py part of: computes only the coloured muscle again, with the same camera and pictures"""
 import sys,json,glob,os,pickle,importlib,numpy as np,cv2
-from m_legs import *; from moves import ALL; import lines
+from m_legs import *; from moves import ALL; import lines,cams
 from lines import finer,smooth,rdp; from draw import cast,Cam; from fit import ease
 MINE=set(ALL); k,n=int(sys.argv[1]),int(sys.argv[2]); G={}
 for f in sorted(glob.glob('group_*.json')):
@@ -11,10 +11,12 @@ G['yuris-shoulder-band-warmup']='g_mobility_cardio'; G['cable-romanian-deadlift'
 for m in set(G.values()): importlib.import_module(m)
 C=('chest','upchest','lowchest'); skip=set(json.load(open('newcam.json'))) if os.path.exists('newcam.json') else set(); done=0
 J=[(a,s) for a in sorted(ALL) for s in('male','female') if os.path.exists('lf/%s.%s.pkl'%(a,s)) and a not in skip and any(q in C for q in (ALL[a].work or ())) and (s=='female' or any(q in C[1:] for q in ALL[a].work))][k::n]
+side=len(sys.argv)>3
+if side: J=[(a,x) for a in sorted(cams.SIDE) for x in('male','female') if a!='cable-cross-body-triceps-extension'][k::n]
 for nm,sx in J:
     p='lf/%s.%s.pkl'%(nm,sx); d=pickle.load(open(p,'rb'))
-    if d.get('refilled'): continue
-    e=ALL[nm](fig(sx)); y,pi,c,h,W,H=d.get('cam') or e.cam; full=Cam(y,pi,c,h,int(W*1.25),int(H*1.25)); N=len(d['frames']); fr=[]
+    if d.get('refilled') and not side: continue
+    e=ALL[nm](fig(sx)); e.f.only=cams.SIDE.get(nm); y,pi,c,h,W,H=d.get('cam') or e.cam; full=Cam(y,pi,c,h,int(W*1.25),int(H*1.25)); N=len(d['frames']); fr=[]
     for i in range(N):
         e.p=e.pose(i/N if d.get('cyclic') else ease(i/(N-1))); V=e.f.r.pose(e.p); F=e.f.F; Vs=[V];Fs=[F];o=len(V)
         for q in e.props(e.f):
