@@ -429,7 +429,7 @@ class HalfBurpee(Seq):
 class Burpee(Seq):
     work=('quads','chest','delts'); cam=(72,8,(0,2.8,-2.2),27.8,900,720); ts=(.12,.26,.36,.6,.76)
     def frames(s):
-        m=Moves(s,0); return [(0,m.stand()),(.04,m.stand()),(.12,m.squat()),(.18,m.hop()),(.26,m.plank()),(.36,m.plank(low=True)),(.46,m.plank()),(.53,m.hop()),(.60,m.squat()),(.68,m.crouch()),(.76,m.jump()),(.86,m.crouch(f=.78)),(.95,m.stand()),(1,m.stand())]
+        m=Moves(s,0); return [(0,m.stand()),(.04,m.stand()),(.12,m.squat()),(.18,m.hop()),(.25,m.plank()),(.34,m.plank(low=True)),(.43,m.plank()),(.50,m.hop()),(.56,m.squat()),(.63,m.crouch()),(.74,m.jump()),(.87,m.crouch(f=.82)),(.96,m.stand()),(1,m.stand())]
 class BroadJump(Seq):
     work=('quads','chest','glutes'); cam=(82,8,(0,.9,-2.2),21.5,1080,720); ts=(.12,.36,.68,.78,.9)
     def frames(s):

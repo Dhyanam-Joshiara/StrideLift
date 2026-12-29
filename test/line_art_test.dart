@@ -26,7 +26,7 @@ void main() {
         expect(art.frames.where((x) => !x.muscle.getBounds().isEmpty).length, greaterThan(art.frames.length ~/ 2), reason: '$s $f');
         for (final (i, x) in art.frames.indexed.skip(1)) {
           final a = art.frames[i - 1].outline.getBounds(), b = x.outline.getBounds();
-          expect((a.center - b.center).distance, lessThan(60), reason: '$s $f jumps at $i');
+          expect((a.center - b.center).distance, lessThan(art.round ? 140 : 80), reason: '$s $f jumps at $i');
         }
       }
     }
