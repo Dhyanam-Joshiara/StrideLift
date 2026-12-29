@@ -15,7 +15,7 @@ def fit(a,b,y0,box):
         B=cv2.warpAffine(B0,np.float32([[sc/2,0,0],[0,sc/2,0]]),(H,H),flags=cv2.INTER_AREA); n=B.sum()+1; C=np.fft.irfft2(FA*np.conj(np.fft.rfft2(B,(1024,1024))),(1024,1024))/n; R_=70; W=np.vstack([np.hstack([C[-R_:,-R_:],C[-R_:,:R_]]),np.hstack([C[:R_,-R_:],C[:R_,:R_]])]); i=int(W.argmax()); dy,dx=divmod(i,2*R_); q=float(W.max()); r=(q,sc,(dx-R_)*2,(dy-R_)*2)
         if sc==1: base=float(C[0,0]); same=r
         if best is None or q>best[0]: best=r
-    if best[1]!=1 and best[0]<same[0]+.07: best=same
+    if best[1]!=1 and not (best[0]>=.9 and same[0]<.72): best=same
     return best,base
 def svg(im,dx=0,dy=0):
     big=cv2.resize(im,(2048,2048),interpolation=cv2.INTER_CUBIC); big=cv2.GaussianBlur(big,(0,0),1.1); cv2.imwrite('t_%d.pgm'%os.getpid(),255-big); s=subprocess.run(['potrace','-b','svg','--flat','-a','1.15','-O','0.6','-t','14','-k','0.5','-o','-','t_%d.pgm'%os.getpid()],capture_output=True,text=True).stdout; return s
@@ -35,6 +35,9 @@ def path(im):
 def work(n):
     w,b=R[n]; F=[load(n,i) for i in range(len(w))]; lines=[l.strip() for l in open('/home/user/Gym/assets/art/%s.txt'%n) if l.strip()]; idx=list(range(len(F))); note=[]
     if len(F)==3 and w[1]>1.7*max(w[0],w[2]): idx=[0,2]; note.append('middle left out')
+    if any(q[2]>=1020 or q[3]>=1020 or q[0]<=1 or q[1]<=1 for q in b): return None
+    inkn=[(F[i]>60).sum() for i in range(len(F))]; bad=[i for i in idx if inkn[i]<.15*max(inkn)]
+    if bad and len(idx)-len(bad)>=2: idx=[i for i in idx if i not in bad]; note.append('empty picture left out')
     ws=[w[i] for i in idx]; ref=None
     if max(ws)/min(ws)>1.3: ref=max(sorted(ws)[0] if len(ws)==2 else sorted(ws)[1] if sorted(ws)[1]<1.35*min(ws) else min(ws),4.0)
     ch=set()
@@ -44,6 +47,8 @@ def work(n):
     base=max(idx,key=lambda i:b[i][3]-b[i][1]); hb=b[base][3]-b[base][1]; y0=int(b[base][3]-hb*.17)
     for i in idx:
         if i==base: continue
+        top=b[base][1]; ye=int(top+hb*.17); At=cv2.dilate((F[base][top:ye]>110).astype(np.uint8),np.ones((9,9))); Bt=(F[i][top:ye]>110).astype(np.uint8)
+        if Bt.sum()>200 and (At*Bt).sum()/Bt.sum()>.55: continue
         (q,sc,dx,dy),q0=fit(F[base],F[i],max(0,y0),b[i])
         if q>.66 and q-q0>.1 and (sc!=1 or dx or dy): F[i]=cv2.warpAffine(F[i],np.float32([[sc,0,dx],[0,sc,dy]]),(1024,1024),flags=cv2.INTER_CUBIC); ch.add(i); note.append('%d: x%.2f %+d%+d %.2f>%.2f'%(i,sc,dx,dy,q0,q))
     if not note: return None

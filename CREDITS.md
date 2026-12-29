@@ -67,6 +67,15 @@ Pose, camera, equipment and the three frames follow the original; the person was
 hand, and the body stands still between the frames. Plates, bar and bench lines come from the
 original where possible. They stay under CC BY-SA 4.0. The sources are in `tools/art/`.
 
+**Steadier pictures.** For version 1.12.0, 174 drawings were adapted by StrideLift with a script
+(`tools/figure/oldfix.py`): all pictures of one exercise got the same line width, the feet stay in the
+same place, and 15 of them lost a middle picture whose lines were far too thick or that was almost
+empty. Poses and equipment are unchanged. They stay under CC BY-SA 4.0.
+
+**New drawings.** The files in `assets/lines/` are not based on the drawings above. StrideLift computes
+them from the free human body model of [MakeHuman](https://github.com/makehumancommunity/makehuman)
+(CC0). They are part of StrideLift under its own licence. The sources are in `tools/figure/`.
+
 **Adapted for the right equipment.** 19 drawings are adaptations made for StrideLift in December
 2026, because the drawing used before showed other equipment than the exercise: seven kettlebell
 drawings start from the dumbbell drawing of the same movement and `kettlebell-russian-twist` from
