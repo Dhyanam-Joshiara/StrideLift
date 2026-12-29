@@ -32,7 +32,11 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   ];
 
   String? trained;
+  bool preferSuggested = false;
+  String pickMode = 'suggested';
+  UsualWorkout? usual;
 
+  final Map<String, int> usualSets = {};
   final Map<String, PickPlan> pickPlans = {};
   final Set<String> _keptTired = {};
   List<String> tiredMuscles = const [];
@@ -49,6 +53,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
         if (barTold) 'barTold': true,
         'idle': idleMinutes,
         if (trained != null) 'trained': trained,
+        if (preferSuggested) 'suggestedFirst': true,
         if (leftovers.isNotEmpty)
           'left': {
             for (final e in leftovers.entries) e.key: {'at': e.value.at.toIso8601String(), 's': e.value.slots},
@@ -63,6 +68,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     barTold = j['barTold'] == true;
     idleMinutes = idleChoices.contains(j['idle']) ? j['idle'] as int : 45;
     trained = trainedAnswers.contains(j['trained']) ? j['trained'] as String : null;
+    preferSuggested = j['suggestedFirst'] == true;
     leftovers.clear();
     if (j['left'] case final Map left) {
       for (final MapEntry(:key, :value) in left.entries) {
@@ -76,6 +82,9 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   }
 
   void _forgetPicks() {
+    pickMode = 'suggested';
+    usual = null;
+    usualSets.clear();
     pickPlans.clear();
     _keptTired.clear();
     _swapSeen.clear();
@@ -213,6 +222,7 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
   }
 
   List<SessionSet> pickSets(String id) {
+    if (usualSets[id] case final n?) return _openingSets(id, count: n);
     final plan = pickPlans[id];
     if (plan == null || _known(id) || progressRules.containsKey(id)) return _openingSets(id);
     final sets = _openingSets(id, count: plan.sets);
@@ -318,7 +328,37 @@ mixin TrainingState on FitCore, SettingsState, LibraryState, PlacesState, StatsS
     return some.isNotEmpty ? some : [for (final e in pool) if (!noSuggest.contains(e.id)) e];
   }
 
+  UsualWorkout? usualWorkoutFor(List<String> muscles, {DateTime? day}) {
+    final to = dayOf(day ?? todayDate());
+    final from = shiftDays(to, -7 * kUsualWeeks);
+    final days = <DateTime, UsualDay>{};
+    for (final s in sessions) {
+      if (s.dayKey.isBefore(from) || s.dayKey.isAfter(to)) continue;
+      (days[s.dayKey] ??= []).addAll([
+        for (final e in s.exercises)
+          if (countsForMuscles(e.id) && !isCardio(e.id))
+            (id: e.id, primary: exerciseById(e.id)?.primary ?? e.primary, sets: e.workingSets.length),
+      ]);
+    }
+    return usualWorkout(
+      [for (final d in days.keys.toList()..sort((a, b) => b.compareTo(a))) days[d]!],
+      muscles: muscles.toSet(),
+      usable: (id) => switch (exerciseById(id)) { final e? => fitsHere(e) && !isArchived(id), null => false },
+    );
+  }
+
+  DateTime? _doneLast(String id) => exerciseHistory(id).firstOrNull?.date;
+
+  List<Exercise> doneFirst(Iterable<Exercise> list) {
+    final done = [for (final e in list) if (_doneLast(e.id) != null) e]
+      ..sort((a, b) => _doneLast(b.id)!.compareTo(_doneLast(a.id)!));
+    return [...done, ...list.where((e) => _doneLast(e.id) == null)];
+  }
+
+  bool didBefore(String id) => _doneLast(id) != null;
+
   List<String> buildPicks(List<String> muscles, List<Exercise> pool, {DateTime? day, Set<String>? shuffleAway}) {
+    usualSets.clear();
     pickPlans.clear();
     _swapSeen.clear();
     final tired = <String>[];

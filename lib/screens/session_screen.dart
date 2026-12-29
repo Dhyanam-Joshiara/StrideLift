@@ -1346,6 +1346,9 @@ void showAddToSessionSheet(BuildContext context) {
         builder: (sheetCtx, setSheet) {
           final q = search.text.trim();
           final list = q.isEmpty ? fit.sessionSuggestions() : fit.trainSearchResults(q);
+          final done = q.isEmpty ? fit.doneForSession().length : 0;
+          Widget head(String text) =>
+              Text(text.toUpperCase(), style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5));
           return SafeArea(
             child: ConstrainedBox(
               constraints: BoxConstraints(maxHeight: MediaQuery.of(sheetCtx).size.height * 0.82),
@@ -1368,9 +1371,7 @@ void showAddToSessionSheet(BuildContext context) {
                           onChanged: (_) => setSheet(() {}),
                         ),
                         const SizedBox(height: 12),
-                        Text(q.isEmpty ? t.suggested.toUpperCase() : t.results.toUpperCase(),
-                            style: AppTheme.f(11,
-                                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.5)),
+                        head(q.isNotEmpty ? t.results : (done > 0 ? t.usualBefore : t.suggested)),
                       ],
                     ),
                   ),
@@ -1385,7 +1386,11 @@ void showAddToSessionSheet(BuildContext context) {
                             padding: const EdgeInsets.symmetric(vertical: 18),
                             child: Text(t.noMatches, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
                           ),
-                        for (final ex in list) _addRow(sheetCtx, gc, ex),
+                        for (final (i, ex) in list.indexed) ...[
+                          if (done > 0 && i == done)
+                            Padding(padding: const EdgeInsets.only(top: 10, bottom: 10), child: head(t.suggested)),
+                          _addRow(sheetCtx, gc, ex),
+                        ],
                       ],
                     )),
                   ),

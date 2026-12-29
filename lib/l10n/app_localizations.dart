@@ -488,6 +488,42 @@ abstract class AppLocalizations {
   /// **'Set {n} done'**
   String lwSetDone(int n);
 
+  /// No description provided for @usualMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My usual'**
+  String get usualMine;
+
+  /// No description provided for @usualSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get usualSuggested;
+
+  /// No description provided for @usualFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{From your last {muscles} day} other{From your last {n} {muscles} days}}'**
+  String usualFrom(int n, String muscles);
+
+  /// No description provided for @usualStartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Start empty'**
+  String get usualStartEmpty;
+
+  /// No description provided for @usualEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing picked yet. Search, or tap an exercise below.'**
+  String get usualEmpty;
+
+  /// No description provided for @usualBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'You did these before'**
+  String get usualBefore;
+
   /// No description provided for @lwWarmDone.
   ///
   /// In en, this message translates to:
@@ -3929,13 +3965,13 @@ abstract class AppLocalizations {
   /// No description provided for @partRepeat.
   ///
   /// In en, this message translates to:
-  /// **'{count, select, n3{Three} n4{Four} n5{Five} n6{Six} other{Several}} exercises for the {same} today.'**
+  /// **'{count, select, n2{Two} n3{Three} n4{Four} n5{Five} n6{Six} other{Several}} exercises for the {same} today.'**
   String partRepeat(String count, String same);
 
   /// No description provided for @partRepeatPlan.
   ///
   /// In en, this message translates to:
-  /// **'{count, select, n3{Three} n4{Four} n5{Five} n6{Six} other{Several}} exercises for the {same}.'**
+  /// **'{count, select, n2{Two} n3{Three} n4{Four} n5{Five} n6{Six} other{Several}} exercises for the {same}.'**
   String partRepeatPlan(String count, String same);
 
   /// No description provided for @partHadNone.

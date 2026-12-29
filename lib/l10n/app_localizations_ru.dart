@@ -214,6 +214,32 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get usualMine => 'My usual';
+
+  @override
+  String get usualSuggested => 'Suggested';
+
+  @override
+  String usualFrom(int n, String muscles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'From your last $n $muscles days',
+      one: 'From your last $muscles day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usualStartEmpty => 'Start empty';
+
+  @override
+  String get usualEmpty => 'Nothing picked yet. Search, or tap an exercise below.';
+
+  @override
+  String get usualBefore => 'You did these before';
+
+  @override
   String get lwWarmDone => 'Warm-up done';
 
   @override
@@ -2314,6 +2340,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String partRepeat(String count, String same) {
     String _temp0 = intl.Intl.selectLogic(count, {
+      'n2': 'Two',
       'n3': 'Three',
       'n4': 'Four',
       'n5': 'Five',
@@ -2326,6 +2353,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String partRepeatPlan(String count, String same) {
     String _temp0 = intl.Intl.selectLogic(count, {
+      'n2': 'Two',
       'n3': 'Three',
       'n4': 'Four',
       'n5': 'Five',

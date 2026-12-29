@@ -48,6 +48,7 @@ void main() {
   });
 
   void plan(List<String> muscles, [int minutes = 40]) {
+    fit.preferSuggested = true;
     fit.setPlanMinutes(minutes);
     fit.startMuscles(muscles);
   }
