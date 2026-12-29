@@ -79,10 +79,10 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | 2 | "This week": one line for each kind of workout | All sports share one line | Done: one line for the gym and one for each sport, at most four |
 | 3 | Cable exercises are missing, for example the high to low chest press | Only 3 cable exercises for the chest | Done: 26 exercises added |
 | 4 | Another cable machine shows other weights for the same exercise | The app keeps one history for each exercise | Done, see [MACHINES.md](MACHINES.md). Only wheels that move with the weights count |
-| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | 58 exercises have the new drawings, with a man and a woman. The owner wants all of them: 470 more are being drawn. 174 older drawings got one line width and steady feet |
+| 5 | Exercise drawings: unclear method, not steady, man and woman | Three separate drawings take turns, so the body jumps | Done: all 530 exercises have a new drawing, each with a man and a woman, made from a real 3D body, see [`tools/figure`](../tools/figure/README.md). The owner: "This videos are so much better". Every one was looked at in its start, middle and end position. The 26 sports keep an icon |
 | 6 | Sleep from Samsung Health no longer arrives by itself | Not certain yet. If nothing arrives the app does not say so | Fixed: Home asked for a night the phone already had, and saving it replaced the phone. The app now says where a night came from or what is missing |
 | 7 | Suggested exercises were not the usual ones | A planned muscle day is always filled with suggestions | Done, see [USUAL_WORKOUT.md](USUAL_WORKOUT.md) |
-| 8 | Warm-up, workout and cool-down should flow | They are three separate places | Approved by the owner from the five pictures, being built |
+| 8 | Warm-up, workout and cool-down should flow | They were three separate places | Done as in the five approved pictures, see [WORKOUT_FLOW.md](WORKOUT_FLOW.md) |
 | 9 | Warn when two exercises train the same part | The warning came only at three | Done, see [MUSCLE_PARTS.md](MUSCLE_PARTS.md) |
 
 ## Version 1.11.0: published 28 December 2026
@@ -292,15 +292,18 @@ Found, but not decided or not solved yet.
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
 | O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
-| O39 | Decision | Three exercise drawings with a woman are done (lateral raise, squat, incline bench press) and look as good as the originals. 470 still show a man. Draw the 50 most used next? | 1.10.0 |
 | O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
-| O46 | Limit | Sled push, sled pull, burpee broad jump, sandbag lunge and wall ball have no drawing yet, only words and an icon | 1.10.0 |
 | O47 | Check | The pages of World Triathlon and the Hyrox rule books could not be opened. The triathlon distances come from search results | 1.10.0 |
 | O48 | Check | On a real phone: 1.10.0 was only tried in a browser and in tests. Camera, GPS, voice, notifications, dialler, watch and the screen reader need a real look | 1.10.0 |
 | O55 | Check | On a real phone: the note the evening before a fasting day, sleep from Health Connect with naps | 1.11.0 |
 | O56 | Limit | Weights of bars are usual values, not measured. People who typed the plates of one side only still get a number that is too low | 1.11.0 |
 | O57 | Limit | Values of the 49 new foods come from typical home recipes. Sources for singhara and samak are thin | 1.11.0 |
 | O58 | Limit | Ekadashi: 1 of 396 dates between 2025 and 2040 differs from a second program (November 2028, almost exactly at sunrise). Calendars of families can differ by a day, so dates can be moved | 1.11.0 |
+| O64 | Check | The new drawings were compared with the written steps by us, not by a trainer. Tell us the name if one looks wrong | 1.12.0 |
+| O65 | Check | On a real phone: the street map, sleep from Samsung Health, the warm-up and cool-down with sound and with the screen off | 1.12.0 |
+| O66 | Decision | A run's start and end can be seen on the map inside the app. Shared pictures never show the map. Hide the first and last 200 m as an option? | 1.12.0 |
+| O67 | Change | Mistakes in the exercise list found while drawing: Barbell High Pull shares its drawing with the upright row, Kettlebell Push Press with the strict press, Machine Seated Dip with the assisted dip, Wide Row with the inverted row. T-Bar Row, Chest Tap Push-up, Weighted Sissy Squat, Smith Rear Delt Row and Barbell One Arm Snatch have steps that do not fit their name well. Leg Swings, Butterfly Stretch and Hip Adduction Machine name the wrong main muscle | 1.12.0 |
+| O68 | Limit | The CSV export does not name the machine of a set | 1.12.0 |
 | O59 | Limit | The steps of the renamed exercises are new in English only. The hidden languages keep the old ones | 1.11.0 |
 | O60 | Limit | The watch always types the whole weight, bar included | 1.11.0 |
 | O61 | Limit | Saving foods as one meal can change the total by 1 kcal: every total is the sum of the rounded lines, and a meal is one line | 1.11.0 |

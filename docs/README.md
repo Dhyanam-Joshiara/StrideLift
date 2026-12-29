@@ -9,6 +9,10 @@
 | [`BARCODES.md`](BARCODES.md) | Scanning food packs: what is sent, where the numbers come from |
 | [`CALORIE_PLAN.md`](CALORIE_PLAN.md) | How My plan works out calories, its safety limits and sources |
 | [`FOOD_LOGGING.md`](FOOD_LOGGING.md) | How food is added, and what happens when a saved meal is changed |
+| [`WORKOUT_FLOW.md`](WORKOUT_FLOW.md) | Warm-up, workout and cool-down on one page |
+| [`USUAL_WORKOUT.md`](USUAL_WORKOUT.md) | How your usual workout is found, and when the app suggests |
+| [`MACHINES.md`](MACHINES.md) | Named machines, their own weights, and which pulleys count |
+| [`MAPS.md`](MAPS.md) | The street map behind a run: what is loaded, from where, and when not |
 | [`BAR_WEIGHT.md`](BAR_WEIGHT.md) | How the bar counts, usual bar weights, and old sets without the bar |
 | [`FASTING_DAYS.md`](FASTING_DAYS.md) | Fasting days, how Ekadashi is worked out, and what is safe |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |

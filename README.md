@@ -29,14 +29,14 @@ Screenshots show made-up sample data.
 ## What it does for you
 
 ### Train
-- 530 exercises with moving drawings, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
+- 530 exercises with smooth moving drawings of a man and a woman, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
 - **New to training?** Answer one question and get five easy moves with no equipment
 - Workouts that fit 20, 40 or 60 minutes
 - Routines, or a week plan: push pull legs, upper lower, full body, two muscles a day or your own mix
 - A live workout with a rest timer, your numbers from last time and personal records
 - **[The bar counts too](docs/BAR_WEIGHT.md):** every barbell set shows the bar and the plates on each side
 - **What to lift next:** a suggestion from your last workouts, sleep, energy and rest, [with the reason](docs/WEIGHT_HINTS.md)
-- **Three exercises for the same part?** The app says so and offers another part
+- **Two exercises for the same part?** The app says so and offers another part
 - Lower the weight in the middle of a set
 - A guided warm-up and cool-down for the muscles or sport of the day
 - Log a workout for yesterday or any other day. Did something else than planned? Move the planned one

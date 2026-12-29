@@ -7,7 +7,7 @@ Made after a week in the gym: fewer buttons, clearer drawings, your own numbers 
 **Workouts**
 
 1. **One start, then everything follows.** Warm-up, workout and cool-down on the same page, one after the other. Each part can be skipped with one tap. [How it works](WORKOUT_FLOW.md)
-2. **New exercise drawings.** A man or a woman shows the whole movement smoothly, the working muscle has a colour and an arrow shows the direction. The lines are sharp at any size. Older drawings stand still now and keep one line width.
+2. **New drawings for every exercise.** All 530 are drawn anew, each with a man and a woman. The whole movement runs smoothly, the working muscle has a colour and an arrow shows the direction. The lines are sharp at any size, on the phone and on a big screen. Machines and cables move with you.
 3. **Your usual workout first.** A chest and triceps day opens with the exercises you usually do. "Suggested" is one tap away, and you can start empty. [How it works](USUAL_WORKOUT.md)
 4. **Other machine, other weights.** Give a machine a name and it keeps its own weights and records. The app asks when a weight looks like another machine, and explains which pulleys count. [How it works](MACHINES.md)
 5. **26 more exercises,** most of them on the cable: high to low chest press, low to high fly, cable squat and more.
