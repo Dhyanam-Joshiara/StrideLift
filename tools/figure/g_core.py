@@ -198,7 +198,7 @@ class BearPlank(Kit):
 class WPlank(Plank):
     work=('abs','obliques'); cam=(68,13,(0,-5.6,.4),13.6,1120,720); arrow=None
     def pose(s,t):
-        p=Plank.pose(s,t); R=p['rootR']; k=s.k; s.pl=R@(np.array([0,s.sh[1]-2.4*k,-1.55*k])-s.root)+p['root']; s.pn=R@Z; return p
+        p=Plank.pose(s,t); R=p['rootR']; k=s.k; s.pl=R@(np.array([0,s.sh[1]-2.4*k,-1.0*k])-s.root)+p['root']; s.pn=R@Z; return p
     def props(s,f): return plate_(s.pl,s.pn,1.55,.45)
 class ShoulderTap(Kit,PushUp):
     work=('abs','obliques','delts'); cyclic=True; arrow=None; cam=(30,20,(0,-5.0,.6),14.8,1080,720)

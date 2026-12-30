@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.13.0
+
+Two things from everyday use: saved meals you can really change, and drawings that show exactly what works.
+
+**Food**
+
+1. **Add a food inside a saved meal.** The same meal as two days ago, plus curd? Tap "Add a food" in the meal, pick it, done. Take one out with the cross. "Just today" leaves the saved meal as it is. [How it works](FOOD_LOGGING.md)
+2. **Repeat from another day comes to the plate first,** so you can change it before you log it.
+3. The page of a saved meal has "Add ingredient", and a tap on an ingredient opens it.
+
+**Drawings**
+
+4. **Yellow and blue, like on the body picture:** yellow works most, blue helps. The large view has a legend. Fine lines show the direction of the working muscle.
+5. **More detail on the whole person:** face, hair, shoulders, back, arms, knees and calves.
+6. **Hands and arms are right.** Every hand now closes round its handle with fingers and thumb, the wrist stays in line with the forearm, and no arm passes through the body. All 525 drawings were measured and looked at again, among them squats, overhead presses, rows, kettlebells, rings and running.
+7. **Better view** in about 100 drawings where the working muscle was hidden.
+
 ## 1.12.0
 
 Made after a week in the gym: fewer buttons, clearer drawings, your own numbers on every machine.

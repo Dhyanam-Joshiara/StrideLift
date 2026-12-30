@@ -195,7 +195,7 @@ class Wide(PU):
 class Weighted(PU):
     cam=(62,20,(0,-5.0,1.7),14.4,1080,720)
     def props(s,f):
-        n=s.R@np.array([0,0,-1.]); c=s.Tb([0,s.sh[1]-1.15*s.k,-1.62 if s.f.sex=='male' else -1.12]); return [cyl(c-n*.05,c+n*.45,1.55*s.k,40),cyl(c+n*.45,c+n*.62,.42,24)]
+        n=s.R@np.array([0,0,-1.]); c=s.Tb([0,s.sh[1]-1.15*s.k,-.95 if s.f.sex=='male' else -.71]); return [cyl(c-n*.05,c+n*.45,1.55*s.k,40),cyl(c+n*.45,c+n*.62,.42,24)]
 class Negative(PU):
     cam=(78,11,(0,-4.9,1.9),14.0,1080,720); arrow=(('shoulder.R',),(0,-100),1); elb=(.55,.3,-.85); wide=1.08
     def pose(s,t): return PU.pose(s,1-t)

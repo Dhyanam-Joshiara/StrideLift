@@ -109,6 +109,7 @@ class Side(Ex):
         elif s.hold=='reach': reach(s,p,-.08,.1)
         else:
             c=atchest(s,p,2.05,-1.7,.7); s.c=c; p['curl']=50
+            for d,q in(('.L',1),('.R',-1)): p['hand'+d]=c+np.array([q*.78,.05,-.2]); p['grip'+d]=(nrm(np.array([-q*.25,.9,.25])),nrm(np.array([-q,-.2,0])))
         return p
     def props(s,f):
         if s.hold=='db': c=s.c; return [cyl(c+Y*-.95,c+Y*.75,.17),cyl(c+Y*.6,c+Y*1.15,.82,28),cyl(c-Y*1.5,c-Y*.95,.82,28)]

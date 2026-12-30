@@ -41,6 +41,7 @@ class Figure:
     def labels(s,A):
         P=A[...,:3]; w={k:A[...,6+i] for i,k in enumerate(s.cn)}; y=P[...,1]; ax=np.abs(P[...,0]); z=P[...,2]; j=s.r.j; L=np.zeros(y.shape,int); male=s.sex=='male'
         L[(y<s.wy)&(y>s.hem)&(w['arm']<.3)]=CLOTH; L[y<s.ay+(.12 if male else .2)+.06*(z<0)]=SHOE
+        if male: L[(w['head']>.6)&(y>s.hairline(P,j['head'])+.05)]=HAIR
         if not male:
             sy=j['upperarm01.L'][1]; front=z>j['spine01'][2]; low=sy-2.45; ab=(w['arm']<.5)&(y>low)
             top=np.where(front,sy-.5-.28*np.cos(np.clip(ax/.6,0,1)*np.pi/2),sy-.62); cut=.62-.1*ramp(y,sy-.4,sy+.6); out=1.18-.12*ramp(y,sy-.6,sy+.5)
@@ -85,16 +86,42 @@ class Figure:
             elif q=='lats': out|=(n[...,2]<.35)&(y<sy-.35)&(y>s.wy+.45-.4*ramp(-ax,-.9,-.2))&(ax>.12+.35*ramp(y,s.wy,sy))&(w['back']>.45)
         return out
     def surf(s,pts,side):
-        """points (x,y) seen from front (side=1) or back (-1) -> (tri,bary)"""
-        sc=rs.EmbreeScene(); TriangleMesh(sc,s.V[s.F].astype(np.float32)); p=np.asarray(pts,float); o=np.c_[p[:,0],p[:,1],np.full(len(p),20.*side)].astype(np.float32); d=np.tile([0,0,-1.*side],(len(p),1)).astype(np.float32)
-        r=sc.run(o,d,output=1); ok=r['primID']>=0; return r['primID'][ok],r['u'][ok],r['v'][ok]
+        """points (x,y) seen from front (side=1) or back (-1), (z,y) seen from the left ('L') or right ('R') -> (tri,bary)"""
+        sc=rs.EmbreeScene(); TriangleMesh(sc,s.V[s.F].astype(np.float32)); p=np.asarray(pts,float); m=len(p)
+        if side in('L','R'): g=1. if side=='L' else -1.; o=np.c_[np.full(m,20.*g),p[:,1],p[:,0]]; d=np.tile([-g,0,0],(m,1))
+        else: o=np.c_[p[:,0],p[:,1],np.full(m,20.*side)]; d=np.tile([0,0,-1.*side],(m,1))
+        r=sc.run(o.astype(np.float32),d.astype(np.float32),output=1); ok=r['primID']>=0; return r['primID'][ok],r['u'][ok],r['v'][ok]
+    def finer_lines(s):
+        import anat; from rig import Rig
+        jm=s.r.j if s.sex=='male' else Rig('male').j; T=(lambda q:q) if s.sex=='male' else (lambda q:[anat.to_woman(p,jm,s.r.j) for p in q])
+        skip=(lambda q:s.sex=='female' and q[0][1]>2.2 and abs(q[0][0])<1.5)
+        for q in anat.FRONT: 
+            if not skip(q): s.mark(T(q))
+        for q in anat.BACK:
+            s.mark(T(q),-1)
+        if s.sex=='male':
+            for q in anat.SHORTS_F: s.mark(q,mirror=q[0][0]!=0)
+            for q in anat.SHORTS_B: s.mark(q,-1,mirror=q[0][0]!=0)
+        else:
+            j=s.r.j; hy=j['upperleg01.L'][1]
+            for q in ([(0,s.wy-.02),(0,hy-.35)],): s.mark(q,mirror=False); s.mark(q,-1,mirror=False)
+        s.fixed=len(s.marks)
+        if s.sex=='male':
+            for q in anat.FACE: s.mark(q,mirror=q[0][0]>0)
+            for q in anat.EAR: s.mark(q,'L')
+        else:
+            hm,hw=jm['head'],s.r.j['head']; T=lambda q:[(x*.93,hw[1]+(y-hm[1])*.93) for x,y in q]
+            for q in anat.FACE: s.mark(T(q),mirror=q[0][0]>0)
+            for q in anat.EAR: s.mark([(hw[2]+(z-hm[2])*.93,hw[1]+(y-hm[1])*.93) for z,y in q],'L')
+        return s
     def mark(s,pts,side=1,mirror=True):
         from scipy.interpolate import splprep,splev
         p=np.asarray(pts,float)
         if len(p)>2: tck,_=splprep(p.T,s=0,k=min(3,len(p)-1)); p=np.array(splev(np.linspace(0,1,36),tck)).T
         else: p=p[0]+(p[1]-p[0])*np.linspace(0,1,24)[:,None]
         s.marks.append(s.surf(p,side))
-        if mirror: s.marks.append(s.surf(p*[-1,1],side))
+        if side=='L': s.marks.append(s.surf(p,'R'))
+        elif mirror: s.marks.append(s.surf(p*[-1,1],side))
     def anatomy(s):
         j=s.r.j; sy=j['upperarm01.L'][1]; hip=j['upperleg01.L'][1]; kn=j['lowerleg01.L'][1]; wy=s.wy; kx=j['lowerleg01.L'][0]
         if s.sex=='male':
@@ -102,19 +129,23 @@ class Figure:
             s.mark([(.25,sy+.55),(.8,sy+.68),(1.4,sy+.62)])
             s.mark([(0,sy-1.7),(0,wy+.75)],mirror=False); s.mark([(.62,sy-1.75),(.78,sy-2.3),(.7,wy+.6)])
             s.mark([(.22,sy-2.2),(.48,sy-2.17)]); s.mark([(.22,sy-2.8),(.46,sy-2.77)])
-            s.mark([(0,sy+.2),(0,wy+.3)],-1,False); s.mark([(.45,sy+.1),(.75,sy-.5),(1.05,sy-1.0)],-1); s.mark([(.35,sy-1.9),(.75,sy-2.6)],-1)
+            s.mark([(0,sy+.2),(0,wy+.3)],-1,False)
         else:
-            s.mark([(.3,sy+.42),(.75,sy+.5),(1.15,sy+.46)]); s.mark([(.25,sy-1.62),(.62,sy-1.72),(.95,sy-1.5)])
-            s.mark([(0,sy-2.75),(0,wy+.35)],mirror=False); s.mark([(0,sy-2.6),(0,wy+.2)],-1,False); s.mark([(.35,sy-.75),(.62,sy-1.15)],-1)
+            s.mark([(.12,sy+.36),(.3,sy+.42),(.46,sy+.45)]); s.mark([(.25,sy-1.62),(.62,sy-1.72),(.95,sy-1.5)])
+            s.mark([(0,sy-2.75),(0,wy+.35)],mirror=False); s.mark([(0,sy-2.6),(0,wy+.2)],-1,False)
         s.mark([(kx-.28,kn+.32),(kx-.02,kn+.5),(kx+.26,kn+.34)]); s.mark([(kx-.2,kn-.28),(kx+.02,kn-.4),(kx+.22,kn-.26)])
         s.mark([(kx+.12,kn-1.0),(kx+.2,kn-1.7),(kx+.17,kn-2.3)]); s.mark([(kx+.05,kn-.9),(kx+.05,kn-1.9)],-1)
         return s
+class Gear(tuple):
+    """a piece of equipment that remembers its middle line, so a hand can close around it"""
+    line=None; thick=0
+def gear(t,line,thick): g=Gear(t); g.line=np.asarray(line,float); g.thick=float(thick); return g
 def cyl(a,b,r,n=20,r2=None):
     a,b=np.asarray(a,float),np.asarray(b,float); r2=r if r2 is None else r2; d=nrm(b-a); u=nrm(np.cross(d,[0,1,0] if abs(d[1])<.9 else [1,0,0])); w=np.cross(d,u); t=np.linspace(0,2*np.pi,n,endpoint=False); c=np.cos(t)[:,None]*u+np.sin(t)[:,None]*w
     V=np.vstack([a+r*c,b+r2*c,a[None],b[None]]); F=[]
     for i in range(n):
         k=(i+1)%n; F+=[(i,k,n+k),(i,n+k,n+i),(2*n,k,i),(2*n+1,n+i,n+k)]
-    return V,np.array(F),True
+    return gear((V,np.array(F),True),[a,b],max(r,r2))
 def box(c,s,R=np.eye(3)):
     q=np.array([[x,y,z] for x in(-1,1) for y in(-1,1) for z in(-1,1)])*np.asarray(s)/2; F=[(0,1,3),(0,3,2),(4,6,7),(4,7,5),(0,4,5),(0,5,1),(2,3,7),(2,7,6),(0,2,6),(0,6,4),(1,5,7),(1,7,3)]
     return q@R.T+np.asarray(c),np.array(F),False
@@ -125,7 +156,7 @@ def tube(P,r,n=12):
     for i in range(25):
         for k in range(n): a=i*n+k;b=i*n+(k+1)%n; F+=[(a,b,b+n),(a,b+n,a+n)]
     for k in range(1,n-1): F+=[(0,k+1,k),(25*n,25*n+k,25*n+k+1)]
-    return V,np.array(F),True
+    return gear((V,np.array(F),True),Q,r.mean())
 def ball(c,r,n=14):
     c=np.asarray(c,float); th=np.linspace(0,np.pi,n); ph=np.linspace(0,2*np.pi,2*n,endpoint=False); V=np.array([[np.sin(a)*np.cos(b),np.cos(a),np.sin(a)*np.sin(b)] for a in th for b in ph])*r+c; F=[]; m=2*n
     for i in range(n-1):

@@ -1,4 +1,4 @@
 const kAppName = 'StrideLift';
-const kAppVersion = '1.12.0';
+const kAppVersion = '1.13.0';
 const kRepoUrl = 'https://github.com/Dhyanam-Joshiara/StrideLift';
 const kUpstreamUrl = 'https://github.com/InlitX/GymMane';

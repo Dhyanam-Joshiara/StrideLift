@@ -44,7 +44,7 @@ class Squat(Ex):
     def pose(s,t):
         k=s.k; lean=ang(6,38,t); p={'curl':85,'neck':ang(-4,-26,t),'spine':ang(0,-4,t)}; R=rot(X,lean); p['rootR']=R; s.stand(p,1.65,0,24); top=s.leg+s.shin-.16; y=s.ank+ang(top,s.shin*.97,t)+(s.root[1]-s.hip[1]); p['root']=np.array([0,y,0.]); p['clav']=(6,-14); s.f.r.pose({**p,**{'hand.L':[4,5,0],'hand.R':[-4,5,0],'elbow.L':[0,-1,-1],'elbow.R':[0,-1,-1]}}); T=s.r.T['s1']; bar0=s.j['spine01']+np.array([0,.62*k,-1.22*k]); bar=T[0]@bar0+T[1]; dz=.55-bar[2]; p['root']=p['root']+np.array([0,0,dz]); bar=bar+np.array([0,0,dz]); bar[0]=0; s.bar=bar
         up=R@Y; fw=R@Z
-        for d,q in(('.L',1),('.R',-1)): s.grip(p,d,bar+np.array([q*3.75*k,0,0]),nrm(Y*.95-fw*.12),nrm(Z+Y*.1)); p['elbow'+d]=np.array([q*.1,-1,-.42])
+        for d,q in(('.L',1),('.R',-1)): s.grip(p,d,bar+np.array([q*3.1*k,0,0]),nrm(Y*.95-fw*.12),nrm(Z+Y*.1)); p['elbow'+d]=np.array([q*.3,-1,-.5])
         return p
     def props(s,f): return barbell(s.bar,X)
 class Incline(Ex):
@@ -74,7 +74,7 @@ class Pulldown(Ex):
 ALL={'rope-pushdown':Pushdown,'high-to-low-fly':HighLow,'squat':Squat,'incline-bench':Incline,'lat-pulldown':Pulldown}
 _f={}
 def fig(sex):
-    if sex not in _f: _f[sex]=Figure(sex).anatomy()
+    if sex not in _f: _f[sex]=Figure(sex).anatomy().finer_lines()
     return _f[sex]
 def shot(name,sex,t,scale=1.):
     e=ALL[name](fig(sex)); e.p=e.pose(t); y,p,c,h,W,H=e.cam; W,H=int(W*scale),int(H*scale); a,f=render(e.f,e.p,e.props,Cam(y,p,c,h,W,H),e.work,width=3.4*scale); return a,f,e

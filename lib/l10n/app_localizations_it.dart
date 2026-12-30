@@ -25234,6 +25234,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tipDrawTitle => 'New exercise drawings';
 
   @override
+  String get tipColoursTitle => 'Yellow works most, blue helps';
+
+  @override
+  String get tipColoursBody =>
+      'The drawings now use the colours of the body picture. Tap one to see it large.';
+
+  @override
+  String get tipMealInsideTitle => 'Add a food to a saved meal';
+
+  @override
+  String get tipMealInsideBody =>
+      'Same meal with something extra? Tap Add a food inside it. Your saved meal stays as it is.';
+
+  @override
   String get tipDrawBody => 'A man or a woman shows each move smoothly, with the working muscle in colour.';
 
   @override

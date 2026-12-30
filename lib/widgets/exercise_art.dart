@@ -8,6 +8,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../catalog/exercise_catalog.dart' show kSportIcons;
 import '../theme/app_colors.dart';
 import 'line_art.dart';
+import 'muscle_target_card.dart' show helperColor, mainWorkColor;
 import 'shimmer.dart';
 
 IconData? sportIcon(String id) => switch (kSportIcons[id]) {
@@ -41,7 +42,8 @@ class ExerciseArtData {
 
   Rect get bounds => lines.bounds;
 
-  void paintStill(Canvas canvas, Size size, Color color, {Color? work}) => _ArtPainter(this, color, work ?? color.withValues(alpha: 0.35), null).paint(canvas, size);
+  void paintStill(Canvas canvas, Size size, Color color) =>
+      _ArtPainter(this, color, color.withValues(alpha: 0.42), color.withValues(alpha: 0.2), null).paint(canvas, size);
 }
 
 String artFor(String slug, String figure) => kLineArt.contains(slug) ? '$slug@${figure == 'female' ? 'f' : 'm'}' : slug;
@@ -70,17 +72,17 @@ Future<ExerciseArtData> loadExerciseArt(String slug) {
 }
 
 const _stillLimit = 160;
-final _stills = <(ExerciseArtData, int, int, Color, Color), ui.Image>{};
+final _stills = <(ExerciseArtData, int, int, Color, Color, Color), ui.Image>{};
 
-ui.Image _still(ExerciseArtData art, Size size, double dpr, Color color, Color work) {
+ui.Image _still(ExerciseArtData art, Size size, double dpr, Color color, Color work, Color help) {
   final w = (size.width * dpr).round();
   final h = (size.height * dpr).round();
-  final key = (art, w, h, color, work);
+  final key = (art, w, h, color, work, help);
   final hit = _stills.remove(key);
   if (hit != null) return _stills[key] = hit;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)..scale(dpr);
-  _ArtPainter(art, color, work, null).paint(canvas, size);
+  _ArtPainter(art, color, work, help, null).paint(canvas, size);
   final picture = recorder.endRecording();
   final image = picture.toImageSync(w, h);
   picture.dispose();
@@ -193,7 +195,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       final c = _c!;
       child = RepaintBoundary(
         child: CustomPaint(
-          painter: _ArtPainter(art, widget.ink ?? gc.text, _work(gc), c),
+          painter: _ArtPainter(art, widget.ink ?? gc.text, _work(context), _help(context), c),
           size: Size.infinite,
         ),
       );
@@ -202,7 +204,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
         final size = box.biggest;
         if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
         return RawImage(
-          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), widget.ink ?? gc.text, _work(gc)).clone(),
+          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), widget.ink ?? gc.text, _work(context), _help(context)).clone(),
           width: size.width,
           height: size.height,
         );
@@ -222,7 +224,9 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
     );
   }
 
-  Color _work(GymColors gc) => widget.ink == null ? gc.brass : const Color(0xFFFFC933);
+  Color _work(BuildContext context) => widget.ink == null ? mainWorkColor(context) : kBib;
+
+  Color _help(BuildContext context) => widget.ink == null ? helperColor(context) : const Color(0xFF86ABFF);
 
   Widget _fallback(GymColors gc, double height) => Center(
         child: Icon(widget.icon ?? PhosphorIconsRegular.barbell,
@@ -232,19 +236,20 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
 }
 
 class _ArtPainter extends CustomPainter {
-  _ArtPainter(this.art, this.color, this.work, this.anim) : super(repaint: anim);
+  _ArtPainter(this.art, this.color, this.work, this.help, this.anim) : super(repaint: anim);
 
   final ExerciseArtData art;
   final Color color;
   final Color work;
+  final Color help;
   final Animation<double>? anim;
 
   @override
   void paint(Canvas canvas, Size size) {
-    art.lines.paint(canvas, size, ink: color, work: work, t: anim?.value);
+    art.lines.paint(canvas, size, ink: color, work: work, help: help, t: anim?.value);
   }
 
   @override
   bool shouldRepaint(_ArtPainter old) =>
-      old.art != art || old.color != color || old.work != work || old.anim != anim;
+      old.art != art || old.color != color || old.work != work || old.help != help || old.anim != anim;
 }

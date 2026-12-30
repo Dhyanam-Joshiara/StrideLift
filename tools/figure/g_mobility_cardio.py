@@ -253,7 +253,7 @@ ALL.update({'cat-cow-stretch':CatCow,'worlds-greatest-stretch':Worlds,'leg-swing
 def cs(a): a=np.radians(a); return np.cos(a),np.sin(a)
 class Gait(M):
     work=('quads','calves','glutes'); cam=(78,8,(0,.1,0),21.0,860,720); cyclic=True
-    A,off,f0,f1,lean,arm,a0,elbow,bounce,slope=30,8,16,90,9,38,0,85,.5,0.
+    A,off,f0,f1,lean,arm,a0,elbow,bounce,slope=30,8,16,90,9,33,-18,83,.5,0.
     def pose(s,t):
         k=s.k; ph0=2*np.pi*t+.45; p={'neck':-s.lean*.4,'curl':65,'clav':(-3,0),'rootR':rot(X,s.lean)}; legs={}
         for d,q in SIDES:
@@ -266,7 +266,7 @@ class Gait(M):
             F=F+np.array([0,F[2]*tn+max(0,pitch)/45*.55*(np.cos(ph)<.3),0]); p['foot'+d]=F; p['footR'+d]=rot(X,pitch-s.slope); p['toe'+d]=-pitch*.8 if (pitch>0 and np.cos(ph)<.2) else 0
         p['root']=p['root']+np.array([0,-.3*tn,0]); o=s.probe(p)
         for d,q in SIDES:
-            ph=legs[d][0]; a=s.a0-s.arm*np.sin(ph); S=o[d]; u=np.array([q*.17,-cs(a)[0],cs(a)[1]]); b=a+s.elbow+(12 if s.elbow>50 else 8)*np.sin(-ph); f=np.array([-q*(.07 if s.elbow>50 else -.03),-cs(b)[0],cs(b)[1]]); s.arm2(p,d,S,u,f,[-q,0,0],pole=[q*.3,0,-1])
+            ph=legs[d][0]; a=s.a0-s.arm*np.sin(ph); S=o[d]; u=np.array([q*.17,-cs(a)[0],cs(a)[1]]); b=a+s.elbow+(4 if s.elbow>50 else 8)*np.sin(-ph); f=np.array([-q*(.07 if s.elbow>50 else -.03),-cs(b)[0],cs(b)[1]]); s.arm2(p,d,S,u,f,[-q,0,0],pole=[q*.3,0,-1])
         s.t=t; return p
     def props(s,f): return dashes(s,s.t*12,x=2.2,z0=-6,z1=6,gap=4)
 class OutRun(Gait): pass
@@ -480,7 +480,7 @@ class JumpingJack(M):
 def arms_run(s,p,o,sw,amp=40,q_out=.16):
     """bent arms pumping; sw: {side: -1..1}"""
     for d,q in SIDES:
-        a=-5+amp*sw[d]; S=o[d]; u=np.array([q*q_out,-cs(a)[0],cs(a)[1]]); b=a+88; s.arm2(p,d,S,u,[-q*.08,-cs(b)[0],cs(b)[1]],[-q,0,0],pole=[q*.35,0,-1])
+        a=-16+.7*amp*sw[d]; S=o[d]; u=np.array([q*q_out,-cs(a)[0],cs(a)[1]]); b=a+89; s.arm2(p,d,S,u,[-q*.08,-cs(b)[0],cs(b)[1]],[-q,0,0],pole=[q*.35,0,-1])
     p['curl']=65
 class HighKnees(M):
     work=('quads','hipflexors','abs'); cam=(56,9,(0,.2,.6),20.6,860,720); cyclic=True

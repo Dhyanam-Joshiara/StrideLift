@@ -63,7 +63,9 @@ class Rig:
             put('clav'+d,Rk,j['clavicle'+d],at('s1',j['clavicle'+d]))
             S0,E0,W0=j['upperarm01'+d],j['lowerarm01'+d],j['wrist'+d]
             S=at('clav'+d,S0); tgt=np.asarray(p['hand'+d],float); pole=np.asarray(p['elbow'+d],float)
-            E,Wp=s.ik(S,tgt,np.linalg.norm(E0-S0),np.linalg.norm(W0-E0),pole)
+            hold=p.get('hold'+d); psi=p.get('psi'+d,0.); L1,L2=np.linalg.norm(E0-S0),np.linalg.norm(W0-E0)
+            if hold is not None: E,Wp,Rhold,s.miss=s.reach(S,tgt,L1,L2,pole,psi,hold,p['G_'+d],p['grip'+d],d)
+            else: E,Wp=s.ik(S,tgt,L1,L2,s.swing(S,tgt,pole,psi)); Rhold=None
             def seg(A0,B0,A,B,ref0,ref): return frame(B-A,ref)@frame(B0-A0,ref0).T
             ax0=np.cross(E0-S0,W0-E0); ax=np.cross(E-S,Wp-E)
             if np.linalg.norm(ax)<1e-3: ax=np.cross(E-S,-pole)
@@ -72,20 +74,22 @@ class Rig:
             Rf=seg(E0,W0,E,Wp,np.cross(ax0,W0-E0),np.cross(ax,Wp-E)); put('farm'+d,Rf,E0,E)
             H0=j['finger3-1'+d]; fd0=nrm(H0-W0); pn0=nrm(np.cross(j['finger2-1'+d]-W0,j['finger5-1'+d]-W0))*sg
             hd=p.get('grip'+d)
-            Rh=Rf if hd is None else frame(hd[0],hd[1])@frame(fd0,pn0).T
+            Rh=Rhold if Rhold is not None else Rf if hd is None else frame(hd[0],hd[1])@frame(fd0,pn0).T
             put('hand'+d,Rh,W0,Wp)
             a=nrm(Wp-E); r0=nrm(np.cross(a,Rf@pn0)); r1=np.cross(a,Rh@pn0); r1=nrm(r1)
             ang=np.degrees(np.arctan2(np.dot(np.cross(r0,r1),a),np.dot(r0,r1)))
             put('ftw'+d,rot(a,ang*.6)@Rf,j['lowerarm02'+d],at('farm'+d,j['lowerarm02'+d]))
-            curl=p.get('curl',75)
+            curl=p.get('curl'+d,p.get('curl',75)); G_=p.get('G_'+d)
             for i in range(1,6):
                 pv='hand'+d; Rg=Rh
                 for k in(1,2,3):
                     h=j['finger%d-%d%s'%(i,k,d)]
                     if i==1: axl=np.cross(j['finger1-2'+d]-j['finger1-1'+d],j['finger3-1'+d]-j['finger1-1'+d]); c=curl*.45*(k>1)+curl*.12
                     else: axl=np.cross(fd0,-pn0) if False else np.cross(j['finger%d-2%s'%(i,d)]-j['finger%d-1%s'%(i,d)],pn0); c=curl*(1.0 if k<3 else .7)
-                    Rg=Rg@rot(axl,c); put('f%d-%d%s'%(i,k,d),Rg,h,at(pv,h)); pv='f%d-%d%s'%(i,k,d)
-            s.info['palm'+d]=at('hand'+d,W0+(H0-W0)*.95+pn0*.32)
+                    if G_ is not None: Rg=Rh@G_['thumb'][k-1] if i==1 else Rg@G_['curl'][(i,k)]
+                    else: Rg=Rg@rot(axl,c)
+                    put('f%d-%d%s'%(i,k,d),Rg,h,at(pv,h)); pv='f%d-%d%s'%(i,k,d)
+            s.info['palm'+d]=at('hand'+d,W0+(H0-W0)*.95+pn0*.32) if hold is None else np.asarray(hold[0],float)
             s.info['elbow'+d]=E; s.info['wrist'+d]=Wp; s.info['shoulder'+d]=S
             A0,K0,N0=j['upperleg01'+d],j['lowerleg01'+d],j['foot'+d]
             A=at('root',A0); K,N=s.ik(A,np.asarray(p['foot'+d],float),np.linalg.norm(K0-A0),np.linalg.norm(N0-K0),np.asarray(p['knee'+d],float))
@@ -98,6 +102,23 @@ class Rig:
             Rt=p.get('footR'+d,np.eye(3)); put('foot'+d,Rt,N0,N); t0=j['toe2-1'+d]; put('toe'+d,Rt@rot([1,0,0],p.get('toe'+d,0)),t0,at('foot'+d,t0))
             s.info['ankle'+d]=N; s.info['knee'+d]=K
         s.T=T; return s.skin(T)
+    @staticmethod
+    def swing(S,T,pole,psi):
+        """the elbow turns round the line from shoulder to hand"""
+        return pole if not psi else rot(T-S,psi)@np.asarray(pole,float)
+    def reach(s,S,W,a,b,pole,psi,hold,G,grip,d):
+        """the hand stays closed round the handle (point c, direction x) and turns round it until the wrist follows the forearm"""
+        c,x,lo,hi=hold[:4]; loose=hold[4] if len(hold)>4 else 0; X_=x; K0=nrm(s.j['finger2-1'+d]-s.j['finger5-1'+d]); W0=s.j['wrist'+d]; x0,pn0=G['x0'],G['pn']; f0=nrm(G['fd']-G['fd']@x0*x0); sg=np.sign(np.cross(x0,f0)@pn0); B=np.stack([x0,f0,pn0],1); W=np.asarray(W,float); fl=nrm(np.asarray(grip[0],float)); pl=nrm(np.asarray(grip[1],float))
+        for _ in range(9):
+            E,Wk=s.ik(S,W,a,b,s.swing(S,W,pole,psi)); f=nrm(Wk-E)
+            if loose:
+                # a band or a kettlebell handle gives way: tilt it until the hand is in line with the forearm
+                t=np.degrees(np.arcsin(np.clip(X_@f,-1,1))); q=np.clip(t,-9,9); q=t-np.clip(t-q,-loose,loose); u=X_-X_@f*f
+                if np.linalg.norm(u)>1e-3: x=nrm(u)*np.cos(np.radians(q))+f*np.sin(np.radians(q))
+            f=nrm(f-f@x*x); g=nrm(np.cross(x,f))*sg; be=np.arctan2(pl@f,fl@f); be=np.clip(be,np.radians(lo),np.radians(hi)); fd=np.cos(be)*f-np.sin(be)*g; pn=sg*np.cross(x,fd); R=np.stack([x,fd,pn],1)@B.T; Wn=c-R@(G['c0']-W0); W=W*.35+Wn*.65 if _<7 else Wn
+        E,Wk=s.ik(S,W,a,b,s.swing(S,W,pole,psi)); gap=W-Wk; g_=np.linalg.norm(gap)
+        if 1e-6<g_<.4: E=E+gap*.5; Wk=W; g_=0. if g_<.22 else g_-.22   # the last centimetre: shoulder and arm give a little, the hand never leaves the handle
+        return E,Wk,R,float(g_)
     @staticmethod
     def ik(S,T,a,b,pole):
         v=T-S; L=np.linalg.norm(v); u=v/L; L=min(L,(a+b)*.9995); L=max(L,abs(a-b)*1.02); T=S+u*L

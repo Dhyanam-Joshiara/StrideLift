@@ -94,8 +94,8 @@ class LandmineRot(Ex):
         for d,q in(('.L',1),('.R',-1)):
             u=max(0,a*(-q)); p['footR'+d]=rot(Y,q*14+a*40*u)@rot(X,26*u); p['foot'+d]=p['foot'+d]+V(0,.8*u,0); p['toe'+d]=-26*u; p['knee'+d]=nrm(V(q*.2+a*.5*u,0,1))
         B=V(0,s.floor+.4,12.5*k); S=(SH(s,p,1)+SH(s,p,-1))/2; top=V(0,S[1]+1.6*k,3.9*k); L=np.linalg.norm(top-B)
-        hip=V(a*3.9*k,s.floor+8.6*k,1.6*k); c=mix(hip,top,np.cos(a*np.pi/2)**1.0)+V(a*.6*np.sin(np.pi*abs(a))*k,0,0); c=onbar(B,L,c); s.bar=c; s.B=B
-        for d,q in(('.L',1),('.R',-1)): put(s,p,d,c+V(q*.28,q*.12,0)*k,nrm(V(-q*.6,.5,.6)),V(-q,0,0),V(q*.8,-.7,-.1))
+        hip=V(a*4.3*k,s.floor+9.0*k,3.0*k); c=mix(hip,top,np.cos(a*np.pi/2)**1.0)+V(a*.6*np.sin(np.pi*abs(a))*k,0,0); c=onbar(B,L,c); s.bar=c; s.B=B
+        for d,q in(('.L',1),('.R',-1)): put(s,p,d,c+nrm(c-B)*(.28*q-.1)*k,nrm(V(-q*.6,.5,.6)),V(-q,0,0),rot(Y,a*52)@V(q*.75,-.9,-.05))
         return p
     def props(s,f): return lm(s.bar,s.B,1.25)
 class PushPress(Ex):
@@ -302,8 +302,8 @@ class Halo(Ex):
     def pose(s,t):
         k=s.k; a=2*np.pi*t; p={'curl':70,'neck':0}; base(s,p,.99,0,0,1.25,12); p['clav']=(8+10*(1-np.cos(a))/2,4)
         u=(1-np.cos(a))/2; hy=s.j['head'][1]
-        c=V(np.sin(a)*2.3*k,ang(s.sh[1]-1.6*k,hy+.2*k,u),ang(2.45,-1.75,u)*k); s.bar=c; x=V(np.cos(a),0,-np.sin(a)*.8); x=nrm(x)
-        for d,q in(('.L',1),('.R',-1)): put(s,p,d,c+x*q*.55*k+Y*.1,nrm(V(-q*.2,1,0)+V(0,0,.1)),-x*q,V(q*1,-.55+.3*u,.1-.2*u))
+        c=V(np.sin(a)*1.75*k,ang(s.sh[1]-1.0*k,hy+.35*k,u**.8),(ang(2.6,-1.75,u)+.75*abs(np.sin(a)))*k); s.bar=c; x=V(np.cos(a),0,-np.sin(a)*.8); x=nrm(x)
+        for d,q in(('.L',1),('.R',-1)): put(s,p,d,c+x*q*.55*k+Y*.1,nrm(V(-q*.2,1,0)+V(0,0,.1)),-x*q,nrm(mix(nrm(mix(V(q*.6,-1,.1),V(q*.75-.5*np.sin(a),.9,.75),np.clip(u*1.7,0,1))),V(0,-.1,1),max(0,-q*np.sin(a))**.7)))
         s.x=x; return p
     def props(s,f): return kb(s.bar,Y,k=s.k,ax=s.x)
 class Windmill(Ex):

@@ -4,21 +4,25 @@ Draws the outlines of a real 3D body, man or woman, for any moment of an exercis
 
 ## How a drawing is made
 
-1. `body.py` loads the body, `rig.py` bends its joints, `figure.py` adds clothes, hair, muscle lines and the coloured muscles.
-2. `m_*.py` and `g_*.py` hold the exercises. Each is a small class: hands, feet and hips from start to end, the equipment, the camera and the muscles. `props.py` and `kit_gc.py` hold bars, benches and other parts. [`GUIDE.md`](GUIDE.md) shows how to write one.
-3. `make.py <drawing>:<male|female>:<module>` computes one repetition. `fit.py` moves the camera back until the whole body is in the picture, and chooses 25 to 72 pictures, more for big and fast movements.
-4. `draw.py` finds the outlines, `lines.py` turns them into smooth strokes.
-5. `pack.py` writes `assets/lines/<drawing>.<m|f>.bin`, `connect.py` updates the list in `lib/widgets/line_art.dart` and the exercise list. Set `GYM` to the folder of the app.
+1. `body.py` loads the body, `rig.py` bends its joints, `figure.py` adds clothes, hair, face and the fine muscle lines.
+2. `m_*.py` and `g_*.py` hold the exercises. Each is a small class: hands, feet and hips from start to end, the equipment and the camera. `props.py` and `kit_gc.py` hold bars, benches and other parts. [`GUIDE.md`](GUIDE.md) shows how to write one.
+3. `grasp.py` closes a hand round a handle: every finger bends until it touches, the thumb closes from the other side. `arms.py` finds the handle each hand holds, keeps the wrist in line with the forearm and turns the elbow where a real arm could not go further, or where it would pass through the body. The same for the whole movement, so nothing jumps.
+4. `anat.py` holds the 24 muscle parts and the direction of their fibres. `shares.json` is written by the app itself, so yellow (works most) and blue (helps) are always the same as on the 2D body. `shares.py` reads it.
+5. `angle2.py` looks for a camera from which the yellow muscle can be seen, as near as possible to the first one, and only if the movement stays clear. `ang_fix.json` holds angles chosen by hand, `core.json` the exercises that show the side of the belly.
+6. `full.py` draws one moment: outline, fine lines, yellow, blue, fibres. Hands come from a close-up of their own, three times sharper. `draw.py` finds the outlines, `lines.py` turns them into smooth strokes.
+7. `make2.py <drawing>:<male|female>` computes one repetition. `fit.py` moves the camera back until the whole body is in the picture, and chooses 25 to 72 pictures, more for big and fast movements.
+8. `pack.py` writes `assets/lines/<drawing>.<m|f>.bin`, `connect.py` updates the list in `lib/widgets/line_art.dart` and the exercise list. Set `GYM` to the folder of the app.
 
-`lib/widgets/line_art.dart` reads and plays a drawing, sharp at any size, about 50 KB each.
+`lib/widgets/line_art.dart` reads and plays a drawing, sharp at any size.
 
 ## Checks
 
 | Script | What it shows |
 |---|---|
-| `review.py`, `film.py` | Start, middle and end, or a whole movement, to compare with the written steps |
-| `motion.py`, `strip.py` | The biggest step between two neighbouring pictures, and the pictures around it |
-| `yellow.py`, `angle.py` | Whether the working muscle can be seen, and a better camera angle if not |
+| `armall.py`, `allstat.py` | Wrist, forearm and elbow of every hand against what a real arm can do, and arms that pass through the body |
+| `upper.py`, `hbef.py`, `hands.py` | Arms and hands close up, shaded, also before and after |
+| `still2.py` | Two moments of every finished drawing |
+| `film.py`, `motion.py`, `strip.py` | A whole movement, and the biggest step between two neighbouring pictures |
 
 `test/line_art_test.dart` checks that every exercise has both drawings, that nothing jumps and that a muscle is visible.
 

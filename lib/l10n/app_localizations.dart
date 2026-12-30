@@ -42176,6 +42176,30 @@ abstract class AppLocalizations {
   /// **'New exercise drawings'**
   String get tipDrawTitle;
 
+  /// No description provided for @tipColoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow works most, blue helps'**
+  String get tipColoursTitle;
+
+  /// No description provided for @tipColoursBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The drawings now use the colours of the body picture. Tap one to see it large.'**
+  String get tipColoursBody;
+
+  /// No description provided for @tipMealInsideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a food to a saved meal'**
+  String get tipMealInsideTitle;
+
+  /// No description provided for @tipMealInsideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Same meal with something extra? Tap Add a food inside it. Your saved meal stays as it is.'**
+  String get tipMealInsideBody;
+
   /// No description provided for @tipDrawBody.
   ///
   /// In en, this message translates to:

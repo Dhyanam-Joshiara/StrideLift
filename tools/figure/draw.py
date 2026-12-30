@@ -18,12 +18,13 @@ def vnorm(V,F):
     for i in range(3):
         for k in range(3): N[:,k]+=np.bincount(F[:,i],n[:,k],len(V))
     return N/(np.linalg.norm(N,axis=1,keepdims=True)+1e-12)
-def cast(cam,V,F,lab,smooth):
+def scene(V,F): sc=rs.EmbreeScene(); TriangleMesh(sc,V[F].astype(np.float32)); return sc
+def cast(cam,V,F,lab,smooth,sc=None,N=None):
     """lab: label per face; smooth: per face true = interpolated normals"""
-    sc=rs.EmbreeScene(); TriangleMesh(sc,V[F].astype(np.float32)); o,d=cam.rays(); r=sc.run(o,d,output=1)
+    sc=scene(V,F) if sc is None else sc; o,d=cam.rays(); r=sc.run(o,d,output=1)
     H,W=cam.H,cam.W; t=r['primID'].reshape(H,W); z=r['tfar'].reshape(H,W).astype(float); u=r['u'].reshape(H,W); v=r['v'].reshape(H,W); hit=t>=0
-    z[~hit]=1e3; tt=np.where(hit,t,0); N=vnorm(V,F); fn=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-12
-    th=t[hit]; f_=F[th]; uh,vh=u[hit][:,None],v[hit][:,None]; nh=N[f_[:,0]]*(1-uh-vh)+N[f_[:,1]]*uh+N[f_[:,2]]*vh; sh=smooth[th]; nh[~sh]=fn[th[~sh]]; nh/=np.linalg.norm(nh,axis=-1,keepdims=True)+1e-12; n=np.zeros(t.shape+(3,),nh.dtype); n[hit]=nh
+    z[~hit]=1e3; tt=np.where(hit,t,0); N=vnorm(V,F) if N is None else N
+    th=t[hit]; f_=F[th]; fn=np.cross(V[f_[:,1]]-V[f_[:,0]],V[f_[:,2]]-V[f_[:,0]]); fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-12; uh,vh=u[hit][:,None],v[hit][:,None]; nh=N[f_[:,0]]*(1-uh-vh)+N[f_[:,1]]*uh+N[f_[:,2]]*vh; sh=smooth[th]; nh[~sh]=fn[~sh]; nh/=np.linalg.norm(nh,axis=-1,keepdims=True)+1e-12; n=np.zeros(t.shape+(3,),nh.dtype); n[hit]=nh
     P=o.reshape(H,W,3)+d.reshape(H,W,3)*z[...,None]; L=np.where(hit,lab[tt],-1); return dict(z=z,n=n,P=P,L=L,hit=hit,tri=t,u=u,v=v,sm=smooth[tt]&hit)
 def edges(b,gap=.16,crease=.62,quiet=(),jump=.5):
     P,n,L,hit=b['P'],b['n'],b['L'],b['hit']; E=np.zeros(L.shape,bool)
@@ -35,7 +36,8 @@ def edges(b,gap=.16,crease=.62,quiet=(),jump=.5):
         both=hit[A]&hit[B]
         if 'rest' in b:
             body=b['on'][A]&b['on'][B]; far=np.linalg.norm(b['rest'][A]-b['rest'][B],axis=-1)>jump; calm=body&(b['headw'][A]>.8)&(b['headw'][B]>.8); e|=body&far&~calm
-        else: calm=False
+        else: calm=np.False_
+        if 'mute' in b: same=(b['mute'][A]>0)&(b['mute'][A]==b['mute'][B]); e&=~same; calm=calm|same; both=both&~same
         dp=P[B]-P[A]; r1=np.abs((dp*n[A]).sum(-1)); r2=np.abs((dp*n[B]).sum(-1)); e|=both&~calm&(np.minimum(r1,r2)>gap)
         e|=both&~b['sm'][A]&~b['sm'][B]&((n[A]*n[B]).sum(-1)<crease)
         near=np.where(b['z'][A]<=b['z'][B],0,1); E[A]|=e&(near==0); E[B]|=e&(near==1)

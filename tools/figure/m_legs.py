@@ -41,12 +41,12 @@ class LegPress(Ex):
     work=('quads','glutes'); cam=(74,8,(0,-2.3,1.9),19.0,1000,720); arrow=(('ankle.L',),(20,-92),1)
     def pose(s,t):
         k=s.k; R=rot(X,-48); p={'rootR':R,'neck':20,'curl':80,'spine':4}; H=np.array([0,-6.0,-1.9]); p['root']=H+R@(s.root-np.array([0,s.hip[1],s.hip[2]])); s.R=R; s.p0=p['root']; u=nrm(np.array([0,.70,.71])); s.u=u; D=(s.leg+s.shin)*ang(.60,.965,t); s.pl=H+u*D
-        for d,q in(('.L',1),('.R',-1)): p['foot'+d]=s.pl+np.array([q*1.35,.15,0]); p['footR'+d]=rot(X,-45)@rot(Y,q*8); p['knee'+d]=np.array([q*.35,1,-.6]); c=H+np.array([q*2.35,1.1,.3]); s.grip(p,d,c,nrm(np.array([0,-.75,.65])),np.array([-q,0,0])); p['elbow'+d]=np.array([q*.35,-.2,-1])
+        for d,q in(('.L',1),('.R',-1)): p['foot'+d]=s.pl+np.array([q*1.35,.15,0]); p['footR'+d]=rot(X,-128)@rot(Y,q*8); p['knee'+d]=np.array([q*.35,1,-.6]); c=H+np.array([q*2.35,1.1,.3]); s.grip(p,d,c,nrm(np.array([0,-.75,.65])),np.array([-q,0,0])); p['elbow'+d]=np.array([q*.35,-.2,-1])
         p['clav']=(-6,-6); return p
     def props(s,f):
-        fl=s.floor; R=s.R; u=s.u; b=lambda v,sz: box(R@(np.asarray(v)-s.root)+s.p0,sz,R); Q=rot(X,-45); c=s.pl+u*1.02; n=np.array([0,-.71,.70]); o=[box(c,[4.6,.4,4.4],Q),b([0,s.root[1]+3.6,-1.66*s.k-.15],[2.4,8.0,.5]),box(np.array([0,-7.55,-1.1]),[2.4,.5,2.8],rot(X,-14))]
+        fl=s.floor; R=s.R; u=s.u; b=lambda v,sz: box(R@(np.asarray(v)-s.root)+s.p0,sz,R); Q=rot(X,45); c=s.pl+u*1.05; n=np.array([0,-.71,.70]); o=[box(c,[4.6,.4,4.4],Q),b([0,s.root[1]+3.6,-1.66*s.k-.15],[2.4,8.0,.5]),box(np.array([0,-7.55,-1.1]),[2.4,.5,2.8],rot(X,-14))]
         for q in(1,-1): a0=np.array([q*2.75,-7.6,-.2]); o+=[cyl(a0,a0+u*13.2,.2),cyl(np.array([q*2.35,-6.2,-1.6]),np.array([q*2.35,-4.2,-1.6])+np.array([0,0,.9]),.14)]
-        top=np.array([0,-7.6,-.2])+u*13.2; return o+[box([0,(top[1]+fl)/2,top[2]],[6.0,.5,.5]),box([2.75,(top[1]+fl)/2,top[2]],[.5,top[1]-fl,.5]),box([-2.75,(top[1]+fl)/2,top[2]],[.5,top[1]-fl,.5]),box([0,fl+.2,(top[2]-4)/2],[6.0,.4,top[2]+6])]+plate(c+u*.9+X*2.9,X,1.5,.5)+plate(c+u*.9-X*2.9,X,1.5,.5)
+        top=np.array([0,-7.6,-.2])+u*13.2; return o+[box([0,(top[1]+fl)/2,top[2]],[6.0,.5,.5]),box([2.75,(top[1]+fl)/2,top[2]],[.5,top[1]-fl,.5]),box([-2.75,(top[1]+fl)/2,top[2]],[.5,top[1]-fl,.5]),box([0,fl+.2,(top[2]-4)/2],[6.0,.4,top[2]+6])]+plate(c+u*1.7+X*2.9,X,1.25,.5)+plate(c+u*1.7-X*2.9,X,1.25,.5)
 class LegExt(SeatMachine):
     work=('quads',); cam=(66,10,(0,-1.0,1.6),18.0,900,720); arrow=(('ankle.L',),(-50,-50),1)
     def pose(s,t):

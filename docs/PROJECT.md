@@ -8,7 +8,7 @@ The one place that says where StrideLift stands: what we are building, what was 
 
 | | |
 |---|---|
-| Newest published version | 1.10.0 (25 December 2026) |
+| Newest published version | 1.12.0 (29 December 2026) |
 | Language | English only. Other languages stay in the code, hidden |
 | Goal | Track, motivate and grow better, for ordinary people |
 
@@ -69,7 +69,20 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.12.0: being built
+## Version 1.13.0: being built
+
+30 December 2026. The owner trained and ate with 1.12.0 for a day.
+
+| # | Request | Cause found | Status |
+|---|---|---|---|
+| 1 | "I had the same meal, just one more thing, but I was not able to add or remove in the saved meals" | Inside a saved meal on the plate there was no way to add. A food from the search landed beside it. "Repeat from another day" logged at once | Done: "Add a food" inside the meal, repeating comes to the plate first, ingredients open with one tap. See [FOOD_LOGGING.md](FOOD_LOGGING.md) |
+| 2 | More detail in the drawings, on the whole person | The body had only a few lines | Done: face, hair, shoulders, back, arms, knees, calves, and fibre lines in the working muscle |
+| 3 | Yellow and blue like on the 2D picture | The drawings had one colour | Done: the app writes down which part works most and which helps, the drawings use exactly that |
+| 4 | "Look at the hand movements and position, they are not correct, for many exercises" | The hand was placed by numbers and the forearm came in from any side, so the wrist broke. Fingers did not close, the thumb did nothing, and small lines of the hand were dropped | Done, see below |
+
+**Hands and arms, measured.** Every hand in all 525 drawings was compared with what a real wrist, forearm and elbow can do. Before: 188 drawings with the wrist bent too far sideways, 290 with it bent too far back or in, 24 with an arm passing through the body. Now the hand closes round its real handle, the wrist follows the forearm and the elbow gives way. What is left are positions that really look like that, such as a push-up or the human flag. Drawn anew by hand: landmine rotation, kettlebell halo, hack squat, cossack squat, sissy squat, running arms, the plate in the weighted push-up. All were looked at in two moments.
+
+## Version 1.12.0: published 29 December 2026
 
 29 December 2026. The owner trained with the app and sent nine points.
 

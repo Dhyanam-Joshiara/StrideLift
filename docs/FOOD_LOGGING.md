@@ -43,7 +43,11 @@ A saved meal comes with all its foods as lines. The control next to its name is 
 
 Half or double is still the same meal, so there is no question.
 
-"Save this as a meal" keeps any plate for next time. To change a saved meal on purpose: Food, "Saved meals", the three dots, "Edit the saved meal".
+**One more food in the meal?** Tap "Add a food" under the foods of the saved meal. The search opens and says "What you pick goes into Dal rice". Typing, scanning and a new food work as usual. The cross beside a food takes it out. The same works when you change a meal you already logged.
+
+**The same as another day?** The three dots of a meal, "Repeat from". The foods come to your plate first, so you can add or remove something before you log them.
+
+"Save this as a meal" keeps any plate for next time. To change a saved meal on purpose: Food, "Saved meals", the three dots, then tap an ingredient, "Add ingredient" or "Edit the saved meal".
 
 ## Closed the window too early?
 

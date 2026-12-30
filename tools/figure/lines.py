@@ -2,8 +2,11 @@
 import numpy as np, cv2, json, struct
 from figure import *
 from skimage.morphology import skeletonize
+_top={}
 def finer(V,F):
-    N=vnorm(V,F); e=np.sort(np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1); u,inv=np.unique(e,axis=0,return_inverse=True); a,b=u[:,0],u[:,1]; m=(V[a]+V[b])/2
+    N=vnorm(V,F)
+    if id(F) not in _top: e=np.sort(np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1); _top[id(F)]=np.unique(e,axis=0,return_inverse=True)+(F,)
+    u,inv,_=_top[id(F)]; a,b=u[:,0],u[:,1]; m=(V[a]+V[b])/2
     pa=m-((m-V[a])*N[a]).sum(1,keepdims=True)*N[a]; pb=m-((m-V[b])*N[b]).sum(1,keepdims=True)*N[b]; M=m*.3+.35*(pa+pb); n=len(F); i=len(V)+inv.reshape(3,n); 
     G=np.vstack([np.stack([F[:,0],i[0],i[2]],1),np.stack([i[0],F[:,1],i[1]],1),np.stack([i[2],i[1],F[:,2]],1),np.stack([i[0],i[1],i[2]],1)]); return np.vstack([V,M]),G,u
 def trace(S):
@@ -28,7 +31,11 @@ def trace(S):
     return [np.array(l,float)[:,::-1]-1 for l in out]
 def join(L,cos=.55):
     """lines that meet and go straight on become one"""
-    L=[l for l in L if len(l)>1]; 
+    L=[l for l in L if len(l)>1]; W={}
+    def way(l,s):
+        k=(id(l),s)
+        if k not in W: v=(l[min(9,len(l)-1)]-l[0]) if s==0 else (l[-min(10,len(l))]-l[-1]); n=(v[0]*v[0]+v[1]*v[1])**.5+1e-12; W[k]=(float(v[0]/n),float(v[1]/n),l)
+        return W[k]
     while True:
         ends={}
         for i,l in enumerate(L):
@@ -39,7 +46,7 @@ def join(L,cos=.55):
                 for b in range(a+1,len(v)):
                     (i,s),(j,t)=v[a],v[b]
                     if i==j: continue
-                    d=lambda l,s:nrm((l[min(9,len(l)-1)]-l[0]) if s==0 else (l[-min(10,len(l))]-l[-1])); c=-float(d(L[i],s)@d(L[j],t))
+                    p_,q_=way(L[i],s),way(L[j],t); c=-(p_[0]*q_[0]+p_[1]*q_[1])
                     if c>cos and (best is None or c>best[0]): best=(c,i,s,j,t)
         if best is None: return L
         _,i,s,j,t=best; A=L[i][::-1] if s==0 else L[i]; B=L[j] if t==0 else L[j][::-1]; N=np.vstack([A,B[1:]]); L=[l for k,l in enumerate(L) if k not in(i,j)]+[N]
@@ -51,9 +58,13 @@ def smooth(l,sig):
     s=min(sig,len(l)/6); e=np.vstack([2*l[0]-l[1:][::-1],l,2*l[-1]-l[:-1][::-1]]); q=gaussian_filter1d(e,s,axis=0)[len(l)-1:2*len(l)-1]; q[0]=l[0]; q[-1]=l[-1]; return q
 def rdp(l,eps):
     if len(l)<3: return l
-    a,b=l[0],l[-1]; d=b-a; n=np.linalg.norm(d)
-    q=np.abs(np.cross(np.r_[d,0],np.c_[l-a,np.zeros(len(l))])[:,2])/n if n>1e-6 else np.linalg.norm(l-a,axis=1)
-    i=int(q.argmax()); return np.vstack([rdp(l[:i+1],eps)[:-1],rdp(l[i:],eps)]) if q[i]>eps else np.array([a,b])
+    l=np.asarray(l,float); X,Y=l[:,0],l[:,1]; keep=np.zeros(len(l),bool); keep[0]=keep[-1]=True; todo=[(0,len(l)-1)]
+    while todo:
+        a,b=todo.pop()
+        if b-a<2: continue
+        x,y=X[a:b+1]-X[a],Y[a:b+1]-Y[a]; dx,dy=x[-1],y[-1]; n=(dx*dx+dy*dy)**.5; q=np.abs(dx*y-dy*x)/n if n>1e-6 else np.sqrt(x*x+y*y); i=int(q.argmax())
+        if q[i]>eps: keep[a+i]=True; todo+=[(a,a+i),(a+i,b)]
+    return l[keep]
 def straight(l,eps=1.5,least=34):
     """equipment: long nearly straight stretches become exactly straight"""
     k=[0]; 

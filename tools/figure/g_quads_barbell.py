@@ -376,13 +376,13 @@ class HackMachine(Ex):
         axis=nrm(np.array([0,.80,-.6])); hip=P+axis*ang(D0,D1,t); p['root']=hip+R@(s.root-np.array([0,s.hip[1],s.hip[2]])); s.p0=p['root']; rt=p['root']; T=lambda v:R@(np.asarray(v,float)-s.root)+rt; s.T_=T
         for d,q in(('.L',1),('.R',-1)): p['foot'+d]=P+np.array([q*1.25,.1,0]); p['footR'+d]=rot(X,-22)@rot(Y,q*12); p['knee'+d]=np.array([q*.28,.5,1])
         p['clav']=(0,0)
-        for d,q in(('.L',1),('.R',-1)): c=T([q*2.15*k,s.sh[1]+.0,1.0]); s.grip(p,d,c,nrm(R@np.array([0,.3,1])),np.array([-q,0,0])); p['elbow'+d]=nrm(R@np.array([q*.5,-1,.3]))
+        for d,q in(('.L',1),('.R',-1)): c=T([q*2.35*k,s.sh[1]+.35*k,1.3*k]); s.grip(p,d,c,nrm(R@np.array([0,1,.1])),np.array([-q,0,0])); p['elbow'+d]=nrm(R@np.array([q*.75,-1,.5]))
         return p
     def props(s,f):
         fl=s.floor; R=s.R; T=s.T_; u=s.u; k=s.k; P=s.P; o=[]
         pad=T([0,s.root[1]+2.7,-1.45*k-.2]); o+=[box(pad,[2.3,6.6,.45],R)]
         for q in(1,-1):
-            x=q*1.45*k; sp=T([x,s.sh[1]+.75*k,-.1]); o+=[cyl(sp-X*.55*k,sp+X*.55*k,.4,20),cyl(sp,T([x,s.sh[1]+.75*k,-1.7]),.16),cyl(T([q*2.15*k,s.sh[1]+.0,.7]),T([q*2.15*k,s.sh[1]+.0,1.35]),.14),cyl(T([q*2.15*k,s.sh[1],.7]),T([x,s.sh[1]+.5,-1.7]),.12)]
+            x=q*1.45*k; sp=T([x,s.sh[1]+.75*k,-.1]); o+=[cyl(sp-X*.55*k,sp+X*.55*k,.4,20),cyl(sp,T([x,s.sh[1]+.75*k,-1.7]),.16),cyl(T([q*2.35*k,s.sh[1]+.35*k,.7*k]),T([q*2.35*k,s.sh[1]+.35*k,1.95*k]),.14),cyl(T([q*2.35*k,s.sh[1]+.35*k,.7*k]),T([x,s.sh[1]+.6,-1.7]),.12)]
             a=np.array([q*2.35,fl+.6,0]); a[2]=pad[2]-(a[1]-pad[1])*u[2]/u[1]*(-1) if False else 0
             z0=pad[2]-u[2]*3.0; y0=pad[1]-u[1]*3.0; lo=np.array([q*2.35,fl+.4,z0+u[2]/u[1]*(fl+.4-y0)-1.1]); hi=lo+u*13.5; o+=[cyl(lo,hi,.22),box([q*2.35,(hi[1]+fl)/2,hi[2]-.1],[.35,hi[1]-fl,.35]),box([q*2.35,fl+.18,(hi[2]+4.0)/2],[.5,.36,4.0-hi[2]+.6])]
         o+=[box(P+np.array([0,-1.1,.45]),[4.6,.45,3.6],rot(X,-22)),box([0,(P[1]-1.5+fl)/2,P[2]+1.0],[3.8,P[1]-1.5-fl,.5])]

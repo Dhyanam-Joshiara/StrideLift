@@ -43,3 +43,5 @@ class HangRaise2(m_legs.HangRaise):
         return p
 class BirdDog2(g_core.BirdDog): work=('abs','obliques','erectors','glutes')
 ALL.update({'scapular-push-up':ScapPush2,'hanging-leg-raise':HangRaise2,'bird-dog':BirdDog2})
+
+import m_upper as _mu; ALL['dumbbell-shrug']=_mu.Shrug

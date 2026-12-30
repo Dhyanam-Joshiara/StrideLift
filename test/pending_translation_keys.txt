@@ -4405,3 +4405,7 @@ plateAddFood
 plateAddFoodTo
 plateInto
 plateIntoHint
+tipColoursTitle
+tipColoursBody
+tipMealInsideTitle
+tipMealInsideBody

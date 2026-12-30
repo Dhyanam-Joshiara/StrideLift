@@ -4,11 +4,21 @@ import 'dart:ui';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
+import 'package:gymmane/models/muscle_parts.dart';
+import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/exercise_art.dart';
 import 'package:gymmane/widgets/line_art.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+  });
 
   test('the list of new drawings matches the files, a man and a woman each', () {
     final files = Directory('assets/lines').listSync().map((f) => f.uri.pathSegments.last).toSet();
@@ -23,7 +33,11 @@ void main() {
         final art = LineArt.parse(await rootBundle.load('assets/lines/$s.$f.bin'));
         expect(art.frames.length, art.round ? inInclusiveRange(36, 72) : inInclusiveRange(25, 61), reason: '$s $f');
         expect(art.bounds.width > 150 && art.bounds.height > 200, isTrue, reason: '$s $f ${art.bounds}');
-        expect(art.frames.where((x) => !x.muscle.getBounds().isEmpty).length, greaterThan(art.frames.length ~/ 2), reason: '$s $f');
+        bool most(Path Function(LineFrame) part) => art.frames.where((x) => !part(x).getBounds().isEmpty).length > art.frames.length ~/ 2;
+        final shares = [for (final e in kExercises) if (e.art == s) fit.sharesOf(e).values];
+        final onlyHelps = shares.every((v) => v.isNotEmpty && v.every((x) => x < kMainShare));
+        expect(most(onlyHelps ? (x) => x.helpers : (x) => x.main), isTrue, reason: '$s $f shows its muscle');
+        expect(art.frames.every((x) => !x.detail.getBounds().isEmpty), isTrue, reason: '$s $f');
         for (final (i, x) in art.frames.indexed.skip(1)) {
           final a = art.frames[i - 1].outline.getBounds(), b = x.outline.getBounds();
           expect((a.center - b.center).distance, lessThan(art.round ? 140 : 80), reason: '$s $f jumps at $i');

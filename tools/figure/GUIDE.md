@@ -30,6 +30,6 @@ Movements that go round (running, cycling, rope, climbing, crawling): `cyclic=Tr
 
 ## Check
 `v/bin/python sheet.py g_<g> name1,name2,name3,name4 out_<g>1.png male` (then `female`) shows start, middle with arrow, end; two exercises in a row; 6 to 8 exercises per sheet (about 20 to 40 seconds). **Look at every sheet with the Read tool, zoom where unsure, and fix until you would teach a beginner with it.** Look at every exercise as man AND woman. Read images sparingly: 6 to 8 exercises per image.
-Do not run `make.py`; the computing is done later for all.
+Do not run `make2.py`; the computing is done later for all.
 Work in batches of 8, save after each batch. The computer is shared: at most one sheet at a time.
 Report in under 250 words: number done, names left out with reason, exercises you are unsure about, catalogue mistakes you noticed (name, steps, equipment), bugs in shared files.

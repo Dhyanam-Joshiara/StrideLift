@@ -531,16 +531,20 @@ const kLineArt = {
 };
 
 class LineFrame {
-  LineFrame._(this._data, this._outline, this._detail, this._muscle);
+  LineFrame._(this._data, this._outline, this._detail, this._main, this._helpers, this._fibres);
 
   final ByteData _data;
   final int _outline;
   final int _detail;
-  final int _muscle;
+  final int _main;
+  final int _helpers;
+  final int _fibres;
 
   late final Path outline = LineArt._lines(_Reader(_data, _outline));
   late final Path detail = LineArt._lines(_Reader(_data, _detail));
-  late final Path muscle = LineArt._lines(_Reader(_data, _muscle))..fillType = PathFillType.evenOdd;
+  late final Path main = LineArt._lines(_Reader(_data, _main))..fillType = PathFillType.evenOdd;
+  late final Path helpers = LineArt._lines(_Reader(_data, _helpers))..fillType = PathFillType.evenOdd;
+  late final Path fibres = LineArt._lines(_Reader(_data, _fibres));
 }
 
 class LineArt {
@@ -560,7 +564,7 @@ class LineArt {
 
   static LineArt parse(ByteData data) {
     final r = _Reader(data);
-    if (r.byte() != 0x4C || r.byte() != 0x31) throw const FormatException('line art');
+    if (r.byte() != 0x4C || r.byte() != 0x32) throw const FormatException('line art');
     final width = (r.byte() | r.byte() << 8).toDouble();
     final count = r.byte();
     final flags = r.byte(), forward = flags & 1 == 1, round = flags & 2 == 2;
@@ -571,9 +575,13 @@ class LineArt {
       r.skipLines(measure: true);
       final detail = r.at;
       r.skipLines();
-      final muscle = r.at;
+      final main = r.at;
       r.skipLines();
-      frames.add(LineFrame._(data, outline, detail, muscle));
+      final helpers = r.at;
+      r.skipLines();
+      final fibres = r.at;
+      r.skipLines();
+      frames.add(LineFrame._(data, outline, detail, main, helpers, fibres));
     }
     if (frames.isEmpty) throw const FormatException('line art');
     var bounds = r.seen;
@@ -644,7 +652,7 @@ class LineArt {
 
   static const _hold = 0.28;
 
-  void paint(Canvas canvas, Size size, {required Color ink, required Color work, double? t, double pad = 0.05}) {
+  void paint(Canvas canvas, Size size, {required Color ink, required Color work, required Color help, double? t, double pad = 0.05}) {
     if (size.isEmpty || bounds.isEmpty) return;
     final gap = size.shortestSide * pad;
     final k = math.min((size.width - gap * 2) / bounds.width, (size.height - gap * 2) / bounds.height);
@@ -663,8 +671,13 @@ class LineArt {
       ..translate(size.width / 2, size.height / 2)
       ..scale(k)
       ..translate(-bounds.center.dx, -bounds.center.dy)
-      ..drawPath(f.muscle, Paint()..color = work.withValues(alpha: work.a * (now.effort ? 0.72 : 0.5)));
-    if (k > 0.12) canvas.drawPath(f.detail, line(ink, px * 0.6));
+      ..drawPath(f.helpers, Paint()..color = help.withValues(alpha: help.a * (now.effort ? 0.6 : 0.46)))
+      ..drawPath(f.main, Paint()..color = work.withValues(alpha: work.a * (now.effort ? 0.84 : 0.6)));
+    if (k > 0.12) {
+      canvas
+        ..drawPath(f.fibres, line(Color.lerp(work, const Color(0xFF000000), 0.5)!.withValues(alpha: work.a * 0.55), px * 0.6))
+        ..drawPath(f.detail, line(ink, px * 0.6));
+    }
     canvas.drawPath(f.outline, line(ink, px));
     if (now.arrow > 0) {
       final c = work.withValues(alpha: work.a * now.arrow);
