@@ -373,6 +373,8 @@ Found, but not decided or not solved yet.
 | O69 | Limit | On a very small phone with the largest text the set page shows no drawing and no three-part track, so that the set itself fits | 1.12.0 |
 | O70 | Change | Words a beginner may not know in Settings, Training: RPE and RIR, deload week, rest-pause | 1.12.0 |
 | O71 | Decision | The app grew by about 16 MB with the new drawings. The 3D medals (13 MB) and food pictures (11 MB) could be made smaller | 1.12.0 |
+| O72 | Data | The butterfly stretch names the glutes as main muscle, it mostly stretches the inner thigh. A stretch can only have a whole muscle group so far, and the inner thigh is a part of the quads group | 1.13.0 |
+| O73 | Change | A lunch of two saved meals says "2 foods" although the meals hold seven | 1.13.0 |
 
 ## Ideas waiting for a decision
 
