@@ -11,8 +11,7 @@ def hands(f):
         out[:,k,6]=out[:,k,:6].sum(1)
     _,_,u=finer(r.V,f.F); out=np.vstack([out,(out[u[:,0]]+out[u[:,1]])/2]); _h[id(f)]=out; return out
 def picture(e,full,work,least=26):
-    f=e.f; V=f.r.pose(e.p); F=f.F; Vb,Fb,u=finer(V,F); nF=len(F); Ab=np.vstack([f.A,(f.A[u[:,0]]+f.A[u[:,1]])/2]); Vs=[Vb];Fs=[Fb];Ls=[np.zeros(len(Fb),int)];S=[np.ones(len(Fb),bool)]; off=len(Vb); k=10; pr=list(e.props(f))
-    if f.sex=='female': pr.append(ponytail(f)+(HAIR+1,))
+    f=e.f; V=f.r.pose(e.p); F=f.F; Vb,Fb,u=finer(V,F); nF=len(F); Ab=np.vstack([f.A,(f.A[u[:,0]]+f.A[u[:,1]])/2]); Vs=[Vb];Fs=[Fb];Ls=[np.zeros(len(Fb),int)];S=[np.ones(len(Fb),bool)]; off=len(Vb); k=10; tail=[ponytail(f)+(HAIR+1,)] if f.sex=='female' else []; pr=list(e.props(f))+tail   # hair first: some gear moves the rig
     wires=[q[1] for q in pr if isinstance(q[0],str)]; pr=[q for q in pr if not isinstance(q[0],str)]
     for q in pr:
         v,g,sm=q[:3]; lb=q[3] if len(q)>3 else k; k+=1; Vs.append(v);Fs.append(np.asarray(g)+off);off+=len(v);Ls.append(np.full(len(g),lb));S.append(np.full(len(g),bool(sm)))
