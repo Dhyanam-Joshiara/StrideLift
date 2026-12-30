@@ -7423,7 +7423,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moreNutrients => 'Fibres, sucre et sodium';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return 'sur $goal $unit';
   }
 

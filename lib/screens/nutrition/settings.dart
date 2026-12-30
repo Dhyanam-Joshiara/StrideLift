@@ -440,7 +440,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
             ),
           );
       List<ToolRow> macroRows(NutritionGoals g, void Function(NutritionGoals) set) => [
-            if (fit.showEnergy) row(sentenceCase(t.kcalLabel), '${fit.energyOf(g.kcal)} $unit',
+            if (fit.showEnergy) row(sentenceCase(t.kcalLabel), '${fit.energyCount(g.kcal)} $unit',
                 () => set(g.copyWith(kcal: (g.kcal - 50).clamp(low, 9000))),
                 () => set(g.copyWith(kcal: (g.kcal + 50).clamp(low, 9000))),
                 () => edit('${sentenceCase(t.kcalLabel)} ($unit)', fit.energyOf(g.kcal),

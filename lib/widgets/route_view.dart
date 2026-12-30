@@ -84,7 +84,7 @@ class RouteStats {
     if (e == null || !fit.showEnergy) return null;
     final k = fit.cardioKcal(session, e);
     if (k == null) return null;
-    return '${k.own ? '' : '≈ '}${fit.energyOf(k.active)} ${fit.energyUnit}';
+    return '${k.own ? '' : '≈ '}${fit.energyCount(k.active)} ${fit.energyUnit}';
   }
 
   List<(String, String)> grid({bool withDistance = true}) => [

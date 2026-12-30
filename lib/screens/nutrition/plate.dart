@@ -412,7 +412,7 @@ class _FuelTop extends StatelessWidget {
         final list = s.done ? foods : idea?.foods ?? const <FoodEntry>[];
         final main = list.isEmpty ? null : _mainFood(list);
         final total = foods.fold(Macros.zero, (a, e) => a + e.total);
-        final kcal = s.done && fit.plateNumbers ? gapText('${fit.energySum(foods)}', total.kcal, !total.knows('k')) : '';
+        final kcal = s.done && fit.plateNumbers ? gapText(groupedInt(fit.energySum(foods)), total.kcal, !total.knows('k')) : '';
         return FuelMark(
           art: (size) => Opacity(
             opacity: s.done || main == null ? 1 : 0.55,
@@ -679,7 +679,7 @@ class _MealButtonsState extends State<_MealButtons> {
       if (foods.isEmpty) return fit.memoOn(day, m) == null ? t.plateTabEmpty : t.memoLogged;
       if (!fit.plateNumbers) return t.recipeItems(foods.length);
       final total = foods.fold(Macros.zero, (a, e) => a + e.total);
-      return gapText('${fit.energySum(foods)}', total.kcal, !total.knows('k'));
+      return gapText(groupedInt(fit.energySum(foods)), total.kcal, !total.knows('k'));
     }
 
     double wide(Meal m) {

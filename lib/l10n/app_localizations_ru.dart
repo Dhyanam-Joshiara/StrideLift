@@ -7508,7 +7508,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get moreNutrients => 'Клетчатка, сахар и натрий';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return 'из $goal $unit';
   }
 

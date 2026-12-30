@@ -2474,7 +2474,7 @@
   "mealOptions": "Meal options",
   "moreNutrients": "Fiber, sugar and sodium",
   "ofGoal": "of {goal} {unit}",
-  "@ofGoal": {"placeholders": {"goal": {"type": "int"}, "unit": {"type": "String"}}},
+  "@ofGoal": {"placeholders": {"goal": {"type": "String"}, "unit": {"type": "String"}}},
   "per100": "per 100 {unit}",
   "@per100": {"placeholders": {"unit": {"type": "String"}}},
   "perServingShort": "per serving",

@@ -235,7 +235,7 @@ class _RunDoneState extends State<RunDone> {
       ...runCards(s, rate: false),
       if (canAddRoute(s)) RouteAddCard(onTap: () => addRouteTo(context, s)),
       if (!run && RouteBestsCard.shows(s)) RouteBestsCard(session: s),
-      _more(gc, f, [?moving, if (kcal != null) '${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit} ${t.kcalActive}']),
+      _more(gc, f, [?moving, if (kcal != null) '${kcal.own ? '' : '≈ '}${fit.energyCount(kcal.active)} ${fit.energyUnit} ${t.kcalActive}']),
     ];
     return RiseScope(
       id: 'workout-view',

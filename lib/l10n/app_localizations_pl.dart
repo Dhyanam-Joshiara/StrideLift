@@ -7412,7 +7412,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get moreNutrients => 'Błonnik, cukier i sód';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return 'z $goal $unit';
   }
 

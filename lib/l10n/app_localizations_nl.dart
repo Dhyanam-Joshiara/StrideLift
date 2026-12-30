@@ -7406,7 +7406,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get moreNutrients => 'Vezels, suiker en natrium';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return 'van $goal $unit';
   }
 

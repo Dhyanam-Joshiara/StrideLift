@@ -259,7 +259,7 @@ class _ExerciseCard extends StatelessWidget {
         if (MachineTag.shows(e.id, e)) MachineTag(e.id, e),
         if (kcal != null) ...[
           const SizedBox(height: 2),
-          Text('${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',
+          Text('${kcal.own ? '' : '≈ '}${fit.energyCount(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',
               style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
         ],
         const SizedBox(height: 8),

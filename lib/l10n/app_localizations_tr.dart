@@ -7397,7 +7397,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get moreNutrients => 'Lif, şeker ve sodyum';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return '$goal $unit hedefin';
   }
 

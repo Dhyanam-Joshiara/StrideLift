@@ -7322,7 +7322,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get moreNutrients => 'Serat, gula, dan natrium';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return 'dari $goal $unit';
   }
 

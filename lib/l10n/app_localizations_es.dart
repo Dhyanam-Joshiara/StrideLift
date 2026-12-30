@@ -7396,7 +7396,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get moreNutrients => 'Fibra, azúcar y sodio';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return 'de $goal $unit';
   }
 

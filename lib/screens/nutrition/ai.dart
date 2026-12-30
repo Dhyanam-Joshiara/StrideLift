@@ -491,7 +491,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Ltr(
             child: Row(children: [
-              Expanded(child: _total(gc, '${fit.energyOf(total.kcal)}', fit.energyUnit.toUpperCase(), big: true)),
+              Expanded(child: _total(gc, fit.energyCount(total.kcal), fit.energyUnit.toUpperCase(), big: true)),
               Expanded(child: _total(gc, '${total.protein.round()}', t.macroProtein)),
               Expanded(child: _total(gc, '${total.carbs.round()}', t.macroCarbs)),
               Expanded(child: _total(gc, '${total.fat.round()}', t.macroFat)),

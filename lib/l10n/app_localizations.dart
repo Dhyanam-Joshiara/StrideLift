@@ -12528,7 +12528,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'of {goal} {unit}'**
-  String ofGoal(int goal, String unit);
+  String ofGoal(String goal, String unit);
 
   /// No description provided for @per100.
   ///

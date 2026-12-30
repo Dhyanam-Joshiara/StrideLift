@@ -238,7 +238,7 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
     RepSection(t.reportFood(f.days)),
     RepStats([
       RepStat('${f.days}/${r.days}', t.reportSessionsCol),
-      if (fit.showEnergy) RepStat(f.unknown.contains('k') ? '?' : '${fit.energyOf(f.kcal)}', fit.energyUnit.toUpperCase()),
+      if (fit.showEnergy) RepStat(f.unknown.contains('k') ? '?' : fit.energyCount(f.kcal), fit.energyUnit.toUpperCase()),
       RepStat(_mean(f, 'p', f.protein), t.macroProtein.toUpperCase()),
       RepStat(_mean(f, 'c', f.carbs), t.macroCarbs.toUpperCase()),
       RepStat(_mean(f, 'f', f.fat), t.macroFat.toUpperCase()),
@@ -267,7 +267,7 @@ List<ReportBlock> _nutritionSummary(RangeReport r) {
               final water = fit.waterOn(d);
               return [
                 t.shortDate(d),
-                if (fit.showEnergy) gapText('${fit.energyOf(m.kcal)}', m.kcal, !m.knows('k')),
+                if (fit.showEnergy) gapText(fit.energyCount(m.kcal), m.kcal, !m.knows('k')),
                 for (final k in const ['p', 'c', 'f']) fit.gramsOf(m, k),
                 water > 0 ? fit.waterLabel(water) : '–',
               ];
@@ -404,7 +404,7 @@ String _foodLine(DateTime d) {
     if (fit.fastOn(d) case final kind?) fastDayName(kind),
     if (fit.showEnergy)
       budget > 0
-          ? '${gapText('${fit.energyOf(m.kcal)}', m.kcal, !m.knows('k'))} / ${fit.energyOf(budget)} ${fit.energyUnit}'
+          ? '${gapText(fit.energyCount(m.kcal), m.kcal, !m.knows('k'))} / ${fit.energyCount(budget)} ${fit.energyUnit}'
           : fit.energyOfMacros(m),
     _macros(m),
     if (water > 0) '${sentenceCase(t.waterLabel)} ${fit.waterLabel(water)}',

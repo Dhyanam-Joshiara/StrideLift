@@ -7396,7 +7396,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get moreNutrients => 'ফাইবার, চিনি আর সোডিয়াম';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return '$goal $unit-এর মধ্যে';
   }
 

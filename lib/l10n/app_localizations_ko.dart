@@ -7296,7 +7296,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get moreNutrients => '식이섬유, 당류, 나트륨';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return '/ $goal $unit';
   }
 

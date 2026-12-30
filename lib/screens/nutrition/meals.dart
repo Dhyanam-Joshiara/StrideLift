@@ -321,7 +321,7 @@ class _MealCard extends StatelessWidget {
                 : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
                 if (fit.showEnergy) ...[
-                  RollingText(gapText('${fit.energySum(shown)}', total.kcal, !total.knows('k')),
+                  RollingText(gapText(groupedInt(fit.energySum(shown)), total.kcal, !total.knows('k')),
                       style: AppTheme.f(compact ? 24 : 30, weight: FontWeight.w800, color: gc.text, height: 1.2)),
                   const SizedBox(width: 5),
                   Text(fit.energyUnit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),

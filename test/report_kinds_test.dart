@@ -81,13 +81,13 @@ void main() {
       lift(1, 100);
       final md = reportMarkdown(reportBlocks(range(7), ReportKind.nutrition));
       expect(md, contains('NUTRITION REPORT'));
-      expect(md, contains('- Daily goal: **2000 kcal · P 150 · C 200 · F 60 g**'));
+      expect(md, contains('- Daily goal: **2,000 kcal · P 150 · C 200 · F 60 g**'));
       expect(md, contains('- Days within 10 % of the calorie goal: **1 / 2**'));
       expect(md, contains('- Days reaching the protein goal: **1 / 2**'));
-      expect(md, contains('| ${t.shortDate(ago(2))} | 1950 | 160 | 200 | 50 | – |'));
+      expect(md, contains('| ${t.shortDate(ago(2))} | 1,950 | 160 | 200 | 50 | – |'));
       expect(md, contains('**Breakfast** · 150 kcal'));
       expect(md.indexOf('**Breakfast**'), lessThan(md.indexOf('**Dinner**')), reason: 'las comidas van en su orden del día');
-      expect(md, contains('- Pizza · 1200 kcal · P 40 · C 150 · F 45 g'));
+      expect(md, contains('- Pizza · 1,200 kcal · P 40 · C 150 · F 45 g'));
       expect(md, isNot(contains('Barbell Bench Press')), reason: 'el de nutrición no lleva entrenos');
     });
 

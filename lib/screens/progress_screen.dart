@@ -2996,7 +2996,7 @@ class _DaySheet extends StatelessWidget {
                 ],
                 if (kcal != null) ...[
                   const SizedBox(height: 2),
-                  Text('${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',
+                  Text('${kcal.own ? '' : '≈ '}${fit.energyCount(kcal.active)} ${fit.energyUnit} ${t.kcalActive}',
                       style: AppTheme.s(12, weight: FontWeight.w600, color: gc.warn)),
                 ],
                 for (var i = 0; i < e.sets.length; i++)
@@ -3294,7 +3294,7 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
             if (kcal == null)
               Expanded(child: Text(t.kcalNeedsData, style: AppTheme.s(13, color: gc.textSecondary)))
             else ...[
-              Text('${kcal.own ? '' : '≈ '}${fit.energyOf(kcal.active)} ${fit.energyUnit}',
+              Text('${kcal.own ? '' : '≈ '}${fit.energyCount(kcal.active)} ${fit.energyUnit}',
                   style: AppTheme.d(20, weight: FontWeight.w700, color: gc.text)),
               const SizedBox(width: 6),
               Expanded(
@@ -3308,7 +3308,7 @@ Widget _cardioKcalCard(BuildContext context, GymColors gc, LoggedSession s, Logg
         ),
         if (kcal != null) ...[
           const SizedBox(height: 4),
-          Text(t.kcalTotalRest('${fit.energyOf(kcal.total)} ${fit.energyUnit}'),
+          Text(t.kcalTotalRest('${fit.energyCount(kcal.total)} ${fit.energyUnit}'),
               style: AppTheme.s(12, color: gc.textTertiary)),
         ],
         const SizedBox(height: 10),

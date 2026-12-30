@@ -487,7 +487,7 @@ class FastDayNote extends StatelessWidget {
 String? fastWithout(DateTime from, DateTime to) {
   if (!fit.showEnergy) return null;
   final r = fit.fastsIn(from, to);
-  return r.days == 0 || r.energy == null ? null : t.fdWithout(r.days, ltr('${r.energy} ${fit.energyUnit}'));
+  return r.days == 0 || r.energy == null ? null : t.fdWithout(r.days, ltr('${groupedInt(r.energy!)} ${fit.energyUnit}'));
 }
 
 class FastFoodMark extends StatelessWidget {

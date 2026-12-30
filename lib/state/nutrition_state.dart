@@ -96,6 +96,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
 
   bool get ramadanOn => ramadan && mayFast;
 
+  String energyCount(num kcal) => groupedInt(energyOf(kcal));
+
   String energyText(num kcal) => showEnergy ? ltr('${groupedInt(energyOf(kcal))} $energyUnit') : '';
 
   static String _dk(DateTime at) {

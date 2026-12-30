@@ -7241,7 +7241,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moreNutrients => '膳食纤维、糖和钠';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return '/ $goal $unit';
   }
 
@@ -29012,7 +29012,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get moreNutrients => '膳食纖維、糖和鈉';
 
   @override
-  String ofGoal(int goal, String unit) {
+  String ofGoal(String goal, String unit) {
     return '/ $goal $unit';
   }
 

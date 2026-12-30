@@ -108,11 +108,11 @@ class _HeroCard extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: RollingText('${left.abs()}', style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, height: 1.15)),
                 ),
-                Text(t.ofGoal(fit.energyOf(budget), fit.energyUnit),
+                Text(t.ofGoal(fit.energyCount(budget), fit.energyUnit),
                     style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
               ]),
             ),
-            side(PhosphorIconsFill.fire, gc.warn, '${fit.energyOf(burned)}', t.kcalBurned),
+            side(PhosphorIconsFill.fire, gc.warn, fit.energyCount(burned), t.kcalBurned),
           ]),
         if (macros.isNotEmpty) ...[
           if (fit.showEnergy) const SizedBox(height: 20),
@@ -2207,7 +2207,7 @@ class _WeekTile extends StatelessWidget {
       icon: PhosphorIconsFill.chartLineUp,
       color: gc.accent,
       title: t.weekAverage,
-      value: w == null || w.kcalDays == 0 ? '—' : '${fit.energyOf(w.kcal)}',
+      value: w == null || w.kcalDays == 0 ? '—' : fit.energyCount(w.kcal),
       unit: w == null ? '' : t.perDayUnit(fit.energyUnit),
       lines: w == null ? [t.weekNoData] : [
               if (w.proteinDays > 0) t.weekProteinAvg(w.protein),
