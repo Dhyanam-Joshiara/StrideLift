@@ -652,7 +652,7 @@ class LineArt {
 
   static const _hold = 0.28;
 
-  void paint(Canvas canvas, Size size, {required Color ink, required Color work, required Color help, double? t, double pad = 0.05}) {
+  void paint(Canvas canvas, Size size, {required Color ink, required Color work, required Color help, double? t, double pad = 0.05, double strength = 1}) {
     if (size.isEmpty || bounds.isEmpty) return;
     final gap = size.shortestSide * pad;
     final k = math.min((size.width - gap * 2) / bounds.width, (size.height - gap * 2) / bounds.height);
@@ -671,8 +671,8 @@ class LineArt {
       ..translate(size.width / 2, size.height / 2)
       ..scale(k)
       ..translate(-bounds.center.dx, -bounds.center.dy)
-      ..drawPath(f.helpers, Paint()..color = help.withValues(alpha: help.a * (now.effort ? 0.6 : 0.46)))
-      ..drawPath(f.main, Paint()..color = work.withValues(alpha: work.a * (now.effort ? 0.84 : 0.6)));
+      ..drawPath(f.helpers, Paint()..color = help.withValues(alpha: math.min(1, help.a * (now.effort ? 0.78 : 0.62) * strength)))
+      ..drawPath(f.main, Paint()..color = work.withValues(alpha: math.min(1, work.a * (now.effort ? 0.9 : 0.7) * strength)));
     if (k > 0.12) {
       canvas
         ..drawPath(f.fibres, line(Color.lerp(work, const Color(0xFF000000), 0.5)!.withValues(alpha: work.a * 0.55), px * 0.6))

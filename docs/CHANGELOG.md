@@ -12,7 +12,7 @@ Two things from everyday use: saved meals you can really change, and drawings th
 
 **Drawings**
 
-4. **Yellow and blue, like on the body picture:** yellow works most, blue helps. The large view has a legend. Fine lines show the direction of the working muscle.
+4. **Yellow and blue, like on the body picture:** yellow works most, blue helps. The large view has a legend, and the list on the exercise page now names every helper, also forearms or hamstrings that were left out before. Fine lines show the direction of the working muscle.
 5. **More detail on the whole person:** face, hair, shoulders, back, arms, knees and calves.
 6. **Hands and arms are right.** Every hand now closes round its handle with fingers and thumb, the wrist stays in line with the forearm, and no arm passes through the body. All 525 drawings were measured and looked at again, among them squats, overhead presses, rows, kettlebells, rings and running.
 7. **Better view** in about 100 drawings where the working muscle was hidden.

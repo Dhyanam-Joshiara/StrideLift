@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/models/exercise.dart' show muscleLabel;
 import 'package:gymmane/models/live_session.dart';
+import 'package:gymmane/models/muscle_parts.dart' show kMainShare;
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
@@ -13,7 +15,9 @@ import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/lift_done.dart';
 import 'package:gymmane/widgets/look/big_clock.dart';
 import 'package:gymmane/widgets/look/look_kit.dart';
+import 'package:gymmane/widgets/muscle_target_card.dart';
 import 'package:gymmane/widgets/weight_hint.dart';
+import 'package:gymmane/widgets/zoom_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const press = '3d7wHyd';
@@ -456,6 +460,35 @@ void main() {
       expect(fit.sessionOpen, isTrue);
       await close(tester);
     });
+  });
+
+  test('the legend of a drawing names every helper of the exercise', () {
+    for (final ex in fit.allExercises) {
+      final shares = fit.sharesOf(ex);
+      final main = {for (final e in shares.entries) if (e.value >= kMainShare) e.key.muscle};
+      final legend = drawnHelpers(ex.primary, ex.secondary, shares);
+      expect(legend.toSet().length, legend.length, reason: ex.name);
+      expect(legend.contains(ex.primary), isFalse, reason: ex.name);
+      for (final m in ex.secondary) {
+        expect(m == ex.primary || main.contains(m) || legend.contains(m), isTrue, reason: '${ex.name} $m');
+      }
+    }
+  });
+
+  testWidgets('helpers without parts of their own are on the exercise page too', (tester) async {
+    await open(tester);
+    final ex = fit.allExercises.firstWhere((e) {
+      final known = {for (final a in fit.sharesOf(e).keys) a.muscle};
+      return known.isNotEmpty && e.secondary.any((m) => m != e.primary && !known.contains(m));
+    });
+    final known = {for (final a in fit.sharesOf(ex).keys) a.muscle};
+    fit.openExercise(ex.id);
+    await settle(tester);
+    if (find.text(t.exMoreParts).evaluate().isNotEmpty) await tap(tester, find.text(t.exMoreParts));
+    for (final m in ex.secondary.where((m) => m != ex.primary && !known.contains(m))) {
+      expect(find.text(upperFirst(muscleLabel(m))), findsOneWidget, reason: '${ex.name} $m');
+    }
+    await close(tester);
   });
 
   testWidgets('the exercise page names the parts and starts or adds', (tester) async {

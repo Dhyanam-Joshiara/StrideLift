@@ -72,17 +72,17 @@ Future<ExerciseArtData> loadExerciseArt(String slug) {
 }
 
 const _stillLimit = 160;
-final _stills = <(ExerciseArtData, int, int, Color, Color, Color), ui.Image>{};
+final _stills = <(ExerciseArtData, int, int, Color, Color, Color, double), ui.Image>{};
 
-ui.Image _still(ExerciseArtData art, Size size, double dpr, Color color, Color work, Color help) {
+ui.Image _still(ExerciseArtData art, Size size, double dpr, Color color, Color work, Color help, double strength) {
   final w = (size.width * dpr).round();
   final h = (size.height * dpr).round();
-  final key = (art, w, h, color, work, help);
+  final key = (art, w, h, color, work, help, strength);
   final hit = _stills.remove(key);
   if (hit != null) return _stills[key] = hit;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)..scale(dpr);
-  _ArtPainter(art, color, work, help, null).paint(canvas, size);
+  _ArtPainter(art, color, work, help, null, strength: strength).paint(canvas, size);
   final picture = recorder.endRecording();
   final image = picture.toImageSync(w, h);
   picture.dispose();
@@ -195,7 +195,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       final c = _c!;
       child = RepaintBoundary(
         child: CustomPaint(
-          painter: _ArtPainter(art, widget.ink ?? gc.text, _work(context), _help(context), c),
+          painter: _ArtPainter(art, widget.ink ?? gc.text, _work(context), _help(context), c, strength: _strength),
           size: Size.infinite,
         ),
       );
@@ -204,7 +204,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
         final size = box.biggest;
         if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
         return RawImage(
-          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), widget.ink ?? gc.text, _work(context), _help(context)).clone(),
+          image: _still(art, size, MediaQuery.devicePixelRatioOf(context), widget.ink ?? gc.text, _work(context), _help(context), _strength).clone(),
           width: size.width,
           height: size.height,
         );
@@ -226,6 +226,8 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
 
   Color _work(BuildContext context) => widget.ink == null ? mainWorkColor(context) : kBib;
 
+  double get _strength => widget.ink == null ? 1 : 1.2;
+
   Color _help(BuildContext context) => widget.ink == null ? helperColor(context) : const Color(0xFF86ABFF);
 
   Widget _fallback(GymColors gc, double height) => Center(
@@ -236,20 +238,21 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
 }
 
 class _ArtPainter extends CustomPainter {
-  _ArtPainter(this.art, this.color, this.work, this.help, this.anim) : super(repaint: anim);
+  _ArtPainter(this.art, this.color, this.work, this.help, this.anim, {this.strength = 1}) : super(repaint: anim);
 
   final ExerciseArtData art;
   final Color color;
   final Color work;
   final Color help;
+  final double strength;
   final Animation<double>? anim;
 
   @override
   void paint(Canvas canvas, Size size) {
-    art.lines.paint(canvas, size, ink: color, work: work, help: help, t: anim?.value);
+    art.lines.paint(canvas, size, ink: color, work: work, help: help, t: anim?.value, strength: strength);
   }
 
   @override
   bool shouldRepaint(_ArtPainter old) =>
-      old.art != art || old.color != color || old.work != work || old.help != help || old.anim != anim;
+      old.art != art || old.color != color || old.work != work || old.help != help || old.strength != strength || old.anim != anim;
 }

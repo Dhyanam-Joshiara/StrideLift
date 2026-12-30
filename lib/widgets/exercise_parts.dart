@@ -46,16 +46,20 @@ class _ExercisePartsCardState extends State<ExercisePartsCard> {
         final own = (scope.contains(b.key) ? 1 : 0) - (scope.contains(a.key) ? 1 : 0);
         return own != 0 ? own : a.key.index - b.key.index;
       });
+    final known = {for (final a in work.keys) a.muscle};
+    final others = [for (final m in helpers) if (!known.contains(m)) m];
     final rows = work.isEmpty
         ? [
             (main, muscleLabel(ex.primary), t.exMost),
             for (final m in helpers) (helper, muscleLabel(m), t.exHelps),
           ]
         : [
+            if (!known.contains(ex.primary)) (main, upperFirst(muscleLabel(ex.primary)), t.exMost),
             for (final e in sorted)
               (e.value >= kMainShare ? main : helper, areaTitle(e.key), e.value >= kMainShare ? t.exMost : t.exHelps),
+            for (final m in others) (helper, upperFirst(muscleLabel(m)), t.exHelps),
             for (final a in scope)
-              if (!work.containsKey(a)) (idle, areaTitle(a), t.exNone),
+              if (!work.containsKey(a) && !others.contains(a.muscle) && (a.muscle != ex.primary || known.contains(a.muscle))) (idle, areaTitle(a), t.exNone),
           ];
     final busy = rows.where((r) => r.$3 != t.exNone).length;
     final short = busy.clamp(1, 4);

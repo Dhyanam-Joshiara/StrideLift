@@ -7,7 +7,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../catalog/body_art.dart' show kBodyBack, kBodyFront;
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
-import '../models/muscle_parts.dart' show kMainShare;
+import '../models/muscle_parts.dart' show PartShares, kMainShare;
 import '../services/media_store.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -47,11 +47,17 @@ void openExercisePicture(BuildContext context, Exercise ex) {
   ], footer: _drawingLegend(ex));
 }
 
+List<String> drawnHelpers(String primary, List<String> secondary, PartShares shares) {
+  final main = {for (final e in shares.entries) if (e.value >= kMainShare) e.key.muscle};
+  return {
+    for (final e in shares.entries) if (e.value < kMainShare) e.key.muscle,
+    ...secondary,
+  }.where((m) => m != primary && !main.contains(m)).toList();
+}
+
 Widget? _drawingLegend(Exercise ex) {
   if (fit.mediaFor(ex.id).isNotEmpty || !kLineArt.contains(ex.art)) return null;
-  final shares = fit.sharesOf(ex);
-  final helpers = shares.isEmpty ? ex.secondary : {for (final e in shares.entries) if (e.value < kMainShare) e.key.muscle}.toList();
-  return TargetLegend(primary: ex.primary, helpers: [for (final m in helpers) if (m != ex.primary) m]);
+  return TargetLegend(primary: ex.primary, helpers: drawnHelpers(ex.primary, ex.secondary, fit.sharesOf(ex)));
 }
 
 void openTargetBody(BuildContext context, {required String primary, required List<String> helpers}) {
