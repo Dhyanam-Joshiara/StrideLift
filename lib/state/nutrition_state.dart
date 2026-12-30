@@ -96,7 +96,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
 
   bool get ramadanOn => ramadan && mayFast;
 
-  String energyText(num kcal) => showEnergy ? ltr('${energyOf(kcal)} $energyUnit') : '';
+  String energyText(num kcal) => showEnergy ? ltr('${groupedInt(energyOf(kcal))} $energyUnit') : '';
 
   static String _dk(DateTime at) {
     final d = dayOf(at);
@@ -1148,11 +1148,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState, PackState {
   }
 
   String energyOfMacros(Macros m) =>
-      showEnergy ? ltr('${gapText('${energyOf(m.kcal)}', m.kcal, !m.knows('k'))} $energyUnit') : '';
+      showEnergy ? ltr('${gapText(groupedInt(energyOf(m.kcal)), m.kcal, !m.knows('k'))} $energyUnit') : '';
 
   String energyOfFoods(Iterable<FoodEntry> foods) {
     final total = foods.fold(Macros.zero, (s, e) => s + e.total);
-    return showEnergy ? ltr('${gapText('${energySum(foods)}', total.kcal, !total.knows('k'))} $energyUnit') : '';
+    return showEnergy ? ltr('${gapText(groupedInt(energySum(foods)), total.kcal, !total.knows('k'))} $energyUnit') : '';
   }
 
   int energySum(Iterable<FoodEntry> foods) => foods.fold(0, (s, e) => s + energyOf(e.total.kcal));

@@ -522,6 +522,25 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('a tap on an ingredient of a saved meal opens that ingredient', (tester) async {
+      final r = lunch();
+      await open(tester);
+      showRecipeSheet(tester.element(find.byType(Scaffold).first), r, Meal.lunch);
+      await settle(tester);
+      await tester.tap(find.text('Roti (Chapati)').last);
+      await settle(tester);
+      final sheet = find.byWidgetPredicate((w) => '${w.runtimeType}' == '_LogFoodSheet');
+      expect(sheet, findsOneWidget);
+      expect(find.descendant(of: sheet, matching: find.text('Roti (Chapati)')), findsWidgets);
+      await close(tester);
+    });
+
+    test('calories of a thousand and more have a comma everywhere', () {
+      final big = Macros(kcal: 1481, protein: 1, carbs: 1, fat: 1);
+      expect(fit.energyText(1481), contains('1,481'));
+      expect(fit.energyOfMacros(big), contains('1,481'));
+    });
+
     testWidgets('a meal from another day comes to the plate first', (tester) async {
       final r = lunch();
       fit.logRecipe(r, meal: Meal.lunch);

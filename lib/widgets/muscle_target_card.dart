@@ -50,10 +50,11 @@ Map<BodyArea, Color> targetAreas(BuildContext context, AreaWork work) => {
     };
 
 class TargetLegend extends StatelessWidget {
-  const TargetLegend({super.key, required this.primary, required this.helpers});
+  const TargetLegend({super.key, required this.primary, required this.helpers, this.parts = const []});
 
   final String primary;
   final List<String> helpers;
+  final List<String> parts;
 
   @override
   Widget build(BuildContext context) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -62,7 +63,7 @@ class TargetLegend extends StatelessWidget {
         Expanded(
             flex: 2,
             child: _targetRow(context.gc, helperColor(context), t.targetHelpers,
-                helpers.isEmpty ? t.none : helpers.map(muscleLabel).join(', '))),
+                parts.isEmpty && helpers.isEmpty ? t.none : [...parts, ...helpers.map(muscleLabel)].join(', '))),
       ]);
 }
 

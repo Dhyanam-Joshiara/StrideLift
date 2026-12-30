@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/body_art.dart' show kBodyBack, kBodyFront;
 import '../l10n/l10n.dart';
+import '../models/body_areas.dart' show areaWork;
 import '../models/exercise.dart';
 import '../models/muscle_parts.dart' show PartShares, kMainShare;
 import '../services/media_store.dart';
@@ -16,6 +17,7 @@ import 'body_map.dart';
 import 'exercise_media.dart';
 import 'exercise_preview.dart';
 import 'line_art.dart' show kLineArt;
+import 'muscle_explorer.dart' show areaTitle;
 import 'muscle_target_card.dart';
 import 'ui_kit.dart';
 
@@ -57,7 +59,11 @@ List<String> drawnHelpers(String primary, List<String> secondary, PartShares sha
 
 Widget? _drawingLegend(Exercise ex) {
   if (fit.mediaFor(ex.id).isNotEmpty || !kLineArt.contains(ex.art)) return null;
-  return TargetLegend(primary: ex.primary, helpers: drawnHelpers(ex.primary, ex.secondary, fit.sharesOf(ex)));
+  final shares = fit.sharesOf(ex);
+  return TargetLegend(primary: ex.primary, helpers: drawnHelpers(ex.primary, ex.secondary, shares), parts: [
+    for (final e in areaWork(shares, fit.detailedTargetsOf(ex.id)).entries)
+      if (e.value < kMainShare && e.key.muscle == ex.primary) areaTitle(e.key),
+  ]);
 }
 
 void openTargetBody(BuildContext context, {required String primary, required List<String> helpers}) {

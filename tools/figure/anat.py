@@ -28,6 +28,7 @@ def part(fig,A,name,only=None):
             if name=='forearm': E_,W_=j['lowerarm01'+d],j['wrist'+d]; q=((c-E_)@nrm(W_-E_))/np.linalg.norm(W_-E_); out|=(w['fa'+d[1]]>.5)&(q>.03)&(q<.76-.2*np.abs(n[...,2]))
             elif name.startswith('shoulder'):
                 fr=n[...,2]>.62; bk=n[...,2]<-.5; cap=((n[...,2]<.35)|(ax>=delt))&(w['sh'+d[1]]>.45)&(h>-.26)&(h<.6-.42*np.abs(np.where(fr|bk,np.abs(n[...,2])-.62*fr-.5*bk-.25,n[...,2]-.06))**1.2-.12*ramp(-(n@nrm(np.array([g,.5,0]))),-.5,.1))&(ax>1.12*k)&(n@nrm(np.array([g,.5,0]))>-.12)
+                cap=cap&(n[...,1]>-.22)   # the underside of the arm is armpit, not shoulder
                 out|=cap&(n[...,2]>.42 if name=='shoulderFront' else bk if name=='shoulderBack' else (n[...,2]<.76)&~bk)
             else:
                 phi=np.degrees(np.arctan2(no,nf))   # 0 front, 90 outside, 180 back, -90 inside

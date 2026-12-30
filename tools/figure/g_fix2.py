@@ -9,9 +9,10 @@ class BarPush(gc.PushBase):
     def gear(s,f): u=s.pul(); return s.bar(f,u,1.0)+s.station(u,(0,0,1))
 class RopePush(gc.PushBase):
     """rope: hands together, ends apart at the bottom"""
-    view=(62,10); arrow=(('palm.L',),(84,0),1)
+    view=(48,12); arrow=(('palm.L',),(84,0),1)
     def arms(s,p,d,S,f,t):
-        u=max(0.,(t-.45)/.55); s.arm(p,d,S,(.05,-1,-.05),f+V3(ang(-.27,.12,u*u*(3-2*u)),0,0),(-1,0,0))
+        th=np.radians(ang(100,20,t)); f=V3(0,-np.cos(th),np.sin(th)); u=max(0.,(t-.45)/.55); u=u*u*(3-2*u); g=1 if d=='.L' else -1
+        s.arm(p,d,S,(.05,-1,-.05),f+V3(ang(-.27,.05,u),0,0),(-1,-.55*np.sin(th),-.55*np.cos(th)))   # palms a little down
     def gear(s,f): u=s.pul(); return s.rope(f,u,1.7)+s.station(u,(0,0,1))
 class StandPress2(m_chest.StandPress):
     """both pulleys behind the back, hands press straight forward"""

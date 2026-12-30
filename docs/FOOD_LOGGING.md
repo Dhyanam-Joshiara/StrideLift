@@ -60,7 +60,7 @@ Tap **Change** above the foods of a meal. The same list opens. Also a meal logge
 ## How it is stored
 
 - A saved meal is one row in the log, with its name, how much of it you had, and a copy of its foods as you ate them. So calories, protein, minerals, water, reports, exports and Health Connect use the real foods of that day.
-- It keeps the link to the saved meal. That is why "Your usual lunch?" still knows it after a small change, and offers it as you ate it last.
+- It keeps the link to the saved meal. That is why "Your usual lunch?" still knows it after a small change, and offers it the way you changed it once you have eaten it like that twice.
 - Changing or deleting a saved meal later does not change old days.
 - The format is the same as before. Old days, backups and older app versions keep working.
 

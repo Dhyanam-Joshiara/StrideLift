@@ -13,6 +13,7 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/progress_reminder.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/widgets/lift_done.dart';
+import 'package:gymmane/widgets/line_art.dart' show kLineArt;
 import 'package:gymmane/widgets/look/big_clock.dart';
 import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/muscle_target_card.dart';
@@ -473,6 +474,19 @@ void main() {
         expect(m == ex.primary || main.contains(m) || legend.contains(m), isTrue, reason: '${ex.name} $m');
       }
     }
+  });
+
+  testWidgets('blue parts of the main muscle are in the legend, never "none"', (tester) async {
+    await open(tester);
+    final ex = fit.allExercises.firstWhere((e) =>
+        kLineArt.contains(e.art) &&
+        e.secondary.isEmpty &&
+        fit.sharesOf(e).entries.any((x) => x.value < kMainShare && x.key.muscle == e.primary));
+    openExercisePicture(tester.element(find.byType(Scaffold).first), ex);
+    await settle(tester);
+    expect(find.text(t.targetHelpers), findsOneWidget);
+    expect(find.text(t.none), findsNothing, reason: ex.name);
+    await close(tester);
   });
 
   testWidgets('helpers without parts of their own are on the exercise page too', (tester) async {

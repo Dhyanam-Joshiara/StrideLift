@@ -632,9 +632,9 @@ class _RecipeSheetState extends State<_RecipeSheet> {
     setState(() {});
   }
 
-  void _edit({bool add = false}) {
+  void _edit({bool add = false, int? part}) {
     Navigator.of(context).pop();
-    showDishEditor(context, recipe: _recipe, meal: widget.meal, add: add);
+    showDishEditor(context, recipe: _recipe, meal: widget.meal, add: add, part: part);
   }
 
   Future<void> _delete() async {
@@ -667,7 +667,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
       const SizedBox(height: 18),
       _kicker(gc, (r.servings == 1 ? t.dishIngredients : t.dishFor(fit.dishServings(r.servings.toDouble())))),
       const SizedBox(height: 8),
-      for (final i in items) _IngredientRow(i, onTap: _own ? _edit : null),
+      for (final (n, i) in items.indexed) _IngredientRow(i, onTap: _own ? () => _edit(part: n) : null),
       if (_own) ...[
         const SizedBox(height: 2),
         _AddIngredient(onTap: () => _edit(add: true)),
@@ -983,12 +983,12 @@ class _MealPicker extends StatelessWidget {
   }
 }
 
-Future<Recipe?> showDishEditor(BuildContext context, {Recipe? recipe, Meal? meal, bool add = false}) => showAppSheet<Recipe>(
+Future<Recipe?> showDishEditor(BuildContext context, {Recipe? recipe, Meal? meal, bool add = false, int? part}) => showAppSheet<Recipe>(
       context: context,
       isScrollControlled: true,
       enableDrag: false,
       backgroundColor: Colors.transparent,
-      builder: (_) => _DishEditor(recipe: recipe, meal: meal ?? fit.openMeal, add: add),
+      builder: (_) => _DishEditor(recipe: recipe, meal: meal ?? fit.openMeal, add: add, part: part),
     );
 
 Future<String?> _pickRecipePhoto(BuildContext context, VoidCallback? onRemove) async {
@@ -1041,11 +1041,12 @@ class _PhotoPlate extends StatelessWidget {
 }
 
 class _DishEditor extends StatefulWidget {
-  const _DishEditor({this.recipe, required this.meal, this.add = false});
+  const _DishEditor({this.recipe, required this.meal, this.add = false, this.part});
 
   final Recipe? recipe;
   final Meal meal;
   final bool add;
+  final int? part;
 
   @override
   State<_DishEditor> createState() => _DishEditorState();
@@ -1065,7 +1066,12 @@ class _DishEditorState extends State<_DishEditor> {
   @override
   void initState() {
     super.initState();
-    if (widget.add) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _add() : null);
+    final part = widget.part;
+    if (!widget.add && (part == null || part >= _items.length)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      widget.add ? _add() : _edit(part!);
+    });
   }
 
   @override
