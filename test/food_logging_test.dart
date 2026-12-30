@@ -522,6 +522,24 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('after scrolling by hand the keyboard is ready for the added food', (tester) async {
+      lunch();
+      await open(tester, size: const Size(320, 640));
+      await tap(tester, door);
+      await tap(tester, inside('My lunch'));
+      final list = find.byType(CustomScrollView).last;
+      await tester.drag(list, const Offset(0, -200));
+      await settle(tester);
+      final add = find.bySemanticsLabel(t.plateAddFoodTo('My lunch'));
+      await tester.tapAt(tester.getCenter(add));
+      await tester.pump();
+      await settle(tester);
+      expect(find.text(t.plateInto('My lunch')), findsOneWidget);
+      expect(tester.widget<TextField>(find.byType(TextField)).focusNode!.hasFocus, isTrue);
+      expect(tester.testTextInput.isVisible, isTrue);
+      await close(tester);
+    });
+
     testWidgets('small phone, large text, keyboard: the food typed for a saved meal is in sight', (tester) async {
       lunch();
       await open(tester, size: const Size(320, 640), text: 1.4);
@@ -530,6 +548,8 @@ void main() {
       await tap(tester, inside('My lunch'));
       await see(tester, find.bySemanticsLabel(t.plateAddFoodTo('My lunch')));
       await tap(tester, find.bySemanticsLabel(t.plateAddFoodTo('My lunch')));
+      expect(tester.testTextInput.isVisible, isTrue, reason: 'the keyboard is ready, also after scrolling');
+      expect(tester.widget<TextField>(find.byType(TextField)).focusNode!.hasFocus, isTrue);
       final scan = tester.getRect(find.bySemanticsLabel(t.scanRow)), field = tester.getRect(find.byType(TextField));
       expect((scan.center.dy - field.center.dy).abs(), lessThan(12), reason: 'the barcode button is beside the search');
       tester.view.viewInsets = FakeViewPadding(bottom: 270 * tester.view.devicePixelRatio);
