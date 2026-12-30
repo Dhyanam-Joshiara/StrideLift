@@ -69,7 +69,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.13.0: being built
+## Version 1.13.0: ready 30 December 2026
 
 30 December 2026. The owner trained and ate with 1.12.0 for a day.
 
