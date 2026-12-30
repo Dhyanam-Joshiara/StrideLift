@@ -82,6 +82,8 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 **Hands and arms, measured.** Every hand in all 525 drawings was compared with what a real wrist, forearm and elbow can do. Before: 188 drawings with the wrist bent too far sideways, 290 with it bent too far back or in, 24 with an arm passing through the body. Now the hand closes round its real handle, the wrist follows the forearm and the elbow gives way. What is left are positions that really look like that, such as a push-up or the human flag. Drawn anew by hand: landmine rotation, kettlebell halo, hack squat, cossack squat, sissy squat, running arms, the plate in the weighted push-up. All were looked at in two moments.
 
+**The same muscles everywhere.** Comparing the drawing with the 2D picture in the running app showed a gap: in 262 drawings a helper muscle was missing, for example the forearms in pull-ups and curls or the hamstrings in squats. The list beside the 2D picture and the legend did not name them either. Now drawing, 2D picture, list and legend follow one rule, and a test checks it for every exercise. In heel touches, scapula dips and the scapular pull-up the main muscle was only half coloured, fixed as well. In the weighted crunch the plate hid the abs, so it is seen from another side.
+
 ## Version 1.12.0: published 29 December 2026
 
 29 December 2026. The owner trained with the app and sent nine points.
