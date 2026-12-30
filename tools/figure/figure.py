@@ -162,8 +162,26 @@ def ball(c,r,n=14):
     for i in range(n-1):
         for k in range(m): a=i*m+k;b=i*m+(k+1)%m; F+=[(a,b,b+m),(a,b+m,a+m)]
     return V,np.array(F),True
+def hang(fig,P):
+    """the ponytail with weight: it falls towards the ground and rests on head, neck, back and floor"""
+    from scipy.interpolate import splprep,splev
+    T,J=fig.r.T,fig.r.j; R,t=T['head']; at=lambda b,p:T[b][0]@np.asarray(p,float)+T[b][1]
+    up,back=R@np.array([0,1.,0]),R@np.array([0,0,-1.]); tilt=np.clip((.9-up[1])/.28,0,1)*(1-np.clip((-back[1]-.3)/.35,0,1)); old=P@R.T+t
+    if tilt<=0: return old
+    tck,_=splprep(old.T,s=0,k=3); n=10; old=np.array(splev(np.linspace(0,1,n),tck)).T; step=np.linalg.norm(np.diff(old,axis=0),axis=1).mean()
+    h=J['head']; caps=[(at('head',h+[0,.55,.1]),at('head',h+[0,.3,.1]),.96),(at('neck01',J['neck01']),at('head',h),.66),(at('s1',J['spine01']),at('neck01',J['neck01']),.98)]; rad=np.interp(np.linspace(0,1,n),np.linspace(0,1,5),[.12,.3,.34,.24,.04]); fl=getattr(fig,'ground',None)
+    goal=nrm(np.array([0,-1.,0])-.5*up); d=nrm(.62*back+goal); Q=[at('head',h+[0,.98,-.58])]
+    for i in range(1,n):
+        d=nrm(d*.62+goal*.38) if i>1 else d; p=Q[-1]+d*step
+        for _ in range(3):
+            for a,b,r in caps:
+                ab=b-a; u=np.clip((p-a)@ab/(ab@ab),0,1); c=a+ab*u; v=p-c; l=np.linalg.norm(v); m=r+rad[i]*.45
+                if l<m: p=c+v/max(l,1e-6)*m
+            if fl is not None and p[1]<fl+rad[i]: p=np.array([p[0],fl+rad[i],p[2]])
+        d=nrm(p-Q[-1]); Q.append(p)
+    w=tilt*tilt*(3-2*tilt); return old*(1-w)+np.array(Q)*w
 def ponytail(fig):
-    R,t=fig.r.T['head']; h=fig.r.j['head']; P=np.array([[0,1.02,-.78],[0,1.12,-1.25],[0,.55,-1.62],[0,-.15,-1.55],[0,-.65,-1.3]])+h; g=np.array([0,0,0]); return tube(P@R.T+t,[.12,.3,.34,.24,.04])
+    h=fig.r.j['head']; P=np.array([[0,1.02,-.78],[0,1.12,-1.25],[0,.55,-1.62],[0,-.15,-1.55],[0,-.65,-1.3]])+h; return tube(hang(fig,P),[.12,.3,.34,.24,.04])
 def render(fig,pose,props,cam,work=(),width=3.4,marks=True,least=30):
     V=fig.r.pose(pose); F=fig.F; Vs=[V];Fs=[F];Ls=[fig.L];S=[np.ones(len(F),bool)]; off=len(V); k=10; pr=list(props(fig) if callable(props) else props)
     if fig.sex=='female': pr.append(ponytail(fig)+(HAIR+1,))

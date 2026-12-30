@@ -84,6 +84,18 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 **The same muscles everywhere.** Comparing the drawing with the 2D picture in the running app showed a gap: in 262 drawings a helper muscle was missing, for example the forearms in pull-ups and curls or the hamstrings in squats. The list beside the 2D picture and the legend did not name them either. Now drawing, 2D picture, list and legend follow one rule, and a test checks it for every exercise. In heel touches, scapula dips and the scapular pull-up the main muscle was only half coloured, fixed as well. In the weighted crunch the plate hid the abs, so it is seen from another side.
 
+**Two test users, 30 December 2026.** Kiran (lifts five times a week, the same Indian meals with small changes) and Fatima, 52 (first day in the app, woman's figure, light mode, small phone with very large text). They compared 79 drawings with their steps and did all saved meal jobs by hand. Food: every total was right and a saved meal never changed by itself. Fixed from their notes:
+
+- The woman's ponytail stood up like a horn when she lies face down or bends forward. Hair now has weight: it hangs, rests on neck and back, and follows the head. 155 drawings
+- The shoulder colour reached into the armpit when the arm goes up, and on the woman the back colour reached onto the chest. 215 and 94 drawings
+- Kettlebell halo, bird dog, seal jack, fast feet and the one-arm snatch had no yellow at all. The main muscle is now always yellow, on the 2D picture too
+- Rope pushdown: hands with real fingers round the rope. Ring dip, ring support and ring L-sit: the straps join the rings. Standing quad stretch: only the stretched leg is yellow, and the back is no longer named
+- 18 movement arrows with a hook or a kink, among them the scapular push-up that pointed sideways
+- The legend said "None" although blue was painted, because helping parts of the main muscle were not named
+- A tap on an ingredient of a saved meal opens that ingredient, not the whole editor
+- Calories from 1,000 have a comma everywhere
+- Small phone with large text: the barcode button stays beside the search, results are in sight above the keyboard, the title says "Add to" and the name of the meal, and "Update the saved meal" is no longer cut
+
 ## Version 1.12.0: published 29 December 2026
 
 29 December 2026. The owner trained with the app and sent nine points.

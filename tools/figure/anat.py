@@ -10,6 +10,9 @@ def arm_frame(j,d,c):
     if o[0]*g<0: o=-o
     return ((c-S)@a)/np.linalg.norm(B-S),a,f,o
 def part(fig,A,name,only=None):
+    m=part_(fig,A,name,only); g=getattr(fig,'leg',None)
+    return m&(A[...,0]*(1 if g=='.L' else -1)>0) if g and name in('thighFront','thighBack','thighInner','glutes','hipSide','calf','calfDeep') else m
+def part_(fig,A,name,only=None):
     c=A[...,:3]; n=nrm(A[...,3:6]); w={k:A[...,6+i] for i,k in enumerate(fig.cn)}; j=fig.r.j; male=fig.sex=='male'; k=1 if male else .84; x=c[...,0]; ax=np.abs(x); y=c[...,1]; z=c[...,2]; sy=j['upperarm01.L'][1]; hip=j['upperleg01.L'][1]; kn=j['lowerleg01.L'][1]; wy=fig.wy; out=np.zeros(y.shape,bool)
     trunk=w['trunk']>.5
     H=(sy-wy)/3.49   # heights of the trunk against the man's
@@ -49,7 +52,7 @@ def part(fig,A,name,only=None):
     seam=sy+(.3-.12*ax/k)*H
     if name=='backMiddle': return (nz<-.2)&(y<seam)&(y>trap)&(ax>.05)&(w['arm']<.5)&(w['back']>.45)
     if name=='backTop': return (nz<.6)&(y>=seam)&(y>trap)&(y<sy+1.7*k-1.05*ramp(ax,.25,1.35))&(ax<1.42*k)&(z<j['spine01'][2]+.8)&(w['head']<.4)
-    if name=='backSides': return (nz<.3)&(y<=trap-.04)&(y>wy+.42*H)&(ax<latx+.06)&(ax>.06)&~low&(w['back']>.45)&(w['arm']<.62)
+    if name=='backSides': return (nz<.3)&(z<(9 if male else .42))&(y<=trap-.04)&(y>wy+.42*H)&(ax<latx+.06)&(ax>.06)&~low&(w['back']>.45)&(w['arm']<.62)
     side=ramp(nx,.35,.95); inner=np.clip((.55*k-ax)/(.5*k),0,1)
     gl=(y<hip+.82-.42*side)&(y>hip-.98+.3*side+.3*inner**2)&(nz<.2-.45*ramp(y,hip-.1,hip+.7))
     if name=='glutes': return gl&(w['hipw']>.6)&(ax>.07)

@@ -522,6 +522,25 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('small phone, large text, keyboard: the food typed for a saved meal is in sight', (tester) async {
+      lunch();
+      await open(tester, size: const Size(320, 640), text: 1.35);
+      await tap(tester, door);
+      await see(tester, inside('My lunch'));
+      await tap(tester, inside('My lunch'));
+      await see(tester, find.bySemanticsLabel(t.plateAddFoodTo('My lunch')));
+      await tap(tester, find.bySemanticsLabel(t.plateAddFoodTo('My lunch')));
+      tester.view.viewInsets = FakeViewPadding(bottom: 270 * tester.view.devicePixelRatio);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.enterText(find.byType(TextField), 'banana');
+      await settle(tester);
+      expect(find.text(t.addToMeal('My lunch')), findsOneWidget);
+      final scan = tester.getRect(find.bySemanticsLabel(t.scanRow)), field = tester.getRect(find.byType(TextField));
+      expect((scan.center.dy - field.center.dy).abs(), lessThan(12), reason: 'the barcode button stays beside the search');
+      expect(tester.getRect(find.text('Banana').first).top, lessThan(640 - 270));
+      await close(tester);
+    });
+
     testWidgets('a tap on an ingredient of a saved meal opens that ingredient', (tester) async {
       final r = lunch();
       await open(tester);

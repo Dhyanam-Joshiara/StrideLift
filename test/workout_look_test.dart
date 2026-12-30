@@ -465,7 +465,8 @@ void main() {
 
   test('the legend of a drawing names every helper of the exercise', () {
     for (final ex in fit.allExercises) {
-      final shares = fit.sharesOf(ex);
+      final shares = fit.shownShares(ex);
+      if (shares.isNotEmpty) expect(shares.values.any((v) => v >= kMainShare), isTrue, reason: '${ex.name} shows what works most');
       final main = {for (final e in shares.entries) if (e.value >= kMainShare) e.key.muscle};
       final legend = drawnHelpers(ex.primary, ex.secondary, shares);
       expect(legend.toSet().length, legend.length, reason: ex.name);

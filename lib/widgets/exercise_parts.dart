@@ -34,7 +34,7 @@ class _ExercisePartsCardState extends State<ExercisePartsCard> {
     final gc = context.gc;
     final ex = widget.ex;
     final helpers = [for (final m in ex.secondary) if (m != ex.primary) m];
-    final shares = fit.sharesOf(ex);
+    final shares = fit.shownShares(ex);
     final targets = fit.detailedTargetsOf(ex.id);
     final work = areaWork(shares, targets);
     final scope = areasInScope(ex.primary);

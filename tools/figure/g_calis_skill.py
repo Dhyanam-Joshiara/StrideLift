@@ -275,13 +275,13 @@ class RingPull(RingHang):
 class RingChin(RingPull): chin=True; work=('biceps','lats'); cam=(34,6,(0,2.6,0),23.6,760,720); arrow=(('shoulder.L',),(92,0),1)
 class Support(Cal):
     """on top of the rings"""
-    work=('delts','triceps','abs'); cam=(24,8,(0,2.6,0),20.0,720,720); by=1.2
+    work=('delts','triceps','abs'); cam=(24,8,(0,2.6,0),20.0,720,720); by=1.2; out=1.6; fwd=4.2
     def hands(s,p,d,q,x,turn,pole,y=None,z=0.,fd=(0,-1,0)):
         pn=nrm(mix([-q,0,0],[0,0,1],turn)); s.put(p,d,[q*x,s.by if y is None else y,z],fd,pn,pole)
     def top(s,lean=2,clav=(-8,0),x=None,spine=0,neck=0,z=0.):
         x=x or s.width(0,clav)+.22; s.x=x; A=(s.ua+s.fa)*.99; d=np.array([0,-1.,0]); S=s.wr(np.array([x,s.by,0]),d,[-1,0,0])+np.array([0,np.sqrt(A*A-.22**2),z])
         return s.body([0,S[1],S[2]],lean,spine,neck,clav),x
-    def props(s,f): return s.rings(f,ay=s.by+19)
+    def props(s,f): return s.rings(f,x=s.x+s.out,ay=s.by+19,az=s.fwd)
 class SupportHold(Support):
     def pose(s,t):
         u=sm(t,0,.62); p,x=s.top(ang(-3,2,u),(ang(16,-10,u),0),spine=breathe(t)*.8)
@@ -294,9 +294,9 @@ class RingLSit(Support):
         s.by=s.floor+3.2; u=sm(t,.08,.65); p,x=s.top(ang(0,12,u),(-10,0),spine=ang(0,6,u)+breathe(t),z=ang(0,-.55,u))
         for d,q in SIDES: s.hands(p,d,q,x,.35,[0,0,-1])
         s.legs(p,ang(62,104,u),ang(125,0,u)); return p
-    def props(s,f): return s.rings(f,ay=s.by+19)+floor_line(s.floor,-2.5,4.0,3.0)
+    def props(s,f): return s.rings(f,x=s.x+s.out,ay=s.by+19,az=s.fwd)+floor_line(s.floor,-2.5,4.0,3.0)
 class RingDip(Support):
-    work=('lowchest','triceps'); cam=(52,8,(0,1.7,.1),21.0,720,720); by=1.2; arrow=(('shoulder.L',),(96,0),0)
+    work=('lowchest','triceps'); cam=(52,8,(0,1.7,.1),21.0,720,720); by=1.2; out=3.4; fwd=3.6; arrow=(('shoulder.L',),(96,0),0)
     def pose(s,t):
         k=s.k; u=1-t if False else t; p,x=s.top(2,(-6,4)); A=(s.ua+s.fa)*.99
         p=s.body([0,ang(s.by+1.07+A-.03,s.by+2.55*k,u),ang(0,.8*k,u)],ang(-3,-28,u),0,ang(0,-20,u),(ang(-6,12,u),ang(4,-6,u)))

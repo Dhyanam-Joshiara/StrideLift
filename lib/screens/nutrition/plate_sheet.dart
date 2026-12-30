@@ -72,7 +72,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   bool get _newBeside => false;
 
   @override
-  String get _searchHint => _target == null ? super._searchHint : t.plateAddFoodTo(_target!.name);
+  String get _searchHint => _target == null || _room < 300 ? super._searchHint : t.plateAddFoodTo(_target!.name);
 
   @override
   void initState() {
@@ -936,16 +936,16 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
           scale: 0.96,
           child: Container(
             constraints: const BoxConstraints(minHeight: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(24)),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(icon, size: 16, color: gc.textSecondary),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(label,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
+                    style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text, height: 1.2)),
               ),
               const SizedBox(width: 6),
               Icon(PhosphorIconsBold.caretDown, size: 12, color: gc.textTertiary),
@@ -1140,6 +1140,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   }
 
   String get _title {
+    if (_target case final b?) return t.addToMeal(b.name);
     final meal = mealInSentence(_meal);
     if (widget.edit) return t.plateEdit(meal);
     if (_day == todayDate()) return t.addToMeal(meal);
@@ -1170,7 +1171,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
             child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: _searchBar(gc, q)),
           ),
         ),
-        if (into != null) _intoLine(gc, into),
+        if (into != null && (q.isEmpty || _room >= 300)) _intoLine(gc, into),
         if (looking) ...[
           if (line != null) ...[const SizedBox(height: 6), _LineRow(line: line, onTap: () => _putLine(q))],
           if (q.isEmpty) ...[

@@ -30,7 +30,7 @@ void main() {
   test('every new drawing opens, stays in its picture and shows a muscle', () async {
     final helped = {
       for (final e in kExercises)
-        if (fit.sharesOf(e) case final v when v.isNotEmpty && !v.values.any((x) => x >= kMainShare)) e.art,
+        if (fit.shownShares(e) case final v when v.isNotEmpty && !v.values.any((x) => x >= kMainShare)) e.art,
     };
     for (final s in kLineArt) {
       for (final f in ['m', 'f']) {

@@ -59,7 +59,7 @@ List<String> drawnHelpers(String primary, List<String> secondary, PartShares sha
 
 Widget? _drawingLegend(Exercise ex) {
   if (fit.mediaFor(ex.id).isNotEmpty || !kLineArt.contains(ex.art)) return null;
-  final shares = fit.sharesOf(ex);
+  final shares = fit.shownShares(ex);
   return TargetLegend(primary: ex.primary, helpers: drawnHelpers(ex.primary, ex.secondary, shares), parts: [
     for (final e in areaWork(shares, fit.detailedTargetsOf(ex.id)).entries)
       if (e.value < kMainShare && e.key.muscle == ex.primary) areaTitle(e.key),

@@ -16,9 +16,9 @@ def low(e,name,a):
 CORE=set(json.load(open('core.json'))) if os.path.exists('core.json') else set()
 def ready(name,sx):
     """exercise with arms, aim and camera set"""
-    base=ALL[name]; c=base(fig(sx)).cam; e=type(base.__name__,(base,),{'cam':None})(fig(sx)); f=e.f; f.only=cams.SIDE.get(name); w=shares.of(name); f.aim='up' if 'chestUpper' in w[0] and 'chestMiddle' not in w[0] else 'low' if 'chestLower' in w[0] and 'chestMiddle' not in w[0] else None
+    base=ALL[name]; c=base(fig(sx)).cam; e=type(base.__name__,(base,),{'cam':None})(fig(sx)); f=e.f; f.only=cams.SIDE.get(name); f.leg={'standing-quad-stretch':'.L'}.get(name); w=shares.of(name); f.aim='up' if 'chestUpper' in w[0] and 'chestMiddle' not in w[0] else 'low' if 'chestLower' in w[0] and 'chestMiddle' not in w[0] else None
     a=ANG.get(name); f.core='absFront' in w[0] and low(e,name,a)
-    y,p=(a['now'][0],a['now'][1]) if a else c[:2]; e.cam=(y,p)+tuple(c[2:]); arms.Arms(e,name); return e,w
+    y,p=(a['now'][0],a['now'][1]) if a else c[:2]; e.cam=(y,p)+tuple(c[2:]); f.ground=getattr(e,"floor",None); arms.Arms(e,name); return e,w
 def make(name,sx,some=None):
     e,w=ready(name,sx); cyc=getattr(e,'cyclic',False); c_,N,cut,big=plan(e,gear='all' if name in cams.WHOLE else name in cams.A or (name in ANG and ANG[name]['now'][:2]!=ANG[name]['was'][:2])); y,p,c,h,W,H=c_; cam=Cam(y,p,c,h,int(W*1.25),int(H*1.25)); fr=[]
     for i in (range(N) if some is None else some(N)): e.p=e.pose(i/N if cyc else ease(i/(N-1))); fr.append(picture(e,cam,w))

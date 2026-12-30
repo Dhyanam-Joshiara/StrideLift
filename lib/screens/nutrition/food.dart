@@ -327,7 +327,7 @@ abstract class _FoodFinder<T extends StatefulWidget> extends State<T> {
   Widget _searchBar(GymColors gc, String q) {
     final scale = MediaQuery.textScalerOf(context).scale(1);
     final tight = MediaQuery.sizeOf(context).width / scale < 230;
-    final wide = tight && (q.isNotEmpty || _focus.hasFocus);
+    final wide = tight && _newBeside && (q.isNotEmpty || _focus.hasFocus);
     Widget input = _SearchInput(
       key: _inputKey,
       controller: _query,

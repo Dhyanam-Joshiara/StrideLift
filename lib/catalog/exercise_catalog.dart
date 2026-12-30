@@ -3596,7 +3596,7 @@ const List<Exercise> kExercises = [
     id: 'standing-quad-stretch',
     name: 'Standing Quad Stretch',
     primary: 'quads',
-    secondary: ['glutes', 'back'],
+    secondary: ['glutes'],
     equipment: 'Bodyweight',
     difficulty: 'Beginner',
     art: 'standing-quad-stretch',
