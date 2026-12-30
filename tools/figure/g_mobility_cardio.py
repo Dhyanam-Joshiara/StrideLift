@@ -275,14 +275,15 @@ class OutWalk(Gait):
 def mill(s,speed):
     """treadmill: belt, two uprights with the console at the front"""
     fl=s.floor; k=s.k; a=s.slope; R=rot(X,-a); O=np.array([0,fl,0.]); P=lambda v:R@(np.asarray(v,float)-O)+O; tn=np.tan(np.radians(a))
-    o=[box(P([0,fl-.42,-.2]),[4.6,.8,12.4],R)]
+    zc=1.1 if s.elbow>50 else 0.   # room for the swinging hands
+    o=[box(P([0,fl-.42,-.2+zc/2]),[4.6,.8,12.4+zc],R)]
     z=-6.4+(-s.t*speed)%3.
     while z<5.6:
         for q in(1,-1): o+=seg(P([q*1.9,fl+.03,z]),P([q*1.9,fl+.03,min(5.8,z+1.1)]))
         z+=3.
     top=fl+10.4*k+4.9*tn
-    for q in(1,-1): o+=[cyl(P([q*2.55,fl-.4,5.6]),[q*2.55,top,5.3],.2),cyl([q*2.55,top,5.3],[q*2.55,top-.25,2.9],.17)]
-    o+=[box([0,top+.55,5.35],[5.5,1.3,.45],rot(X,-20))]
+    for q in(1,-1): o+=[cyl(P([q*2.55,fl-.4,5.6+zc]),[q*2.55,top,5.3+zc],.2),cyl([q*2.55,top,5.3+zc],[q*2.55,top-.25,2.9+zc],.17)]
+    o+=[box([0,top+.55,5.35+zc],[5.5,1.3,.45],rot(X,-20))]
     low=fl-1.15-6.4*abs(tn) if a else fl-.9
     if a:
         base=fl-1.6; o+=[box([0,base,-.2],[4.8,.35,12.])]+[cyl([q*2.0,base,z_],P([q*2.0,fl-.6,z_]),.2) for q in(1,-1) for z_ in(-4.5,4.8)]

@@ -61,17 +61,17 @@ class HipExt(C):
         p['foot.R']=V3(-.9,s.ank,.1); p['knee.R']=V3(0,0,1); p['footR.R']=rot(Y,-6)
         a=np.radians(ang(8,-40,t)); H=s.hipj(p,'.L'); d=V3(0,-np.cos(a),np.sin(a)); A=H+d*(s.leg+s.shin)*.975; A[1]=max(A[1],s.ank+.25); p['foot.L']=A; p['knee.L']=V3(0,0,1); p['footR.L']=rot(X,-np.degrees(a)*.7)
         S=s.sho(p)
-        for d_,g in(('.L',1),('.R',-1)): s.grip(p,d_,V3(g*1.6,s.H(.86),3.9),V3(0,-.2,1),V3(-g,0,0)); p['elbow'+d_]=V3(g*.4,-1,-.2)
+        for d_,g in(('.L',1),('.R',-1)): s.grip(p,d_,V3(g*1.6,s.H(.86),4.45),V3(0,-.2,1),V3(-g,0,0)); p['elbow'+d_]=V3(g*.4,-1,-.2)
         return p
     def frame_(s,z):
         fl=s.floor; y=s.H(.86); return [cyl([-2.2,y,z],[2.2,y,z],.17)]+[cyl([q*2.2,y,z],[q*2.2,fl,z],.17) for q in(1,-1)]
     def gear(s,f):
         a=f.r.info['ankle.L']+Y*.25; u=V3(.9,s.floor+.9,5.4)
-        return s.cuff(a)+[('wire',[a+V3(0,0,.55),u])]+s.station(u,(0,0,1))+s.frame_(3.9)
+        return s.cuff(a)+[('wire',[a+V3(0,0,.55),u])]+s.station(u,(0,0,1))+s.frame_(4.45)
 class BandKickback(HipExt):
     def gear(s,f):
         a=f.r.info['ankle.L']+Y*.25; u=V3(.9,s.floor+.7,5.6)
-        return s.cuff(a,.6)+s.band(a+V3(0,0,.6),u)+s.post(.9,6.1,s.floor+2.4,u)+s.frame_(3.9)
+        return s.cuff(a,.6)+s.band(a+V3(0,0,.6),u)+s.post(.9,6.1,s.floor+2.4,u)+s.frame_(4.45)
 class SeatedAbduction(C):
     work=('abductors','glutes'); view=(38,24); arrow=(('knee.L',),(10,-62),1)
     def pose(s,t):
@@ -98,7 +98,7 @@ class BandCalf(C):
         a=ang(0,42,t); p={'curl':85}
         for d,g in(('.L',1),('.R',-1)): p['foot'+d]=V3(g*.95,s.ank+np.sin(np.radians(a))*2.0,1.35-np.cos(np.radians(a))*1.35); p['footR'+d]=rot(X,a); p['toe'+d]=-a; p['knee'+d]=V3(g*.1,0,1)
         p['root']=V3(0,p['foot.L'][1]+(s.leg+s.shin)*.992+(s.root[1]-s.hip[1]),p['foot.L'][2]+.1); p['clav']=(-2,0); S=s.sho(p)
-        for d,g in(('.L',1),('.R',-1)): c=S[d]+V3(g*.55,-.1,.75); s.grip(p,d,c,V3(0,.9,.2),V3(0,0,-1)); p['elbow'+d]=nrm(V3(g*.5,-1,.35))
+        for d,g in(('.L',1),('.R',-1)): c=S[d]+V3(g*.55,-.35,1.45); s.grip(p,d,c,V3(0,.9,.2),V3(0,0,-1)); p['elbow'+d]=nrm(V3(g*.5,-1,.35))
         return p
     def gear(s,f):
         a,b=f.r.info['palm.L'],f.r.info['palm.R']; y=s.floor+.1
@@ -108,7 +108,7 @@ class BandCurl(C):
     work=('biceps',); view=(30,8); cyclic=True; arrow=None
     def pose(s,t):
         p={'curl':85}; s.up(p,1.25,0,12,.14); p['clav']=(-3,-4); S=s.sho(p); w=np.sin(2*np.pi*t)
-        for d,u in(('.L',max(0,w)),('.R',max(0,-w))):
+        for d,u in(('.L',max(0,w)**2),('.R',max(0,-w)**2)):
             th=np.radians(ang(12,140,u**.8 if u>0 else 0)); s.arm(p,d,S[d],(.12,-1,.04),(.2-.08*u,-np.cos(th),np.sin(th)),(0,np.sin(th),np.cos(th)))
         return p
     def gear(s,f):

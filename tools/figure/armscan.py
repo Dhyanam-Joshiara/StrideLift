@@ -8,13 +8,22 @@ def nearest(line,c):
         u=d/L; t=np.clip((c-a)@u,0,L); q=a+u*t; m=np.linalg.norm(c-q)
         if m<best[0]: best=(m,q,u)
     return best
-def held(props,c):
+def gaps(props,c):
+    """distance of the palm to every piece"""
+    return [9. if getattr(q,'line',None) is None or q.thick>.6 else nearest(q.line,c)[0]-q.thick for q in props]
+def along(line,c):
+    """point and direction on a curved handle, changing evenly when the hand moves (no hopping on a ring)"""
+    L=np.asarray(line,float); d=np.linalg.norm(np.diff(L,axis=0),axis=1); s=np.r_[0,np.cumsum(d)]; m,pt,u=nearest(L,c)
+    if len(L)<4: return pt,u
+    q=np.linspace(0,s[-1],240); X=np.stack([np.interp(q,s,L[:,i]) for i in range(3)],1); T=np.gradient(X,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True)+1e-9; r=np.linalg.norm(X-c,axis=1); w=np.exp(-.5*((r-r.min())/.11)**2)*(r<r.min()+.45); w/=w.sum(); T=T*np.sign(T@u)[:,None]; g=(w[:,None]*T).sum(0); return (w[:,None]*X).sum(0),g/(np.linalg.norm(g)+1e-9)
+def held(props,c,only=None):
     """the handle in this hand: (gap, point, direction, thickness)"""
     best=None
-    for q in props:
+    for q in (props if only is None else [props[only]]):
         if getattr(q,'line',None) is None or q.thick>.6: continue
         m,pt,u=nearest(q.line,c); g=m-q.thick
         if pt is not None and (best is None or g<best[0]): best=(g,pt,u,q.thick)
+    if best is not None and only is not None: pt,u=along(props[only].line,c); best=(best[0],pt,u,best[3])
     return best
 def look(e,d):
     """bend of the wrist: (back +/ in -, sideways to little finger +/ thumb -, turn of the forearm 0 palm to biceps .. 90 thumb up .. 180 palm away)"""

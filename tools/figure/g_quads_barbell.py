@@ -312,7 +312,7 @@ class StandCalfMachine(Ex):
         for d,q in(('.L',1),('.R',-1)): p['foot'+d],p['footR'+d],p['toe'+d]=foot_on_ball(s,a,q*1.0,s.step,r=2.2); p['toe'+d]=-a; p['knee'+d]=np.array([q*.08,0,1])
         p['root']=np.array([0,p['foot.L'][1]+(s.leg+s.shin)*.994+(s.root[1]-s.hip[1]),p['foot.L'][2]+.05]); p['clav']=(8,0)
         rt=p['root']; sy=rt[1]+(s.sh[1]-s.root[1]); s.pad=np.array([0,sy+.62*s.k,rt[2]+s.sh[2]-.15])
-        for d,q in(('.L',1),('.R',-1)): c=np.array([q*2.0*s.k,sy-.15,rt[2]+1.85]); s.grip(p,d,c,nrm(Y+Z*.3),nrm(np.array([-q,0,.2]))); p['elbow'+d]=np.array([q*.5,-1,0])
+        for d,q in(('.L',1),('.R',-1)): c=np.array([q*2.0*s.k,sy-.25,rt[2]+2.5]); s.grip(p,d,c,nrm(Y+Z*.3),nrm(np.array([-q,0,.2]))); p['elbow'+d]=np.array([q*.5,-1,0])
         return p
     def block(s): fl=s.floor; return [box([0,fl+s.step/2,2.0],[4.4,s.step,2.2])]
     def props(s,f):

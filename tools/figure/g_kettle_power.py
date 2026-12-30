@@ -28,7 +28,7 @@ def two(s,p,c,fd,pn_in=True,gap=.34,elbow=(.6,-.2,-.8)):
 def horns(s,p,c,up=(0,1,.25),gap=.6,elbow=(.6,-1,-.1),d_=None):
     """hands round the two sides of the handle"""
     for d,q in(('.L',1),('.R',-1)): put(s,p,d,c+X*q*gap*s.k,nrm(V(-q*.25,up[1],up[2])),V(-q,-.15,0),V(q*elbow[0],elbow[1],elbow[2]))
-def rackpos(s,p,q): return SH(s,p,q)+V(-q*.55,-.55,1.55)*s.k
+def rackpos(s,p,q): return SH(s,p,q)+V(-q*.3,.1,2.2)*s.k
 def rackput(s,p,d,c=None):
     """kettlebell in the rack: fist in front of the shoulder, elbow down by the ribs, bell on the forearm"""
     q=side(d); c=rackpos(s,p,q) if c is None else c; put(s,p,d,c,nrm(V(-q*.35,1,.1)),V(-q,0,-.25),V(q*.25,-1,.1)); return c
@@ -182,7 +182,7 @@ class Press2(Ex):
                 put(s,p,d,c,V(0,1,0),pn,key(t,(0,V(q*.15,-1,.45)),(.5,V(q*1,-.6,.2)),(1,V(q*1,0,.1))))
                 s.d[d]=nrm(key(t,(0,V(q*.75,-.65,.25)),(.5,V(q*.8,-.5,0)),(1,LOCKD(q))))
             else:
-                c0=SH(s,p,q)+V(q*.2,-.35,1.05)*k; c=mix(c0,lockpos(s,p,q),t)+V(q*.75*np.sin(np.pi*t)*k,0,0)
+                c0=SH(s,p,q)+V(q*.0,.1,2.1)*k; c=mix(c0,lockpos(s,p,q),t)+V(q*.75*np.sin(np.pi*t)*k,0,0)
                 put(s,p,d,c,nrm(mix(V(-q*.3,1,.05),V(0,1,0),t)),nrm(mix(V(-q,0,-.2),V(-q*.4,0,1),t)),mix(V(q*.6,-1,.1),V(q,0,.1),t))
                 s.d[d]=nrm(mix(RACKD(q),LOCKD(q),t))
             s.h[d]=c

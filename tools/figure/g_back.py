@@ -98,7 +98,7 @@ class Archer(PullUp):
     cyclic=True; arrow=None; cam=(-162,6,(0,1.9,0),24.5,900,720); w=4.3
     def pose(s,t):
         k=s.k; side=np.sin(2*np.pi*t); u=side*side; A=s.ua+s.fa; x=side*2.5*k; p={'rootR':rot(X,-7*u),'neck':-8,'curl':88}
-        dx=(s.w*k-s.sh[0]); sy0=s.by-np.sqrt((A*.975)**2-dx**2); sy=ang(sy0,s.by-1.5*k,u); p['clav']=(ang(24,0,u),ang(0,-8,u)); R=p['rootR']; p['root']=np.array([x,sy,-.5*u])-R@(np.array([0,s.sh[1],0])-s.root); H=p['root']
+        dx=(s.w*k-s.sh[0]); sy0=s.by-np.sqrt((A*.975)**2-dx**2); sy=ang(sy0,s.by-2.35*k,u); p['clav']=(ang(24,0,u),ang(0,-8,u)); R=p['rootR']; p['root']=np.array([x,sy,-.5*u])-R@(np.array([0,s.sh[1],0])-s.root); H=p['root']
         for d,q in(('.L',1),('.R',-1)): s.grip(p,d,np.array([q*s.w*k,s.by,0]),nrm(Y+X*q*.2),Z); p['elbow'+d]=np.array([q*.5,-1,-.2]); p['foot'+d]=H+np.array([q*.5,-s.leg-1.7,-s.shin*.84]); p['footR'+d]=rot(X,50); p['knee'+d]=np.array([0,0,1])
         return p
 class Neutral(PullUp):
@@ -130,7 +130,7 @@ class Commando(Ex):
     work=('lats','biceps'); cyclic=True; arrow=None; cam=(-132,6,(0,2.3,0),24.0,820,720); by=10.6
     def pose(s,t):
         k=s.k; side=np.sin(2*np.pi*t); u=side*side; A=s.ua+s.fa; x=side*1.55; p={'rootR':rot(Z,0),'neck':-6,'curl':88,'side':0}
-        sy=ang(s.by-np.sqrt((A*.97)**2-s.sh[0]**2),s.by-1.35*k,u); p['clav']=(ang(22,0,u),0); p['root']=np.array([x,sy,0])-(np.array([0,s.sh[1],0])-s.root); H=p['root']
+        sy=ang(s.by-np.sqrt((A*.97)**2-s.sh[0]**2),s.by-1.95*k,u); p['clav']=(ang(22,0,u),0); p['root']=np.array([x,sy,0])-(np.array([0,s.sh[1],0])-s.root); H=p['root']
         for d,q,z in(('.L',1,.55),('.R',-1,-.55)):
             s.grip(p,d,np.array([q*.06,s.by,z]),nrm(np.array([-q*.25,1,0])),np.array([-q,0,0])); p['elbow'+d]=np.array([q*.5,-1,z*.8]); p['foot'+d]=H+np.array([q*.5,-s.leg-1.7,-s.shin*.84]); p['footR'+d]=rot(X,50); p['knee'+d]=np.array([0,0,1])
         return p
@@ -166,7 +166,7 @@ class Inverted(Ex):
     work=('lats','traps'); cam=(66,9,(0,-4.6,-.6),15.6,1040,720); arrow=(('shoulder.L',),(0,-100),1); extra=False
     def pose(s,t):
         k=s.k; T=s.sh[1]-s.ank; a0=np.array([0,s.floor+.75,6.4]); A=(s.ua+s.fa)*.975; by=s.floor+7.2*(1 if k==1 else .9); w=2.45*k
-        S0y=by-np.sqrt(A*A-(w-s.sh[0])**2); th0=np.arcsin((S0y-a0[1])/T); th1=np.arcsin((by-1.45*k-a0[1])/T); th=ang(th0,th1,t); R=rot(X,-90+np.degrees(th)); p={'rootR':R,'neck':10,'curl':85,'clav':(0,ang(10,-14,t))}; p['root']=a0+R@np.array([0,s.root[1]-s.ank,0]); bz=a0[2]-np.cos(th0)*T+.75
+        S0y=by-np.sqrt(A*A-(w-s.sh[0])**2); th0=np.arcsin((S0y-a0[1])/T); th1=np.arcsin((by-1.8*k-a0[1])/T); th=ang(th0,th1,t); R=rot(X,-90+np.degrees(th)); p={'rootR':R,'neck':10,'curl':85,'clav':(0,ang(10,-14,t))}; p['root']=a0+R@np.array([0,s.root[1]-s.ank,0]); bz=a0[2]-np.cos(th0)*T+.75
         s.by=by; s.bz=bz; s.w_=w
         for d,q in(('.L',1),('.R',-1)):
             p['foot'+d]=a0+np.array([q*.75,0,0]); p['footR'+d]=rot(X,-62); p['knee'+d]=np.array([q*.1,1,.1]); s.grip(p,d,np.array([q*w,by,bz]),nrm(Y-Z*.3),nrm(Z+Y*.3)); p['elbow'+d]=np.array([q*1,-.5,.25])

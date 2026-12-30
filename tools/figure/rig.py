@@ -45,6 +45,18 @@ class Rig:
             for r,k in reduce_name(b):
                 for v,w in l: M[v,ix[r]]+=w*k
         M/=M.sum(1,keepdims=True)+1e-12; s.M=M; s.ix=ix
+        # for the skin only: the upper part of the arm follows the arm but hardly its twist, so the shoulder never wrings
+        s.bones=s.names+['uar.L','uar.R']; B2=np.zeros((len(V),2))
+        for b,l in W.items():
+            for k,d in enumerate(('.L','.R')):
+                if b in('upperarm01'+d,'shoulder01'+d):
+                    for v,w in l: B2[v,k]+=w*(1 if b[0]=='u' else .55)
+        tot=np.zeros(len(V))
+        for b,l in W.items():
+            for r_,k in reduce_name(b):
+                for v,w in l: tot[v]+=w*k
+        B2/=tot[:,None]+1e-12; s.S=np.c_[M,B2]
+        for k,d in enumerate(('.L','.R')): s.S[:,ix['uarm'+d]]=np.maximum(0,s.S[:,ix['uarm'+d]]-B2[:,k])
     def L(s,a,b): return np.linalg.norm(s.j[a]-s.j[b])
     def pose(s,p):
         j=s.j; T={}
@@ -71,6 +83,7 @@ class Rig:
             if np.linalg.norm(ax)<1e-3: ax=np.cross(E-S,-pole)
             ax=nrm(ax); lastax=ax
             Ru=seg(S0,E0,S,E,np.cross(ax0,E0-S0),np.cross(ax,E-S)); put('uarm'+d,Ru,S0,S)
+            a_=nrm(E-S); c_=nrm(Rk@(E0-S0)); v_=np.cross(c_,a_); n_=np.linalg.norm(v_); Rs=(rot(v_,np.degrees(np.arctan2(n_,c_@a_))) if n_>1e-6 else np.eye(3))@Rk; D_=Ru@Rs.T; tw=np.arctan2(((D_[2,1]-D_[1,2])*a_[0]+(D_[0,2]-D_[2,0])*a_[1]+(D_[1,0]-D_[0,1])*a_[2])/2,(np.trace(D_)-1)/2); put('uar'+d,rot(a_,38*np.sin(tw))@Rs,S0,S)
             Rf=seg(E0,W0,E,Wp,np.cross(ax0,W0-E0),np.cross(ax,Wp-E)); put('farm'+d,Rf,E0,E)
             H0=j['finger3-1'+d]; fd0=nrm(H0-W0); pn0=nrm(np.cross(j['finger2-1'+d]-W0,j['finger5-1'+d]-W0))*sg
             hd=p.get('grip'+d)
@@ -117,7 +130,7 @@ class Rig:
                 if np.linalg.norm(u)>1e-3: x=nrm(u)*np.cos(np.radians(q))+f*np.sin(np.radians(q))
             f=nrm(f-f@x*x); g=nrm(np.cross(x,f))*sg; be=np.arctan2(pl@f,fl@f); be=np.clip(be,np.radians(lo),np.radians(hi)); fd=np.cos(be)*f-np.sin(be)*g; pn=sg*np.cross(x,fd); R=np.stack([x,fd,pn],1)@B.T; Wn=c-R@(G['c0']-W0); W=W*.35+Wn*.65 if _<7 else Wn
         E,Wk=s.ik(S,W,a,b,s.swing(S,W,pole,psi)); gap=W-Wk; g_=np.linalg.norm(gap)
-        if 1e-6<g_<.4: E=E+gap*.5; Wk=W; g_=0. if g_<.22 else g_-.22   # the last centimetre: shoulder and arm give a little, the hand never leaves the handle
+        if g_>1e-6: z=np.clip((.55-g_)/.2,0,1); E=E+gap*.5*z; Wk=Wk+gap*z; g_=max(0.,g_-.22)   # the last centimetre: shoulder and arm give a little, the hand never leaves the handle
         return E,Wk,R,float(g_)
     @staticmethod
     def ik(S,T,a,b,pole):
@@ -125,9 +138,14 @@ class Rig:
         x=(a*a-b*b+L*L)/(2*L); h=np.sqrt(max(0,a*a-x*x)); pp=nrm(pole-np.dot(pole,u)*u); return S+u*x+pp*h,T
     def skin(s,T):
         Q=[];D=[]
-        for n in s.names:
+        for n in s.bones:
             R,t=T[n]; q=q_of(R); Q.append(q); D.append(.5*qm(np.array([0,*t]),q))
-        Q=np.array(Q);D=np.array(D); piv=s.M.argmax(1); M=s.M; sg=np.sign(np.einsum('ik,jk->ij',Q[piv],Q)); sg[sg==0]=1
+        Q=np.array(Q);D=np.array(D); M=s.S; sg=1.; ix={n:i for i,n in enumerate(s.bones)}
+        # every bone turns the short way from its parent, so neighbouring skin never chooses different ways
+        up={'s4':'s5','s3':'s4','s2':'s3','s1':'s2','s5':'root','neck01':'s1','neck02':'neck01','neck03':'neck02','head':'neck03'}
+        for d in('.L','.R'): up.update({'clav'+d:'s1','uar'+d:'clav'+d,'uarm'+d:'uar'+d,'farm'+d:'uarm'+d,'ftw'+d:'farm'+d,'hand'+d:'ftw'+d,'uleg'+d:'root','lleg'+d:'uleg'+d,'foot'+d:'lleg'+d,'toe'+d:'foot'+d}); up.update({'f%d-%d%s'%(i,k,d):('hand'+d if k==1 else 'f%d-%d%s'%(i,k-1,d)) for i in range(1,6) for k in(1,2,3)})
+        for n,p_ in up.items():
+            if Q[ix[n]]@Q[ix[p_]]<0: Q[ix[n]]*=-1; D[ix[n]]*=-1
         q=(M*sg)@Q; d=(M*sg)@D; n=np.linalg.norm(q,axis=1,keepdims=True); q/=n; d/=n
         v=s.V; w=q[:,:1]; r=q[:,1:]; out=v+2*np.cross(r,np.cross(r,v)+w*v)
         t=2*(w*d[:,1:]-d[:,:1]*r+np.cross(r,d[:,1:])); return out+t
