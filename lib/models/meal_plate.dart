@@ -140,6 +140,19 @@ class PlateBlock {
     return true;
   }
 
+  void take(PlateFood f) {
+    final e = f.entry;
+    final same = e.foodId.isEmpty
+        ? null
+        : foods.where((x) =>
+            x.entry.foodId == e.foodId &&
+            x.entry.cooked == e.cooked &&
+            x.amount.byWeight == f.amount.byWeight &&
+            (x.amount.each - f.amount.each).abs() < 0.001).firstOrNull;
+    same == null ? foods.add(f) : same.setCount(same.amount.count + f.amount.count);
+    touched = true;
+  }
+
   void setFactor(double n) {
     if (n <= 0 || n == factor) return;
     for (final f in foods) {

@@ -473,25 +473,11 @@ Future<void> showMealMenu(BuildContext context, Meal meal, List<FoodEntry> shown
               OptionItem(
                 dayName(d),
                 icon: PhosphorIconsRegular.copy,
-                detail: _mealDetail(fit.entriesOn(d).where((e) => e.meal == meal)),
+                detail: _plateNames([for (final e in fit.entriesOn(d)) if (e.meal == meal) e]),
                 onTap: () {
-                  final added = fit.copyMeal(d, meal);
+                  final foods = [for (final e in fit.entriesOn(d)) if (e.meal == meal) e];
                   Navigator.of(context).pop();
-                  if (added.isEmpty) return;
-                  HapticFeedback.lightImpact();
-                  showNotchToast(
-                    context,
-                    t.copiedMealToast(added.length),
-                    subtitle: mealName(meal),
-                    icon: PhosphorIconsFill.copy,
-                    accent: gc.accent,
-                    action: t.undo,
-                    onTap: () {
-                      for (final e in added) {
-                        fit.removeEntry(e.id);
-                      }
-                    },
-                  );
+                  showPlateSheet(context, meal, foods: foods);
                 },
               ),
           ]),
@@ -646,6 +632,11 @@ class _RecipeSheetState extends State<_RecipeSheet> {
     setState(() {});
   }
 
+  void _edit({bool add = false}) {
+    Navigator.of(context).pop();
+    showDishEditor(context, recipe: _recipe, meal: widget.meal, add: add);
+  }
+
   Future<void> _delete() async {
     final r = _recipe;
     final ok = await askConfirm(context,
@@ -676,7 +667,11 @@ class _RecipeSheetState extends State<_RecipeSheet> {
       const SizedBox(height: 18),
       _kicker(gc, (r.servings == 1 ? t.dishIngredients : t.dishFor(fit.dishServings(r.servings.toDouble())))),
       const SizedBox(height: 8),
-      for (final i in items) _IngredientRow(i),
+      for (final i in items) _IngredientRow(i, onTap: _own ? _edit : null),
+      if (_own) ...[
+        const SizedBox(height: 2),
+        _AddIngredient(onTap: () => _edit(add: true)),
+      ],
       const SizedBox(height: 8),
       if (!_own)
         Center(child: LinkButton(t.saveAsMeal, onTap: _saveCopy, color: gc.textSecondary))
@@ -684,10 +679,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
         GhostButton(
             label: t.savedMealEdit,
             icon: PhosphorIconsBold.pencilSimple,
-            onTap: () {
-              Navigator.of(context).pop();
-              showDishEditor(context, recipe: _recipe, meal: widget.meal);
-            }),
+            onTap: _edit),
         Wrap(alignment: WrapAlignment.center, children: [
           LinkButton(fit.isRecipeArchived(r.id) ? t.dishUnarchive : t.dishArchive, onTap: () {
               final on = !fit.isRecipeArchived(r.id);
@@ -991,12 +983,12 @@ class _MealPicker extends StatelessWidget {
   }
 }
 
-Future<Recipe?> showDishEditor(BuildContext context, {Recipe? recipe, Meal? meal}) => showAppSheet<Recipe>(
+Future<Recipe?> showDishEditor(BuildContext context, {Recipe? recipe, Meal? meal, bool add = false}) => showAppSheet<Recipe>(
       context: context,
       isScrollControlled: true,
       enableDrag: false,
       backgroundColor: Colors.transparent,
-      builder: (_) => _DishEditor(recipe: recipe, meal: meal ?? fit.openMeal),
+      builder: (_) => _DishEditor(recipe: recipe, meal: meal ?? fit.openMeal, add: add),
     );
 
 Future<String?> _pickRecipePhoto(BuildContext context, VoidCallback? onRemove) async {
@@ -1049,10 +1041,11 @@ class _PhotoPlate extends StatelessWidget {
 }
 
 class _DishEditor extends StatefulWidget {
-  const _DishEditor({this.recipe, required this.meal});
+  const _DishEditor({this.recipe, required this.meal, this.add = false});
 
   final Recipe? recipe;
   final Meal meal;
+  final bool add;
 
   @override
   State<_DishEditor> createState() => _DishEditorState();
@@ -1068,6 +1061,12 @@ class _DishEditorState extends State<_DishEditor> {
   bool _dirty = false;
 
   bool get _own => widget.recipe != null && fit.isOwnRecipe(widget.recipe!.id);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.add) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _add() : null);
+  }
 
   @override
   void dispose() {
@@ -1228,28 +1227,41 @@ class _DishEditorState extends State<_DishEditor> {
                     HapticFeedback.selectionClick();
                     _set([..._items]..removeAt(i));
                   }),
-                Pressable(
-                  scale: 0.98,
-                  onTap: _add,
-                  child: Container(
-                    height: 46,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: gc.border),
-                    ),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Icon(PhosphorIconsBold.plus, size: 13, color: gc.accent),
-                      const SizedBox(width: 6),
-                      Text(t.prepAddIngredient, style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.accent)),
-                    ]),
-                  ),
-                ),
+                _AddIngredient(onTap: _add),
                 _Seasonings(items: _items, onChanged: _set),
                 const SizedBox(height: 16),
               ])),
             ),
             const SizedBox(height: 10),
             PrimaryButton(label: t.dishSave, onTap: _save),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _AddIngredient extends StatelessWidget {
+  const _AddIngredient({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Semantics(
+      button: true,
+      child: Pressable(
+        scale: 0.98,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(24)),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Icon(PhosphorIconsBold.plus, size: 15, color: gc.accent),
+            const SizedBox(width: 8),
+            Flexible(child: Text(t.prepAddIngredient, style: AppTheme.f(14, weight: FontWeight.w800, color: gc.accent))),
           ]),
         ),
       ),

@@ -64,8 +64,15 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   bool _numbers = false;
   bool _done = false;
 
+  PlateBlock? _into;
+
+  PlateBlock? get _target => _plate.blocks.contains(_into) ? _into : null;
+
   @override
   bool get _newBeside => false;
+
+  @override
+  String get _searchHint => _target == null ? super._searchHint : t.plateAddFoodTo(_target!.name);
 
   @override
   void initState() {
@@ -121,6 +128,17 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
     _cat = null;
     _group = null;
     _dishes = false;
+    _into = null;
+  }
+
+  void _addInside(PlateBlock b) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _shut();
+      _into = b;
+    });
+    _toTop();
+    _focus.requestFocus();
   }
 
   PlateBlock _loose(FoodItem f) => PlateBlock.food(fit.plateFood(fit.plateStart(f, _meal)), meal: _meal);
@@ -151,10 +169,17 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   void _put(List<PlateBlock> blocks, {bool typed = false}) {
     if (blocks.isEmpty) return;
     HapticFeedback.lightImpact();
+    final into = _target;
     _change(() {
       _shut();
+      if (into != null) {
+        _unfolded[into] = true;
+        for (final b in blocks) {
+          if (!b.missing && !b.unsure && b.dish != into.dish) b.foods.forEach(into.take);
+        }
+      }
       for (final b in blocks.reversed) {
-        _add(b);
+        if (into == null || b.missing || b.unsure || b.dish == into.dish) _add(b);
       }
       if (typed) _plate.typed = true;
     });
@@ -765,6 +790,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
                     key: ObjectKey(f),
                     child: Padding(padding: const EdgeInsets.symmetric(vertical: 3), child: _food(gc, b, f, inside: true)),
                   ),
+                _addRow(gc, b),
               ]),
             ),
           )
@@ -776,6 +802,43 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
       ]),
     );
   }
+
+  Widget _addRow(GymColors gc, PlateBlock b) => Semantics(
+        button: true,
+        label: t.plateAddFoodTo(b.name),
+        excludeSemantics: true,
+        onTap: () => _addInside(b),
+        child: Pressable(
+          scale: 0.98,
+          onTap: () => _addInside(b),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 46),
+            margin: const EdgeInsetsDirectional.only(top: 4, end: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(color: gc.accentSoft, borderRadius: BorderRadius.circular(23)),
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(PhosphorIconsBold.plus, size: 15, color: gc.accent),
+              const SizedBox(width: 8),
+              Flexible(child: Text(t.plateAddFood, style: AppTheme.f(14, weight: FontWeight.w800, color: gc.accent))),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _intoLine(GymColors gc, PlateBlock b) => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Row(children: [
+          SizedBox(width: 34, height: 34, child: FoodPlate(items: _plateOf(b.entries), size: 34)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Semantics(
+              liveRegion: true,
+              child: Text(t.plateInto(b.name), style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.3)),
+            ),
+          ),
+          LinkButton(t.cancel, color: gc.textSecondary, onTap: () => setState(_shut)),
+        ]),
+      );
 
   Widget _fold(GymColors gc, String label, bool open, VoidCallback onTap) => Semantics(
         button: true,
@@ -968,7 +1031,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   }
 
   Widget? _foot(GymColors gc) {
-    if (_query.text.trim().isNotEmpty) return null;
+    if (_query.text.trim().isNotEmpty || _target != null) return null;
     final ready = _plate.ready;
     if (ready.isEmpty && !(widget.edit && _touched)) return null;
     final meals = _plate.meals, changed = _changed;
@@ -1015,12 +1078,17 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   }
 
   List<Widget> _offers(GymColors gc) {
-    final meals = fit.savedMealsByUse;
+    final into = _target;
+    final meals = into == null ? fit.savedMealsByUse : const <Recipe>[];
     final often = fit.oftenEaten(most: 1).isNotEmpty;
     final few = meals.length <= 4 ? 4 : 3;
     final known = {for (final (f, _) in fit.oftenEaten()) f?.id};
     final ideas = [for (final f in fit.fastFoodIdeas(_day)) if (!known.contains(f.id)) f];
     return [
+      if (into != null && !often) ...[
+        const SizedBox(height: 14),
+        Text(t.plateIntoHint, style: AppTheme.s(13.5, color: gc.textSecondary, height: 1.45)),
+      ],
       if (_plate.isEmpty && fit.lineUses < 2)
         _LineOffer(onTap: _focus.requestFocus),
       if (_plate.isEmpty && ideas.isNotEmpty) ...[_section(gc, t.plateFastFoods), _tiles(ideas)],
@@ -1084,6 +1152,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
     final gc = context.gc;
     final q = _query.text.trim();
     final looking = q.isNotEmpty || _browse;
+    final into = _target;
     final filtered = _cat != null || _dishes || _group != null;
     final found = looking ? _found(gc, q) : null;
     final line = q.isEmpty || filtered ? null : _line.read(q, nothing: found!.none);
@@ -1101,6 +1170,7 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
             child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: _searchBar(gc, q)),
           ),
         ),
+        if (into != null) _intoLine(gc, into),
         if (looking) ...[
           if (line != null) ...[const SizedBox(height: 6), _LineRow(line: line, onTap: () => _putLine(q))],
           if (q.isEmpty) ...[
@@ -1118,16 +1188,16 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
           const SizedBox(height: 18),
         ] else ...[
           if (fit.waitingCodes.isNotEmpty) ..._waiting(gc),
-          if (!_plate.isEmpty) ..._list(gc),
+          if (!_plate.isEmpty && into == null) ..._list(gc),
           ..._offers(gc),
         ],
       ],
     );
     return PopScope(
-      canPop: _done || !looking && (!widget.edit || !_touched),
+      canPop: _done || !looking && into == null && (!widget.edit || !_touched),
       onPopInvokedWithResult: (gone, _) {
         if (gone) return;
-        looking ? setState(_shut) : _ask();
+        looking || into != null ? setState(_shut) : _ask();
       },
       child: sheet,
     );

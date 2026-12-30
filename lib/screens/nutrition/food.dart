@@ -57,6 +57,8 @@ abstract class _FoodFinder<T extends StatefulWidget> extends State<T> {
 
   bool get _newBeside => true;
 
+  String get _searchHint => t.searchFoodsHint;
+
   void _open(FoodItem f, {bool more = false});
 
   void _openRecipe(Recipe r);
@@ -330,7 +332,7 @@ abstract class _FoodFinder<T extends StatefulWidget> extends State<T> {
       key: _inputKey,
       controller: _query,
       focus: _focus,
-      hint: t.searchFoodsHint,
+      hint: _searchHint,
       onChanged: (_) => setState(() {}),
       onSubmitted: _submit,
       compact: wide,

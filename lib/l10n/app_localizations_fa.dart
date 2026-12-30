@@ -7963,6 +7963,22 @@ class AppLocalizationsFa extends AppLocalizations {
   String get plateOn => 'On your plate';
 
   @override
+  String get plateAddFood => 'Add a food';
+
+  @override
+  String plateAddFoodTo(String name) {
+    return 'Add a food to $name';
+  }
+
+  @override
+  String plateInto(String name) {
+    return 'What you pick goes into $name';
+  }
+
+  @override
+  String get plateIntoHint => 'Type a food, for example curd.';
+
+  @override
   String plateOnSaid(String foods) {
     return 'On your plate: $foods';
   }

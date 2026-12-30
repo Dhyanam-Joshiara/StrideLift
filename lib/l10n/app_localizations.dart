@@ -13478,6 +13478,30 @@ abstract class AppLocalizations {
   /// **'On your plate'**
   String get plateOn;
 
+  /// No description provided for @plateAddFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a food'**
+  String get plateAddFood;
+
+  /// No description provided for @plateAddFoodTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a food to {name}'**
+  String plateAddFoodTo(String name);
+
+  /// No description provided for @plateInto.
+  ///
+  /// In en, this message translates to:
+  /// **'What you pick goes into {name}'**
+  String plateInto(String name);
+
+  /// No description provided for @plateIntoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a food, for example curd.'**
+  String get plateIntoHint;
+
   /// No description provided for @plateOnSaid.
   ///
   /// In en, this message translates to:

@@ -474,6 +474,73 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('one more food goes into the saved meal, one comes out, only today', (tester) async {
+      lunch();
+      final saved = snap();
+      await open(tester);
+      await tap(tester, door);
+      await tap(tester, inside('My lunch'));
+      await tap(tester, find.bySemanticsLabel(t.plateAddFoodTo('My lunch')));
+      expect(find.text(t.plateInto('My lunch')), findsOneWidget);
+      expect(tester.testTextInput.isVisible, isTrue, reason: 'the keyboard is ready');
+      expect(log, findsNothing, reason: 'nothing is logged by accident while choosing');
+      await tester.enterText(find.byType(TextField), 'banana');
+      await settle(tester);
+      await tap(tester, find.text('Banana'));
+      expect(find.text(t.plateInto('My lunch')), findsNothing);
+      expect(find.bySemanticsLabel(t.foodRemoveAdded('Banana')), findsOneWidget);
+      expect(find.text(t.plateToday), findsOneWidget);
+      await tap(tester, find.bySemanticsLabel(t.foodRemoveAdded('Roti (Chapati)')));
+      await tap(tester, log);
+      final e = fit.foodLog.single;
+      expect(e.name, 'My lunch');
+      expect([for (final x in e.leaves) x.name], contains('Banana'));
+      expect([for (final x in e.leaves) x.name], isNot(contains('Roti (Chapati)')));
+      expect(snap(), saved, reason: 'the saved meal is never changed silently');
+      await close(tester);
+    });
+
+    testWidgets('the added food can stay in the saved meal, and back leaves the meal alone', (tester) async {
+      lunch();
+      final before = fit.recipes.single.items.length;
+      await open(tester);
+      await tap(tester, door);
+      await tap(tester, inside('My lunch'));
+      await tap(tester, find.bySemanticsLabel(t.plateAddFoodTo('My lunch')));
+      await leave(tester);
+      expect(find.text(t.plateInto('My lunch')), findsNothing);
+      expect(log, findsOneWidget);
+      await tap(tester, find.bySemanticsLabel(t.plateAddFoodTo('My lunch')));
+      await tester.enterText(find.byType(TextField), 'banana');
+      await settle(tester);
+      await tap(tester, find.text('Banana'));
+      await tap(tester, find.text(t.plateToday));
+      await tap(tester, find.text(t.plateUpdate));
+      await tap(tester, log);
+      expect(fit.recipes.single.items, hasLength(before + 1));
+      expect(fit.recipes.single.items.last.name, 'Banana');
+      await close(tester);
+    });
+
+    testWidgets('a meal from another day comes to the plate first', (tester) async {
+      final r = lunch();
+      fit.logRecipe(r, meal: Meal.lunch);
+      fit.foodLog[0] = fit.foodLog.single.copyWith(at: atClock(shiftDays(todayDate(), -2), 13, 0));
+      fit.notifyListeners();
+      await open(tester);
+      showMealMenu(tester.element(find.byType(Scaffold).first), Meal.lunch, const []);
+      await settle(tester);
+      await tester.tap(find.textContaining('My lunch').last);
+      await settle(tester);
+      expect(fit.foodLog, hasLength(1), reason: 'nothing is logged yet');
+      await tap(tester, find.bySemanticsLabel(t.foodRemoveAdded('Roti (Chapati)')));
+      await tap(tester, log);
+      expect(fit.foodLog, hasLength(2));
+      expect([for (final x in fit.foodLog.last.leaves) x.name], isNot(contains('Roti (Chapati)')));
+      expect([for (final x in fit.foodLog.first.leaves) x.name], contains('Roti (Chapati)'));
+      await close(tester);
+    });
+
     testWidgets('each of the three choices', (tester) async {
       lunch();
       await open(tester);
