@@ -28,16 +28,23 @@ void main() {
   });
 
   test('every new drawing opens, stays in its picture and shows a muscle', () async {
+    final helped = {
+      for (final e in kExercises)
+        if (fit.sharesOf(e) case final v when v.isNotEmpty && !v.values.any((x) => x >= kMainShare)) e.art,
+    };
     for (final s in kLineArt) {
       for (final f in ['m', 'f']) {
         final art = LineArt.parse(await rootBundle.load('assets/lines/$s.$f.bin'));
         expect(art.frames.length, art.round ? inInclusiveRange(36, 72) : inInclusiveRange(25, 61), reason: '$s $f');
         expect(art.bounds.width > 150 && art.bounds.height > 200, isTrue, reason: '$s $f ${art.bounds}');
-        bool most(Path Function(LineFrame) part) => art.frames.where((x) => !part(x).getBounds().isEmpty).length > art.frames.length ~/ 2;
-        final shares = [for (final e in kExercises) if (e.art == s) fit.sharesOf(e).values];
-        final onlyHelps = shares.every((v) => v.isNotEmpty && v.every((x) => x < kMainShare));
-        expect(most(onlyHelps ? (x) => x.helpers : (x) => x.main), isTrue, reason: '$s $f shows its muscle');
-        expect(art.frames.every((x) => !x.detail.getBounds().isEmpty), isTrue, reason: '$s $f');
+        final half = art.frames.length ~/ 2;
+        var muscle = 0, fine = 0;
+        for (final x in art.frames) {
+          if (!(helped.contains(s) ? x.helpers : x.main).getBounds().isEmpty) muscle++;
+          if (!x.detail.getBounds().isEmpty) fine++;
+        }
+        expect(muscle, greaterThan(half), reason: '$s $f shows its muscle');
+        expect(fine, greaterThan(half), reason: '$s $f has fine lines');
         for (final (i, x) in art.frames.indexed.skip(1)) {
           final a = art.frames[i - 1].outline.getBounds(), b = x.outline.getBounds();
           expect((a.center - b.center).distance, lessThan(art.round ? 140 : 80), reason: '$s $f jumps at $i');

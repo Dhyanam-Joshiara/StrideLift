@@ -251,14 +251,14 @@ class Hindu(Ex):
 class WallPU(Ex):
     work=('chest','triceps'); cam=(87,7,(0,-.6,3.4),21.0,860,720); arrow=(('shoulder.R',),(10,-100),1)
     def pose(s,t):
-        k=s.k; T=s.sh[1]-s.ank; a0=np.array([0,s.ank,-1.0]); ph=ang(27,12,t); R=rot(X,ph); p={'rootR':R,'neck':-8,'curl':6}; p['root']=a0+R@np.array([0,s.root[1]-s.ank,0])
-        r=np.radians(27); Slo=np.array([0,s.ank+T*np.cos(r),-1.0+T*np.sin(r)]); A=s.ua+s.fa; wz=Slo[2]+2.35*k; s.wz=wz
-        r2=np.radians(12); Shi=np.array([0,s.ank+T*np.cos(r2),-1.0+T*np.sin(r2)]); dz=wz-.3-Shi[2]; hy=Shi[1]-np.sqrt(max(.2,(A*.975)**2-dz**2-(s.sh[0]*.22)**2))
+        k=s.k; T=s.sh[1]-s.ank; a0=np.array([0,s.ank,-1.0]); ph=ang(27,15.5,t); R=rot(X,ph); p={'rootR':R,'neck':-8,'curl':6}; p['root']=a0+R@np.array([0,s.root[1]-s.ank,0])
+        r=np.radians(27); Slo=np.array([0,s.ank+T*np.cos(r),-1.0+T*np.sin(r)]); A=s.ua+s.fa; wz=Slo[2]+1.25+1.6*k; s.wz=wz
+        r2=np.radians(15.5); Shi=np.array([0,s.ank+T*np.cos(r2),-1.0+T*np.sin(r2)]); dz=wz-.3-Shi[2]; hy=Shi[1]-np.sqrt(max(.2,(A*.975)**2-dz**2-(s.sh[0]*.22)**2))
         for d,q in(('.L',1),('.R',-1)):
             p['foot'+d]=a0+np.array([q*.95,0,0]); p['footR'+d]=rot(Y,q*6); p['knee'+d]=np.array([q*.05,0,1])
             p['hand'+d]=np.array([q*s.sh[0]*1.22,min(hy+.3,Slo[1]-.2),wz-.32]); p['elbow'+d]=np.array([q*.7,-.8,-.3]); p['grip'+d]=(nrm(np.array([q*.1,1,.12])),np.array([0,0,1.]))
         return p
-    def props(s,f): return [box([0,s.floor+8.6,s.wz+.25],[7.0,17.2,.4])]
+    def props(s,f): return [box([0,s.floor+8.6,s.wz+.25],[5.0,17.2,.4])]
 ALL.update({'decline-bench-press':Decline,'dumbbell-pullover':Pullover,'assisted-dip-kneeling':AssistedDip,'archer-push-up':Archer,'weighted-push-up':Weighted,'barbell-decline-wide-grip-press':DeclineWide,'barbell-front-raise-and-pullover':RaisePull,
 'decline-dumbbell-press':DbDecline,'dumbbell-decline-fly':DeclineFly,'push-up-shoulder-tap':Tap,'smith-machine-bench-press':SmithBench,'explosive-push-up':Clap,'barbell-wide-bench-press':WideBench,'incline-push-up':Incl,'knee-push-up':Knee,'wide-push-up':Wide,
 'decline-push-up':Decl,'typewriter-push-up':Typewriter,'hindu-push-up':Hindu,'wall-push-up':WallPU,'negative-dip':NegDip,'incline-dumbbell-hammer-press':Hammer_,'incline-dumbbell-fly':InclineFly,'single-arm-dumbbell-bench-press':OneArmBench,

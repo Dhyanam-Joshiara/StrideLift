@@ -24,9 +24,25 @@ def pack(d,arrows=True):
             g=[l for l in g if len(l)>1]; vi(o,len(g))
             for l in g: line(o,l)
     return bytes(o)
+def dense(L): return np.vstack([np.vstack([np.linspace(a,b,max(2,int(np.linalg.norm(b-a)/4)+1)) for a,b in zip(l[:-1],l[1:])]) for l in L]) if L else np.zeros((0,2))
+def calm(d):
+    """takes out fine lines and fibres that would show for a single picture only"""
+    from scipy.spatial import cKDTree
+    F=[list(f) for f in d['frames']]; N=len(F); cyc=d.get('cyclic'); far=lambda T,q: np.median(T.query(q)[0]) if T is not None else 99.; out=0
+    tree=lambda L: cKDTree(dense(L)) if L else None
+    M=[tree(f[0]) for f in F]; move=[far(M[i-1],dense(F[i][0])) if i or cyc else 0 for i in range(N)]
+    for g in(1,4):
+        T=[tree(f[g]) for f in F]; keep=[]
+        for i in range(N):
+            a,c=(i-1)%N,(i+1)%N
+            if not cyc and i in(0,N-1): keep.append(F[i][g]); continue
+            if max(move[i],move[c])>7: keep.append(F[i][g]); continue
+            K=[l for l in F[i][g] if not(far(T[a],dense([l]))>12 and far(T[c],dense([l]))>12)]; out+=len(F[i][g])-len(K); keep.append(K)
+        for i in range(N): F[i][g]=keep[i]
+    d['frames']=[tuple(f) for f in F]; return d,out
 if __name__=='__main__':
-    out=os.environ.get('GYM','/home/user/Gym')+'/assets/lines/'; os.makedirs(out,exist_ok=True); T=0
+    out=os.environ.get('GYM','/home/user/Gym')+'/assets/lines/'; os.makedirs(out,exist_ok=True); T=0; cut=0
     for p in sorted(glob.glob('lf2/*.pkl')):
         n,s=os.path.basename(p)[:-4].rsplit('.',1)
-        n=MAP.get(n,n); b=pack(pickle.load(open(p,'rb'))); T+=len(b); open(out+n+'.'+s[0]+'.bin','wb').write(b)
-    print(len(glob.glob(out+'*')),'files',T//1024,'KB')
+        n=MAP.get(n,n); d,q=calm(pickle.load(open(p,'rb'))); cut+=q; b=pack(d); T+=len(b); open(out+n+'.'+s[0]+'.bin','wb').write(b)
+    print(len(glob.glob(out+'*')),'files',T//1024,'KB','single-picture lines taken out',cut)
