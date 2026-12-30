@@ -72,6 +72,9 @@ class _PlateSheetState extends _FoodFinder<_PlateSheet> {
   bool get _newBeside => false;
 
   @override
+  bool get _scanBelow => _target == null;
+
+  @override
   String get _searchHint => _target == null || _room < 300 ? super._searchHint : t.plateAddFoodTo(_target!.name);
 
   @override

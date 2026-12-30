@@ -57,6 +57,8 @@ abstract class _FoodFinder<T extends StatefulWidget> extends State<T> {
 
   bool get _newBeside => true;
 
+  bool get _scanBelow => true;
+
   String get _searchHint => t.searchFoodsHint;
 
   void _open(FoodItem f, {bool more = false});
@@ -327,7 +329,7 @@ abstract class _FoodFinder<T extends StatefulWidget> extends State<T> {
   Widget _searchBar(GymColors gc, String q) {
     final scale = MediaQuery.textScalerOf(context).scale(1);
     final tight = MediaQuery.sizeOf(context).width / scale < 230;
-    final wide = tight && _newBeside && (q.isNotEmpty || _focus.hasFocus);
+    final wide = tight && (q.isNotEmpty || _scanBelow && _focus.hasFocus);
     Widget input = _SearchInput(
       key: _inputKey,
       controller: _query,
@@ -360,7 +362,7 @@ abstract class _FoodFinder<T extends StatefulWidget> extends State<T> {
         Expanded(child: input),
         if (!wide) ...[const SizedBox(width: 8), ...buttons],
       ]),
-      if (wide) ...[const SizedBox(height: 8), Row(mainAxisAlignment: MainAxisAlignment.end, children: buttons)],
+      if (wide && _scanBelow) ...[const SizedBox(height: 8), Row(mainAxisAlignment: MainAxisAlignment.end, children: buttons)],
     ]);
   }
 
