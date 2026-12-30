@@ -287,6 +287,8 @@ void main() {
         LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 40)]),
       ]));
       fit.goHome();
+      fit.soreClock = () => atClock(todayDate(), 12, 0);
+      addTearDown(() => fit.soreClock = DateTime.now);
       await tester.pumpWidget(const GymManeApp());
       await settle();
       expect(find.text(dayLineFor(todayDate())), findsOneWidget);

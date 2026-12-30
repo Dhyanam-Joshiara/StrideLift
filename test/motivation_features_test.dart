@@ -257,6 +257,8 @@ void main() {
         fit.sessions.add(lifted(noon(shiftDays(todayDate(), -7 * i - 7)), kg: 80.0 - i * 5));
       }
       expect(weekSummary(from).workouts, 1);
+      fit.soreClock = () => atClock(todayDate(), 12, 0);
+      addTearDown(() => fit.soreClock = DateTime.now);
       await tester.pumpWidget(const GymManeApp());
       await settle();
       expect(find.byType(HomeSlot), findsOneWidget);
