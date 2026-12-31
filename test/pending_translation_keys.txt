@@ -4409,3 +4409,9 @@ tipColoursTitle
 tipColoursBody
 tipMealInsideTitle
 tipMealInsideBody
+socCheers
+socCheersNew
+socCheersEmpty
+socCheerSend
+socCheerDelete
+socAdultOnly

@@ -41906,18 +41906,6 @@ abstract class AppLocalizations {
   /// **'Warm up and cool down'**
   String get tipWarmTitle;
 
-  /// No description provided for @tipFriendsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Train with friends'**
-  String get tipFriendsTitle;
-
-  /// No description provided for @tipFriendsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.'**
-  String get tipFriendsBody;
-
   /// No description provided for @tipPlanTitle.
   ///
   /// In en, this message translates to:
@@ -42211,6 +42199,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New exercise drawings'**
   String get tipDrawTitle;
+
+  /// No description provided for @tipFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train with friends'**
+  String get tipFriendsTitle;
+
+  /// No description provided for @tipFriendsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.'**
+  String get tipFriendsBody;
 
   /// No description provided for @tipColoursTitle.
   ///

@@ -25115,13 +25115,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tipWarmTitle => 'Warm up and cool down';
 
   @override
-  String get tipFriendsTitle => 'Train with friends';
-
-  @override
-  String get tipFriendsBody =>
-      'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.';
-
-  @override
   String get tipPlanTitle => 'Calories made for you';
 
   @override
@@ -25278,6 +25271,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tipDrawTitle => 'New exercise drawings';
+
+  @override
+  String get tipFriendsTitle => 'Train with friends';
+
+  @override
+  String get tipFriendsBody =>
+      'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.';
 
   @override
   String get tipColoursTitle => 'Yellow works most, blue helps';

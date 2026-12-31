@@ -25051,12 +25051,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tipWarmTitle => 'वार्म-अप और कूल-डाउन';
 
   @override
-  String get tipFriendsTitle => 'दोस्तों के साथ ट्रेनिंग';
-
-  @override
-  String get tipFriendsBody => 'कोड से दोस्त जोड़ें, अपना हफ़्ता मिलाएँ और एक-दूसरे का हौसला बढ़ाएँ।';
-
-  @override
   String get tipPlanTitle => 'आपके लिए बनी कैलोरी';
 
   @override
@@ -25214,6 +25208,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tipDrawTitle => 'New exercise drawings';
+
+  @override
+  String get tipFriendsTitle => 'दोस्तों के साथ ट्रेनिंग';
+
+  @override
+  String get tipFriendsBody => 'कोड से दोस्त जोड़ें, अपना हफ़्ता मिलाएँ और एक-दूसरे का हौसला बढ़ाएँ।';
 
   @override
   String get tipColoursTitle => 'Yellow works most, blue helps';
