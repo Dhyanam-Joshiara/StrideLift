@@ -96,7 +96,7 @@ void main() {
       }
       expect(find.text(t.onbBodyTitle), findsOneWidget);
       expect(find.text(t.startAdd), findsNWidgets(3));
-      expect(find.text(sentenceCase(t.onbStep(5, 7))), findsOneWidget);
+      expect(find.text(sentenceCase(t.onbStep(5, 8))), findsOneWidget);
       await press(tester, find.text(t.startAdd).last);
       await press(tester, find.text(titleCase(t.save)).evaluate().isEmpty ? find.byType(PrimaryButton).last : find.text(titleCase(t.save)));
       expect(fit.bodyweight, isEmpty, reason: 'nothing is written before the end');
@@ -111,6 +111,9 @@ void main() {
       expect(find.text(t.startRunTitle), findsOneWidget);
       expect(tester.getTopLeft(find.text(t.startRunTitle)).dy, lessThan(tester.getTopLeft(find.text(t.startPlanTitle)).dy));
       await press(tester, next());
+      expect(find.text(t.onbSafeTitle), findsOneWidget);
+      expect(fit.onboarded, isFalse);
+      await press(tester, find.text(t.partNotNow));
       expect(fit.onboarded, isTrue);
       expect(fit.bodyKnown, isFalse);
       expect(fit.lacks('weight'), isFalse);
@@ -138,6 +141,11 @@ void main() {
           expect(tester.takeException(), isNull, reason: 'step $i');
           await press(tester, next());
         }
+        expect(tester.takeException(), isNull);
+        await close(tester);
+        Store.instance.setNote('onboarding', jsonEncode({'at': 8}));
+        await open(tester);
+        expect(find.text(t.onbSafeTitle), findsOneWidget);
         expect(tester.takeException(), isNull);
         await close(tester);
       });

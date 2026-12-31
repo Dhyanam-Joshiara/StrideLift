@@ -5,13 +5,19 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
 import '../../services/social/social.dart';
+import '../../services/social/social_stand.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/ground_tone.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/glass.dart';
+import '../../widgets/look/ground.dart';
+import '../../widgets/look/look_kit.dart';
+import '../../widgets/look/race_lanes.dart';
 import '../../widgets/ui_kit.dart';
 import '../split_screen.dart' show PickChip;
+import 'social_home.dart';
 import 'social_parts.dart';
 import 'social_sheets.dart';
 
@@ -50,62 +56,122 @@ class _SocialGroupScreenState extends State<SocialGroupScreen> {
           final g = _s.group(_id);
           final gc = context.gc;
           final trouble = _s.problem;
-          return SafeArea(
-            bottom: false,
-            child: RefreshIndicator(
-              onRefresh: _load,
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(20, 12, 20, 40 + MediaQuery.paddingOf(context).bottom),
-                children: [
-                  ScreenHeader(
-                    title: g?.name ?? '',
-                    subtitle: g == null ? null : t.socGroupMembers(g.count),
-                    onBack: fit.popRoute,
-                    actions: [
-                      const SizedBox(width: 8),
-                      if (g != null)
-                        RoundAction(
-                          label: t.socMore,
-                          onTap: () => _menu(context, g),
-                          child: Icon(PhosphorIconsRegular.dotsThree, size: 22, color: gc.text),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  if (trouble != null) ...[
-                    SocialNote(socialProblemText(trouble), icon: PhosphorIconsRegular.cloudSlash),
-                    const SizedBox(height: 14),
-                  ],
-                  if (g != null) ..._body(context, g),
-                ],
-              ),
-            ),
+          return Ground(
+            tone: GroundTone.club,
+            pinned: g?.name,
+            onRefresh: _load,
+            top: _top(context, g),
+            sheet: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (trouble != null) ...[
+                SocialNote(socialProblemText(trouble), icon: PhosphorIconsRegular.cloudSlash),
+                const SizedBox(height: 14),
+              ],
+              if (g != null) ..._body(context, gc, g),
+            ]),
           );
         },
       );
 
-  List<Widget> _body(BuildContext context, SocialGroup g) {
-    final gc = context.gc;
-    final heading = AppTheme.f(17, weight: FontWeight.w800, color: gc.text);
-    final unread = _s.unreadGroup(g);
+  Stand _stand(SocialGroup g) {
     final own = ownCard();
+    return standOf(_s.board, [
+      for (final m in g.members)
+        (
+          uid: m.uid,
+          name: m.uid == _s.uid ? _s.name : m.card.name,
+          color: m.uid == _s.uid ? _s.color : m.card.color,
+          value: m.uid == _s.uid
+              ? (_s.shared.contains(_s.board.name) ? own.value(_s.board) : null)
+              : m.card.value(_s.board),
+          me: m.uid == _s.uid,
+        ),
+    ]);
+  }
+
+  Widget _top(BuildContext context, SocialGroup? g) {
+    const tone = GroundTone.club;
+    final stand = g == null || g.members.isEmpty ? null : _stand(g);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        GroundButton(tone: tone, label: titleCase(t.back), icon: PhosphorIconsBold.caretLeft, onTap: fit.popRoute),
+        const SizedBox(width: 12),
+        Expanded(
+          child: g == null
+              ? const SizedBox.shrink()
+              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Semantics(
+                      header: true,
+                      child: Text(g.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.f(18, weight: FontWeight.w700, color: tone.text, height: 1.25))),
+                  Text(t.socGroupMembers(g.count),
+                      style: AppTheme.f(14, weight: FontWeight.w600, color: tone.soft, height: 1.3)),
+                ]),
+        ),
+        if (g != null)
+          GroundButton(tone: tone, label: t.socMore, icon: PhosphorIconsBold.dotsThree, onTap: () => _menu(context, g)),
+      ]),
+      if (g != null && stand != null) ...[
+        const SizedBox(height: 14),
+        if (!stand.alone) ...[
+          MergeSemantics(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              DisplayScale(
+                child: FitTitle(stand.counts ? placeText(stand) : t.socThisWeek,
+                    style: AppTheme.f(stand.counts ? 34 : 26,
+                        weight: FontWeight.w800, color: tone.text, letterSpacing: -0.8, height: 1.05)),
+              ),
+              const SizedBox(height: 4),
+              Text(standText(stand), style: AppTheme.f(16, weight: FontWeight.w600, color: tone.soft, height: 1.3)),
+            ]),
+          ),
+          const SizedBox(height: 14),
+        ],
+        ClubMetrics(value: _s.board, onPick: _s.setBoard),
+        const SizedBox(height: 14),
+        RaceLanes(
+          tone: tone,
+          racers: [...racersOf(stand, g.members.length), if (stand.rows.length < 3) ...openLanes(3 - stand.rows.length)],
+          onTap: (r) => r.open ? unawaited(_invite(context, g)) : _person(context, g, r.id, r.name),
+        ),
+        const SizedBox(height: 4),
+      ],
+    ]);
+  }
+
+  Future<void> _invite(BuildContext context, SocialGroup g) => showAppSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (_) => AppSheet(children: [
+          SheetTitle(t.socGroupCode, subtitle: t.socGroupShareNote),
+          const SizedBox(height: 18),
+          InvitePanel(code: g.code, invite: groupInvite(g)),
+        ]),
+      );
+
+  List<Widget> _body(BuildContext context, GymColors gc, SocialGroup g) {
+    final heading = AppTheme.f(17, weight: FontWeight.w700, color: gc.text, height: 1.3);
+    final unread = _s.unreadGroup(g);
     return [
       if (_s.chat) ...[
-        Pressable(
-          onTap: () => goGroupChat(g),
-          child: Semantics(
-            button: true,
-            child: SoftCard(
-              borderColor: Colors.transparent,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        Semantics(
+          button: true,
+          child: Pressable(
+            scale: 0.98,
+            onTap: () => goGroupChat(g),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 58),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
               child: Row(children: [
-                Icon(PhosphorIconsRegular.chatsCircle, size: 22, color: gc.accent),
+                Icon(PhosphorIconsRegular.chatsCircle, size: 26, color: gc.accent),
                 const SizedBox(width: 12),
-                Expanded(child: Text(t.socGroupChat, style: heading.copyWith(fontSize: 15.5))),
+                Expanded(child: Text(t.socGroupChat, style: AppTheme.f(16, weight: FontWeight.w700, color: gc.text))),
                 if (unread > 0) CountBadge(unread),
                 const SizedBox(width: 8),
-                Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
+                Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textSecondary),
               ]),
             ),
           ),
@@ -113,35 +179,7 @@ class _SocialGroupScreenState extends State<SocialGroupScreen> {
         const SizedBox(height: 12),
       ],
       ..._challenge(context, g),
-      SoftCard(
-        borderColor: Colors.transparent,
-        padding: const EdgeInsets.fromLTRB(16, 16, 10, 8),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(t.socThisWeek, style: heading),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 6),
-            child: MetricChips(value: _s.board, onPick: _s.setBoard),
-          ),
-          const SizedBox(height: 8),
-          Leaderboard(
-            rows: [
-              for (final m in g.members)
-                (
-                  uid: m.uid,
-                  name: m.uid == _s.uid ? _s.name : m.card.name,
-                  color: m.uid == _s.uid ? _s.color : m.card.color,
-                  value: m.uid == _s.uid ? own.value(_s.board) : m.card.value(_s.board),
-                  unread: 0,
-                  me: m.uid == _s.uid
-                ),
-            ],
-            text: (n) => metricValue(_s.board, n),
-            onTap: (r) => _person(context, g, r.uid, r.name),
-          ),
-        ]),
-      ),
-      const SizedBox(height: 24),
+      const SizedBox(height: 12),
       Text(t.socGroupCode, style: heading),
       const SizedBox(height: 10),
       CodeCard(code: g.code, invite: groupInvite(g)),

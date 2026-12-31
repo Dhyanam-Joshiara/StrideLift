@@ -61,10 +61,16 @@ These values are public by design and may be in the code. The rules protect the 
 ## 7. Check it
 
 1. Build and install the app, signed with the same key as your releases.
-2. Open **More > Friends** and join on two phones with two Google accounts.
+2. Open **Friends** (top of Home) and join on two phones with two Google accounts.
 3. Add each other with the code, send a message, block, unblock, and delete one account.
 
 If it says "Friends is not set up correctly yet", check the three values, step 2 and step 6. If sign-in closes right away, or keeps turning after you picked an account (1.14.0), the Android client of step 2 is missing or has another fingerprint.
+
+## Changed rules
+
+| Version | What to do |
+|---|---|
+| 1.15.0 | Posts and photos: publish `firebase/firestore.rules` again **before** the release. Without it the app works, but posting fails and the feed stays empty |
 
 ## What the free plan allows
 
@@ -77,6 +83,8 @@ If it says "Friends is not set up correctly yet", check the three values, step 2
 
 Checking the rules also costs reads, so a refresh with ten friends is roughly 30 reads. An open chat asks every 5 seconds and slows down to every 30 seconds when it is quiet, which is a few hundred reads an hour. That is enough for a few hundred people who use it daily. When the limit is reached, Google refuses calls until midnight Pacific time, and the app says that Friends is very busy. Nobody is charged.
 
+A photo in a post takes up to 270 KB of the storage and goes away after 30 days. That is room for about 4,000 photos at the same time.
+
 There are no notifications for new messages: they need the paid plan. Messages arrive when the app is open.
 
 ## Looking after it
@@ -88,7 +96,7 @@ There are no notifications for new messages: they need the paid plan. Messages a
 - A report's `text` is sent by the person who reports, so it can be made up. Look at the real message under `place` before you remove anyone.
 - The free limits are shared by everyone. One person with a self-made program can use them up, and Friends then rests until the next day. Disable that account. Firebase App Check is the stronger answer if it keeps happening.
 - Anyone with a group code can join, without a yes from the owner. The owner can remove people, which also changes the code.
-- People tick that they are 16 or older, and nobody whose profile has a lower age can join (`kSocialAge` in `lib/screens/social/social_join.dart`). India asks for a parent's consent under 18 (DPDP Act). Sort this out before you offer Friends to 16 and 17-year-olds beyond your own circle.
+- People tick that they are 16 or older, and nobody whose profile has a lower age can join (`kSocialAge` in `lib/services/social/social_models.dart`). India asks for a parent's consent under 18 (DPDP Act). Sort this out before you offer Friends to 16 and 17-year-olds beyond your own circle.
 - `kSocialChat` in `lib/social_config.dart` switches chat off for everyone with the next version. Leaderboards, groups and cheers stay, and received cheers get their own page.
 - If you put the app on the Play Store, declare the data that Friends collects (name, email for sign-in, messages, fitness numbers), give a web address where people can ask for deletion, and link a privacy policy.
 

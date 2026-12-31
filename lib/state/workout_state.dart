@@ -137,10 +137,19 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   }
 
   List<Exercise> _kindPool(String kind) => (kind == 'cardio'
-          ? allExercises.where((e) => isCardio(e.id) || kCardioExtras.contains(e.id))
+          ? [
+              for (final id in kCardioFirst) ?exerciseById(id),
+              ...allExercises.where((e) => !kCardioFirst.contains(e.id) && (isCardio(e.id) || kCardioExtras.contains(e.id))),
+            ]
           : [for (final id in kind == 'first' ? pickSeed : kWarmupIds) ?exerciseById(id)])
       .where((ex) => fitsHere(ex) && !isArchived(ex.id))
       .toList();
+
+  void startCardio() {
+    if (_backToParked()) return;
+    startWorkout();
+    startKindWorkout('cardio');
+  }
 
   void startKindWorkout(String kind) {
     trainKind = kind;

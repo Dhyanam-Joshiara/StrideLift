@@ -69,6 +69,10 @@ SOFTWARE.
 Extra ingredient values are from USDA FoodData Central, which is in the public domain. The
 drawings of these foods were made for StrideLift.
 
+## Photos in posts
+
+Photos are made smaller with [image](https://pub.dev/packages/image) by Brendan Duncan, under the MIT licence.
+
 ## Fonts
 
 Stride Sans and Stride Display are fixed-weight cuts of Archivo, by the Archivo Project

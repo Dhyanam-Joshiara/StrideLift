@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../l10n/l10n.dart';
+import '../services/social/social.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -20,6 +21,7 @@ class HomeCardsPanel extends StatelessWidget {
     final rows = <(String, bool, VoidCallback)>[
       (t.homeCardFocus, fit.showFocus, fit.toggleFocusCard),
       if (fit.stepsAvailable) (t.homeCardSteps, fit.stepsOn, onSteps),
+      if (Social.instance.offered) (t.socFriends, fit.friendsCard, fit.toggleFriendsCard),
       (t.homeCardWeek, fit.showWeekStats, fit.toggleWeekStats),
       (t.homeCardRoutines, fit.showRoutineRow, fit.toggleRoutineRow),
       (t.homeCardRecommended, fit.showRecommended, fit.toggleRecommended),
@@ -104,6 +106,7 @@ class HomeCardsPanel extends StatelessWidget {
 
 String _blockLabel(String id) => switch (id) {
       'coach' => t.rdTitle,
+      'friends' => t.socFriends,
       'log' => t.homeCardLog,
       'cycle' => t.cycTitle,
       'weekdays' => t.homeOrderWeekdays,
@@ -118,7 +121,7 @@ void _showOrderSheet(BuildContext context) {
   final gc = context.gc;
   var order = [
     for (final id in fit.homeOrderShown)
-      if (id != 'coach' && (id != 'steps' || (fit.stepsOn && fit.stepsAvailable)) && (id != 'cycle' || fit.cycleOn)) id,
+      if (id != 'coach' && (id != 'steps' || (fit.stepsOn && fit.stepsAvailable)) && (id != 'cycle' || fit.cycleOn) && (id != 'friends' || Social.instance.offered)) id,
   ];
   showAppSheet<void>(
     context: context,
@@ -286,6 +289,7 @@ class _HomeSketch extends StatelessWidget {
       ),
     ];
     final extra = <String, (bool, Widget)>{
+      'friends': (Social.instance.offered && fit.friendsCard, _box(34, color: kClub)),
       'folders': (
         true,
         Row(children: [

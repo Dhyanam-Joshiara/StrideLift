@@ -52,6 +52,7 @@ import '../widgets/workout/workout_lanes.dart';
 import 'exercises_screen.dart';
 import 'session_photos.dart';
 import 'share_sheet.dart';
+import 'social/social_home.dart' show FriendsAfterCard;
 import 'sticker_screen.dart';
 
 final _clocks = ValueNotifier<Set<String>>(const {});
@@ -1043,6 +1044,7 @@ class SessionScreen extends StatelessWidget {
           if (filed != null && FlowResult.shows(filed)) gap(FlowResult(filed), 1),
           if (fit.coolAskDue && fit.session?.flow == true) gap(const FlowAskCard(warm: false), 1),
           if (facts.isNotEmpty) gap(DoneCard(facts), 1),
+          if (filed != null && FriendsAfterCard.shows(filed.dayKey)) gap(FriendsAfterCard(filed), 1),
           if (filed != null && filed.exercises.any((e) => e.bar != null)) gap(BarIncluded(filed), 1),
           if (filed != null) gap(HardCard(filed)),
           if (filed != null && fit.isCardioSession(filed)) gap(SessionFeelCard(filed, effort: false)),

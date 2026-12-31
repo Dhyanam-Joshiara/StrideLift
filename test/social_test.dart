@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -10,19 +12,24 @@ import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/home_screen.dart' show HomePages;
 import 'package:gymmane/screens/social/friends_screen.dart';
 import 'package:gymmane/screens/social/social_chat_screen.dart';
+import 'package:gymmane/screens/social/social_feed.dart';
 import 'package:gymmane/screens/social/social_group_screen.dart';
+import 'package:gymmane/screens/social/social_home.dart';
 import 'package:gymmane/screens/social/social_join.dart';
 import 'package:gymmane/screens/social/social_parts.dart';
 import 'package:gymmane/screens/social/social_sheets.dart';
 import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/services/share_apps.dart';
 import 'package:gymmane/services/social/social.dart';
 import 'package:gymmane/services/social/social_auth.dart';
 import 'package:gymmane/services/social/social_db.dart';
+import 'package:gymmane/services/social/social_stand.dart';
 import 'package:gymmane/services/social/social_stats.dart';
 import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeCloud {
@@ -112,9 +119,15 @@ class FakeCloud {
       }
       next.addAll(fields);
       for (final x in (w['updateTransforms'] as List?) ?? const []) {
-        next['${x['fieldPath']}'] = x['increment'] == null
-            ? now
-            : ((next[x['fieldPath']] as int?) ?? 0) + (decodeValue(x['increment'])! as int);
+        final at = '${x['fieldPath']}';
+        List values(String kind) => [for (final v in x[kind]['values'] as List) decodeValue(v)];
+        next[at] = x['appendMissingElements'] != null
+            ? {...?(next[at] as List?), ...values('appendMissingElements')}.toList()
+            : x['removeAllFromArray'] != null
+                ? [for (final v in (next[at] as List?) ?? const []) if (!values('removeAllFromArray').contains(v)) v]
+                : x['increment'] == null
+                    ? now
+                    : ((next[at] as int?) ?? 0) + (decodeValue(x['increment'])! as int);
       }
       docs[path] = next;
     }
@@ -171,6 +184,14 @@ class FakeCloud {
     docs['users/$uid'] = {'name': name, 'color': color, 'week': isoWeek(todayDate()), ...?card};
   }
 
+  void posted(String by, String id, {Map<String, Object?> data = const {}, DateTime? at}) {
+    final when = at ?? now;
+    docs['users/$by/posts/$id'] = {
+      'kind': 'lift', 'text': '', 'title': 'Leg day', 'photo': false, 'at': when, 'claps': <Object?>[], ...data,
+    };
+    docs['users/$by']!['posted'] = when;
+  }
+
   void groupOf(String id, String name, String owner, Map<String, Map<String, Object?>> members, {Object? challenge}) {
     docs['groups/$id'] = {
       'owner': owner, 'state': 'on', 'name': name, 'code': 'GGGGGGGG', 'count': members.length, 'n': 0, 'challenge': challenge,
@@ -181,6 +202,8 @@ class FakeCloud {
     }
   }
 }
+
+Uint8List jpg([int side = 8]) => img.encodeJpg(img.Image(width: side, height: side));
 
 class FakeKeys implements SocialKeys {
   GoogleProof? next = (token: 'google', access: false);
@@ -270,6 +293,39 @@ void main() {
       expect(newId(), matches(RegExp(r'^[A-Za-z0-9]{20}$')));
     });
 
+    test('the ready message says what to do, and can be pasted as a whole', () async {
+      final s = await joined();
+      final text = friendInvite();
+      expect(text, contains(showCode(s.code)));
+      expect(text, contains('https://github.com/Dhyanam-Joshiara/StrideLift\n'));
+      expect(readCode(text), s.code);
+      cloud.groupOf('g1', 'Sunday Runners 2027', 'me', {'me': {'name': 'Me'}});
+      final g = SocialGroup(id: 'g1', owner: 'me', name: 'Sunday Runners 2027', code: 'ABCD2345', state: 'on');
+      expect(readCode(groupInvite(g)), 'ABCD2345');
+    });
+
+    testWidgets('WhatsApp gets the message, without it the phone asks which app', (tester) async {
+      final sent = <(String, Object?)>[];
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(const MethodChannel('gymmane/story'), (c) async {
+        sent.add((c.method, (c.arguments as Map)['package']));
+        return true;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(const MethodChannel('gymmane/story'), null));
+      await tester.pumpWidget(MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(
+              body: SingleChildScrollView(
+                  child: InvitePanel(code: 'ABCD2345', invite: 'Hello', apps: () async => [ShareApp.whatsapp])))));
+      expect(find.text(t.socSendInvite), findsOneWidget);
+      await tester.pump();
+      expect(find.text('Hello'), findsOneWidget);
+      await tester.tap(find.text(t.socSendWhatsapp));
+      await tester.pump();
+      expect(sent, [('textTo', 'com.whatsapp')]);
+      expect(find.text(t.socOtherApps), findsOneWidget);
+    });
+
     test('names and texts are cleaned without breaking scripts or emoji', () {
       expect(tidyName('  An\u202en \n B\u0000ob '), 'Ann Bob');
       expect(tidyName('क्\u200dष'), 'क्\u200dष');
@@ -341,9 +397,24 @@ void main() {
       expect(cloud.docs.containsKey('users/me'), isTrue);
       expect(await first.join(as: 'Other', color: 7, share: {...kSocialShares}), isNull);
       await first.refresh(force: true);
-      expect((first.name, first.code), ('Me', code));
+      expect((first.name, first.code), ('Other', code), reason: 'the name just typed counts');
       expect(first.shared, {'km'});
       expect(first.unread, 0);
+    });
+
+    test('joining again keeps what was off, and takes what is switched off now', () async {
+      final s = Social.instance = build();
+      await s.join(as: 'Asha', color: 2, share: {'workouts', 'minutes', 'km'});
+      final code = s.code;
+      await s.signOut();
+      expect(cloud.docs['users/me']!.containsKey('km'), isTrue);
+      expect(await s.join(as: 'Asha K', color: 5, share: {'workouts', 'minutes', 'streak'}), isNull);
+      await s.refresh(force: true);
+      expect(s.shared, {'workouts', 'minutes'});
+      expect((s.name, s.color, s.code), ('Asha K', 5, code));
+      final card = cloud.docs['users/me']!;
+      expect([for (final k in kSocialShares) if (card.containsKey(k)) k], ['workouts', 'minutes']);
+      expect((card['name'], cloud.docs['codes/$code']!['name']), ('Asha K', 'Asha K'));
     });
 
     test('state survives a restart and works offline', () async {
@@ -362,6 +433,228 @@ void main() {
       Store.instance.setNote('social', '{"on":true,"uid":5,"seen":[1]');
       Store.instance.setNote('socialCache', '[]');
       expect((build()..load()).joined, isFalse);
+    });
+  });
+
+  group('standing', () {
+    StandRow row(String name, num? value, {bool me = false}) => (uid: name, name: name, color: 0, value: value, me: me);
+    Stand of(List<StandRow> rows) => standOf(SocialMetric.workouts, rows);
+
+    test('place, distance and words', () {
+      final behind = of([row('Me', 2, me: true), row('Asha', 4), row('Ben', 3), row('Cy', 1)]);
+      expect((behind.place, behind.of, behind.gap, behind.next), (3, 4, 1, 'Ben'));
+      expect(standText(behind), t.socHookGap(metricValue(SocialMetric.workouts, 1), 'Ben'));
+      final front = of([row('Me', 5, me: true), row('Asha', 4)]);
+      expect((front.place, front.leads, standText(front)), (1, true, t.socHookLead));
+      final tie = of([row('Asha', 4), row('Me', 4, me: true)]);
+      expect((tie.place, tie.leads, tie.rows.first.me, standText(tie)), (1, false, true, t.socHookTie('Asha')));
+      expect(standText(of([row('Me', 0, me: true), row('Asha', 0)])), t.socHookFresh);
+      expect(standText(of([row('Me', 3, me: true)])), t.socHookAlone);
+      expect(standText(of([row('Me', null, me: true), row('Asha', 1)])), t.socHookHidden);
+      expect(standText(of([row('Me', 3, me: true), row('Asha', null)])), t.socHookOnly);
+    });
+
+    test('a short list always shows you and the one ahead', () {
+      final s = of([for (var i = 0; i < 9; i++) row('F$i', 20 - i), row('Me', 3, me: true)]);
+      expect([for (final r in s.shown(4)) r.name], ['F0', 'F1', 'F8', 'Me']);
+      expect([for (final r in s.shown(20)) r.name].length, 10);
+      expect(s.share(s.rows.first), 1);
+    });
+  });
+
+  group('feed', () {
+    setUp(() => cloud
+      ..friend('zed', 'Zed')
+      ..friend('cat', 'Cat')
+      ..friend('abe', 'Abe', state: 'asked', by: 'abe'));
+
+    test('shows posts of friends, newest first, and only asks where something is new', () async {
+      cloud
+        ..posted('zed', 'p1', at: cloud.now.subtract(const Duration(hours: 3)))
+        ..posted('cat', 'p2', data: {'title': 'Morning run', 'kind': 'run', 'km': 5.2, 'min': 31});
+      final s = await joined();
+      expect([for (final p in s.feed) p.id], ['p2', 'p1']);
+      expect((s.newPosts, s.unread), (2, 3));
+      expect(postFacts(s.feed.first).first.$1, '5.2');
+      s.seenFeed();
+      expect(s.newPosts, 0);
+      cloud.calls.clear();
+      clock = clock.add(const Duration(minutes: 2));
+      await s.refresh();
+      expect(cloud.count('users/zed:runQuery'), 0);
+      expect(cloud.count('users/me:runQuery'), 1);
+      cloud.now = cloud.now.add(const Duration(minutes: 5));
+      cloud.posted('zed', 'p3');
+      clock = clock.add(const Duration(minutes: 2));
+      await s.refresh();
+      expect(cloud.count('users/zed:runQuery'), 1);
+      expect((s.feed.first.id, s.newPosts), ('p3', 1));
+      cloud.docs.remove('users/zed/posts/p3');
+      cloud.docs['users/zed']!['posted'] = cloud.now.add(const Duration(minutes: 1));
+      clock = clock.add(const Duration(minutes: 2));
+      await s.refresh();
+      expect([for (final p in s.feed) p.id], ['p2', 'p1'], reason: 'a deleted post goes on the next look');
+      cloud.docs['users/zed/posts/p1']!['claps'] = ['cat', 'me'];
+      clock = clock.add(const Duration(minutes: 11));
+      await s.refresh();
+      expect(s.feed.last.claps, {'cat', 'me'}, reason: 'claps are looked up again after a while');
+    });
+
+    test('a workout, words and a photo go out in one step, numbers are the real ones', () async {
+      final s = await joined();
+      final session = LoggedSession(DateTime.now(), 2700, [
+        LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
+      ], name: 'Push day');
+      final photo = (bytes: Uint8List.fromList(List.filled(900, 7)), ratio: 0.8);
+      cloud.commits.clear();
+      expect(await s.post(PostDraft.of(session), text: ' Felt strong ', photo: photo), isNull);
+      expect(cloud.commits.length, 1);
+      final id = s.feed.single.id;
+      final doc = cloud.docs['users/me/posts/$id']!;
+      expect((doc['title'], doc['text'], doc['min'], doc['sets'], doc['kg'], doc['photo']),
+          ('Push day', 'Felt strong', 45, 2, 960, true));
+      expect(doc['muscles'], ['chest']);
+      expect(cloud.docs['users/me/posts/$id/photo/p']!['b'], base64Encode(photo.bytes));
+      expect(cloud.docs['users/me']!['posted'], isA<DateTime>());
+      expect((cloud.docs['users/me']!['post'], cloud.docs['users/me']!['pn']), (id, 1));
+      expect(await s.photoOf(s.feed.single), photo.bytes);
+      expect(await s.deletePost(s.feed.single), isNull);
+      expect(cloud.docs.keys.where((k) => k.contains('/posts/')), isEmpty);
+      expect(s.feed, isEmpty);
+    });
+
+    test('a photo of a friend is fetched once, kept, and a missing one gives nothing', () async {
+      final home = await Directory.systemTemp.createTemp('feed');
+      addTearDown(() => home.delete(recursive: true));
+      cloud
+        ..posted('zed', 'p1', data: {'photo': true, 'ratio': 1.5})
+        ..posted('cat', 'p2', data: {'photo': true})
+        ..docs['users/zed/posts/p1/photo/p'] = {'b': base64Encode(jpg())};
+      final s = Social.instance = build()..shelf = PhotoShelf(() async => home);
+      await s.join(as: 'Me', color: 3, share: {...kSocialShares});
+      await s.refresh(force: true);
+      final p = s.feed.firstWhere((p) => p.id == 'p1');
+      final both = await Future.wait([s.photoOf(p), s.photoOf(p)]);
+      expect(both, everyElement(jpg()));
+      expect(cloud.count('p1/photo/p'), 1);
+      expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull);
+      cloud.docs['users/cat/posts/p2/photo/p'] = {'b': base64Encode(jpg(2400))};
+      expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull, reason: 'no phone has to open a giant picture');
+      await pumpEventQueue();
+      expect(await PhotoShelf(() async => home).read('p1'), jpg());
+      await s.signOut();
+      for (var i = 0; i < 50 && await File('${home.path}/feed/p1.jpg').exists(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      expect(await File('${home.path}/feed/p1.jpg').exists(), isFalse);
+    });
+
+    test('a clap goes out once, comes back, and is taken back when it fails', () async {
+      cloud.posted('zed', 'p1');
+      final s = await joined();
+      final p = s.feed.single;
+      expect(await s.clap(p), isNull);
+      expect(cloud.docs['users/zed/posts/p1']!['claps'], ['me']);
+      expect(p.claps, {'me'});
+      expect(await s.clap(p), isNull);
+      expect(cloud.docs['users/zed/posts/p1']!['claps'], isEmpty);
+      expect(p.claps, isEmpty);
+      cloud.offline = true;
+      expect((await s.clap(p))!.problem, SocialProblem.offline);
+      expect(p.claps, isEmpty);
+    });
+
+    test('a lost answer never posts twice', () async {
+      final s = await joined();
+      cloud.loseAnswer = true;
+      final id = newId();
+      expect((await s.post(const PostDraft(), text: 'Once', id: id))!.problem, SocialProblem.offline);
+      expect(s.feed, isEmpty);
+      expect(await s.post(const PostDraft(), text: 'Once', id: id), isNull);
+      expect(cloud.docs.keys.where((k) => k.startsWith('users/me/posts/')).length, 1);
+      expect(s.feed.length, 1);
+    });
+
+    test('leaving takes the claps back, a post is reported on its own', () async {
+      cloud
+        ..posted('zed', 'p1', data: {'claps': ['me', 'cat']})
+        ..posted('cat', 'p' * 20);
+      final s = await joined();
+      final p = s.feed.firstWhere((p) => p.by == 'cat');
+      expect(await s.report(who: 'cat', reason: 'mean', place: p.path), isNull);
+      expect(await s.report(who: 'cat', reason: 'mean', place: 'links/x'), isNull);
+      expect(cloud.docs.keys.where((k) => k.startsWith('reports/')), ['reports/me_cat_mean_${'p' * 20}', 'reports/me_cat_mean']);
+      expect(await s.deleteAccount(), isNull);
+      expect(cloud.docs['users/zed/posts/p1']!['claps'], ['cat']);
+    });
+
+    test('ten posts a day, and nothing after signing out', () async {
+      final s = await joined();
+      for (var i = 0; i < 10; i++) {
+        expect(await s.post(const PostDraft(), text: 'Note $i'), isNull);
+      }
+      expect((await s.post(const PostDraft(), text: 'One more'))!.problem, SocialProblem.tooMany);
+      await s.signOut();
+      expect(s.feed, isEmpty);
+      expect(Store.instance.note('socialCache') ?? '', isNot(contains('Note 1')));
+    });
+
+    test('old posts go, the end of a friendship hides the rest, deleting the account removes all', () async {
+      cloud.posted('zed', 'p1');
+      final s = await joined();
+      cloud
+        ..posted('me', 'old', at: cloud.now.subtract(const Duration(days: 31)), data: {'photo': true})
+        ..docs['users/me/posts/old/photo/p'] = {'b': 'x'}
+        ..posted('me', 'mine');
+      clock = clock.add(const Duration(hours: 21));
+      await s.refresh();
+      await pumpEventQueue();
+      expect(cloud.docs.keys.where((k) => k.startsWith('users/me/posts/')), ['users/me/posts/mine']);
+      expect([for (final p in s.feed) p.id], containsAll(['p1', 'mine']));
+      expect(await s.remove(s.friend('zed')!), isNull);
+      expect([for (final p in s.feed) p.id], ['mine']);
+      expect(await s.deleteAccount(), isNull);
+      expect(cloud.docs.keys.where((k) => k.startsWith('users/me')), isEmpty);
+    });
+
+    test('closed posts of one friend do not stop the others, odd posts never throw', () async {
+      cloud
+        ..posted('zed', 'p1')
+        ..posted('cat', 'p2', data: {'kind': 7, 'km': 'x', 'muscles': 'chest', 'ratio': 'wide', 'claps': 3, 'text': 'a\u202eb'})
+        ..closed = {'users/zed/posts'};
+      final s = await joined();
+      expect([for (final p in s.feed) (p.id, p.kind, p.text)], [('p2', PostKind.note, 'ab')]);
+      expect(s.problem, isNull);
+    });
+
+    test('a photo gets small, straight and loses its place', () async {
+      final big = img.Image(width: 2400, height: 1800);
+      for (final p in big) {
+        p.setRgb((p.x * 7) % 256, (p.y * 5) % 256, (p.x + p.y) % 256);
+      }
+      big.exif.imageIfd['Make'] = 'Phone';
+      big.exif.gpsIfd['GPSLatitudeRef'] = 'N';
+      final raw = img.encodeJpg(big, quality: 95);
+      expect(String.fromCharCodes(raw), contains('Exif'));
+      final small = (await shrinkPhoto(raw))!;
+      expect(small.bytes.length, lessThanOrEqualTo(kPhotoMost));
+      expect(base64Encode(small.bytes).length, lessThan(300000));
+      expect(small.ratio, closeTo(4 / 3, 0.02));
+      expect(String.fromCharCodes(small.bytes), isNot(contains('Exif')));
+      expect(await shrinkPhoto(Uint8List.fromList([1, 2, 3])), isNull);
+    });
+  });
+
+  group('the same Google account', () {
+    test('its address comes from the sign-in and is never saved', () async {
+      final body = base64Url.encode(utf8.encode(jsonEncode({'email': 'asha@example.com'}))).replaceAll('=', '');
+      final auth = SocialAuth(apiKey: 'k', http_: MockClient((r) async =>
+          http.Response(jsonEncode({'localId': 'a', 'idToken': 'x.$body.y', 'refreshToken': 'c'}), 200)));
+      await auth.signIn((token: 'one', access: false));
+      expect(await auth.email(), 'asha@example.com');
+      final s = await joined();
+      expect(await s.googleEmail(), '', reason: 'an odd key gives no address and no error');
+      expect(Store.instance.note('social'), isNot(contains('email')));
     });
   });
 
@@ -986,9 +1279,13 @@ void main() {
       await tester.tap(find.text(t.socFriends));
       await settle(tester);
       expect(find.byType(SocialJoin), findsOneWidget);
-      expect(find.text(t.socNeverBody), findsOneWidget);
+      expect(find.text(t.socPointOwnBody), findsOneWidget);
+      await tester.tap(find.text(t.socJoinGo));
+      await settle(tester);
+      expect(find.textContaining(t.socNeverBody), findsOneWidget);
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
-      await tester.tap(find.text(titleCase(t.socContinue)), warnIfMissed: false);
+      expect(find.text(t.socNeedName), findsOneWidget);
+      await tester.tap(find.text(t.socContinue));
       await settle(tester);
       expect(keys.asked, 0);
       await tester.tap(find.text(t.socAge));
@@ -996,10 +1293,11 @@ void main() {
       await settle(tester);
       await tester.enterText(find.byType(TextField), 'Asha');
       await settle(tester);
-      await tester.tap(find.text(titleCase(t.socContinue)));
+      await tester.tap(find.text(t.socContinue));
       await settle(tester);
       expect(keys.asked, 1);
-      expect(find.text(t.socEmptyTitle), findsOneWidget);
+      expect(find.text(t.socHookAlone), findsWidgets);
+      expect(find.text(t.socLaneFree), findsNWidgets(2));
       expect(tester.takeException(), isNull);
       await end(tester);
     });
@@ -1012,14 +1310,16 @@ void main() {
       await show(tester, const Size(360, 5000));
       goFriends();
       await settle(tester);
+      await tester.tap(find.text(t.socJoinGo));
+      await settle(tester);
       await tester.tap(find.text(t.socAge));
       await tester.tap(find.text(t.socAccept));
       await tester.enterText(find.byType(TextField), 'Asha');
       await settle(tester);
-      await tester.tap(find.text(titleCase(t.socContinue)));
+      await tester.tap(find.text(t.socContinue));
       await settle(tester);
       expect(find.textContaining('profile: INVALID_ARGUMENT'), findsOneWidget);
-      expect(find.text(titleCase(t.socContinue)), findsOneWidget);
+      expect(find.text(t.socContinue), findsOneWidget);
       expect(tester.takeException(), isNull);
       await end(tester);
     });
@@ -1032,7 +1332,83 @@ void main() {
       goFriends();
       await settle(tester);
       expect(find.text(t.socAdultOnly), findsOneWidget);
-      expect(find.text(titleCase(t.socContinue)), findsNothing);
+      expect(find.text(t.socJoinGo), findsNothing);
+      await end(tester);
+    });
+
+    testWidgets('back leaves the form first, then the page', (tester) async {
+      Social.instance = build();
+      await show(tester, const Size(360, 780));
+      goFriends();
+      await settle(tester);
+      await tester.tap(find.text(t.socJoinGo));
+      await settle(tester);
+      expect(find.text(t.socRunner), findsWidgets);
+      expect(fit.handleBack(), isTrue);
+      await settle(tester);
+      expect(find.text(t.socJoinGo), findsOneWidget);
+      expect(fit.handleBack(), isTrue);
+      await settle(tester);
+      expect(find.byType(SocialJoin), findsNothing);
+      await end(tester);
+    });
+
+    testWidgets('Home invites after the first workout, and "Not now" is final', (tester) async {
+      Social.instance = build();
+      await show(tester, const Size(360, 5000));
+      expect(find.byKey(const ValueKey('friends-top')), findsOneWidget);
+      expect(find.byType(FriendsHomeCard), findsNothing);
+      fit.sessions.add(LoggedSession(DateTime.now(), 600, [
+        LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 40)]),
+      ]));
+      fit.setLanguage('en');
+      fit.goHome();
+      fit.toggleWeekStats();
+      await settle(tester);
+      expect(find.byType(FriendsHomeCard), findsOneWidget);
+      expect(find.text(t.socExample), findsOneWidget);
+      await tester.tap(find.descendant(of: find.byType(FriendsHomeCard), matching: find.text(t.partNotNow)));
+      await settle(tester);
+      expect((fit.friendsCard, find.byType(FriendsHomeCard).evaluate().length), (false, 0));
+      expect(find.byKey(const ValueKey('friends-top')), findsOneWidget);
+      expect(cloud.calls, isEmpty);
+      await end(tester);
+    });
+
+    testWidgets('Home shows the race, a request and the number of news', (tester) async {
+      cloud
+        ..friend('zed', 'Zed', card: {'workouts': 4}, n: 2, at: cloud.now)
+        ..friend('cat', 'Cat', card: {'minutes': 5})
+        ..friend('abe', 'Abe', state: 'asked', by: 'abe');
+      final s = Social.instance = build();
+      await tester.runAsync(() async {
+        await s.join(as: 'Me', color: 1, share: {...kSocialShares});
+        await s.refresh(force: true);
+      });
+      await show(tester, const Size(360, 5000));
+      final card = find.byType(FriendsHomeCard);
+      Finder on(String text) => find.descendant(of: card, matching: find.text(text));
+      expect(on(t.socPlace('2nd', 2)), findsOneWidget, reason: 'who shares nothing is not counted');
+      expect(on(t.socWantsYou('Abe')), findsOneWidget);
+      expect(on('Zed'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('friends-top')), matching: find.text('${s.unread}')), findsOneWidget);
+      expect(on('Cat'), findsNothing, reason: 'nobody stands at the start because they share nothing');
+      await tester.tap(card);
+      await settle(tester);
+      expect(find.byType(FriendsScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await end(tester);
+    });
+
+    testWidgets('under 16 nothing on Home points to Friends', (tester) async {
+      Social.instance = build();
+      fit.updateProfile(ageDelta: 15 - fit.profile.age);
+      fit.bodyKnown = true;
+      fit.sessions.add(LoggedSession(DateTime.now(), 600, []));
+      await show(tester, const Size(360, 5000));
+      expect(find.byType(FriendsHomeCard), findsNothing);
+      expect(find.byKey(const ValueKey('friends-top')), findsNothing);
+      expect(find.text(t.socFriends), findsNothing);
       await end(tester);
     });
 
@@ -1083,7 +1459,12 @@ void main() {
             'cat': {'name': 'Cat'},
           }, challenge: c.toJson())
           ..message('groups/g1', 'a', 'zed', 'hello', cloud.now)
-          ..message('groups/g1', 'b', 'gone', 'bye', cloud.now);
+          ..message('groups/g1', 'b', 'gone', 'bye', cloud.now)
+          ..posted('zed', 'p1', data: {
+            'title': 'The very long legs and shoulders day with a friend', 'min': 124, 'sets': 38, 'kg': 24850,
+            'muscles': ['quads', 'glutes'], 'text': 'Word ' * 50, 'claps': ['cat'],
+          })
+          ..posted('cat', 'p2', at: cloud.now.subtract(const Duration(days: 3)), data: {'kind': 'run', 'title': 'Run', 'km': 42.2, 'photo': true, 'ratio': 0.5});
         final s = Social.instance = build();
         await tester.runAsync(() async {
           await s.join(as: 'Me', color: 1, share: {...kSocialShares});
@@ -1096,6 +1477,27 @@ void main() {
         await settle(tester);
         expect(find.byType(FriendsScreen), findsOneWidget);
         expect(tester.takeException(), isNull);
+        expect(find.byType(PostCard), findsNWidgets(2));
+        expect(s.newPosts, 0, reason: 'seen once the feed is open');
+        final clap = find.descendant(of: find.byType(PostCard).first, matching: find.text(t.socClapToo(1)));
+        unawaited(Scrollable.ensureVisible(tester.element(clap), alignment: 0.5));
+        await settle(tester);
+        await tester.runAsync(() async {
+          await tester.tap(clap);
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
+        await settle(tester);
+        expect(find.text(t.socClaps(2)), findsOneWidget);
+        expect(cloud.docs['users/zed/posts/p1']!['claps'], ['cat', 'me']);
+        await down(tester, FriendsScreen);
+        expect(tester.takeException(), isNull);
+        expect(find.text(t.socPhotoRetry), findsOneWidget, reason: 'the photo is missing in the cloud');
+        unawaited(Scrollable.ensureVisible(tester.element(find.text(t.socTabPeople)), alignment: 0.5));
+        await settle(tester);
+        await tester.tap(find.text(t.socTabPeople));
+        await settle(tester);
+        expect(find.byType(PostCard), findsNothing);
+        expect(find.text(t.socGroups), findsOneWidget);
         await down(tester, FriendsScreen);
 
         final context = tester.element(find.byType(FriendsScreen));
@@ -1109,6 +1511,10 @@ void main() {
           () => showReportSheet(context, who: 'zed'),
           () => showRulesSheet(context),
           () => showChallengeSheet(context, s.groups.single),
+          () => showPostSheet(context),
+          () => showPostSheet(context, session: LoggedSession(DateTime.now(), 3000, [
+                LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 60)]),
+              ])),
         ]) {
           open();
           await settle(tester);

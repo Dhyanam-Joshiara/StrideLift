@@ -253,6 +253,15 @@ class SocialAuth {
     return id;
   }
 
+  Future<String> email() async {
+    try {
+      final body = (await token()).split('.')[1];
+      return '${(jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(body)))) as Map)['email'] ?? ''}';
+    } catch (_) {
+      return '';
+    }
+  }
+
   Future<void> deleteAccount() async => _remove(await token());
 
   Future<void> _remove(String id) async {

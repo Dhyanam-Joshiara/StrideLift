@@ -7,11 +7,13 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
+import '../models/muscle_parts.dart';
 import '../models/exercise.dart';
 import '../models/split.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/part_filter.dart';
 import '../widgets/body_map.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
@@ -38,6 +40,7 @@ class _TrainScreenState extends State<TrainScreen> {
   String _q = '';
   String? _gear;
   String? _muscle;
+  MusclePart? _part;
   final FocusNode _searchFocus = FocusNode();
 
   void _clearSearch() {
@@ -302,7 +305,12 @@ class _TrainScreenState extends State<TrainScreen> {
     final musclesHere = focus.length > 1 ? [for (final m in focus) if (all.any((e) => hits(e, m))) m] : const <String>[];
     final muscle = musclesHere.contains(_muscle) ? _muscle : null;
     final targets = muscle == null ? focus : [muscle];
-    final here = muscle == null ? all : all.where((e) => hits(e, muscle)).toList();
+    final inMuscle = muscle == null ? all : all.where((e) => hits(e, muscle)).toList();
+    final parts = targets.length == 1
+        ? [for (final p in fit.partsIn(targets)) if (inMuscle.any((e) => fit.mainForPart(e, p))) p]
+        : const <MusclePart>[];
+    final part = parts.length > 1 && parts.contains(_part) ? _part : null;
+    final here = part == null ? inMuscle : inMuscle.where((e) => fit.trainsPart(e, part)).toList();
     final gearHere = <String>[
       for (final e in kFilterEquipment)
         if (here.any((x) => x.equipment == e)) e,
@@ -310,7 +318,7 @@ class _TrainScreenState extends State<TrainScreen> {
     final gear = gearHere.contains(_gear) ? _gear : null;
     bool geared(Exercise e) => gear == null || e.equipment == gear;
     final exercises = here.where(geared).toList();
-    bool side(Exercise e) => !targets.contains(e.primary) && e.secondary.any(targets.contains);
+    bool side(Exercise e) => part != null ? !fit.mainForPart(e, part) : !targets.contains(e.primary) && e.secondary.any(targets.contains);
     final chosen = planning && !searching && fit.pickMode == 'empty'
         ? [for (final id in fit.sessionPicks) ?fit.exerciseById(id)]
         : const <Exercise>[];
@@ -333,6 +341,14 @@ class _TrainScreenState extends State<TrainScreen> {
         ),
         const SizedBox(height: 8),
       ],
+      if (parts.length > 1) ...[
+        PartFilter(
+          parts: parts,
+          picked: part,
+          onPick: (p) => setState(() => _part = part == p ? null : p),
+        ),
+        const SizedBox(height: 8),
+      ],
       if (gearHere.length > 1) ...[
         SingleChildScrollView(
           key: const PageStorageKey('h-train_screen-232'),
@@ -344,7 +360,7 @@ class _TrainScreenState extends State<TrainScreen> {
           ]),
         ),
         const SizedBox(height: 14),
-      ] else if (musclesHere.length > 1)
+      ] else if (musclesHere.length > 1 || parts.length > 1)
         const SizedBox(height: 6),
     ];
     return Column(
@@ -374,7 +390,7 @@ class _TrainScreenState extends State<TrainScreen> {
         ],
         ...filters,
         if (!searching && all.isNotEmpty && (fit.trainKind != null || fit.timedPlan)) ...[
-          Text(t.pickedHint(all.length),
+          Text(fit.trainKind == 'cardio' && fit.pickSeed.isEmpty ? t.cardioPickHint : t.pickedHint(all.length),
               style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
           const SizedBox(height: 12),
         ],
@@ -404,7 +420,7 @@ class _TrainScreenState extends State<TrainScreen> {
           ],
           if (secondary.isNotEmpty) ...[
             if (seeded.isNotEmpty || before.isNotEmpty || others.isNotEmpty) const SizedBox(height: 10),
-            _sectionLabel(gc, t.alsoWorksMuscles(targets.map(t.muscle).join(', '))),
+            _sectionLabel(gc, t.alsoWorksMuscles(part == null ? targets.map(t.muscle).join(', ') : partName(part))),
             for (final ex in secondary) ...[
               _pickRow(context, gc, ex),
               const SizedBox(height: 10),

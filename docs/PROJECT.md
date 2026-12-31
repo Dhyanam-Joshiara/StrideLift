@@ -69,9 +69,46 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.14.1: in testing since 31 December 2026
+## Version 1.15.1: built 31 December 2026
 
-**Found by the owner on a real phone:** after picking the Google account, joining Friends showed a turning circle and nothing else. The app waited for Google's account window without a time limit. The likely reason: the Google project had no Android client for the app, because the setup guide wrongly said it was already there. To be confirmed once the client exists.
+**What went wrong with 1.15.0:** the release was made before the pull request was merged, so GitHub built the old code from `main` under the new number. Phones downloaded it, installed it and still said 1.14.1, again and again.
+
+**Fixed for good:** a release now stops within seconds when its number differs from the version in the code (`tools/check_tag.sh`), so nothing wrong gets attached. The command to publish merges the pull request first and goes on only when that worked. A new number was used instead of replacing 1.15.0, so every phone sees it at once.
+
+**Asked for by the owner:** more than one quick pick, and cardio. The quick picks replaced each other although the sheet said "mix freely"; now they add up. Cardio was there, but below all muscles, and the machines of the gym could not be reached from this sheet at all.
+
+**Filter for parts of a muscle, asked for by the owner** (example: only the lower back). The app already knew for each exercise which part it trains most and which only helps, so the filter uses that. Only 3 exercises are made for the lower back, but 32 more train it, such as deadlifts and good mornings; they follow under "Also works lower back", easier ones first. The body areas stand in a row of their own in the exercise list, because a filter behind a button is not found.
+
+## Version 1.15.0: built 31 December 2026
+
+**Asked for:** make Friends more visible, so that people feel connected, with a section of its own; and store the backup in the Google account used for Friends.
+
+**Asked for in addition:** the Google account for the backup right after the setup, before the app opens, and a ready message to invite friends by WhatsApp and other apps.
+
+**Feed, asked for on 31 December 2026:** share a post that friends see, like on Instagram, to motivate each other.
+
+- **What is in a post:** the numbers of one workout or run, the muscles as a figure, up to 300 characters and one photo. Everything is chosen each time, nothing is posted by itself.
+- **Who sees it:** accepted friends only, not groups and not friends of friends. The rules of the database check this, also for the photo. A friend sees how many people clapped, not who.
+- **Photos for free:** the photo storage of Firebase needs the paid plan since February 2026. So a photo is made small on the phone (at most 200 KB, 1080 px) and kept next to the post in the database. The place where it was taken is removed. 1 GB is enough for about 4,000 photos at the same time.
+- **30 days:** the database lets nobody but the owner read an older post, and the app of the owner deletes it. This keeps the free space free and the feed fresh. Ten posts a day at most, counted by the database too, so a self-made program cannot fill it up.
+- **Checked by the two test users:** 14 points. Fixed: a deleted post stayed on the phones of friends, 30 days was only a rule of the app, a second post of the same person could not be reported, a lost answer could post twice, claps stayed after deleting the account, a giant picture could crash a phone, the Post button was out of sight, the feed began too far down. Left: a photo is not copied into a report, so look at reports soon.
+- **Comments are left out for now.** A comment is seen by people who are not friends with each other, so it needs its own rules for blocking and reporting. "Write a message" opens the chat instead.
+
+**Setup:** the backup is the last step, so nobody meets Google before knowing the app. It can be skipped, because the app promises to work without an account. Friends stays a step of its own, because it shares data with others and has an age limit.
+
+**Invitation:** the message can be pasted back as a whole into "Code from a friend"; the app finds the code in it. Reddit and Snapchat are left out as direct buttons: a code belongs to people you know.
+
+**Design:** Friends has its own colour, plum, as food has green and lifting has red. The week is drawn as a race on track lanes, the motif of the app, because a place next to a friend says more than a table. The card on Home shows it without a tap. The words are about people and stay neutral: "1 workout behind Rohan", never "you must catch up". Who does not share a number is not counted.
+
+**Limits:** the card comes after the first workout, not before, so that the first day stays calm. "Not now" hides it for good. Under 16 nothing points to Friends. The bottom bar did not get a sixth button: it does not fit on a small phone.
+
+**Two test users,** Kiran (beginner, small phone, large text) and Fatima (careful with data), found 18 points. Fixed: joining again ignored numbers that were switched off in the form, the button that looked broken, who sees what comes before the ticks, a kinder line after a workout, longer names, a badge instead of a number that looked like a count of friends, "each" instead of "together" in the challenge text, sign-in needed shown on Home, and clear words about what the backup holds. Kept: the backup switch is on when joining, because Google asks for it once more anyway.
+
+**Backup:** Google asks for the Drive folder separately, so there is one extra question the first time. The address is read from the sign-in when needed and never saved.
+
+## Version 1.14.1: published 31 December 2026, joining confirmed on the owner's phone
+
+**Found by the owner on a real phone:** after picking the Google account, joining Friends showed a turning circle and nothing else. The app waited for Google's account window without a time limit. The likely reason: the Google project had no Android client for the app, because the setup guide wrongly said it was already there. Confirmed: with the client, joining works.
 
 **Built:** a time limit that only counts while the app is in front, a second way to sign in (the one Google Drive backup uses), and a message with the exact step on the page.
 
@@ -427,6 +464,8 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
+| 1.15.1 | The real 1.15.0, several quick picks, cardio in sight, filter by part of a muscle |
+| 1.15.0 | The week as a race with friends, a feed, backup to the same Google account. The download held 1.14.1 by mistake |
 | 1.14.0 | Friends, groups, leaderboards and chat |
 | 1.8.0 | Backups that survive removing the app, weight hints, missing muscle parts, progress reports, tours, 74 more foods, 32 findings fixed |
 | 1.7.0 | Easier for beginners, running plans, challenges, forgiving streaks, Indian sports, faster food logging |

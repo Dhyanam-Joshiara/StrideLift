@@ -59,6 +59,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `muscle_target_card.dart` | Which muscles an exercise works, on a body drawing. |
 | `line_art.dart` | Reads and plays a drawing. `kLineArt` is the list of drawings. |
 | `exercise_parts.dart` | The parts of a muscle an exercise works. |
+| `part_filter.dart` | Chips to filter exercises by body area and by part of a muscle |
 | `part_hints.dart` | Same part twice? Offers another one. |
 | `muscle_explorer.dart` | All muscles and their work, to explore. |
 | `muscle_colors.dart` | One colour per muscle group. |
@@ -221,6 +222,7 @@ The parts every main page is built from. The reasons are in [`docs/DESIGN.md`](.
 | `big_clock.dart`, `big_face.dart` | The rest clock and the mood face |
 | `lanes.dart`, `laps.dart`, `loads.dart` | Sets as lanes, laps, and lifted weight as a picture |
 | `line_track.dart`, `week_lines.dart`, `run_line_chart.dart` | A run, a week and a trend as lines with stops |
+| `race_lanes.dart` | People side by side on a track |
 | `thali.dart` | The plate with its foods |
 
 ## `workout/`: the live workout

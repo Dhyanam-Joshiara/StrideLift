@@ -56,6 +56,18 @@ const kMuscleSets = <String, List<String>>{
   'core': ['abdomen', 'obliques', 'lowerback'],
 };
 
+Set<String> muscleGroupsOf(Set<String> muscles) {
+  final found = <String>{};
+  final covered = <String>{};
+  final sets = kMuscleSets.entries.toList()..sort((a, b) => b.value.length.compareTo(a.value.length));
+  for (final e in sets) {
+    if (!muscles.containsAll(e.value) || covered.containsAll(e.value)) continue;
+    found.add(e.key);
+    covered.addAll(e.value);
+  }
+  return found;
+}
+
 const _push = SplitDay(muscles: ['chest', 'shoulders', 'triceps']);
 const _pull = SplitDay(muscles: ['back', 'trapezius', 'biceps']);
 const _legs = SplitDay(muscles: ['quads', 'hamstrings', 'glutes', 'calves']);

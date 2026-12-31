@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -57,12 +56,12 @@ class _DayPickSheet extends StatefulWidget {
 }
 
 class _DayPickSheetState extends State<_DayPickSheet> {
-  static const _common = [
-    'outdoor-run', 'outdoor-walk', 'outdoor-cycling', 'yoga', 'surya-namaskar', 'cricket', 'badminton', 'football', 'swim', //
-  ];
+  static const _common = ['outdoor-run', 'outdoor-walk', 'outdoor-cycling', 'jump-rope', 'badminton'];
 
   late final Set<String> _muscles;
   late final Set<String> _sports;
+  late final Set<String> _groups;
+  late final List<String> _short;
   bool _allSports = false;
   bool _move = false;
   late final SplitDay? _plan = _weekday == null ? fit.workPlannedOn(_date) : null;
@@ -85,7 +84,8 @@ class _DayPickSheetState extends State<_DayPickSheet> {
     final now = _weekday == null ? _plan : fit.splitWeek[_weekday];
     _muscles = {...?now?.muscles};
     _sports = {...?now?.sports};
-    _allSports = _sports.any((s) => !_common.contains(s));
+    _short = {..._sports, ..._common}.toList();
+    _groups = muscleGroupsOf(_muscles);
   }
 
   SplitDay get _day => SplitDay(
@@ -102,9 +102,25 @@ class _DayPickSheetState extends State<_DayPickSheet> {
     HapticFeedback.selectionClick();
     final all = kMuscleSets[id]!;
     setState(() {
-      final same = setEquals(all.toSet(), _muscles);
+      if (_groupOn(id)) {
+        _groups.remove(id);
+        final kept = {for (final g in _groups) if (_groupOn(g)) ...kMuscleSets[g]!};
+        _muscles.removeWhere((m) => all.contains(m) && !kept.contains(m));
+      } else {
+        _groups.add(id);
+        _muscles.addAll(all);
+      }
+    });
+  }
+
+  bool _groupOn(String id) => _groups.contains(id) && _muscles.containsAll(kMuscleSets[id]!);
+
+  void _clear() {
+    HapticFeedback.selectionClick();
+    setState(() {
       _muscles.clear();
-      if (!same) _muscles.addAll(all);
+      _sports.clear();
+      _groups.clear();
     });
   }
 
@@ -139,22 +155,24 @@ class _DayPickSheetState extends State<_DayPickSheet> {
       Flexible(
         child: SingleChildScrollView(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            _head(gc, t.pickQuick),
+            Row(children: [
+              Expanded(child: _head(gc, t.pickQuick)),
+              if (!day.isRest)
+                Padding(
+                  padding: const EdgeInsets.only(top: 7),
+                  child: LinkButton(t.plateClear, size: 14, color: gc.textSecondary, onTap: _clear),
+                ),
+            ]),
             _wrap([
               for (final id in kMuscleSets.keys)
                 PickChip(
                     label: id == 'push' ? t.pickPush : id == 'pull' ? t.pickPull : muscleSetName(id),
-                    on: setEquals(kMuscleSets[id]!.toSet(), _muscles),
+                    on: _groupOn(id),
                     onTap: () => _group(id)),
-            ]),
-            _head(gc, t.pickMuscles),
-            _wrap([
-              for (final m in kMuscles)
-                PickChip(label: t.muscle(m.id), look: muscleLook(m.id), on: _muscles.contains(m.id), onTap: () => _toggle(_muscles, m.id)),
             ]),
             _head(gc, t.pickSports),
             _wrap([
-              for (final id in _allSports ? kLoggableSports : _common)
+              for (final id in _allSports ? kLoggableSports : _short)
                 PickChip(
                     label: sportName(id),
                     icon: loggableSportIcon(id),
@@ -167,6 +185,20 @@ class _DayPickSheetState extends State<_DayPickSheet> {
                     icon: PhosphorIconsRegular.plus,
                     on: false,
                     onTap: () => setState(() => _allSports = true)),
+            ]),
+            if (today) ...[
+              const SizedBox(height: 10),
+              OptionGroup([
+                OptionItem(t.pickGymCardio,
+                    icon: PhosphorIconsRegular.heartbeat,
+                    detail: t.pickGymCardioHint,
+                    onTap: () => _leave(fit.startCardio)),
+              ]),
+            ],
+            _head(gc, t.pickMuscles),
+            _wrap([
+              for (final m in kMuscles)
+                PickChip(label: t.muscle(m.id), look: muscleLook(m.id), on: _muscles.contains(m.id), onTap: () => _toggle(_muscles, m.id)),
             ]),
             if (today) ...[
               const SizedBox(height: 18),

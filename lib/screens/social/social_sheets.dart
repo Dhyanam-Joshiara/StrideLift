@@ -5,12 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
+import '../../services/drive_backup.dart';
 import '../../services/social/social.dart';
 import '../../services/social/social_stats.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/dialogs.dart';
+import '../../widgets/drive_backup_sheet.dart' show showDriveBackupSheet;
 import '../../widgets/glass.dart';
 import '../../widgets/ui_kit.dart';
 import 'social_join.dart';
@@ -26,7 +28,7 @@ Future<T?> _sheet<T>(BuildContext context, List<Widget> Function(BuildContext sh
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => ListenableBuilder(
-          listenable: Social.instance, builder: (sheet, _) => AppSheet(children: build(sheet))),
+          listenable: Listenable.merge([Social.instance, DriveBackup.instance]), builder: (sheet, _) => AppSheet(children: build(sheet))),
     );
 
 class _TextAsk extends StatefulWidget {
@@ -88,6 +90,14 @@ Future<void> showAddFriend(BuildContext context) => _sheet<void>(
       (sheet) => [
         SheetTitle(t.socAdd),
         const SizedBox(height: 18),
+        InvitePanel(code: Social.instance.code, invite: friendInvite(), hint: t.socCodeHint),
+        const SizedBox(height: 14),
+        Divider(height: 1, color: sheet.gc.border),
+        const SizedBox(height: 16),
+        Text(t.socGotCode,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(14, weight: FontWeight.w700, color: sheet.gc.textSecondary)),
+        const SizedBox(height: 10),
         _TextAsk(
           hint: t.socTheirCode,
           button: t.socSendRequest,
@@ -103,12 +113,6 @@ Future<void> showAddFriend(BuildContext context) => _sheet<void>(
             }
           },
         ),
-        const SizedBox(height: 24),
-        Text(t.socYourCode,
-            textAlign: TextAlign.center,
-            style: AppTheme.f(13, weight: FontWeight.w700, color: sheet.gc.textSecondary)),
-        const SizedBox(height: 8),
-        CodeCard(code: Social.instance.code, invite: friendInvite(), hint: t.socCodeHint),
       ],
     );
 
@@ -150,6 +154,11 @@ void showFriendSheet(BuildContext context, String who) => _sheet<void>(context, 
       final f = s.friend(who);
       if (f == null) return [SheetTitle(t.socErrDenied)];
       final card = f.card;
+      Future<void> more() async {
+        await showPersonMenu(sheet, who, f.name);
+        if (sheet.mounted && Social.instance.friend(who) == null) Navigator.of(sheet).pop();
+      }
+
       final medals = card.medals;
       Widget tile(double width, String value, String label) => Container(
             width: width,
@@ -167,7 +176,14 @@ void showFriendSheet(BuildContext context, String who) => _sheet<void>(context, 
             ]),
           );
       return [
-        Center(child: SocialAvatar(f.name, card.color, size: 64)),
+        Stack(alignment: Alignment.topCenter, children: [
+          Align(child: SocialAvatar(f.name, card.color, size: 64)),
+          PositionedDirectional(
+            end: 0,
+            top: 0,
+            child: IconSpot(icon: PhosphorIconsBold.dotsThree, label: t.socMore, onTap: more),
+          ),
+        ]),
         const SizedBox(height: 10),
         SheetTitle(someName(f.name), subtitle: t.socThisWeek),
         const SizedBox(height: 16),
@@ -196,16 +212,11 @@ void showFriendSheet(BuildContext context, String who) => _sheet<void>(context, 
         ),
         CheerList(friend: f),
         const SizedBox(height: 6),
-        Center(
-            child: LinkButton(t.socMore, onTap: () async {
-          await showPersonMenu(sheet, who, f.name);
-          if (sheet.mounted && Social.instance.friend(who) == null) Navigator.of(sheet).pop();
-        })),
       ];
     });
 
 void showCheers(BuildContext context, Friend f) => _sheet<void>(context, (sheet) => [
-      SheetTitle(t.socCheerSend, subtitle: someName(f.name)),
+      SheetTitle(t.socCheerSend, subtitle: t.socCheerTap(someName(f.name))),
       const SizedBox(height: 18),
       CheerList(friend: f),
     ]);
@@ -330,6 +341,15 @@ void showSocialSettings(BuildContext context) => _sheet<void>(context, (sheet) {
           if (s.blocked.isNotEmpty)
             OptionItem(t.socBlockedPeople,
                 icon: PhosphorIconsRegular.prohibit, onTap: () => showBlocked(sheet)),
+          if (DriveBackup.instance.supported)
+            OptionItem(t.driveTitle,
+                icon: PhosphorIconsRegular.cloudArrowUp,
+                detail: !DriveBackup.instance.connected
+                    ? t.socBackupOff
+                    : DriveBackup.instance.email.isEmpty
+                        ? t.driveConnected
+                        : DriveBackup.instance.email,
+                onTap: () => showDriveBackupSheet(sheet)),
           OptionItem(t.socRules, icon: PhosphorIconsRegular.info, onTap: () => showRulesSheet(sheet)),
           OptionItem(t.socSignOut, icon: PhosphorIconsRegular.signOut, detail: t.socSignOutBody, onTap: () {
             Navigator.of(sheet).pop();

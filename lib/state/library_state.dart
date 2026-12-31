@@ -4,6 +4,7 @@ mixin LibraryState on FitCore {
   String exSearch = '';
   String? exMuscleFilter;
   String? exZoneFilter;
+  MusclePart? exPartFilter;
   String? exDifficultyFilter;
   String? exEquipmentFilter;
   String? exKindFilter;
@@ -115,6 +116,7 @@ mixin LibraryState on FitCore {
     exSearch = '';
     exMuscleFilter = null;
     exZoneFilter = null;
+    exPartFilter = null;
     exDifficultyFilter = null;
     exEquipmentFilter = null;
     exKindFilter = null;
@@ -134,13 +136,40 @@ mixin LibraryState on FitCore {
   void setMuscleFilter(String id) {
     exMuscleFilter = exMuscleFilter == id ? null : id;
     exZoneFilter = null;
+    exPartFilter = null;
     notifyListeners();
   }
 
   void setZoneFilter(String? zone) {
     exZoneFilter = zone;
     exMuscleFilter = null;
+    exPartFilter = null;
     notifyListeners();
+  }
+
+  void setPartFilter(MusclePart? part) {
+    exPartFilter = part;
+    notifyListeners();
+  }
+
+  PartShares shownShares(Exercise e);
+
+  bool trainsPart(Exercise e, MusclePart part) => (shownShares(e)[part] ?? 0) > 0;
+
+  bool mainForPart(Exercise e, MusclePart part) => (shownShares(e)[part] ?? 0) >= kMainShare;
+
+  List<MusclePart> get partsToFilter {
+    final muscles = exMuscleFilter == null ? kBodyZones[exZoneFilter] ?? const <String>[] : [exMuscleFilter!];
+    return partsIn(muscles);
+  }
+
+  List<MusclePart> partsIn(List<String> muscles) {
+    final sets = [for (final m in muscles) [for (final p in MusclePart.values) if (p.muscle == m) p]];
+    final parts = [
+      for (final s in sets) if (s.length == 1) ...s,
+      for (final s in sets) if (s.length > 1) ...s,
+    ];
+    return parts.length < 2 ? const [] : parts;
   }
 
   int zoneCount(String zone) => musclesCount(kBodyZones[zone] ?? const []);
@@ -192,18 +221,29 @@ mixin LibraryState on FitCore {
       if (isArchived(ex.id) != exArchivedOnly) return false;
       if (exFavouritesOnly && favorites[ex.id] != true) return false;
       if (!matchesSearch(ex)) return false;
-      if (exMuscleFilter != null &&
+      final part = exPartFilter;
+      if (part != null && !trainsPart(ex, part)) return false;
+      if (part == null &&
+          exMuscleFilter != null &&
           ex.primary != exMuscleFilter &&
           !ex.secondary.contains(exMuscleFilter)) {
         return false;
       }
       final zone = kBodyZones[exZoneFilter];
-      if (zone != null && !zone.contains(ex.primary) && !ex.secondary.any(zone.contains)) return false;
+      if (part == null && zone != null && !zone.contains(ex.primary) && !ex.secondary.any(zone.contains)) return false;
       if (exDifficultyFilter != null && ex.difficulty != exDifficultyFilter) return false;
       if (exEquipmentFilter != null && ex.equipment != exEquipmentFilter) return false;
       if (exKindFilter != null && kindOf(ex) != exKindFilter) return false;
       return true;
     }).toList();
+    final part = exPartFilter;
+    if (part != null) {
+      return [
+        ..._groupedByMuscle(list.where((e) => mainForPart(e, part)).toList()),
+        for (final level in kDifficulties) ...list.where((e) => !mainForPart(e, part) && e.difficulty == level),
+        ...list.where((e) => !mainForPart(e, part) && !kDifficulties.contains(e.difficulty)),
+      ];
+    }
     final zone = kBodyZones[exZoneFilter];
     if (zone != null) {
       final inside = _groupedByMuscle(list.where((ex) => zone.contains(ex.primary)).toList());

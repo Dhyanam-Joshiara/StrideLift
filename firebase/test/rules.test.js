@@ -590,6 +590,170 @@ describe('reports', () => {
   });
 });
 
+function share(uid, n, { post = {}, photo, user = {}, skipUser = false, db = as(uid), to = uid } = {}) {
+  const b = writeBatch(db);
+  const at = doc(db, 'users', to, 'posts', mid(n));
+  b.set(at, { kind: 'lift', text: 'Leg day', title: 'Legs', min: 45, sets: 12, kg: 4200, muscles: ['quads', 'glutes'],
+    photo: photo !== undefined, at: now(), claps: [], ...post });
+  if (photo !== undefined) b.set(doc(at, 'photo', 'p'), { b: photo });
+  if (!skipUser) b.update(doc(db, 'users', uid), { updated: now(), posted: now(), post: mid(n), pd: day(), pn: 1, ...user });
+  return b.commit();
+}
+
+const day = () => Math.floor(Date.now() / 864e5);
+const calm = (uid) => god((db) => updateDoc(doc(db, 'users', uid), { posted: Timestamp.fromMillis(Date.now() - 60000) }));
+const postsOf = (uid, who, most = 20) =>
+  getDocs(query(collection(as(who), 'users', uid, 'posts'), where('at', '>=', new Date(Date.now() - 30 * 864e5)),
+    orderBy('at', 'desc'), limit(most)));
+const clap = (who, uid, claps, n = 1) => updateDoc(doc(as(who), 'users', uid, 'posts', mid(n)), { claps });
+
+describe('posts', () => {
+  beforeEach(async () => {
+    await friends('ann', 'bob');
+  });
+
+  test('friends see a post with its photo, nobody else does', async () => {
+    await assertSucceeds(share('ann', 1, { photo: 'abc' }));
+    await assertSucceeds(postsOf('ann', 'bob'));
+    await assertSucceeds(postsOf('ann', 'ann'));
+    await assertSucceeds(getDoc(doc(as('bob'), 'users', 'ann', 'posts', mid(1), 'photo', 'p')));
+    await assertFails(postsOf('ann', 'cat'));
+    await assertFails(getDoc(doc(as('cat'), 'users', 'ann', 'posts', mid(1))));
+    await assertFails(getDoc(doc(as('cat'), 'users', 'ann', 'posts', mid(1), 'photo', 'p')));
+    await assertFails(getDocs(query(collection(nobody(), 'users', 'ann', 'posts'), limit(5))));
+    await assertFails(getDocs(query(collectionGroup(as('bob'), 'posts'), limit(5))));
+    await assertFails(postsOf('ann', 'bob', 50));
+  });
+
+  test('a request is not enough, and the end of a friendship closes the feed', async () => {
+    await share('ann', 1);
+    await ask('cat', 'ann');
+    await assertFails(postsOf('ann', 'cat'));
+    await updateDoc(doc(as('ann'), 'links', pair('ann', 'bob')), { state: 'off' });
+    await assertFails(postsOf('ann', 'bob'));
+    await assertFails(clap('bob', 'ann', ['bob']));
+  });
+
+  test('nobody posts for others or with made up data', async () => {
+    await assertFails(share('bob', 1, { to: 'ann' }));
+    for (const post of [
+      { text: 'x'.repeat(301) }, { title: 'x'.repeat(61) }, { title: 'a\nb' }, { kind: 'ad' }, { kg: 1e9 }, { km: -1 },
+      { claps: ['bob'] }, { at: Timestamp.fromMillis(Date.now() + 864e5) }, { link: 'https://bad' }, { muscles: ['a_b'] },
+      { muscles: 'quads' }, { ratio: 9 }, { kind: 'note', text: '  ' }, { photo: true },
+    ]) await assertFails(share('ann', 1, { post }));
+    await assertFails(share('ann', 1, { photo: 'x'.repeat(300001) }));
+    await assertFails(share('ann', 1, { photo: 'abc', post: { photo: false } }));
+    await assertFails(share('ann', 1, { skipUser: true }));
+    await assertFails(share('ann', 1, { user: { posted: Timestamp.fromMillis(1) } }));
+    await assertSucceeds(share('ann', 1, { post: { kind: 'note', text: 'Rest day', title: '' } }));
+  });
+
+  test('not twice in a moment, later again', async () => {
+    await assertSucceeds(share('ann', 1));
+    await assertFails(share('ann', 2));
+    await calm('ann');
+    await assertSucceeds(share('ann', 2, { user: { pn: 2 } }));
+  });
+
+  test('ten a day, one at a time, and the counter cannot be turned back', async () => {
+    await assertFails(share('ann', 1, { user: { pn: 5 } }));
+    await assertFails(share('ann', 1, { user: { pd: day() + 40 } }));
+    await assertFails(share('ann', 1, { user: { post: mid(9) } }));
+    await god((db) => updateDoc(doc(db, 'users', 'ann'), { pd: day(), pn: 9, posted: Timestamp.fromMillis(1), post: mid(7) }));
+    await assertFails(share('ann', 2));
+    await assertFails(share('ann', 2, { user: { pd: day() - 1, pn: 1 } }));
+    const me = doc(as('ann'), 'users', 'ann');
+    await assertFails(updateDoc(me, { pn: 0, updated: now() }));
+    await assertFails(updateDoc(me, { pn: 0, posted: now(), updated: now() }));
+    await assertFails(joinBatch('ann', { user: { pd: 1, pn: 1 } }));
+    await assertSucceeds(share('ann', 2, { user: { pn: 10 } }));
+    await calm('ann');
+    await assertFails(share('ann', 3, { user: { pn: 11 } }));
+    await assertSucceeds(share('ann', 3, { user: { pd: day() + 1, pn: 1 } }));
+  });
+
+  test('two posts in one step are refused', async () => {
+    const db = as('ann');
+    const b = writeBatch(db);
+    for (const n of [1, 2]) {
+      b.set(doc(db, 'users', 'ann', 'posts', mid(n)), { kind: 'note', text: 'x', title: '', photo: false, at: now(), claps: [] });
+    }
+    b.update(doc(db, 'users', 'ann'), { updated: now(), posted: now(), post: mid(1), pd: day(), pn: 1 });
+    await assertFails(b.commit());
+  });
+
+  test('after a month only the owner reads a post', async () => {
+    await god(async (db) => {
+      const at = doc(db, 'users', 'ann', 'posts', mid(1));
+      await setDoc(at, { kind: 'note', text: 'old', title: '', photo: true, claps: [], at: Timestamp.fromMillis(Date.now() - 32 * 864e5) });
+      await setDoc(doc(at, 'photo', 'p'), { b: 'x' });
+    });
+    const at = (who) => doc(as(who), 'users', 'ann', 'posts', mid(1));
+    await assertFails(getDoc(at('bob')));
+    await assertFails(getDoc(doc(at('bob'), 'photo', 'p')));
+    await assertFails(getDocs(query(collection(as('bob'), 'users', 'ann', 'posts'), orderBy('at', 'desc'), limit(10))));
+    await assertSucceeds(getDoc(doc(at('ann'), 'photo', 'p')));
+    await assertSucceeds(getDocs(query(collection(as('ann'), 'users', 'ann', 'posts'), orderBy('at'), limit(10))));
+  });
+
+  test('every post can be reported', async () => {
+    const report = (id, place) => setDoc(doc(as('bob'), 'reports', id), {
+      by: 'bob', who: 'ann', reason: 'mean', place, text: 'x', at: now(),
+    });
+    await assertSucceeds(report('bob_ann_mean', ''));
+    await assertSucceeds(report(`bob_ann_mean_${mid(1)}`, `users/ann/posts/${mid(1)}`));
+    await assertSucceeds(report(`bob_ann_mean_${mid(2)}`, `users/ann/posts/${mid(2)}`));
+    await assertFails(report(`bob_ann_mean_${mid(3)}`, `users/ann/posts/${mid(4)}`));
+    await assertFails(report('bob_ann_mean_more', 'links/x'));
+  });
+
+  test('numbers can still be sent after a post, the time of the post stays', async () => {
+    await share('ann', 1);
+    const me = doc(as('ann'), 'users', 'ann');
+    await assertSucceeds(updateDoc(me, { workouts: 3, updated: now() }));
+    await assertFails(updateDoc(me, { posted: Timestamp.fromMillis(5), updated: now() }));
+  });
+
+  test('a friend claps once and takes it back, for nobody else', async () => {
+    await joinBatch('dan');
+    await friends('ann', 'dan');
+    await share('ann', 1);
+    await assertFails(clap('ann', 'ann', ['ann']));
+    await assertFails(clap('bob', 'ann', ['dan']));
+    await assertFails(clap('bob', 'ann', ['bob', 'bob']));
+    await assertFails(clap('bob', 'ann', ['bob', 'cat']));
+    await assertSucceeds(clap('bob', 'ann', ['bob']));
+    await assertFails(clap('dan', 'ann', ['dan']));
+    await assertSucceeds(clap('dan', 'ann', ['bob', 'dan']));
+    await assertSucceeds(clap('bob', 'ann', ['dan']));
+    await assertFails(clap('cat', 'ann', ['dan', 'cat']));
+    await assertFails(updateDoc(doc(as('bob'), 'users', 'ann', 'posts', mid(1)), { claps: ['dan', 'bob'], text: 'no' }));
+    await assertFails(updateDoc(doc(as('ann'), 'users', 'ann', 'posts', mid(1)), { text: 'changed' }));
+  });
+
+  test('only the owner deletes, together with the photo', async () => {
+    await share('ann', 1, { photo: 'abc' });
+    const at = (who) => doc(as(who), 'users', 'ann', 'posts', mid(1));
+    await assertFails(deleteDoc(at('bob')));
+    await assertFails(deleteDoc(at('ann')));
+    const db = as('ann');
+    const b = writeBatch(db);
+    b.delete(doc(db, 'users', 'ann', 'posts', mid(1), 'photo', 'p'));
+    b.delete(doc(db, 'users', 'ann', 'posts', mid(1)));
+    b.update(doc(db, 'users', 'ann'), { updated: now(), posted: now() });
+    await assertSucceeds(b.commit());
+  });
+
+  test('a photo cannot be swapped or added later', async () => {
+    await share('ann', 1);
+    const db = as('ann');
+    await assertFails(setDoc(doc(db, 'users', 'ann', 'posts', mid(1), 'photo', 'p'), { b: 'late' }));
+    await calm('ann');
+    await assertSucceeds(share('ann', 2, { photo: 'abc', user: { pn: 2 } }));
+    await assertFails(setDoc(doc(db, 'users', 'ann', 'posts', mid(2), 'photo', 'p'), { b: 'other' }));
+  });
+});
+
 describe('leaving for good', () => {
   test('all own documents can be deleted, only together', async () => {
     const db = as('ann');

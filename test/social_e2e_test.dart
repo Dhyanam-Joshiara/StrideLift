@@ -7,6 +7,7 @@ import 'package:gymmane/services/social/social.dart';
 import 'package:gymmane/services/social/social_auth.dart';
 import 'package:gymmane/services/social/social_stats.dart';
 import 'package:http/http.dart' as http;
+import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Numbers implements SocialSource {
@@ -132,6 +133,35 @@ Future<void> main() async {
     expect(bobRoom.messages.length, 3);
     ann.closeChat(annRoom);
     bob.closeChat(bobRoom);
+
+    final noise = img.Image(width: 640, height: 480);
+    for (final p in noise) {
+      p.setRgb((p.x * 37 + p.y * 11) % 256, (p.x * 7 + p.y * 53) % 256, (p.x * p.y) % 256);
+    }
+    final picture = (bytes: img.encodeJpg(noise, quality: 40), ratio: 1.33);
+    ok(await ann.post(const PostDraft(kind: PostKind.lift, title: 'Leg day', min: 45, sets: 12, kg: 4200, muscles: ['quads']),
+        text: 'पैर का दिन', photo: picture));
+    expect((await ann.post(const PostDraft(), text: 'too soon'))?.problem, SocialProblem.denied);
+    await bob.refresh(force: true);
+    expect((bob.feed.single.title, bob.feed.single.text, bob.newPosts), ('Leg day', 'पैर का दिन', 1));
+    bob.shelf = PhotoShelf(() async => throw const FileSystemException('no disk'));
+    expect(await bob.photoOf(bob.feed.single), picture.bytes);
+    ok(await bob.clap(bob.feed.single));
+    await ann.refresh(force: true);
+    expect(ann.feed.single.claps, {bob.uid});
+    ok(await bob.clap(bob.feed.single));
+    await ann.refresh(force: true);
+    expect(ann.feed.single.claps, isEmpty);
+    expect((await bob.deletePost(bob.feed.single))?.problem, SocialProblem.denied);
+    ok(await bob.report(who: ann.uid, reason: 'other', place: bob.feed.single.path, text: 'just a test'));
+    final again = ann.feed.single.id;
+    ok(await ann.post(const PostDraft(), text: 'sent before', id: again));
+    expect((ann.feed.length, ann.feed.single.title), (1, 'Leg day'));
+    ok(await ann.deletePost(ann.feed.single));
+    await Future<void>.delayed(const Duration(milliseconds: 1100));
+    await bob.refresh(force: true);
+    expect(bob.feed, isEmpty);
+    await ann.upload(force: true);
 
     ok(await ann.report(who: bob.uid, reason: 'mean', place: 'links/$link', text: 'words'));
     expect((await ann.report(who: bob.uid, reason: 'mean'))?.problem, anyOf(isNull, SocialProblem.denied));

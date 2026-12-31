@@ -86,7 +86,7 @@ const _onWatch = {
   'bodyShare', 'bodyweight', 'calm', 'care', 'challenges', 'changeRest', 'checkIn', 'checkins', 'circuits',
   'collapsedGroups', 'countdown', 'custom', 'customGear', 'dark', 'dayCutoff', 'daysOff', 'deload', 'deloadFrom',
   'demo', 'demoLoop', 'eachSide', 'eachSideOff', 'effort', 'energyPlan', 'exDist', 'exMode', 'exPins', 'exRest',
-  'exSecondary', 'exUnits', 'favorites', 'festive', 'figure', 'fine', 'gamify', 'goals', 'groupNames', 'heatLabels',
+  'exSecondary', 'exUnits', 'favorites', 'festive', 'figure', 'fine', 'friendsCard', 'gamify', 'goals', 'groupNames', 'heatLabels',
   'heatRange', 'heatTone', 'hideShots', 'holdStep', 'homeLayout', 'homeOrder', 'hz', 'keepCounting', 'language',
   'lastPass', 'layout', 'lengthUnits', 'levelHints', 'levelSeen', 'levelShown', 'levelStay', 'librePodsHrm',
   'lowEndAsked', 'mTune', 'machines', 'marks', 'miniBody', 'miniRest', 'motivation', 'multiPlan', 'muscleGoal', 'muscleGoals',

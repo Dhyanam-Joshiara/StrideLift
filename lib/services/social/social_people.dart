@@ -13,6 +13,12 @@ mixin _People on _SocialCore {
 
   Future<void> _readGroups();
 
+  Future<void> _readFeed(bool force);
+
+  Future<void> _deletePosts(String who);
+
+  Future<void> _takeBackClaps();
+
   List<String> _applyLinks(List<SocialDoc> docs) {
     final old = {for (final f in friends) f.uid: f};
     final next = <Friend>[];
@@ -72,6 +78,8 @@ mixin _People on _SocialCore {
       notifyListeners();
       await _readCards(force);
       await _readGroups();
+      if (uid != who) return;
+      await _readFeed(force);
       if (uid != who) return;
       _seenBaseline = false;
       problem = null;
@@ -249,9 +257,14 @@ mixin _People on _SocialCore {
         _changed();
       });
 
+  static String _postIn(String place) {
+    final id = RegExp(r'^users/[A-Za-z0-9]{1,128}/posts/([A-Za-z0-9]{20})$').firstMatch(place)?[1];
+    return id == null ? '' : '_$id';
+  }
+
   Future<SocialError?> report({required String who, required String reason, String place = '', String text = ''}) =>
       act('report/$who', () => _ignore(const {SocialProblem.clash}, () => _db.commit([
-            SocialWrite.create('reports/${uid}_${who}_$reason', {
+            SocialWrite.create('reports/${uid}_${who}_$reason${_postIn(place)}', {
               'by': uid,
               'who': who,
               'reason': reason,
@@ -276,6 +289,7 @@ mixin _People on _SocialCore {
         notifyListeners();
         final mine = await _db.get('private/$uid');
         if (mine != null) {
+          await _takeBackClaps();
           for (var round = 0; round < 20; round++) {
             final docs = await _db.query('links', where: [('users', 'ARRAY_CONTAINS', uid)], limit: 100);
             if (docs.isEmpty) break;
@@ -293,6 +307,7 @@ mixin _People on _SocialCore {
           for (final f in [...friends]) {
             await _sweepChat(f.link);
           }
+          await _ignore(_SocialCore._gone, () => _deletePosts(uid));
           _groupIds = [for (final g in (mine.data['groups'] as List?) ?? const []) '$g'];
           for (final g in [..._groupIds]) {
             await _leaveGroup(g);

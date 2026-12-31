@@ -12,10 +12,11 @@ flutter test test/split_test.dart # one file
 | Area | Files |
 |---|---|
 | Splits and today's pick | `split_test` |
+| Filter by part of a muscle | `part_filter_test` |
 | GPS runs | `run_tracker_test`, `activity_map_test` |
 | Intervals, training load, contrast | `training_form_test` |
 | Sleep, mood and coach | `wellness_test` |
-| Google Drive | `drive_backup_test` |
+| Google Drive, also in the setup | `drive_backup_test` |
 | Bugs fixed in 1.4.0 | `fixes_test` |
 | Past days, moved plans, calendar, warm-up, Strava file | `easy_logging_test` |
 | Updating the app | `app_updater_test` |

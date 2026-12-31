@@ -76,7 +76,7 @@ final everything = <String, Object?>{
   'flow': {'w': false, 'c': false, 'ws': 2, 'cs': 1, 'wa': true, 'ca': true, 'at': '2026-05-01T17:00:00.000'},
   'dark': false, 'theme': 'light', 'units': 'lb', 'lengthUnits': 'cm', 'language': 'en', 'rest': 75, 'miniRest': 25,
   'changeRest': 40, 'sideRest': 10, 'bg': 'grid', 'heatTone': 'green', 'exPins': ['EIeI8Vf'], 'bgDim': 0.4,
-  'homeLayout': kHomeLayout, 'bodyKnown': true, 'showFocus': false, 'showRecs': true, 'showWeek': true,
+  'homeLayout': kHomeLayout, 'bodyKnown': true, 'showFocus': false, 'showRecs': true, 'friendsCard': false, 'showWeek': true,
   'showRoutineRow': true, 'customGear': ['Sled'], 'levelHints': false, 'toastSound': false, 'restGlow': true,
   'festive': true, 'librePodsHrm': true, 'streakGoal': true, 'streakKind': 'days',
   'restPasses': [['2026-01-05T00:00:00.000', 2]], 'weekSeen': '2026-06-08', 'challenges': {'gold': ['2026-01']},

@@ -38,6 +38,7 @@ import '../widgets/year_card.dart';
 import 'history_screen.dart';
 import 'lifestyle_screen.dart' show LifeHomeCard;
 import 'routines_screen.dart';
+import 'social/social_home.dart';
 import 'social/social_parts.dart' show goFriends;
 
 class HomeScreen extends StatelessWidget {
@@ -169,6 +170,7 @@ class HomeScreen extends StatelessWidget {
     final routines = fit.routinesByLastDone;
     final recommended = fit.showRecommended ? fit.recommendedExercises(8) : const <Exercise>[];
     return {
+      'friends': [if (FriendsHomeCard.shown) const FriendsHomeCard()],
       'weekdays': [TourTarget('calendar', child: _cap(const HomeWeekCard(), 3, radius: 20))],
       'log': [
         const TourTarget(
@@ -232,7 +234,7 @@ class HomeScreen extends StatelessWidget {
         if (fit.cycleForMe) LogTile(PhosphorIconsRegular.circleDashed, t.cycTitle, fit.goCycle, look: LookIcons.cycle),
         if (!fit.knownUnderAge && !fit.lifeOnHome) LogTile(PhosphorIconsRegular.leaf, t.lifeTitle, fit.goLifestyle, look: LookIcons.leaf),
         if (fit.gamification) LogTile(PhosphorIconsRegular.flagBanner, t.challengesTitle, fit.goChallenges, look: LookIcons.target),
-        if (Social.instance.available) LogTile(PhosphorIconsRegular.usersThree, t.socFriends, goFriends, look: LookIcons.friends),
+        if (Social.instance.offered) LogTile(PhosphorIconsRegular.usersThree, t.socFriends, goFriends, look: LookIcons.friends),
         if (fit.routesOn) LogTile(PhosphorIconsRegular.mapTrifold, titleCase(t.routesBeta), fit.goRoutes, look: LookIcons.route),
         if (fit.recoveryOn) LogTile(PhosphorIconsRegular.thermometerSimple, titleCase(t.recoveryTitle), fit.goRecovery, look: LookIcons.recovery),
       ];
@@ -339,6 +341,7 @@ class HomeTop extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           if (yearPillYear() case final year?) ...[YearPill(year: year, tone: tone), const SizedBox(width: 8)],
+          const FriendsTopButton(),
           if (fit.shownStreak > 0 || fit.sessions.isNotEmpty) GroundButton(
             key: const ValueKey('streak-pill'),
             tone: tone,

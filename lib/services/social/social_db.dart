@@ -57,11 +57,13 @@ class SocialWrite {
   const SocialWrite.create(this.path, this.data, {this.stamps = const []})
       : mask = null,
         adds = const {},
+        joins = const {},
+        drops = const {},
         exists = false,
         gone = false;
 
   const SocialWrite.patch(this.path, this.data,
-      {this.stamps = const [], this.adds = const {}, List<String> clear = const []})
+      {this.stamps = const [], this.adds = const {}, List<String> clear = const [], this.joins = const {}, this.drops = const {}})
       : mask = clear,
         exists = true,
         gone = false;
@@ -71,6 +73,8 @@ class SocialWrite {
         mask = null,
         stamps = const [],
         adds = const {},
+        joins = const {},
+        drops = const {},
         exists = null,
         gone = true;
 
@@ -79,6 +83,8 @@ class SocialWrite {
   final List<String>? mask;
   final List<String> stamps;
   final Map<String, int> adds;
+  final Map<String, Object> joins;
+  final Map<String, Object> drops;
   final bool? exists;
   final bool gone;
 
@@ -91,10 +97,20 @@ class SocialWrite {
         'updateMask': {
           'fieldPaths': [...data.keys, ...mask!]
         },
-      if (stamps.isNotEmpty || adds.isNotEmpty)
+      if (stamps.isNotEmpty || adds.isNotEmpty || joins.isNotEmpty || drops.isNotEmpty)
         'updateTransforms': [
           for (final f in stamps) {'fieldPath': f, 'setToServerValue': 'REQUEST_TIME'},
           for (final e in adds.entries) {'fieldPath': e.key, 'increment': encodeValue(e.value)},
+          for (final e in joins.entries)
+            {
+              'fieldPath': e.key,
+              'appendMissingElements': {'values': [encodeValue(e.value)]}
+            },
+          for (final e in drops.entries)
+            {
+              'fieldPath': e.key,
+              'removeAllFromArray': {'values': [encodeValue(e.value)]}
+            },
         ],
       if (exists != null) 'currentDocument': {'exists': exists},
     };

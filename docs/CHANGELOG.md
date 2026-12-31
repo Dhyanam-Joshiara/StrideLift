@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.15.1
+
+The download called 1.15.0 held the old app by mistake, so phones updated and stayed on 1.14.1. This version is the real one: everything below under 1.15.0, and:
+
+1. **Quick picks add up.** Under "Change" on Home you can tick more than one, for example Chest and arms with Legs. "Clear" starts over.
+2. **Cardio in sight.** "Cardio and sports" stands right below the quick picks. "Cardio in the gym" opens treadmill, bike, rower and more.
+3. **Filter by part of a muscle.** In the exercise list tap Back, then Lower back, or Chest, then Upper chest: 24 parts in all. First come the exercises made for it, then those that train it too. The same filter is there when you build a workout or a routine.
+
+## 1.15.0
+
+**Friends**
+
+1. **Your week as a race.** You and your friends run side by side on a track: workouts, minutes, km or streak. Below it stands how far the next one is.
+2. **A feed for your friends.** After a workout or run, tap "Share with friends": your numbers, the muscles you worked, a few words and a photo if you like. Friends clap or write to you. Only accepted friends see it, and posts disappear after 30 days.
+3. **On Home, not hidden.** Friends has its own card in its own colour, and a button at the top with the number of new messages and requests. Not for you? Tap "Not now", or switch the card off in the settings of Home.
+4. **After a workout or run** you see where you stand this week.
+5. **A ready invitation.** Tap "Add a friend" and send it: the link to the app, what to do, and your code. Straight to WhatsApp, or with any other app.
+6. **Joining in two steps:** first a look at what it is, then your name, your colour and what others may see.
+7. **One tap to cheer** for every friend, and groups have the race too.
+
+**Backup**
+
+8. **Asked at the start.** The last step of the setup connects your Google account for the daily backup, or shows your saved copies when you had the app before. "Not now" is fine, the app works without an account.
+9. **Same Google account.** When you join Friends, the app can back up to the same account. Google asks once. The backup page offers that account first.
+
 ## 1.14.1
 
 1. **Joining Friends no longer waits forever.** If Google does not answer after you picked your account, the app uses a second way to sign in. If that fails too, the page says what went wrong.

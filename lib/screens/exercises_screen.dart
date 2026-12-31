@@ -17,6 +17,8 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/snow.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/part_filter.dart';
+import '../widgets/part_hints.dart' show partName;
 import '../widgets/body_map.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/exercise_media.dart';
@@ -40,6 +42,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
 
   static const _span = 110.0;
   static const _btn = 42.0;
+  static const _areas = 46.0;
 
   @override
   void initState() {
@@ -70,7 +73,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     final grown = (MediaQuery.textScalerOf(context).scale(10) / 10 - 1).clamp(0.0, 1.0);
     final searchTop = pad + 12 + 50 + 14 + grown * 70;
     final chipsTop = searchTop + 48 + 10;
-    final contentTop = chipsTop + 34 + 12;
+    final contentTop = chipsTop + 34 + 12 + _areas;
 
     return Stack(children: [
               if (DesktopScope.of(context) && list.isNotEmpty)
@@ -85,8 +88,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               itemBuilder: (context, i) {
                 if (list.isEmpty) return _empty(gc);
                 final ex = list[i];
-                final first = i == 0 || list[i - 1].primary != ex.primary;
-                final last = i == list.length - 1 || list[i + 1].primary != ex.primary;
+                final first = i == 0 || _group(list[i - 1]) != _group(ex);
+                final last = i == list.length - 1 || _group(list[i + 1]) != _group(ex);
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -95,11 +98,11 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(4, 0, 0, 8),
                         child: Row(children: [
-                          Text(muscleLabel(ex.primary).toUpperCase(),
-                              style: AppTheme.f(10.5,
-                                  weight: FontWeight.w700,
-                                  color: gc.textTertiary,
-                                  letterSpacing: 1.3)),
+                          Flexible(
+                            child: Text(_group(ex).toUpperCase(),
+                                style: AppTheme.f(10.5,
+                                    weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.3)),
+                          ),
                           const SizedBox(width: 7),
                           Text('${_groupSize(list, i)}',
                               style: AppTheme.f(10.5,
@@ -197,7 +200,11 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                     opacity: (1 - p * 1.6).clamp(0.0, 1.0),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: _quickChips(context, gc),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        _quickChips(context, gc),
+                        const SizedBox(height: 4),
+                        const AreaFilter(),
+                      ]),
                     ),
                   ),
                 ),
@@ -346,12 +353,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
       clipBehavior: Clip.none,
       child: Row(children: [
         pill(
-          fit.exZoneFilter != null
-              ? t.muscleGroupName(fit.exZoneFilter!)
-              : fit.exMuscleFilter != null
-                  ? muscleLabel(fit.exMuscleFilter!)
-                  : t.byZone,
-          zoneOn,
+          t.byZone,
+          false,
           () => showBodyZones(context),
         ),
         const SizedBox(width: 8),
@@ -429,9 +432,15 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     );
   }
 
+  static String _group(Exercise ex) {
+    final part = fit.exPartFilter;
+    if (part == null) return muscleLabel(ex.primary);
+    return fit.mainForPart(ex, part) ? partTitle(part) : t.alsoWorksMuscles(partName(part));
+  }
+
   static int _groupSize(List<Exercise> list, int from) {
     var n = 0;
-    while (from + n < list.length && list[from + n].primary == list[from].primary) {
+    while (from + n < list.length && _group(list[from + n]) == _group(list[from])) {
       n++;
     }
     return n;
@@ -443,9 +452,9 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
       final items = <Object>[];
       var i = 0;
       while (i < list.length) {
-        final m = list[i].primary;
+        final m = _group(list[i]);
         var j = i;
-        while (j < list.length && list[j].primary == m) {
+        while (j < list.length && _group(list[j]) == m) {
           j++;
         }
         items.add((m, j - i));
@@ -465,7 +474,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
             return Padding(
               padding: EdgeInsets.fromLTRB(4, k == 0 ? 2 : 22, 0, 8),
               child: Row(children: [
-                Text(muscleLabel(it.$1).toUpperCase(),
+                Text(it.$1.toUpperCase(),
                     style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.3)),
                 const SizedBox(width: 7),
                 Text('${it.$2}',

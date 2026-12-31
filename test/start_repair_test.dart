@@ -184,6 +184,11 @@ void main() {
           tester.getSemantics(find.widgetWithText(PickChip, t.equipPullUpBar)), isSemantics(isSelected: true, isButton: true));
       next().onTap!();
       await settle(tester);
+      expect(fit.onboarded, isFalse);
+      expect(find.text(t.onbSafeTitle), findsOneWidget);
+      await tester.tap(find.text(t.partNotNow));
+      await settle(tester);
+      expect(fit.onboarded, isTrue);
       expect(fit.hasWeeklyGoal, isFalse);
       expect(fit.activePlace!.equipment, {'Bodyweight'});
       expect(fit.activePlace!.fixtures, {kPullUpBar});

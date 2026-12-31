@@ -11,19 +11,24 @@ import '../local_store.dart';
 import 'social_auth.dart';
 import 'social_db.dart';
 import 'social_error.dart';
+import 'post_photo.dart';
 import 'social_models.dart';
+import 'social_post.dart';
 import 'social_stats.dart';
 
 export 'social_error.dart';
+export 'post_photo.dart' show PostPhoto, PhotoShelf, shrinkPhoto;
 export 'social_models.dart';
+export 'social_post.dart';
 
 part 'social_chat.dart';
+part 'social_feed.dart';
 part 'social_groups.dart';
 part 'social_people.dart';
 
 const kSocialShares = ['workouts', 'minutes', 'km', 'streak', 'medals'];
 
-class Social extends _SocialCore with _People, _Groups, _Chats {
+class Social extends _SocialCore with _People, _Groups, _Chats, _Feed {
   Social._() : super(project: kSocialProject, apiKey: kSocialApiKey, webClient: kSocialWebClient, chat: kSocialChat);
 
   @visibleForTesting
@@ -100,6 +105,7 @@ abstract class _SocialCore extends ChangeNotifier {
   SocialError? problem;
   bool loading = false;
   bool removedElsewhere = false;
+  bool backupHidden = false;
 
   List<String> _groupIds = [];
   final Map<String, ({int n, DateTime? at})> _seen = {};
@@ -119,6 +125,10 @@ abstract class _SocialCore extends ChangeNotifier {
   String get uid => _auth.uid;
 
   bool get active => joined && !leaving && _auth.signedIn;
+
+  bool get offered => available && (fit.lacks('age') || fit.profile.age >= kSocialAge);
+
+  Future<String> googleEmail() async => active ? _auth.email() : '';
 
   bool get needsSignIn => joined && !_auth.signedIn;
 
@@ -146,11 +156,13 @@ abstract class _SocialCore extends ChangeNotifier {
         ..refresh = '${j['key'] ?? ''}';
       joined = j['on'] == true;
       leaving = j['leaving'] == true;
+      backupHidden = j['noBackup'] == true;
       name = '${j['name'] ?? ''}';
       color = (j['color'] as num?)?.toInt() ?? 0;
       code = '${j['code'] ?? ''}';
       _groupIds = [for (final g in (j['groups'] as List?) ?? const []) '$g'];
       shared = {for (final s in (j['shared'] as List?) ?? kSocialShares) '$s'};
+      _seenText = '${j['feedSeen'] ?? ''}';
       board = SocialMetric.values.where((m) => m.name == j['board']).firstOrNull ?? SocialMetric.workouts;
       _sentCards.addAll({for (final e in ((j['cards'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'});
       for (final e in ((j['seen'] as Map?) ?? const {}).entries) {
@@ -165,6 +177,7 @@ abstract class _SocialCore extends ChangeNotifier {
       final j = jsonDecode(Store.instance.note(_cacheNote) ?? '{}') as Map;
       friends = [for (final f in (j['friends'] as List?) ?? const []) Friend.fromJson(f as Map)];
       groups = [for (final g in (j['groups'] as List?) ?? const []) SocialGroup.fromJson(g as Map)];
+      _loadFeed(j['feed'] as List? ?? const []);
       blocked = [
         for (final b in (j['blocked'] as List?) ?? const []) (uid: '${(b as Map)['uid']}', name: '${b['name']}')
       ];
@@ -181,6 +194,7 @@ abstract class _SocialCore extends ChangeNotifier {
           'key': _auth.refresh,
           'on': joined,
           'leaving': leaving,
+          if (backupHidden) 'noBackup': true,
           'name': name,
           'color': color,
           'code': code,
@@ -188,11 +202,20 @@ abstract class _SocialCore extends ChangeNotifier {
           'shared': [...shared],
           'board': board.name,
           'cards': _sentCards,
+          'feedSeen': ?_seenText,
           'seen': {
             for (final e in _seen.entries) e.key: {'n': e.value.n, 'at': ?e.value.at?.toIso8601String()}
           },
         }));
   }
+
+  String? get _seenText;
+
+  set _seenText(String? text);
+
+  List<Object?> _feedJson();
+
+  void _loadFeed(List list);
 
   void _saveLists() {
     Store.instance.setNote(
@@ -200,6 +223,7 @@ abstract class _SocialCore extends ChangeNotifier {
         jsonEncode({
           'friends': [for (final f in friends) f.toJson()],
           'groups': [for (final g in groups) g.toJson()],
+          'feed': _feedJson(),
           'blocked': [
             for (final b in blocked) {'uid': b.uid, 'name': b.name}
           ],
@@ -294,7 +318,26 @@ abstract class _SocialCore extends ChangeNotifier {
         final c = SocialCard.read(card.data);
         name = c.name;
         color = c.color;
-        if (!joined) shared = {for (final s in kSocialShares) if (card.data[s] != null) s};
+        if (!joined) {
+          final before = {for (final s in kSocialShares) if (card.data[s] != null) s};
+          shared = before.intersection(share);
+          final label = tidyName(wanted);
+          final other = label.isNotEmpty && (label != name || tone != color);
+          if (other) {
+            name = label;
+            color = tone;
+          }
+          if (other || shared.length < before.length) {
+            final now = {'name': name, 'color': color, ...weekStats(source, _today(), shared)};
+            await _named(
+                'profile',
+                () => _db.commit([
+                      SocialWrite.patch('users/$uid', now,
+                          stamps: const ['updated'], clear: [for (final k in kSocialShares) if (!now.containsKey(k)) k]),
+                      if (other) SocialWrite.patch('codes/$code', {'name': name, 'color': color}),
+                    ]));
+          }
+        }
       }
       _seenBaseline = !joined;
     } else {
@@ -461,6 +504,12 @@ abstract class _SocialCore extends ChangeNotifier {
         _save();
       });
 
+  void hideBackup() {
+    backupHidden = true;
+    _save();
+    notifyListeners();
+  }
+
   void setBoard(SocialMetric m) {
     board = m;
     _save();
@@ -480,6 +529,10 @@ abstract class _SocialCore extends ChangeNotifier {
 
   void _forgetChats();
 
+  void _forgetFeed();
+
+  int get newPosts;
+
   void forget() {
     if (!joined && _auth.uid.isEmpty) return;
     _clear();
@@ -489,9 +542,11 @@ abstract class _SocialCore extends ChangeNotifier {
     _uploadTimer?.cancel();
     _uploadTimer = null;
     _forgetChats();
+    _forgetFeed();
     _auth.forget();
     joined = false;
     leaving = false;
+    backupHidden = false;
     name = '';
     color = 0;
     code = '';

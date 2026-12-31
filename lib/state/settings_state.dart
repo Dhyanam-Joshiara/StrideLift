@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'log', 'cycle', 'coach', 'steps', 'week', 'routines', 'recommended', 'folders'];
+const List<String> kHomeBlocks = ['weekdays', 'friends', 'log', 'cycle', 'coach', 'steps', 'week', 'routines', 'recommended', 'folders'];
 const int kHomeLayout = 2;
 
 mixin SettingsState on FitCore, ToolsState, LibraryState, BarState {
@@ -38,6 +38,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState, BarState {
   double bgDim = 0.55;
   bool showFocus = true;
   bool showRecommended = false;
+  bool friendsCard = true;
   bool showWeekStats = false;
   bool showRoutineRow = false;
   List<String> homeOrder = List.of(kHomeBlocks);
@@ -833,6 +834,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState, BarState {
 
   void toggleRecommended() {
     showRecommended = !showRecommended;
+    _persist();
+    notifyListeners();
+  }
+
+  void toggleFriendsCard() {
+    friendsCard = !friendsCard;
     _persist();
     notifyListeners();
   }

@@ -40,7 +40,7 @@ String? sectionOfRoute(String route) => switch (route) {
       _ => null,
     };
 
-const kVersionsWithoutTips = <String>{'1.6.1', '1.14.1'};
+const kVersionsWithoutTips = <String>{'1.6.1', '1.14.1', '1.15.1'};
 
 final List<Tip> kTips = [
   Tip('calendar',
@@ -507,6 +507,14 @@ final List<Tip> kTips = [
       title: () => t.tipMapTitle,
       body: () => t.tipMapBody,
       route: 'preferences/training'),
+  Tip('friends-race',
+      since: '1.15.0',
+      kind: TipKind.fresh,
+      topic: TipTopic.more,
+      icon: PhosphorIconsRegular.flagCheckered,
+      title: () => t.tipRaceTitle,
+      body: () => t.tipRaceBody,
+      route: 'friends'),
   Tip('friends',
       since: '1.14.0',
       kind: TipKind.fresh,

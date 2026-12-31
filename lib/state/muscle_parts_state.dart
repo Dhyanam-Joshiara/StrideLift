@@ -113,6 +113,7 @@ mixin MusclePartsState on FitCore, StatsState {
     return _shares['${e.id}|${e.name}|${e.primary}|$own|${targets.join(',')}'] ??= partShares(e, targets: targets, own: own);
   }
 
+  @override
   PartShares shownShares(Exercise e) {
     final shares = sharesOf(e);
     if (shares.isEmpty || shares.values.any((v) => v >= kMainShare)) return shares;

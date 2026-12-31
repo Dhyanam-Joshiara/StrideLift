@@ -2526,7 +2526,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get fullyOfflineWhy =>
-      'No account needed. Your data stays on this phone and in your own backups. Only if you join Friends, the numbers you choose and your messages go online.';
+      'No account needed. Your data stays on this phone and in your own backups. Only if you join Friends, the numbers you choose, your messages and your posts go online.';
 
   @override
   String get yoursToTake => 'Je gegevens zijn van jou';
@@ -5328,6 +5328,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get cardioFocus => 'Cardio';
+
+  @override
+  String get cardioPickHint => 'Tap what you want to do today, one or more.';
 
   @override
   String get cardioFocusHint => 'Hardlopen, fietsen, roeien of touwtjespringen, op afstand en tijd';
@@ -21202,6 +21205,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pickMoreSports => 'More sports';
 
   @override
+  String get pickGymCardio => 'Cardio in the gym';
+
+  @override
+  String get pickGymCardioHint => 'Treadmill, bike or rower, by distance and time';
+
+  @override
   String get pickOwnExercises => 'Pick exercises myself';
 
   @override
@@ -21579,6 +21588,265 @@ class AppLocalizationsNl extends AppLocalizations {
       'Compare weeks, cheer each other on and chat. It is optional. Only friends you accept and members of groups you join can see your numbers.';
 
   @override
+  String get socRaceTitle => 'This week with friends';
+
+  @override
+  String socPlace(String place, int n) {
+    return '$place of $n';
+  }
+
+  @override
+  String get socHookAlone => 'The next lane is free. Who do you train with?';
+
+  @override
+  String get socHookFresh => 'A new week. Everybody is at the start.';
+
+  @override
+  String get socHookLead => 'You are in front.';
+
+  @override
+  String socHookTie(String name) {
+    return 'Side by side with $name.';
+  }
+
+  @override
+  String socHookGap(String gap, String name) {
+    return '$gap behind $name.';
+  }
+
+  @override
+  String get socHookOnly => 'Nobody else shares this number.';
+
+  @override
+  String get socHookHidden => 'You do not share this number.';
+
+  @override
+  String get socPromoBody => 'See each other\'s week, share workouts and cheer.';
+
+  @override
+  String get socStart => 'Get started';
+
+  @override
+  String get socExample => 'Example';
+
+  @override
+  String get socLaneFree => 'Free lane';
+
+  @override
+  String get socInviteOne => 'Invite a friend';
+
+  @override
+  String socWantsYou(String name) {
+    return '$name wants to be friends';
+  }
+
+  @override
+  String socWantMany(int n) {
+    return '$n people want to be friends';
+  }
+
+  @override
+  String get socPointWeek => 'One track for your week';
+
+  @override
+  String get socPointWeekBody => 'Workouts, minutes, km and streak, from Monday to Sunday.';
+
+  @override
+  String get socPointTalk => 'Share and cheer';
+
+  @override
+  String get socPointTalkBody => 'Post a workout, a run or a photo. Friends clap, cheer and chat.';
+
+  @override
+  String get socPointGroup => 'Groups and challenges';
+
+  @override
+  String get socPointGroupBody => 'Reach 20 km each, or see who does the most.';
+
+  @override
+  String get socPointOwn => 'You decide what they see';
+
+  @override
+  String get socPointOwnBody => 'Weight, food, sleep, mood and places are never shared.';
+
+  @override
+  String get socJoinGo => 'Join';
+
+  @override
+  String get socNeedName => 'Type a name to continue.';
+
+  @override
+  String get socNeedTicks => 'Tick both boxes to continue.';
+
+  @override
+  String socCheerTap(String name) {
+    return 'One tap sends it to $name.';
+  }
+
+  @override
+  String socAfterLine(String workouts) {
+    return '$workouts this week. Well done.';
+  }
+
+  @override
+  String socNews(int n) {
+    return '$n new';
+  }
+
+  @override
+  String get socTabFeed => 'Feed';
+
+  @override
+  String get socTabPeople => 'Friends and groups';
+
+  @override
+  String get socPostGoNew => 'New post';
+
+  @override
+  String get socPostTitle => 'New post';
+
+  @override
+  String socPostWho(int days) {
+    return 'Only your friends see it, for $days days.';
+  }
+
+  @override
+  String get socPostOnlyText => 'Just words or a photo';
+
+  @override
+  String get socPostHint => 'How was it?';
+
+  @override
+  String get socPostHintNote => 'What is on your mind?';
+
+  @override
+  String get socPostGo => 'Post';
+
+  @override
+  String get socPosted => 'Shared with your friends';
+
+  @override
+  String socPostReply(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String socClapToo(int n) {
+    return 'Clap, $n so far';
+  }
+
+  @override
+  String get socPostDelete => 'Delete post';
+
+  @override
+  String get socPostDeleteBody => 'It disappears for everyone, with its photo and claps.';
+
+  @override
+  String get socPhoto => 'Photo';
+
+  @override
+  String get socPhotoAdd => 'Add a photo';
+
+  @override
+  String get socPhotoReading => 'Preparing the photo';
+
+  @override
+  String get socPhotoRemove => 'Remove photo';
+
+  @override
+  String get socPhotoRetry => 'Photo not loaded. Try again';
+
+  @override
+  String get socClap => 'Clap';
+
+  @override
+  String socClaps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n claps', one: '1 clap');
+    return '$_temp0';
+  }
+
+  @override
+  String get socClapsNone => 'No claps yet';
+
+  @override
+  String get socFeedEmpty => 'Nothing here yet';
+
+  @override
+  String get socFeedEmptyBody => 'Share your last workout or a photo. It shows up for all your friends.';
+
+  @override
+  String get socFeedEnd => 'Posts stay for 30 days.';
+
+  @override
+  String socYesterday(String time) {
+    return 'Yesterday, $time';
+  }
+
+  @override
+  String socPostedRun(String name) {
+    return '$name shared a run';
+  }
+
+  @override
+  String socPostedWorkout(String name) {
+    return '$name shared a workout';
+  }
+
+  @override
+  String socPostedNote(String name) {
+    return '$name shared something';
+  }
+
+  @override
+  String get socShareWorkout => 'Share with friends';
+
+  @override
+  String get socRunner => 'Choose your runner';
+
+  @override
+  String get socBackupToo => 'Back up to this Google account too';
+
+  @override
+  String get socBackupTooHint =>
+      'A private copy of everything, photos too, in your own Google Drive every day. Friends never see it. Google asks you first.';
+
+  @override
+  String get socBackupNo => 'Backup stays off. You can switch it on in Friends settings.';
+
+  @override
+  String socBackupNow(String email) {
+    return 'Your backup goes to $email.';
+  }
+
+  @override
+  String get socBackupRow => 'Back up to the same Google account';
+
+  @override
+  String get socBackupShort => 'A private copy every day, photos too. Friends never see it.';
+
+  @override
+  String get socBackupHide => 'Hide this';
+
+  @override
+  String socStreakOf(String days) {
+    return '$days in a row';
+  }
+
+  @override
+  String get socYourFriends => 'Your friends';
+
+  @override
+  String get socHidden => 'You find Friends under More, and at the top of this page.';
+
+  @override
+  String driveConnectAs(String email) {
+    return 'Connect $email';
+  }
+
+  @override
+  String get driveOther => 'Use another account';
+
+  @override
   String get socSharedTitle => 'Friends can see';
 
   @override
@@ -21589,7 +21857,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get socNeverTitle => 'Never shared';
 
   @override
-  String get socNeverBody => 'Weight, food, sleep, mood, location, routes, photos and your email.';
+  String get socNeverBody =>
+      'Weight, food, sleep, mood, location, routes and your email. A photo only when you post one yourself.';
 
   @override
   String get socWhereBody =>
@@ -21703,16 +21972,74 @@ class AppLocalizationsNl extends AppLocalizations {
   String get socCopied => 'Code copied';
 
   @override
+  String get socMessageReady => 'Your message is ready';
+
+  @override
+  String get socSendWhatsapp => 'Send on WhatsApp';
+
+  @override
+  String get socSendInvite => 'Send the invitation';
+
+  @override
+  String get socOtherApps => 'Other apps';
+
+  @override
+  String get socCopyMessage => 'Copy message';
+
+  @override
+  String get socMessageCopied => 'Message copied';
+
+  @override
+  String get onbSafeTitle => 'Keep your training safe';
+
+  @override
+  String get onbSafeWhy =>
+      'If you lose this phone, a copy in your own Google Drive brings everything back on the next one. Only you can open it.';
+
+  @override
+  String get onbSafePoint1 => 'Private: in a hidden folder that only this app can open';
+
+  @override
+  String get onbSafePoint2 => 'Complete: workouts, runs, food, sleep and photos';
+
+  @override
+  String get onbSafePoint3 => 'Friends is separate. You join it when you like';
+
+  @override
+  String get onbSafeGo => 'Back up with Google';
+
+  @override
+  String get onbSafeOn => 'Backup is on';
+
+  @override
+  String get onbSafeOnWhy => 'StrideLift saves a private copy every day.';
+
+  @override
+  String get onbSafeFound => 'You have saved copies. Bring one back?';
+
+  @override
+  String get onbSafeSee => 'See my copies';
+
+  @override
+  String get onbSafeNo => 'Backup stays off for now. You can switch it on in Settings at any time.';
+
+  @override
+  String get socGotCode => 'Got a code from a friend?';
+
+  @override
+  String get socBackupOff => 'Not connected';
+
+  @override
   String get socShare => 'Share';
 
   @override
   String socInvite(String code, String url) {
-    return 'Train with me on StrideLift. Open Friends in the app, tap Add a friend and type my code $code. Get the app: $url';
+    return 'Let\'s train together on StrideLift and see who is ahead this week.\n\n1. Get the free Android app here: $url\n2. Tap Friends at the top of Home and join\n3. Tap Add a friend and type my code: $code';
   }
 
   @override
   String socGroupInvite(String group, String code, String url) {
-    return 'Join my group $group on StrideLift. Open Friends in the app, tap Join with a code and type $code. Get the app: $url';
+    return 'Join our group $group on StrideLift. We train together and share one track.\n\n1. Get the free Android app here: $url\n2. Tap Friends at the top of Home and join\n3. Tap Join with a code and type: $code';
   }
 
   @override
@@ -22058,7 +22385,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get socSignOut => 'Sign out';
 
   @override
-  String get socSignOutBody => 'Your friends stay. Sign in again to come back.';
+  String get socSignOutBody =>
+      'Your friends stay. Sign in again to come back. Google Drive backup is not changed.';
 
   @override
   String get socDelete => 'Delete my account';
@@ -25260,6 +25588,13 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get tipFriendsBody =>
       'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.';
+
+  @override
+  String get tipRaceTitle => 'Your week as a race';
+
+  @override
+  String get tipRaceBody =>
+      'Friends has its own place on Home. Share a workout or a photo, clap for others, and send a ready invitation on WhatsApp.';
 
   @override
   String get tipColoursTitle => 'Yellow works most, blue helps';

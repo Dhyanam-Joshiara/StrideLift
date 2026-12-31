@@ -37,6 +37,10 @@ String musclesTitle(List<String> muscles) {
     final extra = muscles.where((m) => !e.value.contains(m)).toList();
     if (extra.length <= 2 && e.value.every(muscles.contains)) return [muscleSetName(e.key), ...extra.map(t.muscle)].join(' + ');
   }
+  final groups = muscleGroupsOf(muscles.toSet());
+  if (groups.length == 2 && {for (final g in groups) ...kMuscleSets[g]!}.length == muscles.toSet().length) {
+    return [for (final id in kMuscleSets.keys) if (groups.contains(id)) muscleSetName(id)].join(' + ');
+  }
   final names = muscles.map(t.muscle).toList();
   return names.length <= 2 ? names.join(' + ') : t.splitMore(names.take(2).join(', '), names.length - 2);
 }

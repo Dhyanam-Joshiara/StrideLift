@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/services/auto_backup.dart';
 import 'package:gymmane/services/backup_zip.dart';
+import 'package:gymmane/l10n/l10n.dart';
+import 'package:gymmane/screens/onboarding_screen.dart';
 import 'package:gymmane/services/drive_backup.dart';
 import 'package:gymmane/services/drive_client.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -13,6 +15,7 @@ import 'package:gymmane/services/media_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/drive_backup_sheet.dart';
+import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -21,9 +24,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 class _Keys implements DriveKeys {
   String? next = 'k1';
   final dropped = <String>[];
+  final asked = <(bool, String?)>[];
 
   @override
-  Future<String?> token({required bool ask, String? email}) async => next;
+  Future<String?> token({required bool ask, String? email}) async {
+    asked.add((ask, email));
+    return next;
+  }
 
   @override
   Future<void> drop(String token) async {
@@ -126,6 +133,62 @@ void main() {
     expect((b.connected, b.email), (true, 'me@example.com'));
     final again = make()..load();
     expect((again.connected, again.email, again.daily), (true, 'me@example.com', true));
+  });
+
+  test('the account of Friends is asked for, and kept for every later copy', () async {
+    final own = DriveBackup.withKeys(keys);
+    own.client = DriveClient(
+        token: () => keys.token(ask: false, email: own.email.isEmpty ? null : own.email),
+        dropToken: keys.drop,
+        client: MockClient(drive.call));
+    expect(await own.connect(account: 'asha@example.com'), isTrue);
+    expect(keys.asked.first, (true, 'asha@example.com'));
+    expect(keys.asked.skip(1), everyElement((false, 'asha@example.com')));
+  });
+
+  testWidgets('the first start asks for the Google account last, and "no" is fine', (tester) async {
+    tester.view.physicalSize = const Size(640, 1280);
+    tester.view.devicePixelRatio = 2;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    final before = DriveBackup.instance;
+    addTearDown(() => DriveBackup.instance = before);
+    DriveBackup.instance = b;
+    fit.onboarded = false;
+    Store.instance.setNote('onboarding', jsonEncode({'at': 8, 'name': 'Asha'}));
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const OnboardingScreen()));
+    Future<void> settle() async {
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
+
+    await settle();
+    expect(find.text(t.onbSafeTitle), findsOneWidget);
+    keys.next = null;
+    await tester.runAsync(() async {
+      await tester.tap(find.text(t.onbSafeGo));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    await settle();
+    expect((b.connected, fit.onboarded), (false, false));
+    expect(find.text(t.onbSafeGo), findsOneWidget);
+    keys.next = 'k1';
+    await tester.runAsync(() async {
+      await tester.tap(find.text(t.onbSafeGo));
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await settle();
+    expect(b.connected, isTrue);
+    expect(find.text(t.onbSafeOn), findsOneWidget);
+    expect(find.text(b.email), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byType(GoButton).last);
+    await settle();
+    expect((fit.onboarded, fit.profile.name), (true, 'Asha'));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 10));
   });
 
   test('saying no to Google leaves it disconnected', () async {

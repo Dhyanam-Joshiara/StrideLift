@@ -78,7 +78,7 @@ Screenshots show made-up sample data.
 - Share a card of your workout to Instagram, WhatsApp, Snapchat or Reddit
 
 ### Together
-- **[Friends](#friends-groups-and-chat):** one leaderboard for your week, cheers, chat and groups with challenges. Optional
+- **[Friends](#friends-groups-and-chat):** your week as a race, a feed for workouts and photos, claps, chat and groups with challenges. Optional
 
 ### Medals
 - About 100 medals across training, running, sports, food, sleep, mind, recovery and more
@@ -94,7 +94,7 @@ Screenshots show made-up sample data.
 |---|---|
 | Free | No price, no subscription |
 | No ads | No ads and no analytics |
-| No account needed | Open it and start |
+| No account needed | Open it and start. A Google account is only for the backup and Friends, if you want them |
 | Your data is yours | Stored on your phone, with [automatic backups](docs/BACKUPS.md) that stay when you remove the app |
 | Open source | Read and change the code under GPL-3.0 |
 
@@ -114,7 +114,7 @@ The download is the newest published release. If something on this page is missi
 
 **Is it really free?** Yes. There is nothing to buy.
 
-**Is my data private?** Your logs stay on your phone, and you need no account. Only if you join Friends, your name, the numbers you choose and your messages are stored online. The app uses the internet to ask GitHub for a newer version (you can switch this off), to look up a barcode you scan at [Open Food Facts](https://world.openfoodfacts.org) (it asks first, and sends only the number of the barcode), to load the [street map](docs/MAPS.md) behind a run (it asks first), and for Google Drive backup if you turn it on, which goes to your own Drive. If backup is on in your phone's settings, Android also keeps one small encrypted copy, without photos, in your own Google account. You can switch backups off in the app. [Everything about backups](docs/BACKUPS.md).
+**Is my data private?** Your logs stay on your phone, and you need no account. Only if you join Friends, your name, the numbers you choose, your messages and your posts are stored online. The app uses the internet to ask GitHub for a newer version (you can switch this off), to look up a barcode you scan at [Open Food Facts](https://world.openfoodfacts.org) (it asks first, and sends only the number of the barcode), to load the [street map](docs/MAPS.md) behind a run (it asks first), and for Google Drive backup if you turn it on, which goes to your own Drive. If backup is on in your phone's settings, Android also keeps one small encrypted copy, without photos, in your own Google account. You can switch backups off in the app. [Everything about backups](docs/BACKUPS.md).
 
 **What if I remove the app?** Copies stay in the folder Documents, StrideLift. After installing again, the first page helps you bring your data back.
 
@@ -128,7 +128,7 @@ The download is the newest published release. If something on this page is missi
 
 ## Friends, groups and chat
 
-Optional, from version 1.14.0, for people from 16 years. Join with Google and swap codes with a friend. You see each other's week on a leaderboard, can cheer, chat, and start groups with challenges. Your name and the numbers you leave on are stored online with Google Firebase, and so are your messages. Weight, food, sleep, mood, routes and photos are never shared. You can delete the account at any time in Friends settings.
+Optional, from version 1.14.0, for people from 16 years. Join with Google and swap codes with a friend. You see each other's week as a race, share workouts, runs and photos in a feed, clap, chat, and start groups with challenges. Your name and the numbers you leave on are stored online with Google Firebase, and so are your messages and posts. Only accepted friends see a post, and it goes away after 30 days. Weight, food, sleep, mood and routes are never shared, photos only when you post one. You can delete the account at any time in Friends settings.
 
 ## Ideas for later
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -14,6 +15,7 @@ import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/place.dart';
 import '../services/drive_backup.dart';
+import '../services/drive_client.dart' show DriveProblem;
 import '../services/device_kind.dart';
 import '../services/guide.dart';
 import '../services/local_store.dart';
@@ -26,6 +28,7 @@ import '../widgets/body_rulers.dart';
 import '../widgets/body_map.dart';
 import '../widgets/entrance.dart';
 import '../widgets/keyboard_guard.dart';
+import '../widgets/liquid_notch.dart';
 import '../widgets/look/look_icon.dart';
 import '../widgets/look/look_kit.dart';
 import '../widgets/more_below.dart';
@@ -59,7 +62,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _goalLater = false;
 
   int get _index => _at.value;
-  int get _last => _slow ? 8 : 7;
+  final bool _safe = DriveBackup.instance.supported;
+
+  int get _last => 7 + (_slow ? 1 : 0) + (_safe ? 1 : 0);
+
+  bool get _onSafe => _safe && _index == _last;
   final Map<String, Set<String>> _places = {};
   final _frames = <FrameTiming>[];
   bool _slow = false;
@@ -308,13 +315,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   _goalStep(gc),
                   if (_slow) _speedStep(gc),
                   _placeStep(gc),
+                  if (_safe) _safeStep(gc),
                 ])
                   RepaintBoundary(child: page),
               ],
             ),
           ),
         ),
-        ValueListenableBuilder<int>(valueListenable: _at, builder: (_, _, _) => _bottomBar(gc)),
+        ListenableBuilder(listenable: Listenable.merge([_at, DriveBackup.instance]), builder: (_, _) => _bottomBar(gc)),
       ],
     );
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -375,6 +383,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _bottomBar(GymColors gc) {
     final waiting = _index == _goalPage && !fit.hasWeeklyGoal && !_goalLater;
     if (_index == 0 && !_wide) return _firstBar(gc);
+    if (_onSafe && !DriveBackup.instance.connected) return _safeBar(gc);
     final next = GoButton(
       label: _index == 0
           ? sentenceCase(t.welcomeStart)
@@ -552,6 +561,87 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       },
     );
   }
+
+  Future<void> _connect() async {
+    final drive = DriveBackup.instance;
+    if (drive.busy) return;
+    final ok = await drive.connect();
+    if (!mounted || ok) return;
+    final bad = drive.problem;
+    final refused = bad == null || bad.problem == DriveProblem.signedOut;
+    unawaited(showNotchToast(context, refused ? t.onbSafeNo : driveProblemText(bad),
+        icon: refused ? PhosphorIconsRegular.info : PhosphorIconsFill.warningCircle,
+        accent: refused ? context.gc.accent : context.gc.danger));
+  }
+
+  Widget _safeBar(GymColors gc) => Padding(
+        padding: _wide ? const EdgeInsets.fromLTRB(44, 8, 44, 24) : const EdgeInsets.fromLTRB(20, 8, 20, 6),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          DriveBackup.instance.busy
+              ? SizedBox(
+                  height: 56,
+                  child: Center(
+                      child: SizedBox.square(
+                          dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.4, color: gc.ember))))
+              : GoButton(label: t.onbSafeGo, icon: PhosphorIconsBold.googleLogo, onTap: () => unawaited(_connect())),
+          Wrap(alignment: WrapAlignment.spaceBetween, children: [
+            LinkButton(sentenceCase(t.back), size: 15, color: gc.textSecondary, onTap: () => _go(_index - 1)),
+            LinkButton(t.partNotNow, size: 15, onTap: _finish),
+          ]),
+        ]),
+      );
+
+  Widget _safeStep(GymColors gc) => ListenableBuilder(
+        listenable: DriveBackup.instance,
+        builder: (context, _) {
+          final drive = DriveBackup.instance;
+          final on = drive.connected;
+          return _step(
+            gc,
+            step: _last,
+            title: on ? t.onbSafeOn : t.onbSafeTitle,
+            why: on ? t.onbSafeOnWhy : t.onbSafeWhy,
+            decorative: true,
+            hero: (h) => Container(
+              width: math.min(h, 150),
+              height: math.min(h, 150),
+              decoration: const BoxDecoration(color: kTrack, shape: BoxShape.circle),
+              child: Icon(on ? PhosphorIconsFill.cloudCheck : PhosphorIconsFill.cloudArrowUp,
+                  size: math.min(h, 150) * 0.5, color: kBib),
+            ),
+            child: on
+                ? _group(gc, [
+                    if (drive.email.isNotEmpty) _safeLine(gc, PhosphorIconsRegular.googleLogo, drive.email),
+                    if ((drive.files ?? const []).isNotEmpty) ...[
+                      _safeLine(gc, PhosphorIconsRegular.clockCounterClockwise, t.onbSafeFound),
+                      Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: LinkButton(t.onbSafeSee, size: 15, onTap: () => showDriveBackupSheet(context)),
+                          )),
+                    ],
+                  ])
+                : _group(gc, [
+                    for (final (icon, line) in [
+                      (PhosphorIconsRegular.lockSimple, t.onbSafePoint1),
+                      (PhosphorIconsRegular.image, t.onbSafePoint2),
+                      (PhosphorIconsRegular.usersThree, t.onbSafePoint3),
+                    ])
+                      _safeLine(gc, icon, line),
+                  ]),
+          );
+        },
+      );
+
+  Widget _safeLine(GymColors gc, IconData icon, String text) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        child: Row(children: [
+          _rowIcon(gc, icon, color: gc.accent),
+          Expanded(
+              child: Text(text, style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text, height: 1.35))),
+        ]),
+      );
 
   Widget _firstBar(GymColors gc) => Padding(
         padding: EdgeInsets.fromLTRB(lookSide(context), 6, lookSide(context), 6),
@@ -1238,7 +1328,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _placeStep(GymColors gc) {
     return _step(
       gc,
-      step: _last,
+      step: _safe ? _last - 1 : _last,
       decorative: true,
       title: t.onbPlaceTitle,
       why: t.onbPlaceWhy,
