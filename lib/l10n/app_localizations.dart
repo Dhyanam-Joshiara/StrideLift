@@ -36509,7 +36509,7 @@ abstract class AppLocalizations {
   /// No description provided for @socPointGroupBody.
   ///
   /// In en, this message translates to:
-  /// **'Reach 20 km together, or see who does the most.'**
+  /// **'Reach 20 km each, or see who does the most.'**
   String get socPointGroupBody;
 
   /// No description provided for @socPointOwn.
@@ -36527,8 +36527,38 @@ abstract class AppLocalizations {
   /// No description provided for @socJoinGo.
   ///
   /// In en, this message translates to:
-  /// **'Join with Google'**
+  /// **'Join'**
   String get socJoinGo;
+
+  /// No description provided for @socNeedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a name to continue.'**
+  String get socNeedName;
+
+  /// No description provided for @socNeedTicks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick both boxes to continue.'**
+  String get socNeedTicks;
+
+  /// No description provided for @socCheerTap.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap sends it to {name}.'**
+  String socCheerTap(String name);
+
+  /// No description provided for @socAfterLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{workouts} this week. Well done.'**
+  String socAfterLine(String workouts);
+
+  /// No description provided for @socNews.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} new'**
+  String socNews(int n);
 
   /// No description provided for @socRunner.
   ///
@@ -36545,14 +36575,32 @@ abstract class AppLocalizations {
   /// No description provided for @socBackupTooHint.
   ///
   /// In en, this message translates to:
-  /// **'Every day, to your own Google Drive. Google asks you once.'**
+  /// **'A private copy of everything, photos too, in your own Google Drive every day. Friends never see it. Google asks you first.'**
   String get socBackupTooHint;
+
+  /// No description provided for @socBackupNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup stays off. You can switch it on in Friends settings.'**
+  String get socBackupNo;
+
+  /// No description provided for @socBackupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your backup goes to {email}.'**
+  String socBackupNow(String email);
 
   /// No description provided for @socBackupRow.
   ///
   /// In en, this message translates to:
   /// **'Back up to the same Google account'**
   String get socBackupRow;
+
+  /// No description provided for @socBackupShort.
+  ///
+  /// In en, this message translates to:
+  /// **'A private copy every day, photos too. Friends never see it.'**
+  String get socBackupShort;
 
   /// No description provided for @socBackupHide.
   ///
@@ -37451,7 +37499,7 @@ abstract class AppLocalizations {
   /// No description provided for @socSignOutBody.
   ///
   /// In en, this message translates to:
-  /// **'Your friends stay. Sign in again to come back.'**
+  /// **'Your friends stay. Sign in again to come back. Google Drive backup is not changed.'**
   String get socSignOutBody;
 
   /// No description provided for @socDelete.

@@ -342,9 +342,24 @@ void main() {
       expect(cloud.docs.containsKey('users/me'), isTrue);
       expect(await first.join(as: 'Other', color: 7, share: {...kSocialShares}), isNull);
       await first.refresh(force: true);
-      expect((first.name, first.code), ('Me', code));
+      expect((first.name, first.code), ('Other', code), reason: 'the name just typed counts');
       expect(first.shared, {'km'});
       expect(first.unread, 0);
+    });
+
+    test('joining again keeps what was off, and takes what is switched off now', () async {
+      final s = Social.instance = build();
+      await s.join(as: 'Asha', color: 2, share: {'workouts', 'minutes', 'km'});
+      final code = s.code;
+      await s.signOut();
+      expect(cloud.docs['users/me']!.containsKey('km'), isTrue);
+      expect(await s.join(as: 'Asha K', color: 5, share: {'workouts', 'minutes', 'streak'}), isNull);
+      await s.refresh(force: true);
+      expect(s.shared, {'workouts', 'minutes'});
+      expect((s.name, s.color, s.code), ('Asha K', 5, code));
+      final card = cloud.docs['users/me']!;
+      expect([for (final k in kSocialShares) if (card.containsKey(k)) k], ['workouts', 'minutes']);
+      expect((card['name'], cloud.docs['codes/$code']!['name']), ('Asha K', 'Asha K'));
     });
 
     test('state survives a restart and works offline', () async {
@@ -1031,7 +1046,8 @@ void main() {
       await settle(tester);
       expect(find.textContaining(t.socNeverBody), findsOneWidget);
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
-      await tester.tap(find.text(t.socContinue), warnIfMissed: false);
+      expect(find.text(t.socNeedName), findsOneWidget);
+      await tester.tap(find.text(t.socContinue));
       await settle(tester);
       expect(keys.asked, 0);
       await tester.tap(find.text(t.socAge));
@@ -1138,6 +1154,7 @@ void main() {
       expect(on(t.socWantsYou('Abe')), findsOneWidget);
       expect(on('Zed'), findsOneWidget);
       expect(find.descendant(of: find.byKey(const ValueKey('friends-top')), matching: find.text('${s.unread}')), findsOneWidget);
+      expect(on('Cat'), findsNothing, reason: 'nobody stands at the start because they share nothing');
       await tester.tap(card);
       await settle(tester);
       expect(find.byType(FriendsScreen), findsOneWidget);

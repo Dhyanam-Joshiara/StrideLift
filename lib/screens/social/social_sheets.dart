@@ -152,6 +152,11 @@ void showFriendSheet(BuildContext context, String who) => _sheet<void>(context, 
       final f = s.friend(who);
       if (f == null) return [SheetTitle(t.socErrDenied)];
       final card = f.card;
+      Future<void> more() async {
+        await showPersonMenu(sheet, who, f.name);
+        if (sheet.mounted && Social.instance.friend(who) == null) Navigator.of(sheet).pop();
+      }
+
       final medals = card.medals;
       Widget tile(double width, String value, String label) => Container(
             width: width,
@@ -169,7 +174,14 @@ void showFriendSheet(BuildContext context, String who) => _sheet<void>(context, 
             ]),
           );
       return [
-        Center(child: SocialAvatar(f.name, card.color, size: 64)),
+        Stack(alignment: Alignment.topCenter, children: [
+          Align(child: SocialAvatar(f.name, card.color, size: 64)),
+          PositionedDirectional(
+            end: 0,
+            top: 0,
+            child: IconSpot(icon: PhosphorIconsBold.dotsThree, label: t.socMore, onTap: more),
+          ),
+        ]),
         const SizedBox(height: 10),
         SheetTitle(someName(f.name), subtitle: t.socThisWeek),
         const SizedBox(height: 16),
@@ -198,16 +210,11 @@ void showFriendSheet(BuildContext context, String who) => _sheet<void>(context, 
         ),
         CheerList(friend: f),
         const SizedBox(height: 6),
-        Center(
-            child: LinkButton(t.socMore, onTap: () async {
-          await showPersonMenu(sheet, who, f.name);
-          if (sheet.mounted && Social.instance.friend(who) == null) Navigator.of(sheet).pop();
-        })),
       ];
     });
 
 void showCheers(BuildContext context, Friend f) => _sheet<void>(context, (sheet) => [
-      SheetTitle(t.socCheerSend, subtitle: someName(f.name)),
+      SheetTitle(t.socCheerSend, subtitle: t.socCheerTap(someName(f.name))),
       const SizedBox(height: 18),
       CheerList(friend: f),
     ]);

@@ -77,6 +77,8 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 **Limits:** the card comes after the first workout, not before, so that the first day stays calm. "Not now" hides it for good. Under 16 nothing points to Friends. The bottom bar did not get a sixth button: it does not fit on a small phone.
 
+**Two test users,** Kiran (beginner, small phone, large text) and Fatima (careful with data), found 18 points. Fixed: joining again ignored numbers that were switched off in the form, the button that looked broken, who sees what comes before the ticks, a kinder line after a workout, longer names, a badge instead of a number that looked like a count of friends, "each" instead of "together" in the challenge text, sign-in needed shown on Home, and clear words about what the backup holds. Kept: the backup switch is on when joining, because Google asks for it once more anyway.
+
 **Backup:** Google asks for the Drive folder separately, so there is one extra question the first time. The address is read from the sign-in when needed and never saved.
 
 ## Version 1.14.1: published 31 December 2026, joining confirmed on the owner's phone

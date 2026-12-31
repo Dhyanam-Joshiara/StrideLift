@@ -7,6 +7,7 @@ import '../../l10n/l10n.dart';
 import '../../models/home_day.dart';
 import '../../models/profile.dart' show kDefaultName;
 import '../../services/drive_backup.dart';
+import '../../services/drive_client.dart' show DriveProblem;
 import '../../services/social/social.dart';
 import '../../services/social/social_stand.dart';
 import '../../state/fit_state.dart';
@@ -35,6 +36,7 @@ Stand friendStand([SocialMetric? metric]) {
 String placeText(Stand s) => t.socPlace(ordinal(s.place), s.of);
 
 String standText(Stand s) {
+  if (Social.instance.needsSignIn) return t.socSignInAgain;
   if (s.alone) return t.socHookAlone;
   if (s.rows.any((r) => r.me && r.value == null)) return t.socHookHidden;
   if (s.of < 2) return t.socHookOnly;
@@ -97,14 +99,33 @@ class FriendsTopButton extends StatelessWidget {
           final n = s.joined ? s.unread : 0;
           return Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
-            child: GroundButton(
-              key: const ValueKey('friends-top'),
-              tone: GroundTone.track,
-              label: n > 0 ? '${t.socFriends}, ${newCountText(n)}' : t.socFriends,
-              look: LookIcons.friends,
-              text: n > 0 ? (n > 99 ? '99+' : '$n') : null,
-              onTap: goFriends,
-            ),
+            child: Stack(key: const ValueKey('friends-top'), clipBehavior: Clip.none, children: [
+              GroundButton(
+                tone: GroundTone.track,
+                label: n > 0 ? '${t.socFriends}, ${t.socNews(n)}' : t.socFriends,
+                look: LookIcons.friends,
+                onTap: goFriends,
+              ),
+              if (n > 0)
+                PositionedDirectional(
+                  top: -4,
+                  end: -4,
+                  child: IgnorePointer(
+                    child: ExcludeSemantics(
+                      child: Container(
+                        constraints: const BoxConstraints(minWidth: 21, minHeight: 21),
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        decoration: BoxDecoration(
+                            color: kBib, borderRadius: BorderRadius.circular(11), border: Border.all(color: kTrack, width: 2)),
+                        child: Text(n > 99 ? '99+' : '$n',
+                            textScaler: TextScaler.noScaling,
+                            style: AppTheme.f(11, weight: FontWeight.w800, color: kInk, height: 1.1)),
+                      ),
+                    ),
+                  ),
+                ),
+            ]),
           );
         },
       );
@@ -225,7 +246,7 @@ class FriendsAfterCard extends StatelessWidget {
 
   static bool shows(DateTime day) {
     final s = Social.instance;
-    return s.available && s.joined && !s.leaving && s.accepted.isNotEmpty && isoWeek(day) == isoWeek(todayDate());
+    return s.available && s.active && s.accepted.isNotEmpty && isoWeek(day) == isoWeek(todayDate());
   }
 
   @override
@@ -233,6 +254,7 @@ class FriendsAfterCard extends StatelessWidget {
         listenable: Listenable.merge([fit, Social.instance]),
         builder: (context, _) {
           final stand = friendStand(SocialMetric.workouts);
+          final mine = stand.rows.where((r) => r.me).firstOrNull?.value;
           return MergeSemantics(
             child: Container(
               padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
@@ -244,12 +266,12 @@ class FriendsAfterCard extends StatelessWidget {
                   Expanded(
                       child: Text(t.socRaceTitle,
                           style: AppTheme.f(17, weight: FontWeight.w700, color: Colors.white, height: 1.25))),
-                  if (stand.counts) ...[const SizedBox(width: 8), PlacePill(placeText(stand))],
                 ]),
                 const SizedBox(height: 11),
                 RaceLanes(tone: GroundTone.club, racers: racersOf(stand, 3)),
                 const SizedBox(height: 11),
-                Text(standText(stand), style: AppTheme.f(15, weight: FontWeight.w600, color: kClubSoft, height: 1.3)),
+                Text(mine == null || mine == 0 ? t.socPromoBody : t.socAfterLine(metricValue(SocialMetric.workouts, mine)),
+                    style: AppTheme.f(15, weight: FontWeight.w600, color: kClubSoft, height: 1.3)),
               ]),
             ),
           );
@@ -264,7 +286,8 @@ Future<void> backUpToSameAccount(BuildContext context) async {
   if (ok && fit.hasRecords && (drive.files ?? const []).isEmpty) ok = await drive.run(force: true);
   if (!context.mounted) return;
   final bad = drive.problem;
-  unawaited(showNotchToast(context, ok || bad == null ? t.driveConnected : driveProblemText(bad),
-      icon: ok ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.warningCircle,
-      accent: ok ? context.gc.sage : context.gc.danger));
+  final refused = bad?.problem == DriveProblem.signedOut;
+  unawaited(showNotchToast(context, ok || bad == null ? t.driveConnected : (refused ? t.socBackupNo : driveProblemText(bad)),
+      icon: ok ? PhosphorIconsFill.checkCircle : (refused ? PhosphorIconsRegular.info : PhosphorIconsFill.warningCircle),
+      accent: ok ? context.gc.sage : (refused ? context.gc.accent : context.gc.danger)));
 }

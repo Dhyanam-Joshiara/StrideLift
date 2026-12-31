@@ -28,10 +28,11 @@ class Stand {
   double share(StandRow r) => most <= 0 || r.value == null ? 0 : r.value! / most;
 
   List<StandRow> shown(int count) {
-    if (rows.length <= count) return rows;
-    final at = rows.indexWhere((r) => r.me);
-    if (at < count) return rows.take(count).toList();
-    return [...rows.take(count - 2), rows[at - 1], rows[at]];
+    final lanes = [for (final r in rows) if (r.me || r.value != null) r];
+    if (lanes.length <= count) return lanes;
+    final at = lanes.indexWhere((r) => r.me);
+    if (at < count) return lanes.take(count).toList();
+    return [...lanes.take(count - 2), lanes[at - 1], lanes[at]];
   }
 }
 

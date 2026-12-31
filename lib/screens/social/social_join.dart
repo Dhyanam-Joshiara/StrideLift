@@ -72,6 +72,8 @@ class _SocialJoinState extends State<SocialJoin> {
   bool _rules = false;
   bool _backup = true;
   SocialError? _fault;
+  final _ticks = GlobalKey();
+  bool _missed = false;
 
   @override
   void initState() {
@@ -101,6 +103,15 @@ class _SocialJoinState extends State<SocialJoin> {
     if (e.problem != SocialProblem.canceled) return setState(() => _fault = e);
     if (e.detail.isNotEmpty && !e.detail.contains('user')) {
       setState(() => _fault = SocialError(SocialProblem.google, e.detail));
+    }
+  }
+
+  void _go() {
+    if (tidyName(_name.text).isNotEmpty && _age && _rules) return unawaited(_join());
+    HapticFeedback.lightImpact();
+    setState(() => _missed = true);
+    if (_ticks.currentContext case final at? when tidyName(_name.text).isNotEmpty) {
+      unawaited(Scrollable.ensureVisible(at, alignment: 0.6, duration: const Duration(milliseconds: 300)));
     }
   }
 
@@ -247,6 +258,10 @@ class _SocialJoinState extends State<SocialJoin> {
             TextSpan(text: '${t.socNeverTitle}: ', style: body.copyWith(color: gc.text, fontWeight: FontWeight.w700)),
             TextSpan(text: t.socNeverBody),
           ]), style: body),
+          if (DriveBackup.instance.connected && DriveBackup.instance.email.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(t.socBackupNow(DriveBackup.instance.email), style: body),
+          ],
           if (_offersBackup) ...[
             const SizedBox(height: 20),
             OptionGroup([
@@ -257,15 +272,15 @@ class _SocialJoinState extends State<SocialJoin> {
             ]),
           ],
           const SizedBox(height: 20),
-          OptionGroup([
+          Text(t.socWhereBody, style: body),
+          const SizedBox(height: 14),
+          OptionGroup(key: _ticks, [
             OptionItem(t.socAge, trailing: _tick(gc, _age), onTap: () => setState(() => _age = !_age)),
             OptionItem(t.socAccept, trailing: _tick(gc, _rules), onTap: () => setState(() => _rules = !_rules)),
           ]),
           Align(
               alignment: AlignmentDirectional.centerStart,
               child: LinkButton(t.socRules, onTap: () => showRulesSheet(context))),
-          const SizedBox(height: 4),
-          Text(t.socWhereBody, style: body),
           if (_fault case final e?) ...[
             const SizedBox(height: 14),
             SocialNote([socialProblemText(e), if (e.detail.trim().isNotEmpty) _short(e.detail)].join('\n\n'),
@@ -278,7 +293,19 @@ class _SocialJoinState extends State<SocialJoin> {
                 child: Center(
                     child: SizedBox.square(
                         dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.4, color: gc.ember))))
-            : GoButton(label: t.socContinue, onTap: ready ? () => unawaited(_join()) : null),
+            : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (!ready)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(name.isEmpty ? t.socNeedName : t.socNeedTicks,
+                        textAlign: TextAlign.center,
+                        style: AppTheme.f(14,
+                            weight: _missed ? FontWeight.w700 : FontWeight.w600,
+                            color: _missed ? gc.warn : gc.textSecondary,
+                            height: 1.3)),
+                  ),
+                GoButton(label: t.socContinue, onTap: _go),
+              ]),
       ),
     );
   }

@@ -31,10 +31,20 @@ class FriendsScreen extends StatefulWidget {
 class _FriendsScreenState extends State<FriendsScreen> {
   Social get _s => Social.instance;
 
+  String _account = '';
+
+  Future<void> _look() async {
+    final found = await _s.googleEmail();
+    if (mounted && found != _account) setState(() => _account = found);
+  }
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_s.refresh()));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_s.refresh());
+      if (DriveBackup.instance.connected) unawaited(_look());
+    });
   }
 
   Future<void> _run(Future<SocialError?> work, {String? good}) async {
@@ -163,8 +173,16 @@ class _FriendsScreenState extends State<FriendsScreen> {
     ];
   }
 
+  bool get _elsewhere {
+    final b = DriveBackup.instance;
+    return b.connected && _account.isNotEmpty && b.email.isNotEmpty && b.email.toLowerCase() != _account.toLowerCase();
+  }
+
   bool get _offersBackup =>
-      DriveBackup.instance.supported && !DriveBackup.instance.connected && !_s.backupHidden && _s.active;
+      DriveBackup.instance.supported &&
+      (!DriveBackup.instance.connected || _elsewhere) &&
+      !_s.backupHidden &&
+      _s.active;
 
   Widget _backup(GymColors gc) => Container(
         padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 4, 10),
@@ -187,7 +205,8 @@ class _FriendsScreenState extends State<FriendsScreen> {
                               child: CircularProgressIndicator(strokeWidth: 2.4, color: gc.ember)))
                       : Icon(PhosphorIconsRegular.cloudArrowUp, size: 28, color: gc.accent),
                   const SizedBox(width: 12),
-                  Expanded(child: _twoLines(gc, t.socBackupRow, t.socBackupTooHint, wrap: true)),
+                  Expanded(child: _twoLines(gc, t.socBackupRow,
+                      _elsewhere ? t.socBackupNow(DriveBackup.instance.email) : t.socBackupShort, wrap: true)),
                 ]),
               ),
             ),
@@ -226,7 +245,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
               child: Row(children: [
                 SocialAvatar(f.name, f.card.color),
                 const SizedBox(width: 12),
-                Expanded(child: _twoLines(gc, name, said.isEmpty ? t.socNotShared : said)),
+                Expanded(child: _twoLines(gc, name, said.isEmpty ? t.socNotShared : said, wrap: true)),
               ]),
             ),
           ),

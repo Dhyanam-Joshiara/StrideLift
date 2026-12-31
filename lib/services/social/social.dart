@@ -301,7 +301,26 @@ abstract class _SocialCore extends ChangeNotifier {
         final c = SocialCard.read(card.data);
         name = c.name;
         color = c.color;
-        if (!joined) shared = {for (final s in kSocialShares) if (card.data[s] != null) s};
+        if (!joined) {
+          final before = {for (final s in kSocialShares) if (card.data[s] != null) s};
+          shared = before.intersection(share);
+          final label = tidyName(wanted);
+          final other = label.isNotEmpty && (label != name || tone != color);
+          if (other) {
+            name = label;
+            color = tone;
+          }
+          if (other || shared.length < before.length) {
+            final now = {'name': name, 'color': color, ...weekStats(source, _today(), shared)};
+            await _named(
+                'profile',
+                () => _db.commit([
+                      SocialWrite.patch('users/$uid', now,
+                          stamps: const ['updated'], clear: [for (final k in kSocialShares) if (!now.containsKey(k)) k]),
+                      if (other) SocialWrite.patch('codes/$code', {'name': name, 'color': color}),
+                    ]));
+          }
+        }
       }
       _seenBaseline = !joined;
     } else {

@@ -4456,3 +4456,11 @@ socHookOnly
 socShareCode
 socGotCode
 socBackupOff
+socNeedName
+socNeedTicks
+socCheerTap
+socAfterLine
+socNews
+socBackupNo
+socBackupNow
+socBackupShort

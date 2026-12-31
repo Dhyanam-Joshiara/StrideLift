@@ -21615,7 +21615,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get socPointGroup => 'Groups and challenges';
 
   @override
-  String get socPointGroupBody => 'Reach 20 km together, or see who does the most.';
+  String get socPointGroupBody => 'Reach 20 km each, or see who does the most.';
 
   @override
   String get socPointOwn => 'You decide what they see';
@@ -21624,7 +21624,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get socPointOwnBody => 'Weight, food, sleep, mood and places are never shared.';
 
   @override
-  String get socJoinGo => 'Join with Google';
+  String get socJoinGo => 'Join';
+
+  @override
+  String get socNeedName => 'Type a name to continue.';
+
+  @override
+  String get socNeedTicks => 'Tick both boxes to continue.';
+
+  @override
+  String socCheerTap(String name) {
+    return 'One tap sends it to $name.';
+  }
+
+  @override
+  String socAfterLine(String workouts) {
+    return '$workouts this week. Well done.';
+  }
+
+  @override
+  String socNews(int n) {
+    return '$n new';
+  }
 
   @override
   String get socRunner => 'Choose your runner';
@@ -21633,10 +21654,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get socBackupToo => 'Back up to this Google account too';
 
   @override
-  String get socBackupTooHint => 'Every day, to your own Google Drive. Google asks you once.';
+  String get socBackupTooHint =>
+      'A private copy of everything, photos too, in your own Google Drive every day. Friends never see it. Google asks you first.';
+
+  @override
+  String get socBackupNo => 'Backup stays off. You can switch it on in Friends settings.';
+
+  @override
+  String socBackupNow(String email) {
+    return 'Your backup goes to $email.';
+  }
 
   @override
   String get socBackupRow => 'Back up to the same Google account';
+
+  @override
+  String get socBackupShort => 'A private copy every day, photos too. Friends never see it.';
 
   @override
   String get socBackupHide => 'Hide this';
@@ -22149,7 +22182,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get socSignOut => 'Sign out';
 
   @override
-  String get socSignOutBody => 'Your friends stay. Sign in again to come back.';
+  String get socSignOutBody =>
+      'Your friends stay. Sign in again to come back. Google Drive backup is not changed.';
 
   @override
   String get socDelete => 'Delete my account';
