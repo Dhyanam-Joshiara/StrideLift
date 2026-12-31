@@ -52,6 +52,16 @@ Future<bool> _direct(ShareApp app, String path, String mime) async {
   }
 }
 
+Future<void> sendText(String text, {ShareApp? app}) async {
+  if (app != null) {
+    try {
+      if (await _channel.invokeMethod<bool>('textTo', {'package': app.package, 'text': text}) ?? false) return;
+    } on PlatformException catch (_) {
+    } on MissingPluginException catch (_) {}
+  }
+  await SharePlus.instance.share(ShareParams(text: text));
+}
+
 Future<void> shareToApp(ShareApp app, File file, {String mime = 'image/png', Future<bool> Function()? story}) async {
   if (app == ShareApp.instagram && instagramAppId.isNotEmpty) {
     if (await (story?.call() ?? shareInstagramStory(null, background: file))) return;

@@ -90,8 +90,10 @@ Future<void> showAddFriend(BuildContext context) => _sheet<void>(
       (sheet) => [
         SheetTitle(t.socAdd),
         const SizedBox(height: 18),
-        CodeCard(code: Social.instance.code, invite: friendInvite(), hint: t.socCodeHint, go: true),
-        const SizedBox(height: 22),
+        InvitePanel(code: Social.instance.code, invite: friendInvite(), hint: t.socCodeHint),
+        const SizedBox(height: 14),
+        Divider(height: 1, color: sheet.gc.border),
+        const SizedBox(height: 16),
         Text(t.socGotCode,
             textAlign: TextAlign.center,
             style: AppTheme.f(14, weight: FontWeight.w700, color: sheet.gc.textSecondary)),

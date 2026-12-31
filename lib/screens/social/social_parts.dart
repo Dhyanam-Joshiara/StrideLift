@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../brand.dart';
 import '../../l10n/l10n.dart';
+import '../../services/share_apps.dart';
 import '../../services/social/social.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
@@ -298,58 +298,142 @@ class IconSpot extends StatelessWidget {
 }
 
 class CodeCard extends StatelessWidget {
-  const CodeCard({super.key, required this.code, required this.invite, this.hint, this.go = false});
+  const CodeCard({super.key, required this.code, required this.invite, this.hint});
 
   final String code;
   final String invite;
   final String? hint;
-  final bool go;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    void share() => unawaited(SharePlus.instance.share(ShareParams(text: invite)));
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Semantics(
-          label: code.split('').join(' '),
-          excludeSemantics: true,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Ltr(
-              child: Text(showCode(code),
-                  style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: 2)),
-            ),
-          ),
-        ),
+        _BigCode(code),
         if (hint != null) ...[
           const SizedBox(height: 6),
           Text(hint!,
               textAlign: TextAlign.center,
-              style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
-        ],
-        if (go) ...[
-          const SizedBox(height: 12),
-          GoButton(label: t.socShareCode, height: 50, icon: PhosphorIconsBold.shareNetwork, onTap: share),
+              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
         ],
         const SizedBox(height: 6),
         Wrap(alignment: WrapAlignment.center, children: [
-          LinkButton(t.socCopy, onTap: () {
-            unawaited(Clipboard.setData(ClipboardData(text: showCode(code))));
-            _toast(context, t.socCopied);
-          }),
-          if (!go) LinkButton(t.socShare, onTap: share),
+          LinkButton(t.socCopy, onTap: () => _copy(context, showCode(code), t.socCopied)),
+          LinkButton(t.socShare, onTap: () => showInvite(context, code: code, invite: invite)),
         ]),
       ]),
     );
   }
 }
 
-String friendInvite() => t.socInvite(showCode(Social.instance.code), '$kRepoUrl/releases/latest');
+void _copy(BuildContext context, String text, String said) {
+  unawaited(Clipboard.setData(ClipboardData(text: text)));
+  _toast(context, said);
+}
 
-String groupInvite(SocialGroup g) => t.socGroupInvite(g.name, showCode(g.code), '$kRepoUrl/releases/latest');
+class _BigCode extends StatelessWidget {
+  const _BigCode(this.code);
+
+  final String code;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: code.split('').join(' '),
+        excludeSemantics: true,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Ltr(
+            child: Text(showCode(code),
+                style: AppTheme.f(30, weight: FontWeight.w800, color: context.gc.text, letterSpacing: 2)),
+          ),
+        ),
+      );
+}
+
+class InvitePanel extends StatefulWidget {
+  const InvitePanel({super.key, required this.code, required this.invite, this.hint, this.apps = installedShareApps});
+
+  final String code;
+  final String invite;
+  final String? hint;
+  final Future<List<ShareApp>> Function() apps;
+
+  @override
+  State<InvitePanel> createState() => _InvitePanelState();
+}
+
+class _InvitePanelState extends State<InvitePanel> {
+  bool _whatsapp = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.apps().then((apps) {
+      if (mounted && apps.contains(ShareApp.whatsapp)) setState(() => _whatsapp = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _BigCode(widget.code),
+      if (widget.hint case final hint?) ...[
+        const SizedBox(height: 4),
+        Text(hint,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+      ],
+      const SizedBox(height: 14),
+      GoButton(
+        label: _whatsapp ? t.socSendWhatsapp : t.socSendInvite,
+        height: 52,
+        icon: _whatsapp ? PhosphorIconsFill.whatsappLogo : PhosphorIconsBold.shareNetwork,
+        onTap: () => unawaited(sendText(widget.invite, app: _whatsapp ? ShareApp.whatsapp : null)),
+      ),
+      const SizedBox(height: 4),
+      Wrap(alignment: WrapAlignment.center, children: [
+        if (_whatsapp) LinkButton(t.socOtherApps, onTap: () => unawaited(sendText(widget.invite))),
+        LinkButton(t.socCopyMessage, onTap: () => _copy(context, widget.invite, t.socMessageCopied)),
+      ]),
+      const SizedBox(height: 6),
+      Text(t.socMessageReady, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.textSecondary)),
+      const SizedBox(height: 8),
+      Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        decoration: BoxDecoration(
+          color: gc.bgRaised2,
+          borderRadius: const BorderRadiusDirectional.only(
+            topStart: Radius.circular(18),
+            topEnd: Radius.circular(18),
+            bottomStart: Radius.circular(18),
+            bottomEnd: Radius.circular(5),
+          ),
+        ),
+        child: Text(widget.invite, style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text, height: 1.4)),
+      ),
+    ]);
+  }
+}
+
+void showInvite(BuildContext context, {required String code, required String invite}) => showAppSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => AppSheet(children: [
+        SheetTitle(t.socInviteOne),
+        const SizedBox(height: 16),
+        InvitePanel(code: code, invite: invite),
+      ]),
+    );
+
+const kAppDownload = '$kRepoUrl/releases/latest/download/StrideLift-arm64-v8a.apk';
+
+String friendInvite() => t.socInvite(showCode(Social.instance.code), kAppDownload);
+
+String groupInvite(SocialGroup g) => t.socGroupInvite(g.name, showCode(g.code), kAppDownload);
 
 InputDecoration socialField(GymColors gc, String hint, {Color? color}) => InputDecoration(
       hintText: hint,

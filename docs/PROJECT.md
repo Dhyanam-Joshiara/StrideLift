@@ -73,6 +73,12 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 **Asked for:** make Friends more visible, so that people feel connected, with a section of its own; and store the backup in the Google account used for Friends.
 
+**Asked for in addition:** the Google account for the backup right after the setup, before the app opens, and a ready message to invite friends by WhatsApp and other apps.
+
+**Setup:** the backup is the last step, so nobody meets Google before knowing the app. It can be skipped, because the app promises to work without an account. Friends stays a step of its own, because it shares data with others and has an age limit.
+
+**Invitation:** the message can be pasted back as a whole into "Code from a friend"; the app finds the code in it. Reddit and Snapchat are left out as direct buttons: a code belongs to people you know.
+
 **Design:** Friends has its own colour, plum, as food has green and lifting has red. The week is drawn as a race on track lanes, the motif of the app, because a place next to a friend says more than a table. The card on Home shows it without a tap. The words are about people and stay neutral: "1 workout behind Rohan", never "you must catch up". Who does not share a number is not counted.
 
 **Limits:** the card comes after the first workout, not before, so that the first day stays calm. "Not now" hides it for good. Under 16 nothing points to Friends. The bottom bar did not get a sixth button: it does not fit on a small phone.

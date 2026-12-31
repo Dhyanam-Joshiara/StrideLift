@@ -147,7 +147,7 @@ class _SocialGroupScreenState extends State<SocialGroupScreen> {
         builder: (_) => AppSheet(children: [
           SheetTitle(t.socGroupCode, subtitle: t.socGroupShareNote),
           const SizedBox(height: 18),
-          CodeCard(code: g.code, invite: groupInvite(g)),
+          InvitePanel(code: g.code, invite: groupInvite(g)),
         ]),
       );
 

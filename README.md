@@ -94,7 +94,7 @@ Screenshots show made-up sample data.
 |---|---|
 | Free | No price, no subscription |
 | No ads | No ads and no analytics |
-| No account needed | Open it and start |
+| No account needed | Open it and start. A Google account is only for the backup and Friends, if you want them |
 | Your data is yours | Stored on your phone, with [automatic backups](docs/BACKUPS.md) that stay when you remove the app |
 | Open source | Read and change the code under GPL-3.0 |
 

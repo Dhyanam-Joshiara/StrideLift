@@ -36878,11 +36878,107 @@ abstract class AppLocalizations {
   /// **'Code copied'**
   String get socCopied;
 
-  /// No description provided for @socShareCode.
+  /// No description provided for @socMessageReady.
   ///
   /// In en, this message translates to:
-  /// **'Share my code'**
-  String get socShareCode;
+  /// **'Your message is ready'**
+  String get socMessageReady;
+
+  /// No description provided for @socSendWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get socSendWhatsapp;
+
+  /// No description provided for @socSendInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the invitation'**
+  String get socSendInvite;
+
+  /// No description provided for @socOtherApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps'**
+  String get socOtherApps;
+
+  /// No description provided for @socCopyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy message'**
+  String get socCopyMessage;
+
+  /// No description provided for @socMessageCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied'**
+  String get socMessageCopied;
+
+  /// No description provided for @onbSafeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your training safe'**
+  String get onbSafeTitle;
+
+  /// No description provided for @onbSafeWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'If you lose this phone, a copy in your own Google Drive brings everything back on the next one. Only you can open it.'**
+  String get onbSafeWhy;
+
+  /// No description provided for @onbSafePoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Private: in a hidden folder that only this app can open'**
+  String get onbSafePoint1;
+
+  /// No description provided for @onbSafePoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete: workouts, runs, food, sleep and photos'**
+  String get onbSafePoint2;
+
+  /// No description provided for @onbSafePoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends is separate. You join it when you like'**
+  String get onbSafePoint3;
+
+  /// No description provided for @onbSafeGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up with Google'**
+  String get onbSafeGo;
+
+  /// No description provided for @onbSafeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup is on'**
+  String get onbSafeOn;
+
+  /// No description provided for @onbSafeOnWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'StrideLift saves a private copy every day.'**
+  String get onbSafeOnWhy;
+
+  /// No description provided for @onbSafeFound.
+  ///
+  /// In en, this message translates to:
+  /// **'You have saved copies. Bring one back?'**
+  String get onbSafeFound;
+
+  /// No description provided for @onbSafeSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See my copies'**
+  String get onbSafeSee;
+
+  /// No description provided for @onbSafeNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup stays off for now. You can switch it on in Settings at any time.'**
+  String get onbSafeNo;
 
   /// No description provided for @socGotCode.
   ///
@@ -36905,13 +37001,13 @@ abstract class AppLocalizations {
   /// No description provided for @socInvite.
   ///
   /// In en, this message translates to:
-  /// **'Train with me on StrideLift. Open Friends in the app, tap Add a friend and type my code {code}. Get the app: {url}'**
+  /// **'Let\'s train together on StrideLift and see who is ahead this week.\n\n1. Get the free Android app: {url}\n2. Tap Friends at the top of Home and join\n3. Tap Add a friend and type my code: {code}'**
   String socInvite(String code, String url);
 
   /// No description provided for @socGroupInvite.
   ///
   /// In en, this message translates to:
-  /// **'Join my group {group} on StrideLift. Open Friends in the app, tap Join with a code and type {code}. Get the app: {url}'**
+  /// **'Join our group {group} on StrideLift. We train together and share one track.\n\n1. Get the free Android app: {url}\n2. Tap Friends at the top of Home and join\n3. Tap Join with a code and type: {code}'**
   String socGroupInvite(String group, String code, String url);
 
   /// No description provided for @socTheirCode.
@@ -42503,7 +42599,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipRaceBody.
   ///
   /// In en, this message translates to:
-  /// **'Friends has its own card on Home now. You and your friends run side by side, and a tap shows workouts, minutes, km or streak.'**
+  /// **'Friends has its own card on Home now. Tap Add a friend to send a ready invitation on WhatsApp, and run your week side by side.'**
   String get tipRaceBody;
 
   /// No description provided for @tipColoursTitle.

@@ -48,7 +48,7 @@ class DriveBackup extends ChangeNotifier {
   @visibleForTesting
   DriveBackup.withKeys(this._keys, {this.client, this.testing = true});
 
-  static final DriveBackup instance = DriveBackup._();
+  static DriveBackup instance = DriveBackup._();
 
   static const _note = 'driveBackup';
   static const keep = 7;

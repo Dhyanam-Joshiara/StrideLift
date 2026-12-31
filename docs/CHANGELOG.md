@@ -7,12 +7,14 @@
 1. **Your week as a race.** You and your friends run side by side on a track: workouts, minutes, km or streak. Below it stands how far the next one is.
 2. **On Home, not hidden.** Friends has its own card in its own colour, and a button at the top with the number of new messages and requests. Not for you? Tap "Not now", or switch the card off in the settings of Home.
 3. **After a workout or run** you see where you stand this week.
-4. **Joining in two steps:** first a look at what it is, then your name, your colour and what others may see.
-5. **One tap to cheer** for every friend, and groups have the race too.
+4. **A ready invitation.** Tap "Add a friend" and send it: the link to the app, what to do, and your code. Straight to WhatsApp, or with any other app.
+5. **Joining in two steps:** first a look at what it is, then your name, your colour and what others may see.
+6. **One tap to cheer** for every friend, and groups have the race too.
 
 **Backup**
 
-6. **Same Google account.** When you join Friends, the app can back up to the same account. Google asks once. The backup page offers that account first.
+7. **Asked at the start.** The last step of the setup connects your Google account for the daily backup, or shows your saved copies when you had the app before. "Not now" is fine, the app works without an account.
+8. **Same Google account.** When you join Friends, the app can back up to the same account. Google asks once. The backup page offers that account first.
 
 ## 1.14.1
 

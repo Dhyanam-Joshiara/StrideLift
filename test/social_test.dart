@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -16,12 +17,14 @@ import 'package:gymmane/screens/social/social_join.dart';
 import 'package:gymmane/screens/social/social_parts.dart';
 import 'package:gymmane/screens/social/social_sheets.dart';
 import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/services/share_apps.dart';
 import 'package:gymmane/services/social/social.dart';
 import 'package:gymmane/services/social/social_auth.dart';
 import 'package:gymmane/services/social/social_db.dart';
 import 'package:gymmane/services/social/social_stand.dart';
 import 'package:gymmane/services/social/social_stats.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -269,6 +272,39 @@ void main() {
       expect(readCode('hello'), isNull);
       expect(readCode('AAAA-AAA0'), isNull);
       expect(newId(), matches(RegExp(r'^[A-Za-z0-9]{20}$')));
+    });
+
+    test('the ready message says what to do, and can be pasted as a whole', () async {
+      final s = await joined();
+      final text = friendInvite();
+      expect(text, contains(showCode(s.code)));
+      expect(text, contains('releases/latest/download/StrideLift-arm64-v8a.apk'));
+      expect(readCode(text), s.code);
+      cloud.groupOf('g1', 'Sunday Runners 2027', 'me', {'me': {'name': 'Me'}});
+      final g = SocialGroup(id: 'g1', owner: 'me', name: 'Sunday Runners 2027', code: 'ABCD2345', state: 'on');
+      expect(readCode(groupInvite(g)), 'ABCD2345');
+    });
+
+    testWidgets('WhatsApp gets the message, without it the phone asks which app', (tester) async {
+      final sent = <(String, Object?)>[];
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(const MethodChannel('gymmane/story'), (c) async {
+        sent.add((c.method, (c.arguments as Map)['package']));
+        return true;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(const MethodChannel('gymmane/story'), null));
+      await tester.pumpWidget(MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(
+              body: SingleChildScrollView(
+                  child: InvitePanel(code: 'ABCD2345', invite: 'Hello', apps: () async => [ShareApp.whatsapp])))));
+      expect(find.text(t.socSendInvite), findsOneWidget);
+      await tester.pump();
+      expect(find.text('Hello'), findsOneWidget);
+      await tester.tap(find.text(t.socSendWhatsapp));
+      await tester.pump();
+      expect(sent, [('textTo', 'com.whatsapp')]);
+      expect(find.text(t.socOtherApps), findsOneWidget);
     });
 
     test('names and texts are cleaned without breaking scripts or emoji', () {

@@ -22,6 +22,7 @@ object StoryBridge {
                         call.argument<String>("mime"),
                     )
                 )
+                "textTo" -> result.success(textTo(activity, call.argument<String>("package"), call.argument<String>("text")))
                 "share" -> result.success(
                     share(
                         activity,
@@ -34,6 +35,18 @@ object StoryBridge {
                 )
                 else -> result.notImplemented()
             }
+        }
+    }
+
+    private fun textTo(activity: Activity, target: String?, text: String?): Boolean {
+        if (target.isNullOrEmpty() || text.isNullOrEmpty()) return false
+        return try {
+            activity.startActivity(
+                Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text).setPackage(target)
+            )
+            true
+        } catch (_: Exception) {
+            false
         }
     }
 

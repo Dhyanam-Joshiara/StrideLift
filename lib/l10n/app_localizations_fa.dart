@@ -21725,7 +21725,56 @@ class AppLocalizationsFa extends AppLocalizations {
   String get socCopied => 'Code copied';
 
   @override
-  String get socShareCode => 'Share my code';
+  String get socMessageReady => 'Your message is ready';
+
+  @override
+  String get socSendWhatsapp => 'Send on WhatsApp';
+
+  @override
+  String get socSendInvite => 'Send the invitation';
+
+  @override
+  String get socOtherApps => 'Other apps';
+
+  @override
+  String get socCopyMessage => 'Copy message';
+
+  @override
+  String get socMessageCopied => 'Message copied';
+
+  @override
+  String get onbSafeTitle => 'Keep your training safe';
+
+  @override
+  String get onbSafeWhy =>
+      'If you lose this phone, a copy in your own Google Drive brings everything back on the next one. Only you can open it.';
+
+  @override
+  String get onbSafePoint1 => 'Private: in a hidden folder that only this app can open';
+
+  @override
+  String get onbSafePoint2 => 'Complete: workouts, runs, food, sleep and photos';
+
+  @override
+  String get onbSafePoint3 => 'Friends is separate. You join it when you like';
+
+  @override
+  String get onbSafeGo => 'Back up with Google';
+
+  @override
+  String get onbSafeOn => 'Backup is on';
+
+  @override
+  String get onbSafeOnWhy => 'StrideLift saves a private copy every day.';
+
+  @override
+  String get onbSafeFound => 'You have saved copies. Bring one back?';
+
+  @override
+  String get onbSafeSee => 'See my copies';
+
+  @override
+  String get onbSafeNo => 'Backup stays off for now. You can switch it on in Settings at any time.';
 
   @override
   String get socGotCode => 'Got a code from a friend?';
@@ -21738,12 +21787,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String socInvite(String code, String url) {
-    return 'Train with me on StrideLift. Open Friends in the app, tap Add a friend and type my code $code. Get the app: $url';
+    return 'Let\'s train together on StrideLift and see who is ahead this week.\n\n1. Get the free Android app: $url\n2. Tap Friends at the top of Home and join\n3. Tap Add a friend and type my code: $code';
   }
 
   @override
   String socGroupInvite(String group, String code, String url) {
-    return 'Join my group $group on StrideLift. Open Friends in the app, tap Join with a code and type $code. Get the app: $url';
+    return 'Join our group $group on StrideLift. We train together and share one track.\n\n1. Get the free Android app: $url\n2. Tap Friends at the top of Home and join\n3. Tap Join with a code and type: $code';
   }
 
   @override
@@ -25298,7 +25347,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get tipRaceBody =>
-      'Friends has its own card on Home now. You and your friends run side by side, and a tap shows workouts, minutes, km or streak.';
+      'Friends has its own card on Home now. Tap Add a friend to send a ready invitation on WhatsApp, and run your week side by side.';
 
   @override
   String get tipColoursTitle => 'Yellow works most, blue helps';
