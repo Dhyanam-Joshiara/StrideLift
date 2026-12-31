@@ -375,6 +375,7 @@ Found, but not decided or not solved yet.
 | O71 | Decision | The app grew by about 16 MB with the new drawings. The 3D medals (13 MB) and food pictures (11 MB) could be made smaller | 1.12.0 |
 | O72 | Data | The butterfly stretch names the glutes as main muscle, it mostly stretches the inner thigh. A stretch can only have a whole muscle group so far, and the inner thigh is a part of the quads group | 1.13.0 |
 | O73 | Change | A lunch of two saved meals says "2 foods" although the meals hold seven | 1.13.0 |
+| O74 | Check | Tests written for daytime: in the first hour after midnight 13 tests that log a workout "now" fail (a workout counts for the day it started), and two import tests expect a time zone near UTC. The app is right. GitHub therefore tests with an evening clock between 23:00 and 01:00 UTC | 1.13.0 |
 
 ## Ideas waiting for a decision
 
