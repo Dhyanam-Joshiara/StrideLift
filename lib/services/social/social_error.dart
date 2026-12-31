@@ -7,6 +7,7 @@ enum SocialProblem {
   missing,
   clash,
   setup,
+  google,
   again,
   failed,
   badCode,

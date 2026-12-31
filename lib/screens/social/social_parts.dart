@@ -106,6 +106,7 @@ String socialProblemText(SocialError e) => switch (e.problem) {
       SocialProblem.offline => t.socErrOffline,
       SocialProblem.busy => t.socErrBusy,
       SocialProblem.setup => t.socErrSetup,
+      SocialProblem.google => t.socErrGoogle,
       SocialProblem.badCode => t.socErrCode,
       SocialProblem.ownCode => t.socErrOwnCode,
       SocialProblem.already => t.socErrAlready,

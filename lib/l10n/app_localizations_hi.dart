@@ -22042,6 +22042,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'दोस्त वाली सुविधा अभी सही से सेट नहीं है। StrideLift चलाने वाले व्यक्ति को बताएँ।';
 
   @override
+  String get socErrGoogle =>
+      'Google did not finish the sign-in. Please try again. If it keeps happening, send a picture of this to the person who runs StrideLift.';
+
+  @override
   String get socErrCode => 'इस कोड को कोई इस्तेमाल नहीं करता। दोबारा जाँचें।';
 
   @override

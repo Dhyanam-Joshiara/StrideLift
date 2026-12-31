@@ -22304,6 +22304,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Friends is not set up correctly yet. Please tell the person who runs StrideLift.';
 
   @override
+  String get socErrGoogle =>
+      'Google did not finish the sign-in. Please try again. If it keeps happening, send a picture of this to the person who runs StrideLift.';
+
+  @override
   String get socErrCode => 'No one uses this code. Please check it.';
 
   @override

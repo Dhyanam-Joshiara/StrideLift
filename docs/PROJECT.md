@@ -69,7 +69,13 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.14.0: in testing since 31 December 2026
+## Version 1.14.1: in testing since 31 December 2026
+
+**Found by the owner on a real phone:** after picking the Google account, joining Friends showed a turning circle and nothing else. The app waited for Google's account window without a time limit. Why the window gave no answer is not known yet.
+
+**Built:** a time limit that only counts while the app is in front, a second way to sign in (the one Google Drive backup uses), and a message with the exact step on the page.
+
+## Version 1.14.0: published 31 December 2026
 
 **Asked for:** friends with Google sign-in, a leaderboard and chat. First the base, then decide what to add.
 

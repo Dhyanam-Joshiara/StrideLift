@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:google_sign_in_platform_interface/google_sign_in_platform_interface.dart'
+    show AuthorizationRequestDetails, ClientAuthorizationTokensForScopesParameters, GoogleSignInPlatform;
 import 'package:http/http.dart' as http;
 
 import '../google_start.dart';
@@ -19,28 +22,95 @@ class SocialHosts {
   final String store;
 }
 
+typedef GoogleProof = ({String token, bool access});
+
 abstract class SocialKeys {
-  Future<String?> googleToken();
+  Future<GoogleProof?> googleToken();
   Future<void> leave();
 }
 
+class GoogleSilent implements Exception {
+  const GoogleSilent();
+}
+
+Future<T> answered<T>(Future<T> Function() ask,
+    {Duration first = const Duration(seconds: 20), Duration back = const Duration(seconds: 8)}) {
+  final done = Completer<T>();
+  Timer? timer;
+  void wait(Duration time) {
+    timer?.cancel();
+    timer = Timer(time, () {
+      if (!done.isCompleted) done.completeError(const GoogleSilent());
+    });
+  }
+
+  final life = AppLifecycleListener(
+      onStateChange: (s) => s == AppLifecycleState.resumed ? (done.isCompleted ? null : wait(back)) : timer?.cancel());
+  wait(first);
+  Future.sync(ask).then((v) {
+    if (!done.isCompleted) done.complete(v);
+  }, onError: (Object e, StackTrace s) {
+    if (!done.isCompleted) done.completeError(e, s);
+  });
+  return done.future.whenComplete(() {
+    timer?.cancel();
+    life.dispose();
+  });
+}
+
 class GoogleSocialKeys implements SocialKeys {
+  GoogleSocialKeys({Future<String?> Function()? account, Future<String?> Function()? access})
+      : _account = account ?? _askAccount,
+        _access = access ?? _askAccess;
+
+  final Future<String?> Function() _account;
+  final Future<String?> Function() _access;
+
+  static Future<String?> _askAccount() async {
+    await startGoogle();
+    return (await GoogleSignIn.instance.authenticate()).authentication.idToken;
+  }
+
+  static Future<String?> _askAccess() async {
+    await startGoogle();
+    final data = await GoogleSignInPlatform.instance.clientAuthorizationTokensForScopes(
+      const ClientAuthorizationTokensForScopesParameters(
+        request: AuthorizationRequestDetails(
+          scopes: ['openid', 'email', 'profile'],
+          userId: null,
+          email: null,
+          promptIfUnauthorized: true,
+        ),
+      ),
+    );
+    return data?.accessToken;
+  }
+
   @override
-  Future<String?> googleToken() async {
+  Future<GoogleProof?> googleToken() async {
+    String first;
     try {
-      await startGoogle();
-      final account = await GoogleSignIn.instance.authenticate();
-      return account.authentication.idToken;
+      final token = await answered(_account);
+      if (token != null && token.isNotEmpty) return (token: token, access: false);
+      first = 'empty';
     } on GoogleSignInException catch (e) {
-      throw SocialError(
-          switch (e.code) {
-            GoogleSignInExceptionCode.canceled || GoogleSignInExceptionCode.interrupted => SocialProblem.canceled,
-            GoogleSignInExceptionCode.clientConfigurationError ||
-            GoogleSignInExceptionCode.providerConfigurationError =>
-              SocialProblem.setup,
-            _ => SocialProblem.failed,
-          },
-          e.description ?? e.code.name);
+      final text = e.description ?? '';
+      if (e.code == GoogleSignInExceptionCode.canceled && !text.contains('reauth')) {
+        throw SocialError(SocialProblem.canceled, text);
+      }
+      first = '${e.code.name} $text';
+    } on GoogleSilent {
+      first = 'no answer';
+    }
+    try {
+      final token = await answered(_access);
+      if (token != null && token.isNotEmpty) return (token: token, access: true);
+      throw SocialError(SocialProblem.google, '$first / empty');
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) throw SocialError(SocialProblem.canceled, e.description ?? '');
+      throw SocialError(SocialProblem.google, '$first / ${e.code.name} ${e.description ?? ''}');
+    } on GoogleSilent {
+      throw SocialError(SocialProblem.google, '$first / no answer');
     }
   }
 
@@ -48,7 +118,7 @@ class GoogleSocialKeys implements SocialKeys {
   Future<void> leave() async {
     try {
       await startGoogle();
-      await GoogleSignIn.instance.signOut();
+      await GoogleSignIn.instance.signOut().timeout(const Duration(seconds: 10));
     } catch (_) {}
   }
 }
@@ -119,12 +189,13 @@ class SocialAuth {
     return !age.isNegative && age < const Duration(minutes: 4);
   }
 
-  Future<bool> signIn(String googleToken, {String? expect}) async {
+  Future<bool> signIn(GoogleProof google, {String? expect}) async {
     final r = await socialSend(() => http_.post(
           Uri.parse('${hosts.auth}/accounts:signInWithIdp?key=$apiKey'),
           headers: const {'Content-Type': 'application/json'},
           body: jsonEncode({
-            'postBody': 'id_token=${Uri.encodeQueryComponent(googleToken)}&providerId=google.com',
+            'postBody':
+                '${google.access ? 'access_token' : 'id_token'}=${Uri.encodeQueryComponent(google.token)}&providerId=google.com',
             'requestUri': 'http://localhost',
             'returnSecureToken': true,
           }),

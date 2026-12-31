@@ -61,6 +61,7 @@ class _SocialJoinState extends State<SocialJoin> {
   final _share = {...kSocialShares};
   bool _age = false;
   bool _rules = false;
+  SocialError? _fault;
 
   @override
   void dispose() {
@@ -70,8 +71,15 @@ class _SocialJoinState extends State<SocialJoin> {
 
   Future<void> _join() async {
     FocusScope.of(context).unfocus();
+    setState(() => _fault = null);
     final e = await Social.instance.join(as: _name.text, color: _color, share: _share);
-    if (mounted) socialSaid(context, e);
+    if (!mounted) return;
+    socialSaid(context, e);
+    if (e == null || e.problem == SocialProblem.again) return;
+    if (e.problem != SocialProblem.canceled) return setState(() => _fault = e);
+    if (e.detail.isNotEmpty && !e.detail.contains('user')) {
+      setState(() => _fault = SocialError(SocialProblem.google, e.detail));
+    }
   }
 
   void _toggle(String key) => setState(() => _share.contains(key) ? _share.remove(key) : _share.add(key));
@@ -130,7 +138,17 @@ class _SocialJoinState extends State<SocialJoin> {
           child: LinkButton(t.socRules, onTap: () => showRulesSheet(context))),
       const SizedBox(height: 10),
       WorkingButton(label: t.socContinue, onTap: ready ? _join : null, working: Social.instance.busy('join')),
+      if (_fault case final e?) ...[
+        const SizedBox(height: 14),
+        SocialNote([socialProblemText(e), if (e.detail.trim().isNotEmpty) _short(e.detail)].join('\n\n'),
+            icon: PhosphorIconsRegular.warningCircle),
+      ],
     ]);
+  }
+
+  String _short(String detail) {
+    final text = detail.replaceAll(RegExp(r'\s+'), ' ').trim();
+    return text.length > 220 ? '${text.substring(0, 220)}...' : text;
   }
 
   Widget _tick(GymColors gc, bool on) => Semantics(

@@ -266,7 +266,7 @@ mixin _People on _SocialCore {
         if (leaving && _auth.signedIn) await _auth.token(renew: true);
         if (!_auth.signedIn || !_auth.fresh) {
           final google = await _keys.googleToken();
-          if (google == null || google.isEmpty) throw const SocialError(SocialProblem.canceled);
+          if (google == null) throw const SocialError(SocialProblem.canceled);
           await _auth.signIn(google, expect: uid.isEmpty ? null : uid);
         }
         leaving = true;

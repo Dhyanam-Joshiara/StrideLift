@@ -30,8 +30,8 @@ class _Google implements SocialKeys {
   final String sub;
 
   @override
-  Future<String?> googleToken() async =>
-      jsonEncode({'sub': sub, 'email': '$sub@example.com', 'email_verified': true});
+  Future<GoogleProof?> googleToken() async =>
+      (token: jsonEncode({'sub': sub, 'email': '$sub@example.com', 'email_verified': true}), access: false);
 
   @override
   Future<void> leave() async {}

@@ -273,11 +273,19 @@ abstract class _SocialCore extends ChangeNotifier {
     }
   }
 
+  Future<T> _named<T>(String step, Future<T> Function() work) async {
+    try {
+      return await work();
+    } on SocialError catch (e) {
+      throw SocialError(e.problem, '$step: ${e.detail}');
+    }
+  }
+
   Future<void> _enter(String wanted, int tone, Set<String> share) async {
     final google = await _keys.googleToken();
-    if (google == null || google.isEmpty) throw const SocialError(SocialProblem.canceled);
-    await _auth.signIn(google, expect: joined && _auth.uid.isNotEmpty ? _auth.uid : null);
-    final mine = await _db.get('private/$uid');
+    if (google == null) throw const SocialError(SocialProblem.canceled);
+    await _named('account', () => _auth.signIn(google, expect: joined && _auth.uid.isNotEmpty ? _auth.uid : null));
+    final mine = await _named('profile', () => _db.get('private/$uid'));
     if (mine != null) {
       code = '${mine.data['code']}';
       _groupIds = [for (final g in (mine.data['groups'] as List?) ?? const []) '$g'];
@@ -308,7 +316,7 @@ abstract class _SocialCore extends ChangeNotifier {
           ]);
           break;
         } on SocialError catch (e) {
-          if (left <= 1 || !_gone.contains(e.problem)) rethrow;
+          if (left <= 1 || !_gone.contains(e.problem)) throw SocialError(e.problem, 'join: ${e.detail}');
         }
       }
     }

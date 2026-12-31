@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.1
+
+1. **Joining Friends no longer waits forever.** If Google does not answer after you picked your account, the app uses a second way to sign in. If that fails too, the page says what went wrong.
+
 ## 1.14.0
 
 **Friends**

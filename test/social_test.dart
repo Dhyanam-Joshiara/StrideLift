@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/workout.dart';
@@ -182,11 +183,11 @@ class FakeCloud {
 }
 
 class FakeKeys implements SocialKeys {
-  String? next = 'google';
+  GoogleProof? next = (token: 'google', access: false);
   int asked = 0;
 
   @override
-  Future<String?> googleToken() async {
+  Future<GoogleProof?> googleToken() async {
     asked++;
     return next;
   }
@@ -361,6 +362,80 @@ void main() {
       Store.instance.setNote('social', '{"on":true,"uid":5,"seen":[1]');
       Store.instance.setNote('socialCache', '[]');
       expect((build()..load()).joined, isFalse);
+    });
+  });
+
+  group('Google', () {
+    GoogleSignInException fault(GoogleSignInExceptionCode code, String text) =>
+        GoogleSignInException(code: code, description: text);
+
+    testWidgets('no answer after picking the account: the second way takes over', (tester) async {
+      final asked = <String>[];
+      final google = GoogleSocialKeys(account: () {
+        asked.add('account');
+        return Completer<String?>().future;
+      }, access: () async {
+        asked.add('access');
+        return 'ya29';
+      });
+      GoogleProof? got;
+      unawaited(google.googleToken().then((v) => got = v));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump(const Duration(minutes: 5));
+      expect(asked, ['account']);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(seconds: 7));
+      expect(got, isNull);
+      await tester.pump(const Duration(seconds: 2));
+      expect(asked, ['account', 'access']);
+      expect(got, (token: 'ya29', access: true));
+    });
+
+    testWidgets('silence on both ways ends with a message', (tester) async {
+      Object? fell;
+      final silent = GoogleSocialKeys(account: () => Completer<String?>().future, access: () => Completer<String?>().future);
+      unawaited(silent.googleToken().then<void>((_) {}, onError: (Object e) => fell = e));
+      await tester.pump(const Duration(seconds: 21));
+      expect(fell, isNull);
+      await tester.pump(const Duration(seconds: 21));
+      expect((fell! as SocialError).problem, SocialProblem.google);
+      expect((fell! as SocialError).detail, 'no answer / no answer');
+    });
+
+    testWidgets('closing the window asks nothing more, a wrong setup says why', (tester) async {
+      var second = 0;
+      Future<SocialError> run(GoogleSignInException first, [GoogleSignInException? then]) async {
+        final google = GoogleSocialKeys(account: () async => throw first, access: () async {
+          second++;
+          if (then != null) throw then;
+          return null;
+        });
+        try {
+          await google.googleToken();
+        } on SocialError catch (e) {
+          return e;
+        }
+        throw StateError('no fault');
+      }
+
+      final closed = await run(fault(GoogleSignInExceptionCode.canceled, 'activity is cancelled by the user.'));
+      expect((closed.problem, second), (SocialProblem.canceled, 0));
+      final wrong = await run(fault(GoogleSignInExceptionCode.canceled, '[16] Account reauth failed.'),
+          fault(GoogleSignInExceptionCode.unknownError, 'SDK reported an exception: 10:'));
+      expect((wrong.problem, second), (SocialProblem.google, 1));
+      expect(wrong.detail, contains('10:'));
+      expect(wrong.detail, contains('reauth'));
+    });
+
+    test('Firebase is told which kind of proof it gets', () async {
+      final bodies = <String>[];
+      final auth = SocialAuth(apiKey: 'k', http_: MockClient((r) async {
+        bodies.add('${(jsonDecode(r.body) as Map)['postBody']}');
+        return http.Response(jsonEncode({'localId': 'a', 'idToken': 'b', 'refreshToken': 'c'}), 200);
+      }));
+      await auth.signIn((token: 'one', access: false));
+      await auth.signIn((token: 'two', access: true));
+      expect(bodies, ['id_token=one&providerId=google.com', 'access_token=two&providerId=google.com']);
     });
   });
 
@@ -925,6 +1000,26 @@ void main() {
       await settle(tester);
       expect(keys.asked, 1);
       expect(find.text(t.socEmptyTitle), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await end(tester);
+    });
+
+    testWidgets('a failed sign-in stays readable on the page', (tester) async {
+      Social.instance = build();
+      cloud
+        ..status = 400
+        ..fault = 'INVALID_ARGUMENT';
+      await show(tester, const Size(360, 5000));
+      goFriends();
+      await settle(tester);
+      await tester.tap(find.text(t.socAge));
+      await tester.tap(find.text(t.socAccept));
+      await tester.enterText(find.byType(TextField), 'Asha');
+      await settle(tester);
+      await tester.tap(find.text(titleCase(t.socContinue)));
+      await settle(tester);
+      expect(find.textContaining('profile: INVALID_ARGUMENT'), findsOneWidget);
+      expect(find.text(titleCase(t.socContinue)), findsOneWidget);
       expect(tester.takeException(), isNull);
       await end(tester);
     });

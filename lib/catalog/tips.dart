@@ -40,7 +40,7 @@ String? sectionOfRoute(String route) => switch (route) {
       _ => null,
     };
 
-const kVersionsWithoutTips = <String>{'1.6.1'};
+const kVersionsWithoutTips = <String>{'1.6.1', '1.14.1'};
 
 final List<Tip> kTips = [
   Tip('calendar',

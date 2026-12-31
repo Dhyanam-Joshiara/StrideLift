@@ -37268,6 +37268,12 @@ abstract class AppLocalizations {
   /// **'Friends is not set up correctly yet. Please tell the person who runs StrideLift.'**
   String get socErrSetup;
 
+  /// No description provided for @socErrGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google did not finish the sign-in. Please try again. If it keeps happening, send a picture of this to the person who runs StrideLift.'**
+  String get socErrGoogle;
+
   /// No description provided for @socErrCode.
   ///
   /// In en, this message translates to:
