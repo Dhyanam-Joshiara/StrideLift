@@ -10,6 +10,7 @@ import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/part_filter.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
@@ -365,6 +366,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         ),
         const SizedBox(height: 10),
         _filterChips(gc),
+        if (fit.partsToFilter.isNotEmpty) ...[const SizedBox(height: 6), const AreaFilter()],
         const SizedBox(height: 12),
       ],
     );

@@ -59,6 +59,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `muscle_target_card.dart` | Which muscles an exercise works, on a body drawing. |
 | `line_art.dart` | Reads and plays a drawing. `kLineArt` is the list of drawings. |
 | `exercise_parts.dart` | The parts of a muscle an exercise works. |
+| `part_filter.dart` | Chips to filter exercises by body area and by part of a muscle |
 | `part_hints.dart` | Same part twice? Offers another one. |
 | `muscle_explorer.dart` | All muscles and their work, to explore. |
 | `muscle_colors.dart` | One colour per muscle group. |

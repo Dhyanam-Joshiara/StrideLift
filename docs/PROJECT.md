@@ -77,6 +77,8 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 **Asked for by the owner:** more than one quick pick, and cardio. The quick picks replaced each other although the sheet said "mix freely"; now they add up. Cardio was there, but below all muscles, and the machines of the gym could not be reached from this sheet at all.
 
+**Filter for parts of a muscle, asked for by the owner** (example: only the lower back). The app already knew for each exercise which part it trains most and which only helps, so the filter uses that. Only 3 exercises are made for the lower back, but 32 more train it, such as deadlifts and good mornings; they follow under "Also works lower back", easier ones first. The body areas stand in a row of their own in the exercise list, because a filter behind a button is not found.
+
 ## Version 1.15.0: built 31 December 2026
 
 **Asked for:** make Friends more visible, so that people feel connected, with a section of its own; and store the backup in the Google account used for Friends.
@@ -462,7 +464,7 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
-| 1.15.1 | The real 1.15.0, several quick picks, cardio in sight |
+| 1.15.1 | The real 1.15.0, several quick picks, cardio in sight, filter by part of a muscle |
 | 1.15.0 | The week as a race with friends, a feed, backup to the same Google account. The download held 1.14.1 by mistake |
 | 1.14.0 | Friends, groups, leaderboards and chat |
 | 1.8.0 | Backups that survive removing the app, weight hints, missing muscle parts, progress reports, tours, 74 more foods, 32 findings fixed |

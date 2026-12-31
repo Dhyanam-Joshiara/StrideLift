@@ -12,6 +12,7 @@ flutter test test/split_test.dart # one file
 | Area | Files |
 |---|---|
 | Splits and today's pick | `split_test` |
+| Filter by part of a muscle | `part_filter_test` |
 | GPS runs | `run_tracker_test`, `activity_map_test` |
 | Intervals, training load, contrast | `training_form_test` |
 | Sleep, mood and coach | `wellness_test` |

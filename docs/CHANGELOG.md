@@ -6,6 +6,7 @@ The download called 1.15.0 held the old app by mistake, so phones updated and st
 
 1. **Quick picks add up.** Under "Change" on Home you can tick more than one, for example Chest and arms with Legs. "Clear" starts over.
 2. **Cardio in sight.** "Cardio and sports" stands right below the quick picks. "Cardio in the gym" opens treadmill, bike, rower and more.
+3. **Filter by part of a muscle.** In the exercise list tap Back, then Lower back, or Chest, then Upper chest: 24 parts in all. First come the exercises made for it, then those that train it too. The same filter is there when you build a workout or a routine.
 
 ## 1.15.0
 
