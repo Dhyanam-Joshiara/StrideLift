@@ -22004,7 +22004,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get socPosted => 'Shared with your friends';
 
   @override
-  String get socPostReply => 'Write a message';
+  String socPostReply(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String socClapToo(int n) {
+    return 'Clap, $n so far';
+  }
 
   @override
   String get socPostDelete => 'Delete post';
@@ -22305,12 +22312,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String socInvite(String code, String url) {
-    return 'Let\'s train together on StrideLift and see who is ahead this week.\n\n1. Get the free Android app: $url\n2. Tap Friends at the top of Home and join\n3. Tap Add a friend and type my code: $code';
+    return 'Let\'s train together on StrideLift and see who is ahead this week.\n\n1. Get the free Android app here: $url\n2. Tap Friends at the top of Home and join\n3. Tap Add a friend and type my code: $code';
   }
 
   @override
   String socGroupInvite(String group, String code, String url) {
-    return 'Join our group $group on StrideLift. We train together and share one track.\n\n1. Get the free Android app: $url\n2. Tap Friends at the top of Home and join\n3. Tap Join with a code and type: $code';
+    return 'Join our group $group on StrideLift. We train together and share one track.\n\n1. Get the free Android app here: $url\n2. Tap Friends at the top of Home and join\n3. Tap Join with a code and type: $code';
   }
 
   @override

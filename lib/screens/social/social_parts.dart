@@ -429,11 +429,9 @@ void showInvite(BuildContext context, {required String code, required String inv
       ]),
     );
 
-const kAppDownload = '$kRepoUrl/releases/latest/download/StrideLift-arm64-v8a.apk';
+String friendInvite() => t.socInvite(showCode(Social.instance.code), kRepoUrl);
 
-String friendInvite() => t.socInvite(showCode(Social.instance.code), kAppDownload);
-
-String groupInvite(SocialGroup g) => t.socGroupInvite(g.name, showCode(g.code), kAppDownload);
+String groupInvite(SocialGroup g) => t.socGroupInvite(g.name, showCode(g.code), kRepoUrl);
 
 InputDecoration socialField(GymColors gc, String hint, {Color? color}) => InputDecoration(
       hintText: hint,

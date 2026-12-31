@@ -120,11 +120,10 @@ class _FriendsScreenState extends State<FriendsScreen> {
           ]),
         ),
         const SizedBox(height: 14),
-        ClubMetrics(value: _s.board, onPick: _s.setBoard),
-        const SizedBox(height: 14),
+        if (stand.alone || _people) ...[ClubMetrics(value: _s.board, onPick: _s.setBoard), const SizedBox(height: 14)],
         RaceLanes(
           tone: tone,
-          racers: [...racersOf(stand, 6), if (stand.rows.length < 3) ...openLanes(3 - stand.rows.length)],
+          racers: [...racersOf(stand, _people ? 6 : 3), if (stand.rows.length < 3) ...openLanes(3 - stand.rows.length)],
           onTap: (r) => r.me
               ? showSocialSettings(context)
               : r.open

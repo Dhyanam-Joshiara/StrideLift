@@ -4,11 +4,15 @@ mixin _Feed on _SocialCore, _People {
   static const _page = 10;
   static const _held = 60;
   static const _again = Duration(seconds: 45);
+  static const _claps = Duration(minutes: 10);
 
   PhotoShelf shelf = PhotoShelf();
   List<Post> _posts = [];
   DateTime? _feedSeen;
   DateTime? _ownAt;
+  DateTime? _friendsAt;
+  DateTime? _sweptAt;
+  final Map<String, DateTime> _readFor = {};
   final Map<String, Uint8List> _photos = {};
   final Map<String, Future<Uint8List?>> _asking = {};
 
@@ -71,6 +75,9 @@ mixin _Feed on _SocialCore, _People {
   @override
   Future<void> _readFeed(bool force) async {
     final who = uid;
+    final now = _clock();
+    final late = _friendsAt == null || now.difference(_friendsAt!).abs() > _claps;
+    if (force || late) _friendsAt = now;
     final due = <String>[];
     for (final f in accepted) {
       final posted = f.card.posted;
@@ -78,10 +85,8 @@ mixin _Feed on _SocialCore, _People {
         _posts.removeWhere((p) => p.by == f.uid);
         continue;
       }
-      final last = _posts.where((p) => p.by == f.uid).firstOrNull?.at;
-      if (force || last == null || posted.isAfter(last.add(const Duration(seconds: 1)))) due.add(f.uid);
+      if (force || late || _readFor[f.uid] != posted) due.add(f.uid);
     }
-    final now = _clock();
     if (force || _ownAt == null || now.difference(_ownAt!).abs() > _again) {
       due.add(who);
       _ownAt = now;
@@ -90,8 +95,14 @@ mixin _Feed on _SocialCore, _People {
       await Future.wait([for (final u in due.skip(i).take(6)) _readPosts(u)]);
       if (uid != who) return;
     }
+    for (final f in accepted) {
+      if (f.card.posted case final at? when due.contains(f.uid)) _readFor[f.uid] = at;
+    }
     unawaited(shelf.keepOnly({for (final p in feed) if (p.photo) p.id}));
-    if (force) unawaited(_sweepPosts(who));
+    if (_sweptAt == null || now.difference(_sweptAt!).abs() > const Duration(hours: 20)) {
+      _sweptAt = now;
+      unawaited(_sweepPosts(who));
+    }
   }
 
   Future<void> _sweepPosts(String who) async {
@@ -122,23 +133,48 @@ mixin _Feed on _SocialCore, _People {
     }
   }
 
-  Future<SocialError?> post(PostDraft draft, {String text = '', PostPhoto? photo}) => act('post', () async {
+  Future<SocialError?> post(PostDraft draft, {String text = '', PostPhoto? photo, String? id}) => act('post', () async {
         if (!active) throw const SocialError(SocialProblem.signedOut);
         if (!postsLeft) throw const SocialError(SocialProblem.tooMany);
-        final p = draft.toPost(newId(), uid, _clock().toUtc(),
+        var p = draft.toPost(id ?? newId(), uid, _clock().toUtc(),
             text: text, photo: photo != null, ratio: photo?.ratio.clamp(0.4, 2.5).toDouble() ?? 1);
-        await _db.commit([
-          SocialWrite.create(p.path, {...p.facts, 'claps': const []}, stamps: const ['at']),
-          if (photo != null) SocialWrite.create('${p.path}/photo/p', {'b': base64Encode(photo.bytes)}),
-          SocialWrite.patch('users/$uid', const {}, stamps: const ['updated', 'posted']),
-        ]);
-        if (photo != null) {
+        final there = id == null ? null : await _db.get(p.path);
+        if (there != null) {
+          p = Post.read(p.id, uid, there.data) ?? p;
+        } else {
+          final me = (await _db.get('users/$uid'))?.data ?? const {};
+          final day = math.max(_clock().toUtc().millisecondsSinceEpoch ~/ Duration.millisecondsPerDay, _int(me['pd']));
+          final n = _int(me['pd']) == day ? _int(me['pn']) + 1 : 1;
+          if (n > kPostsPerDay) throw const SocialError(SocialProblem.tooMany);
+          await _db.commit([
+            SocialWrite.create(p.path, {...p.facts, 'claps': const []}, stamps: const ['at']),
+            if (photo != null) SocialWrite.create('${p.path}/photo/p', {'b': base64Encode(photo.bytes)}),
+            SocialWrite.patch('users/$uid', {'post': p.id, 'pd': day, 'pn': n}, stamps: const ['updated', 'posted']),
+          ]);
+        }
+        if (photo != null && p.photo) {
           _photos[p.id] = photo.bytes;
           unawaited(shelf.keep(p.id, photo.bytes));
         }
-        _posts = [p, ..._posts];
+        _posts = [p, ..._posts.where((x) => x.id != p.id)];
         _changed();
       });
+
+  @override
+  Future<void> _takeBackClaps() async {
+    final from = _clock().toUtc().subtract(const Duration(days: kPostDays));
+    for (final f in accepted) {
+      await _ignore(_SocialCore._gone, () async {
+        final docs = await _db.query('users/${f.uid}/posts',
+            where: [('at', 'GREATER_THAN_OR_EQUAL', from)], order: 'at', down: true, limit: 20);
+        for (final d in docs) {
+          if (d.data['claps'] case final List l when l.contains(uid)) {
+            await _db.commit([SocialWrite.patch(d.path, const {}, drops: {'claps': uid})]);
+          }
+        }
+      });
+    }
+  }
 
   Future<SocialError?> clap(Post p) async {
     if (p.by == uid || !active) return null;
@@ -161,7 +197,10 @@ mixin _Feed on _SocialCore, _People {
   }
 
   Future<SocialError?> deletePost(Post p) => act('post/${p.id}', () async {
-        await _db.commit(_dropPost(p.by, p.id, p.photo));
+        await _db.commit([
+          ..._dropPost(p.by, p.id, p.photo),
+          SocialWrite.patch('users/${p.by}', const {}, stamps: const ['updated', 'posted']),
+        ]);
         _posts.removeWhere((x) => x.id == p.id);
         _photos.remove(p.id);
         _changed();
@@ -186,6 +225,7 @@ mixin _Feed on _SocialCore, _People {
         final text = d?.data['b'];
         if (text is! String) return null;
         bytes = base64Decode(text);
+        if (!safePhoto(bytes)) return null;
         unawaited(shelf.keep(p.id, bytes));
       } catch (e) {
         debugPrint('Friends: photo not loaded, $e');
@@ -202,6 +242,11 @@ mixin _Feed on _SocialCore, _People {
     _photos.clear();
     _feedSeen = null;
     _ownAt = null;
+    _friendsAt = null;
+    _sweptAt = null;
+    _readFor.clear();
     unawaited(shelf.keepOnly(const {}));
   }
 }
+
+int _int(Object? v) => v is int ? v : 0;

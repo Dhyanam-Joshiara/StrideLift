@@ -203,6 +203,8 @@ class FakeCloud {
   }
 }
 
+Uint8List jpg([int side = 8]) => img.encodeJpg(img.Image(width: side, height: side));
+
 class FakeKeys implements SocialKeys {
   GoogleProof? next = (token: 'google', access: false);
   int asked = 0;
@@ -295,7 +297,7 @@ void main() {
       final s = await joined();
       final text = friendInvite();
       expect(text, contains(showCode(s.code)));
-      expect(text, contains('releases/latest/download/StrideLift-arm64-v8a.apk'));
+      expect(text, contains('https://github.com/Dhyanam-Joshiara/StrideLift\n'));
       expect(readCode(text), s.code);
       cloud.groupOf('g1', 'Sunday Runners 2027', 'me', {'me': {'name': 'Me'}});
       final g = SocialGroup(id: 'g1', owner: 'me', name: 'Sunday Runners 2027', code: 'ABCD2345', state: 'on');
@@ -487,6 +489,15 @@ void main() {
       await s.refresh();
       expect(cloud.count('users/zed:runQuery'), 1);
       expect((s.feed.first.id, s.newPosts), ('p3', 1));
+      cloud.docs.remove('users/zed/posts/p3');
+      cloud.docs['users/zed']!['posted'] = cloud.now.add(const Duration(minutes: 1));
+      clock = clock.add(const Duration(minutes: 2));
+      await s.refresh();
+      expect([for (final p in s.feed) p.id], ['p2', 'p1'], reason: 'a deleted post goes on the next look');
+      cloud.docs['users/zed/posts/p1']!['claps'] = ['cat', 'me'];
+      clock = clock.add(const Duration(minutes: 11));
+      await s.refresh();
+      expect(s.feed.last.claps, {'cat', 'me'}, reason: 'claps are looked up again after a while');
     });
 
     test('a workout, words and a photo go out in one step, numbers are the real ones', () async {
@@ -505,6 +516,7 @@ void main() {
       expect(doc['muscles'], ['chest']);
       expect(cloud.docs['users/me/posts/$id/photo/p']!['b'], base64Encode(photo.bytes));
       expect(cloud.docs['users/me']!['posted'], isA<DateTime>());
+      expect((cloud.docs['users/me']!['post'], cloud.docs['users/me']!['pn']), (id, 1));
       expect(await s.photoOf(s.feed.single), photo.bytes);
       expect(await s.deletePost(s.feed.single), isNull);
       expect(cloud.docs.keys.where((k) => k.contains('/posts/')), isEmpty);
@@ -517,17 +529,19 @@ void main() {
       cloud
         ..posted('zed', 'p1', data: {'photo': true, 'ratio': 1.5})
         ..posted('cat', 'p2', data: {'photo': true})
-        ..docs['users/zed/posts/p1/photo/p'] = {'b': base64Encode([1, 2, 3])};
+        ..docs['users/zed/posts/p1/photo/p'] = {'b': base64Encode(jpg())};
       final s = Social.instance = build()..shelf = PhotoShelf(() async => home);
       await s.join(as: 'Me', color: 3, share: {...kSocialShares});
       await s.refresh(force: true);
       final p = s.feed.firstWhere((p) => p.id == 'p1');
       final both = await Future.wait([s.photoOf(p), s.photoOf(p)]);
-      expect(both, everyElement([1, 2, 3]));
+      expect(both, everyElement(jpg()));
       expect(cloud.count('p1/photo/p'), 1);
       expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull);
+      cloud.docs['users/cat/posts/p2/photo/p'] = {'b': base64Encode(jpg(2400))};
+      expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull, reason: 'no phone has to open a giant picture');
       await pumpEventQueue();
-      expect(await PhotoShelf(() async => home).read('p1'), [1, 2, 3]);
+      expect(await PhotoShelf(() async => home).read('p1'), jpg());
       await s.signOut();
       for (var i = 0; i < 50 && await File('${home.path}/feed/p1.jpg').exists(); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -550,6 +564,30 @@ void main() {
       expect(p.claps, isEmpty);
     });
 
+    test('a lost answer never posts twice', () async {
+      final s = await joined();
+      cloud.loseAnswer = true;
+      final id = newId();
+      expect((await s.post(const PostDraft(), text: 'Once', id: id))!.problem, SocialProblem.offline);
+      expect(s.feed, isEmpty);
+      expect(await s.post(const PostDraft(), text: 'Once', id: id), isNull);
+      expect(cloud.docs.keys.where((k) => k.startsWith('users/me/posts/')).length, 1);
+      expect(s.feed.length, 1);
+    });
+
+    test('leaving takes the claps back, a post is reported on its own', () async {
+      cloud
+        ..posted('zed', 'p1', data: {'claps': ['me', 'cat']})
+        ..posted('cat', 'p' * 20);
+      final s = await joined();
+      final p = s.feed.firstWhere((p) => p.by == 'cat');
+      expect(await s.report(who: 'cat', reason: 'mean', place: p.path), isNull);
+      expect(await s.report(who: 'cat', reason: 'mean', place: 'links/x'), isNull);
+      expect(cloud.docs.keys.where((k) => k.startsWith('reports/')), ['reports/me_cat_mean_${'p' * 20}', 'reports/me_cat_mean']);
+      expect(await s.deleteAccount(), isNull);
+      expect(cloud.docs['users/zed/posts/p1']!['claps'], ['cat']);
+    });
+
     test('ten posts a day, and nothing after signing out', () async {
       final s = await joined();
       for (var i = 0; i < 10; i++) {
@@ -568,7 +606,8 @@ void main() {
         ..posted('me', 'old', at: cloud.now.subtract(const Duration(days: 31)), data: {'photo': true})
         ..docs['users/me/posts/old/photo/p'] = {'b': 'x'}
         ..posted('me', 'mine');
-      await s.refresh(force: true);
+      clock = clock.add(const Duration(hours: 21));
+      await s.refresh();
       await pumpEventQueue();
       expect(cloud.docs.keys.where((k) => k.startsWith('users/me/posts/')), ['users/me/posts/mine']);
       expect([for (final p in s.feed) p.id], containsAll(['p1', 'mine']));
@@ -1440,7 +1479,7 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.byType(PostCard), findsNWidgets(2));
         expect(s.newPosts, 0, reason: 'seen once the feed is open');
-        final clap = find.descendant(of: find.byType(PostCard).first, matching: find.text(t.socClaps(1)));
+        final clap = find.descendant(of: find.byType(PostCard).first, matching: find.text(t.socClapToo(1)));
         unawaited(Scrollable.ensureVisible(tester.element(clap), alignment: 0.5));
         await settle(tester);
         await tester.runAsync(() async {

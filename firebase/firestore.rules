@@ -107,14 +107,35 @@ service cloud.firestore {
         return get(linkAt(pairOf(me(), uid))).data.state == 'on';
       }
 
+      function noPosts() {
+        return !request.resource.data.keys().hasAny(['posted', 'post', 'pd', 'pn']);
+      }
+
+      function samePosts(more) {
+        return !changed().hasAny(['post', 'pd', 'pn'].concat(more));
+      }
+
+      function dropsPost() {
+        return samePosts([]) && request.resource.data.posted == request.time;
+      }
+
+      function addsPost() {
+        let d = request.resource.data;
+        let last = resource.data.get('pd', 0);
+        let day = int(request.time.toMillis() / 86400000);
+        return d.posted == request.time
+          && goodId(d.post) && d.post != resource.data.get('post', '')
+          && d.pd is int && d.pd >= last && d.pd >= day - 1 && d.pd <= day + 1
+          && d.pn == (d.pd == last ? resource.data.pn + 1 : 1)
+          && d.pn <= 10;
+      }
+
       function valid() {
         return request.resource.data.keys().hasOnly(
-            ['name', 'color', 'week', 'workouts', 'minutes', 'km', 'streak', 'medals', 'updated', 'posted'])
+            ['name', 'color', 'week', 'workouts', 'minutes', 'km', 'streak', 'medals', 'updated', 'posted', 'post', 'pd', 'pn'])
           && goodCard(request.resource.data)
           && request.resource.data.updated == request.time
-          && (!('posted' in request.resource.data)
-            || request.resource.data.posted == request.time
-            || (resource != null && request.resource.data.posted == resource.data.get('posted', null)));
+          && (resource == null ? noPosts() : (samePosts(['posted']) || dropsPost() || addsPost()));
       }
 
       allow get: if signedIn() && (me() == uid || isFriend());
@@ -126,8 +147,8 @@ service cloud.firestore {
           return /databases/$(database)/documents/users/$(uid)/posts/$(pid)/photo/p;
         }
 
-        function sees() {
-          return signedIn() && (me() == uid || isFriend());
+        function sees(at) {
+          return signedIn() && (me() == uid || (at > request.time - duration.value(31, 'd') && isFriend()));
         }
 
         function goodPost(d) {
@@ -165,17 +186,18 @@ service cloud.firestore {
               || (was.difference(now) == mine && now.difference(was).size() == 0));
         }
 
-        allow get: if sees();
-        allow list: if sees() && request.query.limit <= 20;
+        allow get: if signedIn() && (me() == uid || sees(resource.data.at));
+        allow list: if sees(resource.data.at) && request.query.limit <= 20;
         allow create: if signedIn() && me() == uid && goodId(pid) && goodPost(request.resource.data)
           && getAfter(userAt(uid)).data.posted == request.time
+          && getAfter(userAt(uid)).data.post == pid
           && rested()
           && request.resource.data.photo == existsAfter(photoAt());
         allow update: if signedIn() && me() != uid && isFriend() && claps();
         allow delete: if signedIn() && me() == uid && !existsAfter(photoAt());
 
         match /photo/{one} {
-          allow get: if sees();
+          allow get: if signedIn() && (me() == uid || sees(get(/databases/$(database)/documents/users/$(uid)/posts/$(pid)).data.at));
           allow create: if signedIn() && me() == uid && one == 'p'
             && request.resource.data.keys().hasOnly(['b'])
             && request.resource.data.b is string
@@ -523,13 +545,18 @@ service cloud.firestore {
     }
 
     match /reports/{id} {
+      function reportId() {
+        return me() + '_' + request.resource.data.who + '_' + request.resource.data.reason;
+      }
+
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['by', 'who', 'reason', 'place', 'text', 'at'])
         && request.resource.data.by == me()
         && request.resource.data.who is string
         && request.resource.data.who != me()
         && request.resource.data.reason in ['spam', 'mean', 'name', 'unsafe', 'other']
-        && id == me() + '_' + request.resource.data.who + '_' + request.resource.data.reason
+        && (id == reportId() || (request.resource.data.place.matches('^users/[A-Za-z0-9]{1,128}/posts/[A-Za-z0-9]{20}$')
+          && id == reportId() + '_' + request.resource.data.place.split('/')[3]))
         && request.resource.data.place is string && request.resource.data.place.size() <= 200
         && request.resource.data.text is string && request.resource.data.text.size() <= 500
         && request.resource.data.at == request.time

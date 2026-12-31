@@ -30,6 +30,15 @@ PostPhoto? _shrink(Uint8List raw) {
   return null;
 }
 
+bool safePhoto(Uint8List bytes) {
+  try {
+    final info = img.JpegDecoder().startDecode(bytes);
+    return info != null && info.width > 0 && info.height > 0 && info.width <= 2000 && info.height <= 2000;
+  } catch (_) {
+    return false;
+  }
+}
+
 Future<PostPhoto?> shrinkPhoto(Uint8List raw) async {
   try {
     return await compute(_shrink, raw);

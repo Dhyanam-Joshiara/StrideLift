@@ -21681,7 +21681,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get socPosted => 'Shared with your friends';
 
   @override
-  String get socPostReply => 'Write a message';
+  String socPostReply(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String socClapToo(int n) {
+    return 'Clap, $n so far';
+  }
 
   @override
   String get socPostDelete => 'Delete post';

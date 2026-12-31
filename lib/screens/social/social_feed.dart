@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
+import '../../models/home_day.dart' show firstNameOf;
 import '../../models/workout.dart';
 import '../../services/social/social.dart';
 import '../../state/fit_state.dart';
@@ -114,7 +115,8 @@ class PostCard extends StatelessWidget {
     final name = mine ? t.socYou : someName(_s.nameOf(post.by));
     final friend = mine ? null : _s.friend(post.by);
     final facts = postFacts(post);
-    final side = post.muscles.isNotEmpty && !post.photo;
+    final body = post.muscles.isNotEmpty && !post.photo;
+    final side = body && !lookBig(context);
     return Container(
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -175,6 +177,8 @@ class PostCard extends StatelessWidget {
               if (side) ...[const SizedBox(width: 10), PostBody(post.muscles)],
             ]),
           ),
+        if (body && !side)
+          Padding(padding: const EdgeInsets.only(top: 12), child: Center(child: PostBody(post.muscles))),
         if (post.text.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 0),
@@ -185,7 +189,7 @@ class PostCard extends StatelessWidget {
           child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, children: [
             _clapButton(context, gc, mine),
             if (friend != null && _s.chat)
-              LinkButton(t.socPostReply, size: 15, color: gc.textSecondary, onTap: () => goFriendChat(friend)),
+              LinkButton(t.socPostReply(firstNameOf(name)), size: 15, color: gc.textSecondary, onTap: () => goFriendChat(friend)),
           ]),
         ),
       ]),
@@ -195,7 +199,9 @@ class PostCard extends StatelessWidget {
   Widget _clapButton(BuildContext context, GymColors gc, bool mine) {
     final n = post.claps.length;
     final on = post.claps.contains(_s.uid);
-    final text = mine ? (n == 0 ? t.socClapsNone : t.socClaps(n)) : (n == 0 ? t.socClap : t.socClaps(n));
+    final text = mine
+        ? (n == 0 ? t.socClapsNone : t.socClaps(n))
+        : (n == 0 ? t.socClap : (on ? t.socClaps(n) : t.socClapToo(n)));
     final row = Container(
       constraints: const BoxConstraints(minHeight: 44),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -317,7 +323,7 @@ class _PostPictureState extends State<PostPicture> {
           child: ColoredBox(
             color: gc.bgRaised2,
             child: bytes != null
-                ? Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, _, _) => const SizedBox())
+                ? Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true, cacheWidth: 1080, errorBuilder: (_, _, _) => const SizedBox())
                 : Center(
                     child: _missing
                         ? LinkButton(t.socPhotoRetry, size: 15, onTap: () => unawaited(_load()))
@@ -358,6 +364,7 @@ class _PostSheetState extends State<_PostSheet> {
   ];
   late LoggedSession? _picked = _recent.firstOrNull;
   PostPhoto? _photo;
+  final _id = newId();
   bool _reading = false;
 
   @override
@@ -389,7 +396,7 @@ class _PostSheetState extends State<_PostSheet> {
     FocusScope.of(context).unfocus();
     final s = _picked;
     final e = await Social.instance
-        .post(s == null ? const PostDraft() : PostDraft.of(s), text: _text.text, photo: _photo);
+        .post(s == null ? const PostDraft() : PostDraft.of(s), text: _text.text, photo: _photo, id: _id);
     if (!mounted) return;
     if (socialSaid(context, e, good: t.socPosted)) Navigator.of(context).pop(true);
   }
@@ -403,7 +410,13 @@ class _PostSheetState extends State<_PostSheet> {
     final ready = !_reading && (draft != null || photo != null || tidyText(_text.text, kPostText).isNotEmpty);
     return ListenableBuilder(
       listenable: Social.instance,
-      builder: (context, _) => AppSheet(children: [
+      builder: (context, _) => AppSheet(footer: Social.instance.busy('post')
+            ? SizedBox(
+                height: 56,
+                child: Center(
+                    child: SizedBox.square(
+                        dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.4, color: gc.ember))))
+            : GoButton(label: t.socPostGo, onTap: ready ? () => unawaited(_send()) : null), children: [
         SheetTitle(t.socPostTitle, subtitle: t.socPostWho(kPostDays)),
         const SizedBox(height: 16),
         if (widget.session == null && _recent.isNotEmpty) ...[
@@ -456,14 +469,6 @@ class _PostSheetState extends State<_PostSheet> {
               onTap: () {
                 if (!_reading) unawaited(_addPhoto());
               }),
-        const SizedBox(height: 16),
-        Social.instance.busy('post')
-            ? SizedBox(
-                height: 56,
-                child: Center(
-                    child: SizedBox.square(
-                        dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.4, color: gc.ember))))
-            : GoButton(label: t.socPostGo, onTap: ready ? () => unawaited(_send()) : null),
       ]),
     );
   }

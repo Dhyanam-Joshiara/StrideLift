@@ -36623,8 +36623,14 @@ abstract class AppLocalizations {
   /// No description provided for @socPostReply.
   ///
   /// In en, this message translates to:
-  /// **'Write a message'**
-  String get socPostReply;
+  /// **'Message {name}'**
+  String socPostReply(String name);
+
+  /// No description provided for @socClapToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Clap, {n} so far'**
+  String socClapToo(int n);
 
   /// No description provided for @socPostDelete.
   ///
@@ -37175,13 +37181,13 @@ abstract class AppLocalizations {
   /// No description provided for @socInvite.
   ///
   /// In en, this message translates to:
-  /// **'Let\'s train together on StrideLift and see who is ahead this week.\n\n1. Get the free Android app: {url}\n2. Tap Friends at the top of Home and join\n3. Tap Add a friend and type my code: {code}'**
+  /// **'Let\'s train together on StrideLift and see who is ahead this week.\n\n1. Get the free Android app here: {url}\n2. Tap Friends at the top of Home and join\n3. Tap Add a friend and type my code: {code}'**
   String socInvite(String code, String url);
 
   /// No description provided for @socGroupInvite.
   ///
   /// In en, this message translates to:
-  /// **'Join our group {group} on StrideLift. We train together and share one track.\n\n1. Get the free Android app: {url}\n2. Tap Friends at the top of Home and join\n3. Tap Join with a code and type: {code}'**
+  /// **'Join our group {group} on StrideLift. We train together and share one track.\n\n1. Get the free Android app here: {url}\n2. Tap Friends at the top of Home and join\n3. Tap Join with a code and type: {code}'**
   String socGroupInvite(String group, String code, String url);
 
   /// No description provided for @socTheirCode.
