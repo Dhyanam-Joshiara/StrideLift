@@ -1,6 +1,6 @@
 # Friends setup
 
-Done once by whoever publishes the app. It takes about 20 minutes, is free and needs no card. Until the three values in step 5 are filled in, the app shows nothing about friends.
+Done once by whoever publishes the app. It takes about 20 minutes, is free and needs no card. Until the three values in step 5 are filled in, the app shows nothing about friends. For StrideLift they are filled in since 1.14.0.
 
 You need the Google Cloud project from [DRIVE_SETUP.md](DRIVE_SETUP.md) (`StrideLift`). It already has the Android client with your signing fingerprint, which sign-in needs too.
 
@@ -85,7 +85,8 @@ There are no notifications for new messages: they need the paid plan. Messages a
 - A report's `text` is sent by the person who reports, so it can be made up. Look at the real message under `place` before you remove anyone.
 - The free limits are shared by everyone. One person with a self-made program can use them up, and Friends then rests until the next day. Disable that account. Firebase App Check is the stronger answer if it keeps happening.
 - Anyone with a group code can join, without a yes from the owner. The owner can remove people, which also changes the code.
-- People only tick that they are 13 or older. Some countries ask for more, for example a parent's consent under 18 in India (DPDP Act) or under 16 in parts of Europe. Check this before you offer the chat to many people.
+- People tick that they are 16 or older, and nobody whose profile has a lower age can join (`kSocialAge` in `lib/screens/social/social_join.dart`). India asks for a parent's consent under 18 (DPDP Act). Sort this out before you offer Friends to 16 and 17-year-olds beyond your own circle.
+- `kSocialChat` in `lib/social_config.dart` switches chat off for everyone with the next version. Leaderboards, groups and cheers stay, and received cheers get their own page.
 - If you put the app on the Play Store, declare the data that Friends collects (name, email for sign-in, messages, fitness numbers), give a web address where people can ask for deletion, and link a privacy policy.
 
 ## Test the rules

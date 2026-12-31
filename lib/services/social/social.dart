@@ -24,7 +24,7 @@ part 'social_people.dart';
 const kSocialShares = ['workouts', 'minutes', 'km', 'streak', 'medals'];
 
 class Social extends _SocialCore with _People, _Groups, _Chats {
-  Social._() : super(project: kSocialProject, apiKey: kSocialApiKey, webClient: kSocialWebClient);
+  Social._() : super(project: kSocialProject, apiKey: kSocialApiKey, webClient: kSocialWebClient, chat: kSocialChat);
 
   @visibleForTesting
   Social.test({
@@ -38,6 +38,7 @@ class Social extends _SocialCore with _People, _Groups, _Chats {
     super.clock,
     super.today,
     super.gap,
+    super.chat,
   }) : super(testing: true);
 
   static Social instance = Social._();
@@ -53,6 +54,7 @@ abstract class _SocialCore extends ChangeNotifier {
     SocialKeys? keys,
     this.source = const FitSource(),
     this.testing = false,
+    this.chat = true,
     DateTime Function()? clock,
     DateTime Function()? today,
     this.gap = const Duration(milliseconds: 1200),
@@ -67,6 +69,7 @@ abstract class _SocialCore extends ChangeNotifier {
   final SocialHosts hosts;
   final SocialSource source;
   final bool testing;
+  final bool chat;
   final Duration gap;
   final SocialKeys _keys;
   final DateTime Function() _clock;

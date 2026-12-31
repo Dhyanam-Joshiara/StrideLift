@@ -191,10 +191,12 @@ class _FriendsScreenState extends State<FriendsScreen> {
             child: GhostButton(
                 label: t.socGroupJoin, icon: PhosphorIconsRegular.signIn, onTap: () => showJoinGroup(context))),
       ]),
-      const SizedBox(height: 18),
-      Text(t.socChatNote,
-          textAlign: TextAlign.center,
-          style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+      if (_s.chat) ...[
+        const SizedBox(height: 18),
+        Text(t.socChatNote,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary)),
+      ],
     ];
   }
 

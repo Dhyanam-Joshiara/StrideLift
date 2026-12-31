@@ -123,9 +123,9 @@ The download is the newest published release. If something on this page is missi
 
 **Is this medical advice?** No. Calories, training load and suggestions are estimates. If you have a health condition, are pregnant or are under 18, talk to a doctor. Under 18 the app offers no calorie cuts, no fasting and no goal weight.
 
-## Coming soon
+## Friends, groups and chat
 
-- **Friends, groups and chat.** The code is written but switched off until the publisher sets up a free Firebase project ([how](docs/FRIENDS_SETUP.md)). Current downloads do not show it.
+Optional, from version 1.14.0, for people from 16 years. Join with Google and swap codes with a friend. You see each other's week on a leaderboard, can cheer, chat, and start groups with challenges. Your name and the numbers you leave on are stored online with Google Firebase, and so are your messages. Weight, food, sleep, mood, routes and photos are never shared. You can delete the account at any time in Friends settings.
 
 ## Ideas for later
 
@@ -156,7 +156,7 @@ graph LR
   F --> C[lib/catalog]
   F --> V[lib/services]
   V --> P[Phone storage, GPS, notifications, Health Connect]
-  V --> N[GitHub, Google Drive, Firebase when set up]
+  V --> N[GitHub, Google Drive, Firebase for Friends]
 ```
 
 ### Folder map

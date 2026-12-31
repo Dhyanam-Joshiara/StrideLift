@@ -2522,7 +2522,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get fullyOfflineWhy =>
-      'No account and no servers of ours. Your data stays on this phone and in your own backups.';
+      'No account needed. Your data stays on this phone and in your own backups. Only if you join Friends, the numbers you choose and your messages go online.';
 
   @override
   String get yoursToTake => 'Твої дані належать тобі';
@@ -21813,7 +21813,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get socWhereBody =>
-      'Shared numbers and messages are stored online with Google Firebase. Google sign-in uses your email only to find your account again. The person who runs StrideLift could read messages, for example when something is reported.';
+      'Everything you share here is stored online with Google Firebase. Google sign-in uses your email only to find your account again. The person who runs StrideLift could read it, for example when something is reported.';
 
   @override
   String get socNameLabel => 'Your name for friends';
@@ -21830,7 +21830,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get socAge => 'I am 13 or older';
+  String get socAge => 'I am 16 or older';
 
   @override
   String get socAccept => 'I accept the community rules';
@@ -21982,6 +21982,27 @@ class AppLocalizationsUk extends AppLocalizations {
   String get socCheer => 'Cheer';
 
   @override
+  String get socCheers => 'Cheers';
+
+  @override
+  String socCheersNew(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n new cheers', one: '1 new cheer');
+    return '$_temp0';
+  }
+
+  @override
+  String get socCheersEmpty => 'No cheers yet. Send the first one.';
+
+  @override
+  String get socCheerSend => 'Send a cheer';
+
+  @override
+  String get socCheerDelete => 'Delete cheer';
+
+  @override
+  String get socAdultOnly => 'Friends is for people from 16 years. The age in your profile is lower.';
+
+  @override
   String get socCheerSent => 'Cheer sent';
 
   @override
@@ -22009,7 +22030,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get socRemoveBody =>
-      'You stop seeing each other\'s numbers, and your chat is deleted for both of you. They are not told.';
+      'You stop seeing each other\'s numbers, and everything you sent each other is deleted for both of you. They are not told.';
 
   @override
   String get socBlock => 'Block';
@@ -22021,7 +22042,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get socBlockBody =>
-      'They cannot write to you or send requests, and your chat is deleted for both of you. In a shared group you will not see their messages, but they can still see your group numbers.';
+      'They cannot reach you here or send requests, and everything you sent each other is deleted for both of you. In a shared group they can still see your group numbers.';
 
   @override
   String get socBlockDone => 'Blocked';
@@ -22039,7 +22060,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get socReportTitle => 'What is wrong?';
 
   @override
-  String get socReportBody => 'Your report and this message go to the person who runs StrideLift.';
+  String get socReportBody =>
+      'Your report goes to the person who runs StrideLift, with the name or text you report.';
 
   @override
   String get socReportSpam => 'Spam or ads';
@@ -22099,11 +22121,11 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get socGroupLeaveBody => 'Your messages in this group are deleted too.';
+  String get socGroupLeaveBody => 'Your numbers and anything you sent in this group are deleted too.';
 
   @override
   String get socGroupLeaveOwner =>
-      'Your messages in this group are deleted too, and the longest member takes over.';
+      'Your numbers and anything you sent in this group are deleted too, and the longest member takes over.';
 
   @override
   String get socGroupDelete => 'Delete group';
@@ -22114,14 +22136,14 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get socGroupDeleteBody => 'The group and its chat are deleted for everyone.';
+  String get socGroupDeleteBody => 'The group is deleted for everyone.';
 
   @override
   String get socGroupKick => 'Remove from group';
 
   @override
   String get socGroupKickBody =>
-      'Their messages here are deleted and the group gets a new code, so the old one stops working.';
+      'Their numbers here are deleted and the group gets a new code, so the old one stops working.';
 
   @override
   String get socGroupOwner => 'Owner';
@@ -22266,7 +22288,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get socDeleteBody =>
-      'This removes your name, numbers, messages, friends and groups from the internet, for good. Reports you sent are kept. Your workouts stay on this phone.';
+      'This removes your name, numbers, friends, groups and everything you sent from the internet, for good. Reports you sent are kept. Your workouts stay on this phone.';
 
   @override
   String get socDeleted => 'Your account is deleted.';
@@ -25294,7 +25316,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tipFriendsTitle => 'Train with friends';
 
   @override
-  String get tipFriendsBody => 'Add friends with a code, compare your week and cheer each other on.';
+  String get tipFriendsBody =>
+      'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.';
 
   @override
   String get tipPlanTitle => 'Calories made for you';

@@ -45,6 +45,8 @@ class ColorDots extends StatelessWidget {
       ]);
 }
 
+const kSocialAge = 16;
+
 class SocialJoin extends StatefulWidget {
   const SocialJoin({super.key});
 
@@ -79,6 +81,7 @@ class _SocialJoinState extends State<SocialJoin> {
     final body = AppTheme.f(13.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45);
     final title = AppTheme.f(16, weight: FontWeight.w800, color: gc.text);
     final ready = _age && _rules && tidyName(_name.text).isNotEmpty;
+    if (!fit.lacks('age') && fit.profile.age < kSocialAge) return SocialNote(t.socAdultOnly);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (Social.instance.removedElsewhere) ...[SocialNote(t.socGone), const SizedBox(height: 14)],
       Text(t.socJoinTitle, style: AppTheme.f(26, weight: FontWeight.w800, color: gc.text, height: 1.15)),

@@ -21574,7 +21574,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get socAge => 'मेरी उम्र 13 या उससे ज़्यादा है';
+  String get socAge => 'मेरी उम्र 16 या उससे ज़्यादा है';
 
   @override
   String get socAccept => 'मुझे कम्युनिटी के नियम मंज़ूर हैं';
@@ -21719,6 +21719,27 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get socCheer => 'हौसला दें';
+
+  @override
+  String get socCheers => 'Cheers';
+
+  @override
+  String socCheersNew(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n new cheers', one: '1 new cheer');
+    return '$_temp0';
+  }
+
+  @override
+  String get socCheersEmpty => 'No cheers yet. Send the first one.';
+
+  @override
+  String get socCheerSend => 'Send a cheer';
+
+  @override
+  String get socCheerDelete => 'Delete cheer';
+
+  @override
+  String get socAdultOnly => 'Friends is for people from 16 years. The age in your profile is lower.';
 
   @override
   String get socCheerSent => 'हौसला भेज दिया';

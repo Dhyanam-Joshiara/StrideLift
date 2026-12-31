@@ -61,7 +61,7 @@ class CountBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return Semantics(
-      label: t.socMessagesNew(n),
+      label: newCountText(n),
       excludeSemantics: true,
       child: Container(
         constraints: const BoxConstraints(minWidth: 18),
@@ -281,14 +281,18 @@ class Leaderboard extends StatelessWidget {
       ),
       if (onChat != null && !r.me)
         IconSpot(
-          icon: r.unread > 0 ? PhosphorIconsFill.chatCircle : PhosphorIconsRegular.chatCircle,
-          label: '${t.socMessage}, $name',
+          icon: Social.instance.chat
+              ? (r.unread > 0 ? PhosphorIconsFill.chatCircle : PhosphorIconsRegular.chatCircle)
+              : (r.unread > 0 ? PhosphorIconsFill.handsClapping : PhosphorIconsRegular.handsClapping),
+          label: '${Social.instance.chat ? t.socMessage : t.socCheers}, $name',
           count: r.unread,
           onTap: () => onChat!(r),
         ),
     ]);
   }
 }
+
+String newCountText(int n) => Social.instance.chat ? t.socMessagesNew(n) : t.socCheersNew(n);
 
 class IconSpot extends StatelessWidget {
   const IconSpot({super.key, required this.icon, required this.label, required this.onTap, this.count = 0, this.color});
@@ -302,7 +306,7 @@ class IconSpot extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
-        label: count > 0 ? '$label, ${t.socMessagesNew(count)}' : label,
+        label: count > 0 ? '$label, ${newCountText(count)}' : label,
         excludeSemantics: true,
         child: Pressable(
           onTap: onTap,

@@ -4337,7 +4337,7 @@ abstract class AppLocalizations {
   /// No description provided for @fullyOfflineWhy.
   ///
   /// In en, this message translates to:
-  /// **'No account and no servers of ours. Your data stays on this phone and in your own backups.'**
+  /// **'No account needed. Your data stays on this phone and in your own backups. Only if you join Friends, the numbers you choose and your messages go online.'**
   String get fullyOfflineWhy;
 
   /// No description provided for @yoursToTake.
@@ -36407,7 +36407,7 @@ abstract class AppLocalizations {
   /// No description provided for @socWhereBody.
   ///
   /// In en, this message translates to:
-  /// **'Shared numbers and messages are stored online with Google Firebase. Google sign-in uses your email only to find your account again. The person who runs StrideLift could read messages, for example when something is reported.'**
+  /// **'Everything you share here is stored online with Google Firebase. Google sign-in uses your email only to find your account again. The person who runs StrideLift could read it, for example when something is reported.'**
   String get socWhereBody;
 
   /// No description provided for @socNameLabel.
@@ -36437,7 +36437,7 @@ abstract class AppLocalizations {
   /// No description provided for @socAge.
   ///
   /// In en, this message translates to:
-  /// **'I am 13 or older'**
+  /// **'I am 16 or older'**
   String get socAge;
 
   /// No description provided for @socAccept.
@@ -36710,6 +36710,42 @@ abstract class AppLocalizations {
   /// **'Cheer'**
   String get socCheer;
 
+  /// No description provided for @socCheers.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheers'**
+  String get socCheers;
+
+  /// No description provided for @socCheersNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 new cheer} other{{n} new cheers}}'**
+  String socCheersNew(int n);
+
+  /// No description provided for @socCheersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No cheers yet. Send the first one.'**
+  String get socCheersEmpty;
+
+  /// No description provided for @socCheerSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a cheer'**
+  String get socCheerSend;
+
+  /// No description provided for @socCheerDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete cheer'**
+  String get socCheerDelete;
+
+  /// No description provided for @socAdultOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends is for people from 16 years. The age in your profile is lower.'**
+  String get socAdultOnly;
+
   /// No description provided for @socCheerSent.
   ///
   /// In en, this message translates to:
@@ -36761,7 +36797,7 @@ abstract class AppLocalizations {
   /// No description provided for @socRemoveBody.
   ///
   /// In en, this message translates to:
-  /// **'You stop seeing each other\'s numbers, and your chat is deleted for both of you. They are not told.'**
+  /// **'You stop seeing each other\'s numbers, and everything you sent each other is deleted for both of you. They are not told.'**
   String get socRemoveBody;
 
   /// No description provided for @socBlock.
@@ -36779,7 +36815,7 @@ abstract class AppLocalizations {
   /// No description provided for @socBlockBody.
   ///
   /// In en, this message translates to:
-  /// **'They cannot write to you or send requests, and your chat is deleted for both of you. In a shared group you will not see their messages, but they can still see your group numbers.'**
+  /// **'They cannot reach you here or send requests, and everything you sent each other is deleted for both of you. In a shared group they can still see your group numbers.'**
   String get socBlockBody;
 
   /// No description provided for @socBlockDone.
@@ -36815,7 +36851,7 @@ abstract class AppLocalizations {
   /// No description provided for @socReportBody.
   ///
   /// In en, this message translates to:
-  /// **'Your report and this message go to the person who runs StrideLift.'**
+  /// **'Your report goes to the person who runs StrideLift, with the name or text you report.'**
   String get socReportBody;
 
   /// No description provided for @socReportSpam.
@@ -36923,13 +36959,13 @@ abstract class AppLocalizations {
   /// No description provided for @socGroupLeaveBody.
   ///
   /// In en, this message translates to:
-  /// **'Your messages in this group are deleted too.'**
+  /// **'Your numbers and anything you sent in this group are deleted too.'**
   String get socGroupLeaveBody;
 
   /// No description provided for @socGroupLeaveOwner.
   ///
   /// In en, this message translates to:
-  /// **'Your messages in this group are deleted too, and the longest member takes over.'**
+  /// **'Your numbers and anything you sent in this group are deleted too, and the longest member takes over.'**
   String get socGroupLeaveOwner;
 
   /// No description provided for @socGroupDelete.
@@ -36947,7 +36983,7 @@ abstract class AppLocalizations {
   /// No description provided for @socGroupDeleteBody.
   ///
   /// In en, this message translates to:
-  /// **'The group and its chat are deleted for everyone.'**
+  /// **'The group is deleted for everyone.'**
   String get socGroupDeleteBody;
 
   /// No description provided for @socGroupKick.
@@ -36959,7 +36995,7 @@ abstract class AppLocalizations {
   /// No description provided for @socGroupKickBody.
   ///
   /// In en, this message translates to:
-  /// **'Their messages here are deleted and the group gets a new code, so the old one stops working.'**
+  /// **'Their numbers here are deleted and the group gets a new code, so the old one stops working.'**
   String get socGroupKickBody;
 
   /// No description provided for @socGroupOwner.
@@ -37205,7 +37241,7 @@ abstract class AppLocalizations {
   /// No description provided for @socDeleteBody.
   ///
   /// In en, this message translates to:
-  /// **'This removes your name, numbers, messages, friends and groups from the internet, for good. Reports you sent are kept. Your workouts stay on this phone.'**
+  /// **'This removes your name, numbers, friends, groups and everything you sent from the internet, for good. Reports you sent are kept. Your workouts stay on this phone.'**
   String get socDeleteBody;
 
   /// No description provided for @socDeleted.
@@ -41879,7 +41915,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipFriendsBody.
   ///
   /// In en, this message translates to:
-  /// **'Add friends with a code, compare your week and cheer each other on.'**
+  /// **'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.'**
   String get tipFriendsBody;
 
   /// No description provided for @tipPlanTitle.

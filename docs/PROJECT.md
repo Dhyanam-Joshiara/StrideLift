@@ -69,7 +69,17 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.13.0: ready 30 December 2026
+## Version 1.14.0: in testing since 31 December 2026
+
+**Asked for:** friends with Google sign-in, a leaderboard and chat. First the base, then decide what to add.
+
+**Decided by the owner:** Firebase, from 16 years, chat with friends from the start.
+
+**Built:** Friends, groups and chat were written for 1.6.0 and are now switched on. New: the age limit also looks at the age in the profile, texts say plainly what is stored where, and chat can be switched off with one value without losing cheers ([setup and care](FRIENDS_SETUP.md)).
+
+**Checked:** 72 tests of the database rules and the real app code against a simulated Firebase. The three values were checked with Google. Not yet: two real phones (O75).
+
+## Version 1.13.0: published 31 December 2026
 
 30 December 2026. The owner trained and ate with 1.12.0 for a day.
 
@@ -322,7 +332,6 @@ Found, but not decided or not solved yet.
 |---|---|---|---|
 | O1 | Check | GPS runs, reminders, the rest alarm, the camera and Health Connect were never tested on a real phone by us. We only have automated tests and a browser | 1.0.0 |
 | O2 | Check | The strength card on Progress was not seen by the tester | 1.7.0 |
-| O4 | Decision | Friends, groups and chat are written but switched off. They need a free Firebase project ([how](FRIENDS_SETUP.md)) and a minimum age | 1.6.0 |
 | O5 | Check | Calorie values for kabaddi and kho kho are estimates from similar sports. The official table does not list them | 1.7.0 |
 | O6 | Limit | Totals for running shoes start at 0. Earlier kilometres cannot be entered | 1.7.0 |
 | O8 | Limit | Some spice values are estimates: mixes are calculated from typical recipes, and a few values come from product labels or a related spice. Sources are in `tools/indian_foods/spices_sources.tsv` | 1.8.0 |
@@ -376,6 +385,9 @@ Found, but not decided or not solved yet.
 | O72 | Data | The butterfly stretch names the glutes as main muscle, it mostly stretches the inner thigh. A stretch can only have a whole muscle group so far, and the inner thigh is a part of the quads group | 1.13.0 |
 | O73 | Change | A lunch of two saved meals says "2 foods" although the meals hold seven | 1.13.0 |
 | O74 | Check | Tests written for daytime: in the first hour after midnight 13 tests that log a workout "now" fail (a workout counts for the day it started), and two import tests expect a time zone near UTC. The app is right. GitHub therefore tests with an evening clock between 23:00 and 01:00 UTC | 1.13.0 |
+| O75 | Check | Friends has only run against a simulated Firebase. Before publishing: join on two real phones, add each other, chat, block, delete one account, and check that Google Drive backup still connects, because both use the same Google sign-in | 1.14.0 |
+| O76 | Decision | A parent's consent for 16 and 17-year-olds in India (DPDP Act) before Friends is offered beyond the owner's circle | 1.14.0 |
+| O77 | Decision | Notifications for new messages. They need a small server, for example a free Cloudflare Worker | 1.14.0 |
 
 ## Ideas waiting for a decision
 
@@ -407,6 +419,7 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
+| 1.14.0 | Friends, groups, leaderboards and chat |
 | 1.8.0 | Backups that survive removing the app, weight hints, missing muscle parts, progress reports, tours, 74 more foods, 32 findings fixed |
 | 1.7.0 | Easier for beginners, running plans, challenges, forgiving streaks, Indian sports, faster food logging |
 | 1.6.1 | The update window comes to the user by itself |

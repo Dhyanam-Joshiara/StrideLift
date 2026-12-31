@@ -91,25 +91,27 @@ class _SocialGroupScreenState extends State<SocialGroupScreen> {
     final unread = _s.unreadGroup(g);
     final own = ownCard();
     return [
-      Pressable(
-        onTap: () => goGroupChat(g),
-        child: Semantics(
-          button: true,
-          child: SoftCard(
-            borderColor: Colors.transparent,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: Row(children: [
-              Icon(PhosphorIconsRegular.chatsCircle, size: 22, color: gc.accent),
-              const SizedBox(width: 12),
-              Expanded(child: Text(t.socGroupChat, style: heading.copyWith(fontSize: 15.5))),
-              if (unread > 0) CountBadge(unread),
-              const SizedBox(width: 8),
-              Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
-            ]),
+      if (_s.chat) ...[
+        Pressable(
+          onTap: () => goGroupChat(g),
+          child: Semantics(
+            button: true,
+            child: SoftCard(
+              borderColor: Colors.transparent,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              child: Row(children: [
+                Icon(PhosphorIconsRegular.chatsCircle, size: 22, color: gc.accent),
+                const SizedBox(width: 12),
+                Expanded(child: Text(t.socGroupChat, style: heading.copyWith(fontSize: 15.5))),
+                if (unread > 0) CountBadge(unread),
+                const SizedBox(width: 8),
+                Icon(PhosphorIconsRegular.caretRight, size: 16, color: gc.textTertiary),
+              ]),
+            ),
           ),
         ),
-      ),
-      const SizedBox(height: 12),
+        const SizedBox(height: 12),
+      ],
       ..._challenge(context, g),
       SoftCard(
         borderColor: Colors.transparent,

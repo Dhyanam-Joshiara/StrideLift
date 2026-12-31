@@ -85,7 +85,7 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
         child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 14, 8),
-            child: ScreenHeader(title: title, onBack: fit.popRoute, actions: [
+            child: ScreenHeader(title: title, subtitle: _s.chat ? null : t.socCheers, onBack: fit.popRoute, actions: [
               if (f != null && !_isGroup)
                 IconSpot(
                     icon: PhosphorIconsRegular.dotsThree,
@@ -110,7 +110,7 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
                               width: 22,
                               height: 22,
                               child: CircularProgressIndicator(strokeWidth: 2.4, color: gc.ember))
-                          : Text('${t.socChatEmpty}\n\n${t.socChatNote}',
+                          : Text(_s.chat ? '${t.socChatEmpty}\n\n${t.socChatNote}' : t.socCheersEmpty,
                               textAlign: TextAlign.center,
                               style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary, height: 1.45)),
                     ),
@@ -137,8 +137,13 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
                   textAlign: TextAlign.center,
                   style: AppTheme.f(14, weight: FontWeight.w600, color: gc.textSecondary)),
             )
-          else
-            _input(gc),
+          else if (_s.chat)
+            _input(gc)
+          else if (f != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 14),
+              child: PrimaryButton(label: t.socCheerSend, onTap: () => showCheers(context, f)),
+            ),
         ]),
       ),
     );
@@ -234,7 +239,7 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
                     Icon(PhosphorIconsFill.handsClapping, size: 20, color: mine ? gc.onEmber : gc.brass),
                     const SizedBox(height: 4),
                   ],
-                  Text(m.text, style: AppTheme.f(15, weight: FontWeight.w500, color: fg, height: 1.35)),
+                  Text(_words(m), style: AppTheme.f(15, weight: FontWeight.w500, color: fg, height: 1.35)),
                   const SizedBox(height: 3),
                   Text(time,
                       style: AppTheme.f(11.5,
@@ -248,6 +253,8 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
     ]);
   }
 
+  String _words(ChatMessage m) => _s.chat || cheerLines.contains(m.text) ? m.text : t.socCheer;
+
   void _menu(BuildContext context, ChatRoom r, ChatMessage m, String name) {
     final mine = m.from == _s.uid;
     unawaited(showAppSheet<void>(
@@ -256,12 +263,13 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
       backgroundColor: Colors.transparent,
       builder: (sheet) => AppSheet(children: [
         OptionGroup([
-          OptionItem(t.socChatCopy, icon: PhosphorIconsRegular.copy, onTap: () {
-            unawaited(Clipboard.setData(ClipboardData(text: m.text)));
-            Navigator.of(sheet).pop();
-          }),
+          if (_s.chat)
+            OptionItem(t.socChatCopy, icon: PhosphorIconsRegular.copy, onTap: () {
+              unawaited(Clipboard.setData(ClipboardData(text: m.text)));
+              Navigator.of(sheet).pop();
+            }),
           if (mine && m.state != SendState.sending)
-            OptionItem(t.socChatDelete, icon: PhosphorIconsRegular.trash, danger: true, onTap: () async {
+            OptionItem(_s.chat ? t.socChatDelete : t.socCheerDelete, icon: PhosphorIconsRegular.trash, danger: true, onTap: () async {
               Navigator.of(sheet).pop();
               final e = await _s.deleteMessage(r, m);
               if (context.mounted) socialSaid(context, e);

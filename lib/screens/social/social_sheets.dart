@@ -181,13 +181,15 @@ void showFriendSheet(BuildContext context, String who) => _sheet<void>(context, 
           ]);
         }),
         const SizedBox(height: 16),
-        PrimaryButton(
-            label: t.socMessage,
-            onTap: () {
-              Navigator.of(sheet).pop();
-              goFriendChat(f);
-            }),
-        const SizedBox(height: 16),
+        if (s.chat) ...[
+          PrimaryButton(
+              label: t.socMessage,
+              onTap: () {
+                Navigator.of(sheet).pop();
+                goFriendChat(f);
+              }),
+          const SizedBox(height: 16),
+        ],
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
           child: Text(t.socCheer, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
@@ -201,6 +203,12 @@ void showFriendSheet(BuildContext context, String who) => _sheet<void>(context, 
         })),
       ];
     });
+
+void showCheers(BuildContext context, Friend f) => _sheet<void>(context, (sheet) => [
+      SheetTitle(t.socCheerSend, subtitle: someName(f.name)),
+      const SizedBox(height: 18),
+      CheerList(friend: f),
+    ]);
 
 class CheerList extends StatefulWidget {
   const CheerList({super.key, required this.friend});

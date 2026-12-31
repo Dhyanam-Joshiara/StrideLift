@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.14.0
+
+**Friends**
+
+1. **Train with friends.** Join with Google, swap codes, and see each other's week on one leaderboard: workouts, minutes, km, streak. It is optional, and nothing is shared before you join.
+2. **Cheer and chat** with friends. Messages arrive while the app is open.
+3. **Groups** of up to 20 people with their own leaderboard, chat and challenges.
+4. **You decide what others see.** Each number can be switched off. Weight, food, sleep, mood, routes and photos are never shared. Block, report and delete your account at any time.
+5. Friends is for people from 16 years.
+
 ## 1.13.0
 
 Two things from everyday use: saved meals you can really change, and drawings that show exactly what works.

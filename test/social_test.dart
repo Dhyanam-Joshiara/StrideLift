@@ -928,6 +928,45 @@ void main() {
       await end(tester);
     });
 
+    testWidgets('a profile under 16 cannot join', (tester) async {
+      Social.instance = build();
+      fit.updateProfile(ageDelta: 15 - fit.profile.age);
+      fit.bodyKnown = true;
+      await show(tester, const Size(360, 5000));
+      goFriends();
+      await settle(tester);
+      expect(find.text(t.socAdultOnly), findsOneWidget);
+      expect(find.text(titleCase(t.socContinue)), findsNothing);
+      await end(tester);
+    });
+
+    testWidgets('with chat switched off, cheers have their own page', (tester) async {
+      cloud
+        ..friend('zed', 'Zed', n: 3, at: cloud.now)
+        ..message('links/me_zed', 'a', 'zed', 'a written line', cloud.now)
+        ..message('links/me_zed', 'b', 'zed', 'made up', cloud.now, kind: 'cheer')
+        ..message('links/me_zed', 'c', 'zed', t.socCheer1, cloud.now, kind: 'cheer');
+      final s = Social.instance = Social.test(client: cloud.client, keys: keys, gap: Duration.zero, chat: false);
+      await tester.runAsync(() async {
+        await s.join(as: 'Me', color: 1, share: {...kSocialShares});
+        await s.refresh(force: true);
+      });
+      await show(tester, const Size(360, 780));
+      goFriends();
+      await settle(tester);
+      expect(find.text(t.socChatNote), findsNothing);
+      goFriendChat(s.friend('zed')!);
+      await settle(tester);
+      expect(find.text(t.socCheer1), findsOneWidget);
+      expect(find.text(t.socCheer), findsOneWidget);
+      expect(find.text('a written line'), findsNothing);
+      expect(find.text('made up'), findsNothing);
+      expect(find.byType(TextField), findsNothing);
+      expect(s.say(s.room('me_zed', isGroup: false), 'hello'), isNull);
+      expect(tester.takeException(), isNull);
+      await end(tester);
+    });
+
     for (final size in const [Size(320, 640), Size(360, 780)]) {
       testWidgets('every page fits at ${size.width.toInt()}x${size.height.toInt()}', (tester) async {
         final today = todayDate();

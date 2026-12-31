@@ -43,15 +43,17 @@ mixin _Chats on _SocialCore, _People, _Groups {
 
   int unreadFriend(Friend f) => f.on ? unreadOf(f.link, f.theirs, f.theirsAt) : 0;
 
-  int unreadGroup(SocialGroup g) => unreadOf(g.id, g.messages, g.lastAt);
+  int unreadGroup(SocialGroup g) => chat ? unreadOf(g.id, g.messages, g.lastAt) : 0;
 
   int get unread =>
       accepted.fold<int>(0, (n, f) => n + unreadFriend(f)) +
       groups.fold<int>(0, (n, g) => n + unreadGroup(g)) +
       incoming.length;
 
-  List<ChatMessage> visible(ChatRoom r) =>
-      r.isGroup ? r.messages.where((m) => !isBlocked(m.from)).toList() : r.messages;
+  List<ChatMessage> visible(ChatRoom r) {
+    if (r.isGroup) return r.messages.where((m) => !isBlocked(m.from)).toList();
+    return chat ? r.messages : r.messages.where((m) => m.cheer).toList();
+  }
 
   ChatRoom room(String id, {required bool isGroup}) => _rooms[id] ??= _restore(ChatRoom(id, isGroup: isGroup));
 
@@ -231,6 +233,7 @@ mixin _Chats on _SocialCore, _People, _Groups {
 
   ChatMessage? say(ChatRoom r, String text, {bool cheer = false}) {
     final body = tidyText(text);
+    if (!chat && (!cheer || r.isGroup)) return null;
     if (body.isEmpty || r.ended || !active) return null;
     final m = ChatMessage(
         id: newId(), from: uid, text: body, cheer: cheer, at: _clock().toUtc(), state: SendState.sending);
