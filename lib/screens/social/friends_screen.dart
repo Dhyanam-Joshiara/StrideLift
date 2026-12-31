@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
@@ -16,6 +17,7 @@ import '../../widgets/look/look_icon.dart';
 import '../../widgets/look/look_kit.dart';
 import '../../widgets/look/race_lanes.dart';
 import '../../widgets/ui_kit.dart';
+import 'social_feed.dart';
 import 'social_home.dart';
 import 'social_join.dart';
 import 'social_parts.dart';
@@ -32,6 +34,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
   Social get _s => Social.instance;
 
   String _account = '';
+  bool _people = false;
 
   Future<void> _look() async {
     final found = await _s.googleEmail();
@@ -57,6 +60,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
         listenable: Listenable.merge([_s, fit, DriveBackup.instance]),
         builder: (context, _) {
           if (_s.available && !_s.joined) return const SocialJoin();
+          if (!_people && _s.newPosts > 0) WidgetsBinding.instance.addPostFrameCallback((_) => _s.seenFeed());
           final open = _s.available && !_s.leaving;
           final stand = open ? friendStand() : null;
           return Ground(
@@ -80,7 +84,9 @@ class _FriendsScreenState extends State<FriendsScreen> {
                         ]
                       : _page(context),
             ),
-            bar: open ? GoButton(label: stand!.alone ? t.socInviteOne : t.socAdd, onTap: () => showAddFriend(context)) : null,
+            bar: open ? stand!.alone || _people
+                    ? GoButton(label: stand.alone ? t.socInviteOne : t.socAdd, onTap: () => showAddFriend(context))
+                    : GoButton(label: t.socPostGoNew, icon: PhosphorIconsBold.plus, onTap: () => showPostSheet(context)) : null,
           );
         },
       );
@@ -144,6 +150,52 @@ class _FriendsScreenState extends State<FriendsScreen> {
         const SizedBox(height: 14),
       ],
       for (final f in _s.incoming) ...[_request(context, f), const SizedBox(height: 12)],
+      if (accepted.isNotEmpty) ...[
+        _tabs(gc),
+        const SizedBox(height: 14),
+      ],
+      if (accepted.isNotEmpty && !_people) ...[
+        const FeedList(),
+      ] else
+        ..._peoplePart(context, gc, heading, accepted),
+    ];
+  }
+
+  Widget _tabs(GymColors gc) {
+    Widget tab(String label, bool people) {
+      final on = _people == people;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: on,
+          child: Pressable(
+            onTap: () {
+              HapticFeedback.selectionClick();
+              setState(() => _people = people);
+            },
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(color: on ? gc.ember : null, borderRadius: BorderRadius.circular(22)),
+              child: Text(label,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(15, weight: FontWeight.w700, color: on ? gc.onEmber : gc.text, height: 1.2)),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(26)),
+      child: Row(children: [tab(t.socTabFeed, false), tab(t.socTabPeople, true)]),
+    );
+  }
+
+  List<Widget> _peoplePart(BuildContext context, GymColors gc, TextStyle heading, List<Friend> accepted) {
+    return [
       if (_offersBackup) ...[_backup(gc), const SizedBox(height: 18)],
       if (accepted.isNotEmpty || _s.outgoing.isNotEmpty) ...[
         Text(t.socYourFriends, style: heading),

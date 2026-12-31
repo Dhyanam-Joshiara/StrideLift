@@ -75,6 +75,14 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 **Asked for in addition:** the Google account for the backup right after the setup, before the app opens, and a ready message to invite friends by WhatsApp and other apps.
 
+**Feed, asked for on 31 December 2026:** share a post that friends see, like on Instagram, to motivate each other.
+
+- **What is in a post:** the numbers of one workout or run, the muscles as a figure, up to 300 characters and one photo. Everything is chosen each time, nothing is posted by itself.
+- **Who sees it:** accepted friends only, not groups and not friends of friends. The rules of the database check this, also for the photo. A friend sees how many people clapped, not who.
+- **Photos for free:** the photo storage of Firebase needs the paid plan since February 2026. So a photo is made small on the phone (at most 200 KB, 1080 px) and kept next to the post in the database. The place where it was taken is removed. 1 GB is enough for about 4,000 photos at the same time.
+- **30 days:** posts and photos go away by themselves, which keeps the free space free and the feed fresh. Ten posts a day at most.
+- **Comments are left out for now.** A comment is seen by people who are not friends with each other, so it needs its own rules for blocking and reporting. "Write a message" opens the chat instead.
+
 **Setup:** the backup is the last step, so nobody meets Google before knowing the app. It can be skipped, because the app promises to work without an account. Friends stays a step of its own, because it shares data with others and has an age limit.
 
 **Invitation:** the message can be pasted back as a whole into "Code from a friend"; the app finds the code in it. Reddit and Snapchat are left out as direct buttons: a code belongs to people you know.

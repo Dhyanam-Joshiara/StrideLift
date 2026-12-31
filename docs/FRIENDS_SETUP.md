@@ -66,6 +66,12 @@ These values are public by design and may be in the code. The rules protect the 
 
 If it says "Friends is not set up correctly yet", check the three values, step 2 and step 6. If sign-in closes right away, or keeps turning after you picked an account (1.14.0), the Android client of step 2 is missing or has another fingerprint.
 
+## Changed rules
+
+| Version | What to do |
+|---|---|
+| 1.15.0 | Posts and photos: publish `firebase/firestore.rules` again **before** the release. Without it the app works, but posting fails and the feed stays empty |
+
 ## What the free plan allows
 
 | Per day | Free limit |
@@ -76,6 +82,8 @@ If it says "Friends is not set up correctly yet", check the three values, step 2
 | Storage in total | 1 GB |
 
 Checking the rules also costs reads, so a refresh with ten friends is roughly 30 reads. An open chat asks every 5 seconds and slows down to every 30 seconds when it is quiet, which is a few hundred reads an hour. That is enough for a few hundred people who use it daily. When the limit is reached, Google refuses calls until midnight Pacific time, and the app says that Friends is very busy. Nobody is charged.
+
+A photo in a post takes up to 270 KB of the storage and goes away after 30 days. That is room for about 4,000 photos at the same time.
 
 There are no notifications for new messages: they need the paid plan. Messages arrive when the app is open.
 

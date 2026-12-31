@@ -232,7 +232,7 @@ class _RunDoneState extends State<RunDone> {
       if (record != null) _best(gc, record),
       ReachedGoals(s),
       if (run) _hard(gc),
-      if (_fresh && FriendsAfterCard.shows(s.dayKey)) const FriendsAfterCard(),
+      if (_fresh && FriendsAfterCard.shows(s.dayKey)) FriendsAfterCard(s),
       SessionPhotos(s, key: ValueKey(s.date)),
       ...runCards(s, rate: false),
       if (canAddRoute(s)) RouteAddCard(onTap: () => addRouteTo(context, s)),

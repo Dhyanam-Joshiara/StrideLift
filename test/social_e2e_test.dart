@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/services/local_store.dart';
@@ -132,6 +133,24 @@ Future<void> main() async {
     expect(bobRoom.messages.length, 3);
     ann.closeChat(annRoom);
     bob.closeChat(bobRoom);
+
+    final picture = (bytes: Uint8List.fromList(List.generate(150000, (i) => (i * 31) % 256)), ratio: 1.33);
+    ok(await ann.post(const PostDraft(kind: PostKind.lift, title: 'Leg day', min: 45, sets: 12, kg: 4200, muscles: ['quads']),
+        text: 'पैर का दिन', photo: picture));
+    expect((await ann.post(const PostDraft(), text: 'too soon'))?.problem, SocialProblem.denied);
+    await bob.refresh(force: true);
+    expect((bob.feed.single.title, bob.feed.single.text, bob.newPosts), ('Leg day', 'पैर का दिन', 1));
+    bob.shelf = PhotoShelf(() async => throw const FileSystemException('no disk'));
+    expect(await bob.photoOf(bob.feed.single), picture.bytes);
+    ok(await bob.clap(bob.feed.single));
+    await ann.refresh(force: true);
+    expect(ann.feed.single.claps, {bob.uid});
+    ok(await bob.clap(bob.feed.single));
+    await ann.refresh(force: true);
+    expect(ann.feed.single.claps, isEmpty);
+    expect((await bob.deletePost(bob.feed.single))?.problem, SocialProblem.denied);
+    ok(await bob.report(who: ann.uid, reason: 'other', place: bob.feed.single.path, text: 'just a test'));
+    await ann.upload(force: true);
 
     ok(await ann.report(who: bob.uid, reason: 'mean', place: 'links/$link', text: 'words'));
     expect((await ann.report(who: bob.uid, reason: 'mean'))?.problem, anyOf(isNull, SocialProblem.denied));

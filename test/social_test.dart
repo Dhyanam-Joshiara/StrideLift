@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +12,7 @@ import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/home_screen.dart' show HomePages;
 import 'package:gymmane/screens/social/friends_screen.dart';
 import 'package:gymmane/screens/social/social_chat_screen.dart';
+import 'package:gymmane/screens/social/social_feed.dart';
 import 'package:gymmane/screens/social/social_group_screen.dart';
 import 'package:gymmane/screens/social/social_home.dart';
 import 'package:gymmane/screens/social/social_join.dart';
@@ -27,6 +29,7 @@ import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeCloud {
@@ -116,9 +119,15 @@ class FakeCloud {
       }
       next.addAll(fields);
       for (final x in (w['updateTransforms'] as List?) ?? const []) {
-        next['${x['fieldPath']}'] = x['increment'] == null
-            ? now
-            : ((next[x['fieldPath']] as int?) ?? 0) + (decodeValue(x['increment'])! as int);
+        final at = '${x['fieldPath']}';
+        List values(String kind) => [for (final v in x[kind]['values'] as List) decodeValue(v)];
+        next[at] = x['appendMissingElements'] != null
+            ? {...?(next[at] as List?), ...values('appendMissingElements')}.toList()
+            : x['removeAllFromArray'] != null
+                ? [for (final v in (next[at] as List?) ?? const []) if (!values('removeAllFromArray').contains(v)) v]
+                : x['increment'] == null
+                    ? now
+                    : ((next[at] as int?) ?? 0) + (decodeValue(x['increment'])! as int);
       }
       docs[path] = next;
     }
@@ -173,6 +182,14 @@ class FakeCloud {
       'n0': 0, 'n1': 0, 'n$i': n, 't$i': ?at,
     };
     docs['users/$uid'] = {'name': name, 'color': color, 'week': isoWeek(todayDate()), ...?card};
+  }
+
+  void posted(String by, String id, {Map<String, Object?> data = const {}, DateTime? at}) {
+    final when = at ?? now;
+    docs['users/$by/posts/$id'] = {
+      'kind': 'lift', 'text': '', 'title': 'Leg day', 'photo': false, 'at': when, 'claps': <Object?>[], ...data,
+    };
+    docs['users/$by']!['posted'] = when;
   }
 
   void groupOf(String id, String name, String owner, Map<String, Map<String, Object?>> members, {Object? challenge}) {
@@ -440,6 +457,152 @@ void main() {
       expect([for (final r in s.shown(4)) r.name], ['F0', 'F1', 'F8', 'Me']);
       expect([for (final r in s.shown(20)) r.name].length, 10);
       expect(s.share(s.rows.first), 1);
+    });
+  });
+
+  group('feed', () {
+    setUp(() => cloud
+      ..friend('zed', 'Zed')
+      ..friend('cat', 'Cat')
+      ..friend('abe', 'Abe', state: 'asked', by: 'abe'));
+
+    test('shows posts of friends, newest first, and only asks where something is new', () async {
+      cloud
+        ..posted('zed', 'p1', at: cloud.now.subtract(const Duration(hours: 3)))
+        ..posted('cat', 'p2', data: {'title': 'Morning run', 'kind': 'run', 'km': 5.2, 'min': 31});
+      final s = await joined();
+      expect([for (final p in s.feed) p.id], ['p2', 'p1']);
+      expect((s.newPosts, s.unread), (2, 3));
+      expect(postFacts(s.feed.first).first.$1, '5.2');
+      s.seenFeed();
+      expect(s.newPosts, 0);
+      cloud.calls.clear();
+      clock = clock.add(const Duration(minutes: 2));
+      await s.refresh();
+      expect(cloud.count('users/zed:runQuery'), 0);
+      expect(cloud.count('users/me:runQuery'), 1);
+      cloud.now = cloud.now.add(const Duration(minutes: 5));
+      cloud.posted('zed', 'p3');
+      clock = clock.add(const Duration(minutes: 2));
+      await s.refresh();
+      expect(cloud.count('users/zed:runQuery'), 1);
+      expect((s.feed.first.id, s.newPosts), ('p3', 1));
+    });
+
+    test('a workout, words and a photo go out in one step, numbers are the real ones', () async {
+      final s = await joined();
+      final session = LoggedSession(DateTime.now(), 2700, [
+        LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 60), LoggedSet(8, 60)]),
+      ], name: 'Push day');
+      final photo = (bytes: Uint8List.fromList(List.filled(900, 7)), ratio: 0.8);
+      cloud.commits.clear();
+      expect(await s.post(PostDraft.of(session), text: ' Felt strong ', photo: photo), isNull);
+      expect(cloud.commits.length, 1);
+      final id = s.feed.single.id;
+      final doc = cloud.docs['users/me/posts/$id']!;
+      expect((doc['title'], doc['text'], doc['min'], doc['sets'], doc['kg'], doc['photo']),
+          ('Push day', 'Felt strong', 45, 2, 960, true));
+      expect(doc['muscles'], ['chest']);
+      expect(cloud.docs['users/me/posts/$id/photo/p']!['b'], base64Encode(photo.bytes));
+      expect(cloud.docs['users/me']!['posted'], isA<DateTime>());
+      expect(await s.photoOf(s.feed.single), photo.bytes);
+      expect(await s.deletePost(s.feed.single), isNull);
+      expect(cloud.docs.keys.where((k) => k.contains('/posts/')), isEmpty);
+      expect(s.feed, isEmpty);
+    });
+
+    test('a photo of a friend is fetched once, kept, and a missing one gives nothing', () async {
+      final home = await Directory.systemTemp.createTemp('feed');
+      addTearDown(() => home.delete(recursive: true));
+      cloud
+        ..posted('zed', 'p1', data: {'photo': true, 'ratio': 1.5})
+        ..posted('cat', 'p2', data: {'photo': true})
+        ..docs['users/zed/posts/p1/photo/p'] = {'b': base64Encode([1, 2, 3])};
+      final s = Social.instance = build()..shelf = PhotoShelf(() async => home);
+      await s.join(as: 'Me', color: 3, share: {...kSocialShares});
+      await s.refresh(force: true);
+      final p = s.feed.firstWhere((p) => p.id == 'p1');
+      final both = await Future.wait([s.photoOf(p), s.photoOf(p)]);
+      expect(both, everyElement([1, 2, 3]));
+      expect(cloud.count('p1/photo/p'), 1);
+      expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull);
+      await pumpEventQueue();
+      expect(await PhotoShelf(() async => home).read('p1'), [1, 2, 3]);
+      await s.signOut();
+      for (var i = 0; i < 50 && await File('${home.path}/feed/p1.jpg').exists(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      expect(await File('${home.path}/feed/p1.jpg').exists(), isFalse);
+    });
+
+    test('a clap goes out once, comes back, and is taken back when it fails', () async {
+      cloud.posted('zed', 'p1');
+      final s = await joined();
+      final p = s.feed.single;
+      expect(await s.clap(p), isNull);
+      expect(cloud.docs['users/zed/posts/p1']!['claps'], ['me']);
+      expect(p.claps, {'me'});
+      expect(await s.clap(p), isNull);
+      expect(cloud.docs['users/zed/posts/p1']!['claps'], isEmpty);
+      expect(p.claps, isEmpty);
+      cloud.offline = true;
+      expect((await s.clap(p))!.problem, SocialProblem.offline);
+      expect(p.claps, isEmpty);
+    });
+
+    test('ten posts a day, and nothing after signing out', () async {
+      final s = await joined();
+      for (var i = 0; i < 10; i++) {
+        expect(await s.post(const PostDraft(), text: 'Note $i'), isNull);
+      }
+      expect((await s.post(const PostDraft(), text: 'One more'))!.problem, SocialProblem.tooMany);
+      await s.signOut();
+      expect(s.feed, isEmpty);
+      expect(Store.instance.note('socialCache') ?? '', isNot(contains('Note 1')));
+    });
+
+    test('old posts go, the end of a friendship hides the rest, deleting the account removes all', () async {
+      cloud.posted('zed', 'p1');
+      final s = await joined();
+      cloud
+        ..posted('me', 'old', at: cloud.now.subtract(const Duration(days: 31)), data: {'photo': true})
+        ..docs['users/me/posts/old/photo/p'] = {'b': 'x'}
+        ..posted('me', 'mine');
+      await s.refresh(force: true);
+      await pumpEventQueue();
+      expect(cloud.docs.keys.where((k) => k.startsWith('users/me/posts/')), ['users/me/posts/mine']);
+      expect([for (final p in s.feed) p.id], containsAll(['p1', 'mine']));
+      expect(await s.remove(s.friend('zed')!), isNull);
+      expect([for (final p in s.feed) p.id], ['mine']);
+      expect(await s.deleteAccount(), isNull);
+      expect(cloud.docs.keys.where((k) => k.startsWith('users/me')), isEmpty);
+    });
+
+    test('closed posts of one friend do not stop the others, odd posts never throw', () async {
+      cloud
+        ..posted('zed', 'p1')
+        ..posted('cat', 'p2', data: {'kind': 7, 'km': 'x', 'muscles': 'chest', 'ratio': 'wide', 'claps': 3, 'text': 'a\u202eb'})
+        ..closed = {'users/zed/posts'};
+      final s = await joined();
+      expect([for (final p in s.feed) (p.id, p.kind, p.text)], [('p2', PostKind.note, 'ab')]);
+      expect(s.problem, isNull);
+    });
+
+    test('a photo gets small, straight and loses its place', () async {
+      final big = img.Image(width: 2400, height: 1800);
+      for (final p in big) {
+        p.setRgb((p.x * 7) % 256, (p.y * 5) % 256, (p.x + p.y) % 256);
+      }
+      big.exif.imageIfd['Make'] = 'Phone';
+      big.exif.gpsIfd['GPSLatitudeRef'] = 'N';
+      final raw = img.encodeJpg(big, quality: 95);
+      expect(String.fromCharCodes(raw), contains('Exif'));
+      final small = (await shrinkPhoto(raw))!;
+      expect(small.bytes.length, lessThanOrEqualTo(kPhotoMost));
+      expect(base64Encode(small.bytes).length, lessThan(300000));
+      expect(small.ratio, closeTo(4 / 3, 0.02));
+      expect(String.fromCharCodes(small.bytes), isNot(contains('Exif')));
+      expect(await shrinkPhoto(Uint8List.fromList([1, 2, 3])), isNull);
     });
   });
 
@@ -1257,7 +1420,12 @@ void main() {
             'cat': {'name': 'Cat'},
           }, challenge: c.toJson())
           ..message('groups/g1', 'a', 'zed', 'hello', cloud.now)
-          ..message('groups/g1', 'b', 'gone', 'bye', cloud.now);
+          ..message('groups/g1', 'b', 'gone', 'bye', cloud.now)
+          ..posted('zed', 'p1', data: {
+            'title': 'The very long legs and shoulders day with a friend', 'min': 124, 'sets': 38, 'kg': 24850,
+            'muscles': ['quads', 'glutes'], 'text': 'Word ' * 50, 'claps': ['cat'],
+          })
+          ..posted('cat', 'p2', at: cloud.now.subtract(const Duration(days: 3)), data: {'kind': 'run', 'title': 'Run', 'km': 42.2, 'photo': true, 'ratio': 0.5});
         final s = Social.instance = build();
         await tester.runAsync(() async {
           await s.join(as: 'Me', color: 1, share: {...kSocialShares});
@@ -1270,6 +1438,27 @@ void main() {
         await settle(tester);
         expect(find.byType(FriendsScreen), findsOneWidget);
         expect(tester.takeException(), isNull);
+        expect(find.byType(PostCard), findsNWidgets(2));
+        expect(s.newPosts, 0, reason: 'seen once the feed is open');
+        final clap = find.descendant(of: find.byType(PostCard).first, matching: find.text(t.socClaps(1)));
+        unawaited(Scrollable.ensureVisible(tester.element(clap), alignment: 0.5));
+        await settle(tester);
+        await tester.runAsync(() async {
+          await tester.tap(clap);
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
+        await settle(tester);
+        expect(find.text(t.socClaps(2)), findsOneWidget);
+        expect(cloud.docs['users/zed/posts/p1']!['claps'], ['cat', 'me']);
+        await down(tester, FriendsScreen);
+        expect(tester.takeException(), isNull);
+        expect(find.text(t.socPhotoRetry), findsOneWidget, reason: 'the photo is missing in the cloud');
+        unawaited(Scrollable.ensureVisible(tester.element(find.text(t.socTabPeople)), alignment: 0.5));
+        await settle(tester);
+        await tester.tap(find.text(t.socTabPeople));
+        await settle(tester);
+        expect(find.byType(PostCard), findsNothing);
+        expect(find.text(t.socGroups), findsOneWidget);
         await down(tester, FriendsScreen);
 
         final context = tester.element(find.byType(FriendsScreen));
@@ -1283,6 +1472,10 @@ void main() {
           () => showReportSheet(context, who: 'zed'),
           () => showRulesSheet(context),
           () => showChallengeSheet(context, s.groups.single),
+          () => showPostSheet(context),
+          () => showPostSheet(context, session: LoggedSession(DateTime.now(), 3000, [
+                LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 60)]),
+              ])),
         ]) {
           open();
           await settle(tester);

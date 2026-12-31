@@ -2514,7 +2514,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fullyOfflineWhy =>
-      'No account needed. Your data stays on this phone and in your own backups. Only if you join Friends, the numbers you choose and your messages go online.';
+      'No account needed. Your data stays on this phone and in your own backups. Only if you join Friends, the numbers you choose, your messages and your posts go online.';
 
   @override
   String get yoursToTake => 'بياناتك ملكك';
@@ -21666,7 +21666,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get socHookHidden => 'You do not share this number.';
 
   @override
-  String get socPromoBody => 'See each other\'s week, cheer and chat.';
+  String get socPromoBody => 'See each other\'s week, share workouts and cheer.';
 
   @override
   String get socStart => 'Get started';
@@ -21697,10 +21697,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get socPointWeekBody => 'Workouts, minutes, km and streak, from Monday to Sunday.';
 
   @override
-  String get socPointTalk => 'Cheer and chat';
+  String get socPointTalk => 'Share and cheer';
 
   @override
-  String get socPointTalkBody => 'One tap says well done. Messages arrive while the app is open.';
+  String get socPointTalkBody => 'Post a workout, a run or a photo. Friends clap, cheer and chat.';
 
   @override
   String get socPointGroup => 'Groups and challenges';
@@ -21737,6 +21737,106 @@ class AppLocalizationsAr extends AppLocalizations {
   String socNews(int n) {
     return '$n new';
   }
+
+  @override
+  String get socTabFeed => 'Feed';
+
+  @override
+  String get socTabPeople => 'Friends and groups';
+
+  @override
+  String get socPostGoNew => 'New post';
+
+  @override
+  String get socPostTitle => 'New post';
+
+  @override
+  String socPostWho(int days) {
+    return 'Only your friends see it, for $days days.';
+  }
+
+  @override
+  String get socPostOnlyText => 'Just words or a photo';
+
+  @override
+  String get socPostHint => 'How was it?';
+
+  @override
+  String get socPostHintNote => 'What is on your mind?';
+
+  @override
+  String get socPostGo => 'Post';
+
+  @override
+  String get socPosted => 'Shared with your friends';
+
+  @override
+  String get socPostReply => 'Write a message';
+
+  @override
+  String get socPostDelete => 'Delete post';
+
+  @override
+  String get socPostDeleteBody => 'It disappears for everyone, with its photo and claps.';
+
+  @override
+  String get socPhoto => 'Photo';
+
+  @override
+  String get socPhotoAdd => 'Add a photo';
+
+  @override
+  String get socPhotoReading => 'Preparing the photo';
+
+  @override
+  String get socPhotoRemove => 'Remove photo';
+
+  @override
+  String get socPhotoRetry => 'Photo not loaded. Try again';
+
+  @override
+  String get socClap => 'Clap';
+
+  @override
+  String socClaps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n claps', one: '1 clap');
+    return '$_temp0';
+  }
+
+  @override
+  String get socClapsNone => 'No claps yet';
+
+  @override
+  String get socFeedEmpty => 'Nothing here yet';
+
+  @override
+  String get socFeedEmptyBody => 'Share your last workout or a photo. It shows up for all your friends.';
+
+  @override
+  String get socFeedEnd => 'Posts stay for 30 days.';
+
+  @override
+  String socYesterday(String time) {
+    return 'Yesterday, $time';
+  }
+
+  @override
+  String socPostedRun(String name) {
+    return '$name shared a run';
+  }
+
+  @override
+  String socPostedWorkout(String name) {
+    return '$name shared a workout';
+  }
+
+  @override
+  String socPostedNote(String name) {
+    return '$name shared something';
+  }
+
+  @override
+  String get socShareWorkout => 'Share with friends';
 
   @override
   String get socRunner => 'Choose your runner';
@@ -21795,7 +21895,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get socNeverTitle => 'Never shared';
 
   @override
-  String get socNeverBody => 'Weight, food, sleep, mood, location, routes, photos and your email.';
+  String get socNeverBody =>
+      'Weight, food, sleep, mood, location, routes and your email. A photo only when you post one yourself.';
 
   @override
   String get socWhereBody =>
@@ -25531,7 +25632,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tipRaceBody =>
-      'Friends has its own card on Home now. Tap Add a friend to send a ready invitation on WhatsApp, and run your week side by side.';
+      'Friends has its own place on Home. Share a workout or a photo, clap for others, and send a ready invitation on WhatsApp.';
 
   @override
   String get tipColoursTitle => 'Yellow works most, blue helps';

@@ -6,7 +6,7 @@ The settings for the free Firebase project behind Friends. The rest of the app w
 
 | File | What it does |
 |---|---|
-| `firestore.rules` | Who may read and write what. This is what protects people's data |
+| `firestore.rules` | Who may read and write what: numbers, codes, friendships, posts with photos, chats, groups. This is what protects people's data |
 | `firestore.indexes.json` | Turns off indexing for message and report text |
 | `firebase.json` | Points the Firebase tool at the two files above and sets the local emulators |
 | `test/rules.test.js` | Tests for the rules |

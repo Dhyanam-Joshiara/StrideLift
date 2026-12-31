@@ -49,8 +49,8 @@ String tidyName(String s, [int most = kNameMost]) {
   return _seen.hasMatch(name) ? name : '';
 }
 
-String tidyText(String s) => clipText(
-        s.replaceAll('\r\n', '\n').replaceAll(_hidden, '').replaceAll(RegExp(r'\n{3,}'), '\n\n').trim(), kTextMost)
+String tidyText(String s, [int most = kTextMost]) => clipText(
+        s.replaceAll('\r\n', '\n').replaceAll(_hidden, '').replaceAll(RegExp(r'\n{3,}'), '\n\n').trim(), most)
     .trim();
 
 DateTime mondayOf(DateTime day) => DateTime(day.year, day.month, day.day - (day.weekday - 1));
@@ -86,6 +86,7 @@ class SocialCard {
     this.streak,
     this.medals,
     this.updated,
+    this.posted,
   });
 
   final String name;
@@ -97,6 +98,7 @@ class SocialCard {
   final int? streak;
   final int? medals;
   final DateTime? updated;
+  final DateTime? posted;
 
   num? value(SocialMetric m, {DateTime? today}) {
     final now = today ?? todayDate();
@@ -120,6 +122,7 @@ class SocialCard {
         streak: j['streak'] == null ? null : _int(j['streak']),
         medals: j['medals'] == null ? null : _int(j['medals']),
         updated: _time(j['updated']),
+        posted: _time(j['posted']),
       );
 
   Map<String, Object?> toJson() => {
@@ -132,6 +135,7 @@ class SocialCard {
         'streak': ?streak,
         'medals': ?medals,
         'updated': ?updated?.toIso8601String(),
+        'posted': ?posted?.toIso8601String(),
       };
 }
 

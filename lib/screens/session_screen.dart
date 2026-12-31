@@ -1044,7 +1044,7 @@ class SessionScreen extends StatelessWidget {
           if (filed != null && FlowResult.shows(filed)) gap(FlowResult(filed), 1),
           if (fit.coolAskDue && fit.session?.flow == true) gap(const FlowAskCard(warm: false), 1),
           if (facts.isNotEmpty) gap(DoneCard(facts), 1),
-          if (filed != null && FriendsAfterCard.shows(filed.dayKey)) gap(const FriendsAfterCard(), 1),
+          if (filed != null && FriendsAfterCard.shows(filed.dayKey)) gap(FriendsAfterCard(filed), 1),
           if (filed != null && filed.exercises.any((e) => e.bar != null)) gap(BarIncluded(filed), 1),
           if (filed != null) gap(HardCard(filed)),
           if (filed != null && fit.isCardioSession(filed)) gap(SessionFeelCard(filed, effort: false)),

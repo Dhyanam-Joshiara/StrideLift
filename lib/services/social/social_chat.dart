@@ -48,7 +48,8 @@ mixin _Chats on _SocialCore, _People, _Groups {
   int get unread =>
       accepted.fold<int>(0, (n, f) => n + unreadFriend(f)) +
       groups.fold<int>(0, (n, g) => n + unreadGroup(g)) +
-      incoming.length;
+      incoming.length +
+      newPosts;
 
   List<ChatMessage> visible(ChatRoom r) {
     if (r.isGroup) return r.messages.where((m) => !isBlocked(m.from)).toList();

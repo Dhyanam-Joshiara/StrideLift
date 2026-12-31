@@ -13,6 +13,10 @@ mixin _People on _SocialCore {
 
   Future<void> _readGroups();
 
+  Future<void> _readFeed(bool force);
+
+  Future<void> _deletePosts(String who);
+
   List<String> _applyLinks(List<SocialDoc> docs) {
     final old = {for (final f in friends) f.uid: f};
     final next = <Friend>[];
@@ -72,6 +76,8 @@ mixin _People on _SocialCore {
       notifyListeners();
       await _readCards(force);
       await _readGroups();
+      if (uid != who) return;
+      await _readFeed(force);
       if (uid != who) return;
       _seenBaseline = false;
       problem = null;
@@ -293,6 +299,7 @@ mixin _People on _SocialCore {
           for (final f in [...friends]) {
             await _sweepChat(f.link);
           }
+          await _ignore(_SocialCore._gone, () => _deletePosts(uid));
           _groupIds = [for (final g in (mine.data['groups'] as List?) ?? const []) '$g'];
           for (final g in [..._groupIds]) {
             await _leaveGroup(g);

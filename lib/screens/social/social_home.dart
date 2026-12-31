@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../l10n/l10n.dart';
 import '../../models/home_day.dart';
 import '../../models/profile.dart' show kDefaultName;
+import '../../models/workout.dart';
 import '../../services/drive_backup.dart';
 import '../../services/drive_client.dart' show DriveProblem;
 import '../../services/social/social.dart';
@@ -21,6 +22,7 @@ import '../../widgets/look/look_icon.dart';
 import '../../widgets/look/look_kit.dart';
 import '../../widgets/look/race_lanes.dart';
 import '../../widgets/ui_kit.dart';
+import 'social_feed.dart';
 import 'social_parts.dart';
 import 'social_sheets.dart';
 
@@ -171,8 +173,9 @@ class FriendsHomeCard extends StatelessWidget {
     final s = Social.instance;
     final stand = friendStand();
     final asking = s.incoming;
+    final fresh = s.newPosts > 0 ? s.newestPost : null;
     final call = asking.isEmpty
-        ? null
+        ? (fresh == null ? null : postLine(fresh))
         : asking.length == 1
             ? t.socWantsYou(someName(asking.first.name))
             : t.socWantMany(asking.length);
@@ -185,7 +188,7 @@ class FriendsHomeCard extends StatelessWidget {
         const SizedBox(height: 11),
         Text(call ?? line, style: AppTheme.f(15, weight: FontWeight.w600, color: kClubSoft, height: 1.3)),
         const SizedBox(height: 11),
-        call == null
+        asking.isEmpty
             ? GoButton(label: t.socInviteOne, height: 48, onTap: () => showAddFriend(context))
             : GoButton(label: t.socFriends, height: 48, onTap: goFriends),
       ], onTap: goFriends);
@@ -241,8 +244,10 @@ class FriendsHomeCard extends StatelessWidget {
       ]);
 }
 
-class FriendsAfterCard extends StatelessWidget {
-  const FriendsAfterCard({super.key});
+class FriendsAfterCard extends StatefulWidget {
+  const FriendsAfterCard(this.session, {super.key});
+
+  final LoggedSession session;
 
   static bool shows(DateTime day) {
     final s = Social.instance;
@@ -250,12 +255,20 @@ class FriendsAfterCard extends StatelessWidget {
   }
 
   @override
+  State<FriendsAfterCard> createState() => _FriendsAfterCardState();
+}
+
+class _FriendsAfterCardState extends State<FriendsAfterCard> {
+  bool _sent = false;
+
+  @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: Listenable.merge([fit, Social.instance]),
         builder: (context, _) {
           final stand = friendStand(SocialMetric.workouts);
           final mine = stand.rows.where((r) => r.me).firstOrNull?.value;
-          return MergeSemantics(
+          return Semantics(
+            container: true,
             child: Container(
               padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
               decoration: BoxDecoration(color: kClub, borderRadius: BorderRadius.circular(20)),
@@ -272,6 +285,22 @@ class FriendsAfterCard extends StatelessWidget {
                 const SizedBox(height: 11),
                 Text(mine == null || mine == 0 ? t.socPromoBody : t.socAfterLine(metricValue(SocialMetric.workouts, mine)),
                     style: AppTheme.f(15, weight: FontWeight.w600, color: kClubSoft, height: 1.3)),
+                const SizedBox(height: 11),
+                _sent
+                    ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        const Icon(PhosphorIconsFill.checkCircle, size: 20, color: kBib),
+                        const SizedBox(width: 8),
+                        Flexible(
+                            child: Text(t.socPosted,
+                                style: AppTheme.f(15, weight: FontWeight.w700, color: Colors.white, height: 1.3))),
+                      ])
+                    : GoButton(
+                        label: t.socShareWorkout,
+                        height: 48,
+                        onTap: () async {
+                          final ok = await showPostSheet(context, session: widget.session);
+                          if (ok && mounted) setState(() => _sent = true);
+                        }),
               ]),
             ),
           );

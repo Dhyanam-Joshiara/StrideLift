@@ -109,14 +109,82 @@ service cloud.firestore {
 
       function valid() {
         return request.resource.data.keys().hasOnly(
-            ['name', 'color', 'week', 'workouts', 'minutes', 'km', 'streak', 'medals', 'updated'])
+            ['name', 'color', 'week', 'workouts', 'minutes', 'km', 'streak', 'medals', 'updated', 'posted'])
           && goodCard(request.resource.data)
-          && request.resource.data.updated == request.time;
+          && request.resource.data.updated == request.time
+          && (!('posted' in request.resource.data)
+            || request.resource.data.posted == request.time
+            || (resource != null && request.resource.data.posted == resource.data.get('posted', null)));
       }
 
       allow get: if signedIn() && (me() == uid || isFriend());
       allow create, update: if signedIn() && me() == uid && valid() && existsAfter(privateAt(uid));
       allow delete: if signedIn() && me() == uid;
+
+      match /posts/{pid} {
+        function photoAt() {
+          return /databases/$(database)/documents/users/$(uid)/posts/$(pid)/photo/p;
+        }
+
+        function sees() {
+          return signedIn() && (me() == uid || isFriend());
+        }
+
+        function goodPost(d) {
+          return d.keys().hasOnly(['kind', 'text', 'title', 'min', 'sets', 'kg', 'km', 'muscles', 'photo', 'ratio', 'at', 'claps'])
+            && d.keys().hasAll(['kind', 'text', 'title', 'photo', 'at', 'claps'])
+            && d.kind in ['lift', 'run', 'sport', 'note']
+            && d.text is string && d.text.size() <= 300
+            && d.title is string && d.title.size() <= 60 && (d.title == '' || oneLine(d.title, 60))
+            && whole(d, 'min', 2880)
+            && whole(d, 'sets', 500)
+            && whole(d, 'kg', 1000000)
+            && amount(d, 'km', 2000)
+            && (!('muscles' in d) || (d.muscles is list && d.muscles.size() <= 14 && d.muscles.join('').matches('^[a-z]{0,200}$')))
+            && d.photo is bool
+            && (!('ratio' in d) || (d.ratio is number && d.ratio >= 0.4 && d.ratio <= 2.5))
+            && (d.kind != 'note' || d.photo || d.text.trim().size() > 0)
+            && d.at == request.time
+            && d.claps is list && d.claps.size() == 0;
+        }
+
+        function rested() {
+          let last = get(userAt(uid)).data.get('posted', null);
+          return last == null || request.time > last + duration.value(20, 's');
+        }
+
+        function claps() {
+          let was = resource.data.claps.toSet();
+          let now = request.resource.data.claps.toSet();
+          let mine = [me()].toSet();
+          return changed().hasOnly(['claps'])
+            && request.resource.data.claps is list
+            && request.resource.data.claps.size() <= 100
+            && request.resource.data.claps.size() == now.size()
+            && ((now.difference(was) == mine && was.difference(now).size() == 0)
+              || (was.difference(now) == mine && now.difference(was).size() == 0));
+        }
+
+        allow get: if sees();
+        allow list: if sees() && request.query.limit <= 20;
+        allow create: if signedIn() && me() == uid && goodId(pid) && goodPost(request.resource.data)
+          && getAfter(userAt(uid)).data.posted == request.time
+          && rested()
+          && request.resource.data.photo == existsAfter(photoAt());
+        allow update: if signedIn() && me() != uid && isFriend() && claps();
+        allow delete: if signedIn() && me() == uid && !existsAfter(photoAt());
+
+        match /photo/{one} {
+          allow get: if sees();
+          allow create: if signedIn() && me() == uid && one == 'p'
+            && request.resource.data.keys().hasOnly(['b'])
+            && request.resource.data.b is string
+            && request.resource.data.b.size() > 0 && request.resource.data.b.size() <= 300000
+            && !exists(/databases/$(database)/documents/users/$(uid)/posts/$(pid))
+            && getAfter(/databases/$(database)/documents/users/$(uid)/posts/$(pid)).data.photo == true;
+          allow delete: if signedIn() && me() == uid;
+        }
+      }
     }
 
     match /private/{uid} {

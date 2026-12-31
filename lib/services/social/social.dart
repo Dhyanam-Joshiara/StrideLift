@@ -11,19 +11,24 @@ import '../local_store.dart';
 import 'social_auth.dart';
 import 'social_db.dart';
 import 'social_error.dart';
+import 'post_photo.dart';
 import 'social_models.dart';
+import 'social_post.dart';
 import 'social_stats.dart';
 
 export 'social_error.dart';
+export 'post_photo.dart' show PostPhoto, PhotoShelf, shrinkPhoto;
 export 'social_models.dart';
+export 'social_post.dart';
 
 part 'social_chat.dart';
+part 'social_feed.dart';
 part 'social_groups.dart';
 part 'social_people.dart';
 
 const kSocialShares = ['workouts', 'minutes', 'km', 'streak', 'medals'];
 
-class Social extends _SocialCore with _People, _Groups, _Chats {
+class Social extends _SocialCore with _People, _Groups, _Chats, _Feed {
   Social._() : super(project: kSocialProject, apiKey: kSocialApiKey, webClient: kSocialWebClient, chat: kSocialChat);
 
   @visibleForTesting
@@ -157,6 +162,7 @@ abstract class _SocialCore extends ChangeNotifier {
       code = '${j['code'] ?? ''}';
       _groupIds = [for (final g in (j['groups'] as List?) ?? const []) '$g'];
       shared = {for (final s in (j['shared'] as List?) ?? kSocialShares) '$s'};
+      _seenText = '${j['feedSeen'] ?? ''}';
       board = SocialMetric.values.where((m) => m.name == j['board']).firstOrNull ?? SocialMetric.workouts;
       _sentCards.addAll({for (final e in ((j['cards'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'});
       for (final e in ((j['seen'] as Map?) ?? const {}).entries) {
@@ -171,6 +177,7 @@ abstract class _SocialCore extends ChangeNotifier {
       final j = jsonDecode(Store.instance.note(_cacheNote) ?? '{}') as Map;
       friends = [for (final f in (j['friends'] as List?) ?? const []) Friend.fromJson(f as Map)];
       groups = [for (final g in (j['groups'] as List?) ?? const []) SocialGroup.fromJson(g as Map)];
+      _loadFeed(j['feed'] as List? ?? const []);
       blocked = [
         for (final b in (j['blocked'] as List?) ?? const []) (uid: '${(b as Map)['uid']}', name: '${b['name']}')
       ];
@@ -195,11 +202,20 @@ abstract class _SocialCore extends ChangeNotifier {
           'shared': [...shared],
           'board': board.name,
           'cards': _sentCards,
+          'feedSeen': ?_seenText,
           'seen': {
             for (final e in _seen.entries) e.key: {'n': e.value.n, 'at': ?e.value.at?.toIso8601String()}
           },
         }));
   }
+
+  String? get _seenText;
+
+  set _seenText(String? text);
+
+  List<Object?> _feedJson();
+
+  void _loadFeed(List list);
 
   void _saveLists() {
     Store.instance.setNote(
@@ -207,6 +223,7 @@ abstract class _SocialCore extends ChangeNotifier {
         jsonEncode({
           'friends': [for (final f in friends) f.toJson()],
           'groups': [for (final g in groups) g.toJson()],
+          'feed': _feedJson(),
           'blocked': [
             for (final b in blocked) {'uid': b.uid, 'name': b.name}
           ],
@@ -512,6 +529,10 @@ abstract class _SocialCore extends ChangeNotifier {
 
   void _forgetChats();
 
+  void _forgetFeed();
+
+  int get newPosts;
+
   void forget() {
     if (!joined && _auth.uid.isEmpty) return;
     _clear();
@@ -521,6 +542,7 @@ abstract class _SocialCore extends ChangeNotifier {
     _uploadTimer?.cancel();
     _uploadTimer = null;
     _forgetChats();
+    _forgetFeed();
     _auth.forget();
     joined = false;
     leaving = false;
