@@ -5324,6 +5324,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cardioFocus => 'Cardio';
 
   @override
+  String get cardioPickHint => 'Tap what you want to do today, one or more.';
+
+  @override
   String get cardioFocusHint => 'Corsa, bici, vogatore o corda, per distanza e tempo';
 
   @override
@@ -21199,6 +21202,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pickMoreSports => 'More sports';
+
+  @override
+  String get pickGymCardio => 'Cardio in the gym';
+
+  @override
+  String get pickGymCardioHint => 'Treadmill, bike or rower, by distance and time';
 
   @override
   String get pickOwnExercises => 'Pick exercises myself';

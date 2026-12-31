@@ -9088,6 +9088,10 @@ const Map<String, String> kSportIcons = {
   'golf': 'golf',
 };
 
+const kCardioFirst = [
+  'running', 'walking', 'treadmill-incline-walk', 'cycling', 'assault-bike', 'rowing', 'elliptical', 'stair-climber', 'skierg', 'jump-rope', //
+];
+
 const Set<String> kCardioExtras = {
   'jump-rope',
   'battle-ropes',

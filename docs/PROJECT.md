@@ -69,6 +69,14 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
+## Version 1.15.1: built 31 December 2026
+
+**What went wrong with 1.15.0:** the release was made before the pull request was merged, so GitHub built the old code from `main` under the new number. Phones downloaded it, installed it and still said 1.14.1, again and again.
+
+**Fixed for good:** a release now stops within seconds when its number differs from the version in the code (`tools/check_tag.sh`), so nothing wrong gets attached. The command to publish merges the pull request first and goes on only when that worked. A new number was used instead of replacing 1.15.0, so every phone sees it at once.
+
+**Asked for by the owner:** more than one quick pick, and cardio. The quick picks replaced each other although the sheet said "mix freely"; now they add up. Cardio was there, but below all muscles, and the machines of the gym could not be reached from this sheet at all.
+
 ## Version 1.15.0: built 31 December 2026
 
 **Asked for:** make Friends more visible, so that people feel connected, with a section of its own; and store the backup in the Google account used for Friends.
@@ -454,7 +462,8 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
-| 1.15.0 | The week as a race with friends, backup to the same Google account |
+| 1.15.1 | The real 1.15.0, several quick picks, cardio in sight |
+| 1.15.0 | The week as a race with friends, a feed, backup to the same Google account. The download held 1.14.1 by mistake |
 | 1.14.0 | Friends, groups, leaderboards and chat |
 | 1.8.0 | Backups that survive removing the app, weight hints, missing muscle parts, progress reports, tours, 74 more foods, 32 findings fixed |
 | 1.7.0 | Easier for beginners, running plans, challenges, forgiving streaks, Indian sports, faster food logging |

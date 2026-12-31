@@ -8978,6 +8978,12 @@ abstract class AppLocalizations {
   /// **'Cardio'**
   String get cardioFocus;
 
+  /// No description provided for @cardioPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap what you want to do today, one or more.'**
+  String get cardioPickHint;
+
   /// No description provided for @cardioFocusHint.
   ///
   /// In en, this message translates to:
@@ -35833,6 +35839,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More sports'**
   String get pickMoreSports;
+
+  /// No description provided for @pickGymCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio in the gym'**
+  String get pickGymCardio;
+
+  /// No description provided for @pickGymCardioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Treadmill, bike or rower, by distance and time'**
+  String get pickGymCardioHint;
 
   /// No description provided for @pickOwnExercises.
   ///

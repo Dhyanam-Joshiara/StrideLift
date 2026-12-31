@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
+import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/exercise.dart';
 import 'package:gymmane/models/split.dart';
 import 'package:gymmane/screens/split_screen.dart';
@@ -98,6 +99,31 @@ void main() {
     expect(musclesTitle(['chest', 'triceps']), 'Chest + Triceps');
     expect(musclesTitle(['chest', 'triceps', 'calves']), 'Chest, Triceps +1');
     expect(splitDayTitle(SplitDay.rest), 'Rest day');
+    expect(musclesTitle([...kMuscleSets['push']!, ...kMuscleSets['legs']!]), 'Chest and arms + Legs');
+  });
+
+  test('a day is shown as the quick picks it is made of', () {
+    for (final id in kMuscleSets.keys) {
+      expect(muscleGroupsOf(kMuscleSets[id]!.toSet()), {id});
+    }
+    expect(muscleGroupsOf({...kMuscleSets['push']!, ...kMuscleSets['legs']!}), {'push', 'legs'});
+    expect(muscleGroupsOf({'chest', 'triceps'}), isEmpty);
+  });
+
+  test('gym cardio opens its own page, and never drops a running workout', () {
+    fit.startCardio();
+    expect((fit.route, fit.trainKind, fit.trainStep), ('train', 'cardio', 'review'));
+    expect(fit.reviewExercises().first.id, 'running');
+    expect({for (final e in fit.reviewExercises()) e.id}.length, fit.reviewExercises().length);
+    fit.goHome();
+    fit.startMuscles(['chest']);
+    fit.startSession();
+    expect(fit.session, isNotNull);
+    fit.parkSession();
+    final running = fit.session;
+    fit.startCardio();
+    expect(fit.session, same(running));
+    expect(fit.trainKind, isNot('cardio'));
   });
 
   for (final (size, scale) in [(const Size(320, 640), 1.0), (const Size(393, 852), 1.0), (const Size(360, 780), 1.3)]) {
@@ -157,6 +183,39 @@ void main() {
       await settle();
       expect(find.text('Free day'), findsOneWidget);
       expect(tester.takeException(), isNull);
+
+      fit.pickToday(const SplitDay(muscles: ['chest', 'shoulders', 'triceps'], sports: ['swim']));
+      showDayPickSheet(tester.element(find.byType(Navigator).first));
+      await settle();
+      List<String> on() => [for (final c in tester.widgetList<PickChip>(find.byType(PickChip))) if (c.on) c.label];
+      expect(on(), ['Chest and arms (push)', 'Swimming', 'Chest', 'Shoulders', 'Triceps']);
+      expect(tester.getTopLeft(find.text('Cardio and sports')).dy, lessThan(tester.getTopLeft(find.text('Muscles')).dy));
+      await tap('Legs');
+      await tap('Arms');
+      expect(on(), containsAll(['Chest and arms (push)', 'Legs', 'Arms', 'Biceps', 'Quads']), reason: 'quick picks add up');
+      await tap('Arms');
+      expect(on(), containsAll(['Chest and arms (push)', 'Legs', 'Triceps']), reason: 'triceps still belongs to the push day');
+      expect(on(), isNot(contains('Biceps')));
+      await tap(sportName('outdoor-run'));
+      expect(find.text('Chest and arms + Legs, Swimming, ${sportName('outdoor-run')}'), findsOneWidget);
+      await tap('Chest');
+      expect(on(), isNot(contains('Chest and arms (push)')));
+      await tester.ensureVisible(find.text('Clear'));
+      await settle();
+      await tester.tap(find.text('Clear'));
+      await settle();
+      expect(on(), isEmpty);
+      expect(find.text('Clear'), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text('Cardio in the gym'));
+      await settle();
+      await tester.tap(find.text('Cardio in the gym'));
+      await settle();
+      expect((fit.route, fit.trainKind), ('train', 'cardio'));
+      expect(find.text(t.cardioPickHint), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      fit.goHome();
+      await settle();
 
       fit.goSplit();
       await settle();

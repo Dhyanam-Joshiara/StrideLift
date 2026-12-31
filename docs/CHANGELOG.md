@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.1
+
+The download called 1.15.0 held the old app by mistake, so phones updated and stayed on 1.14.1. This version is the real one: everything below under 1.15.0, and:
+
+1. **Quick picks add up.** Under "Change" on Home you can tick more than one, for example Chest and arms with Legs. "Clear" starts over.
+2. **Cardio in sight.** "Cardio and sports" stands right below the quick picks. "Cardio in the gym" opens treadmill, bike, rower and more.
+
 ## 1.15.0
 
 **Friends**

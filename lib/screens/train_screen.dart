@@ -374,7 +374,7 @@ class _TrainScreenState extends State<TrainScreen> {
         ],
         ...filters,
         if (!searching && all.isNotEmpty && (fit.trainKind != null || fit.timedPlan)) ...[
-          Text(t.pickedHint(all.length),
+          Text(fit.trainKind == 'cardio' && fit.pickSeed.isEmpty ? t.cardioPickHint : t.pickedHint(all.length),
               style: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary)),
           const SizedBox(height: 12),
         ],
