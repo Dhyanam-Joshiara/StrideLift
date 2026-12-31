@@ -5552,6 +5552,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => 'Поки немає тренувань для експорту.';
 
   @override

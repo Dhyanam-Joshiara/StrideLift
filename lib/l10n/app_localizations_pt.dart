@@ -5538,6 +5538,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => 'Ainda não há treinos para exportar.';
 
   @override

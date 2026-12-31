@@ -212,9 +212,7 @@ class _SocialJoinState extends State<SocialJoin> {
     final ready = _age && _rules && tidyName(_name.text).isNotEmpty;
     final busy = Social.instance.busy('join');
     final name = tidyName(_name.text);
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Ground(
+    return Ground(
         key: const ValueKey('friends-form'),
         tone: GroundTone.club,
         pinned: t.socRunner,
@@ -306,7 +304,6 @@ class _SocialJoinState extends State<SocialJoin> {
                   ),
                 GoButton(label: t.socContinue, onTap: _go),
               ]),
-      ),
     );
   }
 

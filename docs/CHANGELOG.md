@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.2
+
+1. **Chat works with the keyboard open.** The box to write in jumped to the top of the page and "Send" did nothing until the keyboard was closed. Now it stands right above the keyboard. The form for joining Friends had the same fault.
+2. **Straight to your feed.** Tap "Share" on a workout picture, a medal, your streak, a recap or a report, then "My feed".
+3. **Pictures without a background are readable.** White words on a see-through picture ended up on white. They now get a dark ground, black words a light one, and the empty space around is cut off.
+4. **Tall photos are shown whole** in the feed, no longer cut at the top and bottom.
+
 ## 1.15.1
 
 The download called 1.15.0 held the old app by mistake, so phones updated and stayed on 1.14.1. This version is the real one: everything below under 1.15.0, and:

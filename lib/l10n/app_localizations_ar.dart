@@ -5532,6 +5532,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => 'لا توجد تمارين للتصدير بعد.';
 
   @override

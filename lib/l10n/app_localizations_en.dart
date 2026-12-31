@@ -5542,6 +5542,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => 'No workouts to export yet.';
 
   @override

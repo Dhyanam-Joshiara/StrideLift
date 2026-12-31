@@ -5452,6 +5452,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => '아직 내보낼 운동이 없어요.';
 
   @override

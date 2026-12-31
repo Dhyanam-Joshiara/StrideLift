@@ -5441,6 +5441,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => '書き出せるトレーニングはまだありません。';
 
   @override

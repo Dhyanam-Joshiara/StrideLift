@@ -5526,6 +5526,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareMore => 'और';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => 'अभी एक्सपोर्ट करने को कोई वर्कआउट नहीं।';
 
   @override

@@ -15,6 +15,7 @@ import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../services/gallery.dart';
 import '../services/instagram_story.dart';
+import '../services/social/post_photo.dart';
 import '../services/share_apps.dart';
 import '../services/media_store.dart';
 import '../services/video_export.dart';
@@ -28,6 +29,7 @@ import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
 import '../widgets/muscle_colors.dart';
 import '../widgets/route_view.dart';
+import 'social/social_feed.dart' show showPostSheet;
 import '../widgets/share_app_row.dart';
 import '../widgets/body_map.dart';
 import '../widgets/share_looks.dart';
@@ -392,7 +394,7 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
     if (_busy) return;
     final apps = await installedShareApps();
     if (!mounted) return;
-    if (apps.isEmpty) return _share();
+    if (apps.isEmpty && !ShareAppRow.hasFeed) return _share();
     await showAppSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
@@ -405,6 +407,10 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           SheetTitle(sentenceCase(t.share)),
           const SizedBox(height: 16),
           ShareAppRow(
+            onFeed: () {
+              Navigator.of(sheet).pop();
+              unawaited(_toFeed());
+            },
             onSend: (app) {
               Navigator.of(sheet).pop();
               _sendTo(app);
@@ -417,6 +423,20 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
         ]),
       ),
     );
+  }
+
+  Future<void> _toFeed() async {
+    PostPhoto? photo;
+    await _run((png) async {
+      if (_video) {
+        _motion.stop();
+        _motion.value = 1;
+      }
+      final whole = _photo != null;
+      photo = await shrinkPhoto(whole && !_video ? png : await (whole ? _render() : _renderStickers()) ?? png);
+      if (photo == null) throw StateError('shrink');
+    });
+    if (photo != null && mounted) await showPostSheet(context, session: widget.session, photo: photo);
   }
 
   Future<void> _sendTo(ShareApp app) => _video
@@ -717,16 +737,24 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           ]),
           const SizedBox(height: 12),
           Row(children: [
-            SegToggle([
-              SegOption(t.stickerWorkout, !_streak, () => setState(() => _streak = false)),
-              SegOption(t.stickerStreak, _streak, () => setState(() {
-                    _streak = true;
-                    for (final l in _layers) {
-                      if (l.look >= kShareClassic) l.look = 0;
-                    }
-                  })),
-            ]),
-            const Spacer(),
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SegToggle([
+                    SegOption(t.stickerWorkout, !_streak, () => setState(() => _streak = false)),
+                    SegOption(t.stickerStreak, _streak, () => setState(() {
+                          _streak = true;
+                          for (final l in _layers) {
+                            if (l.look >= kShareClassic) l.look = 0;
+                          }
+                        })),
+                  ]),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
             if (_canAnimate) ...[
               Pill(
                 label: t.stickerAnimated,

@@ -5402,6 +5402,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => '还没有可导出的训练。';
 
   @override

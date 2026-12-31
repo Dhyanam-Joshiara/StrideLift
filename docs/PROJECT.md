@@ -69,7 +69,16 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.15.1: built 31 December 2026
+## Version 1.15.2: built 31 December 2026
+
+**Found by the owner on the phone**, after the first friend had joined:
+
+- **Chat.** The frame of the app already makes room for the keyboard, and the chat page did it a second time. The page became too short, so "Send" lay outside of it and could not be tapped. No test had opened the keyboard there; now one does, for the chat, the group chat and the form for joining.
+- **White pictures.** A photo in the feed is a JPEG, which has no see-through parts, so they became white. The ground is now chosen by the colour of the words.
+
+**Asked for by the owner:** share the workout picture to the feed from its own page. The button "My feed" is in the shared row of share buttons, so medals, streak, recap and reports have it too. It shows only for people who joined Friends. The post starts without the numbers of the workout, because the picture already says them; one tap adds them.
+
+## Version 1.15.1: published 31 December 2026, files checked
 
 **What went wrong with 1.15.0:** the release was made before the pull request was merged, so GitHub built the old code from `main` under the new number. Phones downloaded it, installed it and still said 1.14.1, again and again.
 
@@ -464,6 +473,7 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
+| 1.15.2 | Chat with the keyboard open, share pictures to the feed, readable pictures |
 | 1.15.1 | The real 1.15.0, several quick picks, cardio in sight, filter by part of a muscle |
 | 1.15.0 | The week as a race with friends, a feed, backup to the same Google account. The download held 1.14.1 by mistake |
 | 1.14.0 | Friends, groups, leaderboards and chat |

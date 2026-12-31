@@ -1845,6 +1845,7 @@
   "shareTo": "Share to {app}",
   "@shareTo": {"placeholders": {"app": {"type": "String"}}},
   "shareMore": "More",
+  "shareFeed": "My feed",
   "stravaEmpty": "No workouts to export yet.",
   "tapToPause": "Tap to pause",
   "holdPausedHint": "Paused · tap to resume",

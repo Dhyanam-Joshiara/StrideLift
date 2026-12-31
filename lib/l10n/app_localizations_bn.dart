@@ -5540,6 +5540,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => 'এখনও এক্সপোর্ট করার মতো ওয়ার্কআউট নেই।';
 
   @override

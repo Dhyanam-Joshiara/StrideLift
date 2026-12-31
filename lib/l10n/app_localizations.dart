@@ -9332,6 +9332,12 @@ abstract class AppLocalizations {
   /// **'More'**
   String get shareMore;
 
+  /// No description provided for @shareFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'My feed'**
+  String get shareFeed;
+
   /// No description provided for @stravaEmpty.
   ///
   /// In en, this message translates to:

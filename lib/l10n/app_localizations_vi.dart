@@ -5472,6 +5472,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => 'Chưa có buổi tập nào để xuất.';
 
   @override
