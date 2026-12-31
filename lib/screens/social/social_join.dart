@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
+import '../../models/profile.dart' show kDefaultName;
 import '../../services/social/social.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
@@ -55,7 +56,7 @@ class SocialJoin extends StatefulWidget {
 }
 
 class _SocialJoinState extends State<SocialJoin> {
-  late final _name = TextEditingController(text: tidyName(fit.profile.name));
+  late final _name = TextEditingController(text: fit.profile.name == kDefaultName ? '' : tidyName(fit.profile.name));
   int _color = 0;
   final _share = {...kSocialShares};
   bool _age = false;

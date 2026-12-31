@@ -912,6 +912,7 @@ void main() {
       await settle(tester);
       expect(find.byType(SocialJoin), findsOneWidget);
       expect(find.text(t.socNeverBody), findsOneWidget);
+      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
       await tester.tap(find.text(titleCase(t.socContinue)), warnIfMissed: false);
       await settle(tester);
       expect(keys.asked, 0);
