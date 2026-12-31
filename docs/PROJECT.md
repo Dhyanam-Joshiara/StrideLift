@@ -71,7 +71,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 ## Version 1.14.1: in testing since 31 December 2026
 
-**Found by the owner on a real phone:** after picking the Google account, joining Friends showed a turning circle and nothing else. The app waited for Google's account window without a time limit. Why the window gave no answer is not known yet.
+**Found by the owner on a real phone:** after picking the Google account, joining Friends showed a turning circle and nothing else. The app waited for Google's account window without a time limit. The likely reason: the Google project had no Android client for the app, because the setup guide wrongly said it was already there. To be confirmed once the client exists.
 
 **Built:** a time limit that only counts while the app is in front, a second way to sign in (the one Google Drive backup uses), and a message with the exact step on the page.
 

@@ -2,7 +2,7 @@
 
 Done once by whoever publishes the app. It takes about 20 minutes, is free and needs no card. Until the three values in step 5 are filled in, the app shows nothing about friends. For StrideLift they are filled in since 1.14.0.
 
-You need the Google Cloud project from [DRIVE_SETUP.md](DRIVE_SETUP.md) (`StrideLift`). It already has the Android client with your signing fingerprint, which sign-in needs too.
+Use the Google Cloud project from [DRIVE_SETUP.md](DRIVE_SETUP.md) (`StrideLift`) if you have one.
 
 ## 1. Turn the project into a Firebase project
 
@@ -15,6 +15,9 @@ You need the Google Cloud project from [DRIVE_SETUP.md](DRIVE_SETUP.md) (`Stride
 1. Open **Authentication** and press **Get started**.
 2. Under **Sign-in method**, pick **Google**, switch it on, choose your support email and press **Save**. Leave every other method off.
 3. Open **Google** again and unfold **Web SDK configuration**. Copy the **Web client ID** (it ends in `.apps.googleusercontent.com`). You do not need the secret, and it must never go into the app.
+
+4. **Register the app with Google.** Open <https://console.cloud.google.com/apis/credentials> and look under **OAuth 2.0 Client IDs**. There must be one of type **Android** with the package name `com.stridelift.app` and the fingerprint (SHA-1) of your signing key. If it is missing, press **Create credentials > OAuth client ID > Android** and fill in both. Without it people can pick an account, but the sign-in never finishes. New entries can take from minutes to a few hours to work.
+5. Under [Audience](https://console.cloud.google.com/auth/audience) the status must be **In production**, otherwise only test users can sign in.
 
 ## 3. Create the database
 
@@ -61,7 +64,7 @@ These values are public by design and may be in the code. The rules protect the 
 2. Open **More > Friends** and join on two phones with two Google accounts.
 3. Add each other with the code, send a message, block, unblock, and delete one account.
 
-If it says "Friends is not set up correctly yet", check the three values, step 2 and step 6. If sign-in closes right away, the signing fingerprint is not in the Android client of this project.
+If it says "Friends is not set up correctly yet", check the three values, step 2 and step 6. If sign-in closes right away, or keeps turning after you picked an account (1.14.0), the Android client of step 2 is missing or has another fingerprint.
 
 ## What the free plan allows
 
