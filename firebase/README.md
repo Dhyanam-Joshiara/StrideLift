@@ -1,6 +1,6 @@
 # firebase: rules for friends and chat
 
-The settings for the free Firebase project behind Friends. The app works fully without it; the feature stays hidden until the publisher sets it up.
+The settings for the free Firebase project behind Friends. The rest of the app works fully without it. In use since 1.14.0.
 
 ## Files
 

@@ -1,13 +1,13 @@
 # lib/screens/social: friends, groups and chat pages
 
-The pages of the Friends feature. They are reachable only when Friends is set up, see [`services/social/`](../../services/social/README.md).
+The pages of the Friends feature. The tile on Home shows on Android only, see [`services/social/`](../../services/social/README.md).
 
 ## Files
 
 | File | What it does |
 |---|---|
 | `friends_screen.dart` | The main Friends page: your code, requests, friends, groups and the leaderboard |
-| `social_join.dart` | Joining: name, colour, age and what to share |
+| `social_join.dart` | Joining: name, colour, age (`kSocialAge`), what to share, and the reason when it fails |
 | `social_group_screen.dart` | One group: members, ranking and challenges |
 | `social_chat_screen.dart` | A chat with a friend or a group |
 | `social_sheets.dart` | Sheets to add a friend, make or join a group, cheers, menus and settings |

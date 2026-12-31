@@ -334,66 +334,68 @@ One tester, one imaginary person, 24 December 2026. No crash. 58 of 69 typed mea
 
 Found, but not decided or not solved yet.
 
+Points that need work are also [Issues](https://github.com/Dhyanam-Joshiara/StrideLift/issues), linked here with their number. New ones are only written there. This table keeps the limits and the history.
+
 | # | Kind | What | Since |
 |---|---|---|---|
-| O1 | Check | GPS runs, reminders, the rest alarm, the camera and Health Connect were never tested on a real phone by us. We only have automated tests and a browser | 1.0.0 |
+| O1 | Check | GPS runs, reminders, the rest alarm, the camera and Health Connect were never tested on a real phone by us. We only have automated tests and a browser ([#3](https://github.com/Dhyanam-Joshiara/StrideLift/issues/3)) | 1.0.0 |
 | O2 | Check | The strength card on Progress was not seen by the tester | 1.7.0 |
 | O5 | Check | Calorie values for kabaddi and kho kho are estimates from similar sports. The official table does not list them | 1.7.0 |
 | O6 | Limit | Totals for running shoes start at 0. Earlier kilometres cannot be entered | 1.7.0 |
 | O8 | Limit | Some spice values are estimates: mixes are calculated from typical recipes, and a few values come from product labels or a related spice. Sources are in `tools/indian_foods/spices_sources.tsv` | 1.8.0 |
-| O12 | Check | Backups on a real phone: does Android bring the copy back after reinstalling from a file, does "Keep app data" show on Samsung, does the file picker open in the right folder, and Android 7 to 9 | 1.8.0 |
+| O12 | Check | Backups on a real phone: does Android bring the copy back after reinstalling from a file, does "Keep app data" show on Samsung, does the file picker open in the right folder, and Android 7 to 9 ([#2](https://github.com/Dhyanam-Joshiara/StrideLift/issues/2)) | 1.8.0 |
 | O13 | Limit | Backup files have no password. Anyone who can open the phone's files can read them | 1.8.0 |
 | O21 | Limit | On a very small phone with Extra large text, the rest timer and a pain card together leave only the top of the first set in view | 1.8.0 |
-| O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 | 1.8.0 |
+| O22 | Change | After skipping the start, the activity level in Edit profile is already set to Moderate, and the weight ruler starts at 75 ([#17](https://github.com/Dhyanam-Joshiara/StrideLift/issues/17)) | 1.8.0 |
 | O23 | Decision | A run on Wednesday counts for Thursday's planned run when it is at least 80 percent as long. The plan says "Done on Wednesday" | 1.8.0 |
 | O45 | Decision | Goal dates stay on the phone, recovery answers go to the watch, because its weight hints need them | 1.10.0 |
 | O47 | Check | The pages of World Triathlon and the Hyrox rule books could not be opened. The triathlon distances come from search results | 1.10.0 |
-| O48 | Check | On a real phone: 1.10.0 was only tried in a browser and in tests. Camera, GPS, voice, notifications, dialler, watch and the screen reader need a real look | 1.10.0 |
-| O55 | Check | On a real phone: the note the evening before a fasting day, sleep from Health Connect with naps | 1.11.0 |
+| O48 | Check | On a real phone: 1.10.0 was only tried in a browser and in tests. Camera, GPS, voice, notifications, dialler, watch and the screen reader need a real look ([#4](https://github.com/Dhyanam-Joshiara/StrideLift/issues/4)) | 1.10.0 |
+| O55 | Check | On a real phone: the note the evening before a fasting day, sleep from Health Connect with naps ([#6](https://github.com/Dhyanam-Joshiara/StrideLift/issues/6)) | 1.11.0 |
 | O56 | Limit | Weights of bars are usual values, not measured. People who typed the plates of one side only still get a number that is too low | 1.11.0 |
 | O57 | Limit | Values of the 49 new foods come from typical home recipes. Sources for singhara and samak are thin | 1.11.0 |
 | O58 | Limit | Ekadashi: 1 of 396 dates between 2025 and 2040 differs from a second program (November 2028, almost exactly at sunrise). Calendars of families can differ by a day, so dates can be moved | 1.11.0 |
 | O64 | Check | The new drawings were compared with the written steps by us, not by a trainer. Tell us the name if one looks wrong | 1.12.0 |
-| O65 | Check | On a real phone: the street map, sleep from Samsung Health, the warm-up and cool-down with sound and with the screen off | 1.12.0 |
-| O66 | Decision | A run's start and end can be seen on the map inside the app. Shared pictures never show the map. Hide the first and last 200 m as an option? | 1.12.0 |
+| O65 | Check | On a real phone: the street map, sleep from Samsung Health, the warm-up and cool-down with sound and with the screen off ([#3](https://github.com/Dhyanam-Joshiara/StrideLift/issues/3)) | 1.12.0 |
+| O66 | Decision | A run's start and end can be seen on the map inside the app. Shared pictures never show the map. Hide the first and last 200 m as an option? ([#23](https://github.com/Dhyanam-Joshiara/StrideLift/issues/23)) | 1.12.0 |
 | O68 | Limit | The CSV export does not name the machine of a set | 1.12.0 |
 | O59 | Limit | The steps of the renamed exercises are new in English only. The hidden languages keep the old ones | 1.11.0 |
 | O60 | Limit | The watch always types the whole weight, bar included | 1.11.0 |
 | O61 | Limit | Saving foods as one meal can change the total by 1 kcal: every total is the sum of the rounded lines, and a meal is one line | 1.11.0 |
-| O50 | Change | After a wrong tap on "Pregnancy" the goal weight must be set again | 1.10.0 |
-| O51 | Change | The first tip covers much of a very small screen | 1.10.0 |
+| O50 | Change | After a wrong tap on "Pregnancy" the goal weight must be set again ([#11](https://github.com/Dhyanam-Joshiara/StrideLift/issues/11)) | 1.10.0 |
+| O51 | Change | The first tip covers much of a very small screen ([#14](https://github.com/Dhyanam-Joshiara/StrideLift/issues/14)) | 1.10.0 |
 | O54 | Not checked | Not repeated in the second check: a few low ones from Kabir, Dev and Priya. See the testers' notes | 1.10.0 |
-| O52 | Change | The page of an exercise and the Food page on a wide window keep the older look | 1.10.0 |
+| O52 | Change | The page of an exercise and the Food page on a wide window keep the older look ([#20](https://github.com/Dhyanam-Joshiara/StrideLift/issues/20)) | 1.10.0 |
 | O41 | Limit | The studies behind soreness, training by cycle phase and goal dates were read as summaries only. The guides say so | 1.10.0 |
 | O42 | Limit | Goal dates: with simulated people about 1 range in 4 was wrong. The app says "an estimate, not a promise" | 1.10.0 |
-| O43 | Check | On a real phone: opening the dialler with a help number, the reminders for recovery and period, the voice against the last run | 1.10.0 |
-| O44 | Change | "Normal" is cut off in the recovery settings with the largest text. Choosing only "Lower back" gives a workout with one exercise | 1.10.0 |
+| O43 | Check | On a real phone: opening the dialler with a help number, the reminders for recovery and period, the voice against the last run ([#4](https://github.com/Dhyanam-Joshiara/StrideLift/issues/4)) | 1.10.0 |
+| O44 | Change | "Normal" is cut off in the recovery settings with the largest text. Choosing only "Lower back" gives a workout with one exercise ([#13](https://github.com/Dhyanam-Joshiara/StrideLift/issues/13)), ([#15](https://github.com/Dhyanam-Joshiara/StrideLift/issues/15)) | 1.10.0 |
 | O35 | Limit | Older app versions show 0 for values that 1.9.0 marks as not known | 1.9.0 |
-| O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building | 1.9.0 |
+| O28 | Check | The scanner with a real camera (light, torch, turned phone, refused permission) and one real lookup at Open Food Facts, which could not be reached while building ([#5](https://github.com/Dhyanam-Joshiara/StrideLift/issues/5)) | 1.9.0 |
 | O29 | Decision | Open Food Facts likes apps to give a contact email and fill in a short form about their use. Today the app sends only its name, version and public web address | 1.9.0 |
 | O30 | Limit | Android now asks for the camera permission before the first food, run or progress photo too, because the app has a camera screen of its own | 1.9.0 |
-| O31 | Change | The gym pass scanner still works from a photo only | 1.9.0 |
-| O24 | Check | Auto-pause with real GPS, and its notification, buzz and voice with the screen off | 1.9.0 |
+| O31 | Change | The gym pass scanner still works from a photo only ([#18](https://github.com/Dhyanam-Joshiara/StrideLift/issues/18)) | 1.9.0 |
+| O24 | Check | Auto-pause with real GPS, and its notification, buzz and voice with the screen off ([#3](https://github.com/Dhyanam-Joshiara/StrideLift/issues/3)) | 1.9.0 |
 | O25 | Limit | Stops under 9 seconds are not noticed. Fastest times still include pauses, as before | 1.9.0 |
-| O26 | Change | The run page cuts the pace labels at 320 px, and the profile page is 2.5 px too wide with the largest text | 1.9.0 |
-| O27 | Change | Weak GPS counts too many metres for slow walkers: about 70 m on 500 m in a simulation | 1.9.0 |
+| O26 | Change | The run page cuts the pace labels at 320 px, and the profile page is 2.5 px too wide with the largest text ([#13](https://github.com/Dhyanam-Joshiara/StrideLift/issues/13)) | 1.9.0 |
+| O27 | Change | Weak GPS counts too many metres for slow walkers: about 70 m on 500 m in a simulation ([#7](https://github.com/Dhyanam-Joshiara/StrideLift/issues/7)) | 1.9.0 |
 | O16 | Limit | Values for pickles, namkeen, bhujia, rusk, tinda, parwal, methi and amla were read from summaries, not from the official tables | 1.8.0 |
-| O17 | Change | My plan's own questions still show calories when a person hid them without a health reason | 1.8.0 |
-| O18 | Change | The watch adds ready-made plans without the question about barbells. The watch was never tested | 1.8.0 |
-| O19 | Change | Long exercise and routine names still end in "..." in some narrow cards | 1.8.0 |
-| O20 | Change | The small home-screen widget and the watch tile show 0 percent or a goal of 4 when no weekly goal is set | 1.8.0 |
+| O17 | Change | My plan's own questions still show calories when a person hid them without a health reason ([#10](https://github.com/Dhyanam-Joshiara/StrideLift/issues/10)) | 1.8.0 |
+| O18 | Change | The watch adds ready-made plans without the question about barbells. The watch was never tested ([#19](https://github.com/Dhyanam-Joshiara/StrideLift/issues/19)) | 1.8.0 |
+| O19 | Change | Long exercise and routine names still end in "..." in some narrow cards ([#13](https://github.com/Dhyanam-Joshiara/StrideLift/issues/13)) | 1.8.0 |
+| O20 | Change | The small home-screen widget and the watch tile show 0 percent or a goal of 4 when no weekly goal is set ([#12](https://github.com/Dhyanam-Joshiara/StrideLift/issues/12)) | 1.8.0 |
 | O11 | Limit | The studies behind the weight hints were read as summaries only. The full texts could not be opened | 1.8.0 |
 | O9 | Limit | Nigella seeds (kalonji) and kasuri methi are missing, because no reliable values were found | 1.8.0 |
 | O7 | Limit | Strava cannot be linked automatically without a server. The app exports a file instead ([details](RESEARCH.md#strava)) | 1.5.0 |
 | O69 | Limit | On a very small phone with the largest text the set page shows no drawing and no three-part track, so that the set itself fits | 1.12.0 |
-| O70 | Change | Words a beginner may not know in Settings, Training: RPE and RIR, deload week, rest-pause | 1.12.0 |
-| O71 | Decision | The app grew by about 16 MB with the new drawings. The 3D medals (13 MB) and food pictures (11 MB) could be made smaller | 1.12.0 |
-| O72 | Data | The butterfly stretch names the glutes as main muscle, it mostly stretches the inner thigh. A stretch can only have a whole muscle group so far, and the inner thigh is a part of the quads group | 1.13.0 |
-| O73 | Change | A lunch of two saved meals says "2 foods" although the meals hold seven | 1.13.0 |
-| O74 | Check | Tests written for daytime: in the first hour after midnight 13 tests that log a workout "now" fail (a workout counts for the day it started), and two import tests expect a time zone near UTC. The app is right. GitHub therefore tests with an evening clock between 23:00 and 01:00 UTC | 1.13.0 |
-| O75 | Check | Friends has only run against a simulated Firebase. Before publishing: join on two real phones, add each other, chat, block, delete one account, and check that Google Drive backup still connects, because both use the same Google sign-in | 1.14.0 |
+| O70 | Change | Words a beginner may not know in Settings, Training: RPE and RIR, deload week, rest-pause ([#16](https://github.com/Dhyanam-Joshiara/StrideLift/issues/16)) | 1.12.0 |
+| O71 | Decision | The app grew by about 16 MB with the new drawings. The 3D medals (13 MB) and food pictures (11 MB) could be made smaller ([#24](https://github.com/Dhyanam-Joshiara/StrideLift/issues/24)) | 1.12.0 |
+| O72 | Data | The butterfly stretch names the glutes as main muscle, it mostly stretches the inner thigh. A stretch can only have a whole muscle group so far, and the inner thigh is a part of the quads group ([#8](https://github.com/Dhyanam-Joshiara/StrideLift/issues/8)) | 1.13.0 |
+| O73 | Change | A lunch of two saved meals says "2 foods" although the meals hold seven ([#9](https://github.com/Dhyanam-Joshiara/StrideLift/issues/9)) | 1.13.0 |
+| O74 | Check | Tests written for daytime: in the first hour after midnight 13 tests that log a workout "now" fail (a workout counts for the day it started), and two import tests expect a time zone near UTC. The app is right. GitHub therefore tests with an evening clock between 23:00 and 01:00 UTC ([#21](https://github.com/Dhyanam-Joshiara/StrideLift/issues/21)) | 1.13.0 |
+| O75 | Check | Friends has only run against a simulated Firebase. Before publishing: join on two real phones, add each other, chat, block, delete one account, and check that Google Drive backup still connects, because both use the same Google sign-in ([#1](https://github.com/Dhyanam-Joshiara/StrideLift/issues/1)) | 1.14.0 |
 | O76 | Decision | A parent's consent for 16 and 17-year-olds in India (DPDP Act) before Friends is offered beyond the owner's circle | 1.14.0 |
-| O77 | Decision | Notifications for new messages. They need a small server, for example a free Cloudflare Worker | 1.14.0 |
+| O77 | Decision | Notifications for new messages. They need a small server, for example a free Cloudflare Worker ([#22](https://github.com/Dhyanam-Joshiara/StrideLift/issues/22)) | 1.14.0 |
 
 ## Ideas waiting for a decision
 
@@ -443,4 +445,5 @@ Details are in the [changelog](CHANGELOG.md).
 3. It is built in small parts, each with its own automated tests.
 4. All tests run, and every main page is checked at three screen sizes.
 5. A tester uses the app like a new person and writes down everything. The owner decides what is fixed.
-6. The version is published by the owner. GitHub builds and signs it ([RELEASING.md](RELEASING.md)).
+6. Each version is one pull request. The owner merges it once the checks are green.
+7. The version is published by the owner. GitHub builds and signs it ([RELEASING.md](RELEASING.md)).

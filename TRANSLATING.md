@@ -59,6 +59,6 @@ later: without it, the app just shows the English names. If you want to do it,
 open an issue first and I'll tell you how to hook it up.
 
 Not sure where a text shows up? Open an
-[issue](../../issues) with a screenshot.
+[issue](https://github.com/Dhyanam-Joshiara/StrideLift/issues) with a screenshot.
 
 Translations are shared under the project's [GPL-3.0 license](LICENSE).

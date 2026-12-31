@@ -9,6 +9,7 @@ The frame around every screen. It decides which screen is showing, draws the bot
 | `gymmane_app.dart` | The `MaterialApp`: theme, language, text size limits, title. The class keeps the name `GymManeApp` from the original project |
 | `app_shell.dart` | `AppShell` and its `_screen()` switch, which maps a route name to a screen. Bottom bar with the + button, page transitions, medal pop-ups, `playWorkout()`, and opening the page a reminder points to |
 | `desktop.dart` | Column layouts for wide windows (tablet and web) |
+| `date_formats.dart` | Which day a week starts on in the date pickers, and English dates while the app is English only |
 
 The shell also places `GuideHost` (from `lib/widgets/guide_host.dart`) over the pages, which shows the tour, "What's new" and the update pop-up.
 

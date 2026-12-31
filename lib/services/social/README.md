@@ -1,6 +1,6 @@
 # lib/services/social: friends, groups and chat
 
-The code that talks to Firebase for friends, groups, challenges and chat, over plain web requests with no Firebase package. It does nothing until the three values in [`lib/social_config.dart`](../../social_config.dart) are filled in, and only on Android.
+The code that talks to Firebase for friends, groups, challenges and chat, over plain web requests with no Firebase package. It works only on Android, does nothing before someone joins, and needs the three values in [`lib/social_config.dart`](../../social_config.dart). `kSocialChat` there switches chat off for everyone; cheers then get a page of their own.
 
 ## Files
 
@@ -10,7 +10,7 @@ The code that talks to Firebase for friends, groups, challenges and chat, over p
 | `social_people.dart` | Adding friends by code, requests, cheers, blocking, reporting |
 | `social_groups.dart` | Groups, invite codes, members, challenges |
 | `social_chat.dart` | Chat rooms: sending, and asking for new messages on a timer that slows down when quiet |
-| `social_auth.dart` | Google sign-in and the Firebase login tokens |
+| `social_auth.dart` | Google sign-in and the Firebase login tokens. If Google gives no answer, `answered()` ends the wait and a second way takes over |
 | `social_db.dart` | A small client for the Firestore web interface |
 | `social_models.dart` | Friends, groups, messages, limits and friend codes |
 | `social_stats.dart` | The numbers you can share: workouts, minutes, km, streak, medals |

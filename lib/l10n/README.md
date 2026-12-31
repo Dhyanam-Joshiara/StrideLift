@@ -1,6 +1,6 @@
 # lib/l10n: languages
 
-Every text the user reads. `app_en.arb` is the source; the other `app_*.arb` files are translations. 22 languages in total: ar, bn, de, en, es, fa, fr, hi, id, it, ja, ko, nl, pl, pt, ru, tr, uk, ur, vi, zh and zh_Hant.
+Every text the user reads. `app_en.arb` is the source; the other `app_*.arb` files are translations. **The app shows English only for now:** `kEnglishOnly` in [`lib/language_config.dart`](../language_config.dart). Nothing was deleted, 22 languages are kept: ar, bn, de, en, es, fa, fr, hi, id, it, ja, ko, nl, pl, pt, ru, tr, uk, ur, vi, zh and zh_Hant.
 
 | File | What it is |
 |---|---|

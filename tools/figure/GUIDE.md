@@ -1,8 +1,8 @@
 # Drawing exercises for StrideLift
 
-The owner loves this style ("so much better"): thin white lines, a real man and woman, smooth movement, the working muscle in yellow, a small arrow. Every exercise must be **clear at first sight and correct**: a beginner copies what he sees. You write poses, the program draws.
+The style: thin white lines, a real man and woman, smooth movement, the working muscle in yellow, a small arrow. Every exercise must be **clear at first sight and correct**: a beginner copies what they see. You write poses, the program draws.
 
-Folder: `/tmp/claude-0/s/812647208220/scratchpad/art112` (short: A). Python: `cd A && v/bin/python`. No git, no app code, do not edit shared files (`rig, draw, figure, lines, moves, m_chest, m_upper, m_legs, props, sheet, make, pack`). If a shared file has a bug, tell it in your report.
+Work in a copy of this folder (short: A), with Python and the packages from the [README](README.md) in `A/v`. Do not edit shared files (`rig, draw, figure, lines, moves, m_chest, m_upper, m_legs, props, pack`). If a shared file has a bug, tell it in your report.
 Your work: `group_<g>.json` (id, name, muscle, equipment, art, steps). Your file: `g_<g>.py`, starting with `from props import *`. Register every exercise under its **drawing name**: `ALL.update({'<art>': Class})` (field `art`; if it is empty use the `id`). Two exercises with the same `art` need one drawing.
 
 ## How a drawing works
@@ -29,7 +29,7 @@ Movements that go round (running, cycling, rope, climbing, crawling): `cyclic=Tr
 5. The same class must work for man and woman (use s.k and the lengths, not fixed numbers, where bodies differ).
 
 ## Check
-`v/bin/python sheet.py g_<g> name1,name2,name3,name4 out_<g>1.png male` (then `female`) shows start, middle with arrow, end; two exercises in a row; 6 to 8 exercises per sheet (about 20 to 40 seconds). **Look at every sheet with the Read tool, zoom where unsure, and fix until you would teach a beginner with it.** Look at every exercise as man AND woman. Read images sparingly: 6 to 8 exercises per image.
+`v/bin/python review.py g_<g> out_<g>1.png name1,name2,name3,name4` shows for each exercise the man at the start, in the middle with the arrow and at the end, and the woman in the middle. Take 6 to 8 exercises per sheet. **Look at every sheet, zoom where unsure, and fix until you would teach a beginner with it.** Look at every exercise as man AND woman. 
 Do not run `make2.py`; the computing is done later for all.
 Work in batches of 8, save after each batch. The computer is shared: at most one sheet at a time.
-Report in under 250 words: number done, names left out with reason, exercises you are unsure about, catalogue mistakes you noticed (name, steps, equipment), bugs in shared files.
+Write down what you left out and why, which exercises you are unsure about, and mistakes you noticed in the catalogue (name, steps, equipment).

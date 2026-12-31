@@ -6,7 +6,7 @@ Everything that ships with the app and never changes while it runs: exercises, b
 
 | File | What it does |
 |---|---|
-| `exercise_catalog.dart` | The 522 exercises: id, name, main and secondary muscles, equipment, level, steps and drawing. Also the sports and their icons (`kSportIcons`) |
+| `exercise_catalog.dart` | More than 520 exercises: id, name, main and secondary muscles, equipment, level, steps and drawing. Also the sports and their icons (`kSportIcons`) |
 | `exercise_aliases.dart` | Other names people use for an exercise, so search and import find it |
 | `garmin_exercises.dart` | Garmin's numbers for exercises, used to read and write `.fit` files |
 | `opengym_ids.dart` | openGym's exercise ids, used only when importing an openGym export |
@@ -15,6 +15,9 @@ Everything that ships with the app and never changes while it runs: exercises, b
 | `body_svg.dart`, `body_svg_female.dart` | Outlines of the male and female body, one path per muscle |
 | `body_art.dart` | Picks which of the two to draw |
 | `detailed_muscles.dart` | Finer regions, such as upper chest or side delts |
+| `body_areas_svg.dart` | The parts inside each muscle, for both bodies. **Written by [`tools/body`](../../tools/body/README.md)** |
+| `movements.dart` | Which movement an exercise is, whether it uses more than one joint, and the numbers behind the strength levels |
+| `fasting_foods.dart` | What is usual and not usual on a fasting day. **Written by [`tools/indian_foods`](../../tools/indian_foods/README.md)** |
 | `awards.dart` | Medal categories, names, texts and which medals have picture files |
 | `medal_look.dart` | Metal, shape and icon of each medal |
 | `tips.dart` | The tips for new users, the tour steps and "What's new" |

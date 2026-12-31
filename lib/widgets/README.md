@@ -16,12 +16,26 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `app_background.dart` | The dotted background. |
 | `keyboard_guard.dart`, `scroll_away.dart` | Hiding things while typing or scrolling. |
 | `entrance.dart`, `shimmer.dart`, `rolling_text.dart`, `name_ticker.dart` | Movement: entering, loading, counting, scrolling names. |
+| `quiet_button.dart` | A button that stays in the background. |
+| `keep_typed.dart` | Asks before typed text is thrown away. |
+| `more_below.dart` | A small sign that a page goes on. |
+| `call_line.dart` | Help numbers that open the dialler. |
 
 ## Home cards
 
 | File | What it does |
 |---|---|
 | `split_names.dart` | Names for splits, muscle groups and days. |
+| `home_bib.dart` | The main card: the number of today's workout and how to start it. |
+| `home_next.dart` | What comes next today, such as lunch or the evening. |
+| `home_week.dart` | The week as one line for the gym and one per sport. |
+| `home_slot.dart`, `home_row.dart` | The one extra card, and the row it is made of. |
+| `ready_card.dart` | The ready score with its reasons and one tip. |
+| `soreness_card.dart` | How do your legs feel? |
+| `evening_row.dart` | The way into Evening minute. |
+| `motivation_cards.dart` | Cards for a challenge, the period log or a backup. |
+| `mission_card.dart`, `mission_text.dart` | The three missions of the week. |
+| `week_sheet.dart` | Your week, to read and share. |
 | `today_cards.dart` | The coach line and the card of a run in progress. |
 | `motivation_sheet.dart` | The line of the day, the card offering reminders, and the reminder settings. |
 | `log_sheet.dart` | The + sheet, and the tiles that log food, water, sleep, mood, weight and sports for any day. |
@@ -43,11 +57,25 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `detailed_targets.dart`, `detailed_muscle_breakdown.dart` | Finer muscle regions. |
 | `zoom_view.dart` | Full-screen pictures with pinch and double-tap zoom. |
 | `muscle_target_card.dart` | Which muscles an exercise works, on a body drawing. |
+| `line_art.dart` | Reads and plays a drawing. `kLineArt` is the list of drawings. |
+| `exercise_parts.dart` | The parts of a muscle an exercise works. |
+| `part_hints.dart` | Same part twice? Offers another one. |
+| `muscle_explorer.dart` | All muscles and their work, to explore. |
+| `muscle_colors.dart` | One colour per muscle group. |
+| `recovery_hatch.dart` | The hatched look of a recovering muscle. |
+| `form_video.dart` | Searches a video of an exercise. |
+| `strength_level_card.dart` | The strength level of a lift. |
 | `muscle_radar.dart`, `muscle_goals_sheet.dart` | Balance between muscles, weekly set goals. |
 | `routine_folder.dart` | Routine folders. |
 | `progression_sheet.dart` | Choosing how an exercise progresses. |
 | `set_kind.dart` | Warm-up, drop set, failure and other set types. |
 | `weight_stack_sheet.dart` | The real weights of a machine. |
+| `weight_hint.dart` | The next weight with its reason. |
+| `machine_sheet.dart` | Naming and choosing a machine. |
+| `weight_check.dart` | Asks when a weight looks wrong. |
+| `easy_plan_ask.dart` | Offers an easier plan when a ready-made one needs a barbell and you are new to it. |
+| `beat_line.dart` | You against your last workout. |
+| `lift_done.dart` | The page after a workout. |
 | `workout_notes.dart` | Notes on a set, exercise or workout. |
 | `race_sheet.dart` | Compares the live workout with the last one. |
 
@@ -66,6 +94,13 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `activity_guide.dart` | Helps choose a daily activity level. |
 | `when_row.dart` | A row to choose date and time. |
 | `year_card.dart` | The year label on yearly cards. |
+| `progress_head.dart` | The line at the top of Progress. |
+| `progress_report_view.dart` | Weekly to yearly reports. |
+| `patterns_card.dart` | What works for you. |
+| `goal_cards.dart` | Goal dates and how to set one. |
+| `level_line.dart` | Levels as a ring, a bar and a line. |
+| `challenge_text.dart` | Names and numbers of challenges. |
+| `streak_sheet.dart` | Weeks in a row and passes. |
 
 ## Food
 
@@ -73,6 +108,32 @@ Pieces used by more than one page. Look here before making a new one, especially
 |---|---|
 | `nutrition_art.dart` | Food pictures, calorie ring, water and shake drawings. |
 | `plan_parts.dart` | Pieces of My plan: the plan card, notes, habits, food ideas and the weight trend. |
+| `food_limits.dart` | Says why a calorie or weight goal is not offered. |
+| `fuel_line.dart` | Eating around a run, as a line. |
+| `fast_day_card.dart` | Fasting days: today, choosing and repeating. |
+
+## Mood, sleep and body
+
+| File | What it does |
+|---|---|
+| `mood_face.dart`, `day_head.dart`, `day_answers.dart` | The five faces, the head of the page and the questions that fit. |
+| `nap_parts.dart` | Night and naps, and joining two sleeps. |
+| `sleep_source.dart` | Where a night came from. |
+| `cycle_lap.dart`, `cycle_calendar.dart`, `cycle_parts.dart`, `cycle_sheets.dart` | The period log: its lap, calendar, names and sheets. |
+
+## Running and races
+
+| File | What it does |
+|---|---|
+| `run_live.dart` | The run while it is recorded. |
+| `run_done.dart`, `run_after_cards.dart` | The page after a run. |
+| `rival_bar.dart` | Last time's you beside you. |
+| `auto_pause_sheet.dart` | Settings of the automatic pause. |
+| `shoe_sheet.dart` | Shoes and their distance. |
+| `run_plan_parts.dart` | Running plans, goal race and race day. |
+| `race_parts.dart`, `race_day_sheet.dart` | Race programmes: names, days and what to do. |
+| `road.dart` | The road to race day. |
+| `route_map.dart`, `map_server_sheet.dart` | The street map behind a route, and choosing another map server. |
 
 ## Routes and sharing
 
@@ -104,6 +165,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 
 | File | What it does |
 |---|---|
+| `tour_layer.dart` | The dark layer of a tour, with its step. |
 | `guide_host.dart` | Sits over the app and shows the tour, "What's new" and the update pop-up when nothing else is in the way. |
 | `tip_cards.dart` | One tip as a row, the news sheet and the hint at the top of a page. |
 | `tour_target.dart` | Marks a widget so the tour can point at it. |
@@ -124,6 +186,7 @@ To make the tour point at something new, wrap it in `TourTarget` with the tip's 
 | `update_sheet.dart` | The update card on Home, its sheet, and the update settings on About. |
 | `drive_backup_sheet.dart` | Google Drive backup. |
 | `auto_backup_sheet.dart` | Backup to a folder. |
+| `own_backup_sheet.dart` | Backups by themselves, and bringing data back. |
 | `import_card.dart`, `hevy_paste_sheet.dart` | Importing from other apps. |
 | `app_icon_sheet.dart` | Choosing the launcher icon. |
 | `voice_sheet.dart` | Voice language and test. |
@@ -144,6 +207,32 @@ To make the tour point at something new, wrap it in `TourTarget` with the tip's 
 | File | What it does |
 |---|---|
 | `tool_art.dart`, `recovery_art.dart` | Pictures for calculators and recovery. |
+
+## `look/`: the big pieces of the design
+
+The parts every main page is built from. The reasons are in [`docs/DESIGN.md`](../../docs/DESIGN.md).
+
+| File | What it does |
+|---|---|
+| `look_kit.dart` | Sizes for small and large screens, titles that fit, the big start button |
+| `look_icon.dart` | Our own icons, painted in code |
+| `ground.dart` | The coloured page background with its buttons |
+| `bib_card.dart`, `sign_card.dart` | The race number card, and a card that looks like a sign |
+| `big_clock.dart`, `big_face.dart` | The rest clock and the mood face |
+| `lanes.dart`, `laps.dart`, `loads.dart` | Sets as lanes, laps, and lifted weight as a picture |
+| `line_track.dart`, `week_lines.dart`, `run_line_chart.dart` | A run, a week and a trend as lines with stops |
+| `thali.dart` | The plate with its foods |
+
+## `workout/`: the live workout
+
+| File | What it does |
+|---|---|
+| `workout_ground.dart` | The frame: head, clock, bar at the bottom and times |
+| `workout_lanes.dart` | The sets, with the weight on a ruler |
+| `workout_hints.dart` | Hints under an exercise |
+| `flow_parts.dart` | Warm-up and cool-down on the same page |
+| `set_sheet.dart`, `set_words.dart` | Editing a set, and how a set is written |
+| `bar_sheet.dart`, `bar_words.dart` | Bar and plates |
 
 ## Pitfalls
 

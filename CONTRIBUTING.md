@@ -2,14 +2,14 @@
 
 StrideLift is based on GymMane by InlitX.
 
-- **Bugs and small fixes:** open a pull request.
+- **Bugs and small fixes:** open an [issue](https://github.com/Dhyanam-Joshiara/StrideLift/issues) or a pull request.
 - **Anything bigger:** open an issue first.
 - **Translations:** edit the `.arb` file of your language, see [TRANSLATING.md](TRANSLATING.md).
 
 ## Rules
 
 1. **No ads, no analytics, no StrideLift account.**
-2. **The network is only for checking for updates, and for backup or Friends that the user turned on.** Logging, coaching and GPS tracking must keep working in flight mode.
+2. **The network is only for checking for updates, and for what the user turned on or asked for:** backup, Friends, a scanned barcode, the street map. Logging, coaching and GPS tracking must keep working in flight mode.
 
 ## Getting set up
 
@@ -19,7 +19,7 @@ flutter test          # all of them should pass
 flutter run
 ```
 
-Requires Flutter 3.41.9 (Dart 3.11+). Android only for now.
+Requires Flutter 3.41.9 (Dart 3.11+). Android only for now. Every folder has a README, start with [lib/](lib/README.md).
 
 ## Where things live
 
@@ -65,7 +65,8 @@ flutter test test/session_test.dart # one file
 
 ## Pull requests
 
-- One topic per pull request.
+- One topic per pull request. `main` changes only through one, once the checks are green.
+- Security problems: not here, see [SECURITY.md](SECURITY.md).
 - Say what changed and why, and add a screenshot for anything visual.
 - By contributing you agree your work ships under the project's
   [GPL-3.0 license](LICENSE).

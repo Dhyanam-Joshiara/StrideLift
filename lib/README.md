@@ -8,8 +8,9 @@ All the Dart code of StrideLift. `main.dart` starts everything; `brand.dart` hol
 |---|---|
 | `main.dart` | Loads saved data, starts the services, then shows the app (phone or watch) |
 | `brand.dart` | App name, version, repository address, upstream address |
+| `language_config.dart` | `kEnglishOnly`: the app shows only English while it is `true` |
 | `share_config.dart` | Facebook app id for direct Instagram stories. Empty by default |
-| `social_config.dart` | The three Firebase values that switch Friends on. Empty by default |
+| `social_config.dart` | The three Firebase values behind Friends, and the switch for chat. The values are public on purpose, see [`docs/FRIENDS_SETUP.md`](../docs/FRIENDS_SETUP.md) |
 | [`app/`](app/README.md) | The shell: which screen shows, bottom bar, app start and leave |
 | [`screens/`](screens/README.md) | Full pages and their sheets, including [`social/`](screens/social/README.md) |
 | [`widgets/`](widgets/README.md) | Pieces shared by several pages |
@@ -17,7 +18,7 @@ All the Dart code of StrideLift. `main.dart` starts everything; `brand.dart` hol
 | [`models/`](models/README.md) | Plain data classes |
 | [`services/`](services/README.md) | GPS, files, backup, sound, health, notifications, [friends](services/social/README.md) |
 | [`catalog/`](catalog/README.md) | Built-in exercises, programmes, body drawings, medals, tips |
-| [`l10n/`](l10n/README.md) | Texts in 22 languages |
+| [`l10n/`](l10n/README.md) | Texts. English for now, 21 other languages are kept |
 | [`theme/`](theme/README.md) | Colours and text styles |
 | [`wear/`](wear/README.md) | The watch interface |
 
@@ -41,7 +42,9 @@ A screen calls a method on `fit`. The method changes a value, calls `_persist()`
 |---|---|
 | A text | `l10n/app_en.arb` |
 | A colour or font | `theme/` |
-| The home page | `screens/home_screen.dart`, cards in `widgets/today_cards.dart` |
+| The home page | `screens/home_screen.dart`. The main card is `widgets/home_bib.dart`, the one extra card is chosen in `state/home_extra_state.dart` |
+| A drawing of an exercise | [`tools/figure`](../tools/figure/README.md) |
+| Friends, groups and chat | `services/social/` and `screens/social/`, rules in [`firebase/`](../firebase/README.md) |
 | What the app suggests today | `suggestedFocus` in `state/stats_state.dart`, `coach` in `state/wellness_state.dart` |
 | The weekly splits | `models/split.dart` |
 | Calorie plan rules | `models/energy_plan.dart`, described in [`docs/CALORIE_PLAN.md`](../docs/CALORIE_PLAN.md) |

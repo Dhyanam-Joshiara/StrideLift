@@ -22,7 +22,11 @@ Draws the outlines of a real 3D body, man or woman, for any moment of an exercis
 | `armall.py`, `allstat.py` | Wrist, forearm and elbow of every hand against what a real arm can do, and arms that pass through the body |
 | `upper.py`, `hbef.py`, `hands.py` | Arms and hands close up, shaded, also before and after |
 | `still2.py` | Two moments of every finished drawing |
-| `film.py`, `motion.py`, `strip.py` | A whole movement, and the biggest step between two neighbouring pictures |
+| `review.py`, `show2.py` | Start, middle and end of chosen exercises on one picture |
+| `cams.py`, `lev4.py`, `corelist.py` | From where the working muscle is seen best |
+| `film.py`, `motion.py`, `jerk2.py`, `strip.py` | A whole movement, and the biggest step between two neighbouring pictures |
+
+After changing a finished drawing, `refine.py` computes only the fine lines and colours again, and `arrows.py` the arrows. `armscan.py` lists what each hand holds, `groups.py` sorts the exercises into the `g_*.py` files, `tilt.py` leans the camera.
 
 `test/line_art_test.dart` checks that every exercise has both drawings, that nothing jumps and that a muscle is visible.
 

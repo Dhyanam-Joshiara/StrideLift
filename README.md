@@ -29,7 +29,7 @@ Screenshots show made-up sample data.
 ## What it does for you
 
 ### Train
-- 530 exercises with smooth moving drawings of a man and a woman, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
+- More than 520 exercises with smooth moving drawings of a man and a woman, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
 - **New to training?** Answer one question and get five easy moves with no equipment
 - Workouts that fit 20, 40 or 60 minutes
 - Routines, or a week plan: push pull legs, upper lower, full body, two muscles a day or your own mix
@@ -77,6 +77,9 @@ Screenshots show made-up sample data.
 - Tips and a short tour for new users
 - Share a card of your workout to Instagram, WhatsApp, Snapchat or Reddit
 
+### Together
+- **[Friends](#friends-groups-and-chat):** one leaderboard for your week, cheers, chat and groups with challenges. Optional
+
 ### Medals
 - About 100 medals across training, running, sports, food, sleep, mind, recovery and more
 - See which ones you are closest to
@@ -111,11 +114,11 @@ The download is the newest published release. If something on this page is missi
 
 **Is it really free?** Yes. There is nothing to buy.
 
-**Is my data private?** Your logs stay on your phone. There is no StrideLift account. The app uses the internet to ask GitHub for a newer version (you can switch this off), to look up a barcode you scan at [Open Food Facts](https://world.openfoodfacts.org) (it asks first, and sends only the number of the barcode), and for Google Drive backup if you turn it on, which goes to your own Drive. If backup is on in your phone's settings, Android also keeps one small encrypted copy, without photos, in your own Google account. You can switch backups off in the app. [Everything about backups](docs/BACKUPS.md).
+**Is my data private?** Your logs stay on your phone, and you need no account. Only if you join Friends, your name, the numbers you choose and your messages are stored online. The app uses the internet to ask GitHub for a newer version (you can switch this off), to look up a barcode you scan at [Open Food Facts](https://world.openfoodfacts.org) (it asks first, and sends only the number of the barcode), to load the [street map](docs/MAPS.md) behind a run (it asks first), and for Google Drive backup if you turn it on, which goes to your own Drive. If backup is on in your phone's settings, Android also keeps one small encrypted copy, without photos, in your own Google account. You can switch backups off in the app. [Everything about backups](docs/BACKUPS.md).
 
 **What if I remove the app?** Copies stay in the folder Documents, StrideLift. After installing again, the first page helps you bring your data back.
 
-**Does it work offline?** Yes. Logging, food search, suggestions and GPS tracking need no internet. Only a barcode you scan for the first time is looked up online.
+**Does it work offline?** Yes. Logging, food search, suggestions and GPS tracking need no internet. Only Friends, the street map, Google Drive backup and a barcode you scan for the first time need it.
 
 **Does it work with Samsung Health?** It can share steps, sleep, heart rate, weight and workouts through Health Connect, which needs **Android 14 or newer**. Open Run & sports to connect. What arrives depends on what the other app shares. Some watch apps do not share with Health Connect yet.
 
@@ -178,11 +181,11 @@ Every folder has its own README.
 
 ## Project log
 
-What we are building, what was decided and why, and what is still open: [docs/PROJECT.md](docs/PROJECT.md).
+What we are building, what was decided and why: [docs/PROJECT.md](docs/PROJECT.md). What is still open: [Issues](https://github.com/Dhyanam-Joshiara/StrideLift/issues). All guides to read in the browser: [Wiki](https://github.com/Dhyanam-Joshiara/StrideLift/wiki).
 
 ## Contributing
 
-Bug reports and small fixes are welcome. Open an issue before anything big. Read [CONTRIBUTING.md](CONTRIBUTING.md), and [TRANSLATING.md](TRANSLATING.md) to add a language.
+Bug reports and small fixes are welcome. Open an issue before anything big. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Found a security problem? Report it [in private](SECURITY.md). See [TRANSLATING.md](TRANSLATING.md) to add a language.
 
 ## Thanks
 
@@ -190,4 +193,4 @@ Bug reports and small fixes are welcome. Open an issue before anything big. Read
 
 ## Licence
 
-Code is [GPL-3.0-only](LICENSE) with GymMane's [attribution term](ADDITIONAL_TERMS.md): any app built on this must be open source and show "Based on GymMane by InlitX". Exercise art is CC BY-SA 4.0. See [CREDITS.md](CREDITS.md).
+Code is [GPL-3.0-only](LICENSE) with GymMane's [attribution term](ADDITIONAL_TERMS.md): any app built on this must be open source and show "Based on GymMane by InlitX". The exercise drawings are our own since 1.12.0. Drawings in older versions are CC BY-SA 4.0. See [CREDITS.md](CREDITS.md).
