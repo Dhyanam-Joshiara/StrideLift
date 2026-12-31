@@ -29,9 +29,9 @@ jobs:
           - { language: python, build: none }
           - { language: java-kotlin, build: manual }
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - if: matrix.build == 'manual'
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
