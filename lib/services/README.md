@@ -11,6 +11,7 @@ Everything that touches the phone, files or the network. Screens never call the 
 | `run_journal.dart` | Writes each position to a file during a run, so a crash loses nothing. |
 | `route_import.dart` | Adds GPX files as routes. |
 | `gpx_file.dart` | Reads GPX. |
+| `map_tiles.dart` | Loads and keeps the pictures of the street map ([what is sent](../../docs/MAPS.md)). |
 
 ## Saving and backup
 
@@ -46,6 +47,9 @@ Everything that touches the phone, files or the network. Screens never call the 
 |---|---|
 | `food_library.dart` | Loads `assets/data/foods.tsv` and `dishes.tsv`, and searches them in any language. |
 | `meal_ai.dart` | Builds a request for any chatbot and reads the pasted answer. It never contacts one itself. |
+| `pack_scanner.dart` | Opens the camera and gives back a barcode. |
+| `pack_lookup.dart` | Asks Open Food Facts for one barcode ([what is sent](../../docs/BARCODES.md)). |
+| `near_words.dart` | Finds a word despite a typing mistake or another spelling. |
 
 ## Timers, sound and reminders
 
@@ -59,6 +63,10 @@ Everything that touches the phone, files or the network. Screens never call the 
 | `train_reminder.dart`, `supplement_reminder.dart`, `progress_reminder.dart` | Scheduled reminders. |
 | `motivation.dart` | Plans the optional encouraging reminders for the next 14 days, and the line of the day. |
 | `motivation_lines.dart` | The messages themselves. |
+| `well_reminders.dart` | Reminders for water and bed, with buttons. |
+| `evening_reminder.dart`, `soreness_reminder.dart`, `cycle_reminder.dart`, `fast_reminder.dart` | One quiet reminder each: Evening minute, sore muscles, period, the evening before a fasting day. |
+| `run_notice.dart` | A short notice during a run, such as an automatic pause. |
+| `idle_check.dart` | Asks when a workout was forgotten, and saves it. |
 
 ## Heart rate, health and watch
 
@@ -104,6 +112,7 @@ Everything that touches the phone, files or the network. Screens never call the 
 | `community_apps.dart` | Opens the community barcode scanner. Switched off in StrideLift. |
 | `trend_math.dart` | Straight-line fit for trend charts. |
 | `guide.dart` | Remembers which tips were seen and whether the tour is due. |
+| `progress_reports.dart` | Which progress reports are due and were shown. |
 
 ## Talking to Android
 
@@ -114,8 +123,10 @@ Most services use a `MethodChannel` such as `gymmane/voice`. The other side is a
 The internet is used by:
 
 - `app_updater.dart`: reads `update.json` from the newest release every time the app is opened, and asks the GitHub API when that file is missing. Can be switched off.
+- `pack_lookup.dart`: only for a barcode you scan, after the app asked once.
+- `map_tiles.dart`: only after the app asked whether it may load the street map.
 - `drive_client.dart`: only after the user connects Google Drive.
-- [`social/`](social/README.md): only when Friends is set up and the user joins.
+- [`social/`](social/README.md): only after the user joins Friends.
 - [`server/`](server/README.md): the web version only.
 
 Logging, coaching and GPS tracking must keep working without internet.

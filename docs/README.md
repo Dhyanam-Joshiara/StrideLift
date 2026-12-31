@@ -9,6 +9,7 @@
 | [`BARCODES.md`](BARCODES.md) | Scanning food packs: what is sent, where the numbers come from |
 | [`CALORIE_PLAN.md`](CALORIE_PLAN.md) | How My plan works out calories, its safety limits and sources |
 | [`FOOD_LOGGING.md`](FOOD_LOGGING.md) | How food is added, and what happens when a saved meal is changed |
+| [`FOOD_PAGE.md`](FOOD_PAGE.md) | The Food page: the plate and the day of a run |
 | [`WORKOUT_FLOW.md`](WORKOUT_FLOW.md) | Warm-up, workout and cool-down on one page |
 | [`USUAL_WORKOUT.md`](USUAL_WORKOUT.md) | How your usual workout is found, and when the app suggests |
 | [`MACHINES.md`](MACHINES.md) | Named machines, their own weights, and which pulleys count |
@@ -39,8 +40,10 @@
 | [`screenshots/`](screenshots/README.md) | Banner and screenshots for the main README |
 | `selfhost/` | Icons used in the self-hosting guide |
 
-Guides in the main folder: [`README.md`](../README.md), [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`CREDITS.md`](../CREDITS.md), [`TRANSLATING.md`](../TRANSLATING.md), [`WEAR.md`](../WEAR.md), [`SELFHOST.md`](../SELFHOST.md), [`MCP.md`](../MCP.md).
+Guides in the main folder: [`README.md`](../README.md), [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`SECURITY.md`](../SECURITY.md), [`CREDITS.md`](../CREDITS.md), [`TRANSLATING.md`](../TRANSLATING.md), [`WEAR.md`](../WEAR.md), [`SELFHOST.md`](../SELFHOST.md), [`MCP.md`](../MCP.md).
 
 ## Adding a guide
 
-Write it here, add a row to this table and link it from the folder README it concerns. When code changes a rule described in a guide, change the guide in the same commit.
+GitHub copies these guides into the [wiki](https://github.com/Dhyanam-Joshiara/StrideLift/wiki) after every change on `main`. Change them here, not there.
+
+Write it here, add a row to this table, add it to `GROUPS` in [`tools/wiki.py`](../tools/wiki.py), and link it from the folder README it concerns. When code changes a rule described in a guide, change the guide in the same commit.

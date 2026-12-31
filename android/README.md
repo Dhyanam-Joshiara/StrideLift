@@ -4,6 +4,7 @@ The project that becomes the APK, and the Kotlin code for things Flutter cannot 
 
 | Path | What it is |
 |---|---|
+| `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties` | Versions of the build tools |
 | `app/build.gradle.kts` | Package id `com.stridelift.app`, Android 7.0 or newer, signing |
 | `app/src/main/AndroidManifest.xml` | Permissions, widgets, services, icon variants |
 | `app/src/main/kotlin/com/gymmane/app/` | Kotlin code, listed below |
@@ -25,6 +26,7 @@ The Kotlin package keeps its old name, `com.gymmane.app`. Phones only see `com.s
 | `OwnBackupBridge` | Writes the automatic backups to Documents/StrideLift and opens the file picker there |
 | `BackupBridge` | Reads and writes the backup folder the user chose |
 | `UpdateBridge` | Opens the installer for a downloaded update |
+| `ScanBridge`, `ScanActivity`, `CodeReader` | The barcode scanner with its camera page |
 | `VideoBridge`, `StoryBridge` | Share videos, Instagram stories and pictures to chosen apps |
 | `ShakeBridge` | Movement for the drink animations |
 | `NfcBridge`, `QuickTiles` | NFC tags and Quick Settings tiles |
@@ -41,7 +43,8 @@ GPS and Google sign-in come from Flutter packages, so there is no Kotlin for the
 |---|---|
 | Location | Recording runs. Asked when you start one |
 | Foreground service | Recording and timers with the screen off |
-| Internet | Checking for updates, Google Drive backup if connected, Friends if set up |
+| Internet | Checking for updates, a scanned barcode, the street map, Google Drive backup and Friends. The last four only if you use them |
+| Camera | Scanning a barcode and taking photos |
 | Install apps | Installing an update the user asked for |
 | Notifications, exact alarms | Rest timer and reminders |
 | Health Connect | Steps, sleep, heart rate and more, each one optional |

@@ -8,6 +8,8 @@ Your data stays in one folder on your machine. No account, no cloud.
 
 </div>
 
+> **This is GymMane's guide, kept for reference.** The installers and images below set up the original GymMane, not StrideLift. Nobody has tested this part with StrideLift. To run StrideLift, build the image yourself from the `Dockerfile` in this folder. Problems with StrideLift belong [here](https://github.com/Dhyanam-Joshiara/StrideLift/issues), not to GymMane.
+
 ## How it works
 
 1. **Install it** on a machine that stays on: a NAS, a home server, a Raspberry Pi or your PC.

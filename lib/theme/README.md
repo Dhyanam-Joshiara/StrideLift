@@ -8,6 +8,8 @@ The design tokens. Screens ask for a role, such as "main button", never for a co
 |---|---|
 | `app_colors.dart` | `GymColors` for dark, black and light. Also the brand colours `kTrack` (blue), `kBib` (yellow), `kInk` and `kLaneLine`. |
 | `app_theme.dart` | Text styles: `AppTheme.f(size)` for most text, `d` for display, `s` for body text. |
+| `ground_tone.dart` | The background colours of the big pages, such as a workout or the mood page. |
+| `mood_scale.dart` | The five colours from bad to good. |
 
 ## Using it
 

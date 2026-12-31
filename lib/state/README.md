@@ -21,6 +21,12 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 | `circuit_state.dart` | Saved circuits. |
 | `places_state.dart` | Gyms and their equipment. |
 | `detailed_muscle_state.dart` | Finer muscle targets. |
+| `training_state.dart` | Which exercises a workout suggests, hints on or off, and how long it takes. |
+| `next_set_state.dart` | The hint for the next weight, from past lifts, sleep, energy and pain. |
+| `flow_state.dart` | Warm-up, workout and cool-down as one line. |
+| `machine_state.dart` | Named machines and their own weights. |
+| `bar_state.dart` | The bar and plates of barbell sets, and old sets without the bar. |
+| `muscle_parts_state.dart` | Work per part of a muscle, and offers for a part that got none. |
 
 ## Running and wellness
 
@@ -32,6 +38,16 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 | `health_state.dart` | Values read from Health Connect. |
 | `recovery_state.dart` | Recovery sessions and goals. |
 | `motivation_state.dart` | Reminder settings: on or off, how often, time and topics, and the line of the day. |
+| `run_state.dart` | Running plans, shoes, goal race and best times. |
+| `race_state.dart` | Race programmes: weeks, days and safety questions. |
+| `auto_pause_state.dart` | Automatic pause on or off per sport. |
+| `ready_state.dart` | The ready score. |
+| `soreness_state.dart` | The soreness question and its answers. |
+| `patterns_state.dart` | What works for you. |
+| `evening_state.dart` | Evening minute and its reminder. |
+| `care_state.dart` | Water and bed reminders, and the shopping list. |
+| `cycle_state.dart` | The period log. Its data is kept in a note of its own. |
+| `lifestyle_state.dart` | Lifestyle notes and aims. |
 
 ## Progress
 
@@ -43,6 +59,12 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 | `timeline_state.dart` | Progress photos and muscle history. |
 | `report_state.dart` | Numbers for the PDF and CSV reports. |
 | `tools_state.dart` | Calculators. |
+| `progress_line_state.dart` | The line at the top of Progress and the newest record. |
+| `goal_state.dart` | Goal dates, and beating your last time. |
+| `challenge_state.dart` | Goals of the month and own challenges. |
+| `play_state.dart` | Missions and levels. |
+| `streak_state.dart` | Weeks or days in a row, and rest passes. |
+| `home_extra_state.dart` | Which one extra card Home shows. |
 
 ## Food and the rest
 
@@ -50,6 +72,11 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 |---|---|
 | `nutrition_state.dart` | Food log, water, supplements, goals, meal plans, fasting. |
 | `energy_plan_state.dart` | My plan: saving, applying and checking it. Health answers are kept in a separate note that is not backed up. |
+| `meal_plate_state.dart` | The plate: building, keeping and logging it. |
+| `plate_state.dart` | Ideas for the plate: the usual meal, and food around a run. |
+| `meal_line_state.dart` | What you chose before for a typed word. |
+| `pack_state.dart` | Scanned packs and codes waiting for an answer. |
+| `fast_day_state.dart` | Fasting days, weekly or on Ekadashi. |
 | `notes_state.dart` | Journal. |
 | `moments_state.dart` | Photos of gym moments. |
 | `gym_pass_state.dart` | Membership passes. |

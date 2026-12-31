@@ -1,5 +1,7 @@
 # GymMane MCP server
 
+> **This is GymMane's guide, kept for reference.** The commands below fetch the original GymMane. The tool itself is also in [`mcp/`](mcp/README.md) here, and reads backups exported from StrideLift. Nobody has tested this part with StrideLift. Problems with StrideLift belong [here](https://github.com/Dhyanam-Joshiara/StrideLift/issues), not to GymMane.
+
 Let an AI app on your computer read your GymMane training log, so you can ask
 things like *"how did my bench press go this month?"* or *"am I training legs
 enough?"*.

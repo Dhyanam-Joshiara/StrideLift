@@ -1,5 +1,7 @@
 # GymMane on Wear OS
 
+> **This is GymMane's guide, kept for reference.** The installers below put the original GymMane on the watch, not StrideLift. Nobody has tested this part with StrideLift. To try StrideLift, install its APK by hand with `adb install`. Problems with StrideLift belong [here](https://github.com/Dhyanam-Joshiara/StrideLift/issues), not to GymMane.
+
 GymMane has a watch app, in beta. It's the same app as on the phone, with its own layout for the
 wrist: today's routine, sets you log with the crown, the rest timer, a tile and a complication. It
 works on its own, without the phone nearby, and syncs with the phone over Bluetooth.

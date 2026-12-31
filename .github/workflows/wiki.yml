@@ -1,0 +1,39 @@
+name: Wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'tools/wiki.py', '.github/workflows/wiki.yml']
+  gollum:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Copy the guides into the wiki
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          url="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.wiki.git"
+          if ! git clone --quiet "$url" "$RUNNER_TEMP/wiki"; then
+            echo "::notice::The wiki has no page yet. Create one by hand, then this fills it."
+            exit 0
+          fi
+          python3 tools/wiki.py "$RUNNER_TEMP/wiki"
+          cd "$RUNNER_TEMP/wiki"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Guides from docs at ${GITHUB_SHA::8}"
+          git push --quiet

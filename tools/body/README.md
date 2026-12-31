@@ -12,6 +12,8 @@ python3 tools/body/generate.py
 flutter test test/body_areas_test.dart test/body_symmetry_test.dart
 ```
 
+`shapes.py` holds the geometry that both figures share. `draft.py` draws a quick picture while you change one.
+
 ## How a figure is described
 
 Points are `(distance from the middle line, height)` for one half of the body. The other half is mirrored. A third value `'c'` makes a corner, all other points are joined by a smooth curve. The canvas is 535 x 462, the front stands at x 129.5, the back at 397.

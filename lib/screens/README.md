@@ -11,6 +11,7 @@ One file per page. A page reads from `fit`, shows it, and calls a method when so
 | `start_sheet.dart` | The sheet behind the start button. |
 | `train_screen.dart` | Choosing muscles on the body map, then exercises. |
 | `onboarding_screen.dart` | First run. |
+| `welcome_back_screen.dart` | The first page after installing again: bring your data back. |
 | `tips_screen.dart` | All tips, grouped, and the button to take the tour again. |
 
 ## During and after a workout
@@ -32,6 +33,9 @@ One file per page. A page reads from `fit`, shows it, and calls a method when so
 | `form_screen.dart` | Training load: fitness, fatigue and weekly distance. |
 | `log_sport_sheet.dart` | Logging badminton, football and other sports by hand. |
 | `routes_screen.dart` | Saved routes and fastest times. |
+| `run_plan_screen.dart` | Running plans: the week, the goal race and shoes. |
+| `races_screen.dart`, `race_setup.dart` | Race programmes and choosing one. |
+| `station_live.dart` | Following a run-and-station session live. |
 | `connect_health_screen.dart` | Connecting Samsung Health and other apps through Health Connect. |
 
 ## Exercises and routines
@@ -46,6 +50,7 @@ One file per page. A page reads from `fit`, shows it, and calls a method when so
 | `places_screen.dart` | Gyms and equipment. |
 | `ai_plan_screen.dart` | Asking any chatbot for a plan by copy and paste. |
 | `plan_import_sheet.dart` | Importing a shared plan. |
+| `template_sheet.dart` | A look into a ready-made plan before adding it. |
 
 ## Food, sleep and recovery
 
@@ -55,6 +60,9 @@ One file per page. A page reads from `fit`, shows it, and calls a method when so
 | `wellness_screen.dart` | Sleep and mood. |
 | `recovery_screen.dart`, `recovery_player.dart` | Recovery sessions and their guided timer. |
 | `pressure_screen.dart` | Blood pressure from Health Connect. |
+| `evening_screen.dart` | Evening minute: five taps to close the day. |
+| `cycle_screen.dart` | The period log. |
+| `lifestyle_screen.dart` | Lifestyle notes. |
 | `energy_plan_screen.dart`, `energy_plan_steps.dart` | My plan: the questions, the suggested calories and the two-week check. |
 
 ## Progress
@@ -67,6 +75,7 @@ One file per page. A page reads from `fit`, shows it, and calls a method when so
 | `timeline_screen.dart` | Progress photos. |
 | `measures_screen.dart` | Body measurements. |
 | `awards_screen.dart` | Medals. |
+| `challenges_screen.dart` | Missions, levels, goals of the month and own challenges. |
 | `recap_screen.dart` | The month or year as a story. |
 
 ## Sharing
@@ -92,7 +101,7 @@ One file per page. A page reads from `fit`, shows it, and calls a method when so
 
 ## Friends
 
-The pages for friends, groups and chat are in [`social/`](social/README.md). They only show when Friends is set up.
+The pages for friends, groups and chat are in [`social/`](social/README.md). The tile is in the More grid on Home.
 
 ## Adding a screen
 

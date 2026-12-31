@@ -9,7 +9,7 @@ The app looks at the newest [GitHub release](https://github.com/Dhyanam-Joshiara
 3. Add a section to [`CHANGELOG.md`](CHANGELOG.md) in plain words.
 4. Update the READMEs and screenshots if what people see has changed ([`screenshots/`](screenshots/README.md)).
 5. If `firebase/firestore.rules` changed and Friends is on, publish the rules first ([`FRIENDS_SETUP.md`](FRIENDS_SETUP.md)).
-6. Commit and push to `main`, and wait for the checks to pass.
+6. Open a pull request to `main`, wait for the checks to pass, and merge it.
 7. Create a release with the tag, for example `v1.6.0`. Its description is shown in the app as "What's new", so write it for users.
 8. Attach the two signed APKs with exactly these names:
    - `StrideLift-arm64-v8a.apk` (nearly every phone)
