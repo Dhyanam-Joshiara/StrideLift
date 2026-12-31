@@ -141,6 +141,10 @@ void main() {
           expect(tester.takeException(), isNull, reason: 'step $i');
           await press(tester, next());
         }
+        expect(tester.takeException(), isNull);
+        await close(tester);
+        Store.instance.setNote('onboarding', jsonEncode({'at': 8}));
+        await open(tester);
         expect(find.text(t.onbSafeTitle), findsOneWidget);
         expect(tester.takeException(), isNull);
         await close(tester);
