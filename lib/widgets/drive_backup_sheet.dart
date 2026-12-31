@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../services/drive_backup.dart';
 import '../services/drive_client.dart';
+import '../services/social/social.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -29,6 +30,8 @@ void showDriveBackupSheet(BuildContext context, {DriveBackup? backup}) {
   final b = backup ?? DriveBackup.instance;
   final gc = context.gc;
   if (b.connected) unawaited(b.refresh());
+  final friend = ValueNotifier('');
+  if (!b.connected) unawaited(Social.instance.googleEmail().then((e) => friend.value = e));
 
   void say(BuildContext sheet, bool ok, String good) {
     if (!sheet.mounted) return;
@@ -47,8 +50,8 @@ void showDriveBackupSheet(BuildContext context, {DriveBackup? backup}) {
     if (sheet.mounted) say(sheet, ok, t.driveSaved);
   }
 
-  Future<void> connect(BuildContext sheet) async {
-    final ok = await b.connect();
+  Future<void> connect(BuildContext sheet, {String? account}) async {
+    final ok = await b.connect(account: account);
     if (!sheet.mounted) return;
     if (!ok) return say(sheet, false, '');
     if (fit.hasRecords && (b.files ?? const []).isEmpty) await save(sheet);
@@ -80,8 +83,9 @@ void showDriveBackupSheet(BuildContext context, {DriveBackup? backup}) {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (sheet) => ListenableBuilder(
-      listenable: b,
+      listenable: Listenable.merge([b, friend]),
       builder: (sheet, _) {
+        final same = friend.value;
         final files = b.files;
         return Container(
           padding: sheetPad(sheet),
@@ -152,7 +156,11 @@ void showDriveBackupSheet(BuildContext context, {DriveBackup? backup}) {
                 )
               else if (b.connected)
                 PrimaryButton(label: t.done, onTap: () => Navigator.of(sheet).pop())
-              else
+              else if (same.isNotEmpty) ...[
+                PrimaryButton(label: t.driveConnectAs(same), onTap: () => unawaited(connect(sheet, account: same))),
+                const SizedBox(height: 6),
+                Center(child: LinkButton(t.driveOther, onTap: () => unawaited(connect(sheet)))),
+              ] else
                 PrimaryButton(label: t.driveConnect, onTap: () => unawaited(connect(sheet))),
             ],
           ),

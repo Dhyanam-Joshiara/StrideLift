@@ -36380,6 +36380,216 @@ abstract class AppLocalizations {
   /// **'Compare weeks, cheer each other on and chat. It is optional. Only friends you accept and members of groups you join can see your numbers.'**
   String get socJoinLead;
 
+  /// No description provided for @socRaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week with friends'**
+  String get socRaceTitle;
+
+  /// No description provided for @socPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} of {n}'**
+  String socPlace(String place, int n);
+
+  /// No description provided for @socHookAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'The next lane is free. Who do you train with?'**
+  String get socHookAlone;
+
+  /// No description provided for @socHookFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'A new week. Everybody is at the start.'**
+  String get socHookFresh;
+
+  /// No description provided for @socHookLead.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in front.'**
+  String get socHookLead;
+
+  /// No description provided for @socHookTie.
+  ///
+  /// In en, this message translates to:
+  /// **'Side by side with {name}.'**
+  String socHookTie(String name);
+
+  /// No description provided for @socHookGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{gap} behind {name}.'**
+  String socHookGap(String gap, String name);
+
+  /// No description provided for @socHookOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else shares this number.'**
+  String get socHookOnly;
+
+  /// No description provided for @socHookHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not share this number.'**
+  String get socHookHidden;
+
+  /// No description provided for @socPromoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See each other\'s week, cheer and chat.'**
+  String get socPromoBody;
+
+  /// No description provided for @socStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get socStart;
+
+  /// No description provided for @socExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get socExample;
+
+  /// No description provided for @socLaneFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free lane'**
+  String get socLaneFree;
+
+  /// No description provided for @socInviteOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend'**
+  String get socInviteOne;
+
+  /// No description provided for @socWantsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to be friends'**
+  String socWantsYou(String name);
+
+  /// No description provided for @socWantMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} people want to be friends'**
+  String socWantMany(int n);
+
+  /// No description provided for @socPointWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'One track for your week'**
+  String get socPointWeek;
+
+  /// No description provided for @socPointWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts, minutes, km and streak, from Monday to Sunday.'**
+  String get socPointWeekBody;
+
+  /// No description provided for @socPointTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheer and chat'**
+  String get socPointTalk;
+
+  /// No description provided for @socPointTalkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap says well done. Messages arrive while the app is open.'**
+  String get socPointTalkBody;
+
+  /// No description provided for @socPointGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups and challenges'**
+  String get socPointGroup;
+
+  /// No description provided for @socPointGroupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach 20 km together, or see who does the most.'**
+  String get socPointGroupBody;
+
+  /// No description provided for @socPointOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'You decide what they see'**
+  String get socPointOwn;
+
+  /// No description provided for @socPointOwnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight, food, sleep, mood and places are never shared.'**
+  String get socPointOwnBody;
+
+  /// No description provided for @socJoinGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with Google'**
+  String get socJoinGo;
+
+  /// No description provided for @socRunner.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your runner'**
+  String get socRunner;
+
+  /// No description provided for @socBackupToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up to this Google account too'**
+  String get socBackupToo;
+
+  /// No description provided for @socBackupTooHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day, to your own Google Drive. Google asks you once.'**
+  String get socBackupTooHint;
+
+  /// No description provided for @socBackupRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up to the same Google account'**
+  String get socBackupRow;
+
+  /// No description provided for @socBackupHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this'**
+  String get socBackupHide;
+
+  /// No description provided for @socStreakOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} in a row'**
+  String socStreakOf(String days);
+
+  /// No description provided for @socYourFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friends'**
+  String get socYourFriends;
+
+  /// No description provided for @socHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You find Friends under More, and at the top of this page.'**
+  String get socHidden;
+
+  /// No description provided for @driveConnectAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {email}'**
+  String driveConnectAs(String email);
+
+  /// No description provided for @driveOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another account'**
+  String get driveOther;
+
   /// No description provided for @socSharedTitle.
   ///
   /// In en, this message translates to:
@@ -42217,6 +42427,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.'**
   String get tipFriendsBody;
+
+  /// No description provided for @tipRaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week as a race'**
+  String get tipRaceTitle;
+
+  /// No description provided for @tipRaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends has its own card on Home now. You and your friends run side by side, and a tap shows workouts, minutes, km or streak.'**
+  String get tipRaceBody;
 
   /// No description provided for @tipColoursTitle.
   ///

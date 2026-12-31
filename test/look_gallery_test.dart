@@ -18,6 +18,7 @@ import 'package:gymmane/widgets/look/lanes.dart';
 import 'package:gymmane/widgets/look/laps.dart';
 import 'package:gymmane/widgets/look/line_track.dart';
 import 'package:gymmane/widgets/look/loads.dart';
+import 'package:gymmane/widgets/look/race_lanes.dart';
 import 'package:gymmane/widgets/look/look_icon.dart';
 import 'package:gymmane/widgets/look/look_kit.dart';
 import 'package:gymmane/widgets/look/run_line_chart.dart';
@@ -104,6 +105,14 @@ Widget _on(GroundTone tone, Widget child) => ColoredBox(
     color: tone.color, child: Padding(padding: const EdgeInsets.all(16), child: DefaultTextStyle.merge(style: TextStyle(color: tone.text), child: child)));
 
 final Map<String, WidgetBuilder> lookGallery = {
+  'race-lanes': (context) => _on(
+      GroundTone.club,
+      const RaceLanes(tone: GroundTone.club, racers: [
+        Racer(id: 'a', name: 'Rohan', detail: '4 workouts', color: kLeaf, share: 1),
+        Racer(id: 'b', name: 'You', mark: 'D', detail: '3 workouts', color: kTrack, share: 0.75, me: true),
+        Racer(id: 'c', name: 'Maximiliana Alexandrin', detail: '1 workout', color: kTartan, share: 0.25),
+        Racer(id: 'd', name: 'Free lane', detail: '', color: kTrack, open: true),
+      ])),
   'ground': (context) => _apart([
         for (final tone in GroundTone.all)
           SizedBox(

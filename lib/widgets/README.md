@@ -221,6 +221,7 @@ The parts every main page is built from. The reasons are in [`docs/DESIGN.md`](.
 | `big_clock.dart`, `big_face.dart` | The rest clock and the mood face |
 | `lanes.dart`, `laps.dart`, `loads.dart` | Sets as lanes, laps, and lifted weight as a picture |
 | `line_track.dart`, `week_lines.dart`, `run_line_chart.dart` | A run, a week and a trend as lines with stops |
+| `race_lanes.dart` | People side by side on a track |
 | `thali.dart` | The plate with its foods |
 
 ## `workout/`: the live workout

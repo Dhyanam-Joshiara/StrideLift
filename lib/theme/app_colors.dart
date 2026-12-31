@@ -12,6 +12,9 @@ const kTartanSoft = Color(0xFFFFE1D8);
 const kLeaf = Color(0xFF0B5F43);
 const kLeafDeep = Color(0xFF07432F);
 const kLeafSoft = Color(0xFFCFEFE2);
+const kClub = Color(0xFF6A2C70);
+const kClubDeep = Color(0xFF4B1D50);
+const kClubSoft = Color(0xFFF3DDF5);
 const kBibDeep = Color(0xFFE3AE16);
 const kBibSoft = Color(0xFF3B2E00);
 

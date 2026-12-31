@@ -21,9 +21,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 class _Keys implements DriveKeys {
   String? next = 'k1';
   final dropped = <String>[];
+  final asked = <(bool, String?)>[];
 
   @override
-  Future<String?> token({required bool ask, String? email}) async => next;
+  Future<String?> token({required bool ask, String? email}) async {
+    asked.add((ask, email));
+    return next;
+  }
 
   @override
   Future<void> drop(String token) async {
@@ -126,6 +130,17 @@ void main() {
     expect((b.connected, b.email), (true, 'me@example.com'));
     final again = make()..load();
     expect((again.connected, again.email, again.daily), (true, 'me@example.com', true));
+  });
+
+  test('the account of Friends is asked for, and kept for every later copy', () async {
+    final own = DriveBackup.withKeys(keys);
+    own.client = DriveClient(
+        token: () => keys.token(ask: false, email: own.email.isEmpty ? null : own.email),
+        dropToken: keys.drop,
+        client: MockClient(drive.call));
+    expect(await own.connect(account: 'asha@example.com'), isTrue);
+    expect(keys.asked.first, (true, 'asha@example.com'));
+    expect(keys.asked.skip(1), everyElement((false, 'asha@example.com')));
   });
 
   test('saying no to Google leaves it disconnected', () async {

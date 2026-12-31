@@ -126,15 +126,15 @@ class DriveBackup extends ChangeNotifier {
     if (supported && due()) unawaited(run());
   }
 
-  Future<bool> connect() => _guard(() async {
+  Future<bool> connect({String? account}) => _guard(() async {
         try {
-          if (await _keys.token(ask: true) == null) throw const DriveError(DriveProblem.signedOut);
+          if (await _keys.token(ask: true, email: account) == null) throw const DriveError(DriveProblem.signedOut);
         } on GoogleSignInException catch (e) {
           throw DriveError(
               e.code == GoogleSignInExceptionCode.canceled ? DriveProblem.signedOut : DriveProblem.blocked,
               e.description ?? e.code.name);
         }
-        email = '';
+        email = account ?? '';
         final who = await _drive.account();
         final found = await _drive.list();
         email = who;

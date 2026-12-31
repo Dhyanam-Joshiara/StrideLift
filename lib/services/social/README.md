@@ -14,6 +14,7 @@ The code that talks to Firebase for friends, groups, challenges and chat, over p
 | `social_db.dart` | A small client for the Firestore web interface |
 | `social_models.dart` | Friends, groups, messages, limits and friend codes |
 | `social_stats.dart` | The numbers you can share: workouts, minutes, km, streak, medals |
+| `social_stand.dart` | Who is where this week: place, distance to the next one, and which lanes to show |
 | `social_error.dart` | The kinds of problem, so screens can say something useful |
 
 ## How it works

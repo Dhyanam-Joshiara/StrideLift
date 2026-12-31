@@ -69,9 +69,19 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.14.1: in testing since 31 December 2026
+## Version 1.15.0: built 31 December 2026
 
-**Found by the owner on a real phone:** after picking the Google account, joining Friends showed a turning circle and nothing else. The app waited for Google's account window without a time limit. The likely reason: the Google project had no Android client for the app, because the setup guide wrongly said it was already there. To be confirmed once the client exists.
+**Asked for:** make Friends more visible, so that people feel connected, with a section of its own; and store the backup in the Google account used for Friends.
+
+**Design:** Friends has its own colour, plum, as food has green and lifting has red. The week is drawn as a race on track lanes, the motif of the app, because a place next to a friend says more than a table. The card on Home shows it without a tap. The words are about people and stay neutral: "1 workout behind Rohan", never "you must catch up". Who does not share a number is not counted.
+
+**Limits:** the card comes after the first workout, not before, so that the first day stays calm. "Not now" hides it for good. Under 16 nothing points to Friends. The bottom bar did not get a sixth button: it does not fit on a small phone.
+
+**Backup:** Google asks for the Drive folder separately, so there is one extra question the first time. The address is read from the sign-in when needed and never saved.
+
+## Version 1.14.1: published 31 December 2026, joining confirmed on the owner's phone
+
+**Found by the owner on a real phone:** after picking the Google account, joining Friends showed a turning circle and nothing else. The app waited for Google's account window without a time limit. The likely reason: the Google project had no Android client for the app, because the setup guide wrongly said it was already there. Confirmed: with the client, joining works.
 
 **Built:** a time limit that only counts while the app is in front, a second way to sign in (the one Google Drive backup uses), and a message with the exact step on the page.
 
@@ -427,6 +437,7 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
+| 1.15.0 | The week as a race with friends, backup to the same Google account |
 | 1.14.0 | Friends, groups, leaderboards and chat |
 | 1.8.0 | Backups that survive removing the app, weight hints, missing muscle parts, progress reports, tours, 74 more foods, 32 findings fixed |
 | 1.7.0 | Easier for beginners, running plans, challenges, forgiving streaks, Indian sports, faster food logging |

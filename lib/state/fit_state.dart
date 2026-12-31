@@ -455,6 +455,7 @@ class FitState extends FitCore
     showFocus = data['showFocus'] as bool? ?? true;
     final current = data['homeLayout'] == kHomeLayout;
     showRecommended = current && data['showRecs'] == true;
+    friendsCard = data['friendsCard'] != false;
     showWeekStats = current && data['showWeek'] == true;
     showRoutineRow = current && data['showRoutineRow'] == true;
     homeOrder = [if (current) ...((data['homeOrder'] as List?) ?? const []).whereType<String>()];
@@ -793,6 +794,7 @@ class FitState extends FitCore
         'bodyKnown': bodyKnown,
         'showFocus': showFocus,
         'showRecs': showRecommended,
+        if (!friendsCard) 'friendsCard': false,
         'showWeek': showWeekStats,
         'showRoutineRow': showRoutineRow,
         if (homeOrder.isNotEmpty) 'homeOrder': homeOrder,
@@ -1158,6 +1160,7 @@ class FitState extends FitCore
     profile = Profile.unknown();
     showFocus = true;
     showRecommended = false;
+    friendsCard = true;
     textSize = 'normal';
     calmMotion = false;
     fineOn = false;
@@ -2080,6 +2083,7 @@ class FitState extends FitCore
   bool handleBack() {
     if (route == 'plan' && (planBack?.call() ?? false)) return true;
     if (route == 'note-edit' && (noteBack?.call() ?? false)) return true;
+    if (route == 'friends' && (friendsBack?.call() ?? false)) return true;
     switch (route) {
       case 'exercise-detail':
         closeExerciseDetail();

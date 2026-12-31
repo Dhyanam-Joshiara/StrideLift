@@ -45,6 +45,7 @@ Screens put these parts together and do not draw their own copies. Each one gets
 | `Thali` | A meal as a plate, up to six foods, the rest as a number |
 | `Laps` | One oval for each week in a row, the last one still being run |
 | `Loads` | Lifted weight as bags of rice or auto-rickshaws |
+| `RaceLanes` | People next to each other: a runner per lane, "You" in yellow, free lanes for friends to come |
 | `BigFace` | The five faces, changing in 220 ms |
 
 `test/look_gallery_test.dart` draws every part. To get the pictures: `LOOK_OUT=/some/folder flutter test test/look_gallery_test.dart`.
@@ -57,6 +58,7 @@ Screens put these parts together and do not draw their own copies. Each one gets
 | `GroundTone.tartan` | `#A93A1E` | white | Lifting |
 | `GroundTone.bib` | `#FFC933` | ink | Running |
 | `GroundTone.leaf` | `#0B5F43` | white | Food |
+| `GroundTone.club` | `#6A2C70` | white | Friends and groups |
 | `GroundTone.mood(1 to 5)` | the mood scale | ink | Sleep and mood |
 
 Main buttons use `gc.go` and `gc.onGo`, yellow in every mode. In light mode the yellow line has an ink edge, because yellow alone is too faint on white. `test/look_colors_test.dart` guards the contrast.

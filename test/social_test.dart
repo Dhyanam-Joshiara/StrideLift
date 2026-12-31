@@ -11,6 +11,7 @@ import 'package:gymmane/screens/home_screen.dart' show HomePages;
 import 'package:gymmane/screens/social/friends_screen.dart';
 import 'package:gymmane/screens/social/social_chat_screen.dart';
 import 'package:gymmane/screens/social/social_group_screen.dart';
+import 'package:gymmane/screens/social/social_home.dart';
 import 'package:gymmane/screens/social/social_join.dart';
 import 'package:gymmane/screens/social/social_parts.dart';
 import 'package:gymmane/screens/social/social_sheets.dart';
@@ -18,9 +19,9 @@ import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/social/social.dart';
 import 'package:gymmane/services/social/social_auth.dart';
 import 'package:gymmane/services/social/social_db.dart';
+import 'package:gymmane/services/social/social_stand.dart';
 import 'package:gymmane/services/social/social_stats.dart';
 import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -362,6 +363,45 @@ void main() {
       Store.instance.setNote('social', '{"on":true,"uid":5,"seen":[1]');
       Store.instance.setNote('socialCache', '[]');
       expect((build()..load()).joined, isFalse);
+    });
+  });
+
+  group('standing', () {
+    StandRow row(String name, num? value, {bool me = false}) => (uid: name, name: name, color: 0, value: value, me: me);
+    Stand of(List<StandRow> rows) => standOf(SocialMetric.workouts, rows);
+
+    test('place, distance and words', () {
+      final behind = of([row('Me', 2, me: true), row('Asha', 4), row('Ben', 3), row('Cy', 1)]);
+      expect((behind.place, behind.of, behind.gap, behind.next), (3, 4, 1, 'Ben'));
+      expect(standText(behind), t.socHookGap(metricValue(SocialMetric.workouts, 1), 'Ben'));
+      final front = of([row('Me', 5, me: true), row('Asha', 4)]);
+      expect((front.place, front.leads, standText(front)), (1, true, t.socHookLead));
+      final tie = of([row('Asha', 4), row('Me', 4, me: true)]);
+      expect((tie.place, tie.leads, tie.rows.first.me, standText(tie)), (1, false, true, t.socHookTie('Asha')));
+      expect(standText(of([row('Me', 0, me: true), row('Asha', 0)])), t.socHookFresh);
+      expect(standText(of([row('Me', 3, me: true)])), t.socHookAlone);
+      expect(standText(of([row('Me', null, me: true), row('Asha', 1)])), t.socHookHidden);
+      expect(standText(of([row('Me', 3, me: true), row('Asha', null)])), t.socHookOnly);
+    });
+
+    test('a short list always shows you and the one ahead', () {
+      final s = of([for (var i = 0; i < 9; i++) row('F$i', 20 - i), row('Me', 3, me: true)]);
+      expect([for (final r in s.shown(4)) r.name], ['F0', 'F1', 'F8', 'Me']);
+      expect([for (final r in s.shown(20)) r.name].length, 10);
+      expect(s.share(s.rows.first), 1);
+    });
+  });
+
+  group('the same Google account', () {
+    test('its address comes from the sign-in and is never saved', () async {
+      final body = base64Url.encode(utf8.encode(jsonEncode({'email': 'asha@example.com'}))).replaceAll('=', '');
+      final auth = SocialAuth(apiKey: 'k', http_: MockClient((r) async =>
+          http.Response(jsonEncode({'localId': 'a', 'idToken': 'x.$body.y', 'refreshToken': 'c'}), 200)));
+      await auth.signIn((token: 'one', access: false));
+      expect(await auth.email(), 'asha@example.com');
+      final s = await joined();
+      expect(await s.googleEmail(), '', reason: 'an odd key gives no address and no error');
+      expect(Store.instance.note('social'), isNot(contains('email')));
     });
   });
 
@@ -986,9 +1026,12 @@ void main() {
       await tester.tap(find.text(t.socFriends));
       await settle(tester);
       expect(find.byType(SocialJoin), findsOneWidget);
-      expect(find.text(t.socNeverBody), findsOneWidget);
+      expect(find.text(t.socPointOwnBody), findsOneWidget);
+      await tester.tap(find.text(t.socJoinGo));
+      await settle(tester);
+      expect(find.textContaining(t.socNeverBody), findsOneWidget);
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
-      await tester.tap(find.text(titleCase(t.socContinue)), warnIfMissed: false);
+      await tester.tap(find.text(t.socContinue), warnIfMissed: false);
       await settle(tester);
       expect(keys.asked, 0);
       await tester.tap(find.text(t.socAge));
@@ -996,10 +1039,11 @@ void main() {
       await settle(tester);
       await tester.enterText(find.byType(TextField), 'Asha');
       await settle(tester);
-      await tester.tap(find.text(titleCase(t.socContinue)));
+      await tester.tap(find.text(t.socContinue));
       await settle(tester);
       expect(keys.asked, 1);
-      expect(find.text(t.socEmptyTitle), findsOneWidget);
+      expect(find.text(t.socHookAlone), findsWidgets);
+      expect(find.text(t.socLaneFree), findsNWidgets(2));
       expect(tester.takeException(), isNull);
       await end(tester);
     });
@@ -1012,14 +1056,16 @@ void main() {
       await show(tester, const Size(360, 5000));
       goFriends();
       await settle(tester);
+      await tester.tap(find.text(t.socJoinGo));
+      await settle(tester);
       await tester.tap(find.text(t.socAge));
       await tester.tap(find.text(t.socAccept));
       await tester.enterText(find.byType(TextField), 'Asha');
       await settle(tester);
-      await tester.tap(find.text(titleCase(t.socContinue)));
+      await tester.tap(find.text(t.socContinue));
       await settle(tester);
       expect(find.textContaining('profile: INVALID_ARGUMENT'), findsOneWidget);
-      expect(find.text(titleCase(t.socContinue)), findsOneWidget);
+      expect(find.text(t.socContinue), findsOneWidget);
       expect(tester.takeException(), isNull);
       await end(tester);
     });
@@ -1032,7 +1078,82 @@ void main() {
       goFriends();
       await settle(tester);
       expect(find.text(t.socAdultOnly), findsOneWidget);
-      expect(find.text(titleCase(t.socContinue)), findsNothing);
+      expect(find.text(t.socJoinGo), findsNothing);
+      await end(tester);
+    });
+
+    testWidgets('back leaves the form first, then the page', (tester) async {
+      Social.instance = build();
+      await show(tester, const Size(360, 780));
+      goFriends();
+      await settle(tester);
+      await tester.tap(find.text(t.socJoinGo));
+      await settle(tester);
+      expect(find.text(t.socRunner), findsWidgets);
+      expect(fit.handleBack(), isTrue);
+      await settle(tester);
+      expect(find.text(t.socJoinGo), findsOneWidget);
+      expect(fit.handleBack(), isTrue);
+      await settle(tester);
+      expect(find.byType(SocialJoin), findsNothing);
+      await end(tester);
+    });
+
+    testWidgets('Home invites after the first workout, and "Not now" is final', (tester) async {
+      Social.instance = build();
+      await show(tester, const Size(360, 5000));
+      expect(find.byKey(const ValueKey('friends-top')), findsOneWidget);
+      expect(find.byType(FriendsHomeCard), findsNothing);
+      fit.sessions.add(LoggedSession(DateTime.now(), 600, [
+        LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 40)]),
+      ]));
+      fit.setLanguage('en');
+      fit.goHome();
+      fit.toggleWeekStats();
+      await settle(tester);
+      expect(find.byType(FriendsHomeCard), findsOneWidget);
+      expect(find.text(t.socExample), findsOneWidget);
+      await tester.tap(find.descendant(of: find.byType(FriendsHomeCard), matching: find.text(t.partNotNow)));
+      await settle(tester);
+      expect((fit.friendsCard, find.byType(FriendsHomeCard).evaluate().length), (false, 0));
+      expect(find.byKey(const ValueKey('friends-top')), findsOneWidget);
+      expect(cloud.calls, isEmpty);
+      await end(tester);
+    });
+
+    testWidgets('Home shows the race, a request and the number of news', (tester) async {
+      cloud
+        ..friend('zed', 'Zed', card: {'workouts': 4}, n: 2, at: cloud.now)
+        ..friend('cat', 'Cat', card: {'minutes': 5})
+        ..friend('abe', 'Abe', state: 'asked', by: 'abe');
+      final s = Social.instance = build();
+      await tester.runAsync(() async {
+        await s.join(as: 'Me', color: 1, share: {...kSocialShares});
+        await s.refresh(force: true);
+      });
+      await show(tester, const Size(360, 5000));
+      final card = find.byType(FriendsHomeCard);
+      Finder on(String text) => find.descendant(of: card, matching: find.text(text));
+      expect(on(t.socPlace('2nd', 2)), findsOneWidget, reason: 'who shares nothing is not counted');
+      expect(on(t.socWantsYou('Abe')), findsOneWidget);
+      expect(on('Zed'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('friends-top')), matching: find.text('${s.unread}')), findsOneWidget);
+      await tester.tap(card);
+      await settle(tester);
+      expect(find.byType(FriendsScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await end(tester);
+    });
+
+    testWidgets('under 16 nothing on Home points to Friends', (tester) async {
+      Social.instance = build();
+      fit.updateProfile(ageDelta: 15 - fit.profile.age);
+      fit.bodyKnown = true;
+      fit.sessions.add(LoggedSession(DateTime.now(), 600, []));
+      await show(tester, const Size(360, 5000));
+      expect(find.byType(FriendsHomeCard), findsNothing);
+      expect(find.byKey(const ValueKey('friends-top')), findsNothing);
+      expect(find.text(t.socFriends), findsNothing);
       await end(tester);
     });
 

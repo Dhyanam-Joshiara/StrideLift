@@ -14,6 +14,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/glass.dart';
 import '../../widgets/liquid_notch.dart';
+import '../../widgets/look/look_kit.dart' show lookBig;
 import '../../widgets/ui_kit.dart';
 
 const kSocialColors = [
@@ -217,83 +218,55 @@ List<BoardRow> ranked(List<BoardRow> rows) => [...rows]..sort((a, b) {
     return byValue != 0 ? byValue : a.name.toLowerCase().compareTo(b.name.toLowerCase());
   });
 
-class Leaderboard extends StatelessWidget {
-  const Leaderboard({super.key, required this.rows, required this.text, required this.onTap, this.onChat});
+String newCountText(int n) => Social.instance.chat ? t.socMessagesNew(n) : t.socCheersNew(n);
 
-  final List<BoardRow> rows;
-  final String Function(num n) text;
-  final ValueChanged<BoardRow> onTap;
-  final ValueChanged<BoardRow>? onChat;
+class ClubMetrics extends StatelessWidget {
+  const ClubMetrics({super.key, required this.value, required this.onPick});
+
+  final SocialMetric value;
+  final ValueChanged<SocialMetric> onPick;
 
   @override
   Widget build(BuildContext context) {
-    final order = ranked(rows);
+    final rows = lookBig(context)
+        ? [SocialMetric.values.take(2), SocialMetric.values.skip(2)]
+        : [SocialMetric.values];
     return Column(children: [
-      for (final r in order) _row(context, r, 1 + order.indexWhere((x) => x.value == r.value)),
+      for (final (i, row) in rows.indexed)
+        Padding(
+          padding: EdgeInsets.only(top: i == 0 ? 0 : 6),
+          child: Row(children: [
+            for (final (k, m) in row.indexed) ...[if (k > 0) const SizedBox(width: 6), Expanded(child: _pill(m))],
+          ]),
+        ),
     ]);
   }
 
-  Widget _row(BuildContext context, BoardRow r, int place) {
-    final gc = context.gc;
-    final counts = r.value != null && r.value! > 0;
-    final name = r.me ? t.socYou : someName(r.name);
-    final value = r.value == null ? t.socNotShared : text(r.value!);
-    return Row(children: [
-      Expanded(
-        child: Semantics(
-          button: true,
-          label: '${counts ? '$place, ' : ''}$name, $value',
-          excludeSemantics: true,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => onTap(r),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 60),
-              child: Row(children: [
-                SizedBox(
-                  width: 24,
-                  child: Text(counts ? '$place' : '',
-                      style: AppTheme.f(15,
-                          weight: FontWeight.w800, color: place == 1 ? gc.brass : gc.textTertiary)),
-                ),
-                SocialAvatar(r.name, r.color),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTheme.f(15, weight: r.me ? FontWeight.w800 : FontWeight.w700, color: gc.text)),
-                      const SizedBox(height: 2),
-                      Text(value,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTheme.f(13, weight: FontWeight.w600, color: counts ? gc.accent : gc.textSecondary)),
-                    ],
-                  ),
-                ),
-              ]),
+  Widget _pill(SocialMetric m) => Semantics(
+        button: true,
+        selected: m == value,
+        label: metricName(m),
+        excludeSemantics: true,
+        child: Pressable(
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onPick(m);
+          },
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            decoration: BoxDecoration(color: m == value ? kBib : kClubDeep, borderRadius: BorderRadius.circular(22)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(metricName(m),
+                  maxLines: 1,
+                  style: AppTheme.f(14, weight: FontWeight.w700, color: m == value ? kInk : Colors.white)),
             ),
           ),
         ),
-      ),
-      if (onChat != null && !r.me)
-        IconSpot(
-          icon: Social.instance.chat
-              ? (r.unread > 0 ? PhosphorIconsFill.chatCircle : PhosphorIconsRegular.chatCircle)
-              : (r.unread > 0 ? PhosphorIconsFill.handsClapping : PhosphorIconsRegular.handsClapping),
-          label: '${Social.instance.chat ? t.socMessage : t.socCheers}, $name',
-          count: r.unread,
-          onTap: () => onChat!(r),
-        ),
-    ]);
-  }
+      );
 }
-
-String newCountText(int n) => Social.instance.chat ? t.socMessagesNew(n) : t.socCheersNew(n);
 
 class IconSpot extends StatelessWidget {
   const IconSpot({super.key, required this.icon, required this.label, required this.onTap, this.count = 0, this.color});

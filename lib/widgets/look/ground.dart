@@ -27,6 +27,7 @@ class Ground extends StatefulWidget {
     this.sheetPadding,
     this.inset = true,
     this.cover,
+    this.onRefresh,
   });
 
   final GroundTone tone;
@@ -41,6 +42,7 @@ class Ground extends StatefulWidget {
   final EdgeInsetsGeometry? sheetPadding;
   final bool inset;
   final Widget? cover;
+  final Future<void> Function()? onRefresh;
 
   @override
   State<Ground> createState() => _GroundState();
@@ -180,12 +182,15 @@ class _GroundState extends State<Ground> {
           ]);
     final wide = DesktopScope.of(context) && widget.scrolls && bridge == null;
     final pinned = widget.pinned;
+    final refresh = widget.onRefresh;
+    Widget pulled(Widget child) => refresh == null ? child : RefreshIndicator(onRefresh: refresh, child: child);
     final body = widget.scrolls
         ? Stack(children: [
-            NotificationListener<ScrollNotification>(
+            pulled(NotificationListener<ScrollNotification>(
               onNotification: _moved,
               child: SingleChildScrollView(
                 controller: widget.controller,
+                physics: widget.onRefresh == null ? null : const AlwaysScrollableScrollPhysics(),
                 child: wide
                     ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                         Padding(
@@ -199,7 +204,7 @@ class _GroundState extends State<Ground> {
                         ? ColoredBox(color: tone.color, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]))
                         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, sheet]),
               ),
-            ),
+            )),
             if (pinned != null)
               Positioned(
                 left: 0,

@@ -12,6 +12,7 @@ import '../screens/progress_screen.dart' show showDaySheet;
 import '../screens/session_photos.dart';
 import '../screens/sticker_screen.dart';
 import '../screens/strava_sheet.dart';
+import '../screens/social/social_home.dart' show FriendsAfterCard;
 import '../services/route_import.dart';
 import '../services/run_tracker.dart' show RunActivity;
 import '../state/fit_state.dart';
@@ -231,6 +232,7 @@ class _RunDoneState extends State<RunDone> {
       if (record != null) _best(gc, record),
       ReachedGoals(s),
       if (run) _hard(gc),
+      if (_fresh && FriendsAfterCard.shows(s.dayKey)) const FriendsAfterCard(),
       SessionPhotos(s, key: ValueKey(s.date)),
       ...runCards(s, rate: false),
       if (canAddRoute(s)) RouteAddCard(onTap: () => addRouteTo(context, s)),

@@ -100,6 +100,7 @@ abstract class _SocialCore extends ChangeNotifier {
   SocialError? problem;
   bool loading = false;
   bool removedElsewhere = false;
+  bool backupHidden = false;
 
   List<String> _groupIds = [];
   final Map<String, ({int n, DateTime? at})> _seen = {};
@@ -119,6 +120,10 @@ abstract class _SocialCore extends ChangeNotifier {
   String get uid => _auth.uid;
 
   bool get active => joined && !leaving && _auth.signedIn;
+
+  bool get offered => available && (fit.lacks('age') || fit.profile.age >= kSocialAge);
+
+  Future<String> googleEmail() async => active ? _auth.email() : '';
 
   bool get needsSignIn => joined && !_auth.signedIn;
 
@@ -146,6 +151,7 @@ abstract class _SocialCore extends ChangeNotifier {
         ..refresh = '${j['key'] ?? ''}';
       joined = j['on'] == true;
       leaving = j['leaving'] == true;
+      backupHidden = j['noBackup'] == true;
       name = '${j['name'] ?? ''}';
       color = (j['color'] as num?)?.toInt() ?? 0;
       code = '${j['code'] ?? ''}';
@@ -181,6 +187,7 @@ abstract class _SocialCore extends ChangeNotifier {
           'key': _auth.refresh,
           'on': joined,
           'leaving': leaving,
+          if (backupHidden) 'noBackup': true,
           'name': name,
           'color': color,
           'code': code,
@@ -461,6 +468,12 @@ abstract class _SocialCore extends ChangeNotifier {
         _save();
       });
 
+  void hideBackup() {
+    backupHidden = true;
+    _save();
+    notifyListeners();
+  }
+
   void setBoard(SocialMetric m) {
     board = m;
     _save();
@@ -492,6 +505,7 @@ abstract class _SocialCore extends ChangeNotifier {
     _auth.forget();
     joined = false;
     leaving = false;
+    backupHidden = false;
     name = '';
     color = 0;
     code = '';

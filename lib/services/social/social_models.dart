@@ -73,6 +73,8 @@ DateTime? _time(Object? v) => v is DateTime ? v : DateTime.tryParse('$v')?.toUtc
 
 enum SocialMetric { workouts, minutes, km, streak }
 
+const kSocialAge = 16;
+
 class SocialCard {
   const SocialCard({
     this.name = '',

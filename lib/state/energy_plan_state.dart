@@ -6,6 +6,7 @@ mixin EnergyPlanState on NutritionState, MeasuresState {
   FoodPlan? energyPlan;
   bool planCardHidden = false;
   bool Function()? planBack;
+  bool Function()? friendsBack;
   PlanSafety? _safety;
   bool _safetyRead = false;
 

@@ -21542,6 +21542,125 @@ class AppLocalizationsEn extends AppLocalizations {
       'Compare weeks, cheer each other on and chat. It is optional. Only friends you accept and members of groups you join can see your numbers.';
 
   @override
+  String get socRaceTitle => 'This week with friends';
+
+  @override
+  String socPlace(String place, int n) {
+    return '$place of $n';
+  }
+
+  @override
+  String get socHookAlone => 'The next lane is free. Who do you train with?';
+
+  @override
+  String get socHookFresh => 'A new week. Everybody is at the start.';
+
+  @override
+  String get socHookLead => 'You are in front.';
+
+  @override
+  String socHookTie(String name) {
+    return 'Side by side with $name.';
+  }
+
+  @override
+  String socHookGap(String gap, String name) {
+    return '$gap behind $name.';
+  }
+
+  @override
+  String get socHookOnly => 'Nobody else shares this number.';
+
+  @override
+  String get socHookHidden => 'You do not share this number.';
+
+  @override
+  String get socPromoBody => 'See each other\'s week, cheer and chat.';
+
+  @override
+  String get socStart => 'Get started';
+
+  @override
+  String get socExample => 'Example';
+
+  @override
+  String get socLaneFree => 'Free lane';
+
+  @override
+  String get socInviteOne => 'Invite a friend';
+
+  @override
+  String socWantsYou(String name) {
+    return '$name wants to be friends';
+  }
+
+  @override
+  String socWantMany(int n) {
+    return '$n people want to be friends';
+  }
+
+  @override
+  String get socPointWeek => 'One track for your week';
+
+  @override
+  String get socPointWeekBody => 'Workouts, minutes, km and streak, from Monday to Sunday.';
+
+  @override
+  String get socPointTalk => 'Cheer and chat';
+
+  @override
+  String get socPointTalkBody => 'One tap says well done. Messages arrive while the app is open.';
+
+  @override
+  String get socPointGroup => 'Groups and challenges';
+
+  @override
+  String get socPointGroupBody => 'Reach 20 km together, or see who does the most.';
+
+  @override
+  String get socPointOwn => 'You decide what they see';
+
+  @override
+  String get socPointOwnBody => 'Weight, food, sleep, mood and places are never shared.';
+
+  @override
+  String get socJoinGo => 'Join with Google';
+
+  @override
+  String get socRunner => 'Choose your runner';
+
+  @override
+  String get socBackupToo => 'Back up to this Google account too';
+
+  @override
+  String get socBackupTooHint => 'Every day, to your own Google Drive. Google asks you once.';
+
+  @override
+  String get socBackupRow => 'Back up to the same Google account';
+
+  @override
+  String get socBackupHide => 'Hide this';
+
+  @override
+  String socStreakOf(String days) {
+    return '$days in a row';
+  }
+
+  @override
+  String get socYourFriends => 'Your friends';
+
+  @override
+  String get socHidden => 'You find Friends under More, and at the top of this page.';
+
+  @override
+  String driveConnectAs(String email) {
+    return 'Connect $email';
+  }
+
+  @override
+  String get driveOther => 'Use another account';
+
+  @override
   String get socSharedTitle => 'Friends can see';
 
   @override
@@ -25223,6 +25342,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tipFriendsBody =>
       'Join with Google and swap codes with a friend. Then you see each other\'s week on one leaderboard, can cheer, chat and start a group.';
+
+  @override
+  String get tipRaceTitle => 'Your week as a race';
+
+  @override
+  String get tipRaceBody =>
+      'Friends has its own card on Home now. You and your friends run side by side, and a tap shows workouts, minutes, km or streak.';
 
   @override
   String get tipColoursTitle => 'Yellow works most, blue helps';
