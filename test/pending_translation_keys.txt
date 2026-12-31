@@ -4453,3 +4453,6 @@ socStreakOf
 tipRaceTitle
 tipRaceBody
 socHookOnly
+socShareCode
+socGotCode
+socBackupOff

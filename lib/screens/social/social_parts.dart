@@ -14,7 +14,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/glass.dart';
 import '../../widgets/liquid_notch.dart';
-import '../../widgets/look/look_kit.dart' show lookBig;
+import '../../widgets/look/look_kit.dart' show GoButton, lookBig;
 import '../../widgets/ui_kit.dart';
 
 const kSocialColors = [
@@ -298,15 +298,17 @@ class IconSpot extends StatelessWidget {
 }
 
 class CodeCard extends StatelessWidget {
-  const CodeCard({super.key, required this.code, required this.invite, this.hint});
+  const CodeCard({super.key, required this.code, required this.invite, this.hint, this.go = false});
 
   final String code;
   final String invite;
   final String? hint;
+  final bool go;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    void share() => unawaited(SharePlus.instance.share(ShareParams(text: invite)));
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
@@ -328,13 +330,17 @@ class CodeCard extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
         ],
+        if (go) ...[
+          const SizedBox(height: 12),
+          GoButton(label: t.socShareCode, height: 50, icon: PhosphorIconsBold.shareNetwork, onTap: share),
+        ],
         const SizedBox(height: 6),
         Wrap(alignment: WrapAlignment.center, children: [
           LinkButton(t.socCopy, onTap: () {
             unawaited(Clipboard.setData(ClipboardData(text: showCode(code))));
             _toast(context, t.socCopied);
           }),
-          LinkButton(t.socShare, onTap: () => unawaited(SharePlus.instance.share(ShareParams(text: invite)))),
+          if (!go) LinkButton(t.socShare, onTap: share),
         ]),
       ]),
     );

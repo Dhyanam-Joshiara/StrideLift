@@ -5,12 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../l10n/l10n.dart';
+import '../../services/drive_backup.dart';
 import '../../services/social/social.dart';
 import '../../services/social/social_stats.dart';
 import '../../state/fit_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/dialogs.dart';
+import '../../widgets/drive_backup_sheet.dart' show showDriveBackupSheet;
 import '../../widgets/glass.dart';
 import '../../widgets/ui_kit.dart';
 import 'social_join.dart';
@@ -26,7 +28,7 @@ Future<T?> _sheet<T>(BuildContext context, List<Widget> Function(BuildContext sh
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => ListenableBuilder(
-          listenable: Social.instance, builder: (sheet, _) => AppSheet(children: build(sheet))),
+          listenable: Listenable.merge([Social.instance, DriveBackup.instance]), builder: (sheet, _) => AppSheet(children: build(sheet))),
     );
 
 class _TextAsk extends StatefulWidget {
@@ -88,6 +90,12 @@ Future<void> showAddFriend(BuildContext context) => _sheet<void>(
       (sheet) => [
         SheetTitle(t.socAdd),
         const SizedBox(height: 18),
+        CodeCard(code: Social.instance.code, invite: friendInvite(), hint: t.socCodeHint, go: true),
+        const SizedBox(height: 22),
+        Text(t.socGotCode,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(14, weight: FontWeight.w700, color: sheet.gc.textSecondary)),
+        const SizedBox(height: 10),
         _TextAsk(
           hint: t.socTheirCode,
           button: t.socSendRequest,
@@ -103,12 +111,6 @@ Future<void> showAddFriend(BuildContext context) => _sheet<void>(
             }
           },
         ),
-        const SizedBox(height: 24),
-        Text(t.socYourCode,
-            textAlign: TextAlign.center,
-            style: AppTheme.f(13, weight: FontWeight.w700, color: sheet.gc.textSecondary)),
-        const SizedBox(height: 8),
-        CodeCard(code: Social.instance.code, invite: friendInvite(), hint: t.socCodeHint),
       ],
     );
 
@@ -330,6 +332,15 @@ void showSocialSettings(BuildContext context) => _sheet<void>(context, (sheet) {
           if (s.blocked.isNotEmpty)
             OptionItem(t.socBlockedPeople,
                 icon: PhosphorIconsRegular.prohibit, onTap: () => showBlocked(sheet)),
+          if (DriveBackup.instance.supported)
+            OptionItem(t.driveTitle,
+                icon: PhosphorIconsRegular.cloudArrowUp,
+                detail: !DriveBackup.instance.connected
+                    ? t.socBackupOff
+                    : DriveBackup.instance.email.isEmpty
+                        ? t.driveConnected
+                        : DriveBackup.instance.email,
+                onTap: () => showDriveBackupSheet(sheet)),
           OptionItem(t.socRules, icon: PhosphorIconsRegular.info, onTap: () => showRulesSheet(sheet)),
           OptionItem(t.socSignOut, icon: PhosphorIconsRegular.signOut, detail: t.socSignOutBody, onTap: () {
             Navigator.of(sheet).pop();

@@ -36830,6 +36830,24 @@ abstract class AppLocalizations {
   /// **'Code copied'**
   String get socCopied;
 
+  /// No description provided for @socShareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my code'**
+  String get socShareCode;
+
+  /// No description provided for @socGotCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Got a code from a friend?'**
+  String get socGotCode;
+
+  /// No description provided for @socBackupOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get socBackupOff;
+
   /// No description provided for @socShare.
   ///
   /// In en, this message translates to:

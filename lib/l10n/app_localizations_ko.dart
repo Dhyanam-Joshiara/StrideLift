@@ -21523,6 +21523,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get socCopied => 'Code copied';
 
   @override
+  String get socShareCode => 'Share my code';
+
+  @override
+  String get socGotCode => 'Got a code from a friend?';
+
+  @override
+  String get socBackupOff => 'Not connected';
+
+  @override
   String get socShare => 'Share';
 
   @override

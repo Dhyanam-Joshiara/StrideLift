@@ -21786,6 +21786,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get socCopied => 'कोड कॉपी हुआ';
 
   @override
+  String get socShareCode => 'Share my code';
+
+  @override
+  String get socGotCode => 'Got a code from a friend?';
+
+  @override
+  String get socBackupOff => 'Not connected';
+
+  @override
   String get socShare => 'शेयर करें';
 
   @override
