@@ -19,6 +19,7 @@ import '../widgets/glass.dart';
 import '../widgets/look/look_kit.dart';
 import '../widgets/ui_kit.dart';
 import 'recovery_player.dart' show FeelPicker;
+import 'yoga_screen.dart' show goYoga;
 
 String breathName(String id) => switch (id) {
       'focus' => t.brFocus,
@@ -184,6 +185,10 @@ class BreathingScreen extends StatelessWidget {
             group(BreathGroup.calm),
             head(t.brMind, t.brMindSub),
             group(BreathGroup.mind),
+            const SizedBox(height: 10),
+            OptionGroup([
+              OptionItem(t.ygTitle, icon: PhosphorIconsRegular.flowerLotus, detail: t.ygSub, onTap: goYoga),
+            ]),
             if (!strong && !fit.knownUnderAge) ...[
               const SizedBox(height: 10),
               Text(t.brHidden, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),

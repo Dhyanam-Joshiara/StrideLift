@@ -26,6 +26,8 @@ import '../widgets/nap_parts.dart';
 import '../widgets/sleep_source.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
+import 'breathing_screen.dart' show goBreathing;
+import 'yoga_screen.dart' show goYoga;
 
 export '../widgets/day_answers.dart' show MoodPicker, moodWord, sleepWord, moodTagName, sleepTagName;
 
@@ -141,6 +143,11 @@ class _WellnessScreenState extends State<WellnessScreen> {
           ],
           const SizedBox(height: 16),
           _WeekFaces(today: today),
+          const SizedBox(height: 16),
+          OptionGroup([
+            OptionItem(t.brTitle, icon: PhosphorIconsRegular.wind, detail: t.brCalmSub, onTap: goBreathing),
+            OptionItem(t.ygTitle, icon: PhosphorIconsRegular.flowerLotus, detail: t.ygSub, onTap: goYoga),
+          ]),
           const SizedBox(height: 16),
           SoftCard(
             radius: 20,

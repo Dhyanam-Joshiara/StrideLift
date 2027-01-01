@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin FlowState on PlayState {
+mixin FlowState on PlayState, ActivityState {
   static const skipsBeforeAsk = 3;
 
   bool warmUpOn = true;
@@ -11,6 +11,14 @@ mixin FlowState on PlayState {
   bool coolAsked = false;
   int? _warmToast;
   bool _coolFinished = false;
+
+  LoggedSession? logYoga(YogaFlow flow, {required String name, required int sec, DateTime? end}) {
+    if (sec < kYogaLeastSec) return null;
+    final at = end ?? DateTime.now();
+    final entry = _fileActivity(flow.sport, end: at, elapsedSec: sec, sec: sec, name: name);
+    markMobility(at);
+    return entry;
+  }
 
   Map<String, dynamic> flowJson() => {
         if (!warmUpOn) 'w': false,

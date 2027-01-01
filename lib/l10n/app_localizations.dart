@@ -43879,6 +43879,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the app that records your sleep once, then check again.'**
   String get sleepHcOther;
+
+  /// No description provided for @ygTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get ygTitle;
+
+  /// No description provided for @ygSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided flows with pictures. A voice names each pose.'**
+  String get ygSub;
+
+  /// No description provided for @ygSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun salutation'**
+  String get ygSun;
+
+  /// No description provided for @ygSunWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Surya Namaskar, 12 steps, one breath each'**
+  String get ygSunWhy;
+
+  /// No description provided for @ygMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up'**
+  String get ygMorning;
+
+  /// No description provided for @ygMorningWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle, for a stiff back'**
+  String get ygMorningWhy;
+
+  /// No description provided for @ygStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get ygStrong;
+
+  /// No description provided for @ygStrongWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Legs, core and shoulders'**
+  String get ygStrongWhy;
+
+  /// No description provided for @ygLifting.
+  ///
+  /// In en, this message translates to:
+  /// **'After lifting'**
+  String get ygLifting;
+
+  /// No description provided for @ygLiftingWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips, back and shoulders'**
+  String get ygLiftingWhy;
+
+  /// No description provided for @ygRun.
+  ///
+  /// In en, this message translates to:
+  /// **'After a run'**
+  String get ygRun;
+
+  /// No description provided for @ygRunWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Calves, hamstrings and hips'**
+  String get ygRunWhy;
+
+  /// No description provided for @ygBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get ygBalance;
+
+  /// No description provided for @ygBalanceWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady ankles and a calm head'**
+  String get ygBalanceWhy;
+
+  /// No description provided for @ygSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Before sleep'**
+  String get ygSleep;
+
+  /// No description provided for @ygSleepWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow, mostly on the floor'**
+  String get ygSleepWhy;
+
+  /// No description provided for @ygPlank.
+  ///
+  /// In en, this message translates to:
+  /// **'High plank'**
+  String get ygPlank;
+
+  /// No description provided for @ygRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 round} other{{n} rounds}}'**
+  String ygRounds(int n);
+
+  /// No description provided for @ygRoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One round is the flow on both sides: about 2 minutes.'**
+  String get ygRoundHint;
+
+  /// No description provided for @ygVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Say the poses'**
+  String get ygVoice;
+
+  /// No description provided for @ygVoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'So you do not have to look at the phone'**
+  String get ygVoiceHint;
+
+  /// No description provided for @ygPoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Poses'**
+  String get ygPoses;
+
+  /// No description provided for @ygPosesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a pose to see how it works.'**
+  String get ygPosesHint;
+
+  /// No description provided for @ygCarefulTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get ygCarefulTitle;
+
+  /// No description provided for @ygCareful.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a mat. Stretch until you feel it, never into pain.\nGlaucoma, high blood pressure, or a neck or back injury? Leave out poses with the head down and ask your doctor first.'**
+  String get ygCareful;
+
+  /// No description provided for @ygExpecting.
+  ///
+  /// In en, this message translates to:
+  /// **'You said you are pregnant, so flows on the belly or flat on the back are hidden. A prenatal class is the safer choice.'**
+  String get ygExpecting;
+
+  /// No description provided for @ygNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {pose}'**
+  String ygNext(String pose);
+
+  /// No description provided for @ygLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last pose'**
+  String get ygLast;
+
+  /// No description provided for @ygPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get ygPause;
+
+  /// No description provided for @ygGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get ygGo;
+
+  /// No description provided for @ygBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pose before'**
+  String get ygBack;
+
+  /// No description provided for @ygSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Next pose'**
+  String get ygSkip;
+
+  /// No description provided for @ygSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in your history'**
+  String get ygSaved;
+
+  /// No description provided for @ygGuided.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a guided flow'**
+  String get ygGuided;
+
+  /// No description provided for @ygCuePrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand tall, palms together.'**
+  String get ygCuePrayer;
+
+  /// No description provided for @ygCueRaised.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach up and lift your chest.'**
+  String get ygCueRaised;
+
+  /// No description provided for @ygCueFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold from the hips. Bent knees are fine.'**
+  String get ygCueFold;
+
+  /// No description provided for @ygCueLunge.
+  ///
+  /// In en, this message translates to:
+  /// **'One foot back, back knee down, chest up.'**
+  String get ygCueLunge;
+
+  /// No description provided for @ygCueRightBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Step the right leg back, knee down.'**
+  String get ygCueRightBack;
+
+  /// No description provided for @ygCueLeftBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Step the left leg back, knee down.'**
+  String get ygCueLeftBack;
+
+  /// No description provided for @ygCueRightFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Right foot forward, left knee down.'**
+  String get ygCueRightFront;
+
+  /// No description provided for @ygCueLeftFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Left foot forward, right knee down.'**
+  String get ygCueLeftFront;
+
+  /// No description provided for @ygCuePlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands under the shoulders, one straight line.'**
+  String get ygCuePlank;
+
+  /// No description provided for @ygCueEight.
+  ///
+  /// In en, this message translates to:
+  /// **'Knees, chest and chin down, hips stay up.'**
+  String get ygCueEight;
+
+  /// No description provided for @ygCueCobra.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift your chest, elbows close, hips on the floor.'**
+  String get ygCueCobra;
+
+  /// No description provided for @ygCueDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips up and back. Bent knees are fine.'**
+  String get ygCueDog;
+
+  /// No description provided for @ygCueWarrior.
+  ///
+  /// In en, this message translates to:
+  /// **'Front knee over the ankle, arms wide.'**
+  String get ygCueWarrior;
+
+  /// No description provided for @ygCueTriangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Legs straight, one hand down, the other up.'**
+  String get ygCueTriangle;
+
+  /// No description provided for @ygCueTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Foot on the calf or thigh, never on the knee.'**
+  String get ygCueTree;
+
+  /// No description provided for @ygCueChair.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit back, arms up, weight on your heels.'**
+  String get ygCueChair;
+
+  /// No description provided for @ygCueCorpse.
+  ///
+  /// In en, this message translates to:
+  /// **'Lie still and let the floor carry you.'**
+  String get ygCueCorpse;
+
+  /// No description provided for @ygCueCat.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in: belly down. Breathe out: round your back.'**
+  String get ygCueCat;
+
+  /// No description provided for @ygCueChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips to your heels, forehead down.'**
+  String get ygCueChild;
+
+  /// No description provided for @ygCueButterfly.
+  ///
+  /// In en, this message translates to:
+  /// **'Soles together, let your knees sink.'**
+  String get ygCueButterfly;
+
+  /// No description provided for @ygCueSeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Long back, fold forward, soft knees.'**
+  String get ygCueSeated;
+
+  /// No description provided for @ygCueBridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Feet close to you, lift your hips.'**
+  String get ygCueBridge;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

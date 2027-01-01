@@ -59,6 +59,7 @@ import '../screens/train_screen.dart';
 import '../screens/welcome_back_screen.dart';
 import '../screens/wellness_screen.dart';
 import '../screens/workout_view_screen.dart';
+import '../screens/yoga_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
 import '../services/app_updater.dart';
 import '../services/guide.dart';
@@ -125,6 +126,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     'health',
     'recovery',
     'breathing',
+    'yoga',
     'routes',
     'split',
     'form',
@@ -909,6 +911,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'health' => t.healthTitle,
         'recovery' => t.recoveryTitle,
         'breathing' => t.brTitle,
+        'yoga' => t.ygTitle,
         'routes' => t.routesBeta,
         'split' => t.splitTitle,
         'form' => t.formTitle,
@@ -975,6 +978,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return RecoveryScreen();
       case 'breathing':
         return const BreathingScreen();
+      case 'yoga':
+        return const YogaScreen();
       case 'routes':
         return const RoutesScreen();
       case 'run':

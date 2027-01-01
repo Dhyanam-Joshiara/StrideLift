@@ -26375,4 +26375,179 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sleepHcOther => 'Open the app that records your sleep once, then check again.';
+
+  @override
+  String get ygTitle => 'Yoga';
+
+  @override
+  String get ygSub => 'Guided flows with pictures. A voice names each pose.';
+
+  @override
+  String get ygSun => 'Sun salutation';
+
+  @override
+  String get ygSunWhy => 'Surya Namaskar, 12 steps, one breath each';
+
+  @override
+  String get ygMorning => 'Wake up';
+
+  @override
+  String get ygMorningWhy => 'Gentle, for a stiff back';
+
+  @override
+  String get ygStrong => 'Strength';
+
+  @override
+  String get ygStrongWhy => 'Legs, core and shoulders';
+
+  @override
+  String get ygLifting => 'After lifting';
+
+  @override
+  String get ygLiftingWhy => 'Hips, back and shoulders';
+
+  @override
+  String get ygRun => 'After a run';
+
+  @override
+  String get ygRunWhy => 'Calves, hamstrings and hips';
+
+  @override
+  String get ygBalance => 'Balance';
+
+  @override
+  String get ygBalanceWhy => 'Steady ankles and a calm head';
+
+  @override
+  String get ygSleep => 'Before sleep';
+
+  @override
+  String get ygSleepWhy => 'Slow, mostly on the floor';
+
+  @override
+  String get ygPlank => 'High plank';
+
+  @override
+  String ygRounds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rounds', one: '1 round');
+    return '$_temp0';
+  }
+
+  @override
+  String get ygRoundHint => 'One round is the flow on both sides: about 2 minutes.';
+
+  @override
+  String get ygVoice => 'Say the poses';
+
+  @override
+  String get ygVoiceHint => 'So you do not have to look at the phone';
+
+  @override
+  String get ygPoses => 'Poses';
+
+  @override
+  String get ygPosesHint => 'Tap a pose to see how it works.';
+
+  @override
+  String get ygCarefulTitle => 'Before you start';
+
+  @override
+  String get ygCareful =>
+      'Use a mat. Stretch until you feel it, never into pain.\nGlaucoma, high blood pressure, or a neck or back injury? Leave out poses with the head down and ask your doctor first.';
+
+  @override
+  String get ygExpecting =>
+      'You said you are pregnant, so flows on the belly or flat on the back are hidden. A prenatal class is the safer choice.';
+
+  @override
+  String ygNext(String pose) {
+    return 'Next: $pose';
+  }
+
+  @override
+  String get ygLast => 'Last pose';
+
+  @override
+  String get ygPause => 'Pause';
+
+  @override
+  String get ygGo => 'Continue';
+
+  @override
+  String get ygBack => 'Pose before';
+
+  @override
+  String get ygSkip => 'Next pose';
+
+  @override
+  String get ygSaved => 'Saved in your history';
+
+  @override
+  String get ygGuided => 'Follow a guided flow';
+
+  @override
+  String get ygCuePrayer => 'Stand tall, palms together.';
+
+  @override
+  String get ygCueRaised => 'Reach up and lift your chest.';
+
+  @override
+  String get ygCueFold => 'Fold from the hips. Bent knees are fine.';
+
+  @override
+  String get ygCueLunge => 'One foot back, back knee down, chest up.';
+
+  @override
+  String get ygCueRightBack => 'Step the right leg back, knee down.';
+
+  @override
+  String get ygCueLeftBack => 'Step the left leg back, knee down.';
+
+  @override
+  String get ygCueRightFront => 'Right foot forward, left knee down.';
+
+  @override
+  String get ygCueLeftFront => 'Left foot forward, right knee down.';
+
+  @override
+  String get ygCuePlank => 'Hands under the shoulders, one straight line.';
+
+  @override
+  String get ygCueEight => 'Knees, chest and chin down, hips stay up.';
+
+  @override
+  String get ygCueCobra => 'Lift your chest, elbows close, hips on the floor.';
+
+  @override
+  String get ygCueDog => 'Hips up and back. Bent knees are fine.';
+
+  @override
+  String get ygCueWarrior => 'Front knee over the ankle, arms wide.';
+
+  @override
+  String get ygCueTriangle => 'Legs straight, one hand down, the other up.';
+
+  @override
+  String get ygCueTree => 'Foot on the calf or thigh, never on the knee.';
+
+  @override
+  String get ygCueChair => 'Sit back, arms up, weight on your heels.';
+
+  @override
+  String get ygCueCorpse => 'Lie still and let the floor carry you.';
+
+  @override
+  String get ygCueCat => 'Breathe in: belly down. Breathe out: round your back.';
+
+  @override
+  String get ygCueChild => 'Hips to your heels, forehead down.';
+
+  @override
+  String get ygCueButterfly => 'Soles together, let your knees sink.';
+
+  @override
+  String get ygCueSeated => 'Long back, fold forward, soft knees.';
+
+  @override
+  String get ygCueBridge => 'Feet close to you, lift your hips.';
 }

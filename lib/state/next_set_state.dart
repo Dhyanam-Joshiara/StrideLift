@@ -4,6 +4,11 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, LifestyleS
   BreathCue? breathCueOf(Exercise e) =>
       breathCue(e, kind: kindOf(e), timed: isTimed(e.id), steps: activeExerciseSteps(e));
 
+  List<YogaFlow> get yogaFlows => [
+        for (final f in kYogaFlows)
+          if (!expecting || !f.poses.any((p) => kYogaOnBelly.contains(p) || kYogaOnBack.contains(p))) f,
+      ];
+
   bool get strongBreathing =>
       !knownUnderAge &&
       !expecting &&

@@ -80,6 +80,7 @@ import '../models/wellness.dart';
 import '../models/usual_workout.dart';
 import '../models/watched_list.dart';
 import '../models/workout.dart';
+import '../models/yoga.dart';
 import '../services/guide.dart';
 import '../services/progress_reports.dart';
 import '../services/alarm_store.dart';

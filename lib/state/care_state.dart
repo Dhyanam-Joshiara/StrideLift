@@ -253,7 +253,9 @@ mixin CareState on EnergyPlanState, WellnessState {
     ];
   }
 
-  List<LiftDays> get _insightLifts {
+  List<LiftDays> get _insightLifts => _remember('insightLifts', _liftsNoticed, todayDate());
+
+  List<LiftDays> _liftsNoticed() {
     final since = shiftDays(todayDate(), -35);
     final ids = {
       for (final s in sessions)
@@ -281,10 +283,7 @@ mixin CareState on EnergyPlanState, WellnessState {
     return weeks;
   }
 
-  List<Insight> get insights => _remember('careInsights', _insights,
-      (todayDate(), foodLog.length, foodLog.lastOrNull, waterLog.length, sleepLog.length, moods.length, showEnergy, dismissedInsights.length));
-
-  List<Insight> _insights() {
+  List<Insight> get insights {
     final today = todayDate();
     final kidney = planSafety?.has(HealthFact.kidney) ?? false;
     return buildInsights(
