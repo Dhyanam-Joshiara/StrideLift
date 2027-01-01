@@ -196,7 +196,46 @@ void main() {
         if (fit.partOffer == null) silent.add(part.name);
         fit.discardSession();
       }
-      expect(silent, ['bicepsFront'], reason: 'the parts next to it are only counted');
+      expect(silent, isEmpty);
+    });
+
+    test('three curls name the side of the upper arm, a hammer curl among them keeps it quiet', () {
+      String of(String name) => kExercises.firstWhere((e) => e.name == name).id;
+      final curls = [for (final n in ['Barbell Curl', 'Dumbbell Biceps Curl', 'Barbell Preacher Curl']) of(n)];
+      _oneByOne(curls);
+      expect(fit.partOffer!.gap.missing, MusclePart.bicepsSide);
+      expect(_line, 'Three exercises for the front of the upper arm today. The side of the upper arm only helped.');
+      expect(mainPart(fit.sharesOf(fit.partOffer!.picks.first)), MusclePart.bicepsSide);
+      fit.discardSession();
+      _oneByOne([...curls, of('Dumbbell Hammer Curl')]);
+      expect(fit.partOffer, isNull);
+      fit.discardSession();
+      fit.sessions.add(_logged(2, [(of('Dumbbell Hammer Curl'), 3)]));
+      _oneByOne(curls);
+      expect(fit.partOffer, isNull, reason: 'it had its own exercise this week');
+    });
+
+    testWidgets('it stands beside the weight hint while the exercise can still be swapped', (tester) async {
+      tester.view
+        ..physicalSize = const Size(393, 852)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      fit.sessions.add(_logged(9, [for (final id in _flat) (id, 3)]));
+      await tester.pumpWidget(const GymManeApp());
+      _oneByOne(_flat);
+      fit.endCountdown();
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      final at = fit.session!.currentIndex;
+      expect(WeightHintCard.shows(at), isTrue);
+      expect(PartHint.early, isTrue);
+      expect(find.text(_line!), findsOneWidget);
+      expect(tester.getRect(find.text(_line!)).bottom, lessThan(700), reason: 'seen without scrolling');
+      expect(tester.takeException(), isNull);
+      fit.discardSession();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 30));
     });
   });
 

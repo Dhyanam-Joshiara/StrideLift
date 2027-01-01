@@ -7770,6 +7770,7 @@
   "@machineLine": {"placeholders": {"name": {"type": "String"}}},
   "machineChange": "Change",
   "machineAnother": "Another machine today?",
+  "machineAnotherHint": "Save it once. Your usual weights stay as they are.",
   "machineNotNow": "Same machine",
   "machineRecords": "Other machines",
   "machineRecordsHint": "Your records and graphs above are from: {name}.",

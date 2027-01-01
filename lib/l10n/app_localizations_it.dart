@@ -22920,6 +22920,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get machineAnother => 'Another machine today?';
 
   @override
+  String get machineAnotherHint => 'Save it once. Your usual weights stay as they are.';
+
+  @override
   String get machineNotNow => 'Same machine';
 
   @override

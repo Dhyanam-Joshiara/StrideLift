@@ -38606,6 +38606,12 @@ abstract class AppLocalizations {
   /// **'Another machine today?'**
   String get machineAnother;
 
+  /// No description provided for @machineAnotherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save it once. Your usual weights stay as they are.'**
+  String get machineAnotherHint;
+
   /// No description provided for @machineNotNow.
   ///
   /// In en, this message translates to:

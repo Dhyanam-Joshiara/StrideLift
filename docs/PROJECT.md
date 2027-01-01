@@ -76,6 +76,9 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 - **Chat.** The frame of the app already makes room for the keyboard, and the chat page did it a second time. The page became too short, so "Send" lay outside of it and could not be tapped. No test had opened the keyboard there; now one does, for the chat, the group chat and the form for joining.
 - **White pictures.** A photo in the feed is a JPEG, which has no see-through parts, so they became white. The ground is now chosen by the colour of the words.
 
+- **Another machine.** A reverse fly machine with fewer pulleys needed 12 kg instead of 22.5. The question "Another machine today?" stayed away, because only the heaviest set was compared, and the sets still to come held the usual 31.5 kg. Those sets did not follow either.
+- **Same part of a muscle, checked on request.** It worked, but with exercises done before it was folded behind "+1" until the first set, too late to swap. Three curls gave no tip.
+
 **Asked for by the owner:** share the workout picture to the feed from its own page. The button "My feed" is in the shared row of share buttons, so medals, streak, recap and reports have it too. It shows only for people who joined Friends. The post starts without the numbers of the workout, because the picture already says them; one tap adds them.
 
 ## Version 1.15.1: published 31 December 2026, files checked

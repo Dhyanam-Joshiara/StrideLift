@@ -5,6 +5,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/muscle_parts.dart';
+import '../models/next_set_advice.dart' show AdviceKind;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -141,9 +142,10 @@ void _showPartSheet(BuildContext context, PartAsk ask, PartOffer offer) => showA
     );
 
 class PartHint extends StatelessWidget {
-  const PartHint({super.key, this.adding = false, this.slim = false, this.lines = 6, this.flat = false, this.padding = EdgeInsets.zero, this.onTaken});
+  const PartHint({super.key, this.adding = false, this.slim = false, this.lines = 6, this.flat = false, this.padding = EdgeInsets.zero, this.onTaken, this.beside = false});
 
   final bool adding;
+  final bool beside;
   final int lines;
   final bool slim;
   final bool flat;
@@ -155,7 +157,7 @@ class PartHint extends StatelessWidget {
         listenable: fit,
         builder: (context, _) {
           final ask = adding ? _whenAdding : _inSession;
-          final offer = !adding && _weightSpeaks ? null : ask.offer();
+          final offer = !adding && !beside && _weightSpeaks ? null : ask.offer();
           final box = offer == null
               ? const SizedBox(width: double.infinity)
               : Padding(
@@ -171,6 +173,14 @@ class PartHint extends StatelessWidget {
       );
 
   static bool get offers => !_weightSpeaks && fit.partOffer != null;
+
+  static bool get early {
+    if (!_weightSpeaks) return false;
+    final s = fit.session!;
+    if (fit.hintFor(s.currentIndex.clamp(0, s.exercises.length - 1))?.kind == AdviceKind.pain) return false;
+    final offer = fit.partOffer;
+    return offer?.repeat != null && offer!.swapAt != null;
+  }
 
   static bool get _weightSpeaks {
     final s = fit.session;

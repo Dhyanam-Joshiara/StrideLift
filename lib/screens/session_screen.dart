@@ -267,7 +267,7 @@ class SessionScreen extends StatelessWidget {
         (s.deload || restNote(s) != null ? 76 : 0);
     final begun = ex.sets.any((x) => x.done);
     final below = (tiny || room < 560) && begun && fit.hintFor(at)?.kind != AdviceKind.pain;
-    final fits = ((room - track - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
+    final fits = ((room - track - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (room >= 640 && PartHint.early ? 56 : 0) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
     final hints = locked || asking
         ? null
         : WorkoutHints(

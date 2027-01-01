@@ -4514,3 +4514,4 @@ pickGymCardio
 pickGymCardioHint
 cardioPickHint
 shareFeed
+machineAnotherHint

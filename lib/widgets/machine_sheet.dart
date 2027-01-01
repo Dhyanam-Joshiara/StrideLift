@@ -529,8 +529,15 @@ class MachineLines extends StatelessWidget {
                     constraints: const BoxConstraints(minHeight: 44),
                     child: Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: Text(t.machineAnother,
-                          style: AppTheme.f(14, weight: FontWeight.w700, color: gc.accent, height: 1.3)),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(t.machineAnother, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.accent, height: 1.3)),
+                          const SizedBox(height: 2),
+                          Text(t.machineAnotherHint,
+                              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                        ]),
+                      ),
                     ),
                   ),
                 ),

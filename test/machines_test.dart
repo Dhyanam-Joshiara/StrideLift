@@ -143,6 +143,48 @@ void main() {
     expect(fit.summaryPrs, 0);
   });
 
+  test('fewer pulleys today: a much lighter first set asks too, and the next sets follow it', () {
+    fit.sessions.add(did(3, [22.5, 31.5, 31.5]));
+    start();
+    expect(weights(), [22.5, 31.5, 31.5]);
+    expect(fit.offersMachine(0), isFalse);
+    fit.setSessionWeight(0, 0, 20);
+    expect(fit.offersMachine(0), isFalse, reason: 'a little lighter is a normal day');
+    fit.setSessionWeight(0, 0, 12);
+    expect(fit.offersMachine(0), isTrue);
+    fit.tapSet(0, 0);
+    expect(weights(), [12, 31.5, 31.5]);
+    final m = fit.addMachine('Machine 1', equipment: 'Cable');
+    fit.setSessionMachine(0, m, keep: true);
+    expect(weights(), [12, 12, 12]);
+    expect(fit.offersMachine(0), isFalse);
+    fit.setSessionWeight(0, 1, 14);
+    for (var i = 1; i < 3; i++) {
+      fit.tapSet(0, i);
+    }
+    fit.finishSession();
+    fit.saveAndExit();
+
+    start();
+    expect(weights(), [12, 14, 14], reason: 'last used machine, with its own weights');
+    fit.tapSet(0, 0);
+    fit.setSessionMachine(0, '');
+    expect(weights(), [12, 31.5, 31.5], reason: 'the usual machine kept its own, a done set is never changed');
+  });
+
+  test('a lighter week, pain or a pyramid is not another machine', () {
+    fit.sessions.add(did(3, [10, 20, 30]));
+    start();
+    fit.setSessionWeight(0, 2, 10);
+    expect(fit.offersMachine(0), isFalse, reason: 'inside the usual range');
+    fit.setSessionWeight(0, 0, 5);
+    expect(fit.offersMachine(0), isTrue);
+    fit.session!.deload = true;
+    expect(fit.offersMachine(0), isFalse);
+    fit.setSessionWeight(0, 2, 60);
+    expect(fit.offersMachine(0), isTrue, reason: 'much heavier still asks');
+  });
+
   test('an exercise done before is not a first time only because the machine is new', () {
     fit.sessions.add(did(3, [13.75, 13.75]));
     start();

@@ -406,6 +406,8 @@ Map<MusclePart, List<String>> mainHits(Iterable<PartWork> work) {
   return out;
 }
 
+const _worthNaming = {MusclePart.bicepsSide, MusclePart.hipSide, MusclePart.calfDeep};
+
 List<PartRepeat> partRepeats(
   List<PartWork> today, {
   Map<MusclePart, double> week = const {},
@@ -424,9 +426,14 @@ List<PartRepeat> partRepeats(
     final found = <({MusclePart part, PartNeed need, int rank})>[];
     final two = ids.length < kPartRepeats;
     for (final p in part.group.parts) {
-      if (!(p.needed || two && p == MusclePart.chestLower) || p == part || (otherDay?.call(p) ?? false)) continue;
+      if (p == part || (otherDay?.call(p) ?? false)) continue;
       final own = p.muscle == part.muscle;
       final sets = now[p] ?? 0;
+      if (!p.needed && !(two && p == MusclePart.chestLower)) {
+        if (two || !own || !_worthNaming.contains(p) || mains.contains(p) || mainLately.contains(p)) continue;
+        found.add((part: p, need: sets > 0 ? PartNeed.helped : PartNeed.none, rank: 3));
+        continue;
+      }
       if (two) {
         if (own && sets == 0 && !mainLately.contains(p)) found.add((part: p, need: PartNeed.none, rank: p.needed ? 0 : 1));
       } else if (sets < kPartDone) {

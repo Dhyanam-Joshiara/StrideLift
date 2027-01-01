@@ -6,6 +6,8 @@
 2. **Straight to your feed.** Tap "Share" on a workout picture, a medal, your streak, a recap or a report, then "My feed".
 3. **Pictures without a background are readable.** White words on a see-through picture ended up on white. They now get a dark ground, black words a light one, and the empty space around is cut off.
 4. **Tall photos are shown whole** in the feed, no longer cut at the top and bottom.
+5. **Another machine today?** The app now asks when a machine needs much less weight too, not only when it needs more. Your next sets then follow the new weight, and your usual weights stay as they are. [How it works](MACHINES.md)
+6. **Same part again?** The tip for a part of a muscle you left out now comes before the first set, while you can still swap. Three curls name the side of the upper arm too. [How it works](MUSCLE_PARTS.md)
 
 ## 1.15.1
 
