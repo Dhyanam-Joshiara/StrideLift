@@ -1555,8 +1555,8 @@ const List<Exercise> kExercises = [
   Exercise(
     id: 'eight-limb-pose',
     name: 'Eight-Limb Pose',
-    primary: 'triceps',
-    secondary: ['chest', 'shoulders', 'abdomen'],
+    primary: 'chest',
+    secondary: ['triceps', 'shoulders', 'abdomen'],
     equipment: 'Bodyweight',
     difficulty: 'Beginner',
     art: 'eight-limb-pose',
@@ -1589,8 +1589,8 @@ const List<Exercise> kExercises = [
   Exercise(
     id: 'downward-dog',
     name: 'Downward-Facing Dog',
-    primary: 'hamstrings',
-    secondary: ['shoulders', 'calves', 'back'],
+    primary: 'shoulders',
+    secondary: ['hamstrings', 'calves', 'back'],
     equipment: 'Bodyweight',
     difficulty: 'Beginner',
     art: 'downward-dog',

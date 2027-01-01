@@ -76,7 +76,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 - **Breathing** had four rhythms inside Recovery. Now it is a page with 13, see [BREATHING.md](BREATHING.md). The shamanic one is short and gentle on purpose: the real sessions last hours and need a trained person, and fast breathing is dangerous with some illnesses.
 - **Yoga** could only be logged. Now there are seven guided flows and twelve new poses, see [YOGA.md](YOGA.md). No yoga teacher has checked the flows yet.
 
-**Speed.** Measured with two years of data (416 workouts, 730 nights), once with 1.15.2 and once with this version, twice each, in the test program on a computer. That is much slower than the finished app on a phone, so only the comparison counts. Milliseconds:
+**Speed.** Measured with two years of data (418 workouts, 104 runs, 730 nights), once with 1.15.2 and once with this version, twice each, in the test program on a computer. That is much slower than the finished app on a phone, so only the comparison counts. Milliseconds:
 
 | Page | Open, before | Open, now | After a change, before | After a change, now |
 |---|---|---|---|---|

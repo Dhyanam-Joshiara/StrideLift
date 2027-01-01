@@ -1,11 +1,12 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show SynchronousFuture;
+import 'package:flutter/foundation.dart' show SynchronousFuture, ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/exercise_catalog.dart' show kSportIcons;
+import '../models/yoga.dart' show kHeldPoses;
 import '../theme/app_colors.dart';
 import 'line_art.dart';
 import 'muscle_target_card.dart' show helperColor, mainWorkColor;
@@ -61,7 +62,8 @@ Future<ExerciseArtData> loadExerciseArt(String slug) {
   return _pending.putIfAbsent(slug, () async {
     try {
       if (!slug.contains('@')) throw StateError('no drawing');
-      final data = ExerciseArtData(LineArt.parse(await rootBundle.load('assets/lines/${slug.replaceFirst('@', '.')}.bin')));
+      final data = ExerciseArtData(LineArt.parse(await rootBundle.load('assets/lines/${slug.replaceFirst('@', '.')}.bin'))
+        ..held = kHeldPoses.contains(slug.split('@').first));
       _cache[slug] = data;
       if (_cache.length > _cacheLimit) _cache.remove(_cache.keys.first);
       return data;
@@ -102,7 +104,10 @@ class ExerciseArt extends StatefulWidget {
     this.loops,
     this.icon,
     this.ink,
+    this.drive,
   });
+
+  final ValueListenable<double>? drive;
 
   final Color? ink;
   final String slug;
@@ -191,8 +196,7 @@ class _ExerciseArtState extends State<ExerciseArt> with SingleTickerProviderStat
       child = _fallback(gc, widget.height);
     } else if (art == null) {
       child = Shimmer(radius: widget.radius);
-    } else if (widget.live && _c != null) {
-      final c = _c!;
+    } else if (widget.drive ?? (widget.live ? _c : null) case final c?) {
       child = RepaintBoundary(
         child: CustomPaint(
           painter: _ArtPainter(art, widget.ink ?? gc.text, _work(context), _help(context), c, strength: _strength),
@@ -245,7 +249,7 @@ class _ArtPainter extends CustomPainter {
   final Color work;
   final Color help;
   final double strength;
-  final Animation<double>? anim;
+  final ValueListenable<double>? anim;
 
   @override
   void paint(Canvas canvas, Size size) {

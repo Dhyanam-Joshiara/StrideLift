@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -101,12 +102,12 @@ String? _side(YogaStep s) => switch (s.side) { 1 => t.mobSideOne, 2 => t.mobSide
 int _minutes(int sec) => math.max(1, (sec / 60).round());
 
 class _PoseArt extends StatelessWidget {
-  const _PoseArt(this.pose, {this.height = 46, this.flip = false, this.big = false});
+  const _PoseArt(this.pose, {this.height = 46, this.flip = false, this.drive});
 
   final String pose;
   final double height;
   final bool flip;
-  final bool big;
+  final ValueListenable<double>? drive;
 
   @override
   Widget build(BuildContext context) {
@@ -116,8 +117,8 @@ class _PoseArt extends StatelessWidget {
       height: height,
       radius: 12,
       bordered: false,
-      live: big && pose == 'cat-cow-stretch' && !MediaQuery.disableAnimationsOf(context),
-      ink: big ? Colors.white : null,
+      drive: drive ?? AlwaysStoppedAnimation(yogaMoment(pose, kYogaEnterMs)),
+      ink: drive == null ? null : Colors.white,
     );
     return ExcludeSemantics(child: flip ? Transform.flip(flipX: true, child: art) : art);
   }
@@ -269,6 +270,7 @@ class _YogaPlayerState extends State<YogaPlayer> with SingleTickerProviderStateM
   late final int _total = _steps.fold(0, (n, s) => n + s.seconds);
   late final Ticker _ticker = createTicker(_tick);
   final _into = ValueNotifier(0);
+  final _moment = ValueNotifier(0.0);
   final _sound = BreathSound();
   Duration _last = Duration.zero;
   int _at = 0;
@@ -296,6 +298,7 @@ class _YogaPlayerState extends State<YogaPlayer> with SingleTickerProviderStateM
     _ticker.dispose();
     _sound.dispose();
     _into.dispose();
+    _moment.dispose();
     if (fit.yogaVoice && !_finished) unawaited(VoiceCoach.stop());
     unawaited(ScreenAwake.keepOn(fit.session != null && fit.keepScreenOn));
     super.dispose();
@@ -318,6 +321,7 @@ class _YogaPlayerState extends State<YogaPlayer> with SingleTickerProviderStateM
     final now = _into.value + ms;
     if (now >= _step.seconds * 1000) return _jump(1);
     _into.value = now;
+    _moment.value = _momentAt(now);
     final breath = yogaBreathAt(_step, now);
     if (breath == _breath) return;
     final first = _breath == null;
@@ -327,10 +331,13 @@ class _YogaPlayerState extends State<YogaPlayer> with SingleTickerProviderStateM
     unawaited(_sound.say(breath == YogaBreath.inhale ? BreathMove.inhale : BreathMove.exhale));
   }
 
+  double _momentAt(int ms) => yogaMoment(_step.pose, MediaQuery.disableAnimationsOf(context) ? kYogaEnterMs : ms);
+
   void _jump(int by) {
     if (_at + by >= _steps.length) return _end();
     setState(() => _at = math.max(0, _at + by));
     _into.value = 0;
+    _moment.value = _momentAt(0);
     _enter();
   }
 
@@ -395,7 +402,7 @@ class _YogaPlayerState extends State<YogaPlayer> with SingleTickerProviderStateM
             child: Center(
               key: ValueKey(_at),
               child: _PoseArt(s.pose,
-                  height: math.max(0, math.min(box.maxHeight, 420)), big: true, flip: s.side == 2 && kYogaFlips.contains(s.pose)),
+                  height: math.max(0, math.min(box.maxHeight, 420)), drive: _moment, flip: s.side == 2 && kYogaFlips.contains(s.pose)),
             ),
           ),
         ),
@@ -408,7 +415,7 @@ class _YogaPlayerState extends State<YogaPlayer> with SingleTickerProviderStateM
         excludeSemantics: true,
         child: Column(children: [
           FitTitle(poseName(s.pose),
-              lines: 2, least: 0.7, style: AppTheme.f(28, weight: FontWeight.w800, color: Colors.white, height: 1.15)),
+              lines: 2, least: 0.7, align: TextAlign.center, style: AppTheme.f(28, weight: FontWeight.w800, color: Colors.white, height: 1.15)),
           if (side != null) ...[
             const SizedBox(height: 4),
             Text(side, style: AppTheme.f(16, weight: FontWeight.w700, color: kBib)),

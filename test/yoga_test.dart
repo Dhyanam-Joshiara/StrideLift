@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
@@ -86,6 +87,21 @@ void main() {
     const s = YogaStep('childs-pose', 30);
     expect([for (final sec in [0, 3, 4, 9, 10, 14]) yogaBreathAt(s, sec * 1000)],
         [YogaBreath.inhale, YogaBreath.inhale, YogaBreath.exhale, YogaBreath.exhale, YogaBreath.inhale, YogaBreath.exhale]);
+  });
+
+  test('the picture moves into the pose and stays there, cat and cow follow the breath', () async {
+    for (final f in kYogaFlows) {
+      for (final pose in f.poses) {
+        final art = LineArt.parse(await rootBundle.load('assets/lines/${fit.exerciseById(kYogaPoses[pose]!)!.art}.m.bin'));
+        for (final ms in pose == 'cat-cow-stretch' ? [kYogaInSec * 1000] : [kYogaEnterMs, 9000, 170000]) {
+          final now = art.at(yogaMoment(pose, ms));
+          expect((now.frame, now.arrow), (art.frames.length - 1, 0), reason: '$pose at $ms');
+        }
+      }
+    }
+    expect(yogaMoment('cat-cow-stretch', 0), 0);
+    expect(yogaMoment('cat-cow-stretch', 4000), 0.5);
+    expect(yogaMoment('cat-cow-stretch', 9999), closeTo(1, 0.001));
   });
 
   test('in pregnancy no flow lies on the belly or flat on the back', () {

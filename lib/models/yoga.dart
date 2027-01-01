@@ -40,7 +40,7 @@ const kYogaPoses = <String, String>{
   'raised-arms-pose': 'raised-arms-pose',
   'standing-forward-fold': 'standing-forward-fold',
   'low-lunge-pose': 'low-lunge-pose',
-  'high-plank': 'push-up',
+  'high-plank': 'I4hDWkc',
   'eight-limb-pose': 'eight-limb-pose',
   'cobra-pose': 'cobra-pose',
   'downward-dog': 'downward-dog',
@@ -54,6 +54,21 @@ const kYogaPoses = <String, String>{
   'butterfly-stretch': 'butterfly-stretch',
   'seated-forward-fold-stretch': 'seated-forward-fold-stretch',
   'glute-bridge': 'glute-bridge',
+};
+
+const kHeldPoses = {
+  'prayer-pose',
+  'raised-arms-pose',
+  'standing-forward-fold',
+  'low-lunge-pose',
+  'eight-limb-pose',
+  'cobra-pose',
+  'downward-dog',
+  'warrior-two',
+  'triangle-pose',
+  'tree-pose',
+  'chair-pose',
+  'corpse-pose',
 };
 
 const kYogaFlips = {'warrior-two', 'triangle-pose', 'tree-pose'};
@@ -154,3 +169,16 @@ YogaBreath yogaBreathAt(YogaStep step, int msInto) => step.breath != YogaBreath.
     : (msInto ~/ 1000) % (kYogaInSec + kYogaOutSec) < kYogaInSec
         ? YogaBreath.inhale
         : YogaBreath.exhale;
+
+const kYogaEnterMs = 1800;
+const _begin = 0.11, _reached = 0.55;
+
+double yogaMoment(String pose, int msInto) {
+  if (pose == 'high-plank') return _reached;
+  if (pose == 'cat-cow-stretch' && msInto != kYogaEnterMs) {
+    const all = (kYogaInSec + kYogaOutSec) * 1000, inhale = kYogaInSec * 1000;
+    final ms = msInto % all;
+    return ms < inhale ? ms / inhale * 0.5 : 0.5 + (ms - inhale) / (all - inhale) * 0.5;
+  }
+  return msInto >= kYogaEnterMs ? _reached : _begin + (_reached - _begin) * msInto / kYogaEnterMs;
+}
