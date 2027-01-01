@@ -122,16 +122,22 @@ mixin StatsState on MachineState, FitCore, SorenessState, SplitState, ToolsState
   int get statsYear => todayDate().year;
 
   List<int> get sessionsByMonth {
-    final out = List.filled(12, 0);
-    for (final s in sessions) {
-      if (s.dayKey.year == statsYear) out[s.dayKey.month - 1]++;
-    }
-    return out;
+    final year = statsYear;
+    return _remember('sessionsByMonth', () {
+      final out = List.filled(12, 0);
+      for (final s in sessions) {
+        final day = s.dayKey;
+        if (day.year == year) out[day.month - 1]++;
+      }
+      return out;
+    }, year);
   }
 
-  double get volumeThisYearKg => sessions
-      .where((s) => s.dayKey.year == statsYear)
-      .fold(0.0, (a, s) => a + s.volume);
+  double get volumeThisYearKg {
+    final year = statsYear;
+    return _remember('volumeThisYear',
+        () => sessions.where((s) => s.dayKey.year == year).fold(0.0, (a, s) => a + s.volume), year);
+  }
 
   int get sessionsThisYear => sessionsByMonth.fold(0, (a, b) => a + b);
 
@@ -1799,7 +1805,9 @@ mixin StatsState on MachineState, FitCore, SorenessState, SplitState, ToolsState
     ('Kyd9Rz5', 0.45, ['Kyd9Rz5', 'kTbSH9h']),
   ];
 
-  DateTime get recapMonth {
+  DateTime get recapMonth => _remember('recapMonth', _recapMonth, todayDate());
+
+  DateTime _recapMonth() {
     final now = todayDate();
     final last = DateTime(now.year, now.month - 1);
     final early = now.day <= 7 && sessions.any((s) => s.dayKey.year == last.year && s.dayKey.month == last.month);
@@ -2474,7 +2482,10 @@ mixin StatsState on MachineState, FitCore, SorenessState, SplitState, ToolsState
 
   bool get legsBusy => false;
 
-  ({String title, String subtitle, List<String> muscles}) get suggestedFocus {
+  ({String title, String subtitle, List<String> muscles}) get suggestedFocus =>
+      _remember('suggestedFocus', _suggestedFocus, (todayDate(), DateTime.now().hour, t, todaySplit));
+
+  ({String title, String subtitle, List<String> muscles}) _suggestedFocus() {
     final split = todaySplit;
     if (split != null && split.muscles.isNotEmpty) {
       return (

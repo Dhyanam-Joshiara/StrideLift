@@ -281,7 +281,10 @@ mixin CareState on EnergyPlanState, WellnessState {
     return weeks;
   }
 
-  List<Insight> get insights {
+  List<Insight> get insights => _remember('careInsights', _insights,
+      (todayDate(), foodLog.length, foodLog.lastOrNull, waterLog.length, sleepLog.length, moods.length, showEnergy, dismissedInsights.length));
+
+  List<Insight> _insights() {
     final today = todayDate();
     final kidney = planSafety?.has(HealthFact.kidney) ?? false;
     return buildInsights(

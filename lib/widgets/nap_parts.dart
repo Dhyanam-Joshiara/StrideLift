@@ -179,8 +179,7 @@ class _DayNapsState extends State<DayNaps> {
 
 List<SleepEntry> sleepsBeside(DateTime day, SleepEntry? except) {
   final main = except ?? fit.sleepOn(day);
-  final key = DateTime(day.year, day.month, day.day);
-  return [for (final e in fit.allSleeps) if (e.day == key && e.id != main?.id) e]..sort((a, b) => a.wake.compareTo(b.wake));
+  return [for (final e in fit.sleepsOfDay(day)) if (e.id != main?.id) e]..sort((a, b) => a.wake.compareTo(b.wake));
 }
 
 class SleepTimeBox extends StatelessWidget {

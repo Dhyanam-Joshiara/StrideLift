@@ -78,6 +78,7 @@ import '../models/vrat_foods.dart';
 import '../models/day_sleep.dart';
 import '../models/wellness.dart';
 import '../models/usual_workout.dart';
+import '../models/watched_list.dart';
 import '../models/workout.dart';
 import '../services/guide.dart';
 import '../services/progress_reports.dart';

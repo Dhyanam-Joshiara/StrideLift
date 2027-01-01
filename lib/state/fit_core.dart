@@ -88,7 +88,7 @@ abstract class FitCore extends ChangeNotifier {
   String rotationNextId = '';
   DateTime? rotationRestDay;
   final Map<String, List<String>> planMoves = {};
-  final List<Exercise> customExercises = [];
+  final customExercises = WatchedList<Exercise>();
 
   final _detailedMuscles = _DetailedMuscles();
   int _detailedLabelSeq = 0;

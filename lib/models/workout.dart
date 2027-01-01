@@ -233,7 +233,16 @@ class LoggedSession {
   FlowPartDone? warm, cool;
 
   DateTime get day => date.subtract(Duration(seconds: durationSec));
-  DateTime get dayKey => dayOf(day);
+  DateTime get dayKey {
+    final from = (date, durationSec, dayCutoffHour);
+    final was = _dayKey;
+    if (was != null && was.$1 == from) return was.$2;
+    final key = dayOf(day);
+    _dayKey = (from, key);
+    return key;
+  }
+
+  ((DateTime, int, int), DateTime)? _dayKey;
   double get volume => exercises.fold(0.0, (s, e) => s + (e..on ??= date).volume);
   int get setCount => exercises.fold(0, (s, e) => s + e.workingSets.length);
   int get shownSetCount {

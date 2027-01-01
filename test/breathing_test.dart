@@ -195,5 +195,6 @@ void main() {
     expect(find.textContaining('0:0'), findsNothing, reason: 'the whole time is shown');
     expect(fit.recovery.single.holds, [12, 12, 12]);
     await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 30));
   });
 }
