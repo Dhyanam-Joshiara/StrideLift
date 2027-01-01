@@ -1,6 +1,15 @@
 part of 'fit_state.dart';
 
 mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, LifestyleState, NutritionState, EnergyPlanState, TrainingState, WorkoutState, BarCountState {
+  BreathCue? breathCueOf(Exercise e) =>
+      breathCue(e, kind: kindOf(e), timed: isTimed(e.id), steps: activeExerciseSteps(e));
+
+  bool get strongBreathing =>
+      !knownUnderAge &&
+      !expecting &&
+      !(planSafety?.has(HealthFact.heart) ?? false) &&
+      !(planSafety?.has(HealthFact.pressure) ?? false);
+
   int _liftsIn(Iterable<String> ids) => ids.where(countsForMuscles).length;
 
   List<PastLift> _pastOf(String id) {

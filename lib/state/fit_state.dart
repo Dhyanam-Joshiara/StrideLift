@@ -15,6 +15,7 @@ import '../catalog/exercise_catalog.dart';
 import '../catalog/movements.dart';
 import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
+import '../models/breathing.dart';
 import '../models/evening.dart';
 import '../models/fast_day.dart';
 import '../models/exercise.dart';

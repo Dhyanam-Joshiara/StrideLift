@@ -14076,6 +14076,305 @@ class AppLocalizationsFa extends AppLocalizations {
   String get breathRetention => 'حبس نفس';
 
   @override
+  String get brTitle => 'Breathing';
+
+  @override
+  String get brTraining => 'For your workout';
+
+  @override
+  String get brTrainingSub => 'Short ones, before, between and after your sets.';
+
+  @override
+  String get brCalm => 'To calm down';
+
+  @override
+  String get brCalmSub => 'Slow breathing with a long breath out.';
+
+  @override
+  String get brMind => 'Mindfulness';
+
+  @override
+  String get brMindSub => 'Sit still, close your eyes and follow the breath.';
+
+  @override
+  String get brHidden =>
+      'Strong breathing is not shown here because of an answer you gave about your health.';
+
+  @override
+  String get brFoot =>
+      'Breathe gently and without strain. Feeling dizzy? Stop and breathe as usual. This is no medical treatment.';
+
+  @override
+  String get brLearn => 'How to breathe while training';
+
+  @override
+  String get brLearnSub => 'Lifting, running and cooling down';
+
+  @override
+  String get brLearn1 => 'Breathe out on the hard part';
+
+  @override
+  String get brLearn1Body => 'Push, pull or stand up: breathe out. On the way back: breathe in.';
+
+  @override
+  String get brLearn2 => 'Do not hold your breath';
+
+  @override
+  String get brLearn2Body =>
+      'Holding it makes your blood pressure jump and can make you dizzy. Count your reps in a whisper, then you breathe by itself.';
+
+  @override
+  String get brLearn3 => 'Very heavy sets';
+
+  @override
+  String get brLearn3Body =>
+      'Breathe in, tighten your belly, lift, and let the air out past the hardest point. With a heart problem or high blood pressure, stay lighter and keep the air flowing.';
+
+  @override
+  String get brLearn4 => 'Running';
+
+  @override
+  String get brLearn4Body =>
+      'Find a rhythm with your steps, for example three steps in and two steps out. If you can say a short sentence, the pace is easy.';
+
+  @override
+  String get brLearn5 => 'Between and after';
+
+  @override
+  String get brLearn5Body => 'Let the breath out last longer than the breath in. It helps you come down.';
+
+  @override
+  String get brFocus => 'Focus before a set';
+
+  @override
+  String get brFocusWhy => 'One calm minute, then lift';
+
+  @override
+  String get brFocusHow =>
+      'Stand or sit tall.\nIn through the nose for 4, hold for 2, out for 4.\nThink of your first rep, then go.';
+
+  @override
+  String get brBetween => 'Between sets';
+
+  @override
+  String get brBetweenWhy => 'Get your breath back sooner';
+
+  @override
+  String get brBetweenHow =>
+      'Hands on your hips or knees.\nIn through the nose for 3, out through the mouth for 5.\nStart the next set when talking is easy again.';
+
+  @override
+  String get brAfter => 'After the workout';
+
+  @override
+  String get brAfterWhy => 'Slow down and switch off';
+
+  @override
+  String get brAfterHow =>
+      'Lie down or sit against a wall.\nIn for 4, out for 6. Let your shoulders drop each time.';
+
+  @override
+  String get brSigh => 'Long sigh';
+
+  @override
+  String get brSighWhy => 'Helped mood most in a study';
+
+  @override
+  String get brSighHow =>
+      'Breathe in through the nose.\nTake one more small sip of air on top.\nThen let it all out slowly through the mouth.';
+
+  @override
+  String get brEvenWhy => '5 in, 5 out, six breaths a minute';
+
+  @override
+  String get brEvenHow => 'In through the nose for 5, out for 5.\nSoft and quiet, like a slow wave.';
+
+  @override
+  String get brBoxWhy => '4 in, 4 hold, 4 out, 4 rest';
+
+  @override
+  String get brBoxHow =>
+      'In for 4, hold for 4, out for 4, rest for 4.\nIf holding feels hard, choose Even instead.';
+
+  @override
+  String get brRelaxWhy => '4 in, 7 hold, 8 out, good before sleep';
+
+  @override
+  String get brRelaxHow =>
+      'In through the nose for 4, hold for 7, out through the mouth for 8.\nFour rounds are enough at the start.';
+
+  @override
+  String get brWatch => 'Just watch';
+
+  @override
+  String get brWatchWhy => 'Mindfulness: notice the breath, change nothing';
+
+  @override
+  String get brWatchHow =>
+      'Sit comfortably and close your eyes.\nDo not change your breath, only notice it.\nYour mind will wander. That is normal. Come back to the next breath.\nA soft tone marks each minute.';
+
+  @override
+  String get brWatchLines =>
+      'Feel the air at your nose\nNotice your belly rise and fall\nThoughts may come and go\nFeel where your body touches the ground\nCome back to this breath\nNothing to do, nothing to change';
+
+  @override
+  String get brNostril => 'Alternate nostrils';
+
+  @override
+  String get brNostrilWhy => 'Nadi Shodhana, calm and balanced';
+
+  @override
+  String get brNostrilHow =>
+      'Close the right nostril with your thumb and breathe in on the left.\nClose the left with your ring finger and breathe out on the right.\nIn on the right, out on the left, and again.\nA blocked nose? Choose another one today.';
+
+  @override
+  String get brBee => 'Humming bee';
+
+  @override
+  String get brBeeWhy => 'Bhramari, a long hum on the way out';
+
+  @override
+  String get brBeeHow =>
+      'In through the nose.\nLips closed, hum softly until the air is gone.\nFeel the hum in your face and chest.';
+
+  @override
+  String get brOcean => 'Ocean breath';
+
+  @override
+  String get brOceanWhy => 'Ujjayi, the breath of yoga';
+
+  @override
+  String get brOceanHow =>
+      'Tighten the back of your throat a little, as if you fog up a mirror with your mouth closed.\nIn for 5, out for 7, with a soft sound like the sea.';
+
+  @override
+  String get brRetention => 'Deep breaths and pause';
+
+  @override
+  String get brRetentionWhy => 'Three rounds, strong';
+
+  @override
+  String brRetentionHow(int breaths, int rounds) {
+    return '$breaths deep breaths, then breathe out and wait with empty lungs.\nTap as soon as you want air. This is no contest.\nBreathe in and hold for 15 seconds. $rounds rounds, then two calm minutes.';
+  }
+
+  @override
+  String get brDrum => 'Shamanic rhythm';
+
+  @override
+  String get brDrumWhy => 'Connected breathing with a drum, strong';
+
+  @override
+  String get brDrumHow =>
+      'Lie down, eyes closed.\nIn and out through the mouth without a pause, like a wheel, to the beat of the drum.\nTingling, warmth, pictures or strong feelings can come up. Let them pass.\nTwo calm minutes follow by themselves.\nFull shamanic or holotropic sessions last one to three hours and need a trained person beside you. This is a short, gentle version.';
+
+  @override
+  String get brSip => 'A sip more';
+
+  @override
+  String get brHum => 'Hum';
+
+  @override
+  String get brInLeft => 'In, left';
+
+  @override
+  String get brOutRight => 'Out, right';
+
+  @override
+  String get brInRight => 'In, right';
+
+  @override
+  String get brOutLeft => 'Out, left';
+
+  @override
+  String brMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get brSound => 'Soft tones';
+
+  @override
+  String get brSoundDrum => 'Drum and soft tones';
+
+  @override
+  String get brSoundHint => 'So you can close your eyes';
+
+  @override
+  String get brSafeTitle => 'Read this first';
+
+  @override
+  String get brSafeBody =>
+      'Fast, deep breathing can make you dizzy or faint. Lie or sit somewhere safe. Never in water, in the bath, standing or while driving.\nDo not do it if you are pregnant or under 18, or if you have: a heart or blood vessel disease, high blood pressure, an aneurysm, a stroke, seizures or epilepsy, severe asthma, glaucoma or a retina problem, weak bones, a recent operation or injury, or a serious mental illness such as psychosis or bipolar disorder.\nYou take strong medicine or often have panic attacks? Ask a doctor first.';
+
+  @override
+  String get brSafeSure => 'None of this applies to me, and I am lying or sitting safely';
+
+  @override
+  String get brPlainHint => 'Gently, without strain';
+
+  @override
+  String get brStrongHint => 'Dizzy, afraid or unwell? Breathe as usual and stop';
+
+  @override
+  String get brSettle => 'Coming back';
+
+  @override
+  String get brSettleHint => 'Let your breath become slow again. Stay where you are';
+
+  @override
+  String get brStop => 'Stop';
+
+  @override
+  String get brDone => 'Well done';
+
+  @override
+  String get brAfterStrong => 'Stay lying for a moment, drink some water, and wait a while before you drive.';
+
+  @override
+  String get brCueTitle => 'Breathing';
+
+  @override
+  String get brCuePush => 'Breathe in as the weight comes to you, out as you push.';
+
+  @override
+  String get brCuePull => 'Breathe out as you pull, in as you let it back.';
+
+  @override
+  String get brCueLift => 'Breathe out as you lift or squeeze, in on the way back.';
+
+  @override
+  String get brCueSquat => 'Breathe in on the way down, out as you push up.';
+
+  @override
+  String get brCueHinge =>
+      'Breathe in and tighten your belly before you lift, out once the hardest part is over.';
+
+  @override
+  String get brCueCurl => 'Breathe out as you curl up or turn, in on the way back.';
+
+  @override
+  String get brCueRoll => 'Breathe in as you roll out, out as you come back.';
+
+  @override
+  String get brCueSwing => 'A short, strong breath out as your hips drive forward.';
+
+  @override
+  String get brCueHold => 'Keep breathing slowly. Do not hold your breath.';
+
+  @override
+  String get brCueCardio => 'Breathe in a steady rhythm. At an easy pace you can still talk.';
+
+  @override
+  String get brCueStretch => 'Long breaths out. Ease in a little deeper with each one.';
+
+  @override
+  String get brCueSteady => 'Breathe out on the hard part, in on the easy part.';
+
+  @override
+  String get brMenu => 'Breathing exercise';
+
+  @override
   String breathRetentionHow(int breaths, int rounds) {
     return '$breaths نفس عمیق، بعد بازدم کن و تا وقتی راحت است نگه دار. $rounds دور.';
   }

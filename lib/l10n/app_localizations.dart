@@ -24002,6 +24002,558 @@ abstract class AppLocalizations {
   /// **'Retention'**
   String get breathRetention;
 
+  /// No description provided for @brTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing'**
+  String get brTitle;
+
+  /// No description provided for @brTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'For your workout'**
+  String get brTraining;
+
+  /// No description provided for @brTrainingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Short ones, before, between and after your sets.'**
+  String get brTrainingSub;
+
+  /// No description provided for @brCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'To calm down'**
+  String get brCalm;
+
+  /// No description provided for @brCalmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow breathing with a long breath out.'**
+  String get brCalmSub;
+
+  /// No description provided for @brMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindfulness'**
+  String get brMind;
+
+  /// No description provided for @brMindSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit still, close your eyes and follow the breath.'**
+  String get brMindSub;
+
+  /// No description provided for @brHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong breathing is not shown here because of an answer you gave about your health.'**
+  String get brHidden;
+
+  /// No description provided for @brFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe gently and without strain. Feeling dizzy? Stop and breathe as usual. This is no medical treatment.'**
+  String get brFoot;
+
+  /// No description provided for @brLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'How to breathe while training'**
+  String get brLearn;
+
+  /// No description provided for @brLearnSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifting, running and cooling down'**
+  String get brLearnSub;
+
+  /// No description provided for @brLearn1.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out on the hard part'**
+  String get brLearn1;
+
+  /// No description provided for @brLearn1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, pull or stand up: breathe out. On the way back: breathe in.'**
+  String get brLearn1Body;
+
+  /// No description provided for @brLearn2.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not hold your breath'**
+  String get brLearn2;
+
+  /// No description provided for @brLearn2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Holding it makes your blood pressure jump and can make you dizzy. Count your reps in a whisper, then you breathe by itself.'**
+  String get brLearn2Body;
+
+  /// No description provided for @brLearn3.
+  ///
+  /// In en, this message translates to:
+  /// **'Very heavy sets'**
+  String get brLearn3;
+
+  /// No description provided for @brLearn3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in, tighten your belly, lift, and let the air out past the hardest point. With a heart problem or high blood pressure, stay lighter and keep the air flowing.'**
+  String get brLearn3Body;
+
+  /// No description provided for @brLearn4.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get brLearn4;
+
+  /// No description provided for @brLearn4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a rhythm with your steps, for example three steps in and two steps out. If you can say a short sentence, the pace is easy.'**
+  String get brLearn4Body;
+
+  /// No description provided for @brLearn5.
+  ///
+  /// In en, this message translates to:
+  /// **'Between and after'**
+  String get brLearn5;
+
+  /// No description provided for @brLearn5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the breath out last longer than the breath in. It helps you come down.'**
+  String get brLearn5Body;
+
+  /// No description provided for @brFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus before a set'**
+  String get brFocus;
+
+  /// No description provided for @brFocusWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'One calm minute, then lift'**
+  String get brFocusWhy;
+
+  /// No description provided for @brFocusHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand or sit tall.\nIn through the nose for 4, hold for 2, out for 4.\nThink of your first rep, then go.'**
+  String get brFocusHow;
+
+  /// No description provided for @brBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between sets'**
+  String get brBetween;
+
+  /// No description provided for @brBetweenWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your breath back sooner'**
+  String get brBetweenWhy;
+
+  /// No description provided for @brBetweenHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands on your hips or knees.\nIn through the nose for 3, out through the mouth for 5.\nStart the next set when talking is easy again.'**
+  String get brBetweenHow;
+
+  /// No description provided for @brAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After the workout'**
+  String get brAfter;
+
+  /// No description provided for @brAfterWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow down and switch off'**
+  String get brAfterWhy;
+
+  /// No description provided for @brAfterHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lie down or sit against a wall.\nIn for 4, out for 6. Let your shoulders drop each time.'**
+  String get brAfterHow;
+
+  /// No description provided for @brSigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Long sigh'**
+  String get brSigh;
+
+  /// No description provided for @brSighWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Helped mood most in a study'**
+  String get brSighWhy;
+
+  /// No description provided for @brSighHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in through the nose.\nTake one more small sip of air on top.\nThen let it all out slowly through the mouth.'**
+  String get brSighHow;
+
+  /// No description provided for @brEvenWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'5 in, 5 out, six breaths a minute'**
+  String get brEvenWhy;
+
+  /// No description provided for @brEvenHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In through the nose for 5, out for 5.\nSoft and quiet, like a slow wave.'**
+  String get brEvenHow;
+
+  /// No description provided for @brBoxWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'4 in, 4 hold, 4 out, 4 rest'**
+  String get brBoxWhy;
+
+  /// No description provided for @brBoxHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In for 4, hold for 4, out for 4, rest for 4.\nIf holding feels hard, choose Even instead.'**
+  String get brBoxHow;
+
+  /// No description provided for @brRelaxWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'4 in, 7 hold, 8 out, good before sleep'**
+  String get brRelaxWhy;
+
+  /// No description provided for @brRelaxHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In through the nose for 4, hold for 7, out through the mouth for 8.\nFour rounds are enough at the start.'**
+  String get brRelaxHow;
+
+  /// No description provided for @brWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Just watch'**
+  String get brWatch;
+
+  /// No description provided for @brWatchWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindfulness: notice the breath, change nothing'**
+  String get brWatchWhy;
+
+  /// No description provided for @brWatchHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit comfortably and close your eyes.\nDo not change your breath, only notice it.\nYour mind will wander. That is normal. Come back to the next breath.\nA soft tone marks each minute.'**
+  String get brWatchHow;
+
+  /// No description provided for @brWatchLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel the air at your nose\nNotice your belly rise and fall\nThoughts may come and go\nFeel where your body touches the ground\nCome back to this breath\nNothing to do, nothing to change'**
+  String get brWatchLines;
+
+  /// No description provided for @brNostril.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternate nostrils'**
+  String get brNostril;
+
+  /// No description provided for @brNostrilWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nadi Shodhana, calm and balanced'**
+  String get brNostrilWhy;
+
+  /// No description provided for @brNostrilHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the right nostril with your thumb and breathe in on the left.\nClose the left with your ring finger and breathe out on the right.\nIn on the right, out on the left, and again.\nA blocked nose? Choose another one today.'**
+  String get brNostrilHow;
+
+  /// No description provided for @brBee.
+  ///
+  /// In en, this message translates to:
+  /// **'Humming bee'**
+  String get brBee;
+
+  /// No description provided for @brBeeWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhramari, a long hum on the way out'**
+  String get brBeeWhy;
+
+  /// No description provided for @brBeeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In through the nose.\nLips closed, hum softly until the air is gone.\nFeel the hum in your face and chest.'**
+  String get brBeeHow;
+
+  /// No description provided for @brOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean breath'**
+  String get brOcean;
+
+  /// No description provided for @brOceanWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ujjayi, the breath of yoga'**
+  String get brOceanWhy;
+
+  /// No description provided for @brOceanHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tighten the back of your throat a little, as if you fog up a mirror with your mouth closed.\nIn for 5, out for 7, with a soft sound like the sea.'**
+  String get brOceanHow;
+
+  /// No description provided for @brRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep breaths and pause'**
+  String get brRetention;
+
+  /// No description provided for @brRetentionWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Three rounds, strong'**
+  String get brRetentionWhy;
+
+  /// No description provided for @brRetentionHow.
+  ///
+  /// In en, this message translates to:
+  /// **'{breaths} deep breaths, then breathe out and wait with empty lungs.\nTap as soon as you want air. This is no contest.\nBreathe in and hold for 15 seconds. {rounds} rounds, then two calm minutes.'**
+  String brRetentionHow(int breaths, int rounds);
+
+  /// No description provided for @brDrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Shamanic rhythm'**
+  String get brDrum;
+
+  /// No description provided for @brDrumWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected breathing with a drum, strong'**
+  String get brDrumWhy;
+
+  /// No description provided for @brDrumHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lie down, eyes closed.\nIn and out through the mouth without a pause, like a wheel, to the beat of the drum.\nTingling, warmth, pictures or strong feelings can come up. Let them pass.\nTwo calm minutes follow by themselves.\nFull shamanic or holotropic sessions last one to three hours and need a trained person beside you. This is a short, gentle version.'**
+  String get brDrumHow;
+
+  /// No description provided for @brSip.
+  ///
+  /// In en, this message translates to:
+  /// **'A sip more'**
+  String get brSip;
+
+  /// No description provided for @brHum.
+  ///
+  /// In en, this message translates to:
+  /// **'Hum'**
+  String get brHum;
+
+  /// No description provided for @brInLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'In, left'**
+  String get brInLeft;
+
+  /// No description provided for @brOutRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Out, right'**
+  String get brOutRight;
+
+  /// No description provided for @brInRight.
+  ///
+  /// In en, this message translates to:
+  /// **'In, right'**
+  String get brInRight;
+
+  /// No description provided for @brOutLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Out, left'**
+  String get brOutLeft;
+
+  /// No description provided for @brMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String brMinutes(int n);
+
+  /// No description provided for @brSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft tones'**
+  String get brSound;
+
+  /// No description provided for @brSoundDrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Drum and soft tones'**
+  String get brSoundDrum;
+
+  /// No description provided for @brSoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'So you can close your eyes'**
+  String get brSoundHint;
+
+  /// No description provided for @brSafeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read this first'**
+  String get brSafeTitle;
+
+  /// No description provided for @brSafeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast, deep breathing can make you dizzy or faint. Lie or sit somewhere safe. Never in water, in the bath, standing or while driving.\nDo not do it if you are pregnant or under 18, or if you have: a heart or blood vessel disease, high blood pressure, an aneurysm, a stroke, seizures or epilepsy, severe asthma, glaucoma or a retina problem, weak bones, a recent operation or injury, or a serious mental illness such as psychosis or bipolar disorder.\nYou take strong medicine or often have panic attacks? Ask a doctor first.'**
+  String get brSafeBody;
+
+  /// No description provided for @brSafeSure.
+  ///
+  /// In en, this message translates to:
+  /// **'None of this applies to me, and I am lying or sitting safely'**
+  String get brSafeSure;
+
+  /// No description provided for @brPlainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Gently, without strain'**
+  String get brPlainHint;
+
+  /// No description provided for @brStrongHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dizzy, afraid or unwell? Breathe as usual and stop'**
+  String get brStrongHint;
+
+  /// No description provided for @brSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming back'**
+  String get brSettle;
+
+  /// No description provided for @brSettleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Let your breath become slow again. Stay where you are'**
+  String get brSettleHint;
+
+  /// No description provided for @brStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get brStop;
+
+  /// No description provided for @brDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done'**
+  String get brDone;
+
+  /// No description provided for @brAfterStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay lying for a moment, drink some water, and wait a while before you drive.'**
+  String get brAfterStrong;
+
+  /// No description provided for @brCueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing'**
+  String get brCueTitle;
+
+  /// No description provided for @brCuePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in as the weight comes to you, out as you push.'**
+  String get brCuePush;
+
+  /// No description provided for @brCuePull.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out as you pull, in as you let it back.'**
+  String get brCuePull;
+
+  /// No description provided for @brCueLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out as you lift or squeeze, in on the way back.'**
+  String get brCueLift;
+
+  /// No description provided for @brCueSquat.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in on the way down, out as you push up.'**
+  String get brCueSquat;
+
+  /// No description provided for @brCueHinge.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in and tighten your belly before you lift, out once the hardest part is over.'**
+  String get brCueHinge;
+
+  /// No description provided for @brCueCurl.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out as you curl up or turn, in on the way back.'**
+  String get brCueCurl;
+
+  /// No description provided for @brCueRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in as you roll out, out as you come back.'**
+  String get brCueRoll;
+
+  /// No description provided for @brCueSwing.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, strong breath out as your hips drive forward.'**
+  String get brCueSwing;
+
+  /// No description provided for @brCueHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep breathing slowly. Do not hold your breath.'**
+  String get brCueHold;
+
+  /// No description provided for @brCueCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in a steady rhythm. At an easy pace you can still talk.'**
+  String get brCueCardio;
+
+  /// No description provided for @brCueStretch.
+  ///
+  /// In en, this message translates to:
+  /// **'Long breaths out. Ease in a little deeper with each one.'**
+  String get brCueStretch;
+
+  /// No description provided for @brCueSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out on the hard part, in on the easy part.'**
+  String get brCueSteady;
+
+  /// No description provided for @brMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing exercise'**
+  String get brMenu;
+
   /// No description provided for @breathRetentionHow.
   ///
   /// In en, this message translates to:

@@ -20,9 +20,9 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
 import '../widgets/when_row.dart';
+import 'breathing_screen.dart' show breathName, goBreathing;
 import 'recovery_player.dart';
 
-export 'recovery_player.dart' show showBreathSheet;
 
 String recoveryKindDesc(String kind) => switch (kind) {
       'sauna' => t.recoveryDescSauna,
@@ -269,7 +269,7 @@ class _KindCard extends StatelessWidget {
       button: true,
       label: recoveryKindName(kind),
       child: Pressable(
-        onTap: () => kind == 'breath' ? showBreathSheet(context) : showRecoverySheet(context, kind),
+        onTap: () => kind == 'breath' ? goBreathing() : showRecoverySheet(context, kind),
         scale: 0.96,
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),

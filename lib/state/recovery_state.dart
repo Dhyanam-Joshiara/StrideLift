@@ -6,6 +6,13 @@ mixin RecoveryState on FitCore, StatsState {
 
   bool recoveryOn = true;
   bool recoveryTipSeen = false;
+  bool breathSound = true;
+
+  void setBreathSound(bool on) {
+    breathSound = on;
+    _persist();
+    notifyListeners();
+  }
   int heatGoalMin = defaultHeatGoal;
   int coldGoalMin = defaultColdGoal;
   final List<RecoveryEntry> recovery = [];
@@ -25,6 +32,7 @@ mixin RecoveryState on FitCore, StatsState {
   void loadRecovery(Map<String, dynamic>? j) {
     recoveryOn = !(j?['off'] as bool? ?? false);
     recoveryTipSeen = j?['tip'] as bool? ?? false;
+    breathSound = j?['quiet'] != true;
     heatGoalMin = ((j?['hg'] as num?)?.toInt() ?? defaultHeatGoal).clamp(0, 1000);
     coldGoalMin = ((j?['cg'] as num?)?.toInt() ?? defaultColdGoal).clamp(0, 1000);
     recovery
@@ -39,6 +47,7 @@ mixin RecoveryState on FitCore, StatsState {
   Map<String, dynamic> recoveryJson() => {
         if (!recoveryOn) 'off': true,
         if (recoveryTipSeen) 'tip': true,
+        if (!breathSound) 'quiet': true,
         if (heatGoalMin != defaultHeatGoal) 'hg': heatGoalMin,
         if (coldGoalMin != defaultColdGoal) 'cg': coldGoalMin,
         if (recovery.isNotEmpty) 'log': recovery.map((e) => e.toJson()).toList(),

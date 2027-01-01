@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'breathing_screen.dart' show showBreathSheet;
 import '../widgets/machine_sheet.dart';
 import '../widgets/beat_line.dart';
 import '../widgets/goal_cards.dart';
@@ -897,6 +898,7 @@ class SessionScreen extends StatelessWidget {
               OptionGroup([
                 if (!finishInHead(context))
                   OptionItem(t.lwFinish, icon: PhosphorIconsRegular.flagCheckered, onTap: () => go(() => askFinishWorkout(context))),
+                OptionItem(t.brMenu, icon: PhosphorIconsRegular.wind, onTap: () => go(() => showBreathSheet(context, id: 'between'))),
                 if (s.flow) ...[
                   OptionItem(t.lwWarm,
                       icon: PhosphorIconsRegular.fire, selected: fit.warmUpOn, onTap: () => go(() => fit.setWarmUp(!fit.warmUpOn))),
