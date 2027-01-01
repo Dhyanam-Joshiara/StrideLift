@@ -33,7 +33,7 @@ Screenshots show made-up sample data.
 ## What it does for you
 
 ### Train
-- More than 520 exercises with smooth moving drawings of a man and a woman, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
+- More than 560 exercises with smooth moving drawings of a man and a woman, step by step help and [the parts of each muscle](docs/MUSCLE_PARTS.md) they work, on a man's or a woman's body
 - **New to training?** Answer one question and get five easy moves with no equipment
 - Workouts that fit 20, 40 or 60 minutes
 - Routines, or a week plan: push pull legs, upper lower, full body, two muscles a day or your own mix
