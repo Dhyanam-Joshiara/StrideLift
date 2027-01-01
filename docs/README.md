@@ -24,6 +24,8 @@
 | [`LIFESTYLE.md`](LIFESTYLE.md) | The private notes on alcohol, smoking and more |
 | [`CYCLE.md`](CYCLE.md) | The period log: phases, estimates, limits and sources |
 | [`RECOVERY.md`](RECOVERY.md) | What the app asks after a workout, and how the recovery chart works |
+| [`BREATHING.md`](BREATHING.md) | The breathing exercises, who should not do the strong ones, and sources |
+| [`YOGA.md`](YOGA.md) | The guided yoga flows, the sun salutation step by step, safety |
 | [`GOALS.md`](GOALS.md) | Goal dates, and how "beat your last time" compares |
 | [`MISSIONS.md`](MISSIONS.md) | Three small missions a week, and levels for showing up |
 | [`READY.md`](READY.md) | Ready score, what works for you, evening minute |

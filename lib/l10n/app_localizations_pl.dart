@@ -26550,4 +26550,31 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ygCueBridge => 'Feet close to you, lift your hips.';
+
+  @override
+  String get stpCalm => 'Breathe and do yoga';
+
+  @override
+  String get stpCalmSteps =>
+      'Open \"More\" on Home, then \"Breathing\" or \"Yoga\".\nPick one. The circle shows when to breathe in and out.\nIn yoga a picture shows the pose and a voice says its name.\nAfter a flow it stands in your history. You can stop at any time.';
+
+  @override
+  String get tipBreathTitle => 'Breathe with the app';
+
+  @override
+  String get tipBreathBody =>
+      'Before a set, after a workout, to calm down or for mindfulness. 13 exercises, with soft tones if you like.';
+
+  @override
+  String get tipCueTitle => 'When to breathe out';
+
+  @override
+  String get tipCueBody => 'Every exercise now says how to breathe. Open one and look for the wind sign.';
+
+  @override
+  String get tipYogaTitle => 'Guided yoga';
+
+  @override
+  String get tipYogaBody =>
+      'Seven flows, from the sun salutation to one before sleep. With pictures, and a voice that names each pose.';
 }

@@ -29,6 +29,7 @@ List<HowTo> howTos() {
       HowTo('feed', PhosphorIconsRegular.handsClapping, t.stpFeed, s(t.stpFeedSteps), () => fit.pushRoute('friends')),
     ],
     HowTo('score', PhosphorIconsRegular.gauge, t.stpScore, s(t.stpScoreSteps), fit.goHome),
+    HowTo('calm', PhosphorIconsRegular.flowerLotus, t.stpCalm, s(t.stpCalmSteps), () => fit.pushRoute('yoga')),
     HowTo('safe', PhosphorIconsRegular.shieldCheck, t.stpSafe, s(t.stpSafeSteps), () => fit.pushRoute('preferences/data')),
   ];
 }

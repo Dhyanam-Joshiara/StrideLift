@@ -71,6 +71,8 @@ Screenshots show made-up sample data.
 ### Rest
 - **[Ready score](docs/READY.md)** each morning, with its reasons and one tip
 - [Sleep, naps and mood](docs/MOOD_AND_SLEEP.md): five faces, and each one asks something that fits
+- **[Breathing](docs/BREATHING.md):** 13 exercises, before a set, to calm down and for mindfulness, and one line for every exercise that says when to breathe out
+- **[Guided yoga](docs/YOGA.md):** the sun salutation and six more flows, with pictures, a voice and the breath
 - [How do your legs feel?](docs/RECOVERY.md) One and two days after a workout, your answer sets the recovery chart
 - [Period log](docs/CYCLE.md) with phases, calendar and your own patterns. Off until you switch it on
 - [Lifestyle notes](docs/LIFESTYLE.md) for adults, private. Alcohol, smoking and weed lower the ready score for a day, [with sources](docs/LIFESTYLE.md#sources), and you can switch that off
@@ -81,7 +83,7 @@ Screenshots show made-up sample data.
 - Weeks in a row that forgive a missed week
 - [Goal dates](docs/GOALS.md), and your last workout or run going along live
 - Optional reminders. You choose how often, when and about what
-- **New here?** Ten step by step guides, a short tour and tips
+- **New here?** Eleven step by step guides, a short tour and tips
 - Share a picture of your workout, a medal or your month to your friends' feed, Instagram, WhatsApp, Snapchat or Reddit
 
 ### Together

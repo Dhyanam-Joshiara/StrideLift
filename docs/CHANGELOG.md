@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.16.0
+
+1. **Breathing.** Home, More, "Breathing": 13 exercises. Short ones for your workout, slow ones to calm down, and a part for mindfulness with alternate nostrils, humming bee, ocean breath, deep breaths with a pause, and a short shamanic rhythm with a drum. The two strong ones ask about your health first and end with two calm minutes. [All of them, and sources](BREATHING.md)
+2. **When to breathe out.** Every exercise says it in one line. "How to breathe while training" explains lifting and running.
+3. **Guided yoga.** Seven flows: sun salutation, wake up, strength, after lifting, after a run, balance, before sleep. A picture for each pose, a voice that names it, and the breath. It is saved in your history. [How it works](YOGA.md)
+4. **Twelve yoga poses** are new in the exercise list, with drawings and steps.
+5. **Faster.** Above all with months of data: opening the app, Sleep and mood, History, and saving. [What was measured](PROJECT.md)
+6. **A new guide:** "Breathe and do yoga".
+
 ## 1.15.2
 
 1. **Chat works with the keyboard open.** The box to write in jumped to the top of the page and "Send" did nothing until the keyboard was closed. Now it stands right above the keyboard. The form for joining Friends had the same fault.

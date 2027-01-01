@@ -44215,6 +44215,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Feet close to you, lift your hips.'**
   String get ygCueBridge;
+
+  /// No description provided for @stpCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe and do yoga'**
+  String get stpCalm;
+
+  /// No description provided for @stpCalmSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open \"More\" on Home, then \"Breathing\" or \"Yoga\".\nPick one. The circle shows when to breathe in and out.\nIn yoga a picture shows the pose and a voice says its name.\nAfter a flow it stands in your history. You can stop at any time.'**
+  String get stpCalmSteps;
+
+  /// No description provided for @tipBreathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe with the app'**
+  String get tipBreathTitle;
+
+  /// No description provided for @tipBreathBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Before a set, after a workout, to calm down or for mindfulness. 13 exercises, with soft tones if you like.'**
+  String get tipBreathBody;
+
+  /// No description provided for @tipCueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When to breathe out'**
+  String get tipCueTitle;
+
+  /// No description provided for @tipCueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every exercise now says how to breathe. Open one and look for the wind sign.'**
+  String get tipCueBody;
+
+  /// No description provided for @tipYogaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided yoga'**
+  String get tipYogaTitle;
+
+  /// No description provided for @tipYogaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven flows, from the sun salutation to one before sleep. With pictures, and a voice that names each pose.'**
+  String get tipYogaBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
