@@ -8,6 +8,7 @@ import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/nutrition_screen.dart';
+import 'package:gymmane/screens/social/social_home.dart';
 import 'package:gymmane/screens/sticker_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -110,6 +111,15 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 10));
     expect(found, isEmpty);
+  });
+
+  testWidgets('the Friends card on Home has a name at any time of the day', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: Scaffold(body: ListView(children: const [FriendsHomeCard()]))));
+    await settle(tester);
+    expect(find.text(t.socStart), findsOneWidget);
+    expect(nameless(tester), isEmpty);
+    handle.dispose();
   });
 
   testWidgets('the back button on History is only the button', (tester) async {

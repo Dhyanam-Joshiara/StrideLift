@@ -8,6 +8,7 @@
 4. **Twelve yoga poses** are new in the exercise list, with drawings and steps.
 5. **Faster with a long history.** Sleep and mood and the History page open about three times faster, and Home and the profile need about a third less work each time something changes. [What was measured](PROJECT.md#version-1160-built-1-january-2027)
 6. **A new guide:** "Breathe and do yoga".
+7. **Screen readers** say the name of the Friends card on Home.
 
 ## 1.15.2
 
