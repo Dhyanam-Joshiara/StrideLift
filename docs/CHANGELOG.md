@@ -8,6 +8,9 @@
 4. **Tall photos are shown whole** in the feed, no longer cut at the top and bottom.
 5. **Another machine today?** The app now asks when a machine needs much less weight too, not only when it needs more. Your next sets then follow the new weight, and your usual weights stay as they are. [How it works](MACHINES.md)
 6. **Same part again?** The tip for a part of a muscle you left out now comes before the first set, while you can still swap. Three curls name the side of the upper arm too. [How it works](MUSCLE_PARTS.md)
+7. **Step by step guides.** Ten short guides, from the first workout to sharing with friends, each with a button that takes you there. New people see them on Home, everyone under About, Tips and tour. The first tour shows Friends too.
+8. **Lifestyle in colour.** Once is blue, more is yellow, a lot is red.
+9. **Lifestyle counts in the ready score.** Alcohol, cigarettes and weed lower it for a day, and after much alcohol the workout gets lighter. Masturbation counts only if your own notes show worse sleep or mood. You can switch this off. [Why, and how much](LIFESTYLE.md)
 
 ## 1.15.1
 

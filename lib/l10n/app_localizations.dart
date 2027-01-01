@@ -33197,7 +33197,7 @@ abstract class AppLocalizations {
   /// No description provided for @lifePrivate.
   ///
   /// In en, this message translates to:
-  /// **'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, reminders or AI texts.'**
+  /// **'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, posts, reminders or AI texts.'**
   String get lifePrivate;
 
   /// No description provided for @lifeAgeTitle.
@@ -33385,6 +33385,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not answered'**
   String get lifeLegendOpen;
+
+  /// No description provided for @lifeLegendMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get lifeLegendMore;
+
+  /// No description provided for @lifeLegendMost.
+  ///
+  /// In en, this message translates to:
+  /// **'A lot'**
+  String get lifeLegendMost;
+
+  /// No description provided for @lifeMostInDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Most in one day: {what}'**
+  String lifeMostInDay(String what);
+
+  /// No description provided for @lifeAfterMasturbation.
+  ///
+  /// In en, this message translates to:
+  /// **'After days with masturbation'**
+  String get lifeAfterMasturbation;
+
+  /// No description provided for @lifeKnowMasturbation.
+  ///
+  /// In en, this message translates to:
+  /// **'In 9 studies with 133 people, sex or masturbation in the day before made no difference to strength or fitness. Source: Zavorsky and Brooks, 2022'**
+  String get lifeKnowMasturbation;
+
+  /// No description provided for @lifeCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Count in my ready score'**
+  String get lifeCounts;
+
+  /// No description provided for @lifeCountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol, cigarettes and weed lower it for a day, and the app holds back your weights. Masturbation only counts if your own notes show worse sleep or mood.'**
+  String get lifeCountsHint;
 
   /// No description provided for @lifeAimSet.
   ///
@@ -35311,6 +35353,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not logged'**
   String get rdPartOpen;
+
+  /// No description provided for @rdWhyHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle notes'**
+  String get rdWhyHabits;
+
+  /// No description provided for @rdHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'From your Lifestyle notes'**
+  String get rdHabits;
+
+  /// No description provided for @factHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Lifestyle notes say your body has more to recover from.'**
+  String get factHabits;
 
   /// No description provided for @rdMissing.
   ///
@@ -42308,6 +42368,216 @@ abstract class AppLocalizations {
   /// **'More'**
   String get tipsTopicMore;
 
+  /// No description provided for @tipFriendsTopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train with friends'**
+  String get tipFriendsTopTitle;
+
+  /// No description provided for @tipFriendsTopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with Google and swap codes. Then your week is a friendly race, and you can share workouts.'**
+  String get tipFriendsTopBody;
+
+  /// No description provided for @tipGuidesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Short guides, step by step'**
+  String get tipGuidesTitle;
+
+  /// No description provided for @tipGuidesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From your first workout to sharing with friends. Each one takes a minute.'**
+  String get tipGuidesBody;
+
+  /// No description provided for @tipMyFeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures straight to your feed'**
+  String get tipMyFeedTitle;
+
+  /// No description provided for @tipMyFeedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On a workout picture tap \"Share\", then \"My feed\".'**
+  String get tipMyFeedBody;
+
+  /// No description provided for @tipPartFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the lower back?'**
+  String get tipPartFilterTitle;
+
+  /// No description provided for @tipPartFilterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In Exercises tap a body area, then the part you want to train.'**
+  String get tipPartFilterBody;
+
+  /// No description provided for @tipQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix your day'**
+  String get tipQuickTitle;
+
+  /// No description provided for @tipQuickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Change\" on Home and tick more than one: muscles, a run, a sport or cardio in the gym.'**
+  String get tipQuickBody;
+
+  /// No description provided for @stpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step by step'**
+  String get stpTitle;
+
+  /// No description provided for @stpSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} steps'**
+  String stpSteps(int n);
+
+  /// No description provided for @stpGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get stpGo;
+
+  /// No description provided for @stpCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New here?'**
+  String get stpCardTitle;
+
+  /// No description provided for @stpCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} short guides show you how'**
+  String stpCardBody(int n);
+
+  /// No description provided for @stpFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Do your first workout'**
+  String get stpFirst;
+
+  /// No description provided for @stpFirstSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'On Home tap \"Start\" on the yellow card. If the app asks whether you trained before, \"Never\" gives you a few easy moves.\nDo the set, then tap the yellow button at the bottom. The rest clock starts by itself.\nChange reps and weight with plus and minus. Next time the app knows them.\nAt the end tap \"Finish\". Your workout is saved.'**
+  String get stpFirstSteps;
+
+  /// No description provided for @stpPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change today\'s plan'**
+  String get stpPlan;
+
+  /// No description provided for @stpPlanSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'On Home tap \"Change\" on the yellow card.\nTick what you want. More than one is fine: legs, a muscle, a run or a sport.\nFor treadmill, bike or rower tap \"Cardio in the gym\".\nTap \"Use for today\". The rest of your week stays as it is.'**
+  String get stpPlanSteps;
+
+  /// No description provided for @stpFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the right exercise'**
+  String get stpFind;
+
+  /// No description provided for @stpFindSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll down on Home to \"More\" and open \"Exercises\".\nTap a body area such as \"Back\", then a part such as \"Lower back\".\nExercises made for it come first. Below are those that train it too.\nTap one to see how it is done. The star keeps it as a favourite.'**
+  String get stpFindSteps;
+
+  /// No description provided for @stpMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Get more out of a workout'**
+  String get stpMore;
+
+  /// No description provided for @stpMoreSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'The line with the light bulb suggests your next weight. Tap it to see why.\nOn another machine than last time? Tap \"How to, swap\", then \"Machine\". Each machine keeps its own weights.\nTraining the same part again? The app names the part you left out and offers an exercise for it.\nLowered the weight in the middle of a set? Tap \"Went lighter\".'**
+  String get stpMoreSteps;
+
+  /// No description provided for @stpRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Track a run'**
+  String get stpRun;
+
+  /// No description provided for @stpRunSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the yellow plus button and choose a run, a walk or a ride.\nPress \"Start\" outdoors. Every kilometre is a stop on your line.\nPut the phone away. Runs and rides pause by themselves when you stop at a light.\nAt the end use \"Hold to finish\".'**
+  String get stpRunSteps;
+
+  /// No description provided for @stpFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a meal'**
+  String get stpFood;
+
+  /// No description provided for @stpFoodSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open \"Food\" and tap the yellow button.\nType one food or the whole meal: 2 roti, 1 dal, curd.\nCheck the list, change an amount if needed, and add it.\nA packed food? Tap the barcode next to the search.'**
+  String get stpFoodSteps;
+
+  /// No description provided for @stpFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Train with friends'**
+  String get stpFriends;
+
+  /// No description provided for @stpFriendsSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the Friends button at the top of Home, then \"Join\".\nEnter your name, choose what friends may see, and tap \"Continue with Google\".\nOpen \"Friends and groups\", tap \"Add a friend\" and send your code to someone you know.\nA friend sent you a request? Tap \"Accept\". Now your week is a race.'**
+  String get stpFriendsSteps;
+
+  /// No description provided for @stpFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a workout'**
+  String get stpFeed;
+
+  /// No description provided for @stpFeedSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'After a workout tap \"Share with friends\", or \"New post\" on the Friends page.\nAdd a few words or a photo. Only friends you accepted see it, for 30 days.\nA picture of your workout fits too: tap \"Share\" under it, then \"My feed\".\nTap \"Clap\" to cheer for a friend.'**
+  String get stpFeedSteps;
+
+  /// No description provided for @stpScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read your ready score'**
+  String get stpScore;
+
+  /// No description provided for @stpScoreSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Log how you slept and how you feel. Both are on Home.\nThe number at the top of Home says how ready you are to train.\nTap it to see what makes it up.\nOn a tired day the app suggests less. Starting as planned is always possible.'**
+  String get stpScoreSteps;
+
+  /// No description provided for @stpSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your data safe'**
+  String get stpSafe;
+
+  /// No description provided for @stpSafeSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your profile, then the settings, then \"Data & backup\".\nTap \"Connect Google Drive\" and choose your account. A copy is made every day.\nCopies also stay on your phone in the folder Documents, StrideLift.\nNew phone? Install the app and tap \"Used StrideLift before? Bring my data back\" on the first page.'**
+  String get stpSafeSteps;
+
   /// No description provided for @helpTipsQ.
   ///
   /// In en, this message translates to:
@@ -42863,7 +43133,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipMachineBody.
   ///
   /// In en, this message translates to:
-  /// **'Give it a name under How to, swap. Each machine keeps its own weights.'**
+  /// **'Tap \"How to, swap\", then \"Machine\" and give it a name. Each machine keeps its own weights.'**
   String get tipMachineBody;
 
   /// No description provided for @tipMapTitle.

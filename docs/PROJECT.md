@@ -69,7 +69,7 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.15.2: built 31 December 2026
+## Version 1.15.2: built 31 December 2026 and 1 January 2027
 
 **Found by the owner on the phone**, after the first friend had joined:
 
@@ -78,6 +78,14 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 
 - **Another machine.** A reverse fly machine with fewer pulleys needed 12 kg instead of 22.5. The question "Another machine today?" stayed away, because only the heaviest set was compared, and the sets still to come held the usual 31.5 kg. Those sets did not follow either.
 - **Same part of a muscle, checked on request.** It worked, but with exercises done before it was folded behind "+1" until the first set, too late to swap. Three curls gave no tip.
+
+**Lifestyle, asked for on 1 January 2027:** dots that go from blue over yellow to red with the amount, and habits that change the score and the workout.
+
+- The page was neutral on purpose until now: no red, nothing used elsewhere. The owner decided otherwise for the colours and the score. It can be switched off on the page.
+- **Masturbation is the one exception.** It was asked for too, but nine studies found no effect on strength or fitness, so a fixed deduction would be wrong. It counts when the person's own notes show worse sleep or mood.
+- The app still never names a habit outside of its page.
+
+**Guides for new people, asked for on 1 January 2027:** tips were single sentences, and a new person never saw the ones of past versions. Now there are ten guides with four steps each. A test checks that every button a guide names exists under that name.
 
 **Asked for by the owner:** share the workout picture to the feed from its own page. The button "My feed" is in the shared row of share buttons, so medals, streak, recap and reports have it too. It shows only for people who joined Friends. The post starts without the numbers of the workout, because the picture already says them; one tap adds them.
 
@@ -476,7 +484,7 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
-| 1.15.2 | Chat with the keyboard open, share pictures to the feed, readable pictures |
+| 1.15.2 | Chat with the keyboard open, share pictures to the feed, other machines, guides, Lifestyle in the score |
 | 1.15.1 | The real 1.15.0, several quick picks, cardio in sight, filter by part of a muscle |
 | 1.15.0 | The week as a race with friends, a feed, backup to the same Google account. The download held 1.14.1 by mistake |
 | 1.14.0 | Friends, groups, leaderboards and chat |

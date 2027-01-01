@@ -160,6 +160,25 @@ class Guide extends ChangeNotifier {
     return null;
   }
 
+  static const _card = 'guides-card';
+  static const _newFor = 14;
+
+  bool get guidesDue {
+    final since = fit.profile.since;
+    return active &&
+        fit.onboarded &&
+        !closed.contains(_card) &&
+        !due('home') &&
+        since != null &&
+        daysBetween(dayOf(since), todayDate()) < _newFor;
+  }
+
+  void closeGuides() {
+    closed.add(_card);
+    _save();
+    notifyListeners();
+  }
+
   void closeHint(Tip tip) {
     closed.add(tip.id);
     _save();

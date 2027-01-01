@@ -107,6 +107,7 @@ String hintFactText(String id, NextSetAdvice a, AdviceFact f) {
     AdviceFactKind.offInjury => t.factOffInjury,
     AdviceFactKind.planSteady => t.factPlanSteady,
     AdviceFactKind.painNote => t.factPainNote,
+    AdviceFactKind.habits => t.factHabits,
   };
 }
 

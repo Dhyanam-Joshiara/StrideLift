@@ -152,8 +152,8 @@ void main() {
       await open(tester, Size(w, h));
       await settle(tester);
       expect(find.text(t.tipCalendarTitle), findsOneWidget);
-      expect(find.text('1 of 5'), findsOneWidget);
-      for (final title in [t.tipTodayTitle, t.tipLogTitle, t.tipAddTitle, t.tipFoodTabTitle]) {
+      expect(find.text('1 of 6'), findsOneWidget);
+      for (final title in [t.tipTodayTitle, t.tipLogTitle, t.tipAddTitle, t.tipFoodTabTitle, t.tipFriendsTopTitle]) {
         await tester.tap(find.text(t.tipsNext));
         await settle(tester, 4);
         expect(find.text(title), findsWidgets, reason: title);
@@ -161,7 +161,7 @@ void main() {
       }
       await tester.tap(find.text(t.tipsGotIt));
       await settle(tester, 4);
-      expect(find.text(t.tipsStep(5, 5)), findsNothing);
+      expect(find.text(t.tipsStep(6, 6)), findsNothing);
       expect(Guide.instance.tourDue, isFalse);
       expect(tester.state<ScrollableState>(find.byType(Scrollable).first).position.pixels, 0);
       handle.dispose();

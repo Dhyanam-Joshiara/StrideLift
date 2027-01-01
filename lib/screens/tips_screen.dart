@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../catalog/guides.dart';
 import '../catalog/tips.dart';
 import '../l10n/l10n.dart';
 import '../services/guide.dart';
@@ -8,6 +9,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart' show showAppSheet;
+import '../widgets/guide_steps.dart';
 import '../widgets/log_sheet.dart' show showAddSheet;
 import '../widgets/tip_cards.dart';
 import '../widgets/ui_kit.dart';
@@ -79,6 +81,10 @@ class _TipsScreenState extends State<TipsScreen> {
         if (tip.tour == 'home' &&
             words.every(helpPlain('${tip.title()} ${tip.body()}').contains)) tip,
     ];
+    final guides = [
+      for (final g in howTos())
+        if (words.every(helpPlain('${g.title} ${g.steps.join(' ')}').contains)) g,
+    ];
     return SafeArea(
       bottom: false,
       child: ListView(
@@ -104,7 +110,14 @@ class _TipsScreenState extends State<TipsScreen> {
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
             ),
           ),
-          if (found.isEmpty)
+          if (guides.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 10),
+              child: Text(t.stpTitle, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
+            ),
+            GuideList(guides),
+          ],
+          if (found.isEmpty && guides.isEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 20, 4, 0),
               child: Text(t.tipsNone, style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.textSecondary)),

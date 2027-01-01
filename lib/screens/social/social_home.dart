@@ -21,6 +21,7 @@ import '../../widgets/look/ground.dart';
 import '../../widgets/look/look_icon.dart';
 import '../../widgets/look/look_kit.dart';
 import '../../widgets/look/race_lanes.dart';
+import '../../widgets/tour_target.dart';
 import '../../widgets/ui_kit.dart';
 import 'social_feed.dart';
 import 'social_parts.dart';
@@ -102,11 +103,14 @@ class FriendsTopButton extends StatelessWidget {
           return Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: Stack(key: const ValueKey('friends-top'), clipBehavior: Clip.none, children: [
-              GroundButton(
-                tone: GroundTone.track,
-                label: n > 0 ? '${t.socFriends}, ${t.socNews(n)}' : t.socFriends,
-                look: LookIcons.friends,
-                onTap: goFriends,
+              TourTarget(
+                'friends-top',
+                child: GroundButton(
+                  tone: GroundTone.track,
+                  label: n > 0 ? '${t.socFriends}, ${t.socNews(n)}' : t.socFriends,
+                  look: LookIcons.friends,
+                  onTap: goFriends,
+                ),
               ),
               if (n > 0)
                 PositionedDirectional(

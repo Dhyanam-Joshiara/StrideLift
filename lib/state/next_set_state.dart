@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionState, EnergyPlanState, TrainingState, WorkoutState, BarCountState {
+mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, LifestyleState, NutritionState, EnergyPlanState, TrainingState, WorkoutState, BarCountState {
   int _liftsIn(Iterable<String> ids) => ids.where(countsForMuscles).length;
 
   List<PastLift> _pastOf(String id) {
@@ -105,6 +105,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
       injured: days.contains('injury'),
       hardRow: hardDaysInARow,
       hardWeek: trainingForm?.zone == FormZone.tooHard,
+      habits: lifeLoad.points,
       steadyPlan: expecting || (planSafety?.has(HealthFact.heart) ?? false),
     );
   }

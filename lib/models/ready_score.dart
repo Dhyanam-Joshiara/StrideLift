@@ -40,6 +40,7 @@ enum ReadyWhy {
   calmLoad,
   fullLoad,
   fasting,
+  habits,
 }
 
 class ReadyReason {
@@ -73,6 +74,7 @@ class ReadyInput {
     this.work = ReadyWork.open,
     this.lightWeek = false,
     this.fasting = false,
+    this.habitsOff = 0,
   });
 
   final Readiness day;
@@ -94,12 +96,14 @@ class ReadyInput {
   final ReadyWork work;
   final bool lightWeek;
   final bool fasting;
+  final int habitsOff;
 }
 
 class ReadyScore {
-  const ReadyScore({required this.level, required this.tip, required this.parts, required this.reasons, this.number, this.easyOn = const [], this.painAt = ''});
+  const ReadyScore({required this.level, required this.tip, required this.parts, required this.reasons, this.number, this.easyOn = const [], this.painAt = '', this.habitsOff = 0});
 
   final int? number;
+  final int habitsOff;
   final ReadyLevel level;
   final ReadyTip tip;
   final Map<ReadyPart, int> parts;
@@ -113,7 +117,7 @@ class ReadyScore {
 
   bool get held => number != null && raw != number;
 
-  int get raw => readyAverage(parts) ?? 0;
+  int get raw => math.max(0, (readyAverage(parts) ?? 0) - habitsOff);
 }
 
 int sleepPart({required double hours, required double usual, int? quality}) {
@@ -210,7 +214,8 @@ ReadyScore readyScore(ReadyInput x) {
   };
   final band = kReadyBands[level]!;
   return ReadyScore(
-    number: readyAverage(parts)?.clamp(band.low, band.high),
+    number: switch (readyAverage(parts)) { final n? => (n - x.habitsOff).clamp(band.low, band.high), null => null },
+    habitsOff: x.habitsOff,
     level: level,
     tip: tip,
     parts: parts,
@@ -241,6 +246,7 @@ List<ReadyReason> _reasons(ReadyInput x, List<String> sore, bool back) {
     if (x.painAt case final id?) ReadyReason(ReadyWhy.pain, id: id),
     if (day.sick && !x.sickToday) const ReadyReason(ReadyWhy.fact, fact: (kind: AdviceFactKind.offSick, a: 0, b: 0)),
     for (final f in facts) ReadyReason(ReadyWhy.fact, fact: f),
+    if (x.habitsOff > 0 && !has(const {AdviceFactKind.habits})) const ReadyReason(ReadyWhy.habits),
     if (said.isNotEmpty) ReadyReason(ReadyWhy.soreSaid, muscles: said),
     if (guessed.isNotEmpty) ReadyReason(ReadyWhy.sore, muscles: guessed),
     if (x.runOver) const ReadyReason(ReadyWhy.runLimit) else if (x.runJump) const ReadyReason(ReadyWhy.runJump),

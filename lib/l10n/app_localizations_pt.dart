@@ -19588,7 +19588,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lifePrivate =>
-      'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, reminders or AI texts.';
+      'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, posts, reminders or AI texts.';
 
   @override
   String get lifeAgeTitle => 'Add your age first';
@@ -19718,6 +19718,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lifeLegendOpen => 'Not answered';
+
+  @override
+  String get lifeLegendMore => 'More';
+
+  @override
+  String get lifeLegendMost => 'A lot';
+
+  @override
+  String lifeMostInDay(String what) {
+    return 'Most in one day: $what';
+  }
+
+  @override
+  String get lifeAfterMasturbation => 'After days with masturbation';
+
+  @override
+  String get lifeKnowMasturbation =>
+      'In 9 studies with 133 people, sex or masturbation in the day before made no difference to strength or fitness. Source: Zavorsky and Brooks, 2022';
+
+  @override
+  String get lifeCounts => 'Count in my ready score';
+
+  @override
+  String get lifeCountsHint =>
+      'Alcohol, cigarettes and weed lower it for a day, and the app holds back your weights. Masturbation only counts if your own notes show worse sleep or mood.';
 
   @override
   String get lifeAimSet => 'Set my own aim';
@@ -20908,6 +20933,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rdPartOpen => 'not logged';
+
+  @override
+  String get rdWhyHabits => 'Lifestyle notes';
+
+  @override
+  String get rdHabits => 'From your Lifestyle notes';
+
+  @override
+  String get factHabits => 'Your Lifestyle notes say your body has more to recover from.';
 
   @override
   String get rdMissing =>
@@ -25344,6 +25378,127 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tipsTopicMore => 'More';
 
   @override
+  String get tipFriendsTopTitle => 'Train with friends';
+
+  @override
+  String get tipFriendsTopBody =>
+      'Join with Google and swap codes. Then your week is a friendly race, and you can share workouts.';
+
+  @override
+  String get tipGuidesTitle => 'Short guides, step by step';
+
+  @override
+  String get tipGuidesBody => 'From your first workout to sharing with friends. Each one takes a minute.';
+
+  @override
+  String get tipMyFeedTitle => 'Pictures straight to your feed';
+
+  @override
+  String get tipMyFeedBody => 'On a workout picture tap \"Share\", then \"My feed\".';
+
+  @override
+  String get tipPartFilterTitle => 'Only the lower back?';
+
+  @override
+  String get tipPartFilterBody => 'In Exercises tap a body area, then the part you want to train.';
+
+  @override
+  String get tipQuickTitle => 'Mix your day';
+
+  @override
+  String get tipQuickBody =>
+      'Tap \"Change\" on Home and tick more than one: muscles, a run, a sport or cardio in the gym.';
+
+  @override
+  String get stpTitle => 'Step by step';
+
+  @override
+  String stpSteps(int n) {
+    return '$n steps';
+  }
+
+  @override
+  String get stpGo => 'Show me';
+
+  @override
+  String get stpCardTitle => 'New here?';
+
+  @override
+  String stpCardBody(int n) {
+    return '$n short guides show you how';
+  }
+
+  @override
+  String get stpFirst => 'Do your first workout';
+
+  @override
+  String get stpFirstSteps =>
+      'On Home tap \"Start\" on the yellow card. If the app asks whether you trained before, \"Never\" gives you a few easy moves.\nDo the set, then tap the yellow button at the bottom. The rest clock starts by itself.\nChange reps and weight with plus and minus. Next time the app knows them.\nAt the end tap \"Finish\". Your workout is saved.';
+
+  @override
+  String get stpPlan => 'Change today\'s plan';
+
+  @override
+  String get stpPlanSteps =>
+      'On Home tap \"Change\" on the yellow card.\nTick what you want. More than one is fine: legs, a muscle, a run or a sport.\nFor treadmill, bike or rower tap \"Cardio in the gym\".\nTap \"Use for today\". The rest of your week stays as it is.';
+
+  @override
+  String get stpFind => 'Find the right exercise';
+
+  @override
+  String get stpFindSteps =>
+      'Scroll down on Home to \"More\" and open \"Exercises\".\nTap a body area such as \"Back\", then a part such as \"Lower back\".\nExercises made for it come first. Below are those that train it too.\nTap one to see how it is done. The star keeps it as a favourite.';
+
+  @override
+  String get stpMore => 'Get more out of a workout';
+
+  @override
+  String get stpMoreSteps =>
+      'The line with the light bulb suggests your next weight. Tap it to see why.\nOn another machine than last time? Tap \"How to, swap\", then \"Machine\". Each machine keeps its own weights.\nTraining the same part again? The app names the part you left out and offers an exercise for it.\nLowered the weight in the middle of a set? Tap \"Went lighter\".';
+
+  @override
+  String get stpRun => 'Track a run';
+
+  @override
+  String get stpRunSteps =>
+      'Tap the yellow plus button and choose a run, a walk or a ride.\nPress \"Start\" outdoors. Every kilometre is a stop on your line.\nPut the phone away. Runs and rides pause by themselves when you stop at a light.\nAt the end use \"Hold to finish\".';
+
+  @override
+  String get stpFood => 'Log a meal';
+
+  @override
+  String get stpFoodSteps =>
+      'Open \"Food\" and tap the yellow button.\nType one food or the whole meal: 2 roti, 1 dal, curd.\nCheck the list, change an amount if needed, and add it.\nA packed food? Tap the barcode next to the search.';
+
+  @override
+  String get stpFriends => 'Train with friends';
+
+  @override
+  String get stpFriendsSteps =>
+      'Tap the Friends button at the top of Home, then \"Join\".\nEnter your name, choose what friends may see, and tap \"Continue with Google\".\nOpen \"Friends and groups\", tap \"Add a friend\" and send your code to someone you know.\nA friend sent you a request? Tap \"Accept\". Now your week is a race.';
+
+  @override
+  String get stpFeed => 'Share a workout';
+
+  @override
+  String get stpFeedSteps =>
+      'After a workout tap \"Share with friends\", or \"New post\" on the Friends page.\nAdd a few words or a photo. Only friends you accepted see it, for 30 days.\nA picture of your workout fits too: tap \"Share\" under it, then \"My feed\".\nTap \"Clap\" to cheer for a friend.';
+
+  @override
+  String get stpScore => 'Read your ready score';
+
+  @override
+  String get stpScoreSteps =>
+      'Log how you slept and how you feel. Both are on Home.\nThe number at the top of Home says how ready you are to train.\nTap it to see what makes it up.\nOn a tired day the app suggests less. Starting as planned is always possible.';
+
+  @override
+  String get stpSafe => 'Keep your data safe';
+
+  @override
+  String get stpSafeSteps =>
+      'Open your profile, then the settings, then \"Data & backup\".\nTap \"Connect Google Drive\" and choose your account. A copy is made every day.\nCopies also stay on your phone in the folder Documents, StrideLift.\nNew phone? Install the app and tap \"Used StrideLift before? Bring my data back\" on the first page.';
+
+  @override
   String get helpTipsQ => 'Can I see the tips and tour again?';
 
   @override
@@ -25640,7 +25795,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tipMachineTitle => 'Other cable machine?';
 
   @override
-  String get tipMachineBody => 'Give it a name under How to, swap. Each machine keeps its own weights.';
+  String get tipMachineBody =>
+      'Tap \"How to, swap\", then \"Machine\" and give it a name. Each machine keeps its own weights.';
 
   @override
   String get tipMapTitle => 'See your streets';

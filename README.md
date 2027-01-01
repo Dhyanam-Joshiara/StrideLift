@@ -20,6 +20,10 @@ StrideLift is a free app for people who lift, run or do both. It keeps workouts,
 |:---:|:---:|:---:|:---:|
 | <img src="docs/screenshots/home.webp" width="190" alt="Home with the ready score, the workout number and the week as two lines"> | <img src="docs/screenshots/workout.webp" width="190" alt="Workout with a big rest clock and the sets as lanes"> | <img src="docs/screenshots/exercise.webp" width="190" alt="Exercise with the parts of the muscle it works"> | <img src="docs/screenshots/run.webp" width="190" alt="Run with every kilometre as a stop on a line"> |
 
+| Friends | Feed | Find a part | Guides |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/friends.webp" width="190" alt="The week as a race between friends"> | <img src="docs/screenshots/feed.webp" width="190" alt="Feed with a workout picture and claps"> | <img src="docs/screenshots/parts.webp" width="190" alt="Exercises for the lower back, the main ones first"> | <img src="docs/screenshots/guide.webp" width="190" alt="A guide with four numbered steps"> |
+
 | Food | Races | Mood | Progress |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/screenshots/food.webp" width="190" alt="Lunch on a thali, with one yellow button to add more"> | <img src="docs/screenshots/races.webp" width="190" alt="A training programme as a line to race day"> | <img src="docs/screenshots/mood.webp" width="190" alt="One big face and questions that fit it"> | <img src="docs/screenshots/progress.webp" width="190" alt="5 km times as a rising line with a goal"> |
@@ -33,10 +37,13 @@ Screenshots show made-up sample data.
 - **New to training?** Answer one question and get five easy moves with no equipment
 - Workouts that fit 20, 40 or 60 minutes
 - Routines, or a week plan: push pull legs, upper lower, full body, two muscles a day or your own mix
+- **Change today with a few taps:** tick several muscles, a run or a sport, or go for cardio in the gym with treadmill, bike and rower
+- **Find exercises for one part of a muscle,** such as the lower back or the upper chest
 - A live workout with a rest timer, your numbers from last time and personal records
 - **[The bar counts too](docs/BAR_WEIGHT.md):** every barbell set shows the bar and the plates on each side
 - **What to lift next:** a suggestion from your last workouts, sleep, energy and rest, [with the reason](docs/WEIGHT_HINTS.md)
-- **Two exercises for the same part?** The app says so and offers another part
+- **Same part again?** The app names the part you left out and offers an exercise to swap in
+- **[Another machine today?](docs/MACHINES.md)** Each machine keeps its own weights, because pulleys differ
 - Lower the weight in the middle of a set
 - A guided warm-up and cool-down for the muscles or sport of the day
 - Log a workout for yesterday or any other day. Did something else than planned? Move the planned one
@@ -66,7 +73,7 @@ Screenshots show made-up sample data.
 - [Sleep, naps and mood](docs/MOOD_AND_SLEEP.md): five faces, and each one asks something that fits
 - [How do your legs feel?](docs/RECOVERY.md) One and two days after a workout, your answer sets the recovery chart
 - [Period log](docs/CYCLE.md) with phases, calendar and your own patterns. Off until you switch it on
-- [Lifestyle notes](docs/LIFESTYLE.md) for adults, private and without judging
+- [Lifestyle notes](docs/LIFESTYLE.md) for adults, private. Alcohol, smoking and weed lower the ready score for a day, [with sources](docs/LIFESTYLE.md#sources), and you can switch that off
 
 ### Stay motivated
 - A line of encouragement on Home
@@ -74,8 +81,8 @@ Screenshots show made-up sample data.
 - Weeks in a row that forgive a missed week
 - [Goal dates](docs/GOALS.md), and your last workout or run going along live
 - Optional reminders. You choose how often, when and about what
-- Tips and a short tour for new users
-- Share a card of your workout to Instagram, WhatsApp, Snapchat or Reddit
+- **New here?** Ten step by step guides, a short tour and tips
+- Share a picture of your workout, a medal or your month to your friends' feed, Instagram, WhatsApp, Snapchat or Reddit
 
 ### Together
 - **[Friends](#friends-groups-and-chat):** your week as a race, a feed for workouts and photos, claps, chat and groups with challenges. Optional

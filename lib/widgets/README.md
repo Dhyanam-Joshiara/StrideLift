@@ -29,6 +29,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `home_bib.dart` | The main card: the number of today's workout and how to start it. |
 | `home_next.dart` | What comes next today, such as lunch or the evening. |
 | `home_week.dart` | The week as one line for the gym and one per sport. |
+| `guide_steps.dart` | The list of guides, one guide with its steps, and the card on Home for new people. |
 | `home_slot.dart`, `home_row.dart` | The one extra card, and the row it is made of. |
 | `ready_card.dart` | The ready score with its reasons and one tip. |
 | `soreness_card.dart` | How do your legs feel? |
@@ -143,7 +144,7 @@ Pieces used by more than one page. Look here before making a new one, especially
 | `route_view.dart` | Draws a route, its colours and its numbers. |
 | `share_cards.dart`, `share_looks.dart` | Cards to share after a workout. |
 | `report_sheet.dart` | Choosing what goes in a report. |
-| `share_app_row.dart` | Buttons for the share apps that are installed (Instagram, WhatsApp, Snapchat, Reddit). |
+| `share_app_row.dart` | The button "My feed", and buttons for the share apps that are installed (Instagram, WhatsApp, Snapchat, Reddit). |
 
 ## Celebrations
 

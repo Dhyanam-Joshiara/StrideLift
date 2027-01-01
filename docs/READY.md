@@ -2,7 +2,7 @@
 
 Three features made only from what you already log. The app shows and suggests. Nothing changes without your tap. None of this is a medical value.
 
-Periods and lifestyle notes are not used in any of the three, and never named. One answer counts: "Pregnancy" on the Cycle page or in My plan. Then the score never asks for more than last time and says "because of an answer you gave", without the word.
+Periods are not used in any of the three, and never named. Lifestyle notes lower the ready score, for people who use that page, and are only called "Lifestyle notes" ([how much](LIFESTYLE.md#what-it-does-to-the-ready-score-and-the-workout)). One answer counts: "Pregnancy" on the Cycle page or in My plan. Then the score never asks for more than last time and says "because of an answer you gave", without the word.
 
 # Ready score
 
@@ -20,7 +20,7 @@ Shown at the top of Home until you have trained that day. When the advice is not
 | Muscles | 25% | How far the muscles for today have recovered. Your answers come first, the estimate second ([how](RECOVERY.md)). A run in the last days counts for the legs |
 | Training of the last days | 20% | Starts at 100. 4 hard days in a row take 15 off, 5 take 30, 6 or more take 60. Much more training than usual takes 35 off, more running than usual 20, one big jump in a run 15 |
 
-The number is the average of the parts that are known.
+The number is the average of the parts that are known. Notes on the [Lifestyle](LIFESTYLE.md) page can take up to 25 off.
 
 **Naps count.** The hours are your main sleep plus naps of that day. A nap without a night leaves sleep unknown. The rating is the one of the main sleep ([rule](MOOD_AND_SLEEP.md#naps-and-a-second-sleep)).
 

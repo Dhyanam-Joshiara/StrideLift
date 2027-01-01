@@ -47,7 +47,7 @@ One object, `fit`, holds everything the app knows. Screens read from it and call
 | `evening_state.dart` | Evening minute and its reminder. |
 | `care_state.dart` | Water and bed reminders, and the shopping list. |
 | `cycle_state.dart` | The period log. Its data is kept in a note of its own. |
-| `lifestyle_state.dart` | Lifestyle notes and aims. |
+| `lifestyle_state.dart` | Lifestyle notes and aims, and what they take off the ready score. |
 
 ## Progress
 

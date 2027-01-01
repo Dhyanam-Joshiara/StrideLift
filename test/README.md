@@ -1,6 +1,6 @@
 # test: automated checks
 
-About 3,600 checks that run without a phone. GitHub runs them on every pull request, on every push to `main`, and again before it builds a release.
+More than 3,600 checks that run without a phone. GitHub runs them on every pull request, on every push to `main`, and again before it builds a release.
 
 ```
 flutter test                      # everything, about ten minutes
@@ -21,6 +21,7 @@ flutter test test/split_test.dart # one file
 | Past days, moved plans, calendar, warm-up, Strava file | `easy_logging_test` |
 | Updating the app | `app_updater_test` |
 | Tips, tour and What's new | `tips_test` |
+| Step by step guides | `guides_test` |
 | My plan | `energy_plan_test` |
 | Reminders | `motivation_test` |
 | Medals | `medals_test`, `gamification_test` |
@@ -70,6 +71,8 @@ setUp(() async {
 ## Pitfalls
 
 - `flutter_test_config.dart` sets up every test file.
+- Do not write a year or a month into an expected text. A test failed on New Year's Day because the app, rightly, began to show the year of an old date.
+- To open the keyboard, set `tester.view.viewInsets` in real pixels: the height times `devicePixelRatio`.
 - Use a fixed time when a page depends on the hour, for example `fit.soreClock`. Home looks different in the evening.
 - Avoid `pumpAndSettle` on Home: its animations never settle.
 - Database rules have their own tests in [`firebase/`](../firebase/README.md).

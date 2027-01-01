@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-enum HomeExtraKind { raceDay, reminders, recovery, evening, update, backup, cycle, photo, missions, race, challenge }
+enum HomeExtraKind { raceDay, reminders, recovery, evening, update, backup, cycle, photo, guides, missions, race, challenge }
 
 class HomeExtra {
   const HomeExtra(this.kind);
@@ -30,7 +30,7 @@ mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskSta
     return (plan != null && goalsDone(plan) < plan.goals.length) || runningChallenges.any((c) => !ownReached(c));
   }
 
-  HomeExtra? homeExtra(DateTime now, {bool update = false, bool backup = false, bool hint = false}) {
+  HomeExtra? homeExtra(DateTime now, {bool update = false, bool backup = false, bool hint = false, bool guides = false}) {
     if (!onboarded) return null;
     final race = raceCard;
     if (race != null && race.date == dayOf(now)) return const HomeExtra(HomeExtraKind.raceDay);
@@ -49,6 +49,8 @@ mixin HomeExtraState on MotivationState, TimelineState, RunState, SorenessAskSta
         ? HomeExtraKind.cycle
         : photoNew
         ? HomeExtraKind.photo
+        : guides
+        ? HomeExtraKind.guides
         : missionCardDue
         ? HomeExtraKind.missions
         : photoDue

@@ -80,6 +80,7 @@ mixin ReadyState on NextSetState, CycleState, EveningState {
       work: plan.work,
       lightWeek: deloadWeek,
       fasting: fastOn(today) != null,
+      habitsOff: lifeLoad.off,
     ));
   }
 }

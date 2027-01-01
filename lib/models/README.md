@@ -60,7 +60,7 @@ Plain classes that describe one thing, usually with `toJson` and `fromJson`. No 
 | `patterns.dart` | What works for you: sleep and lifts, time of day and more |
 | `evening.dart` | The good thing of the day for Evening minute |
 | `cycle.dart` | Period log: phases, estimates and limits ([rules](../../docs/CYCLE.md)) |
-| `lifestyle.dart` | Notes and aims for alcohol, smoking and more ([rules](../../docs/LIFESTYLE.md)) |
+| `lifestyle.dart` | Notes, aims, colours and effect of alcohol, smoking and more ([rules](../../docs/LIFESTYLE.md)) |
 | `well_times.dart` | Good times for water and bed |
 | `pain_words.dart` | Finds words for pain in a note |
 | `sanity.dart` | Notices a weight in the wrong unit or an impossible value |

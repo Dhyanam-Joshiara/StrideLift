@@ -20,6 +20,7 @@ Everything that ships with the app and never changes while it runs: exercises, b
 | `fasting_foods.dart` | What is usual and not usual on a fasting day. **Written by [`tools/indian_foods`](../../tools/indian_foods/README.md)** |
 | `awards.dart` | Medal categories, names, texts and which medals have picture files |
 | `medal_look.dart` | Metal, shape and icon of each medal |
+| `guides.dart` | The step by step guides for new users |
 | `tips.dart` | The tips for new users, the tour steps and "What's new" |
 
 Weekly splits are in `lib/models/split.dart`. A split says *which muscles*, a programme says *which exercises*.
@@ -29,6 +30,10 @@ Weekly splits are in `lib/models/split.dart`. A split says *which muscles*, a pr
 1. Add an `Exercise(...)` to `exercise_catalog.dart` with a new id that was never used.
 2. Draw it with [`tools/figure`](../../tools/figure/README.md), a man and a woman. Point `art:` at the name of the drawing in `assets/lines/`.
 3. Run `flutter test test/catalog_test.dart`. It checks that drawings exist and that none is left unused.
+
+## Adding a guide
+
+Add a `HowTo` to `howTos()` in `guides.dart`: an icon, a title, 3 to 5 steps and where "Show me" leads. The steps are one text in `app_en.arb`, one line each. Write the names of buttons in quotes: `test/guides_test.dart` checks that a button is really called that.
 
 ## Adding a medal
 
