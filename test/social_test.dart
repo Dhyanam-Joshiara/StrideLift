@@ -535,7 +535,7 @@ void main() {
         ..posted('zed', 'p1', data: {'photo': true, 'ratio': 1.5})
         ..posted('cat', 'p2', data: {'photo': true})
         ..docs['users/zed/posts/p1/photo/p'] = {'b': base64Encode(jpg())};
-      final s = Social.instance = build()..shelf = PhotoShelf(() async => home);
+      final s = Social.instance = build()..shelf = _SlowShelf(() async => home);
       await s.join(as: 'Me', color: 3, share: {...kSocialShares});
       await s.refresh(force: true);
       final p = s.feed.firstWhere((p) => p.id == 'p1');
@@ -545,10 +545,12 @@ void main() {
       expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull);
       cloud.docs['users/cat/posts/p2/photo/p'] = {'b': base64Encode(jpg(2400))};
       expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull, reason: 'no phone has to open a giant picture');
-      await pumpEventQueue();
+      for (var i = 0; i < 200 && !await File('${home.path}/feed/p1.jpg').exists(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
       expect(await PhotoShelf(() async => home).read('p1'), jpg());
       await s.signOut();
-      for (var i = 0; i < 50 && await File('${home.path}/feed/p1.jpg').exists(); i++) {
+      for (var i = 0; i < 200 && await File('${home.path}/feed/p1.jpg').exists(); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
       }
       expect(await File('${home.path}/feed/p1.jpg').exists(), isFalse);
@@ -1680,4 +1682,14 @@ void main() {
       });
     }
   });
+}
+
+class _SlowShelf extends PhotoShelf {
+  _SlowShelf(super.home);
+
+  @override
+  Future<void> keep(String id, Uint8List bytes) async {
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    await super.keep(id, bytes);
+  }
 }

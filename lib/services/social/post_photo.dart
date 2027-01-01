@@ -102,7 +102,9 @@ class PhotoShelf {
     try {
       final f = await _file(id);
       await f.parent.create(recursive: true);
-      await f.writeAsBytes(bytes, flush: true);
+      final part = File('${f.path}.${identityHashCode(bytes)}.part');
+      await part.writeAsBytes(bytes, flush: true);
+      await part.rename(f.path);
     } catch (_) {}
   }
 
