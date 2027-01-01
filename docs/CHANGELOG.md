@@ -6,7 +6,7 @@
 2. **When to breathe out.** Every exercise says it in one line. "How to breathe while training" explains lifting and running.
 3. **Guided yoga.** Seven flows: sun salutation, wake up, strength, after lifting, after a run, balance, before sleep. A picture for each pose, a voice that names it, and the breath. It is saved in your history. [How it works](YOGA.md)
 4. **Twelve yoga poses** are new in the exercise list, with drawings and steps.
-5. **Faster.** Above all with months of data: opening the app, Sleep and mood, History, and saving. [What was measured](PROJECT.md)
+5. **Faster with a long history.** Sleep and mood and the History page open about three times faster, and Home and the profile need about a third less work each time something changes. [What was measured](PROJECT.md#version-1160-built-1-january-2027)
 6. **A new guide:** "Breathe and do yoga".
 
 ## 1.15.2

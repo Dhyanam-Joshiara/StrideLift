@@ -69,6 +69,30 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
+## Version 1.16.0: built 1 January 2027
+
+**Asked for by the owner:** breathing for workouts, breathing for mindfulness with a psychedelic, shamanic kind, yoga, and a check that the app stays fast with all the new things.
+
+- **Breathing** had four rhythms inside Recovery. Now it is a page with 13, see [BREATHING.md](BREATHING.md). The shamanic one is short and gentle on purpose: the real sessions last hours and need a trained person, and fast breathing is dangerous with some illnesses.
+- **Yoga** could only be logged. Now there are seven guided flows and twelve new poses, see [YOGA.md](YOGA.md). No yoga teacher has checked the flows yet.
+
+**Speed.** Measured with two years of data (416 workouts, 730 nights), once with 1.15.2 and once with this version, twice each, in the test program on a computer. That is much slower than the finished app on a phone, so only the comparison counts. Milliseconds:
+
+| Page | Open, before | Open, now | After a change, before | After a change, now |
+|---|---|---|---|---|
+| Sleep and mood | 172 | 61 | 135 | 27 |
+| History | 150 | 53 | 19 | 14 |
+| Food | 76 | 51 | 51 | 33 |
+| Profile | 79 | 68 | 30 | 17 |
+| Home | 82 | 84 | 45 | 29 |
+| Progress | 59 | 54 | 27 | 18 |
+| Exercises | 142 | 138 | 32 | 35 |
+
+- **Why it was slow:** some pages searched through all nights or all exercises again for every single row. Now each is looked up once, and the result is kept until something changes (`_remember`, `WatchedList`). `test/speed_test.dart` checks that nothing old is ever shown.
+- **Not faster:** the start of the app, and opening Home and Exercises. There the time goes into drawing, not into calculating.
+- **Scrolling:** about 2 ms a step on most pages and 9 ms in the exercise list, with 16 ms allowed. The first time the muscle map comes into view takes up to 27 ms in the test program.
+- **Not checked:** a real phone. None can be connected here.
+
 ## Version 1.15.2: built 31 December 2026 and 1 January 2027
 
 **Found by the owner on the phone**, after the first friend had joined:
@@ -484,6 +508,7 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
+| 1.16.0 | Breathing, guided yoga, twelve poses, faster pages |
 | 1.15.2 | Chat with the keyboard open, share pictures to the feed, other machines, guides, Lifestyle in the score |
 | 1.15.1 | The real 1.15.0, several quick picks, cardio in sight, filter by part of a muscle |
 | 1.15.0 | The week as a race with friends, a feed, backup to the same Google account. The download held 1.14.1 by mistake |
