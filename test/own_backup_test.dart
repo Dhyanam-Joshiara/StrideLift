@@ -742,11 +742,11 @@ void main() {
       await tester.runAsync(b.run);
       await show(tester, const Size(320, 640),
           MaterialApp(theme: AppTheme.dark, home: const Scaffold(body: HomeMotivationCards())));
-      expect(find.text(t.bkStaleHome('June 15')), findsOneWidget);
+      expect(find.text(t.bkStaleHome(t.dayAndMonth(DateTime(2026, 6, 15)))), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.tap(find.bySemanticsLabel(t.tipsClose));
       await tester.pump();
-      expect(find.text(t.bkStaleHome('June 15')), findsNothing);
+      expect(find.text(t.bkStaleHome(t.dayAndMonth(DateTime(2026, 6, 15)))), findsNothing);
       await leave(tester);
     });
   });
