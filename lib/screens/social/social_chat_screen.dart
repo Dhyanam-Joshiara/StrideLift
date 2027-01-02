@@ -79,9 +79,7 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
     final list = r == null ? const <ChatMessage>[] : _s.visible(r).reversed.toList();
     final trouble = _s.problem;
     final ended = r != null && (r.ended || !_s.active || (_isGroup ? g == null : f == null));
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
+    return SafeArea(
         child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 14, 8),
@@ -145,7 +143,6 @@ class _SocialChatScreenState extends State<SocialChatScreen> with WidgetsBinding
               child: PrimaryButton(label: t.socCheerSend, onTap: () => showCheers(context, f)),
             ),
         ]),
-      ),
     );
   }
 

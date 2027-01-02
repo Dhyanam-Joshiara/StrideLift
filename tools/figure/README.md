@@ -1,6 +1,6 @@
 # Exercise drawings
 
-Draws the outlines of a real 3D body, man or woman, for any moment of an exercise. Every moment comes from the same body, so the movement is smooth and the lines keep one width. All 525 drawings of the app come from here.
+Draws the outlines of a real 3D body, man or woman, for any moment of an exercise. Every moment comes from the same body, so the movement is smooth and the lines keep one width. All 537 drawings of the app come from here.
 
 ## How a drawing is made
 

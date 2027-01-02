@@ -28,6 +28,7 @@ void main() {
   });
 
   test('every new drawing opens, stays in its picture and shows a muscle', () async {
+    const atRest = {'prayer-pose', 'corpse-pose'};
     final helped = {
       for (final e in kExercises)
         if (fit.shownShares(e) case final v when v.isNotEmpty && !v.values.any((x) => x >= kMainShare)) e.art,
@@ -43,7 +44,7 @@ void main() {
           if (!(helped.contains(s) ? x.helpers : x.main).getBounds().isEmpty) muscle++;
           if (!x.detail.getBounds().isEmpty) fine++;
         }
-        expect(muscle, greaterThan(half), reason: '$s $f shows its muscle');
+        if (!atRest.contains(s)) expect(muscle, greaterThan(half), reason: '$s $f shows its muscle');
         expect(fine, greaterThan(half), reason: '$s $f has fine lines');
         for (final (i, x) in art.frames.indexed.skip(1)) {
           final a = art.frames[i - 1].outline.getBounds(), b = x.outline.getBounds();

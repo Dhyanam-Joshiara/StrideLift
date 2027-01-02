@@ -12,6 +12,8 @@ import '../models/progress_report.dart';
 import '../screens/recap_screen.dart' show openRecap;
 import '../services/file_share.dart';
 import '../services/progress_reports.dart';
+import '../screens/social/social_feed.dart' show showPostSheet;
+import '../services/social/post_photo.dart';
 import '../services/share_apps.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -757,7 +759,9 @@ class _ShareReportState extends State<_ShareReport> {
   final _card = GlobalKey();
   bool _busy = false;
 
-  Future<void> _share([ShareApp? app]) async {
+  Future<void> _toFeed() => _share(null, true);
+
+  Future<void> _share([ShareApp? app, bool feed = false]) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -768,7 +772,11 @@ class _ShareReportState extends State<_ShareReport> {
       image.dispose();
       if (data == null || !mounted) return;
       const name = 'stridelift-report.png';
-      if (app == null) {
+      if (feed) {
+        final photo = await shrinkPhoto(data.buffer.asUint8List());
+        if (photo == null) throw StateError('shrink');
+        if (mounted) await showPostSheet(context, photo: photo);
+      } else if (app == null) {
         await shareFile(name, data.buffer.asUint8List(), mime: 'image/png', subject: 'StrideLift');
       } else {
         await shareToApp(app, await shareTempFile(name, await onShareBackdrop(data.buffer.asUint8List())));
@@ -795,6 +803,7 @@ class _ShareReportState extends State<_ShareReport> {
         ),
         const SizedBox(height: 14),
         ShareAppRow(
+          onFeed: _toFeed,
           onSend: _share,
           onMore: _share,
           alone: PrimaryButton(label: sentenceCase(t.share), height: 52, onTap: _share),

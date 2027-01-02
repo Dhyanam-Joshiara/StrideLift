@@ -17,6 +17,8 @@ import '../widgets/ui_kit.dart';
 
 import '../services/file_share.dart';
 import '../services/share_apps.dart';
+import '../services/social/post_photo.dart';
+import 'social/social_feed.dart' show showPostSheet;
 import '../catalog/awards.dart';
 import '../widgets/medal.dart';
 import '../widgets/share_app_row.dart';
@@ -56,7 +58,9 @@ class _ShareSheetState extends State<_ShareSheet> {
         ShareKind.compare => t.shareCompare,
       };
 
-  Future<void> _share([ShareApp? app]) async {
+  Future<void> _toFeed() => _share(null, true);
+
+  Future<void> _share([ShareApp? app, bool feed = false]) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -69,7 +73,11 @@ class _ShareSheetState extends State<_ShareSheet> {
 
       if (!mounted) return;
       final name = 'stridelift-${widget.medal == null ? _kind.name : 'medal'}.png';
-      if (app == null) {
+      if (feed) {
+        final photo = await shrinkPhoto(data.buffer.asUint8List());
+        if (photo == null) throw StateError('shrink');
+        if (mounted) await showPostSheet(context, photo: photo);
+      } else if (app == null) {
         await shareFile(name, data.buffer.asUint8List(), mime: 'image/png', subject: 'StrideLift');
       } else {
         final flat = await onShareBackdrop(data.buffer.asUint8List());
@@ -189,6 +197,7 @@ class _ShareSheetState extends State<_ShareSheet> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 6, 20, 16),
               child: ShareAppRow(
+                onFeed: _toFeed,
                 onSend: _share,
                 onMore: _share,
                 alone: PrimaryButton(label: sentenceCase(t.share), height: 52, onTap: _share),

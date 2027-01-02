@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.16.0
+
+1. **Breathing.** Home, More, "Breathing": 13 exercises. Short ones for your workout, slow ones to calm down, and a part for mindfulness with alternate nostrils, humming bee, ocean breath, deep breaths with a pause, and a short shamanic rhythm with a drum. The two strong ones ask about your health first and end with two calm minutes. [All of them, and sources](BREATHING.md)
+2. **When to breathe out.** Every exercise says it in one line. "How to breathe while training" explains lifting and running.
+3. **Guided yoga.** Seven flows: sun salutation, wake up, strength, after lifting, after a run, balance, before sleep. A picture for each pose, a voice that names it, and the breath. It is saved in your history. [How it works](YOGA.md)
+4. **Twelve yoga poses** are new in the exercise list, with drawings and steps.
+5. **Faster with a long history.** Sleep and mood and the History page open about three times faster, and Home and the profile need about a third less work each time something changes. [What was measured](PROJECT.md#version-1160-built-1-january-2027)
+6. **A new guide:** "Breathe and do yoga".
+7. **Screen readers** say the name of the Friends card on Home.
+
+## 1.15.2
+
+1. **Chat works with the keyboard open.** The box to write in jumped to the top of the page and "Send" did nothing until the keyboard was closed. Now it stands right above the keyboard. The form for joining Friends had the same fault.
+2. **Straight to your feed.** Tap "Share" on a workout picture, a medal, your streak, a recap or a report, then "My feed".
+3. **Pictures without a background are readable.** White words on a see-through picture ended up on white. They now get a dark ground, black words a light one, and the empty space around is cut off.
+4. **Tall photos are shown whole** in the feed, no longer cut at the top and bottom.
+5. **Another machine today?** The app now asks when a machine needs much less weight too, not only when it needs more. Your next sets then follow the new weight, and your usual weights stay as they are. [How it works](MACHINES.md)
+6. **Same part again?** The tip for a part of a muscle you left out now comes before the first set, while you can still swap. Three curls name the side of the upper arm too. [How it works](MUSCLE_PARTS.md)
+7. **Step by step guides.** Ten short guides, from the first workout to sharing with friends, each with a button that takes you there. New people see them on Home, everyone under About, Tips and tour. The first tour shows Friends too.
+8. **Lifestyle in colour.** Once is blue, more is yellow, a lot is red.
+9. **Lifestyle counts in the ready score.** Alcohol, cigarettes and weed lower it for a day, and after much alcohol the workout gets lighter. Masturbation counts only if your own notes show worse sleep or mood. You can switch this off. [Why, and how much](LIFESTYLE.md)
+
 ## 1.15.1
 
 The download called 1.15.0 held the old app by mistake, so phones updated and stayed on 1.14.1. This version is the real one: everything below under 1.15.0, and:

@@ -69,7 +69,51 @@ Two testers, four imaginary people, 23 December 2026. No crash. **The owner pick
 | F32 | Ready-made routines give beginners barbell lifts (was O10) | Medium |
 | F30 | Small ones: text for pyramids, two time spans on the muscle map, 9999999 kg accepted, a lighter part can be heavier, titles and dates cut, start and end time mixed on share pictures | Low |
 
-## Version 1.15.1: built 31 December 2026
+## Version 1.16.0: built 1 January 2027
+
+**Asked for by the owner:** breathing for workouts, breathing for mindfulness with a psychedelic, shamanic kind, yoga, and a check that the app stays fast with all the new things.
+
+- **Breathing** had four rhythms inside Recovery. Now it is a page with 13, see [BREATHING.md](BREATHING.md). The shamanic one is short and gentle on purpose: the real sessions last hours and need a trained person, and fast breathing is dangerous with some illnesses.
+- **Yoga** could only be logged. Now there are seven guided flows and twelve new poses, see [YOGA.md](YOGA.md). No yoga teacher has checked the flows yet.
+
+**Speed.** Measured with two years of data (418 workouts, 104 runs, 730 nights), once with 1.15.2 and once with this version, twice each, in the test program on a computer. That is much slower than the finished app on a phone, so only the comparison counts. Milliseconds:
+
+| Page | Open, before | Open, now | After a change, before | After a change, now |
+|---|---|---|---|---|
+| Sleep and mood | 172 | 61 | 135 | 27 |
+| History | 150 | 53 | 19 | 14 |
+| Food | 76 | 51 | 51 | 33 |
+| Profile | 79 | 68 | 30 | 17 |
+| Home | 82 | 84 | 45 | 29 |
+| Progress | 59 | 54 | 27 | 18 |
+| Exercises | 142 | 138 | 32 | 35 |
+
+- **Why it was slow:** some pages searched through all nights or all exercises again for every single row. Now each is looked up once, and the result is kept until something changes (`_remember`, `WatchedList`). `test/speed_test.dart` checks that nothing old is ever shown.
+- **Not faster:** the start of the app, and opening Home and Exercises. There the time goes into drawing, not into calculating.
+- **Scrolling:** about 2 ms a step on most pages and 9 ms in the exercise list, with 16 ms allowed. The first time the muscle map comes into view takes up to 27 ms in the test program.
+- **Not checked:** a real phone. None can be connected here.
+
+## Version 1.15.2: built 31 December 2026 and 1 January 2027
+
+**Found by the owner on the phone**, after the first friend had joined:
+
+- **Chat.** The frame of the app already makes room for the keyboard, and the chat page did it a second time. The page became too short, so "Send" lay outside of it and could not be tapped. No test had opened the keyboard there; now one does, for the chat, the group chat and the form for joining.
+- **White pictures.** A photo in the feed is a JPEG, which has no see-through parts, so they became white. The ground is now chosen by the colour of the words.
+
+- **Another machine.** A reverse fly machine with fewer pulleys needed 12 kg instead of 22.5. The question "Another machine today?" stayed away, because only the heaviest set was compared, and the sets still to come held the usual 31.5 kg. Those sets did not follow either.
+- **Same part of a muscle, checked on request.** It worked, but with exercises done before it was folded behind "+1" until the first set, too late to swap. Three curls gave no tip.
+
+**Lifestyle, asked for on 1 January 2027:** dots that go from blue over yellow to red with the amount, and habits that change the score and the workout.
+
+- The page was neutral on purpose until now: no red, nothing used elsewhere. The owner decided otherwise for the colours and the score. It can be switched off on the page.
+- **Masturbation is the one exception.** It was asked for too, but nine studies found no effect on strength or fitness, so a fixed deduction would be wrong. It counts when the person's own notes show worse sleep or mood.
+- The app still never names a habit outside of its page.
+
+**Guides for new people, asked for on 1 January 2027:** tips were single sentences, and a new person never saw the ones of past versions. Now there are ten guides with four steps each. A test checks that every button a guide names exists under that name.
+
+**Asked for by the owner:** share the workout picture to the feed from its own page. The button "My feed" is in the shared row of share buttons, so medals, streak, recap and reports have it too. It shows only for people who joined Friends. The post starts without the numbers of the workout, because the picture already says them; one tap adds them.
+
+## Version 1.15.1: published 31 December 2026, files checked
 
 **What went wrong with 1.15.0:** the release was made before the pull request was merged, so GitHub built the old code from `main` under the new number. Phones downloaded it, installed it and still said 1.14.1, again and again.
 
@@ -464,6 +508,8 @@ Looked at and left out: apps with an AGPL licence for code ([LiftLog](https://gi
 
 | Version | In one line |
 |---|---|
+| 1.16.0 | Breathing, guided yoga, twelve poses, faster pages |
+| 1.15.2 | Chat with the keyboard open, share pictures to the feed, other machines, guides, Lifestyle in the score |
 | 1.15.1 | The real 1.15.0, several quick picks, cardio in sight, filter by part of a muscle |
 | 1.15.0 | The week as a race with friends, a feed, backup to the same Google account. The download held 1.14.1 by mistake |
 | 1.14.0 | Friends, groups, leaderboards and chat |

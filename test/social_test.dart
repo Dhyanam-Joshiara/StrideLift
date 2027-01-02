@@ -27,9 +27,14 @@ import 'package:gymmane/services/social/social_stand.dart';
 import 'package:gymmane/services/social/social_stats.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_theme.dart';
+import 'package:gymmane/screens/sticker_screen.dart';
+import 'package:gymmane/widgets/share_app_row.dart';
+import 'package:gymmane/widgets/look/ground.dart';
+import 'package:gymmane/widgets/ui_kit.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:image/image.dart' as img;
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeCloud {
@@ -530,7 +535,7 @@ void main() {
         ..posted('zed', 'p1', data: {'photo': true, 'ratio': 1.5})
         ..posted('cat', 'p2', data: {'photo': true})
         ..docs['users/zed/posts/p1/photo/p'] = {'b': base64Encode(jpg())};
-      final s = Social.instance = build()..shelf = PhotoShelf(() async => home);
+      final s = Social.instance = build()..shelf = _SlowShelf(() async => home);
       await s.join(as: 'Me', color: 3, share: {...kSocialShares});
       await s.refresh(force: true);
       final p = s.feed.firstWhere((p) => p.id == 'p1');
@@ -540,10 +545,12 @@ void main() {
       expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull);
       cloud.docs['users/cat/posts/p2/photo/p'] = {'b': base64Encode(jpg(2400))};
       expect(await s.photoOf(s.feed.firstWhere((p) => p.id == 'p2')), isNull, reason: 'no phone has to open a giant picture');
-      await pumpEventQueue();
+      for (var i = 0; i < 200 && !await File('${home.path}/feed/p1.jpg').exists(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
       expect(await PhotoShelf(() async => home).read('p1'), jpg());
       await s.signOut();
-      for (var i = 0; i < 50 && await File('${home.path}/feed/p1.jpg').exists(); i++) {
+      for (var i = 0; i < 200 && await File('${home.path}/feed/p1.jpg').exists(); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
       }
       expect(await File('${home.path}/feed/p1.jpg').exists(), isFalse);
@@ -642,6 +649,28 @@ void main() {
       expect(small.ratio, closeTo(4 / 3, 0.02));
       expect(String.fromCharCodes(small.bytes), isNot(contains('Exif')));
       expect(await shrinkPhoto(Uint8List.fromList([1, 2, 3])), isNull);
+    });
+
+    test('a picture without background gets one, and loses the empty space', () async {
+      img.Image sticker(int shade) {
+        final pic = img.Image(width: 540, height: 960, numChannels: 4);
+        img.fillRect(pic, x1: 40, y1: 300, x2: 400, y2: 600, color: img.ColorRgba8(shade, shade, shade, 255));
+        return pic;
+      }
+
+      for (final (shade, ground) in [(255, lessThan(60)), (0, greaterThan(200))]) {
+        final small = (await shrinkPhoto(img.encodePng(sticker(shade))))!;
+        final back = img.decodeJpg(small.bytes)!;
+        expect(small.ratio, inInclusiveRange(0.8, 1.45));
+        expect(back.height, lessThan(500), reason: 'the empty part is cut off');
+        expect(back.getPixel(3, 3).r, ground, reason: 'white words need a dark ground, black words a light one');
+        expect((back.getPixel(back.width ~/ 2, back.height ~/ 2).r - shade).abs(), lessThan(12));
+      }
+      final solid = img.fill(img.Image(width: 300, height: 200, numChannels: 4), color: img.ColorRgba8(200, 30, 30, 255));
+      final kept = img.decodeJpg((await shrinkPhoto(img.encodePng(solid)))!.bytes)!;
+      expect((kept.width, kept.height), (300, 200), reason: 'a normal photo stays as it is');
+      final nothing = img.Image(width: 50, height: 50, numChannels: 4);
+      expect(await shrinkPhoto(img.encodePng(nothing)), isNotNull);
     });
   });
 
@@ -1440,6 +1469,109 @@ void main() {
     });
 
     for (final size in const [Size(320, 640), Size(360, 780)]) {
+      testWidgets('a workout picture goes to the feed at ${size.width.toInt()}x${size.height.toInt()}', (tester) async {
+        final s = Social.instance = build();
+        await show(tester, size);
+        final work = LoggedSession(DateTime.now(), 5700, [
+          LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 60)]),
+        ]);
+        unawaited(showStickerEditor(tester.element(find.byType(Navigator).first), work));
+        await settle(tester);
+        expect(ShareAppRow.hasFeed, isFalse, reason: 'only for people who joined');
+        await tester.runAsync(() => s.join(as: 'Me', color: 1, share: {...kSocialShares}));
+        await tester.tap(find.descendant(of: find.byType(StickerEditor), matching: find.byWidgetPredicate((w) => w is PrimaryButton && w.label == t.share)));
+        await settle(tester);
+        expect(find.text(t.shareFeed), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text(t.shareFeed));
+        for (var i = 0; i < 100 && find.text(t.socPostTitle).evaluate().isEmpty; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        }
+        await settle(tester);
+        expect(find.text(t.socPostTitle), findsOneWidget);
+        expect(find.byType(WholePicture), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text(t.socPostGo));
+        for (var i = 0; i < 40 && s.feed.isEmpty; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+        }
+        await settle(tester);
+        expect(s.feed.single.photo, isTrue);
+        expect(cloud.docs['${s.feed.single.path}/photo/p'], isNotNull);
+        expect(find.byType(StickerEditor), findsOneWidget, reason: 'back at the picture, to share it elsewhere too');
+        expect(tester.takeException(), isNull);
+        await end(tester);
+      });
+
+      testWidgets('the keyboard leaves room to write and send at ${size.width.toInt()}x${size.height.toInt()}', (tester) async {
+        const keyboard = 300.0;
+        final top = size.height - keyboard;
+        cloud
+          ..friend('zed', 'Zed', card: {'workouts': 2}, at: cloud.now)
+          ..groupOf('g1', 'Runners', 'me', {'me': {'name': 'Me'}, 'zed': {'name': 'Zed'}});
+        final s = Social.instance = build();
+        await show(tester, size);
+        goFriends();
+        await settle(tester);
+        await tester.tap(find.text(t.socJoinGo));
+        await settle(tester);
+        await tester.ensureVisible(find.byType(TextField).first);
+        await settle(tester);
+        tester.view.viewInsets = const FakeViewPadding(bottom: keyboard * 2);
+        addTearDown(tester.view.resetViewInsets);
+        await tester.showKeyboard(find.byType(TextField).first);
+        await settle(tester);
+        expect(tester.takeException(), isNull);
+        expect(tester.getRect(find.byType(Ground).last).bottom, closeTo(top, 1), reason: 'the form ends at the keyboard');
+        tester.view.viewInsets = FakeViewPadding.zero;
+        FocusManager.instance.primaryFocus?.unfocus();
+        await settle(tester);
+        await tester.runAsync(() async {
+          await s.join(as: 'Me', color: 1, share: {...kSocialShares});
+          cloud.docs['private/me']!['groups'] = ['g1'];
+          await s.refresh(force: true);
+          await s.refresh(force: true);
+        });
+        await settle(tester);
+        for (final (path, open) in [('links/me_zed', () => goFriendChat(s.friend('zed')!)), ('groups/g1', () => goGroupChat(s.groups.single))]) {
+          await tester.runAsync(() async {
+            open();
+            await Future<void>.delayed(const Duration(milliseconds: 20));
+          });
+          await settle(tester);
+          final input = find.descendant(of: find.byType(SocialChatScreen), matching: find.byType(TextField));
+          await tester.tap(input);
+          tester.view.viewInsets = const FakeViewPadding(bottom: keyboard * 2);
+          await settle(tester);
+          expect(tester.takeException(), isNull);
+          final box = tester.getRect(input);
+          expect(box.bottom, lessThanOrEqualTo(top));
+          expect(box.bottom, greaterThan(top - 40), reason: 'right above the keyboard, not at the top');
+          await tester.enterText(input, 'See you at the gym');
+          await settle(tester);
+          final button = find.byIcon(PhosphorIconsFill.paperPlaneRight);
+          expect(button.hitTestable(), findsOneWidget);
+          await tester.tap(button);
+          final sent = s.room(path.split('/').last, isGroup: path.startsWith('groups'));
+          for (var i = 0; i < 40 && sent.messages.last.state == SendState.sending; i++) {
+            await tester.pump(const Duration(milliseconds: 50));
+            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+          }
+          expect(sent.messages.last.state, SendState.sent);
+          await settle(tester);
+          expect(cloud.docs.entries.where((e) => e.key.startsWith('$path/') && e.value['text'] == 'See you at the gym'), hasLength(1));
+          expect(find.text('See you at the gym').hitTestable(), findsOneWidget, reason: 'and the message is seen above the box');
+          expect(tester.widget<TextField>(input).controller!.text, isEmpty);
+          tester.view.viewInsets = FakeViewPadding.zero;
+          FocusManager.instance.primaryFocus?.unfocus();
+          fit.popRoute();
+          await settle(tester);
+        }
+        await end(tester);
+      });
+
       testWidgets('every page fits at ${size.width.toInt()}x${size.height.toInt()}', (tester) async {
         final today = todayDate();
         const long = 'Maximiliana Alexandrin';
@@ -1550,4 +1682,14 @@ void main() {
       });
     }
   });
+}
+
+class _SlowShelf extends PhotoShelf {
+  _SlowShelf(super.home);
+
+  @override
+  Future<void> keep(String id, Uint8List bytes) async {
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    await super.keep(id, bytes);
+  }
 }

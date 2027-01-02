@@ -1,6 +1,20 @@
 part of 'fit_state.dart';
 
-mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionState, EnergyPlanState, TrainingState, WorkoutState, BarCountState {
+mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, LifestyleState, NutritionState, EnergyPlanState, TrainingState, WorkoutState, BarCountState {
+  BreathCue? breathCueOf(Exercise e) =>
+      breathCue(e, kind: kindOf(e), timed: isTimed(e.id), steps: activeExerciseSteps(e));
+
+  List<YogaFlow> get yogaFlows => [
+        for (final f in kYogaFlows)
+          if (!expecting || !f.poses.any((p) => kYogaOnBelly.contains(p) || kYogaOnBack.contains(p))) f,
+      ];
+
+  bool get strongBreathing =>
+      !knownUnderAge &&
+      !expecting &&
+      !(planSafety?.has(HealthFact.heart) ?? false) &&
+      !(planSafety?.has(HealthFact.pressure) ?? false);
+
   int _liftsIn(Iterable<String> ids) => ids.where(countsForMuscles).length;
 
   List<PastLift> _pastOf(String id) {
@@ -105,6 +119,7 @@ mixin NextSetState on FitCore, NotesState, StatsState, WellnessState, NutritionS
       injured: days.contains('injury'),
       hardRow: hardDaysInARow,
       hardWeek: trainingForm?.zone == FormZone.tooHard,
+      habits: lifeLoad.points,
       steadyPlan: expecting || (planSafety?.has(HealthFact.heart) ?? false),
     );
   }

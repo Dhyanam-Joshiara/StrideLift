@@ -12,13 +12,23 @@ mixin LibraryState on FitCore {
   int _customSeq = 0;
   List<Exercise>? _builtInExercises;
 
-  List<Exercise> get allExercises => [
-        ...(_builtInExercises ??= [
-          for (final e in kExercises)
-            if (secondaryOverride[e.id] case final s?) e.copyWith(secondary: _cleanSecondary(e.primary, s)) else e,
-        ]),
-        ...customExercises,
+  List<Exercise> _everyExercise = const [];
+  Map<String, Exercise> _exerciseIndex = const {};
+  (List<Exercise>?, int)? _everyFrom;
+
+  List<Exercise> get allExercises {
+    final from = (_builtInExercises, customExercises.changes);
+    if (_everyFrom == null || _builtInExercises == null || _everyFrom != from) {
+      final built = _builtInExercises ??= [
+        for (final e in kExercises)
+          if (secondaryOverride[e.id] case final s?) e.copyWith(secondary: _cleanSecondary(e.primary, s)) else e,
       ];
+      _everyExercise = List.unmodifiable([...built, ...customExercises]);
+      _exerciseIndex = {for (final e in _everyExercise.reversed) e.id: e};
+      _everyFrom = (built, customExercises.changes);
+    }
+    return _everyExercise;
+  }
 
   bool hasSecondaryOverride(String id) => secondaryOverride.containsKey(id);
 
@@ -70,10 +80,8 @@ mixin LibraryState on FitCore {
   }
 
   Exercise? exerciseById(String id) {
-    for (final e in allExercises) {
-      if (e.id == id) return e;
-    }
-    return null;
+    allExercises;
+    return _exerciseIndex[id];
   }
 
   final List<String> _exerciseTrail = [];

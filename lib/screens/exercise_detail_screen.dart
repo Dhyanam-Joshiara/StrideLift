@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/workout.dart';
 import '../services/exercise_match.dart';
+import 'breathing_screen.dart' show BreathCueLine;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -383,6 +384,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               _step(gc, i + 1, steps[i]),
               if (i < steps.length - 1) const SizedBox(height: 14),
             ],
+            if (fit.breathCueOf(ex) case final cue?) ...[const SizedBox(height: 16), BreathCueLine(cue)],
           ],
         ),
         const SizedBox(height: 24),
@@ -668,6 +670,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               ]),
               const SizedBox(height: 18),
               for (final (i, step) in steps.indexed) ...[_step(gc, i + 1, step), const SizedBox(height: 14)],
+              if (fit.breathCueOf(ex) case final cue?) ...[BreathCueLine(cue), const SizedBox(height: 14)],
               if (steps.isEmpty) ...[
                 Text(t.noStepsYet, style: AppTheme.f(15, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
                 const SizedBox(height: 14),

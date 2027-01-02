@@ -10,6 +10,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../catalog/awards.dart';
 import '../l10n/l10n.dart';
+import '../screens/breathing_screen.dart';
 import '../screens/about_screen.dart';
 import '../screens/ai_plan_screen.dart';
 import '../screens/cycle_screen.dart';
@@ -58,6 +59,7 @@ import '../screens/train_screen.dart';
 import '../screens/welcome_back_screen.dart';
 import '../screens/wellness_screen.dart';
 import '../screens/workout_view_screen.dart';
+import '../screens/yoga_screen.dart';
 import '../widgets/timer_panel.dart' show clockLabel;
 import '../services/app_updater.dart';
 import '../services/guide.dart';
@@ -123,6 +125,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     'tools-detail',
     'health',
     'recovery',
+    'breathing',
+    'yoga',
     'routes',
     'split',
     'form',
@@ -906,6 +910,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         'about' => t.about,
         'health' => t.healthTitle,
         'recovery' => t.recoveryTitle,
+        'breathing' => t.brTitle,
+        'yoga' => t.ygTitle,
         'routes' => t.routesBeta,
         'split' => t.splitTitle,
         'form' => t.formTitle,
@@ -970,6 +976,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         return NutritionScreen();
       case 'recovery':
         return RecoveryScreen();
+      case 'breathing':
+        return const BreathingScreen();
+      case 'yoga':
+        return const YogaScreen();
       case 'routes':
         return const RoutesScreen();
       case 'run':

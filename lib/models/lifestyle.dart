@@ -14,6 +14,9 @@ enum LifeKind {
   double get step => this == alcohol ? 0.5 : 1;
   double get cap => this == cigarettes ? 100 : 40;
 
+  double get many => switch (this) { alcohol => 3, cigarettes => 5, _ => 2 };
+  double get most => switch (this) { alcohol => kManyDrinks, cigarettes => 15, _ => 4 };
+
   static LifeKind? byName(Object? name) => values.where((k) => k.name == name).firstOrNull;
 }
 
@@ -73,6 +76,38 @@ class LifeWeek {
   final int free;
   final int open;
 }
+
+double lifeHeat(LifeKind kind, LifeNote note) {
+  final n = note.amount ?? 1;
+  if (!note.yes || n <= 1) return 0;
+  if (n <= kind.many) return 0.5 * (n - 1) / (kind.many - 1);
+  return math.min(1, 0.5 + 0.5 * (n - kind.many) / (kind.most - kind.many));
+}
+
+typedef LifeLoad = ({int off, int points});
+
+const kNoLifeLoad = (off: 0, points: 0);
+const kLifeOffMost = 25;
+
+LifeLoad lifeDayLoad(LifeKind kind, LifeNote? note, {required bool today, bool ownWorse = false}) {
+  if (note == null || !note.yes) return kNoLifeLoad;
+  final n = note.amount ?? 1;
+  return switch (kind) {
+    LifeKind.alcohol => n >= kind.most
+        ? (off: 20, points: 2)
+        : n >= kind.many
+        ? (off: 10, points: 1)
+        : (off: 5, points: 0),
+    LifeKind.cigarettes => (off: n >= kind.most ? 10 : n >= kind.many ? 5 : 3, points: 0),
+    LifeKind.weed => today ? (off: 10, points: 1) : (off: 5, points: 0),
+    LifeKind.masturbation => (off: ownWorse && !today ? 5 : 0, points: 0),
+  };
+}
+
+LifeLoad lifeSum(Iterable<LifeLoad> parts) => (
+      off: math.min(kLifeOffMost, parts.fold(0, (n, p) => n + p.off)),
+      points: math.min(2, parts.fold(0, (n, p) => n + p.points)),
+    );
 
 LifeWeek lifeWeek(Iterable<LifeNote?> days) {
   var total = 0.0;

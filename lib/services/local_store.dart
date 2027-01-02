@@ -48,10 +48,7 @@ class Store {
 
   Future<void> save(Map<String, dynamic> data, {Map<String, String> raw = const {}}) async {
     try {
-      var text = encode(data);
-      for (final e in raw.entries) {
-        text = text.replaceFirst(jsonEncode(rawMark(e.key)), e.value);
-      }
+      final text = fillRaw(encode(data), raw);
       final link = ServerLink.instance;
       if (link.available) {
         link.push(text);
@@ -62,6 +59,12 @@ class Store {
       debugPrint('Store.save failed: $e');
     }
   }
+
+  static final _marks = RegExp(r'"\\u0000([A-Za-z0-9_-]+)\\u0000"');
+
+  static String fillRaw(String text, Map<String, String> raw) => raw.isEmpty
+      ? text
+      : text.replaceAllMapped(_marks, (m) => raw[m[1]] ?? m[0]!);
 
   static String rawMark(String tag) => '\u0000$tag\u0000';
 

@@ -11,7 +11,7 @@ GROUPS = [
     ('Training', ['WORKOUT_FLOW', 'USUAL_WORKOUT', 'WEIGHT_HINTS', 'MACHINES', 'BAR_WEIGHT', 'MUSCLE_PARTS', 'STRENGTH_LEVELS']),
     ('Running and races', ['RUNNING_PLANS', 'RACES', 'AUTO_PAUSE', 'MAPS', 'RUN_LINE']),
     ('Food', ['FOOD_LOGGING', 'FOOD_PAGE', 'ONE_LINE_MEALS', 'BARCODES', 'CALORIE_PLAN', 'FASTING_DAYS']),
-    ('Body and mind', ['MOOD_AND_SLEEP', 'RECOVERY', 'READY', 'CYCLE', 'LIFESTYLE']),
+    ('Body and mind', ['MOOD_AND_SLEEP', 'RECOVERY', 'BREATHING', 'YOGA', 'READY', 'CYCLE', 'LIFESTYLE']),
     ('Staying with it', ['GOALS', 'MISSIONS', 'REPORTS']),
     ('Your data', ['BACKUPS']),
     ('Behind the app', ['CHANGELOG', 'PROJECT', 'DESIGN', 'RESEARCH', 'RELEASING', 'DRIVE_SETUP', 'FRIENDS_SETUP']),

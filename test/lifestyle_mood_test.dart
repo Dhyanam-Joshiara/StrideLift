@@ -8,7 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/lifestyle.dart';
+import 'package:gymmane/models/next_set_advice.dart' show AdviceFactKind;
+import 'package:gymmane/models/ready_score.dart';
 import 'package:gymmane/models/wellness.dart';
+import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/screens/help_topics.dart';
 import 'package:gymmane/screens/lifestyle_screen.dart';
 import 'package:gymmane/screens/wellness_screen.dart';
@@ -19,6 +22,7 @@ import 'package:gymmane/theme/mood_scale.dart';
 import 'package:gymmane/widgets/call_line.dart';
 import 'package:gymmane/widgets/day_answers.dart';
 import 'package:gymmane/widgets/log_sheet.dart';
+import 'package:gymmane/widgets/ready_card.dart' show readyReasonText;
 import 'package:gymmane/widgets/day_head.dart';
 import 'package:sync/sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -340,6 +344,79 @@ void main() {
       }
       fit.setLifeAim(LifeKind.cigarettes, const LifeAim(LifeAimKind.free, 3));
       expect(LifeKind.values.where(fit.lifeHelpDue), [LifeKind.alcohol, LifeKind.cigarettes]);
+    });
+
+    test('the colour of a day goes from blue over yellow to red', () {
+      double heat(LifeKind k, double n) => lifeHeat(k, LifeNote.yes(n));
+      expect([for (final n in [1.0, 2.0, 3.0, 4.0, 9.0]) heat(LifeKind.masturbation, n)], [0, 0.5, 0.75, 1, 1]);
+      expect([for (final n in [1.0, 3.0, 6.0]) heat(LifeKind.alcohol, n)], [0, 0.5, 1]);
+      expect([for (final n in [1.0, 5.0, 10.0, 15.0]) heat(LifeKind.cigarettes, n)], [0, 0.5, 0.75, 1]);
+      expect(lifeHeat(LifeKind.weed, const LifeNote.yes()), 0);
+      expect(lifeHeat(LifeKind.weed, const LifeNote.no()), 0);
+      for (final gc in [GymColors.dark, GymColors.light]) {
+        expect([for (final h in [0.0, 0.5, 1.0]) lifeDotColor(gc, h)], [gc.accent, kBib, gc.danger]);
+      }
+    });
+
+    test('alcohol, cigarettes and weed lower the ready score for a day, and hold the weights back', () {
+      adult();
+      for (final k in LifeKind.values) {
+        fit.setLifeKind(k, true);
+      }
+      fit.sleepLog.add(SleepEntry(id: 's', bed: atClock(ago(1), 23, 0), wake: atClock(ago(0), 7, 30), quality: 4));
+      fit.saveMood(4);
+      fit.sessions.add(LoggedSession(atClock(ago(3), 9, 0), 3000, [LoggedExercise('EIeI8Vf', 'Bench', 'chest', [LoggedSet(8, 60)])]));
+      fit.setLifeNote(LifeKind.alcohol, ago(0), const LifeNote.no());
+      final before = fit.ready!;
+      expect((before.habitsOff, before.level, fit.lifeLoad), (0, ReadyLevel.go, kNoLifeLoad));
+
+      fit.setLifeNote(LifeKind.alcohol, ago(1), const LifeNote.yes(1));
+      expect(fit.lifeLoad, (off: 5, points: 0));
+      expect(fit.ready!.number, lessThan(before.number!));
+      expect(fit.ready!.level, ReadyLevel.go);
+      fit.setLifeNote(LifeKind.alcohol, ago(1), const LifeNote.yes(3));
+      expect((fit.ready!.habitsOff, fit.ready!.level), (10, ReadyLevel.steady));
+      fit.setLifeNote(LifeKind.alcohol, ago(1), const LifeNote.yes(7));
+      expect((fit.ready!.habitsOff, fit.ready!.level, fit.ready!.tip), (20, ReadyLevel.easy, ReadyTip.lighter));
+      expect(fit.readinessFor('chest').tiring.single.fact.kind, AdviceFactKind.habits);
+      expect(fit.ready!.reasons.map(readyReasonText), contains(t.rdWhyHabits));
+      for (final word in [t.lifeAlcohol, t.lifeMasturbation]) {
+        expect(fit.ready!.reasons.map(readyReasonText).join(' '), isNot(contains(word)));
+      }
+
+      fit.setLifeCounts(false);
+      expect((fit.ready!.habitsOff, fit.ready!.number), (0, before.number));
+      expect(fit.lifestyleJson()!['score'], isFalse);
+      fit.setLifeCounts(true);
+      fit.setLifeNote(LifeKind.alcohol, ago(2), const LifeNote.yes(9));
+      fit.setLifeNote(LifeKind.alcohol, ago(1), const LifeNote.no());
+      expect(fit.lifeLoad, kNoLifeLoad, reason: 'two days later it is over');
+      fit.setLifeNote(LifeKind.cigarettes, ago(0), const LifeNote.yes(20));
+      fit.setLifeNote(LifeKind.weed, ago(0), const LifeNote.yes());
+      expect(fit.lifeLoad, (off: 20, points: 1));
+    });
+
+    test('masturbation counts only when the own notes show worse sleep or mood', () {
+      adult();
+      for (final k in LifeKind.values) {
+        fit.setLifeKind(k, true);
+      }
+      for (var i = 0; i < 4; i++) {
+        fit.setLifeNote(LifeKind.masturbation, ago(i), const LifeNote.yes(5));
+      }
+      expect(fit.lifeLoad, kNoLifeLoad);
+      for (var i = 0; i < 24; i++) {
+        final yes = i.isOdd;
+        fit.setLifeNote(LifeKind.masturbation, ago(i), yes ? const LifeNote.yes(1) : const LifeNote.no());
+        if (i > 0) {
+          fit.sleepLog.add(SleepEntry(
+              id: '$i', bed: atClock(ago(i), 23, 0), wake: atClock(ago(i - 1), yes ? 5 : 7, 30 + i % 3), quality: 3));
+        }
+      }
+      fit.sleepLog.sort((a, b) => a.wake.compareTo(b.wake));
+      fit.persistNow();
+      expect(fit.lifeCompare(LifeKind.masturbation, LifeOutcome.sleep)!.gap, LifeGap.less);
+      expect(fit.lifeLoad, (off: 5, points: 0));
     });
 
     test('nothing outside its own files knows the lifestyle notes', () {

@@ -47,6 +47,7 @@ enum AdviceFactKind {
   offInjury,
   planSteady,
   painNote,
+  habits,
 }
 
 enum Unknown { sleep, energy, food, bodyWeight }
@@ -92,6 +93,7 @@ class Readiness {
     this.steadyPlan = false,
     this.hardRow = 0,
     this.hardWeek = false,
+    this.habits = 0,
   });
 
   final List<double> sleep;
@@ -112,6 +114,7 @@ class Readiness {
   final bool steadyPlan;
   final int hardRow;
   final bool hardWeek;
+  final int habits;
 
   int get _dayBack => fromYesterday ? 1 : 0;
 
@@ -151,6 +154,7 @@ class Readiness {
         (points: 2, fact: _fact(AdviceFactKind.hardRow, hardRow))
       else if (hardWeek)
         (points: 1, fact: _fact(AdviceFactKind.hardWeek)),
+      if (habits > 0) (points: habits, fact: _fact(AdviceFactKind.habits)),
       if (weightPct case final p? when p <= -kFastLossPct) (points: 1, fact: _fact(AdviceFactKind.losingFast, -p)),
       if (ateShare case final s? when s < 0.7) (points: 1, fact: _fact(AdviceFactKind.ateLittle, s * 100)),
     ];

@@ -21,6 +21,7 @@ import '../../widgets/look/ground.dart';
 import '../../widgets/look/look_icon.dart';
 import '../../widgets/look/look_kit.dart';
 import '../../widgets/look/race_lanes.dart';
+import '../../widgets/tour_target.dart';
 import '../../widgets/ui_kit.dart';
 import 'social_feed.dart';
 import 'social_parts.dart';
@@ -102,11 +103,14 @@ class FriendsTopButton extends StatelessWidget {
           return Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: Stack(key: const ValueKey('friends-top'), clipBehavior: Clip.none, children: [
-              GroundButton(
-                tone: GroundTone.track,
-                label: n > 0 ? '${t.socFriends}, ${t.socNews(n)}' : t.socFriends,
-                look: LookIcons.friends,
-                onTap: goFriends,
+              TourTarget(
+                'friends-top',
+                child: GroundButton(
+                  tone: GroundTone.track,
+                  label: n > 0 ? '${t.socFriends}, ${t.socNews(n)}' : t.socFriends,
+                  look: LookIcons.friends,
+                  onTap: goFriends,
+                ),
               ),
               if (n > 0)
                 PositionedDirectional(
@@ -145,21 +149,21 @@ class FriendsHomeCard extends StatelessWidget {
         builder: (context, _) => Social.instance.joined && !Social.instance.leaving ? _race(context) : _promo(context),
       );
 
-  Widget _shell({required List<Widget> children, VoidCallback? onTap, String? said}) => Semantics(
-        button: onTap != null,
-        label: said,
-        excludeSemantics: said != null,
-        onTap: onTap,
-        child: Pressable(
-          scale: 0.985,
-          onTap: onTap ?? () {},
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
-            decoration: BoxDecoration(color: kClub, borderRadius: BorderRadius.circular(20)),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
-          ),
-        ),
-      );
+  Widget _shell({required List<Widget> children, VoidCallback? onTap, String? said, String? name}) {
+    final body = Container(
+      padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
+      decoration: BoxDecoration(color: kClub, borderRadius: BorderRadius.circular(20)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+    );
+    if (onTap == null) return body;
+    return Semantics(
+      button: true,
+      label: said ?? name,
+      excludeSemantics: said != null,
+      onTap: onTap,
+      child: Pressable(scale: 0.985, onTap: onTap, child: body),
+    );
+  }
 
   Widget _title(String text, {Widget? end}) => Row(children: [
         const LookIcon(LookIcons.friends, size: 24, color: Colors.white, accent: kBib),
@@ -215,7 +219,7 @@ class FriendsHomeCard extends StatelessWidget {
     );
   }
 
-  Widget _promo(BuildContext context) => _shell(onTap: goFriends, children: [
+  Widget _promo(BuildContext context) => _shell(onTap: goFriends, name: t.socJoinTitle, children: [
         _title(t.socJoinTitle, end: PlacePill(t.socExample)),
         const SizedBox(height: 11),
         ExcludeSemantics(child: RaceLanes(tone: GroundTone.club, racers: exampleRacers.take(2).toList())),

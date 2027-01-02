@@ -103,6 +103,8 @@ String _factText(AdviceFact f) {
       return t.rdWhyRow(f.a.round());
     case AdviceFactKind.hardWeek:
       return t.rdWhyWeek;
+    case AdviceFactKind.habits:
+      return t.rdWhyHabits;
     case AdviceFactKind.losingFast:
       return _noDot(t.factLosingFast);
     case AdviceFactKind.ateLittle:
@@ -137,6 +139,7 @@ String readyReasonText(ReadyReason r) => switch (r.why) {
       ReadyWhy.calmLoad => t.rdWhyCalm,
       ReadyWhy.fullLoad => t.rdWhyFull,
       ReadyWhy.fasting => t.rdWhyFast,
+      ReadyWhy.habits => t.rdWhyHabits,
     };
 
 String? readyAsk(ReadyScore r) {
@@ -464,6 +467,29 @@ List<Widget> _explain(BuildContext host, BuildContext sheet, ReadyScore r) {
     Text(t.rdHow, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
     const SizedBox(height: 6),
     for (final p in ReadyPart.values) _part(host, sheet, r, p),
+    if (r.habitsOff > 0)
+      Semantics(
+        button: true,
+        child: Pressable(
+          scale: 0.98,
+          onTap: () {
+            Navigator.of(sheet).pop();
+            fit.goLifestyle();
+          },
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            color: Colors.transparent,
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            child: Row(children: [
+              Icon(PhosphorIconsRegular.leaf, size: 19, color: gc.textSecondary),
+              const SizedBox(width: 12),
+              Expanded(child: Text(t.rdHabits, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text, height: 1.3))),
+              const SizedBox(width: 14),
+              Text(ltr('−${r.habitsOff}'), style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+            ]),
+          ),
+        ),
+      ),
     const SizedBox(height: 14),
     if (r.missing.isNotEmpty) ...[Text(t.rdMissing, style: soft), const SizedBox(height: 8)],
     if (r.number != null) ...[Text(r.held ? t.rdHeld(r.raw) : t.rdBands, style: soft), const SizedBox(height: 8)],

@@ -84,13 +84,6 @@ void main() {
     expect(RecoveryEntry.fromJson({'k': 'sauna', 'd': '2026-11-19T10:00:00.000', 's': 600})!.sec, 600);
   });
 
-  test('las respiraciones tienen sus fases en orden', () {
-    final box = kBreathPatterns.firstWhere((p) => p.id == 'box');
-    expect(box.phases.map((p) => p.$1).toList(), ['in', 'hold', 'out', 'rest']);
-    expect(box.cycle, 16);
-    final even = kBreathPatterns.firstWhere((p) => p.id == 'even');
-    expect(even.phases.map((p) => p.$1).toList(), ['in', 'out']);
-  });
 
   test('el plan de sauna intercala descansos y no deja uno al final', () {
     final plan = recoveryPlan('sauna', heat: 900, rest: 300, rounds: 3);

@@ -65,6 +65,7 @@ Only things you logged are used. What is not logged is **unknown, never bad**. T
 | Run or sport in the last days, for leg exercises. Not used if you said how the muscle feels | a lot | |
 | Hard training days in a row (lifting, runs, harder sports) | | 6 or more |
 | Much more training than usual in the last days | yes, unless the row already counts | |
+| [Lifestyle notes](LIFESTYLE.md#what-it-does-to-the-ready-score-and-the-workout) of yesterday and today | 3 drinks or more, or weed today | 6 drinks or more, or both |
 | Body weight, last 3 weeks | falling 1 percent a week or more | |
 | Food yesterday, against your goal | 50 to 70 percent | |
 

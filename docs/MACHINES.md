@@ -7,7 +7,7 @@ So StrideLift lets you name a machine. Each machine keeps its own weights. You n
 ## What you see
 
 - **In the menu of a cable or machine exercise** (the three dots, or "How to, swap"): **Machine**.
-- **One offer**, when you type a weight about 1.6 times more or less than usual: "Another machine today?". The x closes it for this exercise today. Your typed weights stay when you choose a machine this way.
+- **One offer**, when a set is about 1.6 times heavier than your heaviest usual set, or that much lighter than your lightest one: "Another machine today?". The x closes it for this exercise today. Sets you did and weights you typed stay when you choose a machine this way. The sets after them follow: on a new machine they take the weight of your last set, on a known one what you did there. In a lighter week, after a "go lighter" tip or with pain, a light weight does not ask.
 - **A line under the exercise**, "Machine: Tall tower by the mirror · Change", but only for exercises you have already done on a named machine.
 
 A new machine needs a name ("Machine 1" is suggested). The question about the wheels is optional.

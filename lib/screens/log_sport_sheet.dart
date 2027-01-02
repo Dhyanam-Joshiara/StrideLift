@@ -20,6 +20,7 @@ import '../widgets/race_parts.dart' show swimLength;
 import '../widgets/split_names.dart' show sportName;
 import '../widgets/ui_kit.dart';
 import 'split_screen.dart' show PickChip;
+import 'yoga_screen.dart' show goYoga;
 
 final List<String> kLoggableSports = [
   'outdoor-run',
@@ -218,6 +219,15 @@ class _LogSportSheetState extends State<LogSportSheet> {
           ),
         if (!_all) PickChip(label: t.sportAll, on: false, icon: PhosphorIconsBold.plus, onTap: () => setState(() => _all = true)),
       ]),
+      if (const {'yoga', 'surya-namaskar'}.contains(_id)) ...[
+        const SizedBox(height: 14),
+        OptionGroup([
+          OptionItem(t.ygGuided, icon: PhosphorIconsRegular.playCircle, detail: t.ygSub, onTap: () {
+            Navigator.of(context).pop();
+            goYoga();
+          }),
+        ]),
+      ],
       const SizedBox(height: 22),
       Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, runSpacing: 8, children: [
         Text(t.runLogDuration, style: label),

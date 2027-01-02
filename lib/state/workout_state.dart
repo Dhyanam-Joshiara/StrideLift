@@ -457,15 +457,28 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final s = session;
     final e = s?.exercises.elementAtOrNull(exIdx);
     if (s == null || e == null || s.complete || _machineAsked.contains(e) || !usesMachines(e.id)) return false;
-    var typed = 0.0;
-    for (final st in e.sets) {
-      if (st.kind == SetKind.normal || st.kind == SetKind.failure) typed = math.max(typed, st.weight);
-    }
-    var usual = 0.0;
-    for (final l in onMachine(e.id, e.machine, () => lastSetsFor(e.id, nthInSession(e)))) {
-      if (l.counts) usual = math.max(usual, l.weight);
-    }
-    return farFrom(typed, usual);
+    return _otherMachineSet(s, e) != null;
+  }
+
+  bool _plainSet(SessionSet st) => st.kind == SetKind.normal || st.kind == SetKind.failure;
+
+  int _otherMachineAt(WorkoutSession s, SessionExercise e) => switch (_otherMachineSet(s, e)) {
+        final st? => e.sets.indexWhere((x) => identical(x, st)),
+        null => -1,
+      };
+
+  SessionSet? _otherMachineSet(WorkoutSession s, SessionExercise e) {
+    final usual = [
+      for (final l in onMachine(e.id, e.machine, () => lastSetsFor(e.id, nthInSession(e))))
+        if (l.counts && l.weight > 0) l.weight,
+    ];
+    if (usual.isEmpty) return null;
+    final least = usual.reduce(math.min), most = usual.reduce(math.max);
+    final eased = s.deload || s.hintsUsed.contains(e.id) || painLately(e.id);
+    return e.sets
+        .where((st) =>
+            _plainSet(st) && (st.weight > most && farFrom(st.weight, most) || !eased && st.weight < least && farFrom(st.weight, least)))
+        .lastOrNull;
   }
 
   void dismissMachineOffer(int exIdx) {
@@ -495,6 +508,16 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       untouched = was.length == e.sets.length && [for (final (i, st) in e.sets.indexed) (st.weight - was[i].weight).abs() < 0.001].every((x) => x);
     }
     final next = untouched ? opened(machine) : const <SessionSet>[];
+    final from = untouched ? -1 : math.max(e.sets.lastIndexWhere((st) => st.done && _plainSet(st)), _otherMachineAt(s, e));
+    final known = from < 0 || machineHistory(e.id, machine).isEmpty ? const <SessionSet>[] : opened(machine);
+    for (var i = from + 1; from >= 0 && i < e.sets.length; i++) {
+      final st = e.sets[i];
+      if (st.done || !_plainSet(st)) continue;
+      st
+        ..weight = known.isEmpty ? e.sets[from].weight : known[math.min(i, known.length - 1)].weight
+        ..goal = null;
+      _fitParts(e.id, st);
+    }
     e.machine = machine;
     for (final (i, st) in e.sets.indexed) {
       if (next.isEmpty) break;

@@ -253,7 +253,9 @@ mixin CareState on EnergyPlanState, WellnessState {
     ];
   }
 
-  List<LiftDays> get _insightLifts {
+  List<LiftDays> get _insightLifts => _remember('insightLifts', _liftsNoticed, todayDate());
+
+  List<LiftDays> _liftsNoticed() {
     final since = shiftDays(todayDate(), -35);
     final ids = {
       for (final s in sessions)

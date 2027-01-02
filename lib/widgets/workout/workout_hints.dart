@@ -58,6 +58,7 @@ class WorkoutHints extends StatefulWidget {
 
 class _WorkoutHintsState extends State<WorkoutHints> {
   bool _all = false;
+  bool _early = false;
 
   void _tell(String? id) {
     if (lastTimeSaid.value == id) return;
@@ -82,8 +83,9 @@ class _WorkoutHintsState extends State<WorkoutHints> {
     final weight = !quiet && (left.isEmpty || pain) && hint != null;
     final folded = !quiet && left.isEmpty && hint == null && WeightHintCard.folded(i);
     final beat = fit.beatFor(i);
-    Widget card() => WeightHintCard(i, key: ValueKey('hint-$id'), slim: widget.slim || !weight);
-    _tell(weight && !pain && !widget.slim ? id : null);
+    final early = _early = weight && !pain && !widget.tight && left.isEmpty && PartHint.early;
+    Widget card() => WeightHintCard(i, key: ValueKey('hint-$id'), slim: widget.slim || !weight || early);
+    _tell(weight && !pain && !widget.slim && !early ? id : null);
     return [
       if (weight && pain) card(),
       if (!quiet && left.isNotEmpty && widget.onLeft != null)
@@ -93,6 +95,7 @@ class _WorkoutHintsState extends State<WorkoutHints> {
             onTap: () => widget.onLeft!(left)),
       if (weight && !pain) card(),
       if (ask != null) OldBarAsk(id, ask, key: ValueKey('bar-$id'), whole: () => ex.sets.where((s) => !s.done).firstOrNull?.weight),
+      if (early) const PartHint(slim: true, beside: true),
       if (!quiet && ask == null && PartHint.offers) PartHint(slim: true, lines: widget.tight || lookNarrow(context) && lookBig(context) ? 3 : 6),
       if (!weight && !folded && ask == null && !fit.lastUnderBar(id) && !fit.hintSpeaksFor(id) && fit.lastSummaryFor(id, nth) != null)
         if (fit.nextTargetLabel(id) case final next?)
@@ -142,7 +145,8 @@ class _WorkoutHintsState extends State<WorkoutHints> {
     final gc = context.gc;
     final rows = _rows(context, ex);
     if (rows.isEmpty) return const SizedBox(width: double.infinity);
-    final more = rows.length - 1;
+    final shown = _early ? 2 : 1;
+    final more = rows.length - shown;
     final tiny = lookNarrow(context) && lookBig(context);
     final all = Padding(
       padding: widget.padding,
@@ -176,8 +180,7 @@ class _WorkoutHintsState extends State<WorkoutHints> {
             ),
           ],
         ]),
-        if (_all)
-          for (final row in rows.skip(1)) ...[const SizedBox(height: 8), row],
+        for (final row in _all ? rows.skip(1) : rows.take(shown).skip(1)) ...[const SizedBox(height: 8), row],
       ]),
     );
     return tiny ? MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: all) : all;

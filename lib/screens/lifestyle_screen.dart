@@ -51,7 +51,8 @@ String lifeAnswerText(LifeKind k, LifeOutcome outcome, LifeCompare c) {
   final after = switch (k) {
     LifeKind.alcohol => t.lifeAfterAlcohol,
     LifeKind.cigarettes => t.lifeAfterCigarettes,
-    _ => t.lifeAfterWeed,
+    LifeKind.weed => t.lifeAfterWeed,
+    LifeKind.masturbation => t.lifeAfterMasturbation,
   };
   if (outcome == LifeOutcome.mood) {
     return switch (c.gap) {
@@ -156,14 +157,12 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
                 const SizedBox(height: 14),
                 for (final k in kinds) ...[_KindCard(k, _day, key: ValueKey(k)), const SizedBox(height: 12)],
                 const _Legend(),
-                if (kinds.any((k) => k.hasAim)) ...[
-                  const SizedBox(height: 6),
-                  _GoodToKnow(kinds),
-                  const SizedBox(height: 20),
-                  Text(t.lifeSaysTitle, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
-                  const SizedBox(height: 10),
-                  _Says(kinds),
-                ],
+                const SizedBox(height: 6),
+                _GoodToKnow(kinds),
+                const SizedBox(height: 20),
+                Text(t.lifeSaysTitle, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
+                const SizedBox(height: 10),
+                _Says(kinds),
                 const SizedBox(height: 26),
               ],
               Text(t.lifeChoose, style: AppTheme.f(17, weight: FontWeight.w800, color: gc.text)),
@@ -194,7 +193,10 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
                   radius: 20,
                   borderColor: Colors.transparent,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                  child: _Switch(t.lifeOnHome, fit.lifeOnHome, () => fit.setLifeOnHome(!fit.lifeOnHome), hint: t.lifeOnHomeHint),
+                  child: Column(children: [
+                    _Switch(t.lifeOnHome, fit.lifeOnHome, () => fit.setLifeOnHome(!fit.lifeOnHome), hint: t.lifeOnHomeHint),
+                    _Switch(t.lifeCounts, fit.lifeCounts, () => fit.setLifeCounts(!fit.lifeCounts), hint: t.lifeCountsHint),
+                  ]),
                 ),
               ],
               if (fit.hasLifeData) ...[
@@ -407,24 +409,28 @@ class _Amount extends StatelessWidget {
   }
 }
 
+Color lifeDotColor(GymColors gc, double heat) =>
+    heat <= 0 ? gc.accent : Color.lerp(kBib, gc.danger, (heat * 2 - 1).clamp(0.0, 1.0))!;
+
 class _Dot extends StatelessWidget {
-  const _Dot(this.yes);
+  const _Dot(this.yes, [this.heat = 0]);
 
   final bool? yes;
+  final double heat;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final size = yes == null ? 4.0 : 12.0;
+    final size = yes == null ? 4.0 : 12.0 + heat * 4;
     return SizedBox.square(
-      dimension: 14,
+      dimension: 16,
       child: Center(
         child: Container(
           width: size,
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: yes == false ? null : (yes == null ? gc.textTertiary : gc.accent),
+            color: yes == false ? null : (yes == null ? gc.textTertiary : lifeDotColor(gc, heat)),
             border: yes == false ? Border.all(color: gc.accent, width: 1.6) : null,
           ),
         ),
@@ -441,12 +447,18 @@ class _Strip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final today = todayDate();
-    final days = [for (var i = 13; i >= 0; i--) fit.lifeNote(kind, shiftDays(today, -i))?.yes];
-    int of(bool? v) => days.where((x) => x == v).length;
+    final days = [for (var i = 13; i >= 0; i--) fit.lifeNote(kind, shiftDays(today, -i))];
+    int of(bool? v) => days.where((x) => x?.yes == v).length;
+    final most = days.fold(0.0, (n, x) => (x?.amount ?? 0) > n ? x!.amount! : n);
     return Semantics(
-      label: t.lifeLast14(of(true), of(false), of(null)),
+      label: [
+        t.lifeLast14(of(true), of(false), of(null)),
+        if (most > 1) t.lifeMostInDay(lifeAmountText(kind, most)),
+      ].join('. '),
       excludeSemantics: true,
-      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [for (final d in days) Flexible(child: _Dot(d))]),
+      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        for (final d in days) Flexible(child: _Dot(d?.yes, d == null ? 0 : lifeHeat(kind, d))),
+      ]),
     );
   }
 }
@@ -461,8 +473,14 @@ class _Legend extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
         child: Wrap(spacing: 14, runSpacing: 4, children: [
-          for (final (yes, label) in [(true, t.lifeLegendYes), (false, t.lifeLegendNo), (null, t.lifeLegendOpen)])
-            Row(mainAxisSize: MainAxisSize.min, children: [_Dot(yes), const SizedBox(width: 5), Text(label, style: style)]),
+          for (final (yes, heat, label) in [
+            (null, 0.0, t.lifeLegendOpen),
+            (false, 0.0, t.lifeLegendNo),
+            (true, 0.0, t.lifeLegendYes),
+            (true, 0.5, t.lifeLegendMore),
+            (true, 1.0, t.lifeLegendMost),
+          ])
+            Row(mainAxisSize: MainAxisSize.min, children: [_Dot(yes, heat), const SizedBox(width: 5), Text(label, style: style)]),
         ]),
       ),
     );
@@ -506,14 +524,14 @@ class _GoodToKnowState extends State<_GoodToKnow> {
       ),
       if (_open)
         for (final k in widget.kinds)
-          if (k.hasAim)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
               child: Text(
                   switch (k) {
                     LifeKind.alcohol => t.lifeKnowAlcohol,
                     LifeKind.cigarettes => t.lifeKnowCigarettes,
-                    _ => t.lifeKnowWeed,
+                    LifeKind.weed => t.lifeKnowWeed,
+                    LifeKind.masturbation => t.lifeKnowMasturbation,
                   },
                   style: AppTheme.f(13, weight: FontWeight.w500, color: gc.text, height: 1.4)),
             ),

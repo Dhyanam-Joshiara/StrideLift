@@ -20,9 +20,10 @@ import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/keep_typed.dart';
 import '../widgets/when_row.dart';
+import 'breathing_screen.dart' show breathName, goBreathing;
 import 'recovery_player.dart';
+import 'yoga_screen.dart' show goYoga;
 
-export 'recovery_player.dart' show showBreathSheet;
 
 String recoveryKindDesc(String kind) => switch (kind) {
       'sauna' => t.recoveryDescSauna,
@@ -89,7 +90,16 @@ class RecoveryScreen extends StatelessWidget {
                 }),
               ),
               const SizedBox(height: 12),
-              const Rise(index: 3, child: _MobilityRow()),
+              Rise(index: 3, child: _LinkRow(PhosphorIconsRegular.flowerLotus, t.ygTitle, t.ygSub, goYoga)),
+              const SizedBox(height: 10),
+              Rise(
+                index: 3,
+                child: _LinkRow(PhosphorIconsRegular.personSimpleTaiChi, t.recoveryMobility, t.recoveryMobilityHint, () {
+                  fit.clearExFilters();
+                  fit.setKindFilter('stretch');
+                  fit.goExercises();
+                }),
+              ),
               const SizedBox(height: 26),
               Rise(index: 4, child: SectionLabel(t.recoveryRecent)),
               const SizedBox(height: 8),
@@ -269,7 +279,7 @@ class _KindCard extends StatelessWidget {
       button: true,
       label: recoveryKindName(kind),
       child: Pressable(
-        onTap: () => kind == 'breath' ? showBreathSheet(context) : showRecoverySheet(context, kind),
+        onTap: () => kind == 'breath' ? goBreathing() : showRecoverySheet(context, kind),
         scale: 0.96,
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
@@ -294,21 +304,22 @@ class _KindCard extends StatelessWidget {
   }
 }
 
-class _MobilityRow extends StatelessWidget {
-  const _MobilityRow();
+class _LinkRow extends StatelessWidget {
+  const _LinkRow(this.icon, this.title, this.hint, this.onTap);
+
+  final IconData icon;
+  final String title;
+  final String hint;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     return Semantics(
       button: true,
-      label: t.recoveryMobility,
+      label: title,
       child: Pressable(
-        onTap: () {
-          fit.clearExFilters();
-          fit.setKindFilter('stretch');
-          fit.goExercises();
-        },
+        onTap: onTap,
         scale: 0.97,
         child: Container(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 14, 14),
@@ -318,17 +329,17 @@ class _MobilityRow extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
-              child: Icon(PhosphorIconsRegular.personSimpleTaiChi, size: 20, color: gc.text),
+              child: Icon(icon, size: 20, color: gc.text),
             ),
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(t.recoveryMobility,
+                Text(title,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
                 const SizedBox(height: 2),
-                Text(t.recoveryMobilityHint,
+                Text(hint,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),

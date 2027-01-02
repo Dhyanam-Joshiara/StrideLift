@@ -143,6 +143,7 @@ const kLineArt = {
   'captains-chair-knee-raise',
   'cat-cow-stretch',
   'chair-dip',
+  'chair-pose',
   'chest-dip',
   'chest-supported-row',
   'childs-pose',
@@ -150,9 +151,11 @@ const kLineArt = {
   'clamshell',
   'close-grip-bench-press',
   'close-grip-lat-pulldown',
+  'cobra-pose',
   'commando-pull-up',
   'concentration-curl',
   'copenhagen-plank',
+  'corpse-pose',
   'cossack-squat',
   'crab-walk',
   'cross-body-crunch',
@@ -178,6 +181,7 @@ const kLineArt = {
   'donkey-kick',
   'doorway-chest-stretch',
   'doorway-row',
+  'downward-dog',
   'drag-curl',
   'dragon-flag',
   'dumbbell-around-pullover',
@@ -210,6 +214,7 @@ const kLineArt = {
   'dumbbell-upright-row',
   'dumbbell-wrist-curl',
   'eccentric-pistol-squat',
+  'eight-limb-pose',
   'elliptical',
   'explosive-push-up',
   'ez-bar-curl',
@@ -316,6 +321,7 @@ const kLineArt = {
   'leg-press',
   'leg-press-calf-raise',
   'leg-swings-stretch',
+  'low-lunge-pose',
   'lying-hamstring-walkout',
   'lying-leg-curl',
   'lying-leg-raise',
@@ -360,6 +366,7 @@ const kLineArt = {
   'plank-jack',
   'plank-shoulder-tap',
   'plate-front-raise',
+  'prayer-pose',
   'preacher-curl',
   'prone-t-raise',
   'prone-y-raise',
@@ -369,6 +376,7 @@ const kLineArt = {
   'push-up',
   'push-up-shoulder-tap',
   'rack-pull',
+  'raised-arms-pose',
   'rear-delt-fly',
   'reverse-crunch',
   'reverse-curl',
@@ -466,6 +474,7 @@ const kLineArt = {
   'stair-climber',
   'standing-calf-raise',
   'standing-dumbbell-press',
+  'standing-forward-fold',
   'standing-quad-stretch',
   'step-down',
   'step-up',
@@ -487,6 +496,8 @@ const kLineArt = {
   'towel-row',
   'trap-bar-deadlift',
   'treadmill-incline-walk',
+  'tree-pose',
+  'triangle-pose',
   'tricep-kickback',
   'tricep-pushdown',
   'tuck-back-lever',
@@ -506,6 +517,7 @@ const kLineArt = {
   'wall-push-up',
   'wall-sit',
   'wall-walk',
+  'warrior-two',
   'weighted-bench-dip',
   'weighted-chin-up',
   'weighted-crunch',
@@ -560,7 +572,9 @@ class LineArt {
   final bool forward;
   final bool round;
 
-  int get stillFrame => forward ? (frames.length * 0.3).round() : frames.length - 1;
+  bool held = false;
+
+  int get stillFrame => forward && !held ? (frames.length * 0.3).round() : frames.length - 1;
 
   static LineArt parse(ByteData data) {
     final r = _Reader(data);

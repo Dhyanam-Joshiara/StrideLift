@@ -17,7 +17,7 @@ All the Dart code of StrideLift. `main.dart` starts everything; `brand.dart` hol
 | [`state/`](state/README.md) | Everything the app knows, in one object called `fit` |
 | [`models/`](models/README.md) | Plain data classes |
 | [`services/`](services/README.md) | GPS, files, backup, sound, health, notifications, [friends](services/social/README.md) |
-| [`catalog/`](catalog/README.md) | Built-in exercises, programmes, body drawings, medals, tips |
+| [`catalog/`](catalog/README.md) | Built-in exercises, programmes, body drawings, medals, guides, tips |
 | [`l10n/`](l10n/README.md) | Texts. English for now, 21 other languages are kept |
 | [`theme/`](theme/README.md) | Colours and text styles |
 | [`wear/`](wear/README.md) | The watch interface |
@@ -50,7 +50,7 @@ A screen calls a method on `fit`. The method changes a value, calls `_persist()`
 | Calorie plan rules | `models/energy_plan.dart`, described in [`docs/CALORIE_PLAN.md`](../docs/CALORIE_PLAN.md) |
 | Reminder messages | `services/motivation_lines.dart` and `services/motivation.dart` |
 | GPS accuracy | `services/run_tracker.dart` |
-| A tip for new users | `catalog/tips.dart` |
+| A guide or a tip for new users | `catalog/guides.dart`, `catalog/tips.dart` |
 | A medal | [`catalog/`](catalog/README.md#adding-a-medal) |
 | A food | `assets/data/foods.tsv`, or `tools/indian_foods` for Indian dishes |
 | The app version | `brand.dart` and `pubspec.yaml`, together. See [`docs/RELEASING.md`](../docs/RELEASING.md) |

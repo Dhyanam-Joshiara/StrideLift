@@ -90,6 +90,8 @@ void main() {
       final hardWeek = rnd.nextInt(10) == 0;
       final tired = rnd.nextInt(8) == 0;
       final gap = maybe(() => rnd.nextInt(30));
+      final habits = rnd.nextInt(6) == 0 ? rnd.nextInt(3) : 0;
+      final off = habits * 10 + (rnd.nextInt(6) == 0 ? 5 : 0);
       Readiness of(double? muscle, double legs) => Readiness(
             sleep: [?last],
             usualSleep: 7.5,
@@ -103,6 +105,7 @@ void main() {
             injured: injured,
             hardRow: hardRow,
             hardWeek: hardWeek,
+            habits: habits,
           );
       final muscles = {
         for (final m in ['quads', 'hamstrings', 'calves']) m: of(maybe(() => rnd.nextDouble()), rnd.nextInt(4) == 0 ? 0.5 : 0),
@@ -120,6 +123,7 @@ void main() {
         sickToday: sickToday,
         breakDays: gap,
         work: work,
+        habitsOff: off,
       ));
       seen.add(r.tip);
       final band = kReadyBands[r.level]!;

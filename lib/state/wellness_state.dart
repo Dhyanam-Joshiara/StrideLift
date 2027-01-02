@@ -45,8 +45,10 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     notifyListeners();
   }
 
-  SleepEntry? sleepOn(DateTime day) =>
-      sleepLog.where((e) => e.day == DateTime(day.year, day.month, day.day)).lastOrNull;
+  static int _dayNo(DateTime d) => d.year * 10000 + d.month * 100 + d.day;
+
+  SleepEntry? sleepOn(DateTime day) => _remember(
+      'sleepDays', () => {for (final e in sleepLog) _dayNo(e.day): e}, (sleepLog.length, sleepLog.lastOrNull))[_dayNo(day)];
 
   void _fileSleeps(Iterable<SleepEntry> all) {
     final (:mains, :others) = settleSleeps(all.toList());
@@ -65,9 +67,19 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     _wellnessChanged();
   }
 
+  List<SleepEntry> sleepsOfDay(DateTime day) => _remember('sleepsOfDay', () {
+        final out = <int, List<SleepEntry>>{};
+        for (final e in allSleeps) {
+          (out[_dayNo(e.day)] ??= []).add(e);
+        }
+        return out;
+      }, (sleepLog.length, sleepLog.lastOrNull, napLog.length, napLog.lastOrNull))[_dayNo(day)] ??
+      const [];
+
   List<SleepEntry> napsOn(DateTime day) {
-    final key = DateTime(day.year, day.month, day.day);
-    return [for (final e in napLog) if (e.day == key) e];
+    if (napLog.isEmpty) return const [];
+    final key = _dayNo(day);
+    return [for (final e in napLog) if (_dayNo(e.day) == key) e];
   }
 
   DaySleep daySleepOn(DateTime day) => daySleep(main: sleepOn(day), others: napsOn(day), phone: phoneSleepOn(day));
@@ -215,8 +227,8 @@ mixin WellnessState on FitCore, StatsState, HealthState, ActivityState {
     _wellnessChanged();
   }
 
-  MoodEntry? moodOn(DateTime day) =>
-      moods.where((e) => e.day == DateTime(day.year, day.month, day.day)).lastOrNull;
+  MoodEntry? moodOn(DateTime day) => _remember(
+      'moodDays', () => {for (final e in moods) _dayNo(e.day): e}, (moods.length, moods.lastOrNull))[_dayNo(day)];
 
   void saveMood(int value, {DateTime? date, List<String>? tags, String? note}) {
     final when = date ?? DateTime.now();

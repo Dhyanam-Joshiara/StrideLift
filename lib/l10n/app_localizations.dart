@@ -9332,6 +9332,12 @@ abstract class AppLocalizations {
   /// **'More'**
   String get shareMore;
 
+  /// No description provided for @shareFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'My feed'**
+  String get shareFeed;
+
   /// No description provided for @stravaEmpty.
   ///
   /// In en, this message translates to:
@@ -23996,6 +24002,558 @@ abstract class AppLocalizations {
   /// **'Retention'**
   String get breathRetention;
 
+  /// No description provided for @brTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing'**
+  String get brTitle;
+
+  /// No description provided for @brTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'For your workout'**
+  String get brTraining;
+
+  /// No description provided for @brTrainingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Short ones, before, between and after your sets.'**
+  String get brTrainingSub;
+
+  /// No description provided for @brCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'To calm down'**
+  String get brCalm;
+
+  /// No description provided for @brCalmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow breathing with a long breath out.'**
+  String get brCalmSub;
+
+  /// No description provided for @brMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindfulness'**
+  String get brMind;
+
+  /// No description provided for @brMindSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit still, close your eyes and follow the breath.'**
+  String get brMindSub;
+
+  /// No description provided for @brHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong breathing is not shown here because of an answer you gave about your health.'**
+  String get brHidden;
+
+  /// No description provided for @brFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe gently and without strain. Feeling dizzy? Stop and breathe as usual. This is no medical treatment.'**
+  String get brFoot;
+
+  /// No description provided for @brLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'How to breathe while training'**
+  String get brLearn;
+
+  /// No description provided for @brLearnSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifting, running and cooling down'**
+  String get brLearnSub;
+
+  /// No description provided for @brLearn1.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out on the hard part'**
+  String get brLearn1;
+
+  /// No description provided for @brLearn1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, pull or stand up: breathe out. On the way back: breathe in.'**
+  String get brLearn1Body;
+
+  /// No description provided for @brLearn2.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not hold your breath'**
+  String get brLearn2;
+
+  /// No description provided for @brLearn2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Holding it makes your blood pressure jump and can make you dizzy. Count your reps in a whisper, then you breathe by itself.'**
+  String get brLearn2Body;
+
+  /// No description provided for @brLearn3.
+  ///
+  /// In en, this message translates to:
+  /// **'Very heavy sets'**
+  String get brLearn3;
+
+  /// No description provided for @brLearn3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in, tighten your belly, lift, and let the air out past the hardest point. With a heart problem or high blood pressure, stay lighter and keep the air flowing.'**
+  String get brLearn3Body;
+
+  /// No description provided for @brLearn4.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get brLearn4;
+
+  /// No description provided for @brLearn4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a rhythm with your steps, for example three steps in and two steps out. If you can say a short sentence, the pace is easy.'**
+  String get brLearn4Body;
+
+  /// No description provided for @brLearn5.
+  ///
+  /// In en, this message translates to:
+  /// **'Between and after'**
+  String get brLearn5;
+
+  /// No description provided for @brLearn5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the breath out last longer than the breath in. It helps you come down.'**
+  String get brLearn5Body;
+
+  /// No description provided for @brFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus before a set'**
+  String get brFocus;
+
+  /// No description provided for @brFocusWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'One calm minute, then lift'**
+  String get brFocusWhy;
+
+  /// No description provided for @brFocusHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand or sit tall.\nIn through the nose for 4, hold for 2, out for 4.\nThink of your first rep, then go.'**
+  String get brFocusHow;
+
+  /// No description provided for @brBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between sets'**
+  String get brBetween;
+
+  /// No description provided for @brBetweenWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your breath back sooner'**
+  String get brBetweenWhy;
+
+  /// No description provided for @brBetweenHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands on your hips or knees.\nIn through the nose for 3, out through the mouth for 5.\nStart the next set when talking is easy again.'**
+  String get brBetweenHow;
+
+  /// No description provided for @brAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After the workout'**
+  String get brAfter;
+
+  /// No description provided for @brAfterWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow down and switch off'**
+  String get brAfterWhy;
+
+  /// No description provided for @brAfterHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lie down or sit against a wall.\nIn for 4, out for 6. Let your shoulders drop each time.'**
+  String get brAfterHow;
+
+  /// No description provided for @brSigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Long sigh'**
+  String get brSigh;
+
+  /// No description provided for @brSighWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Helped mood most in a study'**
+  String get brSighWhy;
+
+  /// No description provided for @brSighHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in through the nose.\nTake one more small sip of air on top.\nThen let it all out slowly through the mouth.'**
+  String get brSighHow;
+
+  /// No description provided for @brEvenWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'5 in, 5 out, six breaths a minute'**
+  String get brEvenWhy;
+
+  /// No description provided for @brEvenHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In through the nose for 5, out for 5.\nSoft and quiet, like a slow wave.'**
+  String get brEvenHow;
+
+  /// No description provided for @brBoxWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'4 in, 4 hold, 4 out, 4 rest'**
+  String get brBoxWhy;
+
+  /// No description provided for @brBoxHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In for 4, hold for 4, out for 4, rest for 4.\nIf holding feels hard, choose Even instead.'**
+  String get brBoxHow;
+
+  /// No description provided for @brRelaxWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'4 in, 7 hold, 8 out, good before sleep'**
+  String get brRelaxWhy;
+
+  /// No description provided for @brRelaxHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In through the nose for 4, hold for 7, out through the mouth for 8.\nFour rounds are enough at the start.'**
+  String get brRelaxHow;
+
+  /// No description provided for @brWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Just watch'**
+  String get brWatch;
+
+  /// No description provided for @brWatchWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindfulness: notice the breath, change nothing'**
+  String get brWatchWhy;
+
+  /// No description provided for @brWatchHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit comfortably and close your eyes.\nDo not change your breath, only notice it.\nYour mind will wander. That is normal. Come back to the next breath.\nA soft tone marks each minute.'**
+  String get brWatchHow;
+
+  /// No description provided for @brWatchLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel the air at your nose\nNotice your belly rise and fall\nThoughts may come and go\nFeel where your body touches the ground\nCome back to this breath\nNothing to do, nothing to change'**
+  String get brWatchLines;
+
+  /// No description provided for @brNostril.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternate nostrils'**
+  String get brNostril;
+
+  /// No description provided for @brNostrilWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nadi Shodhana, calm and balanced'**
+  String get brNostrilWhy;
+
+  /// No description provided for @brNostrilHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the right nostril with your thumb and breathe in on the left.\nClose the left with your ring finger and breathe out on the right.\nIn on the right, out on the left, and again.\nA blocked nose? Choose another one today.'**
+  String get brNostrilHow;
+
+  /// No description provided for @brBee.
+  ///
+  /// In en, this message translates to:
+  /// **'Humming bee'**
+  String get brBee;
+
+  /// No description provided for @brBeeWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhramari, a long hum on the way out'**
+  String get brBeeWhy;
+
+  /// No description provided for @brBeeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In through the nose.\nLips closed, hum softly until the air is gone.\nFeel the hum in your face and chest.'**
+  String get brBeeHow;
+
+  /// No description provided for @brOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean breath'**
+  String get brOcean;
+
+  /// No description provided for @brOceanWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ujjayi, the breath of yoga'**
+  String get brOceanWhy;
+
+  /// No description provided for @brOceanHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tighten the back of your throat a little, as if you fog up a mirror with your mouth closed.\nIn for 5, out for 7, with a soft sound like the sea.'**
+  String get brOceanHow;
+
+  /// No description provided for @brRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep breaths and pause'**
+  String get brRetention;
+
+  /// No description provided for @brRetentionWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Three rounds, strong'**
+  String get brRetentionWhy;
+
+  /// No description provided for @brRetentionHow.
+  ///
+  /// In en, this message translates to:
+  /// **'{breaths} deep breaths, then breathe out and wait with empty lungs.\nTap as soon as you want air. This is no contest.\nBreathe in and hold for 15 seconds. {rounds} rounds, then two calm minutes.'**
+  String brRetentionHow(int breaths, int rounds);
+
+  /// No description provided for @brDrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Shamanic rhythm'**
+  String get brDrum;
+
+  /// No description provided for @brDrumWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected breathing with a drum, strong'**
+  String get brDrumWhy;
+
+  /// No description provided for @brDrumHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lie down, eyes closed.\nIn and out through the mouth without a pause, like a wheel, to the beat of the drum.\nTingling, warmth, pictures or strong feelings can come up. Let them pass.\nTwo calm minutes follow by themselves.\nFull shamanic or holotropic sessions last one to three hours and need a trained person beside you. This is a short, gentle version.'**
+  String get brDrumHow;
+
+  /// No description provided for @brSip.
+  ///
+  /// In en, this message translates to:
+  /// **'A sip more'**
+  String get brSip;
+
+  /// No description provided for @brHum.
+  ///
+  /// In en, this message translates to:
+  /// **'Hum'**
+  String get brHum;
+
+  /// No description provided for @brInLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'In, left'**
+  String get brInLeft;
+
+  /// No description provided for @brOutRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Out, right'**
+  String get brOutRight;
+
+  /// No description provided for @brInRight.
+  ///
+  /// In en, this message translates to:
+  /// **'In, right'**
+  String get brInRight;
+
+  /// No description provided for @brOutLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Out, left'**
+  String get brOutLeft;
+
+  /// No description provided for @brMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String brMinutes(int n);
+
+  /// No description provided for @brSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft tones'**
+  String get brSound;
+
+  /// No description provided for @brSoundDrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Drum and soft tones'**
+  String get brSoundDrum;
+
+  /// No description provided for @brSoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'So you can close your eyes'**
+  String get brSoundHint;
+
+  /// No description provided for @brSafeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read this first'**
+  String get brSafeTitle;
+
+  /// No description provided for @brSafeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast, deep breathing can make you dizzy or faint. Lie or sit somewhere safe. Never in water, in the bath, standing or while driving.\nDo not do it if you are pregnant or under 18, or if you have: a heart or blood vessel disease, high blood pressure, an aneurysm, a stroke, seizures or epilepsy, severe asthma, glaucoma or a retina problem, weak bones, a recent operation or injury, or a serious mental illness such as psychosis or bipolar disorder.\nYou take strong medicine or often have panic attacks? Ask a doctor first.'**
+  String get brSafeBody;
+
+  /// No description provided for @brSafeSure.
+  ///
+  /// In en, this message translates to:
+  /// **'None of this applies to me, and I am lying or sitting safely'**
+  String get brSafeSure;
+
+  /// No description provided for @brPlainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Gently, without strain'**
+  String get brPlainHint;
+
+  /// No description provided for @brStrongHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dizzy, afraid or unwell? Breathe as usual and stop'**
+  String get brStrongHint;
+
+  /// No description provided for @brSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming back'**
+  String get brSettle;
+
+  /// No description provided for @brSettleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Let your breath become slow again. Stay where you are'**
+  String get brSettleHint;
+
+  /// No description provided for @brStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get brStop;
+
+  /// No description provided for @brDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done'**
+  String get brDone;
+
+  /// No description provided for @brAfterStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay lying for a moment, drink some water, and wait a while before you drive.'**
+  String get brAfterStrong;
+
+  /// No description provided for @brCueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing'**
+  String get brCueTitle;
+
+  /// No description provided for @brCuePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in as the weight comes to you, out as you push.'**
+  String get brCuePush;
+
+  /// No description provided for @brCuePull.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out as you pull, in as you let it back.'**
+  String get brCuePull;
+
+  /// No description provided for @brCueLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out as you lift or squeeze, in on the way back.'**
+  String get brCueLift;
+
+  /// No description provided for @brCueSquat.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in on the way down, out as you push up.'**
+  String get brCueSquat;
+
+  /// No description provided for @brCueHinge.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in and tighten your belly before you lift, out once the hardest part is over.'**
+  String get brCueHinge;
+
+  /// No description provided for @brCueCurl.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out as you curl up or turn, in on the way back.'**
+  String get brCueCurl;
+
+  /// No description provided for @brCueRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in as you roll out, out as you come back.'**
+  String get brCueRoll;
+
+  /// No description provided for @brCueSwing.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, strong breath out as your hips drive forward.'**
+  String get brCueSwing;
+
+  /// No description provided for @brCueHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep breathing slowly. Do not hold your breath.'**
+  String get brCueHold;
+
+  /// No description provided for @brCueCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in a steady rhythm. At an easy pace you can still talk.'**
+  String get brCueCardio;
+
+  /// No description provided for @brCueStretch.
+  ///
+  /// In en, this message translates to:
+  /// **'Long breaths out. Ease in a little deeper with each one.'**
+  String get brCueStretch;
+
+  /// No description provided for @brCueSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out on the hard part, in on the easy part.'**
+  String get brCueSteady;
+
+  /// No description provided for @brMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing exercise'**
+  String get brMenu;
+
   /// No description provided for @breathRetentionHow.
   ///
   /// In en, this message translates to:
@@ -33191,7 +33749,7 @@ abstract class AppLocalizations {
   /// No description provided for @lifePrivate.
   ///
   /// In en, this message translates to:
-  /// **'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, reminders or AI texts.'**
+  /// **'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, posts, reminders or AI texts.'**
   String get lifePrivate;
 
   /// No description provided for @lifeAgeTitle.
@@ -33379,6 +33937,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not answered'**
   String get lifeLegendOpen;
+
+  /// No description provided for @lifeLegendMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get lifeLegendMore;
+
+  /// No description provided for @lifeLegendMost.
+  ///
+  /// In en, this message translates to:
+  /// **'A lot'**
+  String get lifeLegendMost;
+
+  /// No description provided for @lifeMostInDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Most in one day: {what}'**
+  String lifeMostInDay(String what);
+
+  /// No description provided for @lifeAfterMasturbation.
+  ///
+  /// In en, this message translates to:
+  /// **'After days with masturbation'**
+  String get lifeAfterMasturbation;
+
+  /// No description provided for @lifeKnowMasturbation.
+  ///
+  /// In en, this message translates to:
+  /// **'In 9 studies with 133 people, sex or masturbation in the day before made no difference to strength or fitness. Source: Zavorsky and Brooks, 2022'**
+  String get lifeKnowMasturbation;
+
+  /// No description provided for @lifeCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Count in my ready score'**
+  String get lifeCounts;
+
+  /// No description provided for @lifeCountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol, cigarettes and weed lower it for a day, and the app holds back your weights. Masturbation only counts if your own notes show worse sleep or mood.'**
+  String get lifeCountsHint;
 
   /// No description provided for @lifeAimSet.
   ///
@@ -35305,6 +35905,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not logged'**
   String get rdPartOpen;
+
+  /// No description provided for @rdWhyHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle notes'**
+  String get rdWhyHabits;
+
+  /// No description provided for @rdHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'From your Lifestyle notes'**
+  String get rdHabits;
+
+  /// No description provided for @factHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Lifestyle notes say your body has more to recover from.'**
+  String get factHabits;
 
   /// No description provided for @rdMissing.
   ///
@@ -38599,6 +39217,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another machine today?'**
   String get machineAnother;
+
+  /// No description provided for @machineAnotherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save it once. Your usual weights stay as they are.'**
+  String get machineAnotherHint;
 
   /// No description provided for @machineNotNow.
   ///
@@ -42296,6 +42920,216 @@ abstract class AppLocalizations {
   /// **'More'**
   String get tipsTopicMore;
 
+  /// No description provided for @tipFriendsTopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train with friends'**
+  String get tipFriendsTopTitle;
+
+  /// No description provided for @tipFriendsTopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with Google and swap codes. Then your week is a friendly race, and you can share workouts.'**
+  String get tipFriendsTopBody;
+
+  /// No description provided for @tipGuidesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Short guides, step by step'**
+  String get tipGuidesTitle;
+
+  /// No description provided for @tipGuidesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From your first workout to sharing with friends. Each one takes a minute.'**
+  String get tipGuidesBody;
+
+  /// No description provided for @tipMyFeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures straight to your feed'**
+  String get tipMyFeedTitle;
+
+  /// No description provided for @tipMyFeedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On a workout picture tap \"Share\", then \"My feed\".'**
+  String get tipMyFeedBody;
+
+  /// No description provided for @tipPartFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the lower back?'**
+  String get tipPartFilterTitle;
+
+  /// No description provided for @tipPartFilterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In Exercises tap a body area, then the part you want to train.'**
+  String get tipPartFilterBody;
+
+  /// No description provided for @tipQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix your day'**
+  String get tipQuickTitle;
+
+  /// No description provided for @tipQuickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Change\" on Home and tick more than one: muscles, a run, a sport or cardio in the gym.'**
+  String get tipQuickBody;
+
+  /// No description provided for @stpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step by step'**
+  String get stpTitle;
+
+  /// No description provided for @stpSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} steps'**
+  String stpSteps(int n);
+
+  /// No description provided for @stpGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get stpGo;
+
+  /// No description provided for @stpCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New here?'**
+  String get stpCardTitle;
+
+  /// No description provided for @stpCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} short guides show you how'**
+  String stpCardBody(int n);
+
+  /// No description provided for @stpFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Do your first workout'**
+  String get stpFirst;
+
+  /// No description provided for @stpFirstSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'On Home tap \"Start\" on the yellow card. If the app asks whether you trained before, \"Never\" gives you a few easy moves.\nDo the set, then tap the yellow button at the bottom. The rest clock starts by itself.\nChange reps and weight with plus and minus. Next time the app knows them.\nAt the end tap \"Finish\". Your workout is saved.'**
+  String get stpFirstSteps;
+
+  /// No description provided for @stpPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change today\'s plan'**
+  String get stpPlan;
+
+  /// No description provided for @stpPlanSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'On Home tap \"Change\" on the yellow card.\nTick what you want. More than one is fine: legs, a muscle, a run or a sport.\nFor treadmill, bike or rower tap \"Cardio in the gym\".\nTap \"Use for today\". The rest of your week stays as it is.'**
+  String get stpPlanSteps;
+
+  /// No description provided for @stpFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the right exercise'**
+  String get stpFind;
+
+  /// No description provided for @stpFindSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll down on Home to \"More\" and open \"Exercises\".\nTap a body area such as \"Back\", then a part such as \"Lower back\".\nExercises made for it come first. Below are those that train it too.\nTap one to see how it is done. The star keeps it as a favourite.'**
+  String get stpFindSteps;
+
+  /// No description provided for @stpMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Get more out of a workout'**
+  String get stpMore;
+
+  /// No description provided for @stpMoreSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'The line with the light bulb suggests your next weight. Tap it to see why.\nOn another machine than last time? Tap \"How to, swap\", then \"Machine\". Each machine keeps its own weights.\nTraining the same part again? The app names the part you left out and offers an exercise for it.\nLowered the weight in the middle of a set? Tap \"Went lighter\".'**
+  String get stpMoreSteps;
+
+  /// No description provided for @stpRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Track a run'**
+  String get stpRun;
+
+  /// No description provided for @stpRunSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the yellow plus button and choose a run, a walk or a ride.\nPress \"Start\" outdoors. Every kilometre is a stop on your line.\nPut the phone away. Runs and rides pause by themselves when you stop at a light.\nAt the end use \"Hold to finish\".'**
+  String get stpRunSteps;
+
+  /// No description provided for @stpFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a meal'**
+  String get stpFood;
+
+  /// No description provided for @stpFoodSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open \"Food\" and tap the yellow button.\nType one food or the whole meal: 2 roti, 1 dal, curd.\nCheck the list, change an amount if needed, and add it.\nA packed food? Tap the barcode next to the search.'**
+  String get stpFoodSteps;
+
+  /// No description provided for @stpFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Train with friends'**
+  String get stpFriends;
+
+  /// No description provided for @stpFriendsSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the Friends button at the top of Home, then \"Join\".\nEnter your name, choose what friends may see, and tap \"Continue with Google\".\nOpen \"Friends and groups\", tap \"Add a friend\" and send your code to someone you know.\nA friend sent you a request? Tap \"Accept\". Now your week is a race.'**
+  String get stpFriendsSteps;
+
+  /// No description provided for @stpFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a workout'**
+  String get stpFeed;
+
+  /// No description provided for @stpFeedSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'After a workout tap \"Share with friends\", or \"New post\" on the Friends page.\nAdd a few words or a photo. Only friends you accepted see it, for 30 days.\nA picture of your workout fits too: tap \"Share\" under it, then \"My feed\".\nTap \"Clap\" to cheer for a friend.'**
+  String get stpFeedSteps;
+
+  /// No description provided for @stpScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read your ready score'**
+  String get stpScore;
+
+  /// No description provided for @stpScoreSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Log how you slept and how you feel. Both are on Home.\nThe number at the top of Home says how ready you are to train.\nTap it to see what makes it up.\nOn a tired day the app suggests less. Starting as planned is always possible.'**
+  String get stpScoreSteps;
+
+  /// No description provided for @stpSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your data safe'**
+  String get stpSafe;
+
+  /// No description provided for @stpSafeSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your profile, then the settings, then \"Data & backup\".\nTap \"Connect Google Drive\" and choose your account. A copy is made every day.\nCopies also stay on your phone in the folder Documents, StrideLift.\nNew phone? Install the app and tap \"Used StrideLift before? Bring my data back\" on the first page.'**
+  String get stpSafeSteps;
+
   /// No description provided for @helpTipsQ.
   ///
   /// In en, this message translates to:
@@ -42851,7 +43685,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipMachineBody.
   ///
   /// In en, this message translates to:
-  /// **'Give it a name under How to, swap. Each machine keeps its own weights.'**
+  /// **'Tap \"How to, swap\", then \"Machine\" and give it a name. Each machine keeps its own weights.'**
   String get tipMachineBody;
 
   /// No description provided for @tipMapTitle.
@@ -43045,6 +43879,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the app that records your sleep once, then check again.'**
   String get sleepHcOther;
+
+  /// No description provided for @ygTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get ygTitle;
+
+  /// No description provided for @ygSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided flows with pictures. A voice names each pose.'**
+  String get ygSub;
+
+  /// No description provided for @ygSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun salutation'**
+  String get ygSun;
+
+  /// No description provided for @ygSunWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Surya Namaskar, 12 steps, one breath each'**
+  String get ygSunWhy;
+
+  /// No description provided for @ygMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up'**
+  String get ygMorning;
+
+  /// No description provided for @ygMorningWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle, for a stiff back'**
+  String get ygMorningWhy;
+
+  /// No description provided for @ygStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get ygStrong;
+
+  /// No description provided for @ygStrongWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Legs, core and shoulders'**
+  String get ygStrongWhy;
+
+  /// No description provided for @ygLifting.
+  ///
+  /// In en, this message translates to:
+  /// **'After lifting'**
+  String get ygLifting;
+
+  /// No description provided for @ygLiftingWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips, back and shoulders'**
+  String get ygLiftingWhy;
+
+  /// No description provided for @ygRun.
+  ///
+  /// In en, this message translates to:
+  /// **'After a run'**
+  String get ygRun;
+
+  /// No description provided for @ygRunWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Calves, hamstrings and hips'**
+  String get ygRunWhy;
+
+  /// No description provided for @ygBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get ygBalance;
+
+  /// No description provided for @ygBalanceWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady ankles and a calm head'**
+  String get ygBalanceWhy;
+
+  /// No description provided for @ygSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Before sleep'**
+  String get ygSleep;
+
+  /// No description provided for @ygSleepWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow, mostly on the floor'**
+  String get ygSleepWhy;
+
+  /// No description provided for @ygPlank.
+  ///
+  /// In en, this message translates to:
+  /// **'High plank'**
+  String get ygPlank;
+
+  /// No description provided for @ygRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 round} other{{n} rounds}}'**
+  String ygRounds(int n);
+
+  /// No description provided for @ygRoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One round is the flow on both sides: about 2 minutes.'**
+  String get ygRoundHint;
+
+  /// No description provided for @ygVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Say the poses'**
+  String get ygVoice;
+
+  /// No description provided for @ygVoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'So you do not have to look at the phone'**
+  String get ygVoiceHint;
+
+  /// No description provided for @ygPoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Poses'**
+  String get ygPoses;
+
+  /// No description provided for @ygPosesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a pose to see how it works.'**
+  String get ygPosesHint;
+
+  /// No description provided for @ygCarefulTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get ygCarefulTitle;
+
+  /// No description provided for @ygCareful.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a mat. Stretch until you feel it, never into pain.\nGlaucoma, high blood pressure, or a neck or back injury? Leave out poses with the head down and ask your doctor first.'**
+  String get ygCareful;
+
+  /// No description provided for @ygExpecting.
+  ///
+  /// In en, this message translates to:
+  /// **'You said you are pregnant, so flows on the belly or flat on the back are hidden. A prenatal class is the safer choice.'**
+  String get ygExpecting;
+
+  /// No description provided for @ygNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {pose}'**
+  String ygNext(String pose);
+
+  /// No description provided for @ygLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last pose'**
+  String get ygLast;
+
+  /// No description provided for @ygPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get ygPause;
+
+  /// No description provided for @ygGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get ygGo;
+
+  /// No description provided for @ygBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pose before'**
+  String get ygBack;
+
+  /// No description provided for @ygSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Next pose'**
+  String get ygSkip;
+
+  /// No description provided for @ygSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in your history'**
+  String get ygSaved;
+
+  /// No description provided for @ygGuided.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a guided flow'**
+  String get ygGuided;
+
+  /// No description provided for @ygCuePrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand tall, palms together.'**
+  String get ygCuePrayer;
+
+  /// No description provided for @ygCueRaised.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach up and lift your chest.'**
+  String get ygCueRaised;
+
+  /// No description provided for @ygCueFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold from the hips. Bent knees are fine.'**
+  String get ygCueFold;
+
+  /// No description provided for @ygCueLunge.
+  ///
+  /// In en, this message translates to:
+  /// **'One foot back, back knee down, chest up.'**
+  String get ygCueLunge;
+
+  /// No description provided for @ygCueRightBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Step the right leg back, knee down.'**
+  String get ygCueRightBack;
+
+  /// No description provided for @ygCueLeftBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Step the left leg back, knee down.'**
+  String get ygCueLeftBack;
+
+  /// No description provided for @ygCueRightFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Right foot forward, left knee down.'**
+  String get ygCueRightFront;
+
+  /// No description provided for @ygCueLeftFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Left foot forward, right knee down.'**
+  String get ygCueLeftFront;
+
+  /// No description provided for @ygCuePlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands under the shoulders, one straight line.'**
+  String get ygCuePlank;
+
+  /// No description provided for @ygCueEight.
+  ///
+  /// In en, this message translates to:
+  /// **'Knees, chest and chin down, hips stay up.'**
+  String get ygCueEight;
+
+  /// No description provided for @ygCueCobra.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift your chest, elbows close, hips on the floor.'**
+  String get ygCueCobra;
+
+  /// No description provided for @ygCueDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips up and back. Bent knees are fine.'**
+  String get ygCueDog;
+
+  /// No description provided for @ygCueWarrior.
+  ///
+  /// In en, this message translates to:
+  /// **'Front knee over the ankle, arms wide.'**
+  String get ygCueWarrior;
+
+  /// No description provided for @ygCueTriangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Legs straight, one hand down, the other up.'**
+  String get ygCueTriangle;
+
+  /// No description provided for @ygCueTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Foot on the calf or thigh, never on the knee.'**
+  String get ygCueTree;
+
+  /// No description provided for @ygCueChair.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit back, arms up, weight on your heels.'**
+  String get ygCueChair;
+
+  /// No description provided for @ygCueCorpse.
+  ///
+  /// In en, this message translates to:
+  /// **'Lie still and let the floor carry you.'**
+  String get ygCueCorpse;
+
+  /// No description provided for @ygCueCat.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in: belly down. Breathe out: round your back.'**
+  String get ygCueCat;
+
+  /// No description provided for @ygCueChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips to your heels, forehead down.'**
+  String get ygCueChild;
+
+  /// No description provided for @ygCueButterfly.
+  ///
+  /// In en, this message translates to:
+  /// **'Soles together, let your knees sink.'**
+  String get ygCueButterfly;
+
+  /// No description provided for @ygCueSeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Long back, fold forward, soft knees.'**
+  String get ygCueSeated;
+
+  /// No description provided for @ygCueBridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Feet close to you, lift your hips.'**
+  String get ygCueBridge;
+
+  /// No description provided for @stpCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe and do yoga'**
+  String get stpCalm;
+
+  /// No description provided for @stpCalmSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open \"More\" on Home, then \"Breathing\" or \"Yoga\".\nPick one. The circle shows when to breathe in and out.\nIn yoga a picture shows the pose and a voice says its name.\nAfter a flow it stands in your history. You can stop at any time.'**
+  String get stpCalmSteps;
+
+  /// No description provided for @tipBreathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe with the app'**
+  String get tipBreathTitle;
+
+  /// No description provided for @tipBreathBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Before a set, after a workout, to calm down or for mindfulness. 13 exercises, with soft tones if you like.'**
+  String get tipBreathBody;
+
+  /// No description provided for @tipCueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When to breathe out'**
+  String get tipCueTitle;
+
+  /// No description provided for @tipCueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every exercise now says how to breathe. Open one and look for the wind sign.'**
+  String get tipCueBody;
+
+  /// No description provided for @tipYogaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided yoga'**
+  String get tipYogaTitle;
+
+  /// No description provided for @tipYogaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven flows, from the sun salutation to one before sleep. With pictures, and a voice that names each pose.'**
+  String get tipYogaBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

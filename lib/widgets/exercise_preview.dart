@@ -7,6 +7,7 @@ import 'package:video_player/video_player.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../services/media_store.dart';
+import '../screens/breathing_screen.dart' show BreathCueLine;
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -151,6 +152,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
                                 if (i < steps.length - 1) const SizedBox(height: 12),
                               ],
                             ],
+                            if (fit.breathCueOf(ex) case final cue?) ...[const SizedBox(height: 18), BreathCueLine(cue)],
                             if (widget.details) ...[
                               const SizedBox(height: 20),
                               FormVideoRow(ex, color: gc.bgRaised2),

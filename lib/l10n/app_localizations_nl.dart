@@ -5546,6 +5546,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get shareMore => 'More';
 
   @override
+  String get shareFeed => 'My feed';
+
+  @override
   String get stravaEmpty => 'Nog geen trainingen om te exporteren.';
 
   @override
@@ -14205,6 +14208,305 @@ class AppLocalizationsNl extends AppLocalizations {
   String get breathRetention => 'Retentie';
 
   @override
+  String get brTitle => 'Breathing';
+
+  @override
+  String get brTraining => 'For your workout';
+
+  @override
+  String get brTrainingSub => 'Short ones, before, between and after your sets.';
+
+  @override
+  String get brCalm => 'To calm down';
+
+  @override
+  String get brCalmSub => 'Slow breathing with a long breath out.';
+
+  @override
+  String get brMind => 'Mindfulness';
+
+  @override
+  String get brMindSub => 'Sit still, close your eyes and follow the breath.';
+
+  @override
+  String get brHidden =>
+      'Strong breathing is not shown here because of an answer you gave about your health.';
+
+  @override
+  String get brFoot =>
+      'Breathe gently and without strain. Feeling dizzy? Stop and breathe as usual. This is no medical treatment.';
+
+  @override
+  String get brLearn => 'How to breathe while training';
+
+  @override
+  String get brLearnSub => 'Lifting, running and cooling down';
+
+  @override
+  String get brLearn1 => 'Breathe out on the hard part';
+
+  @override
+  String get brLearn1Body => 'Push, pull or stand up: breathe out. On the way back: breathe in.';
+
+  @override
+  String get brLearn2 => 'Do not hold your breath';
+
+  @override
+  String get brLearn2Body =>
+      'Holding it makes your blood pressure jump and can make you dizzy. Count your reps in a whisper, then you breathe by itself.';
+
+  @override
+  String get brLearn3 => 'Very heavy sets';
+
+  @override
+  String get brLearn3Body =>
+      'Breathe in, tighten your belly, lift, and let the air out past the hardest point. With a heart problem or high blood pressure, stay lighter and keep the air flowing.';
+
+  @override
+  String get brLearn4 => 'Running';
+
+  @override
+  String get brLearn4Body =>
+      'Find a rhythm with your steps, for example three steps in and two steps out. If you can say a short sentence, the pace is easy.';
+
+  @override
+  String get brLearn5 => 'Between and after';
+
+  @override
+  String get brLearn5Body => 'Let the breath out last longer than the breath in. It helps you come down.';
+
+  @override
+  String get brFocus => 'Focus before a set';
+
+  @override
+  String get brFocusWhy => 'One calm minute, then lift';
+
+  @override
+  String get brFocusHow =>
+      'Stand or sit tall.\nIn through the nose for 4, hold for 2, out for 4.\nThink of your first rep, then go.';
+
+  @override
+  String get brBetween => 'Between sets';
+
+  @override
+  String get brBetweenWhy => 'Get your breath back sooner';
+
+  @override
+  String get brBetweenHow =>
+      'Hands on your hips or knees.\nIn through the nose for 3, out through the mouth for 5.\nStart the next set when talking is easy again.';
+
+  @override
+  String get brAfter => 'After the workout';
+
+  @override
+  String get brAfterWhy => 'Slow down and switch off';
+
+  @override
+  String get brAfterHow =>
+      'Lie down or sit against a wall.\nIn for 4, out for 6. Let your shoulders drop each time.';
+
+  @override
+  String get brSigh => 'Long sigh';
+
+  @override
+  String get brSighWhy => 'Helped mood most in a study';
+
+  @override
+  String get brSighHow =>
+      'Breathe in through the nose.\nTake one more small sip of air on top.\nThen let it all out slowly through the mouth.';
+
+  @override
+  String get brEvenWhy => '5 in, 5 out, six breaths a minute';
+
+  @override
+  String get brEvenHow => 'In through the nose for 5, out for 5.\nSoft and quiet, like a slow wave.';
+
+  @override
+  String get brBoxWhy => '4 in, 4 hold, 4 out, 4 rest';
+
+  @override
+  String get brBoxHow =>
+      'In for 4, hold for 4, out for 4, rest for 4.\nIf holding feels hard, choose Even instead.';
+
+  @override
+  String get brRelaxWhy => '4 in, 7 hold, 8 out, good before sleep';
+
+  @override
+  String get brRelaxHow =>
+      'In through the nose for 4, hold for 7, out through the mouth for 8.\nFour rounds are enough at the start.';
+
+  @override
+  String get brWatch => 'Just watch';
+
+  @override
+  String get brWatchWhy => 'Mindfulness: notice the breath, change nothing';
+
+  @override
+  String get brWatchHow =>
+      'Sit comfortably and close your eyes.\nDo not change your breath, only notice it.\nYour mind will wander. That is normal. Come back to the next breath.\nA soft tone marks each minute.';
+
+  @override
+  String get brWatchLines =>
+      'Feel the air at your nose\nNotice your belly rise and fall\nThoughts may come and go\nFeel where your body touches the ground\nCome back to this breath\nNothing to do, nothing to change';
+
+  @override
+  String get brNostril => 'Alternate nostrils';
+
+  @override
+  String get brNostrilWhy => 'Nadi Shodhana, calm and balanced';
+
+  @override
+  String get brNostrilHow =>
+      'Close the right nostril with your thumb and breathe in on the left.\nClose the left with your ring finger and breathe out on the right.\nIn on the right, out on the left, and again.\nA blocked nose? Choose another one today.';
+
+  @override
+  String get brBee => 'Humming bee';
+
+  @override
+  String get brBeeWhy => 'Bhramari, a long hum on the way out';
+
+  @override
+  String get brBeeHow =>
+      'In through the nose.\nLips closed, hum softly until the air is gone.\nFeel the hum in your face and chest.';
+
+  @override
+  String get brOcean => 'Ocean breath';
+
+  @override
+  String get brOceanWhy => 'Ujjayi, the breath of yoga';
+
+  @override
+  String get brOceanHow =>
+      'Tighten the back of your throat a little, as if you fog up a mirror with your mouth closed.\nIn for 5, out for 7, with a soft sound like the sea.';
+
+  @override
+  String get brRetention => 'Deep breaths and pause';
+
+  @override
+  String get brRetentionWhy => 'Three rounds, strong';
+
+  @override
+  String brRetentionHow(int breaths, int rounds) {
+    return '$breaths deep breaths, then breathe out and wait with empty lungs.\nTap as soon as you want air. This is no contest.\nBreathe in and hold for 15 seconds. $rounds rounds, then two calm minutes.';
+  }
+
+  @override
+  String get brDrum => 'Shamanic rhythm';
+
+  @override
+  String get brDrumWhy => 'Connected breathing with a drum, strong';
+
+  @override
+  String get brDrumHow =>
+      'Lie down, eyes closed.\nIn and out through the mouth without a pause, like a wheel, to the beat of the drum.\nTingling, warmth, pictures or strong feelings can come up. Let them pass.\nTwo calm minutes follow by themselves.\nFull shamanic or holotropic sessions last one to three hours and need a trained person beside you. This is a short, gentle version.';
+
+  @override
+  String get brSip => 'A sip more';
+
+  @override
+  String get brHum => 'Hum';
+
+  @override
+  String get brInLeft => 'In, left';
+
+  @override
+  String get brOutRight => 'Out, right';
+
+  @override
+  String get brInRight => 'In, right';
+
+  @override
+  String get brOutLeft => 'Out, left';
+
+  @override
+  String brMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get brSound => 'Soft tones';
+
+  @override
+  String get brSoundDrum => 'Drum and soft tones';
+
+  @override
+  String get brSoundHint => 'So you can close your eyes';
+
+  @override
+  String get brSafeTitle => 'Read this first';
+
+  @override
+  String get brSafeBody =>
+      'Fast, deep breathing can make you dizzy or faint. Lie or sit somewhere safe. Never in water, in the bath, standing or while driving.\nDo not do it if you are pregnant or under 18, or if you have: a heart or blood vessel disease, high blood pressure, an aneurysm, a stroke, seizures or epilepsy, severe asthma, glaucoma or a retina problem, weak bones, a recent operation or injury, or a serious mental illness such as psychosis or bipolar disorder.\nYou take strong medicine or often have panic attacks? Ask a doctor first.';
+
+  @override
+  String get brSafeSure => 'None of this applies to me, and I am lying or sitting safely';
+
+  @override
+  String get brPlainHint => 'Gently, without strain';
+
+  @override
+  String get brStrongHint => 'Dizzy, afraid or unwell? Breathe as usual and stop';
+
+  @override
+  String get brSettle => 'Coming back';
+
+  @override
+  String get brSettleHint => 'Let your breath become slow again. Stay where you are';
+
+  @override
+  String get brStop => 'Stop';
+
+  @override
+  String get brDone => 'Well done';
+
+  @override
+  String get brAfterStrong => 'Stay lying for a moment, drink some water, and wait a while before you drive.';
+
+  @override
+  String get brCueTitle => 'Breathing';
+
+  @override
+  String get brCuePush => 'Breathe in as the weight comes to you, out as you push.';
+
+  @override
+  String get brCuePull => 'Breathe out as you pull, in as you let it back.';
+
+  @override
+  String get brCueLift => 'Breathe out as you lift or squeeze, in on the way back.';
+
+  @override
+  String get brCueSquat => 'Breathe in on the way down, out as you push up.';
+
+  @override
+  String get brCueHinge =>
+      'Breathe in and tighten your belly before you lift, out once the hardest part is over.';
+
+  @override
+  String get brCueCurl => 'Breathe out as you curl up or turn, in on the way back.';
+
+  @override
+  String get brCueRoll => 'Breathe in as you roll out, out as you come back.';
+
+  @override
+  String get brCueSwing => 'A short, strong breath out as your hips drive forward.';
+
+  @override
+  String get brCueHold => 'Keep breathing slowly. Do not hold your breath.';
+
+  @override
+  String get brCueCardio => 'Breathe in a steady rhythm. At an easy pace you can still talk.';
+
+  @override
+  String get brCueStretch => 'Long breaths out. Ease in a little deeper with each one.';
+
+  @override
+  String get brCueSteady => 'Breathe out on the hard part, in on the easy part.';
+
+  @override
+  String get brMenu => 'Breathing exercise';
+
+  @override
   String breathRetentionHow(int breaths, int rounds) {
     return '$breaths diepe ademhalingen, adem dan uit en houd vast zolang het prettig is. $rounds rondes.';
   }
@@ -19575,7 +19877,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get lifePrivate =>
-      'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, reminders or AI texts.';
+      'Saved with your other data on this phone and in your backups. Never put in reports, shared pictures, posts, reminders or AI texts.';
 
   @override
   String get lifeAgeTitle => 'Add your age first';
@@ -19705,6 +20007,31 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get lifeLegendOpen => 'Not answered';
+
+  @override
+  String get lifeLegendMore => 'More';
+
+  @override
+  String get lifeLegendMost => 'A lot';
+
+  @override
+  String lifeMostInDay(String what) {
+    return 'Most in one day: $what';
+  }
+
+  @override
+  String get lifeAfterMasturbation => 'After days with masturbation';
+
+  @override
+  String get lifeKnowMasturbation =>
+      'In 9 studies with 133 people, sex or masturbation in the day before made no difference to strength or fitness. Source: Zavorsky and Brooks, 2022';
+
+  @override
+  String get lifeCounts => 'Count in my ready score';
+
+  @override
+  String get lifeCountsHint =>
+      'Alcohol, cigarettes and weed lower it for a day, and the app holds back your weights. Masturbation only counts if your own notes show worse sleep or mood.';
 
   @override
   String get lifeAimSet => 'Set my own aim';
@@ -20895,6 +21222,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get rdPartOpen => 'not logged';
+
+  @override
+  String get rdWhyHabits => 'Lifestyle notes';
+
+  @override
+  String get rdHabits => 'From your Lifestyle notes';
+
+  @override
+  String get factHabits => 'Your Lifestyle notes say your body has more to recover from.';
 
   @override
   String get rdMissing =>
@@ -22916,6 +23252,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get machineAnother => 'Another machine today?';
+
+  @override
+  String get machineAnotherHint => 'Save it once. Your usual weights stay as they are.';
 
   @override
   String get machineNotNow => 'Same machine';
@@ -25328,6 +25667,127 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tipsTopicMore => 'More';
 
   @override
+  String get tipFriendsTopTitle => 'Train with friends';
+
+  @override
+  String get tipFriendsTopBody =>
+      'Join with Google and swap codes. Then your week is a friendly race, and you can share workouts.';
+
+  @override
+  String get tipGuidesTitle => 'Short guides, step by step';
+
+  @override
+  String get tipGuidesBody => 'From your first workout to sharing with friends. Each one takes a minute.';
+
+  @override
+  String get tipMyFeedTitle => 'Pictures straight to your feed';
+
+  @override
+  String get tipMyFeedBody => 'On a workout picture tap \"Share\", then \"My feed\".';
+
+  @override
+  String get tipPartFilterTitle => 'Only the lower back?';
+
+  @override
+  String get tipPartFilterBody => 'In Exercises tap a body area, then the part you want to train.';
+
+  @override
+  String get tipQuickTitle => 'Mix your day';
+
+  @override
+  String get tipQuickBody =>
+      'Tap \"Change\" on Home and tick more than one: muscles, a run, a sport or cardio in the gym.';
+
+  @override
+  String get stpTitle => 'Step by step';
+
+  @override
+  String stpSteps(int n) {
+    return '$n steps';
+  }
+
+  @override
+  String get stpGo => 'Show me';
+
+  @override
+  String get stpCardTitle => 'New here?';
+
+  @override
+  String stpCardBody(int n) {
+    return '$n short guides show you how';
+  }
+
+  @override
+  String get stpFirst => 'Do your first workout';
+
+  @override
+  String get stpFirstSteps =>
+      'On Home tap \"Start\" on the yellow card. If the app asks whether you trained before, \"Never\" gives you a few easy moves.\nDo the set, then tap the yellow button at the bottom. The rest clock starts by itself.\nChange reps and weight with plus and minus. Next time the app knows them.\nAt the end tap \"Finish\". Your workout is saved.';
+
+  @override
+  String get stpPlan => 'Change today\'s plan';
+
+  @override
+  String get stpPlanSteps =>
+      'On Home tap \"Change\" on the yellow card.\nTick what you want. More than one is fine: legs, a muscle, a run or a sport.\nFor treadmill, bike or rower tap \"Cardio in the gym\".\nTap \"Use for today\". The rest of your week stays as it is.';
+
+  @override
+  String get stpFind => 'Find the right exercise';
+
+  @override
+  String get stpFindSteps =>
+      'Scroll down on Home to \"More\" and open \"Exercises\".\nTap a body area such as \"Back\", then a part such as \"Lower back\".\nExercises made for it come first. Below are those that train it too.\nTap one to see how it is done. The star keeps it as a favourite.';
+
+  @override
+  String get stpMore => 'Get more out of a workout';
+
+  @override
+  String get stpMoreSteps =>
+      'The line with the light bulb suggests your next weight. Tap it to see why.\nOn another machine than last time? Tap \"How to, swap\", then \"Machine\". Each machine keeps its own weights.\nTraining the same part again? The app names the part you left out and offers an exercise for it.\nLowered the weight in the middle of a set? Tap \"Went lighter\".';
+
+  @override
+  String get stpRun => 'Track a run';
+
+  @override
+  String get stpRunSteps =>
+      'Tap the yellow plus button and choose a run, a walk or a ride.\nPress \"Start\" outdoors. Every kilometre is a stop on your line.\nPut the phone away. Runs and rides pause by themselves when you stop at a light.\nAt the end use \"Hold to finish\".';
+
+  @override
+  String get stpFood => 'Log a meal';
+
+  @override
+  String get stpFoodSteps =>
+      'Open \"Food\" and tap the yellow button.\nType one food or the whole meal: 2 roti, 1 dal, curd.\nCheck the list, change an amount if needed, and add it.\nA packed food? Tap the barcode next to the search.';
+
+  @override
+  String get stpFriends => 'Train with friends';
+
+  @override
+  String get stpFriendsSteps =>
+      'Tap the Friends button at the top of Home, then \"Join\".\nEnter your name, choose what friends may see, and tap \"Continue with Google\".\nOpen \"Friends and groups\", tap \"Add a friend\" and send your code to someone you know.\nA friend sent you a request? Tap \"Accept\". Now your week is a race.';
+
+  @override
+  String get stpFeed => 'Share a workout';
+
+  @override
+  String get stpFeedSteps =>
+      'After a workout tap \"Share with friends\", or \"New post\" on the Friends page.\nAdd a few words or a photo. Only friends you accepted see it, for 30 days.\nA picture of your workout fits too: tap \"Share\" under it, then \"My feed\".\nTap \"Clap\" to cheer for a friend.';
+
+  @override
+  String get stpScore => 'Read your ready score';
+
+  @override
+  String get stpScoreSteps =>
+      'Log how you slept and how you feel. Both are on Home.\nThe number at the top of Home says how ready you are to train.\nTap it to see what makes it up.\nOn a tired day the app suggests less. Starting as planned is always possible.';
+
+  @override
+  String get stpSafe => 'Keep your data safe';
+
+  @override
+  String get stpSafeSteps =>
+      'Open your profile, then the settings, then \"Data & backup\".\nTap \"Connect Google Drive\" and choose your account. A copy is made every day.\nCopies also stay on your phone in the folder Documents, StrideLift.\nNew phone? Install the app and tap \"Used StrideLift before? Bring my data back\" on the first page.';
+
+  @override
   String get helpTipsQ => 'Can I see the tips and tour again?';
 
   @override
@@ -25624,7 +26084,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tipMachineTitle => 'Other cable machine?';
 
   @override
-  String get tipMachineBody => 'Give it a name under How to, swap. Each machine keeps its own weights.';
+  String get tipMachineBody =>
+      'Tap \"How to, swap\", then \"Machine\" and give it a name. Each machine keeps its own weights.';
 
   @override
   String get tipMapTitle => 'See your streets';
@@ -25735,4 +26196,206 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sleepHcOther => 'Open the app that records your sleep once, then check again.';
+
+  @override
+  String get ygTitle => 'Yoga';
+
+  @override
+  String get ygSub => 'Guided flows with pictures. A voice names each pose.';
+
+  @override
+  String get ygSun => 'Sun salutation';
+
+  @override
+  String get ygSunWhy => 'Surya Namaskar, 12 steps, one breath each';
+
+  @override
+  String get ygMorning => 'Wake up';
+
+  @override
+  String get ygMorningWhy => 'Gentle, for a stiff back';
+
+  @override
+  String get ygStrong => 'Strength';
+
+  @override
+  String get ygStrongWhy => 'Legs, core and shoulders';
+
+  @override
+  String get ygLifting => 'After lifting';
+
+  @override
+  String get ygLiftingWhy => 'Hips, back and shoulders';
+
+  @override
+  String get ygRun => 'After a run';
+
+  @override
+  String get ygRunWhy => 'Calves, hamstrings and hips';
+
+  @override
+  String get ygBalance => 'Balance';
+
+  @override
+  String get ygBalanceWhy => 'Steady ankles and a calm head';
+
+  @override
+  String get ygSleep => 'Before sleep';
+
+  @override
+  String get ygSleepWhy => 'Slow, mostly on the floor';
+
+  @override
+  String get ygPlank => 'High plank';
+
+  @override
+  String ygRounds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rounds', one: '1 round');
+    return '$_temp0';
+  }
+
+  @override
+  String get ygRoundHint => 'One round is the flow on both sides: about 2 minutes.';
+
+  @override
+  String get ygVoice => 'Say the poses';
+
+  @override
+  String get ygVoiceHint => 'So you do not have to look at the phone';
+
+  @override
+  String get ygPoses => 'Poses';
+
+  @override
+  String get ygPosesHint => 'Tap a pose to see how it works.';
+
+  @override
+  String get ygCarefulTitle => 'Before you start';
+
+  @override
+  String get ygCareful =>
+      'Use a mat. Stretch until you feel it, never into pain.\nGlaucoma, high blood pressure, or a neck or back injury? Leave out poses with the head down and ask your doctor first.';
+
+  @override
+  String get ygExpecting =>
+      'You said you are pregnant, so flows on the belly or flat on the back are hidden. A prenatal class is the safer choice.';
+
+  @override
+  String ygNext(String pose) {
+    return 'Next: $pose';
+  }
+
+  @override
+  String get ygLast => 'Last pose';
+
+  @override
+  String get ygPause => 'Pause';
+
+  @override
+  String get ygGo => 'Continue';
+
+  @override
+  String get ygBack => 'Pose before';
+
+  @override
+  String get ygSkip => 'Next pose';
+
+  @override
+  String get ygSaved => 'Saved in your history';
+
+  @override
+  String get ygGuided => 'Follow a guided flow';
+
+  @override
+  String get ygCuePrayer => 'Stand tall, palms together.';
+
+  @override
+  String get ygCueRaised => 'Reach up and lift your chest.';
+
+  @override
+  String get ygCueFold => 'Fold from the hips. Bent knees are fine.';
+
+  @override
+  String get ygCueLunge => 'One foot back, back knee down, chest up.';
+
+  @override
+  String get ygCueRightBack => 'Step the right leg back, knee down.';
+
+  @override
+  String get ygCueLeftBack => 'Step the left leg back, knee down.';
+
+  @override
+  String get ygCueRightFront => 'Right foot forward, left knee down.';
+
+  @override
+  String get ygCueLeftFront => 'Left foot forward, right knee down.';
+
+  @override
+  String get ygCuePlank => 'Hands under the shoulders, one straight line.';
+
+  @override
+  String get ygCueEight => 'Knees, chest and chin down, hips stay up.';
+
+  @override
+  String get ygCueCobra => 'Lift your chest, elbows close, hips on the floor.';
+
+  @override
+  String get ygCueDog => 'Hips up and back. Bent knees are fine.';
+
+  @override
+  String get ygCueWarrior => 'Front knee over the ankle, arms wide.';
+
+  @override
+  String get ygCueTriangle => 'Legs straight, one hand down, the other up.';
+
+  @override
+  String get ygCueTree => 'Foot on the calf or thigh, never on the knee.';
+
+  @override
+  String get ygCueChair => 'Sit back, arms up, weight on your heels.';
+
+  @override
+  String get ygCueCorpse => 'Lie still and let the floor carry you.';
+
+  @override
+  String get ygCueCat => 'Breathe in: belly down. Breathe out: round your back.';
+
+  @override
+  String get ygCueChild => 'Hips to your heels, forehead down.';
+
+  @override
+  String get ygCueButterfly => 'Soles together, let your knees sink.';
+
+  @override
+  String get ygCueSeated => 'Long back, fold forward, soft knees.';
+
+  @override
+  String get ygCueBridge => 'Feet close to you, lift your hips.';
+
+  @override
+  String get stpCalm => 'Breathe and do yoga';
+
+  @override
+  String get stpCalmSteps =>
+      'Open \"More\" on Home, then \"Breathing\" or \"Yoga\".\nPick one. The circle shows when to breathe in and out.\nIn yoga a picture shows the pose and a voice says its name.\nAfter a flow it stands in your history. You can stop at any time.';
+
+  @override
+  String get tipBreathTitle => 'Breathe with the app';
+
+  @override
+  String get tipBreathBody =>
+      'Before a set, after a workout, to calm down or for mindfulness. 13 exercises, with soft tones if you like.';
+
+  @override
+  String get tipCueTitle => 'When to breathe out';
+
+  @override
+  String get tipCueBody => 'Every exercise now says how to breathe. Open one and look for the wind sign.';
+
+  @override
+  String get tipYogaTitle => 'Guided yoga';
+
+  @override
+  String get tipYogaBody =>
+      'Seven flows, from the sun salutation to one before sleep. With pictures, and a voice that names each pose.';
 }

@@ -5,11 +5,11 @@ The app looks at the newest [GitHub release](https://github.com/Dhyanam-Joshiara
 ## Every time
 
 1. Raise the version in **both** `lib/brand.dart` (`1.6.0`) and `pubspec.yaml` (`1.6.0+8`). The number after `+` must always go up. A test checks that the versions match.
-2. Add at least one tip for new users to `lib/catalog/tips.dart` with `since:` set to the new version. If there is truly nothing to say, add the version to `kVersionsWithoutTips`. `test/tips_test.dart` fails otherwise.
+2. Does something new need explaining? Add steps to a guide in `lib/catalog/guides.dart`. Add at least one tip for new users to `lib/catalog/tips.dart` with `since:` set to the new version. If there is truly nothing to say, add the version to `kVersionsWithoutTips`. `test/tips_test.dart` fails otherwise.
 3. Add a section to [`CHANGELOG.md`](CHANGELOG.md) in plain words.
 4. Update the READMEs and screenshots if what people see has changed ([`screenshots/`](screenshots/README.md)).
 5. If `firebase/firestore.rules` changed and Friends is on, publish the rules first ([`FRIENDS_SETUP.md`](FRIENDS_SETUP.md)).
-6. Open a pull request to `main`, wait for the checks to pass, and merge it.
+6. Open a pull request to `main`, wait for the checks to pass, and **merge it before the release**. GitHub builds the release from `main`. Without the merge it would build the old app, as happened with 1.15.0. `tools/check_tag.sh` stops such a release within seconds.
 7. Create a release with the tag, for example `v1.6.0`. Its description is shown in the app as "What's new", so write it for users.
 8. Attach the two signed APKs with exactly these names:
    - `StrideLift-arm64-v8a.apk` (nearly every phone)
@@ -36,6 +36,15 @@ After that, pushing a tag runs the checks, builds, signs and publishes (steps 7 
 git tag v1.6.0
 git push origin v1.6.0
 ```
+
+Or merge and publish in one go, in PowerShell. The second line runs only if the merge worked:
+
+```powershell
+& "C:\Program Files\GitHub CLI\gh.exe" pr merge 30 --repo Dhyanam-Joshiara/StrideLift --squash
+if ($LASTEXITCODE -eq 0) { & "C:\Program Files\GitHub CLI\gh.exe" release create v1.6.0 --repo Dhyanam-Joshiara/StrideLift --target main --title "StrideLift 1.6.0" --notes "What is new, in plain words" }
+```
+
+The files are attached about 25 minutes later. Check that the version inside is the new one.
 
 ## How the app stays safe
 

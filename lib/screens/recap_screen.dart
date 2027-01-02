@@ -29,6 +29,8 @@ import '../widgets/profile_avatar.dart';
 import '../widgets/ui_kit.dart';
 
 import '../services/file_share.dart';
+import 'social/social_feed.dart' show showPostSheet;
+import '../services/social/post_photo.dart';
 import '../services/share_apps.dart';
 import '../widgets/share_app_row.dart';
 
@@ -306,7 +308,9 @@ class _RecapScreenState extends State<RecapScreen> {
         _Page.share => 'StrideLift',
       };
 
-  Future<void> _share([ShareApp? app]) async {
+  Future<void> _toFeed() => _share(null, true);
+
+  Future<void> _share([ShareApp? app, bool feed = false]) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -318,7 +322,11 @@ class _RecapScreenState extends State<RecapScreen> {
       if (data == null) return;
       if (!mounted) return;
       final name = 'stridelift-${_recap.month.year}${_recap.year ? '' : '-${_recap.month.month}'}-$_variant.png';
-      if (app == null) {
+      if (feed) {
+        final photo = await shrinkPhoto(data.buffer.asUint8List());
+        if (photo == null) throw StateError('shrink');
+        if (mounted) await showPostSheet(context, photo: photo);
+      } else if (app == null) {
         await shareFile(name, data.buffer.asUint8List(), mime: 'image/png', subject: 'StrideLift');
       } else {
         await shareToApp(app, await shareTempFile(name, data.buffer.asUint8List()));
@@ -1250,6 +1258,7 @@ class _RecapScreenState extends State<RecapScreen> {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: ShareAppRow(
+          onFeed: _toFeed,
           onSend: _share,
           onMore: _share,
           alone: PrimaryButton(label: t.recapShare, onTap: _share),

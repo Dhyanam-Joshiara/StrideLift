@@ -6,6 +6,7 @@ import '../services/guide.dart';
 import '../services/own_backup.dart';
 import '../state/fit_state.dart';
 import 'evening_row.dart';
+import 'guide_steps.dart';
 import 'home_bib.dart';
 import 'home_row.dart';
 import 'look/look_icon.dart';
@@ -23,6 +24,7 @@ HomeExtraKind? homeExtraShown() {
         fit.soreClock(),
         update: AppUpdater.instance.offer,
         backup: backup.askDue || backup.staleDue,
+        guides: Guide.instance.guidesDue,
         hint: Guide.instance.active && Guide.instance.hintFor('home') != null,
       )
       ?.kind;
@@ -50,6 +52,7 @@ class HomeSlot extends StatelessWidget {
         HomeExtraKind.evening => EveningRow(),
         HomeExtraKind.update => const UpdateCard(gap: 0),
         HomeExtraKind.photo => _photo(context),
+        HomeExtraKind.guides => const GuidesCard(),
         HomeExtraKind.missions => const MissionCard(),
         HomeExtraKind.backup || HomeExtraKind.cycle || HomeExtraKind.challenge => HomeMotivationCards(only: kind),
         null => null,

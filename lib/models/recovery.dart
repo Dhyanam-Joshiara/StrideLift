@@ -30,31 +30,6 @@ const List<String> kHeatKinds = ['sauna', 'contrast'];
 
 const List<String> kColdKinds = ['cold', 'contrast'];
 
-class BreathPattern {
-  const BreathPattern(this.id, this.inhale, this.hold, this.exhale, this.rest);
-
-  final String id;
-  final int inhale;
-  final int hold;
-  final int exhale;
-  final int rest;
-
-  int get cycle => inhale + hold + exhale + rest;
-
-  List<(String, int)> get phases => [
-        ('in', inhale),
-        if (hold > 0) ('hold', hold),
-        ('out', exhale),
-        if (rest > 0) ('rest', rest),
-      ];
-}
-
-const List<BreathPattern> kBreathPatterns = [
-  BreathPattern('box', 4, 4, 4, 4),
-  BreathPattern('relax', 4, 7, 8, 0),
-  BreathPattern('even', 5, 0, 5, 0),
-];
-
 class RecoveryEntry {
   RecoveryEntry({
     required this.id,

@@ -284,6 +284,25 @@ class PostBody extends StatelessWidget {
   }
 }
 
+class WholePicture extends StatelessWidget {
+  const WholePicture(this.bytes, this.ratio, {super.key});
+
+  final Uint8List bytes;
+  final double ratio;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget picture(BoxFit fit, int width) => Image.memory(bytes,
+        fit: fit, gaplessPlayback: true, cacheWidth: width, filterQuality: FilterQuality.medium, errorBuilder: (_, _, _) => const SizedBox());
+    if (ratio >= 0.75) return picture(BoxFit.cover, 1080);
+    return Stack(fit: StackFit.expand, children: [
+      ExcludeSemantics(child: picture(BoxFit.cover, 24)),
+      const ColoredBox(color: Color(0x73000000)),
+      picture(BoxFit.contain, 1080),
+    ]);
+  }
+}
+
 class PostPicture extends StatefulWidget {
   const PostPicture(this.post, {super.key});
 
@@ -323,7 +342,7 @@ class _PostPictureState extends State<PostPicture> {
           child: ColoredBox(
             color: gc.bgRaised2,
             child: bytes != null
-                ? Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true, cacheWidth: 1080, errorBuilder: (_, _, _) => const SizedBox())
+                ? WholePicture(bytes, widget.post.ratio)
                 : Center(
                     child: _missing
                         ? LinkButton(t.socPhotoRetry, size: 15, onTap: () => unawaited(_load()))
@@ -336,19 +355,20 @@ class _PostPictureState extends State<PostPicture> {
   }
 }
 
-Future<bool> showPostSheet(BuildContext context, {LoggedSession? session}) async =>
+Future<bool> showPostSheet(BuildContext context, {LoggedSession? session, PostPhoto? photo}) async =>
     await showAppSheet<bool>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _PostSheet(session),
+      builder: (_) => _PostSheet(session, photo),
     ) ??
     false;
 
 class _PostSheet extends StatefulWidget {
-  const _PostSheet(this.session);
+  const _PostSheet(this.session, this.photo);
 
   final LoggedSession? session;
+  final PostPhoto? photo;
 
   @override
   State<_PostSheet> createState() => _PostSheetState();
@@ -362,8 +382,8 @@ class _PostSheetState extends State<_PostSheet> {
     else
       ...fit.sessions.reversed.where((s) => daysBetween(s.dayKey, todayDate()) <= 6).take(4),
   ];
-  late LoggedSession? _picked = _recent.firstOrNull;
-  PostPhoto? _photo;
+  late LoggedSession? _picked = widget.photo == null ? _recent.firstOrNull : null;
+  late PostPhoto? _photo = widget.photo;
   final _id = newId();
   bool _reading = false;
 
@@ -419,7 +439,7 @@ class _PostSheetState extends State<_PostSheet> {
             : GoButton(label: t.socPostGo, onTap: ready ? () => unawaited(_send()) : null), children: [
         SheetTitle(t.socPostTitle, subtitle: t.socPostWho(kPostDays)),
         const SizedBox(height: 16),
-        if (widget.session == null && _recent.isNotEmpty) ...[
+        if ((widget.session == null || widget.photo != null) && _recent.isNotEmpty) ...[
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final r in _recent)
               PickChip(
@@ -449,8 +469,7 @@ class _PostSheetState extends State<_PostSheet> {
               borderRadius: BorderRadius.circular(16),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 260),
-                child: AspectRatio(
-                    aspectRatio: math.max(photo.ratio, 0.75), child: Image.memory(photo.bytes, fit: BoxFit.cover)),
+                child: AspectRatio(aspectRatio: math.max(photo.ratio, 0.75), child: WholePicture(photo.bytes, photo.ratio)),
               ),
             ),
             PositionedDirectional(

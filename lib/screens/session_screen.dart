@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'breathing_screen.dart' show showBreathSheet;
 import '../widgets/machine_sheet.dart';
 import '../widgets/beat_line.dart';
 import '../widgets/goal_cards.dart';
@@ -267,7 +268,7 @@ class SessionScreen extends StatelessWidget {
         (s.deload || restNote(s) != null ? 76 : 0);
     final begun = ex.sets.any((x) => x.done);
     final below = (tiny || room < 560) && begun && fit.hintFor(at)?.kind != AdviceKind.pain;
-    final fits = ((room - track - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
+    final fits = ((room - track - 342 * math.min(scale, 1.1) - (below ? 0 : 76) - (room >= 640 && PartHint.early ? 56 : 0) - (wide ? 118 : 146) * math.min(scale, 1.2)) / 52).floor();
     final hints = locked || asking
         ? null
         : WorkoutHints(
@@ -897,6 +898,7 @@ class SessionScreen extends StatelessWidget {
               OptionGroup([
                 if (!finishInHead(context))
                   OptionItem(t.lwFinish, icon: PhosphorIconsRegular.flagCheckered, onTap: () => go(() => askFinishWorkout(context))),
+                OptionItem(t.brMenu, icon: PhosphorIconsRegular.wind, onTap: () => go(() => showBreathSheet(context, id: 'between'))),
                 if (s.flow) ...[
                   OptionItem(t.lwWarm,
                       icon: PhosphorIconsRegular.fire, selected: fit.warmUpOn, onTap: () => go(() => fit.setWarmUp(!fit.warmUpOn))),

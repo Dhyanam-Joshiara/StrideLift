@@ -11,12 +11,12 @@ The rules are in `lib/models/muscle_parts.dart`, the tests in `test/muscle_parts
 | Chest | middle, upper | lower |
 | Shoulders | front, side, back | |
 | Back | sides (lats), middle (between the shoulder blades), lower back | top (shrugs) |
-| Biceps | front of the upper arm | side of the upper arm, forearm |
+| Biceps | front of the upper arm | side of the upper arm (named after three curls), forearm |
 | Triceps | outer part, inner part (long head) | |
-| Legs | front of the thigh, back of the thigh, glutes, calf | inner thigh, side of the hip, lower calf |
+| Legs | front of the thigh, back of the thigh, glutes, calf | inner thigh; side of the hip and lower calf (named after three exercises for the glutes or the calf) |
 | Core | front, sides | |
 
-"Only counts" means: you see the sets, but the app never says that part is missing.
+"Only counts" means: you see the sets, but the app does not say that part is missing. Three of them are an exception since 1.15.2: after three exercises for the part beside it, and only if nothing more important is missing and it had no exercise of its own for 7 days.
 
 ## How sets are counted
 
@@ -99,7 +99,7 @@ This comes on the last exercise, when you open "Add exercise", or after the work
 ## When the app speaks
 
 - **During the workout** one line stands above your sets, where you see it without scrolling. Tap it for the exercises.
-- **Order:** a note about pain first, then the weight hint, then this. It is not lost: it comes as soon as the weight hint is answered or the first set is ticked.
+- **Order:** a note about pain first, then the weight hint, then this. While an exercise can still be swapped, the line stands right under the weight hint, because after the first set it would be too late (since 1.15.2; on a very small screen it waits behind "+1"). Otherwise it comes as soon as the weight hint is answered or the first set is ticked.
 - **After the workout**: "Next time" puts the exercise into your next workout with that muscle. You can take it out there. It is forgotten after 21 days.
 
 **When it is quiet**

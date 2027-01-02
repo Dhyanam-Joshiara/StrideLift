@@ -12,6 +12,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/ground_tone.dart';
+import 'breathing_screen.dart' show goBreathing;
 import '../widgets/cycle_parts.dart' show CycleHomeCard;
 import '../widgets/entrance.dart';
 import '../widgets/exercise_media.dart';
@@ -38,6 +39,7 @@ import '../widgets/year_card.dart';
 import 'history_screen.dart';
 import 'lifestyle_screen.dart' show LifeHomeCard;
 import 'routines_screen.dart';
+import 'yoga_screen.dart' show goYoga;
 import 'social/social_home.dart';
 import 'social/social_parts.dart' show goFriends;
 
@@ -231,6 +233,8 @@ class HomeScreen extends StatelessWidget {
         LogTile(PhosphorIconsRegular.calculator, titleCase(t.tools), fit.goTools, look: LookIcons.tools),
         LogTile(PhosphorIconsRegular.notebook, titleCase(t.journal), fit.goNotes, look: LookIcons.journal),
         LogTile(PhosphorIconsRegular.moonStars, t.wellTitle, fit.goWellness, look: LookIcons.bed),
+        LogTile(PhosphorIconsRegular.wind, t.brTitle, goBreathing),
+        LogTile(PhosphorIconsRegular.flowerLotus, t.ygTitle, goYoga, look: LookIcons.yogaMat),
         if (fit.cycleForMe) LogTile(PhosphorIconsRegular.circleDashed, t.cycTitle, fit.goCycle, look: LookIcons.cycle),
         if (!fit.knownUnderAge && !fit.lifeOnHome) LogTile(PhosphorIconsRegular.leaf, t.lifeTitle, fit.goLifestyle, look: LookIcons.leaf),
         if (fit.gamification) LogTile(PhosphorIconsRegular.flagBanner, t.challengesTitle, fit.goChallenges, look: LookIcons.target),

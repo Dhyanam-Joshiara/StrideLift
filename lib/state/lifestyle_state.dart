@@ -7,6 +7,7 @@ mixin LifestyleState on FitCore, WellnessState {
   final Set<LifeKind> _lifeKinds = {};
   final Map<LifeKind, LifeAim> _lifeAims = {};
   bool _lifeHome = true;
+  bool _lifeCounts = true;
 
   bool get knownUnderAge => !lacks('age') && profile.age < kLifeAge;
 
@@ -44,6 +45,29 @@ mixin LifestyleState on FitCore, WellnessState {
     _lifeHome = on;
     _lifeChanged();
   }
+
+  bool get lifeCounts => _lifeCounts;
+
+  void setLifeCounts(bool on) {
+    _lifeCounts = on;
+    _lifeChanged();
+  }
+
+  LifeLoad get lifeLoad => !_lifeCounts || lifeKinds.isEmpty ? kNoLifeLoad : _remember('lifeLoad', _lifeLoad, todayDate());
+
+  LifeLoad _lifeLoad() {
+    final today = todayDate();
+    return lifeSum([
+      for (final k in lifeKinds)
+        [
+          for (final back in const [0, 1])
+            lifeDayLoad(k, lifeNote(k, shiftDays(today, -back)),
+                today: back == 0, ownWorse: k == LifeKind.masturbation && back == 1 && _ownWorse(k)),
+        ].reduce((a, b) => b.off > a.off ? b : a),
+    ]);
+  }
+
+  bool _ownWorse(LifeKind k) => LifeOutcome.values.any((o) => lifeCompare(k, o)?.gap == LifeGap.less);
 
   void setLifeAim(LifeKind kind, LifeAim? aim) {
     if (!kind.hasAim) return;
@@ -87,7 +111,6 @@ mixin LifestyleState on FitCore, WellnessState {
   }
 
   LifeCompare? lifeCompare(LifeKind kind, LifeOutcome outcome) {
-    if (!kind.hasAim) return null;
     final today = todayDate();
     final on = <double>[];
     final off = <double>[];
@@ -142,6 +165,7 @@ mixin LifestyleState on FitCore, WellnessState {
       if (kind != null && kind.hasAim && aim != null) _lifeAims[kind] = aim;
     }
     _lifeHome = j['home'] != false;
+    _lifeCounts = j['score'] != false;
   }
 
   static final _lifeDay = RegExp(r'^\d{4}-\d{2}-\d{2}$');
@@ -157,5 +181,6 @@ mixin LifestyleState on FitCore, WellnessState {
             },
           if (_lifeAims.isNotEmpty) 'aims': {for (final e in _lifeAims.entries) e.key.name: e.value.toJson()},
           if (!_lifeHome) 'home': false,
+          if (!_lifeCounts) 'score': false,
         };
 }
